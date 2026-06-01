@@ -4259,28 +4259,47 @@
         {
           "header": "Must be upgraded to one of the following",
           "constraint": {
-            "type": "one"
+            "type": "one",
+            "required": true
           },
           "choices": [
             {
               "name": "Noxious Blightbringer",
-              "points": 5
+              "points": 5,
+              "abilities": [
+                "Bell of Demise: Enemy attempts at Hymns, Invocations, Prayers and Psychic powers within 21\" of the model get -1 penalty to succeed."
+              ]
             },
             {
               "name": "Tallyman",
-              "points": 5
+              "points": 5,
+              "abilities": [
+                "The Seven-fold Chant: Roll 2D6 each time the Tallyman is activated. On a roll of 7+, any of your own die may be re-rolled later in the game."
+              ]
             },
             {
               "name": "Biologus Putrifier",
-              "points": 10
+              "points": 10,
+              "abilities": [
+                "Blight Racks: The Biologus Putrifier and any attached unit uses the \"Enhanced blight grenades\" profile for their Blight grenades.",
+                "Foul Infusion: All melee attacks of the Biologus Putrifier and his attached unit gain the \"Deadly(5+)\" ability.",
+                "Putrid Explosion: If the Biologus Putrifier is killed roll a die. On a 4+ he explodes like a vehicle with a 6\" radius."
+              ]
             },
             {
               "name": "Foul Blightspawn",
-              "points": 29
+              "points": 29,
+              "abilities": [
+                "Putrefying Stink: All enemy models in the same melee combat with the Foul Blightspawn suffer a -1 penalty to their Initiative."
+              ]
             },
             {
               "name": "Plague Surgeon",
-              "points": 43
+              "points": 43,
+              "abilities": [
+                "Tainted Narthecium: Once per turn, the damage of a wound against the model or attached unit can be reduced by 1. The ability must be declared after armor and saving throws. Does not work against weapons with a Strength of 8 or higher.",
+                "Surgeon: The Plague Surgeon and any attached unit of Plague Marines gain the \"Warded\" ability."
+              ]
             }
           ],
           "inline_pts": null,
@@ -4290,15 +4309,7 @@
       ],
       "abilities": [
         "Command squad, Mark of Nurgle",
-        "Advisor: For every HQ unit, you may select up to 5 Exalted Plague Champions without using up an Elite slot. Each specialisation can only be selected once per HQ unit.",
-        "Blight Racks: The Biologus Putrifier and any attached unit uses the \"Enhanced blight grenades\" profile for their Blight grenades.",
-        "Foul Infiusion: All melee attacks of the Biologus Putrifier and his attached unit gain the \"Deadly(5+)\" ability.",
-        "Putrid Explosion: If the Biologus Putrifier is killed roll a die. On a 4+ he explodes like a vehicle with a 6\" radius.",
-        "Putrefying Stink: All enemy models in the same melee combat with the Foul Blightspawn suffer a -1 penalty to their Initiative.",
-        "Bell of Demise: Enemy attempts at Hymns, Invocations, Prayers and Psychic powers within 21\" of the model get -1 penalty to succeed.",
-        "Tainted Narthecium: Once per turn, the damage of a wound against the model or attached unit can be reduced by 1. The ability must be declared after armor and saving throws. Does not work against weapons with a Strength of 8 or higher.",
-        "Surgeon: The Plague Surgeon and any attached unit of Plague Marines gain the \"Warded\" ability.",
-        "The Seven-fold Chant: Roll 2D6 each time the Tallyman is activated. On a roll of 7+, any of your own die may be re-rolled later in the game."
+        "Advisor: For every HQ unit, you may select up to 5 Exalted Plague Champions without using up an Elite slot. Each specialisation can only be selected once per HQ unit."
       ],
       "unit_type": "Character model, Infantry",
       "keywords": [
