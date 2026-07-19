@@ -13,7 +13,7 @@ export const hearthkynWarriors: Unit = {
   "models": [
     {
       "name": "Hearthkyn Warriors",
-      "points": 20,
+      "points": 23,
       "min": 5,
       "max": 20,
       "stats": {
@@ -26,14 +26,14 @@ export const hearthkynWarriors: Unit = {
         "I": "3",
         "A": "1",
         "LD": "7",
-        "SV": "4+"
+        "SV": "3+"
       }
     }
   ],
   "variant_models": [
     {
       "name": "Theyn",
-      "points": 25,
+      "points": 28,
       "min": 0,
       "max": 0,
       "stats": {
@@ -46,7 +46,7 @@ export const hearthkynWarriors: Unit = {
         "I": "3",
         "A": "1",
         "LD": "8",
-        "SV": "4+"
+        "SV": "3+"
       }
     }
   ],
@@ -71,13 +71,13 @@ export const hearthkynWarriors: Unit = {
       "abilities": "-"
     },
     {
-      "name": "Concussion gauntlet",
+      "name": "Concussion weapon",
       "range": "-",
       "type": "Melee",
       "s": "x2",
       "ap": "-3",
       "d": "2",
-      "abilities": "AT(2), Slow(-2), Unwieldy"
+      "abilities": "AT(2), Slow(-2)"
     },
     {
       "name": "EtaCarn plasma beamer",
@@ -170,8 +170,8 @@ export const hearthkynWarriors: Unit = {
           "points": 0
         },
         {
-          "name": "Concussion gauntlet",
-          "points": 8
+          "name": "Concussion weapon",
+          "points": 10
         },
         {
           "name": "HYLas auto rifle",
