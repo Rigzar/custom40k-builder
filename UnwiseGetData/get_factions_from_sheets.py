@@ -44,7 +44,8 @@ def download_sheet(faction, sheet_id):
             # "Nothing happens"... so the whole update stopped on a missing raw/knight_households/result.json (2026-10-30).
             marker = values.apply(lambda row: row.astype(str).str.strip().eq("Special rules").any(), axis=1)
             if marker.any():
-                values = values.iloc[: int(marker.values.argmax()) + 1]
+                # Removed + 1 as that was including Special rules in the HQ column
+                values = values.iloc[: int(marker.values.argmax())]
             values = values.transpose()
         
         values = values.to_dict(orient="records")
