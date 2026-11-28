@@ -163,16 +163,19 @@ export function cdHeraldRule(u: { abilities?: string[] } | null | undefined): { 
   return { isHerald: true, perGreater: n === 'one' ? 1 : n === 'three' ? 3 : 2, pairs };
 }
 
-export function alliedCdFreeHeraldIds(army: RosterEntry[], data: FactionData, alliedFaction?: string, ownArmyScope = false): Set<string> {
+export function alliedCdFreeHeraldIds(army: RosterEntry[], data: FactionData, alliedFaction?: string, ownArmyScope = false, nested = false): Set<string> {
   const free = new Set<string>();
-  if (alliedFaction !== 'chaos_daemons') return free;
+  // `nested`: `alliedFaction` is the user-picked ally (a Chaos Space Marines detachment) and the Daemons are the ones ITS archetype reaches: entries of
+  // that detachment whose `nestedFaction` is Chaos Daemons. They count as one detachment of their own (DemonGyro, Discord: Great Unclean One + Herald = 2 HQ).
+  if (nested ? !alliedFaction : alliedFaction !== 'chaos_daemons') return free;
   const greaterByGod: Record<string, number> = {};
   const heralds: { id: string; god: string; per: number; pairs: boolean }[] = [];
   for (const i of army) {
     // `ownArmyScope`: the Daemons a Chaos Space Marines archetype reaches (All is Dust, Daemonkin...) are entries flagged `ownArmy`, and
     // isAlliedEntry deliberately says "not allied" for them, so this scope never saw them and the Entourage was never applied
     // (Discord, Sophtym: Lord of Change + Changecaster used 2 HQ slots). A picked allied Daemon detachment is the other scope.
-    if (i.factionSource !== alliedFaction || !!i.ownArmy !== ownArmyScope) continue;
+    if (nested ? (i.factionSource !== alliedFaction || i.nestedFaction !== 'chaos_daemons' || !!i.ownArmy)
+               : (i.factionSource !== alliedFaction || !!i.ownArmy !== ownArmyScope || !!i.nestedFaction)) continue;
     const u = resolveUnit(i, data);
     if (!u?.locked_mark) continue;
     const h = cdHeraldRule(u);
@@ -281,6 +284,8 @@ function getSlotUsage(
     // Marine army reaches (rule.alliedFaction, e.g. All is Dust, Daemonkin) are another, so they are evaluated separately.
     for (const id of alliedCdFreeHeraldIds(army, data, alliedFaction, false)) exemptIds.add(id);
     for (const id of alliedCdFreeHeraldIds(army, data, rule?.alliedFaction, true)) exemptIds.add(id);
+    // ...and the Daemons nested inside a user-picked Chaos Space Marines ally, a third one.
+    for (const id of alliedCdFreeHeraldIds(army, data, alliedFaction, false, true)) exemptIds.add(id);
   }
   return army.filter(i => {
     if (i.factionSource && excludeFactionSources?.includes(i.factionSource)) return false;

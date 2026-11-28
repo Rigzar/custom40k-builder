@@ -26,6 +26,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     description: "FIXED 2026-11-28. A psyker that knows a whole discipline could only swap the whole discipline. Psychic training and Baleful tome now add single powers from the other disciplines, and Cult initiate one Cult Power, as the items read. Checked in the browser for Psychic training; Cult initiate shares the code and was not clicked through."
   },
   {
+    id: "ki-allied-csm-nested-daemons-entourage-01",
+    status: "fixed",
+    title: "Allied Chaos Space Marines with nested Daemons: a Greater Daemon and its Herald counted 2 HQ (Discord, DemonGyro)",
+    description: "FIXED 2026-11-28. The Entourage / Herald exemption looked at two scopes only: a user-picked allied Chaos Daemons detachment and the Daemons that the PRIMARY army's archetype reaches. The Daemons that an allied Chaos Space Marines detachment reaches through its own archetype (entries with the ally as factionSource and nestedFaction Chaos Daemons) were in neither, so Great Unclean One + Poxbringer used 2 HQ slots. They are a third scope now, counted per detachment like the others (a Herald of another god still takes its own slot). Reproduced first with the real slot count, then checked for the four gods and for the primary-army case (already right since v1.91b). The second report (a full slot blocked adding the free Herald) was the v1.91b change: the allied panel only dims a full slot and the validator flags a real overflow; no row is disabled for being full any more.",
+  },
+  {
     id: "ki-gh-321-daemonkin-changecaster-powers-01",
     status: "fixed",
     title: "Changecaster in a Daemonkin army could not pick the extra powers of Interdimensional Knowledge (GH#321, Sophtym)",

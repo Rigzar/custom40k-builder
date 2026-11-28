@@ -6,7 +6,8 @@
  *   npx tsx scripts/check_github_321_322.ts
  */
 import { FACTION_LOADERS } from '../src/data/loaders';
-import { validateArmy } from '../src/engine/validators';
+import { validateArmy, getSlotUsage } from '../src/engine/validators';
+import { getArchetypeRule } from '../src/engine/archetypes';
 import { resolveUnitProfile } from '../src/engine/resolver';
 import { GENERAL_DISCIPLINES } from '../src/data/generalDisciplines';
 type Any = any;
@@ -63,6 +64,20 @@ const eq = (l: string, a: unknown, b: unknown) => { if (JSON.stringify(a) !== JS
   const both = wbItem({ 1: { [smallIdx]: 1 }, 2: { [crewedIdx]: 1 } });
   const pf: Any = resolveUnitProfile(both, wb, wbState(both), orks);
   eq('a small Big shoota plus a crewed one is two Big shootas', pf.weaponGroups.flatMap((g: Any) => g.weapons.filter((w: Any) => w.name === 'Big shoota').map((w: Any) => g.countOverrides?.get(w.name) ?? g.count)), [2]);
+
+  // ── Entourage with Daemons nested in a Chaos Space Marines ally (DemonGyro, Discord 2026-11-28): the Herald is free next to a Greater Daemon of its god ──
+  const smData: Any = await L['space_marines']();
+  const nestData: Any = { ...smData, allied: { chaos_space_marines: { faction: csm.faction, slot_to_units: csm.slot_to_units, units: csm.units, allied: { chaos_daemons: { slot_to_units: cd.slot_to_units, units: cd.units } }, armory_general: csm.armory_general, armory_marks: csm.armory_marks, armory_legions: csm.armory_legions } } };
+  const ne = (id: string, unitName: string, extra: Any = {}): Any => ({ id, unitName, slot: 'HQ', size: 1, optionQty: {}, mark: null, armory: [], traits: [], powers: [], prayers: [], pacts: [], ...extra });
+  const nested = (id: string, n: string) => ne(id, n, { factionSource: 'chaos_space_marines', nestedFaction: 'chaos_daemons' });
+  const hqAllied = (army: Any[]) => getSlotUsage(army, nestData, 'HQ', getArchetypeRule('') as Any, 'chaos_space_marines', true, 'pitched');
+  for (const [g, h] of [['Great Unclean One', 'Poxbringer'], ['Keeper of Secrets', 'Infernal Enrapturess'], ['Bloodthirster', 'Bloodmaster'], ['Lord of Change', 'Changecaster']]) eq(`nested ally: ${g} + ${h} = 1 HQ`, hqAllied([nested('g', g), nested('h', h)]), 1);
+  eq('nested ally: a Herald of another god is not free', hqAllied([nested('g', 'Bloodthirster'), nested('h', 'Poxbringer')]), 2);
+  eq('nested ally: a lone Herald is 1 HQ', hqAllied([nested('h', 'Poxbringer')]), 1);
+  const ownRule: Any = getArchetypeRule('Daemonkin');
+  const own = (id: string, n: string) => ne(id, n, { factionSource: 'chaos_daemons', ownArmy: true });
+  const cdOwnData: Any = { ...csm, allied: { chaos_daemons: { slot_to_units: cd.slot_to_units, units: cd.units } } };
+  eq('Daemonkin (own army): Great Unclean One + Poxbringer = 1 HQ', getSlotUsage([own('g', 'Great Unclean One'), own('h', 'Poxbringer')], cdOwnData, 'HQ', ownRule, undefined, false, 'pitched'), 1);
 
   process.exit(bad ? 1 : 0);
 })();
