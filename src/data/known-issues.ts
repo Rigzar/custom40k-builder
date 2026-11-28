@@ -26,10 +26,22 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     description: "FIXED 2026-11-28. A psyker that knows a whole discipline could only swap the whole discipline. Psychic training and Baleful tome now add single powers from the other disciplines, and Cult initiate one Cult Power, as the items read. Checked in the browser for Psychic training; Cult initiate shares the code and was not clicked through."
   },
   {
+    id: "ki-gh-321-daemonkin-changecaster-powers-01",
+    status: "fixed",
+    title: "Changecaster in a Daemonkin army could not pick the extra powers of Interdimensional Knowledge (GH#321, Sophtym)",
+    description: "FIXED 2026-11-28. The psychic window read the primary army's data for every unit, so a Chaos Daemons unit that Daemonkin brings into a Chaos Space Marines army saw the Marines' disciplines and none of the Daemon rules (one whole discipline, general disciplines only through the item). It now reads the codex the unit comes from. Checked in the browser: the item gives \"+2 powers (0/2 selected)\" and the general disciplines open. Supplements that ride on their host's armoury (Horus Heresy) keep reading the host, as before. The list validator already accepted these powers.",
+  },
+  {
+    id: "ki-gh-322-whiteshields-platoon-troops-01",
+    status: "fixed",
+    title: "Whiteshields counted the squads of a platoon as separate Troops choices (GH#322)",
+    description: "FIXED 2026-11-28. A Platoon Command Squad and the units linked to it share one Troops slot. The Whiteshields check written for that rule already knew it, but the generic \"Troops per anchor unit\" check of the same archetype counted each linked squad on its own and raised a second error. A linked squad no longer counts there either.",
+  },
+  {
     id: "ki-eldar-autarch-hq-zero-01",
     status: "investigating",
     title: "Eldar Autarch shown as 0/2 HQ (Discord, Truesight)",
-    description: "NOT REPRODUCED, 2026-11-27. A list with an Autarch showed 0/2 Headquarters once. A lone Autarch counts 1 HQ in Pitched and Skirmish, with and without Ynnari, and no free-slot rule reaches it. Asked for the list: the likely cause is another unit in it that the Autarch shares or frees a slot with.",
+    description: "NOT REPRODUCED, 2026-11-27 (Truesight could not reproduce it either on 2026-11-28). A list with an Autarch showed 0/2 Headquarters once. A lone Autarch counts 1 HQ in Pitched and Skirmish, with and without Ynnari, and no free-slot rule reaches it. Asked for the list: the likely cause is another unit in it that the Autarch shares or frees a slot with.",
   },
   {
     id: "ki-admech-doctrina-line-on-card-01",

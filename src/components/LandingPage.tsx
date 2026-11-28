@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v191c_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v191d_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -89,6 +89,10 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Entourage", "Under a Chaos Space Marines archetype that reaches the Daemons (All is Dust, Daemonkin...), a Herald takes no HQ slot next to its Greater Daemon now: a Lord of Change and a Changecaster were counted as 2 HQ (Sophtym)."],
         ["Changecaster", "Interdimensional Knowledge lets a Changecaster pick its two extra powers from the general disciplines (Sophtym)."],
         ["Blue Horrors", "Nine Blue Horrors no longer count as the squad leader all at once: nobody gets the +1 Attack, the unit has no leader (Sophtym)."],
+        ["Daemonkin", "A Chaos Daemons unit that Daemonkin brings into a Chaos Space Marines army now has its own psychic disciplines: a Changecaster with Interdimensional Knowledge can pick its two extra powers (Sophtym)."],
+      ] },
+      { label: "Imperial Guard", rows: [
+        ["Whiteshields", "A Platoon Command Squad and the squads linked to it count as one Troops choice for the limit of one other Troops selection per Conscript Infantry Platoon (Sophtym)."],
       ] },
       { label: "Adeptus Mechanicus", rows: [
         ["Magos and Tech-Priest", "The card and the print show only the focus that was bought (Datasmith, Enginseer...), not all six. The line \"Can select one Doctrina Imperative\" has a Veteran button that opens the picker (DemonGyro)."],
@@ -135,6 +139,10 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Entourage", "Unter einem Chaos-Space-Marines-Archetyp, der die Daemons erreicht (All is Dust, Daemonkin...), belegt ein Herald neben seinem Greater Daemon jetzt keinen HQ-Slot: ein Lord of Change und ein Changecaster wurden als 2 HQ gezählt (Sophtym)."],
         ["Changecaster", "Interdimensional Knowledge lässt einen Changecaster seine zwei zusätzlichen Kräfte aus den allgemeinen Disziplinen wählen (Sophtym)."],
         ["Blue Horrors", "Neun Blue Horrors zählen nicht mehr alle als Truppführer: niemand bekommt den +1 Angriff, die Einheit hat keinen Anführer (Sophtym)."],
+        ["Daemonkin", "Eine Chaos-Daemons-Einheit, die Daemonkin in eine Chaos-Space-Marines-Armee holt, hat jetzt ihre eigenen psionischen Disziplinen: ein Changecaster mit Interdimensional Knowledge kann seine zwei zusätzlichen Kräfte wählen (Sophtym)."],
+      ] },
+      { label: "Imperial Guard", rows: [
+        ["Whiteshields", "Ein Platoon Command Squad und die mit ihm verbundenen Trupps zählen als eine Truppen-Auswahl für die Grenze von einer weiteren Truppen-Auswahl pro Conscript Infantry Platoon (Sophtym)."],
       ] },
       { label: "Adeptus Mechanicus", rows: [
         ["Magos und Tech-Priest", "Die Karte und der Druck zeigen nur den gekauften Fokus (Datasmith, Enginseer...), nicht alle sechs. Die Zeile \"Can select one Doctrina Imperative\" hat einen Veteranen-Knopf, der die Auswahl öffnet (DemonGyro)."],
@@ -181,6 +189,10 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Entourage", "Con un arquetipo de Chaos Space Marines que alcanza a los Daemons (All is Dust, Daemonkin...), un Herald ya no ocupa slot de HQ junto a su Greater Daemon: un Lord of Change y un Changecaster se contaban como 2 HQ (Sophtym)."],
         ["Changecaster", "Interdimensional Knowledge permite al Changecaster elegir sus dos poderes extra de las disciplinas generales (Sophtym)."],
         ["Blue Horrors", "Nueve Blue Horrors ya no cuentan todos como jefe de escuadra: nadie recibe el +1 Ataque, la unidad no tiene jefe (Sophtym)."],
+        ["Daemonkin", "Una unidad de Chaos Daemons que Daemonkin mete en un ejército de Chaos Space Marines usa ahora sus propias disciplinas psíquicas: un Changecaster con Interdimensional Knowledge puede elegir sus dos poderes extra (Sophtym)."],
+      ] },
+      { label: "Imperial Guard", rows: [
+        ["Whiteshields", "Un Platoon Command Squad y las escuadras enlazadas a él cuentan como una sola elección de Tropas para el límite de una otra selección de Tropas por Conscript Infantry Platoon (Sophtym)."],
       ] },
       { label: "Adeptus Mechanicus", rows: [
         ["Magos y Tech-Priest", "La ficha y la impresión muestran solo el foco comprado (Datasmith, Enginseer...), no los seis. La línea \"Can select one Doctrina Imperative\" tiene un botón Veterano que abre el selector (DemonGyro)."],
@@ -227,6 +239,10 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Entourage", "При архетипе Chaos Space Marines, открывающем доступ к Daemons (All is Dust, Daemonkin...), Herald теперь не занимает слот HQ рядом со своим Greater Daemon: Lord of Change и Changecaster считались за 2 HQ (Sophtym)."],
         ["Changecaster", "Interdimensional Knowledge позволяет Changecaster выбрать две дополнительные силы из общих дисциплин (Sophtym)."],
         ["Blue Horrors", "Девять Blue Horrors больше не считаются все лидером отряда: никто не получает +1 Атаку, у отряда нет лидера (Sophtym)."],
+        ["Daemonkin", "Отряд Chaos Daemons, которого Daemonkin добавляет в армию Chaos Space Marines, теперь использует собственные псайкерские дисциплины: Changecaster с Interdimensional Knowledge может выбрать две дополнительные силы (Sophtym)."],
+      ] },
+      { label: "Imperial Guard", rows: [
+        ["Whiteshields", "Platoon Command Squad и привязанные к нему отряды считаются одним выбором Troops для ограничения «один другой выбор Troops на Conscript Infantry Platoon» (Sophtym)."],
       ] },
       { label: "Adeptus Mechanicus", rows: [
         ["Magos и Tech-Priest", "Карточка и печать показывают только купленный фокус (Datasmith, Enginseer...), а не все шесть. У строки \"Can select one Doctrina Imperative\" есть кнопка «Ветеран», открывающая выбор (DemonGyro)."],
@@ -273,6 +289,10 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Entourage", "Daemonsを使えるChaos Space Marinesのアーキタイプ（All is Dust、Daemonkinなど）で、HeraldがGreater Daemonの隣でHQスロットを使わなくなりました。Lord of ChangeとChangecasterが2 HQと数えられていました (Sophtym)。"],
         ["Changecaster", "Interdimensional Knowledgeで、Changecasterが一般ディシプリンから追加の2つの能力を選べるようになりました (Sophtym)。"],
         ["Blue Horrors", "9体のBlue Horrorsが全員スクワッドリーダー扱いになることはなくなりました。このユニットにリーダーはおらず、+1攻撃は誰にも付きません (Sophtym)。"],
+        ["Daemonkin", "Daemonkinが Chaos Space Marines の軍に加える Chaos Daemons のユニットは、専用のサイキック・ディシプリンを使うようになりました。Interdimensional Knowledge を持つ Changecaster は追加の2つの能力を選べます (Sophtym)。"],
+      ] },
+      { label: "Imperial Guard", rows: [
+        ["Whiteshields", "Platoon Command Squad とそれに連結したスクワッドは、Conscript Infantry Platoon ごとに他のTroops選択1つまでという制限で、1つのTroops選択として数えます (Sophtym)。"],
       ] },
       { label: "Adeptus Mechanicus", rows: [
         ["MagosとTech-Priest", "カードと印刷には、購入したフォーカス（Datasmith、Enginseerなど）だけが表示され、6つ全部は出なくなりました。「Can select one Doctrina Imperative」の行に、選択画面を開くベテランボタンが付きました (DemonGyro)。"],
