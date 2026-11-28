@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v192_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v192a_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -63,6 +63,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "General", rows: [
         ["Sheets", "Every codex, the supplements, Core Rules 1.49, the Missions and Planetary Assault were compared with the live sheets: only Eldar 1.14 and Dark Eldar 1.10 changed."],
       ] },
+      { label: "Chaos Daemons", rows: [
+        ["Entourage", "In an Allied Detachment of Chaos Space Marines that reaches Chaos Daemons, a Herald next to a Greater Daemon of its god no longer takes a second HQ slot (DemonGyro)."],
+      ] },
       { label: "Eldar", rows: [
         ["Outcast", "New Armory item (5 points): the model gains the Rangers' Pathfinder ambush ability."],
       ] },
@@ -82,6 +85,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     sections: [
       { label: "Allgemein", rows: [
         ["Datenblätter", "Jeder Codex, die Supplements, Core Rules 1.49, die Missions und Planetary Assault wurden mit den Online-Datenblättern verglichen: nur Eldar 1.14 und Dark Eldar 1.10 haben sich geändert."],
+      ] },
+      { label: "Chaos Daemons", rows: [
+        ["Entourage", "In einem verbündeten Chaos-Space-Marines-Kontingent, das Chaos Daemons erreicht, belegt ein Herold neben einem Greater Daemon seines Gottes keinen zweiten HQ-Platz mehr (DemonGyro)."],
       ] },
       { label: "Eldar", rows: [
         ["Outcast", "Neuer Rüstkammer-Gegenstand (5 Punkte): das Modell erhält die Fähigkeit Pathfinder ambush der Rangers."],
@@ -103,6 +109,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "General", rows: [
         ["Hojas", "Todos los códices, los suplementos, Core Rules 1.49, las Missions y Planetary Assault se compararon con las hojas en vivo: solo cambiaron Eldar 1.14 y Dark Eldar 1.10."],
       ] },
+      { label: "Chaos Daemons", rows: [
+        ["Entourage", "En un destacamento aliado de Chaos Space Marines que alcanza a los Chaos Daemons, un Heraldo junto a un Gran Demonio de su dios ya no ocupa un segundo hueco de HQ (DemonGyro)."],
+      ] },
       { label: "Eldar", rows: [
         ["Outcast", "Objeto nuevo de la Armería (5 puntos): el modelo gana la habilidad Pathfinder ambush de los Rangers."],
       ] },
@@ -123,6 +132,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Общее", rows: [
         ["Таблицы", "Все кодексы, дополнения, Core Rules 1.49, Missions и Planetary Assault сверены с актуальными таблицами: изменились только Eldar 1.14 и Dark Eldar 1.10."],
       ] },
+      { label: "Chaos Daemons", rows: [
+        ["Entourage", "В союзном отряде Chaos Space Marines, который получает Chaos Daemons, Герольд рядом с Greater Daemon своего бога больше не занимает второй слот HQ (DemonGyro)."],
+      ] },
       { label: "Eldar", rows: [
         ["Outcast", "Новый предмет арсенала (5 очков): модель получает способность Pathfinder ambush Рейнджеров."],
       ] },
@@ -142,6 +154,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     sections: [
       { label: "全般", rows: [
         ["シート", "すべてのコデックス、サプリメント、Core Rules 1.49、Missions、Planetary Assaultを最新のシートと照合しました。変更があったのはEldar 1.14とDark Eldar 1.10だけです。"],
+      ] },
+      { label: "Chaos Daemons", rows: [
+        ["Entourage", "Chaos Daemonsを呼べる同盟Chaos Space Marines部隊で、自神のGreater Daemonの隣のHeraldが2つ目のHQ枠を使わなくなりました (DemonGyro)。"],
       ] },
       { label: "Eldar", rows: [
         ["Outcast", "アーモリーに新アイテム（5ポイント）：モデルがRangersのPathfinder ambush能力を得ます。"],

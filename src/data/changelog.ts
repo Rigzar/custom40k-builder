@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = '';
+export const REVISION = 'a';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -41,6 +41,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: '2026-11-28',
     title: "Eldar 1.14 and Dark Eldar 1.10 sheets, Ork Warbuggy options",
     changes: [
+      "ENTOURAGE IN A CHAOS SPACE MARINES ALLY (reported by DemonGyro). In an Allied Detachment of Chaos Space Marines whose archetype reaches Chaos Daemons, a Greater Daemon and a Herald of its god took two HQ slots: the Entourage was only applied to a Daemons detachment of its own and to the Daemons of the primary army's archetype. The nested Daemons are a detachment of their own now (Great Unclean One + Poxbringer = 1 HQ, a Herald of another god still costs one).",
       "ORK WARBUGGY: the four crewed guns carry the sheet's names again (Squig launcha / Shokk rifle / Big shoota / Twin-linked big shoota \"with Grot Gunner\"), so two entries of the same gun at different prices say why they differ.",
       "SHEETS 2026-11-28 (evening). Eldar 1.14: new Armory item Outcast (5 / 5 points, gives the \"Pathfinder ambush\" ability of the Rangers). Dark Eldar 1.10: the Night shield protects the bearer's passengers too. Every other codex, the supplements, the Core Rules (1.49), the Missions and the Planetary Assault supplement were compared with the live sheets and documents: no further change.",
     ],
