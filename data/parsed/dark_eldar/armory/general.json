@@ -632,7 +632,7 @@
     {
       "name": "Night shield",
       "term_compat": false,
-      "desc": "Enemy models reduce their weapons range by 12\" (to a minimum of 6\"), if they target the bearer.",
+      "desc": "Enemy models reduce their weapons range by 12\" (to a minimum of 6\"), if they target the bearer or its passengers.",
       "p_unit": 10,
       "p_char": null,
       "category": "vehicle"
