@@ -692,6 +692,13 @@
       "p_char": 2
     },
     {
+      "name": "Outcast",
+      "term_compat": false,
+      "desc": "The model gains the \"Pathfinder ambush\" ability (see Rangers).",
+      "p_unit": 5,
+      "p_char": 5
+    },
+    {
       "name": "Paragon of fate",
       "term_compat": false,
       "desc": "The model gains +1 Toughness, Wounds and Attacks. The model and its attached unit may re-roll any single die per activation. Unique.",

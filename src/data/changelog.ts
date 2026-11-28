@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = 'd';
+export const REVISION = '';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -36,6 +36,15 @@ export interface KnownIssue {
 // KNOWN_ISSUES lives in known-issues.ts — import from there.
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '1.92',
+    date: '2026-11-28',
+    title: "Eldar 1.14 and Dark Eldar 1.10 sheets, Ork Warbuggy options",
+    changes: [
+      "ORK WARBUGGY: the four crewed guns carry the sheet's names again (Squig launcha / Shokk rifle / Big shoota / Twin-linked big shoota \"with Grot Gunner\"), so two entries of the same gun at different prices say why they differ.",
+      "SHEETS 2026-11-28 (evening). Eldar 1.14: new Armory item Outcast (5 / 5 points, gives the \"Pathfinder ambush\" ability of the Rangers). Dark Eldar 1.10: the Night shield protects the bearer's passengers too. Every other codex, the supplements, the Core Rules (1.49), the Missions and the Planetary Assault supplement were compared with the live sheets and documents: no further change.",
+    ],
+  },
   {
     version: '1.91',
     date: '2026-11-24',

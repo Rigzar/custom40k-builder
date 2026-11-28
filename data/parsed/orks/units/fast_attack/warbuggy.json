@@ -198,7 +198,7 @@
                     "points": 20
                 },
                 {
-                    "name": "Squig launcha",
+                    "name": "Squig launcha with Grot Gunner",
                     "points": 25
                 },
                 {
@@ -214,7 +214,7 @@
                     "points": 36
                 },
                 {
-                    "name": "Shokk rifle",
+                    "name": "Shokk rifle with Grot Gunner",
                     "points": 41
                 }
             ],
@@ -283,11 +283,11 @@
                     "points": 4
                 },
                 {
-                    "name": "Big shoota",
+                    "name": "Big shoota with Grot Gunner",
                     "points": 17
                 },
                 {
-                    "name": "Twin-linked big shoota",
+                    "name": "Twin-linked big shoota with Grot Gunner",
                     "points": 35
                 }
             ],

@@ -7,6 +7,7 @@
  */
 import { FACTION_LOADERS } from '../src/data/loaders';
 import { validateArmy } from '../src/engine/validators';
+import { resolveUnitProfile } from '../src/engine/resolver';
 import { GENERAL_DISCIPLINES } from '../src/data/generalDisciplines';
 type Any = any;
 let bad = 0;
@@ -49,6 +50,19 @@ const eq = (l: string, a: unknown, b: unknown) => { if (JSON.stringify(a) !== JS
   ];
   eq('Whiteshields: a PCS with two linked Infantry Squads is one other Troops choice', troopErrors(platoon).length, 0);
   eq('the same squads NOT linked are three other choices (one per Conscript Platoon is exceeded)', troopErrors(platoon.map(u => ({ ...u, platoonId: undefined }))).length > 0, true);
+
+  // ── Warbuggy: the crewed guns keep the sheet's names, and the counts still attach (ki-warbuggy-grot-gunner-names-01) ──
+  const orks: Any = await L['orks']();
+  const wb = orks.units['Warbuggy'];
+  const names = wb.option_groups.flatMap((g: Any) => g.choices.map((c: Any) => c.name));
+  for (const n of ['Squig launcha with Grot Gunner', 'Shokk rifle with Grot Gunner', 'Big shoota with Grot Gunner', 'Twin-linked big shoota with Grot Gunner']) eq(`Warbuggy option "${n}"`, names.includes(n), true);
+  const wbItem = (optionQty: Any): Any => ({ id: 'w', unitName: 'Warbuggy', slot: wb.slot, size: 1, optionQty, mark: null, armory: [], traits: [], powers: [], prayers: [], pacts: [] });
+  const wbState = (item: Any): Any => ({ ...baseState([item], '', orks.faction) });
+  const crewedIdx = wb.option_groups[2].choices.findIndex((c: Any) => c.name === 'Big shoota with Grot Gunner');
+  const smallIdx = wb.option_groups[1].choices.findIndex((c: Any) => c.name === 'Big shoota');
+  const both = wbItem({ 1: { [smallIdx]: 1 }, 2: { [crewedIdx]: 1 } });
+  const pf: Any = resolveUnitProfile(both, wb, wbState(both), orks);
+  eq('a small Big shoota plus a crewed one is two Big shootas', pf.weaponGroups.flatMap((g: Any) => g.weapons.filter((w: Any) => w.name === 'Big shoota').map((w: Any) => g.countOverrides?.get(w.name) ?? g.count)), [2]);
 
   process.exit(bad ? 1 : 0);
 })();

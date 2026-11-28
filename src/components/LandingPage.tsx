@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v191d_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v192_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,251 +56,101 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: item and option stats fixed, Core Rules 1.49, free Veteran abilities",
-    intro: "Every item and option that changes a stat was bought and checked against its text: a dozen bonuses were missing and a dozen temporary ones showed as permanent. Also Core Rules 1.49, a picker for the free Veteran abilities and a round of GitHub bugs.",
+    title: "{v}: Eldar 1.14 and Dark Eldar 1.10 sheets, Ork Warbuggy options",
+    intro: "The codices, supplements and rules were compared with the live sheets once more: an Eldar Armory item and a Dark Eldar one changed. The Ork Warbuggy's crewed guns carry their sheet names again.",
     install: "",
     sections: [
       { label: "General", rows: [
-        ["Items", "A bonus next to a sentence about enemies or an attached unit used to be lost: Shard of the Monolith, Lord of Death, Banner of the Eagle, Crusade of Wrath, Chalice of Blood, the banners, Enhanced data-tether and more show it now. Once-per-game and conditional bonuses no longer show as permanent (Moment Shackle, Shield Bearer, Bone Shard, Starmist Raiment, Gyrotemporal vault...)."],
-        ["Options", "15 upgrades now give the stat they cost points for: Chaos Spawn (Grasping Pseudopods, Subcutaneous Armor), Hive Gangers, Hybrid Metamorphs, Bulwark strain, Knarloc armor, the Custodian Guard and Plague Marine banners."],
-        ["Vehicles", "Movement upgrades show on vehicles now (Refined power cores, Red paint, Stompamatic Pistons), and the Print View follows the same rule as the card."],
-        ["Free Veteran abilities", "Battle Tactics (Custodes Shield-Captain), Veterans of the Long War, Combat tactics...: choose the free Veteran abilities on the character's card; they show in the card, the print and the battle view (suggested by Dave). The friendly unit that gets them is not tracked."],
-        ["Core Rules 1.49", "The model and weapon ability texts are read from the rulebook now, and a dated changelog records every change. Updated: Bomb, Stealth, Swarm, Vanguard, Ammo, Graviton and more. Tyranid Synapse follows sheet 1.15."],
-        ["Sheets", "Dark Eldar 1.8: the Agonizer costs 4 / 5 points."],
-        ["Options per model", "\"Can be equipped with...\" options on a unit that can have two models are a count now: both Changecasters can take a Staff of change, both Helbrutes the psyker upgrade, and the same for the Whirlwind, Ravager, Reaper, Wraithlord, Nemesis Dreadknight and others (Sophtym)."],
-        ["Vehicles", "A vehicle with a ward save shows a Ward column (Daemonic possession gives 5+) (Sophtym)."],
-        ["Sheets", "Chaos Space Marines 1.12, Dark Eldar 1.8 and Imperial Guard 1.16: five small text changes (the Mandrakes' Fade away is Deep Strike, the Chain guard cannot be taken by Flyers)."],
+        ["Sheets", "Every codex, the supplements, Core Rules 1.49, the Missions and Planetary Assault were compared with the live sheets: only Eldar 1.14 and Dark Eldar 1.10 changed."],
       ] },
-      { label: "Bugs (GitHub)", rows: [
-        ["#309", "Favoured units: the squad leader needs Armory access, so take the Aspiring Champion, Traitor Sergeant or Mutant Boss first (Chosen have no single leader). The leader's Mark and +1 Attack show in the options, the Print View and the battle view."],
-        ["#308", "Locked Tzeentch Marks give Warded now (Rubric Marines, Changecaster, Pink Horrors...)."],
-        ["#307", "The Dark Eldar Flickerfield gives its 5+ ward save."],
-        ["#306", "Dark Eldar units with a fixed Kabal, Coven or Cult no longer offer the sub-faction picker; \"Swords for hire\" units get the sub-faction they pick as a keyword."],
-        ["#305", "The Iron Warriors Siege Breaker no longer adds +5 Strength by itself; the card lists it as a choice."],
+      { label: "Eldar", rows: [
+        ["Outcast", "New Armory item (5 points): the model gains the Rangers' Pathfinder ambush ability."],
       ] },
-      { label: "Inquisition", rows: [
-        ["Arbites", "Swapping the combat shotgun for the shield and shock maul now lets you choose how many models swap, not only one (barney)."],
+      { label: "Dark Eldar", rows: [
+        ["Night shield", "It protects the bearer's passengers too."],
       ] },
-      { label: "Chaos Space Marines", rows: [
-        ["Helbrute", "A second fist takes a second Heavy flamer, and Furioso adds its +2 Attacks to the statline (Sophtym)."],
-        ["Chaos Sorcerer", "Psychic training lets you pick a power of another discipline, and Cult initiate one Cult Power, on top of the discipline you chose (Sophtym)."],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Entourage", "Under a Chaos Space Marines archetype that reaches the Daemons (All is Dust, Daemonkin...), a Herald takes no HQ slot next to its Greater Daemon now: a Lord of Change and a Changecaster were counted as 2 HQ (Sophtym)."],
-        ["Changecaster", "Interdimensional Knowledge lets a Changecaster pick its two extra powers from the general disciplines (Sophtym)."],
-        ["Blue Horrors", "Nine Blue Horrors no longer count as the squad leader all at once: nobody gets the +1 Attack, the unit has no leader (Sophtym)."],
-        ["Daemonkin", "A Chaos Daemons unit that Daemonkin brings into a Chaos Space Marines army now has its own psychic disciplines: a Changecaster with Interdimensional Knowledge can pick its two extra powers (Sophtym)."],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Whiteshields", "A Platoon Command Squad and the squads linked to it count as one Troops choice for the limit of one other Troops selection per Conscript Infantry Platoon (Sophtym)."],
-      ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Magos and Tech-Priest", "The card and the print show only the focus that was bought (Datasmith, Enginseer...), not all six. The line \"Can select one Doctrina Imperative\" has a Veteran button that opens the picker (DemonGyro)."],
-      ] },
-      { label: "Bugs (Discord)", rows: [
-        ["Allied detachments", "A unit whose rule says it takes no slot (a Hexmark Destroyer with a Lord, Royal Court, Commissar...) now takes none inside an allied detachment too, counted within that detachment (Sophtym). Skirmish still gives none."],
-        ["Allied slots", "A full slot in an allied detachment no longer blocks adding units: the count turns red and the validator flags a real overflow (the Royal Court could not be added after the Lord)."],
-        ["Allies", "Assassins are no longer offered as an allied detachment (DemonGyro)."],
+      { label: "Orks", rows: [
+        ["Warbuggy", "The four crewed guns (Squig launcha, Shokk rifle, Big shoota, Twin-linked big shoota) are named \"with Grot Gunner\" again, so two entries of the same gun at different prices say why they differ."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Werte von Gegenständen und Optionen korrigiert, Core Rules 1.49, kostenlose Veteranenfähigkeiten",
-    intro: "Jeder Gegenstand und jede Option, die einen Wert ändert, wurde gekauft und mit ihrem Text verglichen: ein Dutzend Boni fehlte, ein Dutzend zeitlich begrenzte galt als dauerhaft. Dazu Core Rules 1.49, eine Auswahl für kostenlose Veteranenfähigkeiten und eine Runde GitHub-Fehler.",
+    title: "{v}: Datenblätter Eldar 1.14 und Dark Eldar 1.10, Optionen des Ork-Warbuggys",
+    intro: "Codizes, Supplements und Regeln wurden noch einmal mit den Online-Datenblättern verglichen: ein Eldar-Gegenstand und ein Dark-Eldar-Gegenstand der Rüstkammer haben sich geändert. Die bemannten Waffen des Ork-Warbuggys tragen wieder ihre Namen aus dem Datenblatt.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
-        ["Gegenstände", "Ein Bonus neben einem Satz über Feinde oder eine angeschlossene Einheit ging verloren: Shard of the Monolith, Lord of Death, Banner of the Eagle, Crusade of Wrath, Chalice of Blood, die Banner, Enhanced data-tether und mehr zeigen ihn jetzt. Einmal-pro-Spiel- und bedingte Boni erscheinen nicht mehr als dauerhaft (Moment Shackle, Shield Bearer, Bone Shard, Starmist Raiment, Gyrotemporal vault...)."],
-        ["Optionen", "15 Aufwertungen geben jetzt den Wert, für den sie Punkte kosten: Chaos Spawn (Grasping Pseudopods, Subcutaneous Armor), Hive Gangers, Hybrid Metamorphs, Bulwark strain, Knarloc armor, die Banner der Custodian Guard und der Plague Marines."],
-        ["Fahrzeuge", "Bewegungs-Aufwertungen erscheinen jetzt bei Fahrzeugen (Refined power cores, Red paint, Stompamatic Pistons), und die Druckansicht folgt derselben Regel wie die Karte."],
-        ["Kostenlose Veteranenfähigkeiten", "Battle Tactics (Custodes Shield-Captain), Veterans of the Long War, Combat tactics...: Wähle die kostenlosen Veteranenfähigkeiten auf der Karte des Charakters; sie erscheinen auf der Karte, im Druck und in der Schlachtansicht (Vorschlag von Dave). Die verbündete Einheit, die sie bekommt, wird nicht verfolgt."],
-        ["Core Rules 1.49", "Die Texte der Modell- und Waffenfähigkeiten werden jetzt aus dem Regelwerk gelesen, und ein datiertes Änderungsprotokoll hält jede Änderung fest. Aktualisiert: Bomb, Stealth, Swarm, Vanguard, Ammo, Graviton und mehr. Die Synapse der Tyraniden folgt Tabelle 1.15."],
-        ["Tabellen", "Dark Eldar 1.8: Der Agonizer kostet 4 / 5 Punkte."],
-        ["Optionen pro Modell", "\"Can be equipped with...\"-Optionen einer Einheit, die zwei Modelle haben kann, sind jetzt eine Anzahl: beide Changecaster können einen Staff of change nehmen, beide Helbrutes das Psyker-Upgrade, ebenso Whirlwind, Ravager, Reaper, Wraithlord, Nemesis Dreadknight und andere (Sophtym)."],
-        ["Fahrzeuge", "Ein Fahrzeug mit Ward-Wurf zeigt eine Ward-Spalte (Daemonic possession gibt 5+) (Sophtym)."],
-        ["Datenblätter", "Chaos Space Marines 1.12, Dark Eldar 1.8 und Imperial Guard 1.16: fünf kleine Textänderungen (Fade away der Mandrakes ist Deep Strike, die Chain guard dürfen Flyer nicht nehmen)."],
+        ["Datenblätter", "Jeder Codex, die Supplements, Core Rules 1.49, die Missions und Planetary Assault wurden mit den Online-Datenblättern verglichen: nur Eldar 1.14 und Dark Eldar 1.10 haben sich geändert."],
       ] },
-      { label: "Fehler (GitHub)", rows: [
-        ["#309", "Favored units: Der Trupp-Anführer braucht Zugang zur Armory, also zuerst den Aspiring Champion, Traitor Sergeant oder Mutant Boss nehmen (Chosen haben keinen einzelnen Anführer). Marke und +1 Angriff des Anführers erscheinen in den Optionen, der Druckansicht und der Schlachtansicht."],
-        ["#308", "Feste Tzeentch-Marken geben jetzt Warded (Rubric Marines, Changecaster, Pink Horrors...)."],
-        ["#307", "Das Flickerfield der Dark Eldar gibt seinen 5+-Ward-Save."],
-        ["#306", "Dark-Eldar-Einheiten mit festem Kabal, Coven oder Cult bieten die Unterfraktionsauswahl nicht mehr an; \"Swords for hire\"-Einheiten erhalten die gewählte Unterfraktion als Schlüsselwort."],
-        ["#305", "Der Siege Breaker der Iron Warriors gibt nicht mehr von selbst +5 Stärke; die Karte listet ihn als Wahl."],
+      { label: "Eldar", rows: [
+        ["Outcast", "Neuer Rüstkammer-Gegenstand (5 Punkte): das Modell erhält die Fähigkeit Pathfinder ambush der Rangers."],
       ] },
-      { label: "Inquisition", rows: [
-        ["Arbites", "Beim Tausch der Kampfschrotflinte gegen Schild und Schockhammer wählst du jetzt, wie viele Modelle tauschen, nicht nur eines (barney)."],
+      { label: "Dark Eldar", rows: [
+        ["Night shield", "Er schützt auch die Passagiere des Trägers."],
       ] },
-      { label: "Chaos Space Marines", rows: [
-        ["Helbrute", "Eine zweite Faust nimmt einen zweiten Heavy flamer, und Furioso addiert seine +2 Attacken in der Profilzeile (Sophtym)."],
-        ["Chaos Sorcerer", "Psychic training erlaubt eine Kraft aus einer anderen Disziplin, Cult initiate eine Kultkraft, zusätzlich zur gewählten Disziplin (Sophtym)."],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Entourage", "Unter einem Chaos-Space-Marines-Archetyp, der die Daemons erreicht (All is Dust, Daemonkin...), belegt ein Herald neben seinem Greater Daemon jetzt keinen HQ-Slot: ein Lord of Change und ein Changecaster wurden als 2 HQ gezählt (Sophtym)."],
-        ["Changecaster", "Interdimensional Knowledge lässt einen Changecaster seine zwei zusätzlichen Kräfte aus den allgemeinen Disziplinen wählen (Sophtym)."],
-        ["Blue Horrors", "Neun Blue Horrors zählen nicht mehr alle als Truppführer: niemand bekommt den +1 Angriff, die Einheit hat keinen Anführer (Sophtym)."],
-        ["Daemonkin", "Eine Chaos-Daemons-Einheit, die Daemonkin in eine Chaos-Space-Marines-Armee holt, hat jetzt ihre eigenen psionischen Disziplinen: ein Changecaster mit Interdimensional Knowledge kann seine zwei zusätzlichen Kräfte wählen (Sophtym)."],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Whiteshields", "Ein Platoon Command Squad und die mit ihm verbundenen Trupps zählen als eine Truppen-Auswahl für die Grenze von einer weiteren Truppen-Auswahl pro Conscript Infantry Platoon (Sophtym)."],
-      ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Magos und Tech-Priest", "Die Karte und der Druck zeigen nur den gekauften Fokus (Datasmith, Enginseer...), nicht alle sechs. Die Zeile \"Can select one Doctrina Imperative\" hat einen Veteranen-Knopf, der die Auswahl öffnet (DemonGyro)."],
-      ] },
-      { label: "Fehler (Discord)", rows: [
-        ["Verbündete Abteilungen", "Eine Einheit, deren Regel sagt, dass sie keinen Slot belegt (Hexmark Destroyer mit einem Lord, Royal Court, Commissar...), belegt auch in einer verbündeten Abteilung keinen mehr, gezählt innerhalb dieser Abteilung (Sophtym). Skirmish gibt weiterhin keine."],
-        ["Verbündete Slots", "Ein voller Slot in einer verbündeten Abteilung sperrt das Hinzufügen nicht mehr: die Zahl wird rot, und die Prüfung meldet einen echten Überschuss (der Royal Court ließ sich nach dem Lord nicht hinzufügen)."],
-        ["Verbündete", "Assassins werden nicht mehr als verbündete Abteilung angeboten (DemonGyro)."],
+      { label: "Orks", rows: [
+        ["Warbuggy", "Die vier bemannten Waffen (Squig launcha, Shokk rifle, Big shoota, Twin-linked big shoota) heißen wieder „with Grot Gunner“, damit zwei Einträge derselben Waffe mit verschiedenen Preisen sagen, warum sie sich unterscheiden."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: stats de objetos y opciones corregidos, Core Rules 1.49, habilidades de veterano gratis",
-    intro: "Cada objeto y opción que cambia una característica se compró y se comprobó contra su texto: faltaban una docena de bonus y otra docena de temporales se veían como permanentes. También Core Rules 1.49, un selector de habilidades de veterano gratis y una tanda de bugs de GitHub.",
+    title: "{v}: hojas de Eldar 1.14 y Dark Eldar 1.10, opciones del Warbuggy Ork",
+    intro: "Se volvieron a comparar los códices, suplementos y reglas con las hojas en vivo: cambió un objeto de la Armería de Eldar y uno de Dark Eldar. Las armas con artillero del Warbuggy Ork vuelven a llevar el nombre de la hoja.",
     install: "",
     sections: [
       { label: "General", rows: [
-        ["Objetos", "Un bonus junto a una frase sobre enemigos o una unidad unida se perdía: Shard of the Monolith, Lord of Death, Banner of the Eagle, Crusade of Wrath, Chalice of Blood, los estandartes, Enhanced data-tether y más lo muestran ya. Los bonus de una vez por partida o condicionales ya no salen como permanentes (Moment Shackle, Shield Bearer, Bone Shard, Starmist Raiment, Gyrotemporal vault...)."],
-        ["Opciones", "15 mejoras dan ahora la característica por la que cuestan puntos: Chaos Spawn (Grasping Pseudopods, Subcutaneous Armor), Hive Gangers, Hybrid Metamorphs, Bulwark strain, Knarloc armor, los estandartes de Custodian Guard y Plague Marines."],
-        ["Vehículos", "Las mejoras de Movimiento se ven ya en los vehículos (Refined power cores, Red paint, Stompamatic Pistons), y la vista de impresión sigue la misma regla que la ficha."],
-        ["Habilidades de veterano gratis", "Battle Tactics (Shield-Captain de los Custodes), Veterans of the Long War, Combat tactics...: elige las habilidades de veterano gratis en la ficha del personaje; salen en la ficha, la impresión y la vista de batalla (sugerido por Dave). La unidad aliada que las recibe no se registra."],
-        ["Core Rules 1.49", "Los textos de habilidades de modelo y de arma se leen ahora del reglamento, y un registro con fecha anota cada cambio. Actualizadas: Bomb, Stealth, Swarm, Vanguard, Ammo, Graviton y más. La Synapse de Tyranids sigue la hoja 1.15."],
-        ["Hojas", "Dark Eldar 1.8: el Agonizer cuesta 4 / 5 puntos."],
-        ["Opciones por modelo", "Las opciones \"Can be equipped with...\" de una unidad que puede tener dos modelos son ahora un contador: los dos Changecaster pueden llevar un Staff of change, los dos Helbrute la mejora de psíquico, y lo mismo el Whirlwind, Ravager, Reaper, Wraithlord, Nemesis Dreadknight y otros (Sophtym)."],
-        ["Vehículos", "Un vehículo con salvación de protección muestra una columna Ward (Daemonic possession da 5+) (Sophtym)."],
-        ["Hojas", "Chaos Space Marines 1.12, Dark Eldar 1.8 e Imperial Guard 1.16: cinco textos pequeños (el Fade away de los Mandrakes es Deep Strike, los Flyers no pueden llevar la Chain guard)."],
+        ["Hojas", "Todos los códices, los suplementos, Core Rules 1.49, las Missions y Planetary Assault se compararon con las hojas en vivo: solo cambiaron Eldar 1.14 y Dark Eldar 1.10."],
       ] },
-      { label: "Bugs (GitHub)", rows: [
-        ["#309", "Unidades Favoured: el líder de escuadra necesita acceso a la armería, así que toma antes el Aspiring Champion, el Traitor Sergeant o el Mutant Boss (los Chosen no tienen un líder único). La Marca y el +1 Ataque del líder salen en las opciones, la impresión y la vista de batalla."],
-        ["#308", "Las Marcas de Tzeentch fijas dan ahora Warded (Rubric Marines, Changecaster, Pink Horrors...)."],
-        ["#307", "El Flickerfield de Dark Eldar da su salvación de ward 5+."],
-        ["#306", "Las unidades Dark Eldar con Kabal, Coven o Cult fijos ya no ofrecen el selector de subfacción; las de \"Swords for hire\" reciben la subfacción elegida como palabra clave."],
-        ["#305", "El Siege Breaker de los Iron Warriors ya no suma +5 de Fuerza por sí solo; la ficha lo muestra como una elección."],
+      { label: "Eldar", rows: [
+        ["Outcast", "Objeto nuevo de la Armería (5 puntos): el modelo gana la habilidad Pathfinder ambush de los Rangers."],
       ] },
-      { label: "Inquisition", rows: [
-        ["Arbites", "Al cambiar la escopeta de combate por el escudo y la maza de choque ya eliges cuántos modelos cambian, no solo uno (barney)."],
+      { label: "Dark Eldar", rows: [
+        ["Night shield", "Protege también a los pasajeros del portador."],
       ] },
-      { label: "Chaos Space Marines", rows: [
-        ["Helbrute", "Un segundo puño admite un segundo Heavy flamer, y Furioso suma sus +2 Ataques en la línea de estadísticas (Sophtym)."],
-        ["Chaos Sorcerer", "Psychic training permite un poder de otra disciplina, y Cult initiate un Cult Power, además de la disciplina elegida (Sophtym)."],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Entourage", "Con un arquetipo de Chaos Space Marines que alcanza a los Daemons (All is Dust, Daemonkin...), un Herald ya no ocupa slot de HQ junto a su Greater Daemon: un Lord of Change y un Changecaster se contaban como 2 HQ (Sophtym)."],
-        ["Changecaster", "Interdimensional Knowledge permite al Changecaster elegir sus dos poderes extra de las disciplinas generales (Sophtym)."],
-        ["Blue Horrors", "Nueve Blue Horrors ya no cuentan todos como jefe de escuadra: nadie recibe el +1 Ataque, la unidad no tiene jefe (Sophtym)."],
-        ["Daemonkin", "Una unidad de Chaos Daemons que Daemonkin mete en un ejército de Chaos Space Marines usa ahora sus propias disciplinas psíquicas: un Changecaster con Interdimensional Knowledge puede elegir sus dos poderes extra (Sophtym)."],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Whiteshields", "Un Platoon Command Squad y las escuadras enlazadas a él cuentan como una sola elección de Tropas para el límite de una otra selección de Tropas por Conscript Infantry Platoon (Sophtym)."],
-      ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Magos y Tech-Priest", "La ficha y la impresión muestran solo el foco comprado (Datasmith, Enginseer...), no los seis. La línea \"Can select one Doctrina Imperative\" tiene un botón Veterano que abre el selector (DemonGyro)."],
-      ] },
-      { label: "Bugs (Discord)", rows: [
-        ["Destacamentos aliados", "Una unidad cuya regla dice que no ocupa slot (un Hexmark Destroyer con un Lord, Royal Court, Commissar...) tampoco lo ocupa ya dentro de un destacamento aliado, contando dentro de ese destacamento (Sophtym). Skirmish sigue sin dar ninguno."],
-        ["Slots aliados", "Un slot lleno en un destacamento aliado ya no impide añadir unidades: el contador se pone rojo y el validador avisa de un desbordamiento real (el Royal Court no se podía añadir tras el Lord)."],
-        ["Aliados", "Los Assassins ya no se ofrecen como destacamento aliado (DemonGyro)."],
+      { label: "Orks", rows: [
+        ["Warbuggy", "Las cuatro armas con artillero (Squig launcha, Shokk rifle, Big shoota, Twin-linked big shoota) vuelven a llamarse \"with Grot Gunner\", así que dos entradas del mismo arma con precios distintos dicen por qué se diferencian."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: исправлены характеристики предметов и опций, Core Rules 1.49, бесплатные способности ветерана",
-    intro: "Каждый предмет и опция, меняющие характеристику, были куплены и сверены с текстом: десяток бонусов отсутствовал, а десяток временных показывался как постоянный. Также Core Rules 1.49, выбор бесплатных способностей ветерана и серия ошибок с GitHub.",
+    title: "{v}: таблицы Eldar 1.14 и Dark Eldar 1.10, опции Ork Warbuggy",
+    intro: "Кодексы, дополнения и правила ещё раз сверены с актуальными таблицами: изменились один предмет арсенала Eldar и один Dark Eldar. Орудия с Grot Gunner у Ork Warbuggy снова носят названия из таблицы.",
     install: "",
     sections: [
       { label: "Общее", rows: [
-        ["Предметы", "Бонус рядом с предложением о врагах или присоединённом отряде терялся: Shard of the Monolith, Lord of Death, Banner of the Eagle, Crusade of Wrath, Chalice of Blood, знамёна, Enhanced data-tether и другие теперь его показывают. Бонусы «раз за игру» и условные больше не выглядят постоянными (Moment Shackle, Shield Bearer, Bone Shard, Starmist Raiment, Gyrotemporal vault...)."],
-        ["Опции", "15 улучшений теперь дают характеристику, за которую берутся очки: Chaos Spawn (Grasping Pseudopods, Subcutaneous Armor), Hive Gangers, Hybrid Metamorphs, Bulwark strain, Knarloc armor, знамёна Custodian Guard и Plague Marines."],
-        ["Техника", "Улучшения Движения теперь видны у техники (Refined power cores, Red paint, Stompamatic Pistons), а печатная версия следует тому же правилу, что и карточка."],
-        ["Бесплатные способности ветерана", "Battle Tactics (Shield-Captain Кустодов), Veterans of the Long War, Combat tactics...: выбирайте бесплатные способности ветерана на карточке персонажа; они видны на карточке, в печати и в боевом режиме (предложил Dave). Дружественный отряд, который их получает, не отслеживается."],
-        ["Core Rules 1.49", "Тексты способностей моделей и оружия теперь читаются из свода правил, а датированный журнал записывает каждое изменение. Обновлены: Bomb, Stealth, Swarm, Vanguard, Ammo, Graviton и другие. Synapse тиранидов следует таблице 1.15."],
-        ["Таблицы", "Dark Eldar 1.8: Agonizer стоит 4 / 5 очков."],
-        ["Опции на модель", "Опции «Can be equipped with...» у отряда, который может состоять из двух моделей, теперь считаются количеством: оба Changecaster могут взять Staff of change, оба Helbrute — улучшение до псайкера, то же для Whirlwind, Ravager, Reaper, Wraithlord, Nemesis Dreadknight и других (Sophtym)."],
-        ["Техника", "У техники с защитным броском появился столбец Ward (Daemonic possession даёт 5+) (Sophtym)."],
-        ["Таблицы", "Chaos Space Marines 1.12, Dark Eldar 1.8 и Imperial Guard 1.16: пять небольших правок текста (Fade away у Mandrakes — Deep Strike, Chain guard нельзя брать Flyer)."],
+        ["Таблицы", "Все кодексы, дополнения, Core Rules 1.49, Missions и Planetary Assault сверены с актуальными таблицами: изменились только Eldar 1.14 и Dark Eldar 1.10."],
       ] },
-      { label: "Ошибки (GitHub)", rows: [
-        ["#309", "Favoured-отряды: лидеру отряда нужен доступ к Арсеналу, поэтому сначала возьмите Aspiring Champion, Traitor Sergeant или Mutant Boss (у Chosen нет единственного лидера). Метка и +1 к Атакам лидера видны в опциях, в печати и в боевом режиме."],
-        ["#308", "Фиксированные метки Tzeentch теперь дают Warded (Rubric Marines, Changecaster, Pink Horrors...)."],
-        ["#307", "Flickerfield Dark Eldar даёт защиту 5+ ward."],
-        ["#306", "Отряды Dark Eldar с фиксированным Kabal, Coven или Cult больше не предлагают выбор подфракции; отряды «Swords for hire» получают выбранную подфракцию как ключевое слово."],
-        ["#305", "Siege Breaker Iron Warriors больше не добавляет +5 к Силе сам по себе; карточка показывает его как выбор."],
+      { label: "Eldar", rows: [
+        ["Outcast", "Новый предмет арсенала (5 очков): модель получает способность Pathfinder ambush Рейнджеров."],
       ] },
-      { label: "Inquisition", rows: [
-        ["Arbites", "При замене боевого дробовика на щит и шоковую дубинку теперь можно выбрать, сколько моделей меняют оружие, а не только одну (barney)."],
+      { label: "Dark Eldar", rows: [
+        ["Night shield", "Теперь защищает и пассажиров носителя."],
       ] },
-      { label: "Chaos Space Marines", rows: [
-        ["Helbrute", "Второй кулак позволяет взять второй Heavy flamer, а Furioso добавляет свои +2 Атаки в строку характеристик (Sophtym)."],
-        ["Chaos Sorcerer", "Psychic training даёт силу из другой дисциплины, а Cult initiate — одну Cult Power, сверх выбранной дисциплины (Sophtym)."],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Entourage", "При архетипе Chaos Space Marines, открывающем доступ к Daemons (All is Dust, Daemonkin...), Herald теперь не занимает слот HQ рядом со своим Greater Daemon: Lord of Change и Changecaster считались за 2 HQ (Sophtym)."],
-        ["Changecaster", "Interdimensional Knowledge позволяет Changecaster выбрать две дополнительные силы из общих дисциплин (Sophtym)."],
-        ["Blue Horrors", "Девять Blue Horrors больше не считаются все лидером отряда: никто не получает +1 Атаку, у отряда нет лидера (Sophtym)."],
-        ["Daemonkin", "Отряд Chaos Daemons, которого Daemonkin добавляет в армию Chaos Space Marines, теперь использует собственные псайкерские дисциплины: Changecaster с Interdimensional Knowledge может выбрать две дополнительные силы (Sophtym)."],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Whiteshields", "Platoon Command Squad и привязанные к нему отряды считаются одним выбором Troops для ограничения «один другой выбор Troops на Conscript Infantry Platoon» (Sophtym)."],
-      ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Magos и Tech-Priest", "Карточка и печать показывают только купленный фокус (Datasmith, Enginseer...), а не все шесть. У строки \"Can select one Doctrina Imperative\" есть кнопка «Ветеран», открывающая выбор (DemonGyro)."],
-      ] },
-      { label: "Ошибки (Discord)", rows: [
-        ["Союзные контингенты", "Отряд, чьё правило гласит, что он не занимает слот (Hexmark Destroyer при Lord, Royal Court, Commissar...), теперь не занимает его и в союзном контингенте; считается внутри этого контингента (Sophtym). В Skirmish такого по-прежнему нет."],
-        ["Союзные слоты", "Заполненный слот в союзном контингенте больше не мешает добавлять отряды: счётчик краснеет, а проверка отмечает реальное превышение (Royal Court нельзя было добавить после Lord)."],
-        ["Союзники", "Assassins больше не предлагаются как союзный контингент (DemonGyro)."],
+      { label: "Orks", rows: [
+        ["Warbuggy", "Четыре орудия с Grot Gunner (Squig launcha, Shokk rifle, Big shoota, Twin-linked big shoota) снова называются «with Grot Gunner», чтобы две записи одного орудия с разной ценой объясняли, чем они отличаются."],
       ] },
     ],
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}：アイテムとオプションの能力値を修正、Core Rules 1.49、無料のベテラン能力",
-    intro: "能力値を変えるすべてのアイテムとオプションを実際に購入して文面と照合しました。十数件のボーナスが抜けており、同じくらいの一時的なボーナスが恒久的に表示されていました。Core Rules 1.49、無料のベテラン能力の選択欄、GitHubの不具合修正もあります。",
+    title: "{v}: Eldar 1.14とDark Eldar 1.10のシート、Ork Warbuggyのオプション",
+    intro: "コデックス、サプリメント、ルールを最新のシートと再び照合しました。EldarとDark Eldarのアーモリーのアイテムが1つずつ変わっています。Ork Warbuggyの砲手付き武器は、シートどおりの名前に戻りました。",
     install: "",
     sections: [
       { label: "全般", rows: [
-        ["アイテム", "敵や随伴ユニットに関する文の隣にあるボーナスが失われていました。Shard of the Monolith、Lord of Death、Banner of the Eagle、Crusade of Wrath、Chalice of Blood、各種バナー、Enhanced data-tetherなどで表示されます。1ゲームに1回や条件付きのボーナスは恒久的には表示されません（Moment Shackle、Shield Bearer、Bone Shard、Starmist Raiment、Gyrotemporal vaultなど）。"],
-        ["オプション", "15件のアップグレードが、ポイントを払った能力値を実際に与えます。Chaos Spawn（Grasping Pseudopods、Subcutaneous Armor）、Hive Gangers、Hybrid Metamorphs、Bulwark strain、Knarloc armor、Custodian GuardとPlague Marinesのバナー。"],
-        ["車両", "移動力のアップグレードが車両にも表示されます（Refined power cores、Red paint、Stompamatic Pistons）。印刷表示もカードと同じ規則になりました。"],
-        ["無料のベテラン能力", "Battle Tactics（カストーデスのShield-Captain）、Veterans of the Long War、Combat tacticsなど：キャラクターのカードで無料のベテラン能力を選べます。カード、印刷、戦闘表示に出ます（Daveの提案）。それを受ける味方ユニットは記録されません。"],
-        ["Core Rules 1.49", "モデル能力と武器能力の文面をルールブックから読み込み、変更のたびに日付付きの記録を残します。更新：Bomb、Stealth、Swarm、Vanguard、Ammo、Graviton など。タイラニッドのSynapseはシート1.15に従います。"],
-        ["シート", "Dark Eldar 1.8：Agonizerは4 / 5ポイント。"],
-        ["モデルごとのオプション", "2モデルまで持てるユニットの「Can be equipped with...」オプションは個数指定になりました。2体のChangecasterがそれぞれStaff of changeを、2体のHelbruteがそれぞれサイカー化を取れます。Whirlwind、Ravager、Reaper、Wraithlord、Nemesis Dreadknightなども同じです (Sophtym)。"],
-        ["車両", "ウォードセーブを持つ車両にWard列が表示されます（Daemonic possessionは5+） (Sophtym)。"],
-        ["シート", "Chaos Space Marines 1.12、Dark Eldar 1.8、Imperial Guard 1.16：小さな文面変更が5件（MandrakesのFade awayはDeep Strike、Chain guardはFlyerが持てません）。"],
+        ["シート", "すべてのコデックス、サプリメント、Core Rules 1.49、Missions、Planetary Assaultを最新のシートと照合しました。変更があったのはEldar 1.14とDark Eldar 1.10だけです。"],
       ] },
-      { label: "不具合（GitHub）", rows: [
-        ["#309", "Favoredユニット：分隊長はアーモリーへのアクセスが必要です。先にAspiring Champion、Traitor Sergeant、Mutant Bossを選んでください（Chosenには単独の分隊長がいません）。分隊長のマークと+1攻撃が、オプション、印刷、戦闘表示に出ます。"],
-        ["#308", "固定のTzeentchマークがWardedを与えるようになりました（Rubric Marines、Changecaster、Pink Horrorsなど）。"],
-        ["#307", "Dark EldarのFlickerfieldが5+のウォードセーブを与えます。"],
-        ["#306", "KabalやCoven、Cultが固定のDark Eldarユニットは、サブ派閥の選択欄を出さなくなりました。「Swords for hire」ユニットは選んだサブ派閥をキーワードとして得ます。"],
-        ["#305", "Iron WarriorsのSiege Breakerは自動で強さ+5を与えなくなり、カードでは選択として表示されます。"],
+      { label: "Eldar", rows: [
+        ["Outcast", "アーモリーに新アイテム（5ポイント）：モデルがRangersのPathfinder ambush能力を得ます。"],
       ] },
-      { label: "Inquisition", rows: [
-        ["Arbites", "戦闘用ショットガンをシールドとショックメイスに交換するとき、1体だけでなく何体交換するか選べるようになりました (barney)。"],
+      { label: "Dark Eldar", rows: [
+        ["Night shield", "搭乗者も保護します。"],
       ] },
-      { label: "Chaos Space Marines", rows: [
-        ["Helbrute", "2本目の拳に2つ目のHeavy flamerが付けられ、Furiosoの+2攻撃がステータス行に反映されます (Sophtym)。"],
-        ["Chaos Sorcerer", "Psychic trainingで別のディシプリンの能力を1つ、Cult initiateでCult Powerを1つ、選んだディシプリンに加えて取れます (Sophtym)。"],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Entourage", "Daemonsを使えるChaos Space Marinesのアーキタイプ（All is Dust、Daemonkinなど）で、HeraldがGreater Daemonの隣でHQスロットを使わなくなりました。Lord of ChangeとChangecasterが2 HQと数えられていました (Sophtym)。"],
-        ["Changecaster", "Interdimensional Knowledgeで、Changecasterが一般ディシプリンから追加の2つの能力を選べるようになりました (Sophtym)。"],
-        ["Blue Horrors", "9体のBlue Horrorsが全員スクワッドリーダー扱いになることはなくなりました。このユニットにリーダーはおらず、+1攻撃は誰にも付きません (Sophtym)。"],
-        ["Daemonkin", "Daemonkinが Chaos Space Marines の軍に加える Chaos Daemons のユニットは、専用のサイキック・ディシプリンを使うようになりました。Interdimensional Knowledge を持つ Changecaster は追加の2つの能力を選べます (Sophtym)。"],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Whiteshields", "Platoon Command Squad とそれに連結したスクワッドは、Conscript Infantry Platoon ごとに他のTroops選択1つまでという制限で、1つのTroops選択として数えます (Sophtym)。"],
-      ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["MagosとTech-Priest", "カードと印刷には、購入したフォーカス（Datasmith、Enginseerなど）だけが表示され、6つ全部は出なくなりました。「Can select one Doctrina Imperative」の行に、選択画面を開くベテランボタンが付きました (DemonGyro)。"],
-      ] },
-      { label: "不具合（Discord）", rows: [
-        ["同盟分遣隊", "「スロットを使わない」というルールを持つユニット（Lordと一緒のHexmark Destroyer、Royal Court、Commissarなど）は、同盟分遣隊の中でもスロットを使わなくなりました。その分遣隊の中で数えます (Sophtym)。Skirmishでは引き続き適用されません。"],
-        ["同盟スロット", "同盟分遣隊のスロットがいっぱいでも、ユニットを追加できるようになりました。数が赤くなり、本当の超過は検証が知らせます（Lordの後にRoyal Courtを追加できませんでした）。"],
-        ["同盟", "Assassinsは同盟分遣隊として選べなくなりました (DemonGyro)。"],
+      { label: "Orks", rows: [
+        ["Warbuggy", "砲手付きの4つの武器（Squig launcha、Shokk rifle、Big shoota、Twin-linked big shoota）が再び「with Grot Gunner」という名前になり、同じ武器で価格が違う2つの項目の違いが分かります。"],
       ] },
     ],
     contrib: "👁️ 間違いを見つけましたか？アプリ内の不具合報告フォームをご利用ください — 部隊、交戦規模、アーキタイプ、画像を添えられます。",
