@@ -48,7 +48,12 @@ export function PsychicModal({ item, unit, onClose }: Props) {
   // pacts and its OWN archetype/legacy — this used to always read the PRIMARY's, so e.g. an
   // Eldar Allied Detachment's psyker would be shown Chaos Space Marines' psychic disciplines.
   const isAllied = !!item.factionSource && isAlliedEntry(item, store.alliedFaction);
-  const data = isAllied ? alliedData : primaryData;
+  // A unit an archetype brought in from another codex (Daemonkin's Chaos Daemons) reads THAT codex's disciplines, not the primary's: a Changecaster
+  // in a CSM army was shown Chaos Space Marines' disciplines and none of the Daemon restrictions applied (GH#321, Sophtym).
+  // The supplements that ride on their host's armoury (Horus Heresy) keep the host's data, as before.
+  const injectedFrom = !isAllied && item.factionSource ? store.supplementData[item.factionSource] : undefined;
+  const injectedData = injectedFrom && !injectedFrom.inherits_parent_armory ? injectedFrom : undefined;
+  const data = isAllied ? alliedData : (injectedData ?? primaryData);
   const archetype = isAllied ? (store.alliedArchetype ?? '') : primaryArchetype;
   const legacy = isAllied ? (store.alliedLegacy ?? '') : primaryLegacy;
   const legacy2 = isAllied ? '' : primaryLegacy2; // ally has only one Legacy slot, no legacy2

@@ -1836,8 +1836,10 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
       for (const item of state.army) {
         if (item.factionSource) continue;
         if (getEffectiveSlotFor(item, rule) !== 'Troops') continue;
-        if (item.unitName === anchorUnit) anchorCount++;
-        else otherCount++;
+        if (item.unitName === anchorUnit) { anchorCount++; continue; }
+        // A squad linked to a Platoon Command Squad shares the platoon's single Troops choice (#322).
+        if (!countsTowardOwnSlot(item, state.army)) continue;
+        otherCount++;
       }
       const allowed = anchorCount * perAnchor;
       if (otherCount > allowed) {
