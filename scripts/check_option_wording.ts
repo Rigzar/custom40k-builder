@@ -10,13 +10,19 @@
  *   npx tsx scripts/check_option_wording.ts
  */
 import { FACTION_LOADERS } from '../src/data/loaders';
+import { readModelRatio } from '../src/data/modelRatios';
 type Any = any;
 
 /** Known and OPEN: the sheet's sentence and the stored group disagree and the decision is not ours. Each needs the author. */
 const OPEN: Record<string, string> = {
   'knight_households/Lancebreakers#0': 'script-owned (Unwise): "Must pick one weapon from this list" on a team of 1-4 is `one`; the Field Ordnance Battery wording is `every`',
   'knight_households/Siegebreakers#0': 'script-owned (Unwise): same, a team of 1-2',
-  'chaos_space_marines/Accursed Cultists#1': 'Per 5 Accursed Cultist models you may set up 1 Torment: the Torment is a model row 1-3 on the sheet, the ratio is enforced nowhere',
+};
+
+/** `one` is right on a squadron when the sentence itself counts: "May swap ONE Reaper chain-cleaver", "May swap THE OTHER". */
+const EXPLICIT_ONE: Record<string, string> = {
+  'knight_households/Armiger#0': 'the sentence says one Reaper chain-cleaver',
+  'knight_households/Armiger#1': 'the sentence says the other Reaper chain-cleaver',
 };
 
 const W: Record<string, number> = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
@@ -25,7 +31,7 @@ const n = (s: string) => (/^\d+$/.test(s) ? Number(s) : W[s.toLowerCase()]);
 
 (async () => {
   const bad: string[] = [];
-  let ratio = 0, allSwap = 0, mustPick = 0;
+  let ratio = 0, allSwap = 0, mustPick = 0, squad = 0;
   for (const [fk, load] of Object.entries<Any>(FACTION_LOADERS as Any)) {
     let d: Any; try { d = await load(); } catch { continue; }
     for (const [un, u] of Object.entries<Any>(d.units ?? {})) {
@@ -34,6 +40,8 @@ const n = (s: string) => (/^\d+$/.test(s) ? Number(s) : W[s.toLowerCase()]);
         const h = String(g.header ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
         const c = g.constraint ?? {};
         if (OPEN[key]) return;
+        // "Per 5 Accursed Cultist models you may set up 1 Torment" caps a MODEL ROW (src/data/modelRatios.ts, scripts/check_model_ratios.ts), not an option pick.
+        if (readModelRatio(g.header ?? '')) return;
         // 1. a ratio sentence is a per_n constraint
         const m = h.match(new RegExp(`^(?:for (?:every|each)|per) ${NUM} (?:other )?[a-z' -]*?models?(?: in the unit)?,? (?:up to )?${NUM}\\b`));
         if (m && !/\bmay form\b/.test(h)) {
@@ -46,6 +54,14 @@ const n = (s: string) => (/^\d+$/.test(s) ? Number(s) : W[s.toLowerCase()]);
         if (/^must pick (?:one|a) weapon from this list/.test(h) && g.choices?.length) {
           const models = (u.models ?? []).reduce((s: number, m: Any) => s + (m.max > 0 ? m.max : 0), 0);
           if (models >= 2) { mustPick++; if (c.type !== 'every') bad.push(`${key}: "${g.header}" on a unit of up to ${models} models is stored ${JSON.stringify(c)}, expected every`); }
+        }
+        // 1c. A squadron of one model type (1-2 Onagers, "Every model is equipped with ...") whose sheet says "May swap the X" / "Can replace the X" /
+        //     "May take a secondary weapon": each vehicle may, so the player picks how many (Rigzar, 2026-11-29: "it is a selector with a quantity").
+        //     The Hellhounds, Griffon, Hydra and Manticore were already `every`; the Onager, Archaeopter, Looted Valkyrie and Destroyer were `one`.
+        if (/^(?:may|can) (?:swap|replace|exchange|be equipped|take|have)\b/.test(h) && g.choices?.length && c.type === 'one' && !g.per_model && !g.applies_to_model && !g.variant_link) {
+          const fielded = (u.models ?? []).filter((x: Any) => x.max > 0);
+          const total = fielded.reduce((s: number, x: Any) => s + x.max, 0);
+          if (fielded.length === 1 && total >= 2) { squad++; if (!EXPLICIT_ONE[key]) bad.push(`${key}: "${g.header}" on a squadron of up to ${total} is stored one, expected every (each vehicle may)`); }
         }
         // 2. "All X may swap" is every, or one for "all remaining"
         if (/^(?:all|the (?:whole|entire) (?:unit|squad))\b/.test(h) && /\b(?:swap|replace)\b/.test(h) && (g.replaces?.length ?? 0) > 0 && g.choices?.length && !/mark of chaos/.test(h)) {
@@ -75,7 +91,7 @@ const n = (s: string) => (/^\d+$/.test(s) ? Number(s) : W[s.toLowerCase()]);
       });
     }
   }
-  console.log(`${ratio} ratio headers, ${allSwap} "all may swap" headers, ${mustPick} multi-model "must pick" headers and ${hh} Horus Heresy generator headers checked, ${Object.keys(OPEN).length} known open`);
+  console.log(`${ratio} ratio headers, ${allSwap} "all may swap" headers, ${mustPick} multi-model "must pick" headers, ${squad} squadron groups still stored as one (all explicit) and ${hh} Horus Heresy generator headers checked, ${Object.keys(OPEN).length} known open`);
   if (ratio < 10 || allSwap < 25) bad.push(`too few headers found (${ratio}/${allSwap}): the check did not look at the data it should`);
   if (bad.length) { console.log(bad.join('\n')); console.log(`FAIL (${bad.length})`); process.exit(1); }
   console.log('OK  every ratio and every "all may swap" sentence matches its constraint');

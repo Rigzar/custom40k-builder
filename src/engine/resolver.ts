@@ -3,7 +3,7 @@ import { effectiveKeywords, entryHasKeyword } from './keywords';
 import type { Unit, Model, Weapon, ArmoryItem, FactionData, OptionCondition, OptionEffect, DroneType } from '../types/data';
 import type { RosterEntry, ArmyState, Mark, ArmorySelection } from '../types/army';
 import type { EquipMods } from './equipMods';
-import { computeUnitPoints, getActiveVariant, getPromotedModel, effectiveArchetypeFor, effectiveLegacyFor, factionForEntry } from './points';
+import { computeUnitPoints, getActiveVariant, getPromotedModel, effectiveArchetypeFor, effectiveLegacyFor, factionForEntry, vetPoolIsDoctrina } from './points';
 import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade } from './deploymentUpgrades';
 import { getArchetypeRule, getEffectiveSlot, promotionFragment } from './archetypes';
 import { hhMarkFor } from './codex_horus_heresy/archetypes';
@@ -956,7 +956,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // Locked-mark units (e.g. Plague Marines) use veteran_max:1 in their data instead.
   // Horus Heresy: the mark of the Legion counts as a veteran ability too (the Index: "Counts as a veteran ability"); a special unit's own locked mark does not take the slot.
   const hhMarkUsesVet = data.faction.startsWith('Horus Heresy:') && !item.factionSource && !unit.requires_legacy && !!hhMarkFor(effectiveLegacyFor(item, state), data.faction, unit);
-  const markUsesVetSlot = (hasMarkGroup && !unit.locked_mark && !!effectiveMark && effectiveMark !== 'Undivided') || hhMarkUsesVet;
+  const markUsesVetSlot = ((hasMarkGroup && !unit.locked_mark && !!effectiveMark && effectiveMark !== 'Undivided') || hhMarkUsesVet) && !vetPoolIsDoctrina(unit);
   // AdMech "Veteran Maniple": "Any unit with the option to purchase a Doctrina Imperitive may
   // purchase a second one" — only for units with an explicit veteran_max (the Doctrina-eligible
   // roster), not units defaulting to the generic fallback of 2.

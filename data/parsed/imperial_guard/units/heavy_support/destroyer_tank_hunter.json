@@ -64,7 +64,7 @@
         {
             "header": "May take a secondary weapon",
             "constraint": {
-                "type": "one"
+                "type": "every"
             },
             "choices": [
                 {

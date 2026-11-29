@@ -190,6 +190,17 @@ export function groupConstraint(group: OptionGroup, item: RosterEntry, unit: Uni
 }
 
 /**
+ * An Adeptus Mechanicus unit's one "veteran" pick is its Doctrina Imperative ("Can select one Doctrina Imperative."): the Armory files
+ * the four Imperatives under the veteran category, so the unit's veteran allowance IS its Doctrina. No sheet, and not the Core Rules, says
+ * a Doctrina counts as a veteran ability (the only place the two words meet is the NAME of the Veteran Maniple trait), while the Chaos
+ * Index says each god's Mark does. So the Mark does not take the Doctrina's place: a Magos or Tech-Priest of the Dark Mechanicum may carry
+ * a Mark and a Doctrina (Rigzar, 2026-11-29; DemonGyro, Discord 2026-11-27). Read from the unit's own sentence, like the other text rules.
+ */
+export function vetPoolIsDoctrina(unit: Pick<Unit, 'option_groups'>): boolean {
+  return (unit.option_groups ?? []).some(g => /\bDoctrina Imperative\b/i.test(g.header ?? ''));
+}
+
+/**
  * "Can be equipped with a Staff of change" on a unit of up to two Changecasters, "Can be equipped with a Flickerfield" on a pair of Ravagers:
  * the author's ruling (Rigzar, 2026-11-28) is that when the unit may have two models, BOTH may take it, so the tick-box is a count up to
  * the unit size. Only the "Can/May be equipped..." wording of a unit with ONE fielded model type; "One model may...", "The Exarch can be

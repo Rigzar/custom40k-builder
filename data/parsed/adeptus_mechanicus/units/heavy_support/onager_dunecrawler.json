@@ -109,7 +109,7 @@
         {
             "header": "May swap the Twin heavy phosphor blaster",
             "constraint": {
-                "type": "one"
+                "type": "every"
             },
             "choices": [
                 {

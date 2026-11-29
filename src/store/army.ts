@@ -802,6 +802,14 @@ export const useArmyStore = create<ArmyStore>()(
         army: s.army.map((e: RosterEntry) => {
           if (e.id !== id || !e.modelSizes) return e;
           const newModelSizes = { ...e.modelSizes, [modelName]: newCount };
+          // A model capped by how many of another the unit holds ("1 Torment per 5 Accursed Cultists"): lowering the other count
+          // takes the surplus with it, so the list never carries a count the stepper would refuse.
+          const unit = s.data ? resolveUnit(e, s.data) : undefined;
+          for (const m of unit?.models ?? []) {
+            if (m.ratio_of !== modelName || !m.ratio_per_n) continue;
+            const cap = Math.floor(newCount / m.ratio_per_n);
+            if ((newModelSizes[m.name] ?? 0) > cap) newModelSizes[m.name] = Math.max(0, cap);
+          }
           const newTotal = Object.values(newModelSizes).reduce((acc, n) => acc + n, 0);
           return { ...e, modelSizes: newModelSizes, size: newTotal };
         }),

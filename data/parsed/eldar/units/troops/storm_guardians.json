@@ -107,7 +107,7 @@
     ],
     "option_groups": [
         {
-            "header": "The unit may contain 1 Serpent shield platform for every 5 Storm Guardians.",
+            "header": "The unit may contain 1 Serpent scale platform for every 5 Storm Guardians.",
             "constraint": {
                 "type": "one"
             },
