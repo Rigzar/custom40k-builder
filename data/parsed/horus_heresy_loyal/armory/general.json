@@ -416,6 +416,18 @@
       "p_char": null
     },
     {
+      "name": "Heavy chainaxe",
+      "term_compat": false,
+      "range": "-",
+      "type": "Melee",
+      "s": "+3",
+      "ap": "-3",
+      "d": "2",
+      "abilities": "AT(1), Deadly(5+), Slow(-1), Unwieldy",
+      "p_unit": 9,
+      "p_char": 9
+    },
+    {
       "name": "Heavy chainsword",
       "term_compat": true,
       "range": "-",
@@ -461,7 +473,7 @@
       "name": "Melta bombs",
       "term_compat": true,
       "range": "3\"",
-      "type": "Grenade",
+      "type": "Grenade 1",
       "s": "8",
       "ap": "-5",
       "d": "2",
@@ -510,6 +522,21 @@
       "abilities": "Extra Attack(2), Shred, Unwieldy",
       "p_unit": 7,
       "p_char": null,
+      "armour_compat": [
+        "Terminator"
+      ]
+    },
+    {
+      "name": "Phosphex Bombs",
+      "term_compat": true,
+      "range": "6\"",
+      "type": "Grenade 1",
+      "s": "5",
+      "ap": "-4",
+      "d": "2",
+      "abilities": "Blast(4), Poison(2+), Rad, Suppression(3), Ammo(1)",
+      "p_unit": null,
+      "p_char": 20,
       "armour_compat": [
         "Terminator"
       ]
@@ -669,14 +696,14 @@
       ]
     },
     {
-      "name": "Volkite pistol",
+      "name": "Legion volkite serpenta",
       "term_compat": false,
-      "range": "12\"",
+      "range": "10\"",
       "type": "Pistol 2",
       "s": "5",
       "ap": "-1",
       "d": "1",
-      "abilities": "Deadly(5+)",
+      "abilities": "Soul burn(6+)",
       "p_unit": 5,
       "p_char": 6
     }

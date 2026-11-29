@@ -1,0 +1,147 @@
+{
+    "name": "Sabre Strike Tank",
+    "models": [
+        {
+            "stats": {
+                "M": "14\"",
+                "WS": "6+",
+                "BS": "3+",
+                "S": "5",
+                "FRONT": "12",
+                "SIDE": "11",
+                "REAR": "10",
+                "I": "4",
+                "A": "1",
+                "HP": "3"
+            },
+            "name": "Sabre Strike Tank",
+            "min": 1,
+            "max": 2,
+            "points": 176
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "Each Sabre Strike Tank is equipped with: Anvillus Snub Autocannon Battery",
+    "weapons": [
+        {
+            "name": "Anvillus Snub Autocannon Battery",
+            "range": "24\"",
+            "type": "Heavy 2",
+            "s": "7",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "AT(1), Rending(5+), Tank hunter"
+        },
+        {
+            "name": "Neutron blaster",
+            "range": "24\"",
+            "type": "Heavy 1",
+            "s": "10",
+            "ap": "-6",
+            "d": "4",
+            "abilities": "AT(2), Tank hunter"
+        },
+        {
+            "name": "Legion volkite saker",
+            "range": "27\"",
+            "type": "Heavy 6",
+            "s": "6",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Soul burn(6+)"
+        },
+        {
+            "name": "Heavy bolter",
+            "range": "36\"",
+            "type": "Rapid Fire 2",
+            "s": "5",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Legion volkite culverin",
+            "range": "48\"",
+            "type": "Heavy 3",
+            "s": "6",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Soul burn(6+)"
+        },
+        {
+            "name": "Multi-melta",
+            "range": "24\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "2",
+            "abilities": "AT(2), Melta"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "May be equipped with",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Heavy bolter",
+                    "points": 18
+                },
+                {
+                    "name": "Legion volkite culverin",
+                    "points": 34
+                },
+                {
+                    "name": "Multi-melta",
+                    "points": 37
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "May swap their Anvillus Snub Autocannon Battery",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Legion volkite saker",
+                    "points": 7
+                },
+                {
+                    "name": "Neutron blaster",
+                    "points": 55
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Anvillus Snub Autocannon Battery"
+            ]
+        }
+    ],
+    "abilities": [
+        "Fast"
+    ],
+    "unit_type": "Vehicle",
+    "keywords": [],
+    "is_vehicle": true,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Fast Attack",
+    "default_size": 1,
+    "min_cost": 176
+}

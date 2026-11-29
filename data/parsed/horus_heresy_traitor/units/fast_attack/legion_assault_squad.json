@@ -241,7 +241,7 @@
     "abilities": [
         "Combat squads, They Shall Know No Fear"
     ],
-    "unit_type": "Infantry, Jump pack",
+    "unit_type": "Jump pack infantry",
     "keywords": [],
     "is_vehicle": false,
     "is_character": false,

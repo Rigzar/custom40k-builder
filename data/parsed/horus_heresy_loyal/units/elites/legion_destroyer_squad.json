@@ -1,0 +1,238 @@
+{
+    "name": "Legion Destroyer Squad",
+    "models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "3+",
+                "BS": "3+",
+                "S": "4",
+                "T": "4",
+                "W": "2",
+                "I": "4",
+                "A": "2",
+                "LD": "7",
+                "SV": "3+"
+            },
+            "name": "Legion Destroyer",
+            "min": 4,
+            "max": 19,
+            "points": 33
+        },
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "3+",
+                "BS": "3+",
+                "S": "4",
+                "T": "4",
+                "W": "2",
+                "I": "4",
+                "A": "2",
+                "LD": "8",
+                "SV": "3+"
+            },
+            "name": "Legion Destroyer Sergeant",
+            "min": 1,
+            "max": 1,
+            "points": 43
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "Every model is equipped with: 2 Bolt pistols; Rad grenades; Frag grenades; Krak grenades.",
+    "weapons": [
+        {
+            "name": "Bolt pistol",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Hand flamer",
+            "range": "6\"",
+            "type": "Pistol 4",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1)"
+        },
+        {
+            "name": "Legion volkite serpenta",
+            "range": "10\"",
+            "type": "Pistol 2",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Soul burn(6+)"
+        },
+        {
+            "name": "Frag grenades",
+            "range": "6\"",
+            "type": "Grenade 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Blast(4)"
+        },
+        {
+            "name": "Krak grenades",
+            "range": "6\"",
+            "type": "Grenade 1",
+            "s": "6",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Rad grenades",
+            "range": "6\"",
+            "type": "Grenade 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Rad"
+        },
+        {
+            "name": "Missile Launcher with Suspensor Web - Rad missile",
+            "range": "24\"",
+            "type": "Assault 1",
+            "s": "4",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Blast(4), Poison(2+), Rad, Suppression(3)"
+        },
+        {
+            "name": "Missile Launcher with Suspensor Web - Psyk-Out missile",
+            "range": "24\"",
+            "type": "Assault 1",
+            "s": "2",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Blast(4), Psi-Shock, Suppression(3)"
+        },
+        {
+            "name": "Toxiferran Flamer",
+            "range": "9\"",
+            "type": "Assault 4",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Auto Hit, Psi-Shock, Poison(3+), Suppression(3)"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "All Legionary models may be equipped with Jump Packs (see Armory) for +9 points per model.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 9,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "per_model": true
+        },
+        {
+            "header": "For each 5 models, one Legionary may swap one of their bolt pistols for",
+            "constraint": {
+                "type": "per_n",
+                "per_n": 5,
+                "count_per_n": 1
+            },
+            "choices": [
+                {
+                    "name": "Toxiferran Flamer",
+                    "points": 7
+                },
+                {
+                    "name": "Missile Launcher with Suspensor Web (with Rad missile ammunition)",
+                    "points": 25,
+                    "effect": {
+                        "grants_weapons": [
+                            "Missile Launcher with Suspensor Web - Rad missile"
+                        ]
+                    }
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Bolt pistol"
+            ]
+        },
+        {
+            "header": "Each model with a Missile Launcher with Suspensor Web may take the following ammunition",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Psyk-Out missile",
+                    "points": 0,
+                    "effect": {
+                        "grants_weapons": [
+                            "Missile Launcher with Suspensor Web - Psyk-Out missile"
+                        ]
+                    }
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "requires_choice": [
+                "Missile Launcher with Suspensor Web (with Rad missile ammunition)"
+            ]
+        },
+        {
+            "header": "All other Legionary models may replace 2 Bolt pistols for 2 Legion volkite serpenta for +5 points per model.",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [],
+            "inline_pts": 5,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "per_model": true,
+            "replaces": [
+                "Bolt pistol"
+            ]
+        },
+        {
+            "header": "All other Legionary models may replace 2 Bolt pistols for 2 Hand Flamer for free.",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [],
+            "inline_pts": 0,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Bolt pistol"
+            ]
+        }
+    ],
+    "abilities": [
+        "They Shall Know No Fear",
+        "Bitter Duty: Characters may not attach to this unit, unless they also have the Bitter Duty special rule."
+    ],
+    "unit_type": "Infantry",
+    "keywords": [],
+    "is_vehicle": false,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": true,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Elites",
+    "default_size": 5,
+    "min_cost": 175
+}
