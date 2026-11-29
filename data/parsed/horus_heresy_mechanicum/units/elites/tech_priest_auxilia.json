@@ -1,0 +1,327 @@
+{
+    "name": "Tech-Priest Auxilia",
+    "models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "4+",
+                "BS": "4+",
+                "S": "3",
+                "T": "3",
+                "W": "1",
+                "I": "3",
+                "A": "1",
+                "LD": "7",
+                "SV": "3+"
+            },
+            "name": "Tech-Priest",
+            "min": 1,
+            "max": 3,
+            "points": 35
+        },
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "5+",
+                "BS": "5+",
+                "S": "3",
+                "T": "3",
+                "W": "1",
+                "I": "3",
+                "A": "1",
+                "LD": "5",
+                "SV": "4+"
+            },
+            "name": "Servo-Automata",
+            "min": 4,
+            "max": 10,
+            "points": 8
+        }
+    ],
+    "variant_models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "3+",
+                "BS": "3+",
+                "S": "3",
+                "T": "4",
+                "W": "1",
+                "I": "3",
+                "A": "1",
+                "LD": "8",
+                "SV": "3+"
+            },
+            "name": "Magos Auxilia",
+            "min": 0,
+            "max": 1,
+            "points": 0
+        }
+    ],
+    "equipped_with": "An Engineseer is equipped with: Omnissiah power axe; Servo arm. Every Servitor is equipped with: -",
+    "weapons": [
+        {
+            "name": "Conversion beamer - Short range",
+            "range": "0\" - 24\"",
+            "type": "Heavy 1",
+            "s": "6",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Conversion beamer - Mid range",
+            "range": "24\" - 48\"",
+            "type": "Heavy 1",
+            "s": "7",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "AT(1), Blast(4)"
+        },
+        {
+            "name": "Conversion beamer - Long range",
+            "range": "48\" - 72\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-3",
+            "d": "3",
+            "abilities": "AT(2), Blast(6)"
+        },
+        {
+            "name": "Flamer",
+            "range": "9\"",
+            "type": "Assault 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1)"
+        },
+        {
+            "name": "Heavy bolter",
+            "range": "36\"",
+            "type": "Rapid Fire 2",
+            "s": "5",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Las-lock",
+            "range": "18\"",
+            "type": "Assault 1",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Multi-melta",
+            "range": "24\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "2",
+            "abilities": "AT(2), Melta"
+        },
+        {
+            "name": "Omnissiah power axe",
+            "range": "-",
+            "type": "Melee",
+            "s": "+2",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "-"
+        },
+        {
+            "name": "Plasma cannon - Standard",
+            "range": "36\"",
+            "type": "Heavy 1",
+            "s": "7",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "AT(1), Blast(4)"
+        },
+        {
+            "name": "Plasma cannon - Overheating",
+            "range": "36\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "AT(2), Blast(4), Overheating"
+        },
+        {
+            "name": "Power fist",
+            "range": "-",
+            "type": "Melee",
+            "s": "x2",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(2), Slow(-2)"
+        },
+        {
+            "name": "Rotor cannon",
+            "range": "30\"",
+            "type": "Assault 4",
+            "s": "5",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Suppression(3)"
+        },
+        {
+            "name": "Servo arm",
+            "range": "-",
+            "type": "Melee",
+            "s": "x2",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(2), Extra Attack(1), Limit(1)"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "One Tech-Priest can be upgraded to an Magos Auxilia for +15 points.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 15,
+            "variant_link": "Magos Auxilia",
+            "is_unique_per_army": false
+        },
+        {
+            "header": "Any Tech-Priest or Magos Auxilia may take a Cortex Controller for +15 points.",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [],
+            "inline_pts": 15,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "Any Servo-Automata may be equipped with",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Las-lock",
+                    "points": 2
+                },
+                {
+                    "name": "Flamer",
+                    "points": 5
+                },
+                {
+                    "name": "Servo-arm",
+                    "points": 5
+                },
+                {
+                    "name": "Rotor cannon",
+                    "points": 5
+                },
+                {
+                    "name": "Heavy bolter",
+                    "points": 9
+                },
+                {
+                    "name": "Multi-melta",
+                    "points": 18
+                },
+                {
+                    "name": "Plasma cannon",
+                    "points": 49
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "Magos Auxilia has access to one of the following Cybertheurgy disciplines",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Artificia Cybernetica",
+                    "points": 0
+                },
+                {
+                    "name": "Artificia Machina",
+                    "points": 0
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "Has access to one of the following Techno-Arcanas",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Enginseer",
+                    "points": 0
+                },
+                {
+                    "name": "Lachrimallus",
+                    "points": 0
+                },
+                {
+                    "name": "Reductor",
+                    "points": 0
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "Magos Auxilia with the Reductor Techno-Arcana may exchange their Servo-arm for",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Conversion beamer",
+                    "points": 25
+                },
+                {
+                    "name": "Graviton Imploder",
+                    "points": 25
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
+    "abilities": [
+        "Cybertheurgist (Magos Auxilia only), Battlesmith(5+)(Tech-Priests only), Battlesmith(4+)(Magos Auxilia only)",
+        "Techno-Arcanas",
+        "Enginseer: Tech Priests and Magos Auxilia in the unit are equipped with a Servo arm. While the unit contains any number of Servo-automata, the unit improves all Battlesmith rolls by +1.",
+        "Lachrimallus: Tech Priests, Magos Auxilia and Servo-automata gain Warded. Tech-thralls within 6\" of this unit also gain Warded.",
+        "Reductor: Tech Priests and Magos Auxilia in the unit are equipped with a Servo arm. All models in this unit gain Tank hunter.",
+        "Servitor: As long as the Engineseer is alive, Servitors get +1 to hit rolls."
+    ],
+    "unit_type": "Infantry",
+    "keywords": [],
+    "is_vehicle": false,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Elites",
+    "default_size": 5,
+    "min_cost": 67
+}

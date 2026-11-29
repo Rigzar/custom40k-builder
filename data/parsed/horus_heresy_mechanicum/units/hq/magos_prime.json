@@ -1,0 +1,402 @@
+{
+    "name": "Magos Prime",
+    "models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "3+",
+                "BS": "2+",
+                "S": "4",
+                "T": "5",
+                "W": "3",
+                "I": "4",
+                "A": "2",
+                "LD": "9",
+                "SV": "3+"
+            },
+            "name": "Magos Prime",
+            "min": 1,
+            "max": 1,
+            "points": 100
+        }
+    ],
+    "variant_models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "3+",
+                "BS": "2+",
+                "S": "5",
+                "T": "5",
+                "W": "4",
+                "I": "4",
+                "A": "2",
+                "LD": "10",
+                "SV": "2+"
+            },
+            "name": "Archmagos Prime",
+            "min": 0,
+            "max": 1,
+            "points": 115
+        }
+    ],
+    "equipped_with": "A Magos is equipped with: Volkite serpenta, Cortex Controller",
+    "weapons": [
+        {
+            "name": "Conversion beamer - Short range",
+            "range": "0\" - 24\"",
+            "type": "Heavy 1",
+            "s": "6",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Conversion beamer - Mid range",
+            "range": "24\" - 48\"",
+            "type": "Heavy 1",
+            "s": "7",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "AT(1), Blast(4)"
+        },
+        {
+            "name": "Conversion beamer - Long range",
+            "range": "48\" - 72\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-3",
+            "d": "3",
+            "abilities": "AT(2), Blast(6)"
+        },
+        {
+            "name": "Eradication ray - Short range",
+            "range": "1\" - 12\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "3",
+            "abilities": "AT(2)"
+        },
+        {
+            "name": "Eradication ray - Mid range",
+            "range": "12\" - 24\"",
+            "type": "Heavy 1",
+            "s": "6",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "Blast(4)"
+        },
+        {
+            "name": "Grav serpenta",
+            "range": "18\"",
+            "type": "Assault 1",
+            "s": "5",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Blast(4), Grav"
+        },
+        {
+            "name": "Graviton gun",
+            "range": "18\"",
+            "type": "Heavy 1",
+            "s": "5",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "Blast(4), Graviton, Sunder(2)"
+        },
+        {
+            "name": "Machinator Array",
+            "range": "",
+            "type": "",
+            "s": "",
+            "ap": "",
+            "d": "",
+            "abilities": "-"
+        },
+        {
+            "name": "- Melee",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Armourbane(1), Shred, Extra Attack(2)"
+        },
+        {
+            "name": "- Flamer",
+            "range": "9\"",
+            "type": "Assault 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1), Combi"
+        },
+        {
+            "name": "- Meltagun",
+            "range": "12\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "1",
+            "abilities": "AT(1), Melta, Combi"
+        },
+        {
+            "name": "Magnarail lance",
+            "range": "36\"",
+            "type": "Heavy 1",
+            "s": "7",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(1), Beam"
+        },
+        {
+            "name": "Meltagun",
+            "range": "12\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "1",
+            "abilities": "AT(1), Melta"
+        },
+        {
+            "name": "Paragon blade",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "Master-crafted, Unwieldy"
+        },
+        {
+            "name": "Photon thruster",
+            "range": "24\"",
+            "type": "Assault 2",
+            "s": "6",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "Armorbane(2), AT(1), Beam, Blind, Overheating"
+        },
+        {
+            "name": "Plasma fusil - Standard",
+            "range": "24\"",
+            "type": "Heavy 2",
+            "s": "7",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "AT(1)"
+        },
+        {
+            "name": "Plasma fusil - Overheating",
+            "range": "24\"",
+            "type": "Heavy 2",
+            "s": "8",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "AT(2), Overheating"
+        },
+        {
+            "name": "Rad cleanser",
+            "range": "9\"",
+            "type": "Assault 4",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Auto Hit, Rad, Sunder(1)"
+        },
+        {
+            "name": "Rotor cannon",
+            "range": "30\"",
+            "type": "Assault 4",
+            "s": "3",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Suppression(3)"
+        },
+        {
+            "name": "Servo-arc claw",
+            "range": "-",
+            "type": "Melee",
+            "s": "x2",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(2), Extra attack(1), Haywire, Limit(1)"
+        },
+        {
+            "name": "Transonic cannon",
+            "range": "12\"",
+            "type": "Assault 4",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Auto Hit, Piercing(5+), Sunder(1), Suppression(3)"
+        },
+        {
+            "name": "Volkite serpenta",
+            "range": "10\"",
+            "type": "Pistol 1",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Soul burn(6+)"
+        },
+        {
+            "name": "Volkite blaster",
+            "range": "24\"",
+            "type": "Heavy 3",
+            "s": "6",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Soul burn(6+)"
+        },
+        {
+            "name": "Ordinator Bombardment",
+            "range": "Unlimited",
+            "type": "Heavy D3",
+            "s": "8",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "Ammo(1), AT(2), Blast(6), Suppression(6), Tank Hunter"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "One Magos Prime per army can be upgraded to an Archmagos Reductor for +15 points.",
+            "constraint": {
+                "type": "unique_upgrade"
+            },
+            "choices": [],
+            "inline_pts": 15,
+            "variant_link": "Archmagos Reductor",
+            "is_unique_per_army": true
+        },
+        {
+            "header": "An Archmagos Prime must be equipped with an Orders of High Techno-Arcana upgrade (see Armory).",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "May be equipped with up to two different weapons",
+            "constraint": {
+                "type": "fixed_max",
+                "max": 2
+            },
+            "choices": [
+                {
+                    "name": "Transonic cannon",
+                    "points": 8
+                },
+                {
+                    "name": "Rad cleanser",
+                    "points": 13
+                },
+                {
+                    "name": "Servo-arc claw",
+                    "points": 13
+                },
+                {
+                    "name": "Rotor cannon",
+                    "points": 17
+                },
+                {
+                    "name": "Meltagun",
+                    "points": 21
+                },
+                {
+                    "name": "Volkite blaster",
+                    "points": 25
+                },
+                {
+                    "name": "Grav serpenta",
+                    "points": 28
+                },
+                {
+                    "name": "Magnarail lance",
+                    "points": 29
+                },
+                {
+                    "name": "Graviton gun",
+                    "points": 31
+                },
+                {
+                    "name": "Photon thruster",
+                    "points": 53
+                },
+                {
+                    "name": "Plasma Fusil",
+                    "points": 55
+                },
+                {
+                    "name": "Eradication ray",
+                    "points": 64
+                },
+                {
+                    "name": "Conversion beamer",
+                    "points": 71
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "Has access to one of the following Cybertheurgy disciplines",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Artificia Cybernetica",
+                    "points": 0
+                },
+                {
+                    "name": "Artificia Machina",
+                    "points": 0
+                },
+                {
+                    "name": "Ephemera Incursus",
+                    "points": 0
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "Magos Prime and Archmagos Prime without  the \"Malagra\", \"Ordinator\" or \"Myrmidax\" Orders of High Techno-Arcana upgrade, may take an Abeyant for 100pts. The model gains +1 Strength, +1 Toughness, +2 Wounds, the \"Anti-Grav\" ability, the \"Monstrous Infantry\" unit type.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
+    "abilities": [
+        "Cybertheurgist, Choir Master, Unyielding, Ward(5+), Battlesmith(4+)",
+        "Archmagos Prime: May perform two Cybertheurgy powers each activation. The army may only contain one Archmagos Reductor, Archmagos Dominus or Archmagos Prime. An Archmagos Prime must always be the army's Warlord.",
+        "Machinator Array: A model with a Machinator Array gains +2 to Battlesmith rolls."
+    ],
+    "unit_type": "Character model, Infantry",
+    "keywords": [],
+    "is_vehicle": false,
+    "is_character": true,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": true,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "HQ",
+    "default_size": 1,
+    "min_cost": 100
+}

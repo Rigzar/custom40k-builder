@@ -1,0 +1,51 @@
+{
+  "archetypes": [
+    {
+      "name": "Dark Mechanicum (HH)",
+      "desc": "- Venomcrawlers, Defilers, Decimators, Blood Slaughterers, Forgefiends, Maulerfiends, and Heldrakes may be taken from the \"Chaos Space Marine\" codex.\n- Models with access to the Armory can also access the Chaos Space Marine Armory.\n- Unique equipment, or equipment with the same description or effect, cannot be selected twice."
+    },
+    {
+      "name": "Ordo Reductor War Covenant",
+      "desc": "- Must include a Magos Reductor/Archmagos Reductor. \n- Must include Thallax as Troops.\n- Cannot have more units with the \"Cybernetica\" special rule than total units without."
+    },
+    {
+      "name": "Legio Cybernetica Battle Cohort",
+      "desc": "- Must include a Magos Dominus/Archmagos Dominus. \n- Cannot have more units per slot than those with the \"Cybernetica\" special rule. \n- Cybernetica range is increased to 24\"."
+    },
+    {
+      "name": "Mandate of the Archmandrite",
+      "desc": "- Must include a Magos Prime or Archmagos Prime with the Archmandrite upgrade. \n- The army gets access to to all units from the \"Adeptus Mechanicus\" codex.\n- May select Army traits from this codex and/or from the \"Adeptus Mechanicus\" codex."
+    },
+    {
+      "name": "Magii of the Autokratoris",
+      "desc": "- Must include a Magos Prime or Archmagos Prime with the Ordinator upgrade.\n- Must have more Secutarii Hoplites or Secutarii Peltasts (combine the total number of units) than other Troops.\n- Ordinator Bombardment replaces Ammo(1) with Ammo(2)."
+    },
+    {
+      "name": "Stataraga",
+      "desc": "- Vorax Battle-Automata may be taken as Troops.\n- Must have more Castellax Battle-Automata and Vorax Battle-Automata (combine the total number of units) than other Troops.\n- May take up to one vehicle."
+    }
+  ],
+  "legacies": [],
+  "traits": [
+    {
+      "name": "Walkers in Ruin",
+      "desc": "The unit may re-roll Leadership tests caused by Suppressive Fire.",
+      "pts_unit": "5",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": "5",
+      "enables_second_legacy": false
+    },
+    {
+      "name": "Legion of Steel",
+      "desc": "Units with the \"Cybernetica\" special rule gain +1 Initiative when within \"Cybernetica range\".",
+      "pts_unit": "2*",
+      "pts_char": "0",
+      "pts_monster": "5*",
+      "pts_veh": "5*",
+      "enables_second_legacy": false
+    }
+  ],
+  "special_traits": [],
+  "legion_marks": {}
+}

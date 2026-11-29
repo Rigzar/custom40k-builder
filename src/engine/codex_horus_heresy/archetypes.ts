@@ -42,6 +42,14 @@ export const HH_ARCHETYPES: Record<string, ArchetypeRule> = {
   'Space Wolves': r({}),
   'Ultramarines': r({}),
   'Sons of Horus': r({}),
+  // The Mechanicum book (alpha): what the rule table can carry; the ratio lines (more Cybernetica than not, more Castellax/Vorax than other Troops) stay as the sheet's text.
+  // "Dark Mechanicum (HH)" carries the suffix because the Adeptus Mechanicus archetype of the same name already exists.
+  'Dark Mechanicum (HH)': r({}),
+  'Ordo Reductor War Covenant': r({ requiresHqUnit: 'Magos Reductor' }),
+  'Legio Cybernetica Battle Cohort': r({ requiresHqUnit: 'Magos Dominus' }),
+  'Mandate of the Archmandrite': r({}),
+  'Magii of the Autokratoris': r({}),
+  'Stataraga': r({ troopsRemap: ['Vorax Battle-Automata'] }),
   // Shattered Legions: three Legacies and ONE Trait ("The army has access to one Trait only, instead of the usual two"); Blackshields: the Legacy of the Sundered plus the Armory of one Legion (second Legacy, only its Armory)
   'Shattered Legions': r({ twoLegacies: true, threeLegacies: true, archetypeTraitBonus: -1 }),
   'Blackshields': r({ twoLegacies: true, legacy2ArmoryOnly: true, archetypeTraitBonus: -1, troopsRemap: ['Legion Veteran Squad'], troopsCount: 'remap' }),

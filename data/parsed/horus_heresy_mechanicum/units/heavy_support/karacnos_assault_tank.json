@@ -1,0 +1,88 @@
+{
+    "name": "Karacnos Assault Tank",
+    "models": [
+        {
+            "stats": {
+                "M": "12\"",
+                "WS": "-",
+                "BS": "3+",
+                "S": "7",
+                "FRONT": "14",
+                "SIDE": "12",
+                "REAR": "12",
+                "I": "3",
+                "A": "1",
+                "HP": "4"
+            },
+            "name": "Karacnos Assault Tank",
+            "min": 1,
+            "max": 1,
+            "points": 425
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "A Karacnos Assault Tank is equipped with: Karacnos mortar battery; 2 Lightning lock",
+    "weapons": [
+        {
+            "name": "Karacnos mortar battery",
+            "range": "60\"",
+            "type": "Heavy 1",
+            "s": "6",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Blast(8), Piercing(2+), Shred, Rad, Indirect, Suppression(3)"
+        },
+        {
+            "name": "Lightning lock",
+            "range": "36\"",
+            "type": "Assault 1",
+            "s": "7",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Blast(4), Piercing(5+), Shred"
+        },
+        {
+            "name": "Hazardous Munitions",
+            "range": "-",
+            "type": "-",
+            "s": "6",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Blast(8), Piercing(2+), Shred, Rad, Indirect, Suppression(3)"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "May take up to two Hunter-killer missiles from the Armory.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
+    "abilities": [
+        "Flare Shield: Ranged attacks against the front armor of this vehicle have -1 Strength.",
+        "Shock Ram: This model's Tank Shocks gain the \"Haywire\" ability. Its Strength is considered to be 10.",
+        "Galvanic Traction Drive: This vehicle may re-roll dangerous terrain tests and ignores difficult terrain.",
+        "Hazardous Munitions: If this unit is destroyed, it automatically explodes with a range of 6\" and with the \"Hazardous Munitions\" profile."
+    ],
+    "unit_type": "Vehicle",
+    "keywords": [],
+    "is_vehicle": true,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Heavy Support",
+    "default_size": 1,
+    "min_cost": 425
+}

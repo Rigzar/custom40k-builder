@@ -102,6 +102,7 @@ export const CATEGORIES: FactionCategory[] = [
     factions: [
       { key: 'horus_heresy_loyal',   name: 'Horus Heresy: Loyal Legions',   available: true, status: 'unreviewed', version: '2.0 draft', alpha: true },
       { key: 'horus_heresy_traitor', name: 'Horus Heresy: Traitor Legions', available: true, status: 'unreviewed', version: '2.0 draft', alpha: true },
+      { key: 'horus_heresy_mechanicum', name: 'Horus Heresy: Mechanicum (draft)', available: true, status: 'unreviewed', version: 'draft', alpha: true },
     ],
   },
 ];

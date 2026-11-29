@@ -1,0 +1,183 @@
+{
+    "name": "Myrmidon Destructor Host",
+    "models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "3+",
+                "BS": "2+",
+                "S": "5",
+                "T": "5",
+                "W": "3",
+                "I": "2",
+                "A": "2",
+                "LD": "8",
+                "SV": "3+"
+            },
+            "name": "Myrmidon Destructor",
+            "min": 2,
+            "max": 9,
+            "points": 60
+        },
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "3+",
+                "BS": "2+",
+                "S": "5",
+                "T": "5",
+                "W": "3",
+                "I": "2",
+                "A": "3",
+                "LD": "9",
+                "SV": "3+"
+            },
+            "name": "Destructor Lord",
+            "min": 1,
+            "max": 1,
+            "points": 70
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "An Engineseer is equipped with: Shock charger; Frag grenades; Krak grenades; Volkite culverin Every Servitor is equipped with: -",
+    "weapons": [
+        {
+            "name": "Shock-charger",
+            "range": "-",
+            "type": "Melee",
+            "s": "U",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Graviton Imploder",
+            "range": "18\"",
+            "type": "Heavy 1",
+            "s": "9",
+            "ap": "-4",
+            "d": "3",
+            "abilities": "AT(3), Graviton, Suppression(6)"
+        },
+        {
+            "name": "Darkfire cannon",
+            "range": "36\"",
+            "type": "Heavy 2",
+            "s": "7",
+            "ap": "-4",
+            "d": "1",
+            "abilities": "Armorbane(2), AT(1), Beam, Blind, Overheating"
+        },
+        {
+            "name": "Irratiation engine",
+            "range": "18\"",
+            "type": "Assault 4",
+            "s": "5",
+            "ap": "-4",
+            "d": "1",
+            "abilities": "Auto Hit, Rad, Sunder(1)"
+        },
+        {
+            "name": "Conversion beamer - Short range",
+            "range": "0\" - 24\"",
+            "type": "Heavy 1",
+            "s": "6",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Conversion beamer - Mid range",
+            "range": "24\" - 48\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "AT(1), Blast(4)"
+        },
+        {
+            "name": "Conversion beamer - Long range",
+            "range": "48\" - 72\"",
+            "type": "Heavy 1",
+            "s": "10",
+            "ap": "-3",
+            "d": "3",
+            "abilities": "AT(2), Blast(4)"
+        },
+        {
+            "name": "Volkite culverin",
+            "range": "48\"",
+            "type": "Heavy 3",
+            "s": "6",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Soul burn(6+)"
+        },
+        {
+            "name": "Krak grenades",
+            "range": "6\"",
+            "type": "Grenade 1",
+            "s": "6",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Frag grenades",
+            "range": "6\"",
+            "type": "Grenade 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Blast(4)"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "Any model may exchange the Volkite culverin with",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Conversion beamer",
+                    "points": 80
+                },
+                {
+                    "name": "Graviton Imploder",
+                    "points": 25
+                },
+                {
+                    "name": "Darkfire cannon",
+                    "points": 40
+                },
+                {
+                    "name": "Irradiation engine",
+                    "points": 45
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
+    "abilities": [
+        "Massive(1), Ward(5+), Unyielding, Favoured Enemy"
+    ],
+    "unit_type": "Infantry",
+    "keywords": [],
+    "is_vehicle": false,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Heavy Support",
+    "default_size": 3,
+    "min_cost": 190
+}

@@ -1,0 +1,103 @@
+{
+    "name": "Secutarii Hoplites",
+    "models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "3+",
+                "BS": "3+",
+                "S": "3",
+                "T": "3",
+                "W": "1",
+                "I": "3",
+                "A": "1",
+                "LD": "6",
+                "SV": "4+"
+            },
+            "name": "Hoplite",
+            "min": 4,
+            "max": 19,
+            "points": 20
+        },
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "3+",
+                "BS": "3+",
+                "S": "3",
+                "T": "3",
+                "W": "1",
+                "I": "3",
+                "A": "1",
+                "LD": "7",
+                "SV": "4+"
+            },
+            "name": "Hoplite Alpha",
+            "min": 1,
+            "max": 1,
+            "points": 25
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "Every model is equipped with: Arc lance; Mag-inverter shield.",
+    "weapons": [
+        {
+            "name": "Arc lance - Shock",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "6",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Haywire"
+        },
+        {
+            "name": "Arc lance - Thrust",
+            "range": "-",
+            "type": "Melee",
+            "s": "+3",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Haywire"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "One Hoplite may be equipped with",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Enhanced data-tether",
+                    "points": 10
+                },
+                {
+                    "name": "Omnispex",
+                    "points": 10
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
+    "abilities": [
+        "Canticles of the Omnissiah, Ward(5+)"
+    ],
+    "unit_type": "Infantry",
+    "keywords": [],
+    "is_vehicle": false,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": true,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Troops",
+    "default_size": 5,
+    "min_cost": 105
+}
