@@ -244,6 +244,9 @@ export function effectiveKeywords(
     // Role keywords derived from unit name (legacy SM/CD units with empty keywords[])
     ...roleKeywordsFromName(unit.name),
     ...(entry?.mark ? [entry.mark] : []),
+    // A mark the datasheet fixes (Rubric Marines = Tzeentch, Plague Marines = Nurgle...) is a mark like any chosen one, so it is a keyword too.
+    // The datasheet keywords carry only the Legion ("Thousand Sons"), never the god (DemonGyro, Discord 2026-11-24).
+    ...(unit.locked_mark ? [unit.locked_mark] : []),
     // Dark Eldar "Swords for hire: Add the <Kabal>, <Coven> or <Cult> KEYWORD to the unit": the sub-faction the player picks
     // becomes a real keyword of that unit (only the mercenary units, whose datasheet keyword is "-"; GH#306).
     ...(entry?.subfaction && (unit.keywords ?? []).includes('-') ? [entry.subfaction] : []),
