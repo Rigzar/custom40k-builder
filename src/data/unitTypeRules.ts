@@ -23,6 +23,25 @@ const RULES: Record<string, UnitTypeRule> = {
 };
 const KEYS = Object.keys(RULES).sort((a, b) => b.length - a.length);
 
+/**
+ * Keywords that are not a unit type but have a Core Rules text of their own. Wording follows Core Rules, Psychic Powers
+ * ("Psyker Rule", "Casting Psychic Powers", "Known Powers"). Keywords the Core Rules do not define (Monster, Priest,
+ * Terminator, Transport...) are not here on purpose: no text is written for them until the rules give one.
+ */
+const KEYWORD_ONLY: Record<string, UnitTypeRule> = {
+  psyker: { name: 'Psyker', description: 'Can manifest psychic powers. A psychic power is manifested with a Psychic Test: roll 2D6, the result must meet or exceed the power\'s cast value. Each further attempt at the same power in a turn takes a cumulative -1. The powers a psyker knows are listed in its unit profile.' },
+};
+
+/** What a keyword on a unit card means: its unit-type rule, a rules-glossary entry of the same name, or a keyword-only rule; null when the rules give none. */
+export function lookupKeywordRule(keyword: string): UnitTypeRule | null {
+  const k = keyword.toLowerCase().trim();
+  const g = lookupUnitType(k);
+  if (g) return g;
+  if (KEYWORD_ONLY[k]) return KEYWORD_ONLY[k];
+  const gl = lookupRuleGeneric(k);
+  return gl ? { name: gl.displayName, description: gl.description } : null;
+}
+
 /** The rule for one unit-type word group ("Jump pack Infantry", "Bike (Khymaerae only)"), or null when the Core Rules have none. */
 export function lookupUnitType(part: string): UnitTypeRule | null {
   const s = part.toLowerCase().replace(/\(.*?\)/g, '').replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
