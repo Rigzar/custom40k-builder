@@ -15,9 +15,6 @@ type Any = any;
 /** Known and OPEN: the sheet's sentence and the stored group disagree and the decision is not ours. Each needs the author. */
 const OPEN: Record<string, string> = {
   'chaos_space_marines/Accursed Cultists#1': 'Per 5 Accursed Cultist models you may set up 1 Torment: the Torment is a model row 1-3 on the sheet, the ratio is enforced nowhere',
-  'horus_heresy_loyal/Crimson Paladins Squad#0': 'HH alpha (hidden): "for each 5 models" stored as one',
-  'horus_heresy_loyal/Seeker Squad#2': 'HH alpha (hidden): Helix Adept sentence copied from the Infiltrator Squad into a Seeker Squad',
-  'horus_heresy_traitor/Seeker Squad#2': 'HH alpha (hidden): Helix Adept sentence copied from the Infiltrator Squad into a Seeker Squad',
 };
 
 const W: Record<string, number> = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
@@ -51,7 +48,26 @@ const n = (s: string) => (/^\d+$/.test(s) ? Number(s) : W[s.toLowerCase()]);
       });
     }
   }
-  console.log(`${ratio} ratio headers and ${allSwap} "all may swap" headers checked, ${Object.keys(OPEN).length} known open`);
+  // 3. The Horus Heresy books are GENERATED from the sheets (scratch_cx/hh_codex/build_units.cjs, enforceWording), so what the generator
+  //    promises is checked here: a list under "Every/All/Any/Each X may" is `every`, "Every model may gain ... for +P" is `every`, and
+  //    "up to N X for +P points each" is a counted tick-box. Qualified ("Any model WITH ...") and two-price headers are left alone.
+  let hh = 0;
+  for (const fk of ['horus_heresy_loyal', 'horus_heresy_traitor']) {
+    const d: Any = await (FACTION_LOADERS as Any)[fk]();
+    for (const [un, u] of Object.entries<Any>(d.units ?? {})) {
+      (u.option_groups ?? []).forEach((g: Any, gi: number) => {
+        const h = String(g.header ?? '').replace(/^Only (?:with|for) [^,]+,\s*/i, '').toLowerCase();
+        const c = g.constraint ?? {}; const key = `${fk}/${un}#${gi}`;
+        const whole = /^(?:every|all|any|each)\b/.test(h) && !/^any model (?:with|that|which|equipped)\b/.test(h);
+        const prices = (h.match(/for \+?-?\d+\s*points?/g) || []).length;
+        if (whole && g.choices?.length) { hh++; if (c.type === 'one') bad.push(`${key}: "${g.header}" lists choices for every model but is stored one`); }
+        else if (whole && !g.choices?.length && g.inline_pts != null && !g.per_model && prices <= 1 && !/\bper army\b/.test(h)) { hh++; if (c.type === 'one') bad.push(`${key}: "${g.header}" is bought by every model but is stored one (charged once)`); }
+        const up = h.match(/\bup to (\w+)\b/);
+        if (!g.choices?.length && g.inline_pts != null && /points? each\b/.test(h) && up && n(up[1]) > 1) { hh++; if (c.type !== 'per_n' || g.per_model) bad.push(`${key}: "${g.header}" should be a counted tick-box (per_n 1 x${n(up[1])}) without per_model`); }
+      });
+    }
+  }
+  console.log(`${ratio} ratio headers, ${allSwap} "all may swap" headers and ${hh} Horus Heresy generator headers checked, ${Object.keys(OPEN).length} known open`);
   if (ratio < 10 || allSwap < 25) bad.push(`too few headers found (${ratio}/${allSwap}): the check did not look at the data it should`);
   if (bad.length) { console.log(bad.join('\n')); console.log(`FAIL (${bad.length})`); process.exit(1); }
   console.log('OK  every ratio and every "all may swap" sentence matches its constraint');
