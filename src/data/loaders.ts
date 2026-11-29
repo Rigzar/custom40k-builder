@@ -555,6 +555,21 @@ function normaliseEveryModelPick(data: FactionData): void {
 }
 
 /**
+ * "Must pick one weapon from this list" on a unit of SEVERAL models is a pick for each of them: the Field Ordnance Battery (1-4) and the Heavy
+ * Ordnance Carriage (1-2) say it that way and are stored per model. The script writes the Knight Households Lancebreakers (teams of 1-4) and
+ * Siegebreakers (1-2) as one pick for the whole unit (Rigzar, 2026-11-29: "per model, it is obvious"), so a list of two teams could arm only one.
+ */
+function normaliseMustPickPerModel(data: FactionData): void {
+  for (const unit of Object.values(data.units)) {
+    const total = (unit.models ?? []).reduce((s, m) => s + (m.max > 0 ? m.max : 0), 0);
+    if (total < 2) continue;
+    for (const g of unit.option_groups ?? []) {
+      if (g.constraint?.type === 'one' && g.choices?.length && !g.per_model && /^Must pick (?:one|a) weapon from this list/i.test(g.header ?? '')) g.constraint = { ...g.constraint, type: 'every' };
+    }
+  }
+}
+
+/**
  * "Any number of models may do one of the following": the sheet script splits the alternatives into one group each, so the
  * counters ran independently and a unit of 10 could take 10 of each. The groups of one such rule share the unit size.
  * Only the Boyz use it today; detected by the wording of the two headers so a sheet fix keeps working.
@@ -613,6 +628,7 @@ export const FACTION_LOADERS: Record<string, () => Promise<FactionData>> = Objec
      normaliseMonsterFlag(data);
      normaliseKeywordList(data);
      normaliseEveryModelPick(data);
+     normaliseMustPickPerModel(data);
      linkSharedCapGroups(data);
      applyArmoryModelTypes(data, k);
      applyTextGates(data);

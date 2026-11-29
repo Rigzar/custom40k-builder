@@ -2484,12 +2484,16 @@ function ArmoryDesc({ text }: { text: string }) {
   const data = useArmyStore(s => s.data);
   const allied = useArmyStore(s => s.alliedData);
   const supplements = useArmyStore(s => s.supplementData);
-  const units = useMemo(() => ({
-    ...(allied?.units ?? {}),
-    ...Object.assign({}, ...Object.values(supplements ?? {}).map(d => d?.units ?? {})),
-    ...(data?.units ?? {}),
+  const see = useMemo(() => ({
+    units: {
+      ...(allied?.units ?? {}),
+      ...Object.assign({}, ...Object.values(supplements ?? {}).map(d => d?.units ?? {})),
+      ...(data?.units ?? {}),
+    },
+    drones: [...(data?.drones ?? []), ...(allied?.drones ?? [])],
+    disciplines: { ...(allied?.disciplines ?? {}), ...(data?.disciplines ?? {}) },
   }), [data, allied, supplements]);
-  return <RuleText text={text} units={units} />;
+  return <RuleText text={text} see={see} />;
 }
 
 function CopyStepper({ count, cap, canAdd, onAdd, onRemove, addLabel, removeLabel }: {

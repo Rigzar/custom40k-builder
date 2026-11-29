@@ -2,7 +2,7 @@
  * "Per 5 Accursed Cultist models you may set up 1 Torment" / "The unit may contain one Runtherd for every 3 Snotling Herd models":
  * a model type capped by the count of another, read from the unit's own sentence (src/data/modelRatios.ts). The engine's stepper and
  * validator already enforced Model.ratio_per_n, but the data had lost the fields (the unit update script owns the model rows).
- * Rigzar, 2026-11-29: the Torment is NOT mandatory, and one may be taken per 5 cultists.
+ * Rigzar, 2026-11-29: "1-3" means one is included, up to three; the sentence caps one per 5 cultists.
  *   npx tsx scripts/check_model_ratios.ts
  */
 const mem: Record<string, string> = {};
@@ -38,7 +38,7 @@ type Any = any;
   const cult = csm.units['Accursed Cultists'];
   const torment = cult.models.find((m: Any) => m.name === 'Torment');
   ok(torment.ratio_per_n === 5 && torment.ratio_of === 'Accursed Cultist', 'Torment is capped one per 5 Accursed Cultist');
-  ok(torment.min === 0, `the Torment is optional (min 0), got min ${torment.min}`);
+  ok(torment.min === 1, `the sheet's "1-3 Torment" is kept: one comes with the unit (min 1), got min ${torment.min}`);
   const orks: Any = await (FACTION_LOADERS as Any).orks();
   const rt = (u: string) => orks.units[u].models.find((m: Any) => m.name === 'Runtherd');
   ok(rt('Gretchins').ratio_per_n === 10 && rt('Gretchins').min === 1, 'Gretchins: Runtherd per 10 Gretchin, the sheet minimum of 1 is kept');
@@ -54,7 +54,7 @@ type Any = any;
   S().clearArmy(); S().setData(csm); S().setEngagement('pitched'); S().setPointLimit(3000);
   S().addUnit('Accursed Cultists', 'Troops');
   const id = S().army[0].id;
-  ok((S().army[0].modelSizes?.['Torment'] ?? 0) === 0, `a new Accursed Cultists unit starts with no Torment, got ${S().army[0].modelSizes?.['Torment']}`);
+  ok((S().army[0].modelSizes?.['Torment'] ?? 0) === 1, `a new Accursed Cultists unit starts with its one Torment, got ${S().army[0].modelSizes?.['Torment']}`);
   S().updateModelSize(id, 'Accursed Cultist', 15);
   S().updateModelSize(id, 'Torment', 3);
   ok(S().army[0].modelSizes?.['Torment'] === 3, '15 cultists may have 3 Torments');
@@ -74,5 +74,5 @@ type Any = any;
 
   console.log(`${found} ratio sentences read`);
   if (bad.length) { console.log(bad.join('\n')); console.log(`FAIL (${bad.length})`); process.exit(1); }
-  console.log('OK  every ratio sentence resolves, the Torment is optional and capped one per five, and the store and the validator agree');
+  console.log('OK  every ratio sentence resolves, the Torment keeps the minimum of one the sheet gives it and is capped one per five, and the store and the validator agree');
 })();

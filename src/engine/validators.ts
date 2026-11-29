@@ -1542,7 +1542,12 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
       // "Must pick TWO weapons from this list" is a requirement of two, not of at least one: a
       // Contemptor with a single weapon validated cleanly. Only the Horus Heresy Dreadnoughts
       // print it; every other required group is a single pick.
-      const need = g.constraint.type === 'fixed_max' ? (g.constraint.max ?? 1) : 1;
+      // A per-model requirement counts every model: "Every model must pick two weapons" (Deff Dreads, per_n 1 x2) is 2 x the models, and
+      // "Must take three big turrets" (Grot Mega Tank) is three per tank.
+      const gc = groupConstraint(g, item, u);
+      const need = gc.type === 'fixed_max' ? (gc.max ?? 1)
+        : gc.type === 'per_n' && gc.per_n ? Math.floor(item.size / gc.per_n) * (gc.count_per_n ?? 1)
+        : 1;
       if (need > 1 && hasSelection) {
         const have = g.choices.reduce((s, _, ci) => s + (item.optionQty?.[gi]?.[ci] ?? 0), 0);
         if (have < need) {
