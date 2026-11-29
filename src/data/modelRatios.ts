@@ -4,13 +4,14 @@ import type { FactionData, Unit } from '../types/data';
  * "The unit may contain one Runtherd for every 3 Snotling Herd models" / "Per 5 Accursed Cultist models you may set up 1 Torment":
  * one model type is capped by how many of another the unit holds. The engine already enforces it (Model.ratio_per_n / ratio_of: the
  * stepper's maximum in UnitCard and the validator), but nothing in the data carried the two fields any more. They had been written by hand
- * on the model rows, and the unit update script owns those rows (`models`), so the Traitor Guard's Chaos Ogryn lost them with the
- * "auto-updated chaos space marines" commit. The limit is now read from the unit's own sentence at load time, so a sheet update or the
- * script cannot take it away, exactly as textGates.ts does for "Kroot only".
+ * on the model rows, and the unit update script owns those rows (`models`), so a sheet update dropped them. The limit is now read from the
+ * unit's own sentence at load time, so a sheet update or the script cannot take it away, exactly as textGates.ts does for "Kroot only".
+ * A model with NO such sentence has no ratio: the Traitor Guard's Chaos Ogryn is a plain "0-3" on the sheet, and that is the rule.
  *
- *   "The unit may contain <1> X for every N Y."          -> X: ratio_per_n N, ratio_of Y        (the sheet's own min stays)
- *   "Per N Y models you may set up|select|take <1> X."   -> the same, and X is OPTIONAL: min 0   ("you may": Rigzar, 2026-11-29, Torment)
- * Only a count of one is read (every sentence in the game says one). A sentence whose names match no model row of the unit is NOT applied
+ *   "The unit may contain <1> X for every N Y."          -> X: ratio_per_n N, ratio_of Y
+ *   "Per N Y models you may set up|select|take <1> X."   -> the same
+ * The sheet's own minimum stays in both: the Accursed Cultists' "1-3 Torment" means one comes with the unit and up to three are allowed
+ * (Rigzar, 2026-11-29: "from 1 to 3 means one is included"), so the cap never lowers the minimum. Only a count of one is read (every sentence in the game says one). A sentence whose names match no model row of the unit is NOT applied
  * and is reported by scripts/check_model_ratios.ts (the Storm Guardians' "Serpent shield platform" against the row "Serpent scale platform").
  */
 
@@ -52,7 +53,6 @@ export function applyModelRatios(data: FactionData): void {
       if (!pair || pair.capped.ratio_per_n) continue;
       pair.capped.ratio_per_n = s.per;
       pair.capped.ratio_of = pair.of.name;
-      if (s.optional && pair.capped.min > 0) pair.capped.min = 0;
     }
   }
 }

@@ -73,8 +73,10 @@
         {
             "header": "Every model must pick two weapons",
             "constraint": {
-                "type": "fixed_max",
-                "max": 2
+                "type": "per_n",
+                "per_n": 1,
+                "count_per_n": 2,
+                "required": true
             },
             "choices": [
                 {

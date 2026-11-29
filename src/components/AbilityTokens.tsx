@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { lookupRule, lookupWeaponType } from '../data/coreRules';
 import { rl } from '../utils/localName';
 import { lookupUnitType, lookupKeywordRule } from '../data/unitTypeRules';
-import { seeTargetAfter, unitAbilityText } from '../data/seeRefs';
+import { seeTargetAfter, seeText, type SeeSources } from '../data/seeRefs';
 import { unitTypeLabel } from '../utils/unitTypeLabel';
 import type { Language } from '../i18n';
 
@@ -90,19 +90,20 @@ const BARE_RULES = ['Deep Strike', 'Tank Hunter', 'Reanimation Protocols', 'Acts
 const RULE_TOKEN = new RegExp(
   '((?<![0-9])["“][^"”\\n]{2,40}["”])'                                                 // 1: a quoted rule name (a quote after a digit is an inch mark: +6" Movement)
   + "|((?:[A-Z][A-Za-z'’]*(?: [A-Z][A-Za-z'’]*){0,2})\\((?:[0-9Xx]{1,2}\\+?|\\+[0-9]+)\\))"  // 2: Name(value)
-  + `|(?<![A-Za-z])(${BARE_RULES.join('|')})(?![A-Za-z])`,                                // 3: a listed bare name
+  + `|(?<![A-Za-z])(${BARE_RULES.join('|')})(?![A-Za-z])`                                // 3: a listed bare name
+  + "|((?:[A-Z][A-Za-z'’]+)(?: [A-Z][A-Za-z'’]+){0,2})(?= \\((?:see|See) [^)]+ (?:psychic )?discipline\\))",  // 4: an unquoted power named before "(see Tzeentch psychic discipline)"
   'g',
 );
 
-/**
- * A rule's description with the rules named in it explained on hover or tap: a quoted name (... gains the "Shunting" ability ...),
- * a name with its value (Ward(6+), Sunder(1), Deflagrate(6+)) and the few unmistakable bare names (Deep Strike, Tank Hunter...).
- * Only a match that is a Core Rules glossary entry becomes a tip; anything else stays plain text.
- */
 export type RuleSegment = { text: string; tip?: { label: string; name: string; description: string } };
 
-/** The pieces of a rule's description: plain text and the rules explained on hover. Pure, so it is what the guard checks. */
-export function ruleTextSegments(text: string, units?: Record<string, { abilities?: string[] }>): RuleSegment[] {
+/**
+ * The pieces of a rule's description: plain text and the rules explained on hover or tap. Pure, so it is what the guard checks. Explained: a quoted
+ * name (... gains the "Shunting" ability ...), a name with its value (Ward(6+), Sunder(1), Deflagrate(6+)), the few unmistakable bare names (Deep
+ * Strike, Tank Hunter...) and, with `see`, a name followed by "(see Warp Spiders)" (src/data/seeRefs.ts). Only a match that is a Core Rules glossary entry
+ * or that the place it points to writes becomes a tip; anything else stays plain text.
+ */
+export function ruleTextSegments(text: string, see?: SeeSources): RuleSegment[] {
   const out: RuleSegment[] = [];
   let last = 0;
   for (const m of text.matchAll(RULE_TOKEN)) {
@@ -112,10 +113,14 @@ export function ruleTextSegments(text: string, units?: Record<string, { abilitie
     let rule: { displayName: string; description: string } | null = null;
     if (m[1]) {
       const name = m[1].slice(1, -1).trim();
-      // "gains the "Shunting" ability (see Warp Spiders)": the text of the ability is on that unit's datasheet.
-      const see = units ? seeTargetAfter(text.slice(at + m[0].length)) : null;
-      const seen = see ? unitAbilityText(units, see, name) : null;
-      rule = seen ? { displayName: `${name} (${see})`, description: seen } : lookupRule(name);
+      // "gains the "Shunting" ability (see Warp Spiders)": what the place it points to writes under that name.
+      const target = see ? seeTargetAfter(text.slice(at + m[0].length)) : null;
+      const seen = target ? seeText(see, target, name) : null;
+      rule = seen ? { displayName: `${name} (${target})`, description: seen } : lookupRule(name);
+    } else if (m[4]) {
+      const target = see ? seeTargetAfter(text.slice(at + m[0].length)) : null;
+      const seen = target ? seeText(see, target, m[4]) : null;
+      rule = seen ? { displayName: `${m[4]} (${target})`, description: seen } : null;
     } else if (m[2]) {
       // "The Sage Deflagrate(6+)": drop leading capitalised words until what is left is a rule.
       const words = m[2].split(' ');
@@ -134,10 +139,10 @@ export function ruleTextSegments(text: string, units?: Record<string, { abilitie
   return out;
 }
 
-export function RuleText({ text, units }: { text: string; units?: Record<string, { abilities?: string[] }> }) {
+export function RuleText({ text, see }: { text: string; see?: SeeSources }) {
   return (
     <>
-      {ruleTextSegments(text, units).map((s, i) => s.tip
+      {ruleTextSegments(text, see).map((s, i) => s.tip
         ? <AbilityTip key={i} label={s.tip.label} name={s.tip.name} description={s.tip.description} />
         : <Fragment key={i}>{s.text}</Fragment>)}
     </>

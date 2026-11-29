@@ -761,11 +761,11 @@ node tts/test/run_table.cjs army.json    # オールインワンのGlobalスク�
 
 ### 別モデルの数で上限が決まるモデル数は、文から読む(`src/data/modelRatios.ts`)
 
-「The unit may contain one Runtherd for every 3 Snotling Herd models」や「Per 5 Accursed Cultist models you may set up 1 Torment」は、あるモデル行の上限を別のモデルの数で決めます(モデルの `ratio_per_n` / `ratio_of`。`UnitCard` のカウンターとバリデーターが適用)。ユニット更新スクリプトが `models` 行を所有し、手書きのフィールドを消すため、この2つのフィールドは勢力の読み込み時に文から導出します。ユニットファイルには書かないでください。「Per N X models you may set up Y」はさらに Y を任意(最小0)にします。ユニットにないモデルを指す文は何も適用せず、`scripts/check_model_ratios.ts` が失敗します。シートの綴りを直してください。
+「The unit may contain one Runtherd for every 3 Snotling Herd models」や「Per 5 Accursed Cultist models you may set up 1 Torment」は、あるモデル行の上限を別のモデルの数で決めます(モデルの `ratio_per_n` / `ratio_of`。`UnitCard` のカウンターとバリデーターが適用)。ユニット更新スクリプトが `models` 行を所有し、手書きのフィールドを消すため、この2つのフィールドは勢力の読み込み時に文から導出します。ユニットファイルには書かないでください。シート自身の最小値は維持されます。Accursed Cultists の「1-3 Torment」は1体付属で最大3体なので、上限が最小値を下げることはありません。ユニットにないモデルを指す文は何も適用せず、`scripts/check_model_ratios.ts` が失敗します。シートの綴りを直してください。
 
 ### 「(see Warp Spiders)」はそのデータシートの本文を表示する(`src/data/seeRefs.ts`)
 
-引用符でルール名を挙げてユニットを指すアーモリーの文(「gains the "Shunting" ability (see Warp Spiders)」)は、ホバーでそのユニット自身のアビリティ本文を表示します。ビルダー(`RuleText`)とウィキ(`ruleTextHtml`。ユニットは `wiki/src/lib/seeUnits.ts` から)で共通です。共有ヘルパーは `wiki/scripts/vendor.mjs` でウィキに渡ります。数字の直後の引用符はインチ記号で、引用された名前の始まりではありません。Guard: `scripts/check_see_refs.ts`。
+引用符でルール名を挙げてユニットを指すアーモリーの文(「gains the "Shunting" ability (see Warp Spiders)」)は、ホバーでそのユニット自身のアビリティ本文を表示します。ビルダー(`RuleText`)とウィキ(`ruleTextHtml`。ユニットは `wiki/src/lib/seeUnits.ts` から)で共通です。共有ヘルパーは `wiki/scripts/vendor.mjs` でウィキに渡ります。数字の直後の引用符はインチ記号で、引用された名前の始まりではありません。ユニットの武器(「Warp jaws」)、T'au のドローンのデータシート(「Drone protocols」)、「(see Tzeentch psychic discipline)」の前の引用符なしのサイキックパワーも解決します。Guard: `scripts/check_see_refs.ts`。
 
 ### アイテム本文から読むアーモリー制限(`src/data/textGates.ts`)
 
@@ -776,6 +776,7 @@ node tts/test/run_table.cjs army.json    # オールインワンのGlobalスク�
 シートをユニットファイルに変換するスクリプトは、"Every X may..." の行をすべて単純なグループとして書き出します。アプリはシートを内側から直せないため、勢力の読み込み時にいくつかの形を正規化します。そのために生成されたユニットファイルを手で編集しないでください。`loaders.ts` にルールを追加・調整し、シート自体が間違っているときはシートの作者に伝えてください。
 
 - `normaliseEveryModelPick`: 見出しが "Every Mek Gun must select one weapon" のグループは、各モデルごとの選択です。例:Ork Mek Gunz。サイズを1から2にしても武器が1つのままでしたが、今はグループが `per_model` になり、武器の数と価格がユニットのサイズに従います。
+- `normaliseMustPickPerModel`: 複数モデルのユニットの「Must pick one weapon from this list」は、各モデルごとの選択(`every`)です。Field Ordnance Battery と同じです。例:Knight Households の Lancebreakers(1-4チーム)は、スクリプトから全チームで1つの選択として出てきていました。
 - `linkSharedCapGroups`: シートの "Any number of models may do one of the following" は複数のグループとして書かれます。それらに `shares_cap_with`(他のグループの番号)が付き、`src/store/army.ts` の `setOptionQty` が合計をユニットのサイズ以内に保ちます。例:Boyz の "Replace their Choppa and Slugga with a Shoota" と "Be additionally equipped with a Shoota" は、10体のユニットで合わせて10を超えられません。
 - `requires_choice`: モデルがまだ持っていない武器への交換(Boyz:"two Boyz equipped with a Shoota may swap it")は、必要な選択が済むまで、グレーアウトのまま選択肢と価格を並べてカードに残ります。シートに載っているルールを隠してはいけません。
 

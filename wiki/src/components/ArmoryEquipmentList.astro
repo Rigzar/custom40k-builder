@@ -2,7 +2,7 @@
 import type { ArmoryItem } from '../vendor/src/types/data';
 import { localiseAbility } from '../vendor/src/data/coreRules';
 import { ruleTextHtml } from '../lib/glossary';
-import { factionUnitsFor } from '../lib/seeUnits';
+import { factionSeeSourcesFor } from '../lib/seeUnits';
 import { findClanIcon } from '../lib/clans';
 import { wn, wp, wd } from '../lib/loc';
 
@@ -10,8 +10,8 @@ interface Props {
   items: ArmoryItem[];
 }
 const { items } = Astro.props;
-// For "(see Warp Spiders)": the units of the faction this page belongs to.
-const units = await factionUnitsFor(Astro.url.pathname);
+// For "(see Warp Spiders)": the units, drones and disciplines of the faction this page belongs to.
+const seeSources = await factionSeeSourcesFor(Astro.url.pathname);
 
 function pts(item: ArmoryItem): string {
   const parts: string[] = [];
@@ -31,7 +31,7 @@ function pts(item: ArmoryItem): string {
           <span class="equipment-name">{wn(item.name)}</span>
           <span class="equipment-pts">{pts(item)}</span>
         </div>
-        {item.desc && <p class="equipment-desc" set:html={ruleTextHtml(wd(item.desc), units)} />}
+        {item.desc && <p class="equipment-desc" set:html={ruleTextHtml(wd(item.desc), seeSources)} />}
       </div>
     );
   })}

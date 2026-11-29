@@ -15,8 +15,6 @@ type Any = any;
 
 /** Known and OPEN: the sheet's sentence and the stored group disagree and the decision is not ours. Each needs the author. */
 const OPEN: Record<string, string> = {
-  'knight_households/Lancebreakers#0': 'script-owned (Unwise): "Must pick one weapon from this list" on a team of 1-4 is `one`; the Field Ordnance Battery wording is `every`',
-  'knight_households/Siegebreakers#0': 'script-owned (Unwise): same, a team of 1-2',
 };
 
 /** `one` is right on a squadron when the sentence itself counts: "May swap ONE Reaper chain-cleaver", "May swap THE OTHER". */
@@ -67,6 +65,14 @@ const n = (s: string) => (/^\d+$/.test(s) ? Number(s) : W[s.toLowerCase()]);
         if (/^one [a-z' -]+ per army (?:can|may) be upgraded to\b/.test(h) && !g.choices?.length) {
           perArmy++;
           if (c.type !== 'unique_upgrade' || !g.is_unique_per_army) bad.push(`${key}: "${g.header}" is stored ${JSON.stringify(c)} with is_unique_per_army ${g.is_unique_per_army}, expected unique_upgrade`);
+        }
+        // 1e. "Every model must pick two weapons" (Deff Dreads) is two PER MODEL and mandatory: per_n 1 x2, required. It was a fixed maximum of two for the whole unit.
+        {
+          const mp = /^every model must pick (two|three|four|[2-9]) weapons?/.exec(h);   // "one weapon" is `every` already (Killa Kans)
+          if (mp) {
+            const cnt = n(mp[1]);
+            if (c.type !== 'per_n' || c.per_n !== 1 || c.count_per_n !== cnt || !c.required) bad.push(`${key}: "${g.header}" is stored ${JSON.stringify(c)}, expected per_n 1 x${cnt}, required`);
+          }
         }
         // 2. "All X may swap" is every, or one for "all remaining"
         if (/^(?:all|the (?:whole|entire) (?:unit|squad))\b/.test(h) && /\b(?:swap|replace)\b/.test(h) && (g.replaces?.length ?? 0) > 0 && g.choices?.length && !/mark of chaos/.test(h)) {
