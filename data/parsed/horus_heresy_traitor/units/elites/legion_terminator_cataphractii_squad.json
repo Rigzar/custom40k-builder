@@ -359,7 +359,7 @@
         {
             "header": "Every Legion Cataphractii may swap their Combi-bolter with",
             "constraint": {
-                "type": "one"
+                "type": "every"
             },
             "choices": [
                 {

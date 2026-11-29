@@ -55,7 +55,7 @@
         {
             "header": "Any model may be equipped with Melta bombs for +5 points each.",
             "constraint": {
-                "type": "one"
+                "type": "every"
             },
             "choices": [
                 {
@@ -70,7 +70,7 @@
         {
             "header": "Any model may be equipped with a Grenade harness for +5 points each: the model may always throw a Grenade in addition to its ranged weapons, or throw two Grenades instead of one.",
             "constraint": {
-                "type": "one"
+                "type": "every"
             },
             "choices": [
                 {

@@ -55,13 +55,14 @@
         {
             "header": "May be equipped with up to two Hunter-killer missiles for +5 points each.",
             "constraint": {
-                "type": "one"
+                "type": "per_n",
+                "per_n": 1,
+                "count_per_n": 2
             },
             "choices": [],
             "inline_pts": 5,
             "variant_link": null,
-            "is_unique_per_army": false,
-            "per_model": true
+            "is_unique_per_army": false
         }
     ],
     "abilities": [

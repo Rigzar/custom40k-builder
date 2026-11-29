@@ -176,7 +176,9 @@
         {
             "header": "For each 5 models, one Infiltrator Marine may be upgraded to a Helix Adept for +5 points.",
             "constraint": {
-                "type": "one"
+                "type": "per_n",
+                "per_n": 5,
+                "count_per_n": 1
             },
             "choices": [],
             "inline_pts": 5,
