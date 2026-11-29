@@ -1,0 +1,189 @@
+{
+    "name": "Javelin Land Speeder Squadron",
+    "models": [
+        {
+            "stats": {
+                "M": "14\"",
+                "WS": "3+",
+                "BS": "3+",
+                "S": "4",
+                "T": "6",
+                "W": "4",
+                "I": "4",
+                "A": "2",
+                "LD": "8",
+                "SV": "3+"
+            },
+            "name": "Javelin Land Speeder",
+            "min": 1,
+            "max": 2,
+            "points": 195
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "Each model is equipped with: Heavy bolter; Bolt pistol; Cyclone missile launcher.",
+    "weapons": [
+        {
+            "name": "Assault cannon",
+            "range": "24\"",
+            "type": "Heavy 4",
+            "s": "6",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Piercing(5+)"
+        },
+        {
+            "name": "Heavy bolter",
+            "range": "36\"",
+            "type": "Rapid Fire 2",
+            "s": "5",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Heavy flamer",
+            "range": "9\"",
+            "type": "Assault 4",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1)"
+        },
+        {
+            "name": "Legion volkite culverin",
+            "range": "48\"",
+            "type": "Heavy 3",
+            "s": "6",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Soul burn(6+)"
+        },
+        {
+            "name": "Multi-melta",
+            "range": "24\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "2",
+            "abilities": "AT(2), Melta"
+        },
+        {
+            "name": "Twin lascannon",
+            "range": "48\"",
+            "type": "Heavy 2",
+            "s": "9",
+            "ap": "-4",
+            "d": "3",
+            "abilities": "AT(3)"
+        },
+        {
+            "name": "Cyclone missile launcher - Frag missile",
+            "range": "48\"",
+            "type": "Heavy 2",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Blast(4)"
+        },
+        {
+            "name": "Cyclone missile launcher - Krak missile",
+            "range": "48\"",
+            "type": "Heavy 2",
+            "s": "8",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(1), Anti-air"
+        },
+        {
+            "name": "Bolt pistol",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "Every model may swap their Heavy Bolter",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Heavy flamer",
+                    "points": -5
+                },
+                {
+                    "name": "Multi-melta",
+                    "points": 19
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Heavy bolter"
+            ]
+        },
+        {
+            "header": "Every model may swap their Cyclone missile launcher",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "2 Heavy Bolter",
+                    "points": -45,
+                    "effect": {
+                        "grants_weapons": [
+                            "Heavy bolter"
+                        ]
+                    }
+                },
+                {
+                    "name": "2 Legion volkite culverin",
+                    "points": -13,
+                    "effect": {
+                        "grants_weapons": [
+                            "Legion volkite culverin"
+                        ]
+                    }
+                },
+                {
+                    "name": "Twin lascannon",
+                    "points": 57
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Cyclone missile launcher - Frag missile",
+                "Cyclone missile launcher - Krak missile"
+            ]
+        }
+    ],
+    "abilities": [
+        "Anti-Grav, Deep Strike, Outflank, Hit & Run",
+        "Harbingers of the Legion: May not be joined by characters."
+    ],
+    "unit_type": "Jet Bike",
+    "keywords": [],
+    "is_vehicle": false,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": true,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Fast Attack",
+    "default_size": 1,
+    "min_cost": 195
+}

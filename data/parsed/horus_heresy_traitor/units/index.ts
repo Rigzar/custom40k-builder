@@ -20,6 +20,7 @@ import elites_gal_vorbak from './elites/gal_vorbak.json';
 import elites_iron_circle_maniple from './elites/iron_circle_maniple.json';
 import elites_legion_champion from './elites/legion_champion.json';
 import elites_legion_contemptor_dreadnought from './elites/legion_contemptor_dreadnought.json';
+import elites_legion_destroyer_squad from './elites/legion_destroyer_squad.json';
 import elites_legion_saturnine_dreadnought from './elites/legion_saturnine_dreadnought.json';
 import elites_legion_tartaros_terminator_squad from './elites/legion_tartaros_terminator_squad.json';
 import elites_legion_terminator_cataphractii_squad from './elites/legion_terminator_cataphractii_squad.json';
@@ -31,12 +32,15 @@ import elites_saturnine_terminator_squad from './elites/saturnine_terminator_squ
 import elites_scarab_occult_terminator_squad from './elites/scarab_occult_terminator_squad.json';
 import elites_techmarine from './elites/techmarine.json';
 import fast_attack_headhunter_kill_team from './fast_attack/headhunter_kill_team.json';
+import fast_attack_javelin_land_speeder_squadron from './fast_attack/javelin_land_speeder_squadron.json';
 import fast_attack_land_speeder_squadron from './fast_attack/land_speeder_squadron.json';
 import fast_attack_legion_assault_squad from './fast_attack/legion_assault_squad.json';
 import fast_attack_legion_bike_squad from './fast_attack/legion_bike_squad.json';
 import fast_attack_legion_sky_hunter_squadron from './fast_attack/legion_sky_hunter_squadron.json';
 import fast_attack_night_raptor_squad from './fast_attack/night_raptor_squad.json';
 import fast_attack_outrider_squadron from './fast_attack/outrider_squadron.json';
+import fast_attack_proteus_land_speeder_squadron from './fast_attack/proteus_land_speeder_squadron.json';
+import fast_attack_sabre_strike_tank from './fast_attack/sabre_strike_tank.json';
 import flyers_caestus_assault_ram from './flyers/caestus_assault_ram.json';
 import flyers_fire_raptor_gunship from './flyers/fire_raptor_gunship.json';
 import flyers_storm_eagle from './flyers/storm_eagle.json';
@@ -66,6 +70,7 @@ import hq_chaplain from './hq/chaplain.json';
 import hq_librarian from './hq/librarian.json';
 import troops_legion_breacher_squad from './troops/legion_breacher_squad.json';
 import troops_legion_despoiler_squad from './troops/legion_despoiler_squad.json';
+import troops_legion_reconnaissance_squad from './troops/legion_reconnaissance_squad.json';
 import troops_legion_scout_squad from './troops/legion_scout_squad.json';
 import troops_legion_tactical_squad from './troops/legion_tactical_squad.json';
 import troops_legion_tactical_support_squad from './troops/legion_tactical_support_squad.json';
@@ -84,6 +89,7 @@ export const slot_to_units: Record<string, string[]> = {
     "Iron Circle Maniple",
     "Legion Champion",
     "Legion Contemptor Dreadnought",
+    "Legion Destroyer Squad",
     "Legion Saturnine Dreadnought",
     "Legion Tartaros Terminator Squad",
     "Legion Terminator Cataphractii Squad",
@@ -139,16 +145,20 @@ export const slot_to_units: Record<string, string[]> = {
   ],
   "Fast Attack": [
     "Headhunter Kill Team",
+    "Javelin Land Speeder Squadron",
     "Land Speeder Squadron",
     "Legion Assault Squad",
     "Legion Bike Squad",
     "Legion Sky-hunter Squadron",
     "Night Raptor Squad",
-    "Outrider Squadron"
+    "Outrider Squadron",
+    "Proteus Land Speeder Squadron",
+    "Sabre Strike Tank"
   ],
   "Troops": [
     "Legion Breacher Squad",
     "Legion Despoiler Squad",
+    "Legion Reconnaissance Squad",
     "Legion Scout Squad",
     "Legion Tactical Squad",
     "Legion Tactical Support Squad",
@@ -166,6 +176,7 @@ export const units: Record<string, Unit> = {
   "Iron Circle Maniple": elites_iron_circle_maniple as unknown as Unit,
   "Legion Champion": elites_legion_champion as unknown as Unit,
   "Legion Contemptor Dreadnought": elites_legion_contemptor_dreadnought as unknown as Unit,
+  "Legion Destroyer Squad": elites_legion_destroyer_squad as unknown as Unit,
   "Legion Saturnine Dreadnought": elites_legion_saturnine_dreadnought as unknown as Unit,
   "Legion Tartaros Terminator Squad": elites_legion_tartaros_terminator_squad as unknown as Unit,
   "Legion Terminator Cataphractii Squad": elites_legion_terminator_cataphractii_squad as unknown as Unit,
@@ -211,14 +222,18 @@ export const units: Record<string, Unit> = {
   "Legion Termite": dedicated_transport_legion_termite as unknown as Unit,
   "Spartan": dedicated_transport_spartan as unknown as Unit,
   "Headhunter Kill Team": fast_attack_headhunter_kill_team as unknown as Unit,
+  "Javelin Land Speeder Squadron": fast_attack_javelin_land_speeder_squadron as unknown as Unit,
   "Land Speeder Squadron": fast_attack_land_speeder_squadron as unknown as Unit,
   "Legion Assault Squad": fast_attack_legion_assault_squad as unknown as Unit,
   "Legion Bike Squad": fast_attack_legion_bike_squad as unknown as Unit,
   "Legion Sky-hunter Squadron": fast_attack_legion_sky_hunter_squadron as unknown as Unit,
   "Night Raptor Squad": fast_attack_night_raptor_squad as unknown as Unit,
   "Outrider Squadron": fast_attack_outrider_squadron as unknown as Unit,
+  "Proteus Land Speeder Squadron": fast_attack_proteus_land_speeder_squadron as unknown as Unit,
+  "Sabre Strike Tank": fast_attack_sabre_strike_tank as unknown as Unit,
   "Legion Breacher Squad": troops_legion_breacher_squad as unknown as Unit,
   "Legion Despoiler Squad": troops_legion_despoiler_squad as unknown as Unit,
+  "Legion Reconnaissance Squad": troops_legion_reconnaissance_squad as unknown as Unit,
   "Legion Scout Squad": troops_legion_scout_squad as unknown as Unit,
   "Legion Tactical Squad": troops_legion_tactical_squad as unknown as Unit,
   "Legion Tactical Support Squad": troops_legion_tactical_support_squad as unknown as Unit,
