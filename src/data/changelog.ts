@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = 'a';
+export const REVISION = '';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -37,12 +37,10 @@ export interface KnownIssue {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
-    version: '1.92',
-    date: '2026-11-28',
-    title: "Eldar 1.14 and Dark Eldar 1.10 sheets, Ork Warbuggy options",
+    version: '1.93',
+    date: '2026-11-29',
+    title: "Rules explain themselves, fixed Marks are keywords, option wording checked, allied Traitor Guard",
     changes: [
-      "ENTOURAGE IN A CHAOS SPACE MARINES ALLY (reported by DemonGyro). In an Allied Detachment of Chaos Space Marines whose archetype reaches Chaos Daemons, a Greater Daemon and a Herald of its god took two HQ slots: the Entourage was only applied to a Daemons detachment of its own and to the Daemons of the primary army's archetype. The nested Daemons are a detachment of their own now (Great Unclean One + Poxbringer = 1 HQ, a Herald of another god still costs one).",
-      "ORK WARBUGGY: the four crewed guns carry the sheet's names again (Squig launcha / Shokk rifle / Big shoota / Twin-linked big shoota \"with Grot Gunner\"), so two entries of the same gun at different prices say why they differ.",
       "FIXED MARKS ARE KEYWORDS (reported by DemonGyro). A unit whose mark the datasheet fixes (Rubric Marines = Tzeentch, Plague Marines = Nurgle, Skull Cannon = Khorne; 60 units) only listed its Legion or nothing, never the god, while a mark the player picks was already a keyword. The fixed mark (and the mark a cult archetype gives the whole army) is now a keyword on the card and for every rule that reads keywords. Visible effect: Khorne Berzerkers and the Khorne cult army can take the Black Legion Heavy bolter that is \"only for models with the Mark of Khorne\"; they were refused it before.",
       "MORE RULES EXPLAIN THEMSELVES (suggested by Celestine and TeCrisis). Hover or tap now shows the Core Rules text for: the keywords at the foot of a unit card that have a rule (Infantry, Vehicle, Flyer, Psyker...), rules written with their value inside an ability or an Armory item description (Ward(6+), Sunder(1), Deflagrate(6+), Blast(6), AT(4)...) and a few unmistakable names (Deep Strike, Tank Hunter, Reanimation Protocols...). Ordinary words that also happen to be rule names (Charge, Melee, Heavy, Fast, Stealth Drone) are left alone on purpose.",
       "OPTION WORDING CHECKED AGAINST THE DATA (DemonGyro's wording sheet as a test bench). Every option group's sentence was compared with the limit the app enforces; two disagreed with the sheet. Space Marines Infiltrator Squad: \"for each 5 models, one Infiltrator Marine may be upgraded to a Helix Adept\" allowed one Helix Adept at any size, now one per 5 models (two in a squad of 10). Sisters Novitiate: \"All Sister Novitiate may swap their Autoguns\" let you swap one model, now each of them may, as in the other 36 squads worded that way. Imperial Guard Heavy Ordnance Carriage: \"Must pick one weapon from this list\" let a squadron of two arm only one carriage; each carriage picks its own, as on the Field Ordnance Battery.",
@@ -54,6 +52,15 @@ export const CHANGELOG: ChangelogEntry[] = [
       "TWO WEAPONS PER MODEL. Orks Deff Dreads \"Every model must pick two weapons\" was a maximum of two for the whole unit; it is two per Deff Dread now, and the list reports a Deff Dread (or the Grot Mega Tank's three big and four small turrets) that has not picked all of them. The Knight Households Lancebreakers and Siegebreakers (\"Must pick one weapon from this list\") pick a weapon per team, like the Field Ordnance Battery.",
       "GITHUB #323, MARK OF TZEENTCH ON A DAEMON (reported by Sophtym). A Monstrous Creature or Character with the Mark of Tzeentch fixed on its datasheet (the Mutalith Vortex Beast) is a psyker, as the Mark's rule says; the rule only looked at a Mark the player picks.",
       "ALLIED TRAITOR GUARD (reported by Truesight). An Allied Detachment that is itself Imperial Guard with the Traitor Guard archetype now reaches the Chaos Space Marines armouries (general and its Mark's) and the Chaos psychic disciplines, as the primary army does; before, only the primary army's own units got them, so an allied Primaris Psyker with the Mark of Tzeentch could not pick Tzeentch powers.",
+    ],
+  },
+  {
+    version: '1.92',
+    date: '2026-11-28',
+    title: "Eldar 1.14 and Dark Eldar 1.10 sheets, Ork Warbuggy options",
+    changes: [
+      "ENTOURAGE IN A CHAOS SPACE MARINES ALLY (reported by DemonGyro). In an Allied Detachment of Chaos Space Marines whose archetype reaches Chaos Daemons, a Greater Daemon and a Herald of its god took two HQ slots: the Entourage was only applied to a Daemons detachment of its own and to the Daemons of the primary army's archetype. The nested Daemons are a detachment of their own now (Great Unclean One + Poxbringer = 1 HQ, a Herald of another god still costs one).",
+      "ORK WARBUGGY: the four crewed guns carry the sheet's names again (Squig launcha / Shokk rifle / Big shoota / Twin-linked big shoota \"with Grot Gunner\"), so two entries of the same gun at different prices say why they differ.",
       "SHEETS 2026-11-28 (evening). Eldar 1.14: new Armory item Outcast (5 / 5 points, gives the \"Pathfinder ambush\" ability of the Rangers). Dark Eldar 1.10: the Night shield protects the bearer's passengers too. Every other codex, the supplements, the Core Rules (1.49), the Missions and the Planetary Assault supplement were compared with the live sheets and documents: no further change.",
     ],
   },
