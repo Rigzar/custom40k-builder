@@ -206,14 +206,30 @@
             "per_model": true
         },
         {
-            "header": "Every Scout may be equipped with Power armour, which gives a 3+ armor save, for +3 points. The Scout Sergeant for +7 points.",
+            "header": "Every Scout may be equipped with Power armour, which gives a 3+ armor save, for +3 points.",
             "constraint": {
-                "type": "one"
+                "type": "per_n",
+                "per_n": 1,
+                "count_per_n": 1
             },
             "choices": [],
             "inline_pts": 3,
             "variant_link": null,
-            "is_unique_per_army": false
+            "is_unique_per_army": false,
+            "per_n_pool": [
+                "Scout"
+            ]
+        },
+        {
+            "header": "The Scout Sergeant may be equipped with Power armour for +7 points.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 7,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "applies_to_model": "Scout Sergeant"
         }
     ],
     "abilities": [

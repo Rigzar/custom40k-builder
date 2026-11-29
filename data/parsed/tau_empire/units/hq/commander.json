@@ -188,12 +188,12 @@
         {
             "header": "One Shas'el per army can be upgraded to a Shas'o for +15 points.",
             "constraint": {
-                "type": "one"
+                "type": "unique_upgrade"
             },
             "choices": [],
             "inline_pts": 15,
             "variant_link": "Shas'o Commander",
-            "is_unique_per_army": false
+            "is_unique_per_army": true
         },
         {
             "header": "May pick up to two SUPPORT SYSTEMS from the armory.",

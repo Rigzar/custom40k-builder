@@ -870,6 +870,14 @@ node tts/test/run_table.cjs army.json    # универсальный Global-с�
 
 Единственное место, где запись ростера получает ключевое слово, которого нет в её датащите (Dominic 2026-11-16: отряд Horus Heresy в армии Legion CSM с Меткой Хаоса считается "Chaos Space Marine"). Все проверки ключевых слов идут через него: черты (`entryHasKeyword` в `store/army.ts` и `engine/resolver.ts`) и Арсенал (дополнительный аргумент `effectiveKeywords`). Новые выдачи добавляйте туда, а не очередным `unit.keywords.includes(...)`.
 
+### Количество моделей, ограниченное другой моделью, читается из предложения (`src/data/modelRatios.ts`)
+
+«The unit may contain one Runtherd for every 3 Snotling Herd models» и «Per 5 Accursed Cultist models you may set up 1 Torment» ограничивают строку модели количеством другой (`ratio_per_n` / `ratio_of` у модели; их применяют счётчик в `UnitCard` и валидатор). Скрипт обновления юнитов владеет строками `models` и удаляет поля, написанные вручную, поэтому оба поля выводятся из предложения при загрузке фракции: не пишите их в файл юнита. «Per N X models you may set up Y» дополнительно делает Y необязательной (мин. 0). Предложение, называющее модель, которой нет у юнита, ничего не применяет, а `scripts/check_model_ratios.ts` падает: исправьте написание в таблице.
+
+### «(see Warp Spiders)» показывает текст из этого датащита (`src/data/seeRefs.ts`)
+
+Предложение Арсенала, которое называет правило в кавычках и указывает на юнит («gains the "Shunting" ability (see Warp Spiders)»), при наведении показывает собственный текст способности этого юнита, в конструкторе (`RuleText`) и в вики (`ruleTextHtml`; юниты берутся из `wiki/src/lib/seeUnits.ts`). Помощник общий и попадает в вики через `wiki/scripts/vendor.mjs`. Кавычка сразу после цифры — это дюймы, а не начало названия. Guard: `scripts/check_see_refs.ts`.
+
 ### Ограничения Арсенала из текста предмета (`src/data/textGates.ts`)
 
 Предмет Арсенала, чей текст ограничивает покупателя ("Kroot only", "Only for Infantry", "Painboy only", "Exo-armor only"), получает ограничение при загрузке из этого предложения: `requires_keywords` / `requires_all_keywords` / `excludes_keywords` (тип юнита и флаги), `requires_unit_names` (юнит, его модели или его АКТИВНОЕ повышение) или `requires_owned_item` (другой предмет Арсенала на той же модели). Предмет, у которого ограничение уже есть в данных, не трогается, а ролевое предложение становится ограничением только если в фракции есть юнит с таким именем. Правьте файл, когда в таблице появляется новая формулировка; ограничения Legacy ("Vior'la Sept only") проверяет `legacyItemAllowed`.

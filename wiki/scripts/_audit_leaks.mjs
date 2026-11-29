@@ -2,7 +2,10 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 const walk=(d,o=[])=>{for(const n of readdirSync(d)){const p=join(d,n);statSync(p).isDirectory()?walk(p,o):o.push(p)}return o};
 const files=walk('dist').filter(f=>f.endsWith('.html'));
-const vis=h=>{let p;do{p=h;h=h.replace(/<(script|style)[\s\S]*?<\/\1>/g,'').replace(/<[^>]+>/g,'\n')}while(h!==p);return h};
+// The visible text of a page, read character by character (no regex "sanitising": a <script> or <style> block is skipped whole, every tag is a line break).
+const vis=html=>{const low=html.toLowerCase();let out='',i=0;while(i<html.length){if(html[i]!=='<'){out+=html[i++];continue}
+  const block=low.startsWith('<script',i)?'script':low.startsWith('<style',i)?'style':null;const end=block?low.indexOf('</'+block,i):i;
+  const close=html.indexOf('>',end<0?i:end);if(close<0)break;i=close+1;out+='\n'}return out};
 const pats={undefined:/\bundefined\b/,NaN:/\bNaN\b/,object:/\[object/,braces:/\{\{|\}\}/,dunder:/__[a-z_]+__/,nullword:/\bnull\b/,amp:/&amp;amp;|&#38;#|&amp;#/,ptsMinus:/\bpts\b.*\bundefined/,emptyParen:/\(\s*\)/,dblspace:/ {3,}\S/};
 const hits={};
 for(const f of files){const t=vis(readFileSync(f,'utf8'));

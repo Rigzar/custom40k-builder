@@ -31,7 +31,7 @@ const n = (s: string) => (/^\d+$/.test(s) ? Number(s) : W[s.toLowerCase()]);
 
 (async () => {
   const bad: string[] = [];
-  let ratio = 0, allSwap = 0, mustPick = 0, squad = 0;
+  let ratio = 0, allSwap = 0, mustPick = 0, squad = 0, perArmy = 0;
   for (const [fk, load] of Object.entries<Any>(FACTION_LOADERS as Any)) {
     let d: Any; try { d = await load(); } catch { continue; }
     for (const [un, u] of Object.entries<Any>(d.units ?? {})) {
@@ -63,6 +63,11 @@ const n = (s: string) => (/^\d+$/.test(s) ? Number(s) : W[s.toLowerCase()]);
           const total = fielded.reduce((s: number, x: Any) => s + x.max, 0);
           if (fielded.length === 1 && total >= 2) { squad++; if (!EXPLICIT_ONE[key]) bad.push(`${key}: "${g.header}" on a squadron of up to ${total} is stored one, expected every (each vehicle may)`); }
         }
+        // 1d. "One X per army can be upgraded to a Y" is a unique upgrade (the validator caps it at one per army); T'au Commander -> Shas'o was `one`.
+        if (/^one [a-z' -]+ per army (?:can|may) be upgraded to\b/.test(h) && !g.choices?.length) {
+          perArmy++;
+          if (c.type !== 'unique_upgrade' || !g.is_unique_per_army) bad.push(`${key}: "${g.header}" is stored ${JSON.stringify(c)} with is_unique_per_army ${g.is_unique_per_army}, expected unique_upgrade`);
+        }
         // 2. "All X may swap" is every, or one for "all remaining"
         if (/^(?:all|the (?:whole|entire) (?:unit|squad))\b/.test(h) && /\b(?:swap|replace)\b/.test(h) && (g.replaces?.length ?? 0) > 0 && g.choices?.length && !/mark of chaos/.test(h)) {
           allSwap++;
@@ -91,7 +96,7 @@ const n = (s: string) => (/^\d+$/.test(s) ? Number(s) : W[s.toLowerCase()]);
       });
     }
   }
-  console.log(`${ratio} ratio headers, ${allSwap} "all may swap" headers, ${mustPick} multi-model "must pick" headers, ${squad} squadron groups still stored as one (all explicit) and ${hh} Horus Heresy generator headers checked, ${Object.keys(OPEN).length} known open`);
+  console.log(`${ratio} ratio headers, ${allSwap} "all may swap" headers, ${mustPick} multi-model "must pick" headers, ${squad} squadron groups still stored as one (all explicit), ${perArmy} per-army upgrades and ${hh} Horus Heresy generator headers checked, ${Object.keys(OPEN).length} known open`);
   if (ratio < 10 || allSwap < 25) bad.push(`too few headers found (${ratio}/${allSwap}): the check did not look at the data it should`);
   if (bad.length) { console.log(bad.join('\n')); console.log(`FAIL (${bad.length})`); process.exit(1); }
   console.log('OK  every ratio and every "all may swap" sentence matches its constraint');
