@@ -478,6 +478,21 @@ export default function App() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [alliedArchetype, alliedData?.faction]);
 
+  // The allied detachment's own foreign-armory grant (an allied IG "Traitor Guard" -> the Chaos Space Marines armouries and
+  // disciplines). The primary's twin is the effect above; the ally's has to reach alliedData, which is what an allied unit reads.
+  useEffect(() => {
+    if (!alliedData) return;
+    const archRule = getArchetypeRule(alliedArchetype ?? '');
+    const fk = archRule?.armoryOnlyFaction;
+    if (!fk || !loaders[fk]) { store.injectAlliedArchetypeArmory(null); return; }
+    let live = true;
+    loaders[fk]()
+      .then(m => { if (live) store.injectAlliedArchetypeArmory(m as FactionData, !!archRule?.grantsMarkPurchase); })
+      .catch(e => console.error('Error loading the allied detachment\'s archetype-granted armory faction', e));
+    return () => { live = false; };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [alliedArchetype, alliedData?.faction]);
+
   // One-time migration: if the old localStorage 'custom40k-army' key has an army (left over
   // from before the sessionStorage switch), rescue it as an autosave so the user doesn't lose
   // their work, then remove the orphaned key.

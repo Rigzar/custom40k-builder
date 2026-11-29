@@ -126,8 +126,8 @@ export function PsychicModal({ item, unit, onClose }: Props) {
   // Mark of Chaos, and per the creator's ruling (2026-07-19) a unit that can take a Mark reaches
   // the Chaos disciplines and LOSES its own Imperium ones — so the granting faction's disciplines
   // REPLACE this faction's rather than adding to them. Allied units keep their own (they use their
-  // own detachment's Army Customisation).
-  const chaosGrant = !isAllied && data.archetype_armory?.grantsMarks ? data.archetype_armory : null;
+  // own detachment's Army Customisation). An allied detachment that is ITSELF Traitor Guard gets the same grant, held on alliedData.
+  const chaosGrant = data.archetype_armory?.grantsMarks ? data.archetype_armory : null;
   const ownDisciplines = chaosGrant ? chaosGrant.disciplines : (data.disciplines ?? {});
 
   const factionDiscs = Object.entries(ownDisciplines).filter(([name]) => {

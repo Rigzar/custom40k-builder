@@ -227,7 +227,12 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
   // Archetype-granted cross-faction armory (ki-ig-traitor-guard-archetype-01) — a FIXED foreign
   // faction (no player choice, unlike Authority of the Inquisition), uncapped use. Lazy-loaded
   // once per archetype the same way.
-  const archetypeRuleForArmory = getArchetypeRule(archetype);
+  // An allied detachment that is ITSELF Traitor Guard / Dark Mechanicum gets the same grant from its own archetype (Truesight, 2026-11-29).
+  const isAllied = !!item.factionSource;
+  const isTrueAllyUnit = !!(alliedFaction && isAlliedEntry(item, alliedFaction));
+  const archetypeRuleForArmory = getArchetypeRule(isTrueAllyUnit ? (alliedArchetype ?? '') : archetype);
+  /** The foreign armoury is reachable: by the primary army's units, and by a true allied detachment's own units. */
+  const foreignArmoryApplies = !isAllied || isTrueAllyUnit;
   const [archetypeArmoryData, setArchetypeArmoryData] = useState<FactionData | null>(null);
   const [archetypeArmoryLoading, setArchetypeArmoryLoading] = useState(false);
   useEffect(() => {
@@ -241,7 +246,7 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
   // For allied units use their own faction's armory data.
   // alliedData = user-selected allied detachment; supplementData = primary faction's
   // supplemental/native-ally factions (Assassins, Inquisition, HH, Daemonkin, etc.).
-  const isAllied = !!item.factionSource;
+  // (isAllied / isTrueAllyUnit are declared above, next to the archetype rule they decide.)
   // A genuine, user-picked Allied Detachment — NOT a same-army supplement injection (Horus
   // Heresy via 'Legion'/'Legion (Space Marines)', Legio Titanicus via 'Taghmata', Daemonkin,
   // cult archetypes, etc. all carry their own factionSource without being an "ally" in the
@@ -250,7 +255,6 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
   // slot rule, Legacy armory access) must use this, not the bare isAllied above — isAllied
   // itself stays correct for "which faction's raw armory/unit DATA to read" (armoryDataFor and
   // the archetype-armory-tab gates below), since a supplement item still reads foreign data.
-  const isTrueAllyUnit = !!(alliedFaction && isAlliedEntry(item, alliedFaction));
   const activeData = armoryDataFor(item, data, alliedFaction, alliedData, supplementData);
   // Horus Heresy / Legio Titanicus only: the raw supplement/ally FactionData this item's own
   // armory ultimately comes from, before armoryDataFor merges in marks/legions. Its own
@@ -399,7 +403,7 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
   // Armoury modal for every faction (Discord 2026-07-19).
   const markArmories = Object.keys(activeData.armory_marks).length > 0
     ? activeData.armory_marks
-    : (!isAllied && archetypeRuleForArmory?.armoryOnlyFaction ? (archetypeArmoryData?.armory_marks ?? {}) : {});
+    : (foreignArmoryApplies && archetypeRuleForArmory?.armoryOnlyFaction ? (archetypeArmoryData?.armory_marks ?? {}) : {});
 
   /** Every armory the unit can currently buy from — own faction plus, when an archetype grants a
    *  foreign one (Traitor Guard → CSM), that faction's sheets too. Name lookups over bought items
@@ -409,7 +413,7 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
       ...ownArmoryGenerals,
       ...Object.values(markArmories),
       ...Object.values(activeData.armory_legions),
-      ...(archetypeArmoryData && !isAllied && archetypeRuleForArmory?.armoryOnlyFaction
+      ...(archetypeArmoryData && foreignArmoryApplies && archetypeRuleForArmory?.armoryOnlyFaction
         ? [archetypeArmoryData.armory_general]
         : []),
     ];
@@ -1186,7 +1190,7 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
   // is hidden in the vehicle panel (which opens with filterCategory="vehicle"). Reported on Discord
   // by Stu, 2026-08-16; not a recent regression. The foreign items are appended to the vehicle list
   // here rather than by opening the tab bar, because that panel is deliberately a single list.
-  const foreignVehicleEquip: ArmoryItem[] = (!isAllied && archetypeRuleForArmory?.armoryOnlyFaction && isVehicle
+  const foreignVehicleEquip: ArmoryItem[] = (foreignArmoryApplies && archetypeRuleForArmory?.armoryOnlyFaction && isVehicle
     ? ((archetypeArmoryData?.armory_general.equipment ?? []) as ArmoryItem[]).filter(a => a.category === 'vehicle')
     : []
   );
@@ -1203,7 +1207,7 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
     : []
   );
   const foreignVehicleNames = new Set(foreignVehicleEquip.map(a => a.name));
-  const foreignSourceLabel = `${archetype} — ${archetypeArmoryData?.faction ?? ''} Armoury`;
+  const foreignSourceLabel = `${isTrueAllyUnit ? alliedArchetype : archetype} — ${archetypeArmoryData?.faction ?? ''} Armoury`;
   const vehicleEquipBase = markVehicleEquip.length
     ? [...vehicleEquip, ...markVehicleEquip.filter(a => !vehicleEquip.some(v => v.name === a.name))]
     : vehicleEquip;
@@ -1363,9 +1367,9 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
             </button>
           )}
           {/* Archetype-granted cross-faction armory — e.g. IG Traitor Guard → Chaos Space Marines.
-              PRIMARY-archetype grant only: an allied unit uses its own Army Customisation, so the
-              primary archetype's foreign-armory tab must not appear on allied-scope units. */}
-          {!isAllied && itemRule?.armoryOnlyFaction && (
+              The archetype that governs THIS unit: the primary's for the army's own units, the ally's own for a true allied
+              detachment. A supplement unit (Horus Heresy, Daemonkin...) rides on the primary and gets no tab of its own. */}
+          {foreignArmoryApplies && itemRule?.armoryOnlyFaction && (
             <button
               onClick={() => setTab('archetypeArmory')}
               className={`px-4 py-2 text-[11px] uppercase tracking-wide border-b-2 transition-colors
@@ -1700,7 +1704,7 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
                     ? ((archetypeArmoryData.armory_marks[effectiveMark].daemon_weapons ?? []) as ArmoryItem[])
                     : []),
                 ];
-                const foreignSrcLabel = `${archetype} — ${archetypeArmoryData.faction} Armoury`;
+                const foreignSrcLabel = `${isTrueAllyUnit ? alliedArchetype : archetype} — ${archetypeArmoryData.faction} Armoury`;
                 // Respect the WEAPONS/EQUIPMENT sub-tab like every other armoury source does —
                 // this used to render both sections stacked regardless of which sub-tab was
                 // active (Discord: "en la app se ven todos los items da igual cual [tab]").

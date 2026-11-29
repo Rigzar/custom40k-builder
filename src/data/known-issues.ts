@@ -92,6 +92,18 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     description: "FIXED 2026-11-28. The psychic window read the primary army's data for every unit, so a Chaos Daemons unit that Daemonkin brings into a Chaos Space Marines army saw the Marines' disciplines and none of the Daemon rules (one whole discipline, general disciplines only through the item). It now reads the codex the unit comes from. Checked in the browser: the item gives \"+2 powers (0/2 selected)\" and the general disciplines open. Supplements that ride on their host's armoury (Horus Heresy) keep reading the host, as before. The list validator already accepted these powers.",
   },
   {
+    id: "ki-gh-323-mutalith-tzeentch-psyker-01",
+    status: "fixed",
+    title: "Mutalith Vortex Beast with its fixed Mark of Tzeentch was not a psyker (GH#323, Sophtym)",
+    description: "FIXED 2026-11-29. The Mark of Tzeentch says a Character or Monstrous Creature becomes a psyker. The rule only read a Mark the player picks, so a Monster whose datasheet fixes the Mark (the Mutalith) stayed a non-psyker. It reads the fixed Mark too now; the fixed Marks of the other gods give no psyker, as before.",
+  },
+  {
+    id: "ki-allied-traitor-guard-chaos-armoury-01",
+    status: "fixed",
+    title: "Allied Traitor Guard did not reach the Chaos armouries or the Chaos psychic disciplines (Discord, Truesight)",
+    description: "FIXED 2026-11-29. The armoury and disciplines that the Traitor Guard (and Dark Mechanicum) archetype grants were held for the PRIMARY army only, and the allied detachment's own archetype was ignored: an allied Imperial Guard with Traitor Guard had no Chaos armoury tab, no Mark armoury and its Tzeentch Primaris Psyker could not take Tzeentch powers. The ally's own archetype now loads the grant onto the allied detachment (store action injectAlliedArchetypeArmory, copied into data.allied so the resolver finds what was bought). Note, not changed: the list validator skips the psychic power check for entries of a true allied detachment (it looks the unit up inside the detachment's nested allies), so a power an ally should not have is not reported.",
+  },
+  {
     id: "ki-gh-322-whiteshields-platoon-troops-01",
     status: "fixed",
     title: "Whiteshields counted the squads of a platoon as separate Troops choices (GH#322)",
