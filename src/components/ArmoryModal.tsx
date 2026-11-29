@@ -24,7 +24,7 @@ import {
 import { legacyItemAllowed } from '../lib/legacyGate';
 import { useT } from '../i18n';
 import { nm, rl } from '../utils/localName';
-import { AbilityTokens, WeaponTypeTip } from './AbilityTokens';
+import { AbilityTokens, WeaponTypeTip, RuleText } from './AbilityTokens';
 import { armoryAccessorCount, championArmoryBuyers, armoryTypeHolders } from '../lib/battleProfile';
 import { supportSystemCap, supportSystemsOwned, isSupportSystemGroup } from '../lib/supportSystems';
 
@@ -2420,7 +2420,7 @@ function DaemonWeaponPicker({
                   {sel && <span className="text-[9px] bg-zinc-700 text-zinc-400 px-1 py-0.5 uppercase">{t('selectedBadge')}</span>}
                   {takenElsewhere && !sel && <span className="text-[9px] bg-red-900/50 text-red-400 border border-red-800 px-1 py-0.5 uppercase">{t('takenByAnotherUnit')}</span>}
                 </div>
-                {arm.desc && <div className="text-[10px] text-zinc-500 mt-0.5">{localiseAbility(arm.desc)}</div>}
+                {arm.desc && <div className="text-[10px] text-zinc-500 mt-0.5"><RuleText text={localiseAbility(arm.desc)} /></div>}
               </div>
               <div className="flex flex-col items-end gap-1 shrink-0">
                 {arm.p_char != null && (
@@ -2559,7 +2559,7 @@ function ArmoryItemRow({
               <span className="text-[9px] bg-amber-800 text-white px-1 py-0.5 uppercase">{t('termBadge')}</span>
             )}
           </div>
-          {arm.desc && <div className="text-[11px] text-zinc-500 mt-0.5">{localiseAbility(arm.desc)}</div>}
+          {arm.desc && <div className="text-[11px] text-zinc-500 mt-0.5"><RuleText text={localiseAbility(arm.desc)} /></div>}
           <ArmoryWeaponStats arm={arm} />
         </div>
         <div className="flex flex-col items-end gap-1 shrink-0">
@@ -2616,7 +2616,7 @@ function ArmoryItemRow({
             <span className="text-[9px] bg-amber-800 text-white px-1 py-0.5 uppercase">{t('termBadge')}</span>
           )}
         </div>
-        {arm.desc && <div className="text-[11px] text-zinc-500 mt-0.5">{localiseAbility(arm.desc)}</div>}
+        {arm.desc && <div className="text-[11px] text-zinc-500 mt-0.5"><RuleText text={localiseAbility(arm.desc)} /></div>}
         {(reason ?? (priceIsNull ? t('armReasonNoPrice') : null)) && (disabled || priceIsNull) && !inProfile && (
           <div className="text-[11px] text-amber-500 mt-0.5">⛔ {reason ?? t('armReasonNoPrice')}</div>
         )}

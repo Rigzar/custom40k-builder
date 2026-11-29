@@ -26,6 +26,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     description: "FIXED 2026-11-28. A psyker that knows a whole discipline could only swap the whole discipline. Psychic training and Baleful tome now add single powers from the other disciplines, and Cult initiate one Cult Power, as the items read. Checked in the browser for Psychic training; Cult initiate shares the code and was not clicked through."
   },
   {
+    id: "ki-keyword-tooltips-partial-01",
+    status: "known",
+    title: "Hover text for keywords and rule names is still partial (Discord, Celestine and TeCrisis)",
+    description: "PARTLY DONE 2026-11-29. On a unit card, hover or tap now explains the keywords that have a rule (unit types, Psyker, the glossary names), rules written with their value in ability and Armory descriptions (Ward(6+), Sunder(1)...) and a short list of unmistakable names (Deep Strike, Tank Hunter...); weapon abilities, weapon types, unit types and quoted rule names already did. NOT DONE: (1) keywords the Core Rules never define as a keyword (Monster, Priest, Terminator, Transport, Dreadnought, Character on its own): no text is written for them until the rules give one, ask Dominic whether he wants a definition; (2) plain rule words in a sentence (\"Charge\", \"Melee\", \"Heavy\", \"Daemon\") are not linked on purpose: they are ordinary words too, so each needs a quote or a value in the sheet text to be recognised; (3) the wiki: the Armoury still says \"(see Warp Spiders)\" with a link instead of a tooltip, and the wiki is a separate Astro site that does not share the app's tip component; (4) TeCrisis reports sheet rules that do not fit on a card (Mark of Chaos Undivided); Stu points to the Print View, which lists every special rule at the end, as the place to read them. Not checked against that rule yet.",
+  },
+  {
     id: "ki-locked-mark-not-a-keyword-01",
     status: "fixed",
     title: "Units with a fixed Mark of Chaos did not have the god as a keyword (Discord, DemonGyro)",

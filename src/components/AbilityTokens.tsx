@@ -1,7 +1,7 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { lookupRule, lookupWeaponType } from '../data/coreRules';
 import { rl } from '../utils/localName';
-import { lookupUnitType } from '../data/unitTypeRules';
+import { lookupUnitType, lookupKeywordRule } from '../data/unitTypeRules';
 import { unitTypeLabel } from '../utils/unitTypeLabel';
 import type { Language } from '../i18n';
 
@@ -81,20 +81,55 @@ export function WeaponTypeTip({ type }: { type: string }) {
 }
 
 /**
- * A rule's description with every quoted rule name in it explained on hover or tap: ... gains the "Shunting" ability ...
- * Only a quote that matches a Core Rules glossary entry becomes a tip; anything else stays plain text.
+ * Rule names that stand out in a sentence without quotes or a value after them. A short list on purpose: most glossary words are
+ * ordinary words too ("Charge", "Melee", "Heavy", "Fast", "Daemon") or sit inside a name ("Stealth Drone"), and linking them
+ * would explain a word the sentence does not mean as a rule. A rule written with its value ("Ward(6+)", "Sunder(1)") needs no list.
+ */
+const BARE_RULES = ['Deep Strike', 'Tank Hunter', 'Reanimation Protocols', 'Acts of Faith', 'Shield of Faith', 'Extra Attack', 'Synapse', 'Infiltrator', 'Seeking', 'Shred', 'Deflagrate'];
+const RULE_TOKEN = new RegExp(
+  '(["“][^"”\\n]{2,40}["”])'                                                           // 1: a quoted rule name
+  + "|((?:[A-Z][A-Za-z'’]*(?: [A-Z][A-Za-z'’]*){0,2})\\((?:[0-9Xx]{1,2}\\+?|\\+[0-9]+)\\))"  // 2: Name(value)
+  + `|(?<![A-Za-z])(${BARE_RULES.join('|')})(?![A-Za-z])`,                                // 3: a listed bare name
+  'g',
+);
+
+/**
+ * A rule's description with the rules named in it explained on hover or tap: a quoted name (... gains the "Shunting" ability ...),
+ * a name with its value (Ward(6+), Sunder(1), Deflagrate(6+)) and the few unmistakable bare names (Deep Strike, Tank Hunter...).
+ * Only a match that is a Core Rules glossary entry becomes a tip; anything else stays plain text.
  */
 export function RuleText({ text }: { text: string }) {
-  const parts = text.split(/(["“][^"”\n]{2,40}["”])/);
-  return (
-    <>
-      {parts.map((p, i) => {
-        const m = p.match(/^["“]([^"”\n]{2,40})["”]$/);
-        const rule = m ? lookupRule(m[1].trim()) : null;
-        return rule ? <AbilityTip key={i} label={p} name={rule.displayName} description={rule.description} /> : <Fragment key={i}>{p}</Fragment>;
-      })}
-    </>
-  );
+  const out: ReactNode[] = [];
+  let last = 0;
+  let n = 0;
+  for (const m of text.matchAll(RULE_TOKEN)) {
+    const at = m.index ?? 0;
+    let lead = '';
+    let label = m[0];
+    let rule: { displayName: string; description: string } | null = null;
+    if (m[1]) rule = lookupRule(m[1].slice(1, -1).trim());
+    else if (m[2]) {
+      // "The Sage Deflagrate(6+)": drop leading capitalised words until what is left is a rule.
+      const words = m[2].split(' ');
+      for (let i = 0; i < words.length && !rule; i++) {
+        const cand = words.slice(i).join(' ');
+        rule = lookupRule(cand);
+        if (rule) { lead = words.slice(0, i).map(w => w + ' ').join(''); label = cand; }
+      }
+    } else rule = lookupRule(m[3]);
+    if (!rule) continue;
+    out.push(<Fragment key={n++}>{text.slice(last, at)}{lead}</Fragment>);
+    out.push(<AbilityTip key={n++} label={label} name={rule.displayName} description={rule.description} />);
+    last = at + m[0].length;
+  }
+  out.push(<Fragment key={n++}>{text.slice(last)}</Fragment>);
+  return <>{out}</>;
+}
+
+/** A unit card's keyword line: each keyword the rules explain (Infantry, Vehicle, Psyker, Jump Pack...) shows its rule on hover or tap. */
+export function KeywordTip({ keyword }: { keyword: string }) {
+  const rule = lookupKeywordRule(keyword);
+  return rule ? <AbilityTip label={keyword} name={rule.name} description={rule.description} /> : <>{keyword}</>;
 }
 
 /** A unit's type line ("Character model, Infantry") with the Core Rules text of each type on hover or tap. */

@@ -41,7 +41,7 @@ import { unitTypeLabel } from '../utils/unitTypeLabel';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
 import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade, deploymentUpgradeCost, deploymentUpgradeCap } from '../engine/deploymentUpgrades';
 import { nm, eqText } from '../utils/localName';
-import { AbilityTokens, WeaponTypeTip, RuleText, UnitTypeTip } from './AbilityTokens';
+import { AbilityTokens, WeaponTypeTip, RuleText, UnitTypeTip, KeywordTip } from './AbilityTokens';
 import { knowsEveryPower } from '../engine/knownPowers';
 
 // NOTE: marks shown per unit come from the unit's mark option_group choices[], not this array.
@@ -2655,7 +2655,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                 <span className="text-zinc-700 text-[9px]">|</span>
                 {keywords.map((kw, i) => (
                   <span key={i} className="text-[10px] uppercase tracking-wider text-zinc-400 font-medium">
-                    {i > 0 && <span className="text-zinc-700 mr-1.5">·</span>}{kw}
+                    {i > 0 && <span className="text-zinc-700 mr-1.5">·</span>}<KeywordTip keyword={kw} />
                   </span>
                 ))}
               </div>
