@@ -759,6 +759,14 @@ node tts/test/run_table.cjs army.json    # オールインワンのGlobalスク�
 
 データシートにないキーワードをロスターの項目が得る唯一の場所です(Dominic 2026-11-16:Legion CSM 軍で混沌の印を得た Horus Heresy ユニットは "Chaos Space Marine")。キーワードの判定はすべてここを通ります:特性(`store/army.ts` と `engine/resolver.ts` の `entryHasKeyword`)とアーモリー(`effectiveKeywords` の追加引数)。新しい付与はここに追加し、別の場所に `unit.keywords.includes(...)` を書かないでください。
 
+### 別モデルの数で上限が決まるモデル数は、文から読む(`src/data/modelRatios.ts`)
+
+「The unit may contain one Runtherd for every 3 Snotling Herd models」や「Per 5 Accursed Cultist models you may set up 1 Torment」は、あるモデル行の上限を別のモデルの数で決めます(モデルの `ratio_per_n` / `ratio_of`。`UnitCard` のカウンターとバリデーターが適用)。ユニット更新スクリプトが `models` 行を所有し、手書きのフィールドを消すため、この2つのフィールドは勢力の読み込み時に文から導出します。ユニットファイルには書かないでください。「Per N X models you may set up Y」はさらに Y を任意(最小0)にします。ユニットにないモデルを指す文は何も適用せず、`scripts/check_model_ratios.ts` が失敗します。シートの綴りを直してください。
+
+### 「(see Warp Spiders)」はそのデータシートの本文を表示する(`src/data/seeRefs.ts`)
+
+引用符でルール名を挙げてユニットを指すアーモリーの文(「gains the "Shunting" ability (see Warp Spiders)」)は、ホバーでそのユニット自身のアビリティ本文を表示します。ビルダー(`RuleText`)とウィキ(`ruleTextHtml`。ユニットは `wiki/src/lib/seeUnits.ts` から)で共通です。共有ヘルパーは `wiki/scripts/vendor.mjs` でウィキに渡ります。数字の直後の引用符はインチ記号で、引用された名前の始まりではありません。Guard: `scripts/check_see_refs.ts`。
+
 ### アイテム本文から読むアーモリー制限(`src/data/textGates.ts`)
 
 本文で購入者を制限するアーモリーアイテム("Kroot only"、"Only for Infantry"、"Painboy only"、"Exo-armor only")は、読み込み時にその文から制限を得ます:`requires_keywords` / `requires_all_keywords` / `excludes_keywords`(ユニットタイプとフラグ)、`requires_unit_names`(ユニット、そのモデル、または有効な昇格)、`requires_owned_item`(同じモデルの別のアーモリーアイテム)。データに既に制限があるアイテムはそのまま、役割の文はファクションにその名前のユニットがある場合だけ制限になります。シートに新しい言い回しが出たら触ってください。Legacy の制限("Vior'la Sept only")は `legacyItemAllowed` が扱います。

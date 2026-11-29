@@ -83,7 +83,7 @@
             "choices": [],
             "inline_pts": 15,
             "variant_link": "Red Gobbo",
-            "is_unique_per_army": false
+            "is_unique_per_army": true
         }
     ]
 }

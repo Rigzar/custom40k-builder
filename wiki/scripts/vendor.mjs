@@ -47,6 +47,8 @@ const copies = [
   // The general psychic disciplines: the wiki had its own copy and it had drifted (9 powers differed).
   ['src/data/generalDisciplines.ts', 'src/data/generalDisciplines.ts'],
   ['src/data/factionIndexRules.ts', 'src/data/factionIndexRules.ts'],
+  // "(see Warp Spiders)" after a quoted ability: the tip shows that datasheet's own text (same helper as the builder).
+  ['src/data/seeRefs.ts', 'src/data/seeRefs.ts'],
   ['src/utils/localName.ts', 'src/utils/localName.ts'],
   ['src/utils/jaProse.ts', 'src/utils/jaProse.ts'],
   ['src/utils/unitTypeLabel.ts', 'src/utils/unitTypeLabel.ts'],

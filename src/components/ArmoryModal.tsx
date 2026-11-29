@@ -2420,7 +2420,7 @@ function DaemonWeaponPicker({
                   {sel && <span className="text-[9px] bg-zinc-700 text-zinc-400 px-1 py-0.5 uppercase">{t('selectedBadge')}</span>}
                   {takenElsewhere && !sel && <span className="text-[9px] bg-red-900/50 text-red-400 border border-red-800 px-1 py-0.5 uppercase">{t('takenByAnotherUnit')}</span>}
                 </div>
-                {arm.desc && <div className="text-[10px] text-zinc-500 mt-0.5"><RuleText text={localiseAbility(arm.desc)} /></div>}
+                {arm.desc && <div className="text-[10px] text-zinc-500 mt-0.5"><ArmoryDesc text={localiseAbility(arm.desc)} /></div>}
               </div>
               <div className="flex flex-col items-end gap-1 shrink-0">
                 {arm.p_char != null && (
@@ -2476,6 +2476,22 @@ function DaemonWeaponPicker({
 // ── Item rows ────────────────────────────────────────────────────────────────
 
 /** [-] n/cap [+]: the one control for an item that may be held more than once. */
+/**
+ * An Armory description with the rules named in it explained on hover. A name followed by "(see Warp Spiders)" shows the text that unit's own
+ * datasheet gives that ability, read from every codex in the list (the primary army, an allied detachment and any supplement).
+ */
+function ArmoryDesc({ text }: { text: string }) {
+  const data = useArmyStore(s => s.data);
+  const allied = useArmyStore(s => s.alliedData);
+  const supplements = useArmyStore(s => s.supplementData);
+  const units = useMemo(() => ({
+    ...(allied?.units ?? {}),
+    ...Object.assign({}, ...Object.values(supplements ?? {}).map(d => d?.units ?? {})),
+    ...(data?.units ?? {}),
+  }), [data, allied, supplements]);
+  return <RuleText text={text} units={units} />;
+}
+
 function CopyStepper({ count, cap, canAdd, onAdd, onRemove, addLabel, removeLabel }: {
   count: number; cap: number; canAdd: boolean; onAdd: () => void; onRemove: () => void; addLabel: string; removeLabel: string;
 }) {
@@ -2559,7 +2575,7 @@ function ArmoryItemRow({
               <span className="text-[9px] bg-amber-800 text-white px-1 py-0.5 uppercase">{t('termBadge')}</span>
             )}
           </div>
-          {arm.desc && <div className="text-[11px] text-zinc-500 mt-0.5"><RuleText text={localiseAbility(arm.desc)} /></div>}
+          {arm.desc && <div className="text-[11px] text-zinc-500 mt-0.5"><ArmoryDesc text={localiseAbility(arm.desc)} /></div>}
           <ArmoryWeaponStats arm={arm} />
         </div>
         <div className="flex flex-col items-end gap-1 shrink-0">
@@ -2616,7 +2632,7 @@ function ArmoryItemRow({
             <span className="text-[9px] bg-amber-800 text-white px-1 py-0.5 uppercase">{t('termBadge')}</span>
           )}
         </div>
-        {arm.desc && <div className="text-[11px] text-zinc-500 mt-0.5"><RuleText text={localiseAbility(arm.desc)} /></div>}
+        {arm.desc && <div className="text-[11px] text-zinc-500 mt-0.5"><ArmoryDesc text={localiseAbility(arm.desc)} /></div>}
         {(reason ?? (priceIsNull ? t('armReasonNoPrice') : null)) && (disabled || priceIsNull) && !inProfile && (
           <div className="text-[11px] text-amber-500 mt-0.5">⛔ {reason ?? t('armReasonNoPrice')}</div>
         )}

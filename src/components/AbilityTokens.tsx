@@ -1,7 +1,8 @@
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { lookupRule, lookupWeaponType } from '../data/coreRules';
 import { rl } from '../utils/localName';
 import { lookupUnitType, lookupKeywordRule } from '../data/unitTypeRules';
+import { seeTargetAfter, unitAbilityText } from '../data/seeRefs';
 import { unitTypeLabel } from '../utils/unitTypeLabel';
 import type { Language } from '../i18n';
 
@@ -87,7 +88,7 @@ export function WeaponTypeTip({ type }: { type: string }) {
  */
 const BARE_RULES = ['Deep Strike', 'Tank Hunter', 'Reanimation Protocols', 'Acts of Faith', 'Shield of Faith', 'Extra Attack', 'Synapse', 'Infiltrator', 'Seeking', 'Shred', 'Deflagrate'];
 const RULE_TOKEN = new RegExp(
-  '(["“][^"”\\n]{2,40}["”])'                                                           // 1: a quoted rule name
+  '((?<![0-9])["“][^"”\\n]{2,40}["”])'                                                 // 1: a quoted rule name (a quote after a digit is an inch mark: +6" Movement)
   + "|((?:[A-Z][A-Za-z'’]*(?: [A-Z][A-Za-z'’]*){0,2})\\((?:[0-9Xx]{1,2}\\+?|\\+[0-9]+)\\))"  // 2: Name(value)
   + `|(?<![A-Za-z])(${BARE_RULES.join('|')})(?![A-Za-z])`,                                // 3: a listed bare name
   'g',
@@ -98,17 +99,24 @@ const RULE_TOKEN = new RegExp(
  * a name with its value (Ward(6+), Sunder(1), Deflagrate(6+)) and the few unmistakable bare names (Deep Strike, Tank Hunter...).
  * Only a match that is a Core Rules glossary entry becomes a tip; anything else stays plain text.
  */
-export function RuleText({ text }: { text: string }) {
-  const out: ReactNode[] = [];
+export type RuleSegment = { text: string; tip?: { label: string; name: string; description: string } };
+
+/** The pieces of a rule's description: plain text and the rules explained on hover. Pure, so it is what the guard checks. */
+export function ruleTextSegments(text: string, units?: Record<string, { abilities?: string[] }>): RuleSegment[] {
+  const out: RuleSegment[] = [];
   let last = 0;
-  let n = 0;
   for (const m of text.matchAll(RULE_TOKEN)) {
     const at = m.index ?? 0;
     let lead = '';
     let label = m[0];
     let rule: { displayName: string; description: string } | null = null;
-    if (m[1]) rule = lookupRule(m[1].slice(1, -1).trim());
-    else if (m[2]) {
+    if (m[1]) {
+      const name = m[1].slice(1, -1).trim();
+      // "gains the "Shunting" ability (see Warp Spiders)": the text of the ability is on that unit's datasheet.
+      const see = units ? seeTargetAfter(text.slice(at + m[0].length)) : null;
+      const seen = see ? unitAbilityText(units, see, name) : null;
+      rule = seen ? { displayName: `${name} (${see})`, description: seen } : lookupRule(name);
+    } else if (m[2]) {
       // "The Sage Deflagrate(6+)": drop leading capitalised words until what is left is a rule.
       const words = m[2].split(' ');
       for (let i = 0; i < words.length && !rule; i++) {
@@ -118,12 +126,22 @@ export function RuleText({ text }: { text: string }) {
       }
     } else rule = lookupRule(m[3]);
     if (!rule) continue;
-    out.push(<Fragment key={n++}>{text.slice(last, at)}{lead}</Fragment>);
-    out.push(<AbilityTip key={n++} label={label} name={rule.displayName} description={rule.description} />);
+    out.push({ text: text.slice(last, at) + lead });
+    out.push({ text: label, tip: { label, name: rule.displayName, description: rule.description } });
     last = at + m[0].length;
   }
-  out.push(<Fragment key={n++}>{text.slice(last)}</Fragment>);
-  return <>{out}</>;
+  out.push({ text: text.slice(last) });
+  return out;
+}
+
+export function RuleText({ text, units }: { text: string; units?: Record<string, { abilities?: string[] }> }) {
+  return (
+    <>
+      {ruleTextSegments(text, units).map((s, i) => s.tip
+        ? <AbilityTip key={i} label={s.tip.label} name={s.tip.name} description={s.tip.description} />
+        : <Fragment key={i}>{s.text}</Fragment>)}
+    </>
+  );
 }
 
 /** A unit card's keyword line: each keyword the rules explain (Infantry, Vehicle, Psyker, Jump Pack...) shows its rule on hover or tap. */

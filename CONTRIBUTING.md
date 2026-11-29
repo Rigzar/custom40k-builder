@@ -876,6 +876,14 @@ A Japanese player asked for names in katakana. **The data is never translated**:
 
 The single place where a roster entry gains a keyword its datasheet does not print (Dominic 2026-11-16: a Horus Heresy unit of a Legion CSM army with a Mark of Chaos is a "Chaos Space Marine"). Every keyword check that can see the entry goes through it: traits (`entryHasKeyword` in `store/army.ts` and `engine/resolver.ts`) and the Armory (`effectiveKeywords`' extra argument). Add a new grant there, never as another `unit.keywords.includes(...)` somewhere else.
 
+### Model counts capped by another model, read from the sentence (`src/data/modelRatios.ts`)
+
+"The unit may contain one Runtherd for every 3 Snotling Herd models" and "Per 5 Accursed Cultist models you may set up 1 Torment" cap one model row by the count of another (`ratio_per_n` / `ratio_of` on the model; the stepper in `UnitCard` and the validator enforce them). The unit update script owns the `models` rows and drops hand-written fields, so the two fields are derived from the sentence when the faction loads: do not write them in the unit file. "Per N X models you may set up Y" also makes Y optional (min 0). A sentence that names a model the unit does not have applies nothing and `scripts/check_model_ratios.ts` fails: fix the spelling on the sheet.
+
+### "(see Warp Spiders)" shows that datasheet's text (`src/data/seeRefs.ts`)
+
+An Armory sentence that names a rule in quotes and points to a unit ("gains the "Shunting" ability (see Warp Spiders)") shows that unit's own ability text on hover, in the builder (`RuleText`) and in the wiki (`ruleTextHtml`; the units come from `wiki/src/lib/seeUnits.ts`). The helper is shared and reaches the wiki through `wiki/scripts/vendor.mjs`. A quote right after a digit is an inch mark, not the start of a quoted name. Guard: `scripts/check_see_refs.ts`.
+
 ### Armory restrictions read from the item text (`src/data/textGates.ts`)
 
 An Armory item whose own text limits the buyer ("Kroot only", "Only for Infantry", "Painboy only", "Exo-armor only") gets its gate at load time from that sentence: `requires_keywords` / `requires_all_keywords` / `excludes_keywords` (unit type and flags), `requires_unit_names` (the unit, its models or its ACTIVE promotion) or `requires_owned_item` (another Armory item on the same model). An item that already carries a gate in the data is left alone, and a role sentence is only turned into a gate when some unit of the faction answers to it, so a misspelt name never locks an item away from everyone. Touch it when a sheet adds a new restriction wording; Legacy restrictions ("Vior'la Sept only") go through `legacyItemAllowed` instead.
