@@ -147,7 +147,7 @@
         {
             "header": "All Sister Novitiate may swap their Autoguns",
             "constraint": {
-                "type": "one"
+                "type": "every"
             },
             "choices": [
                 {
