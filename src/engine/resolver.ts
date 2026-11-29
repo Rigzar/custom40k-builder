@@ -230,6 +230,8 @@ function armorySources(data: FactionData) {
       a.armory_general,
       ...Object.values(a.armory_marks ?? {}),
       ...Object.values(a.armory_legions ?? {}),
+      // What an allied detachment's own archetype grants (an allied Traitor Guard buys from the Chaos armouries too).
+      ...(a.archetype_armory ? [a.archetype_armory.general, ...Object.values(a.archetype_armory.marks ?? {})] : []),
     ]).filter((x): x is NonNullable<typeof x> => !!x),
     // Borrow-only armouries (Red Corsairs "Reaver Lord" reaching into the Space Marine codex).
     // Last of all: these are not this army's own gear, they are one item it was allowed to fetch.
@@ -1036,7 +1038,9 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // Core Rules "Mark of Tzeentch": "Character models AND Monstrous Creatures become a Psyker
   // knowing 1 power from any discipline" — the monster half was missing.
   // A Black Crusade champion has the Mark of every god ("Designate as Black Crusade Champion"), Tzeentch included (Birdy, Discord 2026-11-19).
-  const isTzeentchPsyker = (unit.is_character || unit.is_monster) && !unit.is_psyker && (statModMark === 'Tzeentch' || allMarks || !!item.blackCrusadeHQ);
+  // `statModMark` is null for a unit whose mark the datasheet FIXES (the Mutalith Vortex Beast, locked Tzeentch: its stats already carry the mark), but the
+  // mark's rule still applies to it: the effective mark counts (GH#323, Sophtym).
+  const isTzeentchPsyker = (unit.is_character || unit.is_monster) && !unit.is_psyker && (statModMark === 'Tzeentch' || effectiveMark === 'Tzeentch' || allMarks || !!item.blackCrusadeHQ);
   // Horus Heresy Thousand Sons (Cult Arcana, part of the archetype): every unit that is not a character, a Monstrous Creature or a vehicle is a Psyker
   const isArchetypePsyker = !!rule?.unitsArePsykers && !unit.is_psyker && !unit.is_character && !unit.is_monster && !unit.is_vehicle && !/monstrous/i.test(unit.unit_type ?? '');
   // Horus Heresy: the mark of Thousand Sons / Word Bearers makes a character model or Monstrous Creature a psyker
@@ -1222,6 +1226,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     const weaponPool = [
       ...(data.armory_general.weapons as import('../types/data').ArmoryItem[]),
       ...((data.archetype_armory?.general.weapons ?? []) as import('../types/data').ArmoryItem[]),
+      ...Object.values(data.allied ?? {}).flatMap(a => (a.archetype_armory?.general.weapons ?? []) as import('../types/data').ArmoryItem[]),
     ];
     // Match apostrophe-insensitively: the source spreadsheets mix the typographic apostrophe (’)
     // in weapon NAMES with the plain one (') in the prose that grants them, so an exact compare

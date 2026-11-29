@@ -728,6 +728,8 @@ export interface AlliedFaction {
   armory_general?: Armory;
   armory_marks?: Record<string, Armory>;
   armory_legions?: Record<string, Armory>;
+  /** The foreign armory this ally's OWN archetype grants (an allied Traitor Guard detachment -> the Chaos Space Marines armouries); see FactionData.archetype_armory. */
+  archetype_armory?: FactionData['archetype_armory'];
   /**
    * This faction's units also reach the PARENT codex's Armory. Set only where the supplement says
    * so: Forces of the Machine God opens with "The following rules can only be used in conjunction

@@ -339,6 +339,7 @@ export interface ArmyStore extends ArmyState {
   injectBorrowableArmories: (armories: Record<string, Armory> | null) => void;
   /** Same, but for the Allied Detachment's own archetype-granted intrinsic ally. */
   injectAlliedArchetypeFaction: (key: string, factionData: FactionData) => void;
+  injectAlliedArchetypeArmory: (factionData: FactionData | null, grantsMarks?: boolean) => void;
   importRoster: (json: string) => void;
   clearArmy: () => void;
 }
@@ -357,6 +358,7 @@ function mergeAlliedIntoData(data: FactionData, alliedFaction: string | undefine
       // engine charges the points and grants nothing (see AlliedFaction.armory_general).
       armory_general: alliedData.armory_general, armory_marks: alliedData.armory_marks,
       armory_legions: alliedData.armory_legions,
+      archetype_armory: alliedData.archetype_armory,
     } },
   };
 }
@@ -938,6 +940,21 @@ export const useArmyStore = create<ArmyStore>()(
             && s.data.traits.every((t, i) => t.name === next[i].name
                                           && t.foreign_faction === next[i].foreign_faction)) return {};
         return { data: { ...s.data, own_traits: own, traits: next } };
+      }),
+
+      // The same grant for the ALLIED detachment's own archetype (an allied Traitor Guard reaches the Chaos armouries and disciplines
+      // just as a primary one does, Discord 2026-11-29 Truesight). Lives on alliedData, which is what an allied unit's modal and
+      // validator read, and is copied into data.allied[...] so the resolver finds what was bought.
+      injectAlliedArchetypeArmory: (factionData: FactionData | null, grantsMarks = false) => set((s: S) => {
+        if (!s.alliedData) return {};
+        const next = factionData
+          ? { general: factionData.armory_general, marks: factionData.armory_marks, disciplines: factionData.disciplines ?? {}, grantsMarks }
+          : undefined;
+        const cur = s.alliedData.archetype_armory;
+        if (!next && !cur) return {};
+        if (next && cur?.general === next.general && cur.grantsMarks === grantsMarks) return {};
+        const newAlliedData: FactionData = { ...s.alliedData, archetype_armory: next };
+        return { alliedData: newAlliedData, data: s.data ? mergeAlliedIntoData(s.data, s.alliedFaction, newAlliedData) : s.data };
       }),
 
       injectArchetypeArmory: (factionData: FactionData | null, grantsMarks = false) => set((s: S) => {
