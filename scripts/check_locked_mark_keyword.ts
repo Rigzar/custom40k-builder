@@ -4,7 +4,8 @@
  *   npx tsx scripts/check_locked_mark_keyword.ts
  */
 import { FACTION_LOADERS } from '../src/data/loaders';
-import { effectiveKeywords } from '../src/engine/keywords';
+import { effectiveKeywords, isItemRequirementsBlocked } from '../src/engine/keywords';
+import { getArchetypeRule } from '../src/engine/archetypes';
 type Any = any;
 
 (async () => {
@@ -26,6 +27,34 @@ type Any = any;
             bad.push(`${fk}/${name}: gained ${god} without a locked mark`);
           }
         }
+      }
+    }
+  }
+  // The Black Legion Heavy bolter ("Only for models with the Mark of Khorne") through the real gate: a model that has the mark by default
+  // (Khorne Berzerkers), by choice, or from a cult archetype may take it; one without the mark, or with another god's, may not.
+  {
+    const csm: Any = await (FACTION_LOADERS as Any).chaos_space_marines();
+    const arm: Any = csm.armory_legions?.['Black Legion'];
+    const hb: Any = (arm?.weapons ?? []).find((w: Any) => w.name === 'Heavy bolter' && /Mark of Khorne/i.test(w.abilities ?? ''));
+    if (!hb) bad.push('Black Legion "Heavy bolter ... Mark of Khorne" not found');
+    else if (!hb.requires_keywords?.length) bad.push('the Mark of Khorne Heavy bolter has no gate');
+    else {
+      const rule = (n: string) => getArchetypeRule(n);
+      const cases: Array<[string, string, string | null, string | null, boolean]> = [
+        // unit, label, chosen mark, archetype, may buy
+        ['Khorne Berzerkers', 'Berzerkers (mark by default)', null, null, true],
+        ['Chaos Space Marines', 'Marine, no mark', null, null, false],
+        ['Chaos Space Marines', 'Marine, chose Khorne', 'Khorne', null, true],
+        ['Chaos Space Marines', 'Marine, chose Nurgle', 'Nurgle', null, false],
+        ['Chaos Space Marines', 'Marine under the Khorne cult archetype', null, 'Blood for the Blood God!', true],
+        ['Plague Marines', 'Plague Marines (Nurgle by default)', null, null, false],
+      ];
+      for (const [uname, label, mark, arch, may] of cases) {
+        const u: Any = csm.units[uname];
+        if (!u) { bad.push(`${uname} not found`); continue; }
+        const kws = effectiveKeywords(u, { unitName: uname, mark } as Any, arch ? rule(arch) : null);
+        const blocked = isItemRequirementsBlocked(hb, kws);
+        if (blocked === may) bad.push(`${label}: Heavy bolter ${blocked ? 'blocked' : 'open'}, expected ${may ? 'open' : 'blocked'}`);
       }
     }
   }
