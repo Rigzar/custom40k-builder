@@ -26,6 +26,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     description: "FIXED 2026-11-28. A psyker that knows a whole discipline could only swap the whole discipline. Psychic training and Baleful tome now add single powers from the other disciplines, and Cult initiate one Cult Power, as the items read. Checked in the browser for Psychic training; Cult initiate shares the code and was not clicked through."
   },
   {
+    id: "ki-locked-mark-not-a-keyword-01",
+    status: "fixed",
+    title: "Units with a fixed Mark of Chaos did not have the god as a keyword (Discord, DemonGyro)",
+    description: "FIXED 2026-11-29. A mark the player picks was added to the unit's keywords, but a mark the datasheet fixes (`locked_mark`: Rubric Marines = Tzeentch, Plague Marines = Nurgle, Skull Cannon = Khorne; 60 units across the Chaos Space Marines and Chaos Daemons sheets) was not: the sheet lists the Legion (\"Thousand Sons\") or nothing. The keyword is derived from the locked mark in `effectiveKeywords`, the one place keywords are computed, instead of editing the sheet's keyword column. Checked on every unit of every codex (scripts/check_locked_mark_keyword.ts) and with a before/after snapshot of every weapon profile (no difference). No rule in the data reads a god keyword today, so nothing else changes. Still open, not a bug: the Black Legion Heavy bolter says \"Only for models with the Mark of Khorne\" and is not gated by the app (the sentence is recognised and left without a gate on purpose, src/data/textGates.ts): making it a real restriction is a rules decision.",
+  },
+  {
     id: "ki-allied-csm-nested-daemons-entourage-01",
     status: "fixed",
     title: "Allied Chaos Space Marines with nested Daemons: a Greater Daemon and its Herald counted 2 HQ (Discord, DemonGyro)",
