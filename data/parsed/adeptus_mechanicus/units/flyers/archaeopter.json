@@ -73,7 +73,7 @@
         {
             "header": "May swap both Cognis heavy stubbers",
             "constraint": {
-                "type": "one"
+                "type": "every"
             },
             "choices": [
                 {
@@ -106,7 +106,7 @@
         {
             "header": "May swap the Twin-linked cognis heavy stubber",
             "constraint": {
-                "type": "one"
+                "type": "every"
             },
             "choices": [
                 {

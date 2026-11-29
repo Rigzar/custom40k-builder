@@ -55,7 +55,7 @@
         {
             "header": "May be equipped with an additional Storm bolter for +11 points.",
             "constraint": {
-                "type": "one"
+                "type": "every"
             },
             "choices": [
                 {

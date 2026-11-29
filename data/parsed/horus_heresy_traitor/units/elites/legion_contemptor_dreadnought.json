@@ -315,7 +315,7 @@
         {
             "header": "Can be equipped with a Cyclone missile launcher for +80 points.",
             "constraint": {
-                "type": "one"
+                "type": "every"
             },
             "choices": [
                 {

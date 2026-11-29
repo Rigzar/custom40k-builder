@@ -25,6 +25,7 @@
 
 import type { FactionData } from '../types/data';
 import { applyTextGates } from './textGates';
+import { applyModelRatios } from './modelRatios';
 import { registerHhMarks } from '../engine/codex_horus_heresy/archetypes';
 import { applyDataOverrides, type DataOverrides } from '../engine/dataOverrides';
 import { applyKnightHouseholdRules } from './knightRules';
@@ -615,6 +616,7 @@ export const FACTION_LOADERS: Record<string, () => Promise<FactionData>> = Objec
      linkSharedCapGroups(data);
      applyArmoryModelTypes(data, k);
      applyTextGates(data);
+     applyModelRatios(data);
      applyIntrinsicAllies(data, k);
      if (k === 'knight_households') applyKnightHouseholdRules(data);
      // The supplements are not regenerated from a sheet by the unit update, so their corrections still apply.

@@ -73,7 +73,7 @@
         {
             "header": "Can replace the Multi-laser",
             "constraint": {
-                "type": "one"
+                "type": "every"
             },
             "choices": [
                 {
@@ -91,7 +91,7 @@
         {
             "header": "Can be equipped with one of the following",
             "constraint": {
-                "type": "one"
+                "type": "every"
             },
             "choices": [
                 {
