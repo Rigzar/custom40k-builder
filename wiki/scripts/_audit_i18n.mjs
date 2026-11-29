@@ -1,5 +1,6 @@
 import { readFileSync, existsSync } from 'node:fs';
-const strip = h => h.replace(/<(script|style)[\s\S]*?<\/\1>/g,'').replace(/<[^>]+>/g,'\n').replace(/&#38;/g,'&').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").split('\n').map(s=>s.trim()).filter(s=>s.length>25 && /[a-z]{4}/i.test(s));
+const stripTags = h => { let p; do { p = h; h = h.replace(/<(script|style)[\s\S]*?<\/\1>/g,'').replace(/<[^>]+>/g,'\n'); } while (h !== p); return h; };
+const strip = h => stripTags(h).replace(/&#38;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').split('\n').map(s=>s.trim()).filter(s=>s.length>25 && /[a-z]{4}/i.test(s));
 const pages = ['', 'rules', 'missions', 'glossary', 'factions', 'factions/space_marines', 'factions/space_marines/archetypes', 'factions/space_marines/armory', 'factions/space_marines/psychic', 'factions/space_marines/hq/captain', 'factions/orks', 'glossary/ward', 'factions/tyranids/units'];
 for (const l of ['de','es','ru','ja']) {
   for (const p of pages) {

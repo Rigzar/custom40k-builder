@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 const walk=(d,o=[])=>{for(const n of readdirSync(d)){const p=join(d,n);statSync(p).isDirectory()?walk(p,o):o.push(p)}return o};
 const files=walk('dist').filter(f=>f.endsWith('.html'));
-const vis=h=>h.replace(/<(script|style)[\s\S]*?<\/\1>/g,'').replace(/<[^>]+>/g,'\n');
+const vis=h=>{let p;do{p=h;h=h.replace(/<(script|style)[\s\S]*?<\/\1>/g,'').replace(/<[^>]+>/g,'\n')}while(h!==p);return h};
 const pats={undefined:/\bundefined\b/,NaN:/\bNaN\b/,object:/\[object/,braces:/\{\{|\}\}/,dunder:/__[a-z_]+__/,nullword:/\bnull\b/,amp:/&amp;amp;|&#38;#|&amp;#/,ptsMinus:/\bpts\b.*\bundefined/,emptyParen:/\(\s*\)/,dblspace:/ {3,}\S/};
 const hits={};
 for(const f of files){const t=vis(readFileSync(f,'utf8'));

@@ -48,7 +48,7 @@ function localise(html, lang) {
 
 function build(lang, outDir) {
   console.log(`\n[wiki] building ${lang} …`);
-  execFileSync(process.execPath, [join(ROOT, 'node_modules', 'astro', 'astro.js'), 'build', '--outDir', outDir], {
+  execFileSync(process.execPath, [join(ROOT, 'node_modules', 'astro', 'bin', 'astro.mjs'), 'build', '--outDir', outDir], {
     cwd: ROOT, stdio: 'inherit', env: { ...process.env, WIKI_LANG: lang },
   });
 }

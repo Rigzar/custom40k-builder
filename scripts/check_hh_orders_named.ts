@@ -13,7 +13,7 @@ import { FACTION_LOADERS } from '../src/data/loaders';
 import { useArmyStore } from '../src/store/army';
 import { resolveUnit } from '../src/engine/points';
 import { resolveUnitProfile } from '../src/engine/resolver';
-import { parseNamedChoices, namedWeaponsBlockedBy } from '../src/engine/equipMods';
+import { parseNamedChoices } from '../src/engine/equipMods';
 type Any = any;
 (async () => {
   const bad: string[] = [];

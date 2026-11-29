@@ -97,7 +97,10 @@ const fresh = generate(file);
 if (Object.keys(fresh.weaponAbilities).length < 30 || Object.keys(fresh.modelAbilities).length < 40) {
   throw new Error(`suspiciously few rules (${Object.keys(fresh.weaponAbilities).length} weapon, ${Object.keys(fresh.modelAbilities).length} model): not writing anything`);
 }
-const before = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
+// Read-or-null without a separate existence check (no check-then-use race).
+const readIfExists = (file) => { try { return fs.readFileSync(file, 'utf8'); } catch (e) { if (e && e.code === 'ENOENT') return null; throw e; } };
+const beforeText = readIfExists(OUT);
+const before = beforeText === null ? null : JSON.parse(beforeText);
 
 const changes = [];
 if (before) {
@@ -116,7 +119,7 @@ if (!same) fs.writeFileSync(OUT, JSON.stringify(fresh, null, 2) + '\n');
 if (before && changes.length) {
   fs.mkdirSync(path.dirname(LOG), { recursive: true });
   const head = '# Core Rules changelog (generated)\n\nEvery time `scripts/gen_core_rules.cjs` finds a rule added, removed or reworded in the Core Rules glossary (Special Rules: model and weapon abilities), it appends an entry here.\nNewest entry last.\n';
-  const old = fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8') : head;
+  const old = readIfExists(LOG) ?? head;
   const title = `${date} — Core Rules ${before.rulesVersion || '?'} → ${fresh.rulesVersion || '?'}`;
   fs.writeFileSync(LOG, old.replace(/\s*$/, '\n') + `\n## ${title}\n\n${changes.join('\n')}\n`);
 }

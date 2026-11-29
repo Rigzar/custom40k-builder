@@ -70,7 +70,7 @@ async function main() {
         army: [e], traitPool: [], alliedFaction: null, alliedArchetype: '', alliedLegacy: '',
         alliedTraitPool: [], campaignTraitBonus: 0, faction: key,
       };
-      const errs: Any[] = validateArmy(state, data) ?? [];
+      const errs: Any[] = validateArmy(state, data);
       const capErr = errs.some((x: Any) => /armour save on its datasheet|ward save from its own abilities/i
         .test(String(x?.text ?? '')));
 
