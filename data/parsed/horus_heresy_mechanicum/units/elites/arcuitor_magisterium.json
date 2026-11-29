@@ -1,0 +1,206 @@
+{
+    "name": "Arcuitor Magisterium",
+    "models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "2+",
+                "BS": "2+",
+                "S": "5",
+                "T": "5",
+                "W": "2",
+                "I": "4",
+                "A": "2",
+                "LD": "10",
+                "SV": "3+"
+            },
+            "name": "Arcuitor Magisterium",
+            "min": 1,
+            "max": 1,
+            "points": 85
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "An Arcuitor Magisterium is equipped with: Archaeotech pistol, Corposant stave, Cortex Controller",
+    "weapons": [
+        {
+            "name": "Archaeotech pistol",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "6",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "Armor pierching(3+), Master-crafted"
+        },
+        {
+            "name": "Corposant stave",
+            "range": "-",
+            "type": "Melee",
+            "s": "+2",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "Haywire"
+        },
+        {
+            "name": "Machinator Array",
+            "range": "",
+            "type": "",
+            "s": "",
+            "ap": "",
+            "d": "",
+            "abilities": "-"
+        },
+        {
+            "name": "- Melee",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Armourbane(1), Shred, Extra Attack(2)"
+        },
+        {
+            "name": "- Flamer",
+            "range": "9\"",
+            "type": "Assault 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1), Combi"
+        },
+        {
+            "name": "- Meltagun",
+            "range": "12\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "1",
+            "abilities": "AT(1), Melta, Combi"
+        },
+        {
+            "name": "Paragon blade",
+            "range": "-",
+            "type": "Melee",
+            "s": "1",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "Master-crafted, Unwieldy"
+        },
+        {
+            "name": "Photon thruster",
+            "range": "24\"",
+            "type": "Assault 2",
+            "s": "6",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "Armorbane(2), AT(1), Beam, Blind, Overheating"
+        },
+        {
+            "name": "Plasma fusil - Standard",
+            "range": "24\"",
+            "type": "Heavy 2",
+            "s": "7",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "AT(1)"
+        },
+        {
+            "name": "Plasma fusil - Overheating",
+            "range": "24\"",
+            "type": "Heavy 2",
+            "s": "8",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "AT(2), Overheating"
+        },
+        {
+            "name": "Servo arm",
+            "range": "-",
+            "type": "Melee",
+            "s": "x2",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(2), Extra Attack(1), Limit(1)"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "May be equipped with one of the following",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Photon gauntlet",
+                    "points": 17
+                },
+                {
+                    "name": "Plasma fusil",
+                    "points": 21
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "May swap its Corposant Stave for a Paragon Blade for +15 points.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Paragon blade",
+                    "points": 15
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Corposant stave"
+            ],
+            "per_model": false
+        },
+        {
+            "header": "May be equipped with one of the following",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Servo-arm",
+                    "points": 5
+                },
+                {
+                    "name": "Machinator Array",
+                    "points": 25
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
+    "abilities": [
+        "Ward(5+)",
+        "Assassin of the Magisterium: Only one unit of Arcuitor Magisterium may be taken per army.",
+        "Hunter Killer: May be joined by either a single Arlatax or Vorax model as part of this unit's AOP slot. These models may not detach. The joined models lose the \"Cybernetica\" rule and gains the \"Bodyguard\" ability. The joined model may receive any upgrade they would otherwise have access to, except the \"Paragon of Metal\" upgrade."
+    ],
+    "unit_type": "Character model, Infantry",
+    "keywords": [],
+    "is_vehicle": false,
+    "is_character": true,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Elites",
+    "default_size": 1,
+    "min_cost": 85
+}

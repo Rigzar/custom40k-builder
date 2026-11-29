@@ -38,6 +38,7 @@ export const FACTION_NAMES: Record<string, string> = {
   legion_of_the_damned: 'Legion of the Damned',
   horus_heresy_loyal:   'Horus Heresy: Loyal Legions',
   horus_heresy_traitor: 'Horus Heresy: Traitor Legions',
+  horus_heresy_mechanicum: 'Horus Heresy: Mechanicum',
 };
 
 /** Loader key → display name, for the reverse lookup a save path needs. */

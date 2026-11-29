@@ -431,6 +431,18 @@ async function loadFaction(key: string): Promise<FactionData> {
       return hh;
     }
 
+    // Alpha faction (admins and Servitors only, see factionCatalog.alpha): the Mechanicum book of the Horus Heresy project (TeCrisis's draft), built by
+    // scratch_cx/hh_codex/build_*.cjs + build_mech_extras.cjs. No Legions: units, one general Armory, its archetypes and traits, and the Cybertheurgy powers.
+    case 'horus_heresy_mechanicum': {
+      const [u, g, arch, discs] = await Promise.all([
+        import('../../data/parsed/horus_heresy_mechanicum/units/index').then(m => ({ default: { faction: m.faction, slot_to_units: m.slot_to_units, units: m.units } })),
+        import('../../data/parsed/horus_heresy_mechanicum/armory/general.json'),
+        import('../../data/parsed/horus_heresy_mechanicum/archetypes.json'),
+        import('../../data/parsed/horus_heresy_mechanicum/disciplines.json'),
+      ]);
+      return asm(u, g, arch, noRules, {}, {}, { disciplines: discs });
+    }
+
     case 'legion_of_the_damned': {
       const [u, rest] = await Promise.all([
         import('../../data/parsed/legion_of_the_damned/units/index'),
@@ -622,7 +634,7 @@ export const FACTION_LOADERS: Record<string, () => Promise<FactionData>> = Objec
   ['chaos_space_marines', 'chaos_daemons', 'space_marines', 'imperial_guard', 'adeptus_mechanicus',
    'adeptus_custodes', 'adeptus_sororitas', 'grey_knights', 'inquisition', 'imperial_navy', 'assassins', 'tau_empire',
    'necrons', 'orks', 'eldar', 'dark_eldar', 'genestealer_cults', 'harlequins', 'leagues_of_votann',
-   'tyranids', 'horus_heresy', 'legio_titanicus', 'legion_of_the_damned', 'horus_heresy_loyal', 'horus_heresy_traitor', 'knight_households'].map(k => [k, async () => {
+   'tyranids', 'horus_heresy', 'legio_titanicus', 'legion_of_the_damned', 'horus_heresy_loyal', 'horus_heresy_traitor', 'horus_heresy_mechanicum', 'knight_households'].map(k => [k, async () => {
      const data = await loadFaction(k);
      aliasRenamedUnits(data, k);
      normaliseMonsterFlag(data);
@@ -636,7 +648,7 @@ export const FACTION_LOADERS: Record<string, () => Promise<FactionData>> = Objec
      applyIntrinsicAllies(data, k);
      if (k === 'knight_households') applyKnightHouseholdRules(data);
      // The supplements are not regenerated from a sheet by the unit update, so their corrections still apply.
-     applyDataOverrides(data, (await getDataOverrides())[k], !['horus_heresy', 'legio_titanicus', 'legion_of_the_damned', 'escalation', 'horus_heresy_loyal', 'horus_heresy_traitor', 'knight_households'].includes(k));
+     applyDataOverrides(data, (await getDataOverrides())[k], !['horus_heresy', 'legio_titanicus', 'legion_of_the_damned', 'escalation', 'horus_heresy_loyal', 'horus_heresy_traitor', 'horus_heresy_mechanicum', 'knight_households'].includes(k));
      return data;
    }])
 );

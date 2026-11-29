@@ -1,0 +1,59 @@
+{
+    "name": "Cyber Occularis",
+    "models": [
+        {
+            "stats": {
+                "M": "12\"",
+                "WS": "6+",
+                "BS": "4+",
+                "S": "2",
+                "T": "2",
+                "W": "1",
+                "I": "4",
+                "A": "1",
+                "LD": "9",
+                "SV": "3+"
+            },
+            "name": "Cyber Occularis",
+            "min": 1,
+            "max": 3,
+            "points": 15
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "Each Cyber-Occularis is equipped with: Bionics; Las pistol",
+    "weapons": [
+        {
+            "name": "Las pistol",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "3",
+            "ap": "0",
+            "d": "1",
+            "abilities": "-"
+        }
+    ],
+    "option_groups": [],
+    "abilities": [
+        "Advisor, Unyielding, Stealth, Squadron",
+        "Slave-Automata: Automatically passes any Leadership test. May not capture or contest objectives. May not perform Meta-Orders. May not attach or be attached to.",
+        "Warning Relay: Once per activation, a friendly unit within 3\" may be given the \"Acute Senses\" ability until the end of it's activation so long as this model remains within 3\" and is not destroyed.",
+        "Augur Sweep: Once per activation, an enemy unit in cover within 12\" reduces the penalty to to incoming ranged hit rolls by -1 until the end of the battle round (eg. Friendly units targetting an affected enemy suffers no To-Hit penalty for the enemy unit being in Light Cover)"
+    ],
+    "unit_type": "Jet Pack Infantry",
+    "keywords": [],
+    "is_vehicle": false,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": true,
+    "slot": "Elites",
+    "default_size": 1,
+    "min_cost": 15
+}

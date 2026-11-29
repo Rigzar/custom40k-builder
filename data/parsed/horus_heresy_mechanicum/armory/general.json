@@ -1,0 +1,395 @@
+{
+  "name": "Armory",
+  "weapons": [
+    {
+      "name": "Archaeotech pistol",
+      "term_compat": false,
+      "range": "12\"",
+      "type": "Pistol 1",
+      "s": "6",
+      "ap": "-2",
+      "d": "2",
+      "abilities": "Armor pierching(3+), Master-crafted",
+      "p_unit": 5,
+      "p_char": 10
+    },
+    {
+      "name": "Arc lance",
+      "term_compat": false,
+      "range": "",
+      "type": "",
+      "s": "",
+      "ap": "",
+      "d": "",
+      "abilities": "",
+      "p_unit": 7,
+      "p_char": 8,
+      "profiles": [
+        {
+          "name": "Shock",
+          "range": "12\"",
+          "type": "Pistol 1",
+          "s": "6",
+          "ap": "-1",
+          "d": "1",
+          "abilities": "Haywire"
+        },
+        {
+          "name": "Thrust",
+          "range": "-",
+          "type": "Melee",
+          "s": "+3",
+          "ap": "-1",
+          "d": "1",
+          "abilities": "Haywire"
+        }
+      ]
+    },
+    {
+      "name": "Frag grenade",
+      "term_compat": false,
+      "range": "6\"",
+      "type": "Grenade 1",
+      "s": "4",
+      "ap": "0",
+      "d": "1",
+      "abilities": "Blast(4)",
+      "p_unit": 1,
+      "p_char": 1
+    },
+    {
+      "name": "Corposant stave",
+      "term_compat": false,
+      "range": "-",
+      "type": "Melee",
+      "s": "+2",
+      "ap": "-2",
+      "d": "2",
+      "abilities": "Haywire",
+      "p_unit": 5,
+      "p_char": 5
+    },
+    {
+      "name": "Paragon bladeᵐ",
+      "term_compat": false,
+      "range": "-",
+      "type": "Melee",
+      "s": "+1",
+      "ap": "-4",
+      "d": "2",
+      "abilities": "Master-crafted, Unwieldy",
+      "p_unit": null,
+      "p_char": 15
+    },
+    {
+      "name": "Rad grenade",
+      "term_compat": false,
+      "range": "6\"",
+      "type": "Grenade 1",
+      "s": "4",
+      "ap": "0",
+      "d": "1",
+      "abilities": "Rad",
+      "p_unit": 1,
+      "p_char": 1
+    },
+    {
+      "name": "Volkite serpenta",
+      "term_compat": false,
+      "range": "10\"",
+      "type": "Pistol 1",
+      "s": "5",
+      "ap": "-1",
+      "d": "1",
+      "abilities": "Soul burn(6+)",
+      "p_unit": 1,
+      "p_char": 1
+    },
+    {
+      "name": "Ordinator Bombardment",
+      "term_compat": false,
+      "range": "Unlimited",
+      "type": "Heavy D3",
+      "s": "8",
+      "ap": "-3",
+      "d": "2",
+      "abilities": "Ammo(1), AT(2), Blast(6), Suppression(6), Tank Hunter",
+      "p_unit": null,
+      "p_char": null
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Augury Scanner",
+      "term_compat": false,
+      "desc": "The model and its attached unit gain the \"Acute Senses\" ability.",
+      "p_unit": 10,
+      "p_char": 10
+    },
+    {
+      "name": "Bionics",
+      "term_compat": false,
+      "desc": "The model gains the \"Warded\" ability.",
+      "p_unit": null,
+      "p_char": 14
+    },
+    {
+      "name": "Carapace Armour",
+      "term_compat": false,
+      "desc": "The model gains a 4+ armour save.",
+      "p_unit": 2,
+      "p_char": 2
+    },
+    {
+      "name": "Cortex Controller",
+      "term_compat": false,
+      "desc": "While within Cybernetica range of a model with a \"Cortex Controller\" equipment, units with the \"Cybernetica\" rule lose the \"Mindless\" special rule, gain \"Fearless\" instead.",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Cyber familiar",
+      "term_compat": false,
+      "desc": "The model may re-roll one ward save per battle round.",
+      "p_unit": 5,
+      "p_char": 5
+    },
+    {
+      "name": "Mag-inverter shield",
+      "term_compat": false,
+      "desc": "The model gains the abilities \"Deflect\" and \"Parry\".",
+      "p_unit": 2,
+      "p_char": 6
+    },
+    {
+      "name": "Paragon of Metal",
+      "term_compat": false,
+      "desc": "The model loses the \"Cybernetica\" rule and gains \"Fearless\". Unique. Models with \"Cybernetica\" only.",
+      "p_unit": 10,
+      "p_char": null
+    },
+    {
+      "name": "Rad Furnace",
+      "term_compat": false,
+      "desc": "All melee attacks by this model gain the \"Decimate\" special rule. This model is also immune to the effects of the \"Rad\" special rule.",
+      "p_unit": null,
+      "p_char": 20
+    },
+    {
+      "name": "ᵐ Only available to Magos Prime, Archmagos Prime, Magos Dominus, Archmagos Dominus, Magos Reductor, Archmagos Reductor",
+      "term_compat": false,
+      "desc": "",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "ORDERS OF HIGH TECHNO-ARCANA",
+      "term_compat": false,
+      "desc": "",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Archmandrite",
+      "term_compat": false,
+      "desc": "Gains access to an any one Cybertheurgy discipline. \"Battlesmith\" may also target units with the \"Cybernetica\" special rule and grant one of the following: The unit may use this model's BS until the end of its next activation; The unit gains \"Cognis\" on all ranged weapons.",
+      "p_unit": null,
+      "p_char": 15
+    },
+    {
+      "name": "Cybernetica",
+      "term_compat": false,
+      "desc": "All friendly Troops choices with the \"Cybernetica\" special rule gain \"Objective Secured!\". May join Monstrous Infantry units with the \"Cybernetica\" special rule.",
+      "p_unit": 15,
+      "p_char": 15
+    },
+    {
+      "name": "Lacryraemarta",
+      "term_compat": false,
+      "desc": "Gains access to the Ephemera Lacyraemarta Cybertheurgy powers but may only use these Cybertheurgy powers. To-Wound rolls against this model by weapons with the Poison special rule suffer a -1 modifier to the ability. \"Battlesmith\" may also target units with the \"Cybernetica\" special rule and grant one of the following: The unit regains 1 wound; The unit gains the \"Narthecium\" ability until the end of the battle round.",
+      "p_unit": 15,
+      "p_char": 15
+    },
+    {
+      "name": "Makrotek",
+      "term_compat": false,
+      "desc": "May re-roll \"Battlesmith\" rolls. Tech-Priest Auxilia may be taken as Troops slots.",
+      "p_unit": 15,
+      "p_char": 15
+    },
+    {
+      "name": "Malagra",
+      "term_compat": false,
+      "desc": "Tech-Priest Auxilia within this army gain the \"Outflank\" and \"Vanguard\" abilities. A single Arcuitor Magisterium unit may be taken as part of this unit's HQ slot. This unit size becomes 1-3, they gain \"Squadron\" and lose the \"Hunter Killer\" ability.",
+      "p_unit": 15,
+      "p_char": 15
+    },
+    {
+      "name": "Myrmidax",
+      "term_compat": false,
+      "desc": "Gains \"Favoured Enemy (Everything)\". Myrmidon Secutor and Myrmidon Destructor units gain \"Objective Secured!\".",
+      "p_unit": 15,
+      "p_char": 15
+    },
+    {
+      "name": "Ordinator",
+      "term_compat": false,
+      "desc": "Gains \"Tank Hunter\". Gains the \"Ordinator Bombardment\" weapon.",
+      "p_unit": 15,
+      "p_char": 15
+    },
+    {
+      "name": "Reductor",
+      "term_compat": false,
+      "desc": "Gains access to the Artificia Reductor Cybertheurgy powers but may only use these powers. \"Battlesmith\" may also target enemy vehicles or enemy units with the \"Cybernetica\" ability and perform one of the following actions: The target vehicle suffers a \"Critical Damage\" result on the Vehicle Damage Chart (vehicles only);  Cause 1 Mortal Wound (Unit with \"Cybernetica\" only).",
+      "p_unit": 15,
+      "p_char": 15
+    },
+    {
+      "name": "Counter-attack",
+      "term_compat": false,
+      "desc": "The model gains the ability \"Counter-attack\".",
+      "p_unit": null,
+      "p_char": null,
+      "category": "veteran",
+      "effect": {
+        "grants_abilities": [
+          "Counter-Attack"
+        ]
+      }
+    },
+    {
+      "name": "Favoured enemy",
+      "term_compat": false,
+      "desc": "The model gains the ability \"Favoured enemy\".",
+      "p_unit": null,
+      "p_char": null,
+      "category": "veteran",
+      "effect": {
+        "grants_abilities": [
+          "Favoured Enemy"
+        ]
+      }
+    },
+    {
+      "name": "Furious charge",
+      "term_compat": false,
+      "desc": "The model gains the ability \"Furious charge\".",
+      "p_unit": null,
+      "p_char": null,
+      "category": "veteran",
+      "effect": {
+        "grants_abilities": [
+          "Furious Charge"
+        ]
+      }
+    },
+    {
+      "name": "Infiltrator",
+      "term_compat": false,
+      "desc": "The model gains the ability \"Infiltrator\".",
+      "p_unit": null,
+      "p_char": null,
+      "category": "veteran",
+      "effect": {
+        "grants_abilities": [
+          "Infiltrator"
+        ]
+      }
+    },
+    {
+      "name": "Outflank",
+      "term_compat": false,
+      "desc": "The model gains the ability \"Outflank\".",
+      "p_unit": null,
+      "p_char": null,
+      "category": "veteran",
+      "effect": {
+        "grants_abilities": [
+          "Outflank"
+        ]
+      }
+    },
+    {
+      "name": "Tank hunter",
+      "term_compat": false,
+      "desc": "The model gains the ability \"Tank hunter\".",
+      "p_unit": null,
+      "p_char": null,
+      "category": "veteran",
+      "effect": {
+        "grants_abilities": [
+          "Tank Hunter"
+        ]
+      }
+    },
+    {
+      "name": "Terrain expert",
+      "term_compat": false,
+      "desc": "The model gains the abilities \"Move through cover\" and \"Use cover\".",
+      "p_unit": null,
+      "p_char": null,
+      "category": "veteran",
+      "effect": {
+        "grants_abilities": [
+          "Move Through Cover",
+          "Use Cover"
+        ]
+      }
+    },
+    {
+      "name": "Vanguard",
+      "term_compat": false,
+      "desc": "The model gains the ability \"Vanguard\".",
+      "p_unit": null,
+      "p_char": null,
+      "category": "veteran",
+      "effect": {
+        "grants_abilities": [
+          "Vanguard"
+        ]
+      }
+    },
+    {
+      "name": "Galvanic Traction Drive",
+      "term_compat": false,
+      "desc": "This model may re-roll failed dangerous terrain tests and gains the \"Move through cover\" ability.",
+      "p_unit": null,
+      "p_char": null,
+      "category": "vehicle"
+    },
+    {
+      "name": "Additional armor",
+      "term_compat": false,
+      "desc": "The model ignores the first \"Crew Shaken\" vehicle damage each round.",
+      "p_unit": null,
+      "p_char": null,
+      "category": "vehicle"
+    },
+    {
+      "name": "Hunter-killer missile",
+      "term_compat": false,
+      "desc": "The model gains a Hunter-killer missile.",
+      "p_unit": null,
+      "p_char": null,
+      "category": "vehicle"
+    },
+    {
+      "name": "Machine spirit",
+      "term_compat": false,
+      "desc": "If the model is under the effect of \"Crew shaken\", it may fire one weapon at BS 3+.",
+      "p_unit": null,
+      "p_char": null,
+      "category": "vehicle"
+    },
+    {
+      "name": "Smoke Launcher",
+      "term_compat": false,
+      "desc": "The model may use its Smoke Launcher once per game:\n- During normal activation, instead of firing weapons.\n- If it has not yet carried out its order this round and is targeted by an enemy unit. The order is consumed by doing so.\nEnemy units may only deal glancing hits with ranged attacks until the next activation.",
+      "p_unit": null,
+      "p_char": null,
+      "category": "vehicle"
+    }
+  ],
+  "daemon_weapons": []
+}

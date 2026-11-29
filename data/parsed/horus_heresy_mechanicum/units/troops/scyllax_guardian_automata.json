@@ -1,0 +1,192 @@
+{
+    "name": "Scyllax Guardian-Automata",
+    "models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "4+",
+                "BS": "3+",
+                "S": "4",
+                "T": "5",
+                "W": "2",
+                "I": "3",
+                "A": "3",
+                "LD": "6",
+                "SV": "4+"
+            },
+            "name": "Scyllax",
+            "min": 4,
+            "max": 16,
+            "points": 61
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "Every model is equipped with: Bionics; Kraken boltgun; Rad furnace",
+    "weapons": [
+        {
+            "name": "Flamer",
+            "range": "9\"",
+            "type": "Assault 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1)"
+        },
+        {
+            "name": "Graviton gun",
+            "range": "18\"",
+            "type": "Heavy 1",
+            "s": "5",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "Blast(4), Graviton, Sunder(2)"
+        },
+        {
+            "name": "Irad-cleanser",
+            "range": "9\"",
+            "type": "Assault 4",
+            "s": "2",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Auto Hit, Poison(2+), Rad, Sunder(1)"
+        },
+        {
+            "name": "Maxima boltgun",
+            "range": "12\"",
+            "type": "Assault 3",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Meltagun",
+            "range": "12\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "1",
+            "abilities": "AT(1), Melta"
+        },
+        {
+            "name": "Plasma gun - Standard",
+            "range": "24\"",
+            "type": "Rapid Fire 1",
+            "s": "7",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "AT(1)"
+        },
+        {
+            "name": "Plasma gun - Overheating",
+            "range": "24\"",
+            "type": "Rapid Fire 1",
+            "s": "8",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "AT(2), Overheating"
+        },
+        {
+            "name": "Rotor cannon",
+            "range": "30\"",
+            "type": "Assault 4",
+            "s": "5",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Suppression(3)"
+        },
+        {
+            "name": "Volkite charger",
+            "range": "15\"",
+            "type": "Assault 2",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Soul burn(6+)"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "Any model may swap their Kraken boltgun",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Maxima boltgun",
+                    "points": 0
+                },
+                {
+                    "name": "Flamer",
+                    "points": 5
+                },
+                {
+                    "name": "Rotor cannon",
+                    "points": 5
+                },
+                {
+                    "name": "Volkite charger",
+                    "points": 5
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Kraken boltgun"
+            ]
+        },
+        {
+            "header": "For every 4 models, one Scyllax may swap their Kraken boltgun for",
+            "constraint": {
+                "type": "per_n",
+                "per_n": 4,
+                "count_per_n": 1
+            },
+            "choices": [
+                {
+                    "name": "Graviton gun",
+                    "points": 2
+                },
+                {
+                    "name": "Plasma gun",
+                    "points": 3
+                },
+                {
+                    "name": "Irad-cleanser",
+                    "points": 3
+                },
+                {
+                    "name": "Meltagun",
+                    "points": 5
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Kraken boltgun"
+            ]
+        }
+    ],
+    "abilities": [
+        "Canticles of the Omnissiah, Move through cover, Unyielding",
+        "Guardian-Automata: Unless joined by a character, this unit may not perform Advance Orders and suffers a -1 to Initiative."
+    ],
+    "unit_type": "Infantry",
+    "keywords": [],
+    "is_vehicle": false,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Troops",
+    "default_size": 4,
+    "min_cost": 244
+}

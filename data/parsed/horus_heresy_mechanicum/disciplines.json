@@ -1,0 +1,164 @@
+{
+  "Cybertheurgy": [
+    {
+      "name": "Rite of Celerity",
+      "type": "Augmentation",
+      "range": "Cybernetica range",
+      "target": "Friendly unit with \"Cybernetica\" special rule",
+      "cast_value": "Ld 0",
+      "effect": "The target gains +2 Initiative until the end of their next Activation.",
+      "duration": "Instant",
+      "complexity": "Normal"
+    },
+    {
+      "name": "Rite of Eternity",
+      "type": "Augmentation",
+      "range": "Cybernetica range",
+      "target": "Friendly model with \"Cybernetica\" special rule",
+      "cast_value": "Ld 0",
+      "effect": "The chosen model immediately regains 1 Wound.",
+      "duration": "Instant",
+      "complexity": "Normal"
+    },
+    {
+      "name": "Rite of Fury",
+      "type": "Augmentation",
+      "range": "Cybernetica range",
+      "target": "Friendly unit with \"Cybernetica\" special rule",
+      "cast_value": "Ld -1",
+      "effect": "The target gains +2 Attacks until the end of their next Activation.",
+      "duration": "Until the caster's next activation",
+      "complexity": "Basic"
+    },
+    {
+      "name": "Rite of Destruction",
+      "type": "Augmentation",
+      "range": "Cybernetica range",
+      "target": "Friendly unit with \"Cybernetica\" special rule",
+      "cast_value": "Ld -1",
+      "effect": "The target's ranged weapons gain \"Deflagrate(5+)\".",
+      "duration": "Until the caster's next activation",
+      "complexity": "Basic"
+    },
+    {
+      "name": "Rite of Immolation",
+      "type": "Augmentation",
+      "range": "Cybernetica range",
+      "target": "Friendly unit with \"Cybernetica\" special rule",
+      "cast_value": "Ld -3",
+      "effect": "The target is destroyed and explodes like a vehicle with a 6\" radius with a Strength equal to its Toughness and AP equal to 6 minus the Armour Save number (eg. 2+ being AP:-4; 3+ being AP:-3; 4+ becoming -2, etc).",
+      "duration": "Until the caster's next activation",
+      "complexity": "Basic"
+    }
+  ],
+  "Artificia Machina": [
+    {
+      "name": "Animatus Integro",
+      "type": "Augmentation",
+      "range": "12\"",
+      "target": "Friendly unit (vehicle)",
+      "cast_value": "Ld 0",
+      "effect": "Roll a D6. On a 4+, one \"Weapon destroyed\" or \"Engine damage\" result is removed from the vehicle, or 1 hull point is restored. Alternatively, a vehicle within 6\" can reroll a hit roll and a wound or armor penetration roll.",
+      "duration": "Instant",
+      "complexity": "Normal"
+    },
+    {
+      "name": "Animatus Excindor",
+      "type": "Witchfire",
+      "range": "12\"",
+      "target": "Enemy unit",
+      "cast_value": "Ld 0",
+      "effect": "The target suffers D6 automatic hits with Strength: 1 AP: -5 D: 1; Haywire",
+      "duration": "Instant",
+      "complexity": "Normal"
+    }
+  ],
+  "Artificia Cybernetica": [
+    {
+      "name": "Cybernetica Extortus",
+      "type": "Augmentation",
+      "range": "Cybernetica range",
+      "target": "Friendly unit with \"Cybernetica\" special rule",
+      "cast_value": "Ld 0",
+      "effect": "The target gains one of the following: Frenzy(6\"); +1 BS; Acute Senses",
+      "duration": "Instant",
+      "complexity": "Normal"
+    },
+    {
+      "name": "Mordeo Cogita",
+      "type": "Malediction",
+      "range": "12\"",
+      "target": "Enemy unit",
+      "cast_value": "Ld 0",
+      "effect": "The target suffers one automatic hit with Strength: 10 AP-5 D:3 AT(1)",
+      "duration": "Instant",
+      "complexity": "Normal"
+    }
+  ],
+  "Ephemera Incursus": [
+    {
+      "name": "Ephemera Perfidiae",
+      "type": "Augmentation",
+      "range": "Cybernetica range",
+      "target": "Friendly unit with \"Cybernetica\" special rule or Vehicle unit type.",
+      "cast_value": "Ld 0",
+      "effect": "The target immediately performs a ranged attack with one ranged weapon against an enemy unit within line of sight of both the Cybertheurgist and Cybertheurgy power target. This attack follows the normal rules for ranged combat as though the target unit was performing a \"Stand and shoot\" order. This ranged attack does not affect the performance of the target unit during its own activation though rules such as Ammo still apply.",
+      "duration": "Instant",
+      "complexity": "Normal"
+    },
+    {
+      "name": "Ephemera Exocluo",
+      "type": "Witchfire",
+      "range": "24\"",
+      "target": "Enemy unit",
+      "cast_value": "Ld 0",
+      "effect": "The target may perform melee attacks using the following profile: Strength: U AP-3 D:1 Poison(2+), Rad",
+      "duration": "Instant",
+      "complexity": "Normal"
+    }
+  ],
+  "Ephemera Lacyraemarta": [
+    {
+      "name": "Ephemera Instigare",
+      "type": "Augmentation",
+      "range": "Cybernetica range",
+      "target": "Friendly unit with \"Cybernetica\" special rule or Vehicle unit type.",
+      "cast_value": "Ld 0",
+      "effect": "The target unit increases its Movement by twice its Initiative, and gains the Furious Charge ability until end of its next activation.",
+      "duration": "Instant",
+      "complexity": "Normal"
+    },
+    {
+      "name": "Ephemera Excrusis",
+      "type": "Witchfire",
+      "range": "-",
+      "target": "Self",
+      "cast_value": "Ld 0",
+      "effect": "The target suffers 6 automatic hits with Strength: 3 AP: -0 D: 1; Blind.",
+      "duration": "Instant",
+      "complexity": "Normal"
+    }
+  ],
+  "Artificia Reductor": [
+    {
+      "name": "Porta Fractis",
+      "type": "Malediction",
+      "range": "12\"",
+      "target": "One enemy unit embarked within a fortification, terrain zone, or transport.",
+      "cast_value": "Ld 0",
+      "effect": "The target must immediately disembark and perform a test as though from Suppressive Fire.",
+      "duration": "Instant",
+      "complexity": "Normal"
+    },
+    {
+      "name": "Manos Ruinus",
+      "type": "Augmentation",
+      "range": "-",
+      "target": "Self",
+      "cast_value": "Ld 0",
+      "effect": "The target may perform one melee attack until end of next activation at Initiative 1 with Strength: 10 AP-5 D:2 AT(2), Tank Hunter",
+      "duration": "Instant",
+      "complexity": "Normal"
+    }
+  ]
+}

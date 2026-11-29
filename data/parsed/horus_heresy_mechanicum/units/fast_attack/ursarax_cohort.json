@@ -1,0 +1,115 @@
+{
+    "name": "Ursarax Cohort",
+    "models": [
+        {
+            "stats": {
+                "M": "12\"",
+                "WS": "3+",
+                "BS": "4+",
+                "S": "4",
+                "T": "5",
+                "W": "3",
+                "I": "2",
+                "A": "3",
+                "LD": "7",
+                "SV": "4+"
+            },
+            "name": "Ursarax",
+            "min": 3,
+            "max": 9,
+            "points": 55
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "Every model is equipped with: Bionics; Pair of lightning claws; Volkite Incinerator",
+    "weapons": [
+        {
+            "name": "Pair of lightning claws",
+            "range": "-",
+            "type": "Melee",
+            "s": "U",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Extra Attack(2), Shred, Unwieldy"
+        },
+        {
+            "name": "Pair of power fists",
+            "range": "-",
+            "type": "Melee",
+            "s": "x2",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "Extra Attack(2), AT(2), Slow(-2)"
+        },
+        {
+            "name": "Volkite Incinerator",
+            "range": "",
+            "type": "",
+            "s": "",
+            "ap": "",
+            "d": "",
+            "abilities": "-"
+        },
+        {
+            "name": "- Melee",
+            "range": "-",
+            "type": "Melee",
+            "s": "+2",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "Limit(1)"
+        },
+        {
+            "name": "- Ranged",
+            "range": "10\"",
+            "type": "Assault 2",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Soul Burn(6+)"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "For every 3 models, one Ursara may swap their Pair of lightning claws",
+            "constraint": {
+                "type": "per_n",
+                "per_n": 3,
+                "count_per_n": 1
+            },
+            "choices": [
+                {
+                    "name": "Pair of power fists",
+                    "points": 15
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Pair of lightning claws"
+            ]
+        }
+    ],
+    "abilities": [
+        "Canticles of the Omnissiah, Massive(1), Unyielding",
+        "Lorica Thallax: May not pursue fleeing units during combat resolution.",
+        "Prisoned: When using the melee profile of the Volkite Incinerator, the model may only make 1 attack regardless of their Attack stat. This attack may not target vehicles or Monstrous Creatures."
+    ],
+    "unit_type": "Jump Pack Infantry",
+    "keywords": [],
+    "is_vehicle": false,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Fast Attack",
+    "default_size": 3,
+    "min_cost": 165
+}
