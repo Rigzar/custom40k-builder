@@ -92,7 +92,7 @@
         {
             "header": "Must pick one weapon from this list",
             "constraint": {
-                "type": "one"
+                "type": "every"
             },
             "choices": [
                 {
