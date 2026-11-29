@@ -26,6 +26,18 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     description: "FIXED 2026-11-28. A psyker that knows a whole discipline could only swap the whole discipline. Psychic training and Baleful tome now add single powers from the other disciplines, and Cult initiate one Cult Power, as the items read. Checked in the browser for Psychic training; Cult initiate shares the code and was not clicked through."
   },
   {
+    id: "ki-option-wording-vs-constraint-01",
+    status: "fixed",
+    title: "Two option groups did not enforce what their sheet sentence says (Infiltrator Squad Helix Adept, Sisters Novitiate Autoguns)",
+    description: "FIXED 2026-11-29, found by comparing every option group's sentence (1,717 groups, 985 distinct wordings) with the constraint the engine enforces, using DemonGyro's wording sheet as the idea for the test bench. Space Marines Infiltrator Squad: the sheet says \"For each 5 models, one Infiltrator Marine may be upgraded to a Helix Adept for +5 points\" and the group was `one`, so a squad of ten could buy one; it is `per_n` 5 x1 now (a counter capped at floor(size / 5), checked in the browser: /1 at 5 models, /2 at 10, stops at 2). Sisters Novitiate: \"All Sister Novitiate may swap their Autoguns\" (-> Close combat weapon, +0) was `one`, which swaps ONE model; the 36 other groups worded \"All X may swap\" or \"The entire squad may replace\" are `every`, and so is this one now (nine swaps price at 0, two Flamers + seven swaps resolve to the right weapon counts). `one` stays correct for \"all REMAINING models\" (Hearthkyn Warriors, Hernkyn Yaegirs), which allRemaining.ts expands to every remaining model. The check is scripts/check_option_wording.ts (mutation-tested: it fails on the two old values).",
+  },
+  {
+    id: "ki-option-wording-open-01",
+    status: "known",
+    title: "Option groups whose sentence and stored limit still disagree, not decided here (found by the wording check)",
+    description: "OPEN 2026-11-29. (1) Chaos Space Marines Accursed Cultists: \"Per 5 Accursed Cultist models you may set up 1 Torment\", while the sheet's model table gives the Torment its own row \"1-3\": the ratio is enforced nowhere (ten cultists can field three Torments, and the Torment has a minimum of one). Which of the two is the rule is Dominic's call. (2) Horus Heresy Loyal and Traitor (alpha, hidden): the Seeker Squad carries a Helix Adept sentence copied from the Infiltrator Squad (\"one Infiltrator Marine may be upgraded to a Helix Adept\"); the Crimson Paladins' \"for each 5 models, one ... additional weapon\" is `one`; and \"Every model may gain Outflank\" (Land Speeder Squadron), \"Every Scout may be equipped with Power armour\" (Legion Scout Squad) and \"Any model may be equipped with Melta bombs / a Grenade harness\" (Deathshroud) are `one`, so they are charged once whatever the squad size. (3) Heavy hunter-killer missiles worded \"up to two\" but stored `one`: HH Kyzagan Assault Speeder and Excindio Battle-automata. (4) Orks Deff Dreads: \"Every model must pick two weapons\" is stored as a fixed maximum of two for the whole unit, not two per model; not looked into further (a Deff Dread note is already with Dominic). The wording check lists (1) and (2) as known exceptions so it stays green without hiding them.",
+  },
+  {
     id: "ki-keyword-tooltips-partial-01",
     status: "known",
     title: "Hover text for keywords and rule names is still partial (Discord, Celestine and TeCrisis)",
