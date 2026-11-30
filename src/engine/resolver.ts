@@ -963,7 +963,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // purchase a second one" — only for units with an explicit veteran_max (the Doctrina-eligible
   // roster), not units defaulting to the generic fallback of 2.
   const traitVetMaxBonus = unit.veteran_max != null
-    ? state.traitPool.reduce((s, n) => s + (data.traits.find(t => t.name === n)?.veteran_max_bonus ?? 0), 0)
+    ? state.traitPool.reduce((s, n) => s + ((data.traits ?? []).find(t => t.name === n)?.veteran_max_bonus ?? 0), 0)   // `?? []`: an ally's slice of data.allied has no traits
     : 0;
   const vetMax = Math.max(0, (unit.veteran_max ?? 2) - (markUsesVetSlot ? 1 : 0) + traitVetMaxBonus);
   const effectiveHasVetAbilities = unit.has_veteran_abilities

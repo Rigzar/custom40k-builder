@@ -702,6 +702,8 @@
  "valSkirmishUnitExceeds": "Стычка: {unit} превышает 300 очк. ({pts}).",
  "valSkirmishSquadronMax": "Стычка: {unit} — эскадрилья, максимум 1 модель (сейчас {size}).",
  "valSkirmishCombinedArmour": "Стычка: суммарное значение брони {unit} равно {combined} (Перед {front} + Бок {side} + Тыл {rear}) — только один отряд в армии может достичь 34, остальные максимум 33.",
+ "valSkirmishCombinedArmourOver": "Стычка: суммарное значение брони {unit} равно {combined} (Перед {front} + Бок {side} + Тыл {rear}) — 34 это максимум для любого отряда, и достичь его может только один отряд в армии.",
+ "valSkirmishToughnessOver": "Стычка: {unit} имеет T{t} — T8 это максимум для любого отряда, и достичь его может только один отряд в армии.",
  "valSkirmishArmourSaveGain": "Стычка: {unit} получает броневой спасбросок 2+ от «{culprit}» — не допускается.",
  "valSkirmishInvSaveGain": "Стычка: {unit} получает ward-спасбросок 4+ или лучше от «{culprit}» — не допускается.",
  "valSkirmishToughnessGain": "Стычка: {unit} достигает T{t} за счёт снаряжения — только один отряд в армии может иметь T8, остальные максимум T7.",

@@ -362,6 +362,18 @@ function countInfantrySelections(state: ArmyState, data: FactionData, countAllie
 }
 
 /**
+ * The Dedicated Transport cap of Pitched and Epic: one per Infantry-type selection (Missions), except under the drop-pod archetypes, whose rule is
+ * "All units must start the game as passengers inside a Drop Pod": every unit of the army needs its pod, so every selection counts - a Captain
+ * Dreadnought or a Character has no Infantry type and used to be left without one. The transports themselves, Fortifications and Flyers do not
+ * ride a pod. See ArchetypeRule.everyUnitEmbarks.
+ */
+export function dedicatedTransportCap(state: ArmyState, data: FactionData, rule: Rule | undefined, countAllied: boolean): number {
+  if (!rule?.everyUnitEmbarks || countAllied) return countInfantrySelections(state, data, countAllied);
+  const NOT_PASSENGERS = new Set(['Dedicated Transport', 'Fortification', 'Fortifications', 'Flyer', 'Flyers']);
+  return state.army.filter(i => !(i.factionSource && isAlliedEntry(i, state.alliedFaction)) && !NOT_PASSENGERS.has(i.slot)).length;
+}
+
+/**
  * `freeSlots` is what `computeFreeSlotAdjustments` returned for this army. It has to be subtracted
  * HERE and not only in the slot-max check below: a unit that occupies no slot must not be able to
  * demand a whole extra Army Organisation Plan. Reported on the Necron Hexmark Destroyer, whose
@@ -3182,7 +3194,11 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
       const vStats = u.models[0]?.stats;
       if (vStats?.FRONT && vStats?.SIDE && vStats?.REAR) {
         const combined = parseInt(vStats.FRONT) + parseInt(vStats.SIDE) + parseInt(vStats.REAR);
-        if (combined >= 34) {
+        // "A single unit in your army may have a combined armour value of 34": 34 is the CEILING of that one unit, not a licence for any
+        // larger number (an Ironclad Dreadnought, 13+13+10 = 36, is out even as the single unit - Birdy, Discord 2026-11-30).
+        if (combined > 34) {
+          items.push({ type: 'error', text: T('valSkirmishCombinedArmourOver', { unit: item.unitName, combined, front: vStats.FRONT, side: vStats.SIDE, rear: vStats.REAR }) });
+        } else if (combined >= 34) {
           noteOffender(av34Offenders, item.id, T('valSkirmishCombinedArmour', { unit: item.unitName, combined, front: vStats.FRONT, side: vStats.SIDE, rear: vStats.REAR }));
         }
       }
@@ -3226,7 +3242,10 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
         .map(m => parseInt(String((m.stats as Record<string, string>)?.T ?? ''), 10))
         .filter(v => Number.isFinite(v));
       const bestT = tPrinted.length ? Math.max(...tPrinted) : null;
-      if (bestT !== null && bestT >= 8) {
+      // Same shape as the armour value: the one unit may have Toughness 8, nothing above it.
+      if (bestT !== null && bestT > 8) {
+        items.push({ type: 'error', text: T('valSkirmishToughnessOver', { unit: item.unitName, t: bestT }) });
+      } else if (bestT !== null && bestT >= 8) {
         noteOffender(t8Offenders, item.id, T('valSkirmishToughnessBase', { unit: item.unitName, t: bestT }));
       }
 
@@ -3255,7 +3274,9 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
         }
         const baseTopt = parseInt(String(u.models[0]?.stats?.T ?? '0'));
         const tDelta = sumMods('T');
-        if (baseTopt > 0 && baseTopt < 8 && tDelta > 0 && baseTopt + tDelta >= 8) {
+        if (baseTopt > 0 && baseTopt < 8 && tDelta > 0 && baseTopt + tDelta > 8) {
+          items.push({ type: 'error', text: T('valSkirmishToughnessOver', { unit: item.unitName, t: baseTopt + tDelta }) });
+        } else if (baseTopt > 0 && baseTopt < 8 && tDelta > 0 && baseTopt + tDelta >= 8) {
           noteOffender(t8Offenders, item.id, T('valSkirmishToughnessGain', { unit: item.unitName, t: baseTopt + tDelta }));
         }
       }
@@ -3291,7 +3312,9 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
         // Toughness 8+ from equipment delta
         const baseT = parseInt(String(u.models[0]?.stats?.T ?? '0'));
         const gainedT = mods.statDeltas['T'] ?? 0;
-        if (baseT > 0 && baseT + gainedT >= 8) {
+        if (baseT > 0 && baseT + gainedT > 8) {
+          items.push({ type: 'error', text: T('valSkirmishToughnessOver', { unit: item.unitName, t: baseT + gainedT }) });
+        } else if (baseT > 0 && baseT + gainedT >= 8) {
           noteOffender(t8Offenders, item.id, T('valSkirmishToughnessGain', { unit: item.unitName, t: baseT + gainedT }));
         }
 
@@ -3624,7 +3647,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
     // Dedicated Transport's Pitched/Epic cap is dynamic ("1 per Infantry-type selection"), not
     // the flat eng.aop value (Skirmish's flat "0-1" is correct as-is and untouched).
     const rawEffMax = (slot === 'Dedicated Transport' && (state.engagement === 'pitched' || state.engagement === 'epic'))
-      ? countInfantrySelections(state, data, false) + (isIntegratedSuppl ? countInfantrySelections(state, data, true) : 0)   // an integrated supplement's Infantry earn transports too (Legion of the Damned Rhino)
+      ? dedicatedTransportCap(state, data, rule, false) + (isIntegratedSuppl ? countInfantrySelections(state, data, true) : 0)   // an integrated supplement's Infantry earn transports too (Legion of the Damned Rhino)
       : (slot === 'HQ' && rule?.hqOverride)
         ? engMax
         : (eng.multiAop ? engMax * aopState.unlocked : engMax);
