@@ -154,7 +154,7 @@ export const CD_SPECIAL_ABILITIES: CdSpecialAbilityEntry[] = [
     name: 'Psyker access via Mark of Tzeentch',
     category: 'cast-system',
     text: 'A model becomes a psyker either innately (`is_psyker` on its datasheet) or via the Mark ' +
-      'of Tzeentch grant (Character/Monstrous Creature becomes a psyker, or gains +1 manifest/' +
+      'of Tzeentch grant (a character from the HQ slot or a Monstrous Creature becomes a psyker, or gains +1 manifest/' +
       'deny if already one — full grant text lives in CD_KEYWORDS\' Mark of Tzeentch entry).',
   },
 ];

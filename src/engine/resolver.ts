@@ -1040,7 +1040,8 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // A Black Crusade champion has the Mark of every god ("Designate as Black Crusade Champion"), Tzeentch included (Birdy, Discord 2026-11-19).
   // `statModMark` is null for a unit whose mark the datasheet FIXES (the Mutalith Vortex Beast, locked Tzeentch: its stats already carry the mark), but the
   // mark's rule still applies to it: the effective mark counts (GH#323, Sophtym).
-  const isTzeentchPsyker = (unit.is_character || unit.is_monster) && !unit.is_psyker && (statModMark === 'Tzeentch' || effectiveMark === 'Tzeentch' || allMarks || !!item.blackCrusadeHQ);
+  // CSM 1.13 / Chaos Daemons 1.4: "A character model FROM THE HQ SLOT or a Monstrous Creature becomes a psyker": a character in another slot does not.
+  const isTzeentchPsyker = ((unit.is_character && effectiveSlot === 'HQ') || unit.is_monster) && !unit.is_psyker && (statModMark === 'Tzeentch' || effectiveMark === 'Tzeentch' || allMarks || !!item.blackCrusadeHQ);
   // Horus Heresy Thousand Sons (Cult Arcana, part of the archetype): every unit that is not a character, a Monstrous Creature or a vehicle is a Psyker
   const isArchetypePsyker = !!rule?.unitsArePsykers && !unit.is_psyker && !unit.is_character && !unit.is_monster && !unit.is_vehicle && !/monstrous/i.test(unit.unit_type ?? '');
   // Horus Heresy: the mark of Thousand Sons / Word Bearers makes a character model or Monstrous Creature a psyker

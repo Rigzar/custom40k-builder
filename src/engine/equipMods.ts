@@ -230,8 +230,10 @@ export function parseEquipMods(
 
       // Negative stat deltas: "reduces its X and Y values by N" (e.g. Daemonic possession)
       // SOURCE: Daemonic possession — "reduces its BS and WS values by -1"
-      const reduceMatch = desc.match(/reduces? its\s+([\w\s]+)\s+values?\s+by\s+[-–]?(\d+)/i);
-      if (reduceMatch) {
+      // Every sentence counts: Daemonic possession (CSM 1.13) is now two bullets, "reduces its BS value by 1" and "reduces its WS value by 1
+      // (to a maximum of 4+)", and reading only the first one dropped the WS reduction.
+      const reduceMatches = [...desc.matchAll(/reduces? its\s+([\w\s]+)\s+values?\s+by\s+[-–]?(\d+)/gi)];
+      for (const reduceMatch of reduceMatches) {
         const delta = -parseInt(reduceMatch[2]);
         // Parse individual stat names from "BS and WS" or "BS"
         const statNames = reduceMatch[1].split(/\s+and\s+|\s*,\s*/i);
@@ -243,7 +245,8 @@ export function parseEquipMods(
             const skill = snTrim === 'BS' || snTrim === 'WS';
             mods.statDeltas[snTrim] = (mods.statDeltas[snTrim] ?? 0) + (skill ? -delta : delta);
             // Daemonic possession (sheet 2026-11): "...by 1 (to a maximum of 4+)" - the reduction stops at 4+.
-            const cap = skill ? desc.match(/to a maximum of (\d)\+/i) : null;
+            // The cap belongs to the sentence it closes: look only up to the next full stop or line break after this match.
+            const cap = skill ? desc.slice((reduceMatch.index ?? 0) + reduceMatch[0].length).match(/^[^.\n]*?to a maximum of (\d)\+/i) : null;
             if (cap) mods.skillCap = { ...(mods.skillCap ?? {}), [snTrim]: parseInt(cap[1]) };
           }
         }
@@ -262,6 +265,10 @@ export function parseEquipMods(
     // "Ward(X+)" is the new spelling in the sheets (2026-10); the sentence form still works for sheets not moved yet.
     const invuln = permanent.match(/(\d)\+\s+(?:ward|invulnerab(?:le|ility))\s+save/i) ?? permanent.match(/\bWard\((\d)\+\)/i);
     if (invuln) { const v = parseInt(invuln[1]); if (mods.invulnSave === null || v < mods.invulnSave) mods.invulnSave = v; }
+    // "The model gains the "Daemon" ability": Core Rules Daemon = 5+ ward save, Greater Daemon = 4+. The Daemonic possession sheet used to spell
+    // the save out ("Note: Ward(5+)"); CSM 1.13 dropped the note, so the ability name itself has to carry it.
+    const daemonGrant = permanent.match(/\bgains? the\s+["“”]?(Greater Daemon|Daemon)["“”]?\s+ability/i);
+    if (daemonGrant) { const v = /^greater/i.test(daemonGrant[1]) ? 4 : 5; if (mods.invulnSave === null || v < mods.invulnSave) mods.invulnSave = v; }
     // An optional per-attack trade ("may choose ... but gains +5 Strength for these attacks", Siege Breaker, GH#305)
     // is not added to the stat block (see AURA_PHRASES); show it as a described ability so the card still says what
     // the player can pick.

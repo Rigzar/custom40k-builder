@@ -163,8 +163,8 @@ These are finer gates the columns don't capture; parser can't derive cleanly, ne
     on 7+ remove a Crew Shaken / Engine Damage / Weapon Damage or restore 1 HP.
   - **Slaanesh:** +1 Initiative; character/Monstrous +2" Movement; Vehicles -1 Ld/CC result to
     hostiles within 18", -2 within 9".
-  - **Tzeentch:** "Warded" ability; character/Monstrous becomes a psyker (1 power any discipline),
-    or if already psyker manifests+denies +1 power/turn; Vehicles get a Warpflamer (9", Assault 4,
+  - **Tzeentch:** "Warded" ability; a character from the HQ slot or a Monstrous Creature becomes a psyker (1 power any discipline),
+    or if already psyker manifests+denies +1 power/turn (CSM 1.13); Vehicles get a Warpflamer (9", Assault 4,
     S4, AP-1, D1, Flames).
   - **Undivided** (`Mark of Chaos Undivided`): progressive kill-based benefits — 1st kill = one
     Mark benefit (non-char level), 2nd = character-level benefit, 3rd = one Daemon weapon ability
