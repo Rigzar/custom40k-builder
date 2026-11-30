@@ -87,9 +87,9 @@ export const csmResolve: FactionResolverFn = (base, item, unit, state, data) => 
         // Warded is the base benefit; vehicles and char/monsters get additional bonuses
         if (isVeh) {
           injectedAbilities.push('Mark of Tzeentch: Warded · Gains a Warpflamer (9″ Assault4 S4 AP−1)');
-        } else if ((isChar || isMon) && unit.is_psyker) {
+        } else if (((isChar && base.effectiveSlot === 'HQ') || isMon) && unit.is_psyker) {
           injectedAbilities.push('Mark of Tzeentch: Warded · +1 psychic power & deny per turn');
-        } else if (isChar || isMon) {
+        } else if ((isChar && base.effectiveSlot === 'HQ') || isMon) {
           injectedAbilities.push('Mark of Tzeentch: Warded · Becomes a psyker (1 power from any discipline)');
         } else {
           injectedAbilities.push('Warded');

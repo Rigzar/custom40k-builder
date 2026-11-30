@@ -102,7 +102,7 @@ export const cdResolve: FactionResolverFn = (base, item, unit, state, data) => {
 
   // ── Ascended Daemon Prince: all Marks ─────────────────────────────────────────
   // Its profile already carries the Marks' stats, but the Mark of Tzeentch's own rules still apply:
-  // "The model gains the Warded ability. A character model or Monstrous Creature becomes a psyker and
+  // "The model gains the Warded ability. A character model from the HQ slot or a Monstrous Creature becomes a psyker and
   // knows 1 power from any discipline. If the model is already a psyker, instead it can manifest and
   // deny an additional power per turn." (Reported 2026-10-08: it was psyker 1 or none, never 2.)
   if (hasAllMarksVariant(item, unit)) {
