@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v193_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v193a_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -66,6 +66,10 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Option wording", "Every ratio and every \"all models may swap\" sentence was compared with the limit the app enforces. The ones that disagreed are fixed and listed under their codex."],
         ["Sheets", "Every codex, the supplements, Core Rules 1.49, the Missions and Planetary Assault were compared with the live sheets again: no change."],
       ] },
+      { label: "Bugs", rows: [
+        ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "One Dedicated Transport per selection of the army, so a Dreadnought or a Character gets its pod too (DemonGyro)."],
+        ["Skirmish limits", "Combined armour value 34 and Toughness 8 are the ceiling of the single unit allowed: an Ironclad Dreadnought (36) is no longer valid (Birdy)."],
+      ] },
       { label: "Chaos Space Marines", rows: [
         ["Accursed Cultists", "The Torment is capped at one per five cultists, and the one the sheet includes stays with the unit."],
       ] },
@@ -73,6 +77,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Mutalith Vortex Beast", "Its fixed Mark of Tzeentch makes it a psyker, as the Mark says (Sophtym, #323)."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Allied Commissar", "A Commissar or a Penal Legion Squad in an Allied Detachment no longer blanks the page when you open the allies tab (Truesight)."],
         ["Allied Traitor Guard", "An Allied Detachment that is itself Traitor Guard reaches the Chaos Space Marines armouries (general and its Mark's) and the Chaos psychic disciplines, so its Tzeentch Psyker can take Tzeentch powers (Truesight)."],
         ["Heavy Ordnance Carriage, Destroyer Tank Hunter", "Each carriage picks its own weapon; each Destroyer of a squadron of two may swap or take its weapon."],
       ] },
@@ -113,6 +118,10 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Optionstexte", "Jedes Verhältnis und jeder Satz „alle Modelle dürfen tauschen“ wurde mit der Grenze verglichen, die die App durchsetzt. Was nicht übereinstimmte, ist korrigiert und steht unter dem jeweiligen Codex."],
         ["Datenblätter", "Jeder Codex, die Supplements, Core Rules 1.49, die Missions und Planetary Assault wurden erneut mit den Online-Datenblättern verglichen: keine Änderung."],
       ] },
+      { label: "Fehler", rows: [
+        ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "Ein Dedicated Transport pro Auswahl der Armee, damit auch ein Dreadnought oder ein Charakter seine Kapsel bekommt (DemonGyro)."],
+        ["Skirmish-Grenzen", "Kombinierter Panzerungswert 34 und Widerstand 8 sind die Obergrenze der einen erlaubten Einheit: ein Ironclad Dreadnought (36) ist nicht mehr gültig (Birdy)."],
+      ] },
       { label: "Chaos Space Marines", rows: [
         ["Accursed Cultists", "Der Torment ist auf einen pro fünf Kultisten begrenzt, und der vom Datenblatt enthaltene bleibt bei der Einheit."],
       ] },
@@ -120,6 +129,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Mutalith Vortex Beast", "Seine feste Marke des Tzeentch macht ihn zum Psioniker, wie es die Marke sagt (Sophtym, #323)."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Verbündeter Kommissar", "Ein Kommissar oder eine Penal Legion Squad in einem verbündeten Kontingent lässt die Seite beim Öffnen des Verbündeten-Tabs nicht mehr leer werden (Truesight)."],
         ["Verbündete Traitor Guard", "Ein verbündetes Kontingent, das selbst Traitor Guard ist, erreicht die Chaos-Space-Marines-Rüstkammern (allgemein und die seiner Marke) und die Chaos-Psi-Disziplinen; sein Tzeentch-Psioniker kann also Tzeentch-Kräfte nehmen (Truesight)."],
         ["Heavy Ordnance Carriage, Destroyer Tank Hunter", "Jede Lafette wählt ihre eigene Waffe; jeder Destroyer einer Staffel aus zwei darf seine Waffe tauschen oder nehmen."],
       ] },
@@ -160,6 +170,10 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Redacción de opciones", "Cada proporción y cada frase \"todos los modelos pueden cambiar\" se comparó con el límite que aplica la app. Las que no coincidían están corregidas y salen bajo su códice."],
         ["Hojas", "Todos los códices, los suplementos, Core Rules 1.49, las Missions y Planetary Assault se compararon otra vez con las hojas en vivo: sin cambios."],
       ] },
+      { label: "Errores", rows: [
+        ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "Un Dedicated Transport por selección del ejército, así que un Dreadnought o un Personaje también tiene su vaina (DemonGyro)."],
+        ["Límites de Skirmish", "El valor de blindaje combinado 34 y la Resistencia 8 son el techo de la única unidad permitida: un Ironclad Dreadnought (36) ya no es válido (Birdy)."],
+      ] },
       { label: "Chaos Space Marines", rows: [
         ["Accursed Cultists", "El Torment se limita a uno por cada cinco cultistas, y el que incluye la hoja se queda con la unidad."],
       ] },
@@ -167,6 +181,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Mutalith Vortex Beast", "Su Marca de Tzeentch fija lo hace psíquico, como dice la Marca (Sophtym, #323)."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Comisario aliado", "Un Comisario o una Penal Legion Squad en un Destacamento Aliado ya no deja la página en blanco al abrir la pestaña de aliados (Truesight)."],
         ["Traitor Guard aliada", "Un Destacamento Aliado que es él mismo Traitor Guard llega a las armerías de Chaos Space Marines (la general y la de su Marca) y a las disciplinas psíquicas del Caos, así que su psíquico de Tzeentch puede elegir poderes de Tzeentch (Truesight)."],
         ["Heavy Ordnance Carriage, Destroyer Tank Hunter", "Cada cureña elige su propia arma; cada Destroyer de un escuadrón de dos puede cambiar o llevar su arma."],
       ] },
@@ -207,6 +222,10 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Формулировки опций", "Каждая пропорция и каждая фраза «все модели могут заменить» сверена с ограничением, которое применяет приложение. Расхождения исправлены и указаны под своим кодексом."],
         ["Таблицы", "Все кодексы, дополнения, Core Rules 1.49, Missions и Planetary Assault ещё раз сверены с актуальными таблицами: без изменений."],
       ] },
+      { label: "Ошибки", rows: [
+        ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "Один Dedicated Transport на каждый выбор армии, поэтому Dreadnought или Персонаж тоже получает свою капсулу (DemonGyro)."],
+        ["Ограничения Skirmish", "Суммарное значение брони 34 и Стойкость 8 — потолок для единственного разрешённого отряда: Ironclad Dreadnought (36) больше не проходит (Birdy)."],
+      ] },
       { label: "Chaos Space Marines", rows: [
         ["Accursed Cultists", "Torment ограничен одним на пять культистов, а тот, что входит по таблице, остаётся с отрядом."],
       ] },
@@ -214,6 +233,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Mutalith Vortex Beast", "Его фиксированная Метка Тзинча делает его пси-способным, как сказано в Метке (Sophtym, #323)."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Союзный комиссар", "Комиссар или Penal Legion Squad в союзном отряде больше не оставляет пустую страницу при открытии вкладки союзников (Truesight)."],
         ["Союзный Traitor Guard", "Союзный отряд, который сам Traitor Guard, получает арсеналы Chaos Space Marines (общий и своей Метки) и пси-дисциплины Хаоса, поэтому его псайкер Тзинча может брать силы Тзинча (Truesight)."],
         ["Heavy Ordnance Carriage, Destroyer Tank Hunter", "Каждая установка выбирает своё оружие; каждый Destroyer в паре может заменить или взять оружие."],
       ] },
@@ -254,6 +274,10 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["オプションの文言", "すべての比率と「全モデルが交換できる」の文を、アプリが適用する上限と照合しました。食い違っていたものは修正し、各コデックスの項目に記載しています。"],
         ["シート", "すべてのコデックス、サプリメント、Core Rules 1.49、Missions、Planetary Assaultを最新のシートと再び照合しました：変更なし。"],
       ] },
+      { label: "不具合", rows: [
+        ["Drop Pod Assault、Tyrannocyte Assault、Dreadclaw Assault", "軍の選択ごとにDedicated Transportを1つ。Dreadnoughtやキャラクターもポッドを持てます（DemonGyro）。"],
+        ["Skirmishの上限", "合計装甲値34とToughness 8は、許される1ユニットの上限です。Ironclad Dreadnought（36）は無効になりました（Birdy）。"],
+      ] },
       { label: "Chaos Space Marines", rows: [
         ["Accursed Cultists", "Tormentはカルティスト5体につき1体までで、シートに含まれる1体はユニットに残ります。"],
       ] },
@@ -261,6 +285,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Mutalith Vortex Beast", "固定のMark of Tzeentchにより、マークの記述どおりサイカーになります（Sophtym、#323）。"],
       ] },
       { label: "Imperial Guard", rows: [
+        ["同盟のコミッサー", "同盟部隊のコミッサーやPenal Legion Squadがいても、同盟タブを開いたときにページが真っ白にならなくなりました（Truesight）。"],
         ["同盟のTraitor Guard", "自身がTraitor Guardである同盟部隊は、Chaos Space Marinesのアーモリー（一般とそのマークのもの）とカオスのサイキック・ディシプリンを使えるため、Tzeentchのサイカーが Tzeentchのパワーを選べます（Truesight）。"],
         ["Heavy Ordnance Carriage、Destroyer Tank Hunter", "各キャリッジが自分の武器を選びます。2両の部隊の各Destroyerが武器を交換または取得できます。"],
       ] },

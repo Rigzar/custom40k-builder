@@ -17,7 +17,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     id: "ki-skirmish-av34-t8-ceiling-01",
     status: "fixed",
     title: "Skirmish let a unit above armour value 34 or Toughness 8 through as the single allowed one (Discord, Birdy)",
-    description: "FIXED 2026-11-30. Missions, Skirmish: \"A single unit in your army may have a combined armour value of 34 ... A single unit may have Toughness 8.\" The check treated every unit at or above 34 (or T8) as a candidate for that single exception, so an Ironclad Dreadnought (13+13+10 = 36) and any T9 unit passed when alone. 34 and T8 are now the ceiling of the one allowed unit; a value above them is an error for every unit. New texts in all five languages (valSkirmishCombinedArmourOver, valSkirmishToughnessOver). Same reading as the Toughness rule next to it; ask the author if the wording was meant as a floor.",
+    description: "FIXED 2026-11-30. Missions, Skirmish: \"A single unit in your army may have a combined armour value of 34 ... A single unit may have Toughness 8.\" The check treated every unit at or above 34 (or T8) as a candidate for that single exception, so an Ironclad Dreadnought (13+13+10 = 36) and any T9 unit passed when alone. 34 and T8 are now the ceiling of the one allowed unit; a value above them is an error for every unit. New texts in all five languages (valSkirmishCombinedArmourOver, valSkirmishToughnessOver). Same reading as the Toughness rule next to it; the author confirmed it is a ceiling (atypicalhero, 2026-11-30).",
   },
   {
     id: "ki-gh-313-318-per-model-inline-options-01",
