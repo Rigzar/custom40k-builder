@@ -702,6 +702,8 @@
  "valSkirmishUnitExceeds": "スカーミッシュ：{unit} が300ptsを超えています（{pts}）。",
  "valSkirmishSquadronMax": "スカーミッシュ：{unit} はスコードロンです — 最大1モデル（現在 {size}）。",
  "valSkirmishCombinedArmour": "スカーミッシュ：{unit} の装甲値の合計は {combined}（前面 {front} + 側面 {side} + 背面 {rear}）— 軍内で34に達してよいのは1ユニットのみで、他は最大33です。",
+ "valSkirmishCombinedArmourOver": "スカーミッシュ：{unit} の装甲値の合計は {combined}（前面 {front} + 側面 {side} + 背面 {rear}）— どのユニットも最大34までで、34に達してよいのは軍内で1ユニットのみです。",
+ "valSkirmishToughnessOver": "スカーミッシュ：{unit} は T{t} です — どのユニットも最大 T8 までで、T8 にしてよいのは軍内で1ユニットのみです。",
  "valSkirmishArmourSaveGain": "スカーミッシュ：{unit} は「{culprit}」により2+のアーマー・セーヴを得ます — 不可です。",
  "valSkirmishInvSaveGain": "スカーミッシュ：{unit} は「{culprit}」により4+以上のウォード・セーヴを得ます — 不可です。",
  "valSkirmishToughnessGain": "スカーミッシュ：{unit} は装備により T{t} に達します — 軍内で T8 にしてよいのは1ユニットのみで、他は最大 T7 です。",

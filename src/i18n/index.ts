@@ -178,7 +178,7 @@ export type TranslationKey =
   | 'valAllyArchetypeHqNotAllowed' | 'valAllyArchetypeNoVetAbilities' | 'valAllyArchetypeForcedMarkConflict'
   | 'valAllyNoLegacy' | 'valAllyNoTraits' | 'valAllyTroopsRatioFail' | 'valAllyTroopsRatioOk'
   | 'valExtraAttackOneArmory' | 'valSkirmishUniqueLimit' | 'valSkirmishHqExceeds' | 'valSkirmishUnitExceeds' | 'valSkirmishSquadronMax'
-  | 'valSkirmishCombinedArmour' | 'valSkirmishArmourSaveGain' | 'valSkirmishInvSaveGain' | 'valSkirmishToughnessGain'
+  | 'valSkirmishCombinedArmourOver' | 'valSkirmishToughnessOver' | 'valSkirmishCombinedArmour' | 'valSkirmishArmourSaveGain' | 'valSkirmishInvSaveGain' | 'valSkirmishToughnessGain'
   | 'valSkirmishArmourSaveBase' | 'valSkirmishInvSaveBase' | 'valSkirmishToughnessBase'
   | 'valSkirmishDamageGain' | 'valPerNExceeded' | 'valFixedMaxExceeded' | 'valDisjointSquadSize'
   | 'valRatioPerNExceeded' | 'valCrossGroupPoolExceeded' | 'valMustPickWeapon' | 'valLowEpicOnly' | 'valLowExceeds33' | 'valLowOk'
@@ -1304,6 +1304,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSkirmishHqExceeds: 'Skirmish: HQ {unit} exceeds 150 pts ({pts}).',
     valSkirmishUnitExceeds: 'Skirmish: {unit} exceeds 300 pts ({pts}).',
     valSkirmishSquadronMax: 'Skirmish: {unit} is a Squadron — maximum 1 model (have {size}).',
+    valSkirmishCombinedArmourOver: 'Skirmish: {unit} has a combined armour value of {combined} (Front {front} + Side {side} + Rear {rear}) — 34 is the most any unit may have, and only one unit in the army may reach it.',
+    valSkirmishToughnessOver: 'Skirmish: {unit} is T{t} — T8 is the most any unit may have, and only one unit in the army may reach it.',
     valSkirmishCombinedArmour: 'Skirmish: {unit} has a combined armour value of {combined} (Front {front} + Side {side} + Rear {rear}) — only one unit in the army may reach 34, the rest max 33.',
     valSkirmishArmourSaveGain: 'Skirmish: {unit} gains a 2+ armour save from "{culprit}" — not allowed.',
     valSkirmishInvSaveGain: 'Skirmish: {unit} gains a 4+ or better ward save from "{culprit}" — not allowed.',
@@ -2524,6 +2526,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSkirmishHqExceeds: 'Skirmish: HQ {unit} überschreitet 150 Pkt ({pts}).',
     valSkirmishUnitExceeds: 'Skirmish: {unit} überschreitet 300 Pkt ({pts}).',
     valSkirmishSquadronMax: 'Skirmish: {unit} ist ein Geschwader — maximal 1 Modell (haben {size}).',
+    valSkirmishCombinedArmourOver: 'Skirmish: {unit} hat einen kombinierten Panzerungswert von {combined} (Front {front} + Seite {side} + Heck {rear}) — 34 ist das Maximum für jede Einheit, und nur eine Einheit der Armee darf es erreichen.',
+    valSkirmishToughnessOver: 'Skirmish: {unit} hat W{t} — W8 ist das Maximum für jede Einheit, und nur eine Einheit der Armee darf es erreichen.',
     valSkirmishCombinedArmour: 'Skirmish: {unit} hat einen kombinierten Panzerungswert von {combined} (Front {front} + Seite {side} + Heck {rear}) — nur eine Einheit der Armee darf 34 erreichen, alle anderen max. 33.',
     valSkirmishArmourSaveGain: 'Skirmish: {unit} erhält einen 2+ Rüstungswurf durch „{culprit}" — nicht erlaubt.',
     valSkirmishInvSaveGain: 'Skirmish: {unit} erhält einen 4+ oder besseren Schutzwurf durch „{culprit}" — nicht erlaubt.',
@@ -3744,6 +3748,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSkirmishHqExceeds: 'Skirmish: el HQ {unit} excede los 150 pts ({pts}).',
     valSkirmishUnitExceeds: 'Skirmish: {unit} excede los 300 pts ({pts}).',
     valSkirmishSquadronMax: 'Skirmish: {unit} es un Escuadrón — máximo 1 modelo (tienes {size}).',
+    valSkirmishCombinedArmourOver: 'Skirmish: {unit} tiene un valor de blindaje combinado de {combined} (Frontal {front} + Lateral {side} + Trasera {rear}) — 34 es lo máximo que puede tener cualquier unidad, y solo una unidad del ejército puede llegar a él.',
+    valSkirmishToughnessOver: 'Skirmish: {unit} tiene R{t} — R8 es lo máximo que puede tener cualquier unidad, y solo una unidad del ejército puede llegar a él.',
     valSkirmishCombinedArmour: 'Skirmish: {unit} tiene un valor de blindaje combinado de {combined} (Frontal {front} + Lateral {side} + Trasera {rear}) — solo una unidad del ejército puede llegar a 34, el resto máximo 33.',
     valSkirmishArmourSaveGain: 'Skirmish: {unit} obtiene una salvación de armadura de 2+ gracias a "{culprit}" — no permitido.',
     valSkirmishInvSaveGain: 'Skirmish: {unit} obtiene un ward save de 4+ o mejor gracias a "{culprit}" — no permitido.',

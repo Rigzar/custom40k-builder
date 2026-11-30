@@ -8,7 +8,7 @@ import { retinueFactionKeys, retinueEligible, RETINUE_MAX_MODELS } from '../engi
 import { ironLordGuardKeys, ironLordGuardEligible } from '../engine/ironLordGuard';
 import { getArchetypeRule, getEffectiveSlot, isUnitAllowed, getEffectiveHqLimits, archetypeSlotBonus, unlockingLegacies } from '../engine/archetypes';
 import { lowMoveEmbarkBlockReason } from '../engine/transportGate';
-import { computeFreeSlotAdjustments, computeAlliedFreeSlotAdjustments, freeSlotsFor, ctanShardCapBlockReason, pointCapBlockReason, engagementGateBlockReason, countInfantrySelections, getSlotUsage, getAopState } from '../engine/validators';
+import { computeFreeSlotAdjustments, computeAlliedFreeSlotAdjustments, freeSlotsFor, ctanShardCapBlockReason, pointCapBlockReason, engagementGateBlockReason, countInfantrySelections, dedicatedTransportCap, getSlotUsage, getAopState } from '../engine/validators';
 import { isArmyItemGateBlocked, getAssassinAccessAlignment, assassinAccessGroupLabel, inquisitionLegacyOrdoUnlocks, chamberMilitantOrdo } from '../engine/keywords';
 import type { FactionData } from '../types/data';
 import { SLOT_ICONS } from '../assets/slotIcons';
@@ -163,7 +163,10 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
      * the Elites/FA/HS maxima, which scale with the Troop count.
      */
     // ...and the ally's own "does not occupy a slot" unit rules come off the count, as in the validator (Skirmish gets none).
-    const allyFree = computeAlliedFreeSlotAdjustments(army, data as FactionData, alliedFactionKey, store);
+    // `data` here is the ally's SLICE of data.allied (units and slots, no traits), which is not a FactionData: the engine resolves
+    // every ally unit against what it is handed, and a unit with a veteran cap reads data.traits (Truesight, 2026-11-30: a Commissar in
+    // an allied Traitor Guard detachment blanked the page). The ally's own full data is what the validator passes, so pass the same.
+    const allyFree = computeAlliedFreeSlotAdjustments(army, (store.alliedData ?? data) as FactionData, alliedFactionKey, store);
     const usedAllied = (slot: string) =>
       Math.max(0, getSlotUsage(army, store.data!, slot, rule, alliedFactionKey ?? undefined, true, engagement) - freeSlotsFor(allyFree, slot));
     // Core Rules: each Troop beyond 1 grants +1 Elites/FA/HS slot — precompute troop count.
@@ -455,7 +458,7 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
         // Custom40k Missions ᵟ footnote) — the flat eng.aop value is just a placeholder for that
         // case; Skirmish's flat "0-1" is the real, non-dynamic cap and stays untouched.
         const rawScaledMax = (slot === 'Dedicated Transport' && (engagement === 'pitched' || engagement === 'epic'))
-          ? countInfantrySelections(store, primaryData, false)
+          ? dedicatedTransportCap(store, primaryData, rule, false)
           : (slot === 'HQ' && rule?.hqOverride)
             ? rawMax
             : eng.multiAop ? rawMax * aopMult : rawMax;

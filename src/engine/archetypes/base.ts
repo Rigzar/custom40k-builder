@@ -155,6 +155,14 @@ export interface ArchetypeRule {
    */
   lowMoveMustEmbark?: { creatureOnly?: boolean } | null;
   /**
+   * "All units must start the game as passengers inside a Drop Pod / Tyrannocyte / Dreadclaw Drop Pod" (SM Drop Pod Assault, Tyranid Tyrannocyte
+   * Assault, CSM Dreadclaw Assault). Every unit of the army needs a pod, so the Dedicated Transport cap of Pitched and Epic ("one per Infantry
+   * type selection") is read as one per selection of the army instead - a Captain Dreadnought and a Character have no Infantry type and were left
+   * without a pod (Discord, 2026-11-30: five pods wanted, the fifth refused). The sheets print no exception to the Infantry count, so this is the
+   * reading of "All units"; ask the author if it is wrong.
+   */
+  everyUnitEmbarks?: boolean;
+  /**
    * Grants every main-faction unit the ability to purchase a Mark of Chaos via `item.mark`,
    * even though the unit has no native mark option group of its own (Traitor Guard — IG units
    * don't carry CSM-style mark groups in their data). Pricing and vet-slot consumption for
@@ -429,6 +437,7 @@ export function fastArchetype(remapUnits: string[], extraNotes: string[] = []): 
 export function dropPodArchetype(vehicleName: string): ArchetypeRule {
   return {
     ...BASE,
+    everyUnitEmbarks: true,
     notes: [
       `All units must start the game as passengers inside a ${vehicleName}.`,
       `Half of all ${vehicleName}s (round up) arrive automatically in round 1. The rest arrive in round 2.`,

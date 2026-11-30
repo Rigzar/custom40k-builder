@@ -2,6 +2,24 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-allied-commissar-no-traits-crash-01",
+    status: "fixed",
+    title: "A Commissar in an allied detachment blanked the page (Discord, Truesight)",
+    description: "FIXED 2026-11-30. The allied slot panel handed the engine the ally's slice of data.allied (units, slots, armouries) cast to the full faction type; that slice has no traits, and resolving a unit that has a veteran cap (Commissar, Penal Legion Squad) reads the trait list to see whether a trait raises the cap. The cast hid the missing field from the compiler, so it crashed at runtime the moment the allies tab was opened. Fixed twice: the panel passes the ally's full data (what the validator already did), and the engine reads the trait list defensively. Guard: scripts/check_discord_2026_11_30.ts.",
+  },
+  {
+    id: "ki-drop-pod-assault-one-pod-per-infantry-01",
+    status: "fixed",
+    title: "Drop Pod Assault could not take a pod for every unit (Discord)",
+    description: "FIXED 2026-11-30, as a READING for the author to confirm. Drop Pod Assault (Space Marines), Tyrannocyte Assault (Tyranids) and Dreadclaw Assault (Chaos Space Marines) say \"All units must start the game as passengers inside a ...\", while the Dedicated Transport cap of Pitched and Epic is \"one per Infantry type selection\". A Captain Dreadnought, a Character on foot or a Dreadnought has no Infantry type, so five units asked for five pods and the fifth was refused. Under these three archetypes the cap is now one per selection of the army (ArchetypeRule.everyUnitEmbarks; Dedicated Transports, Fortifications and Flyers are not counted). The sheets print no exception to the Infantry count, so whether a Dreadnought or a vehicle really rides in the pod is a question for the author. Open: a pod's passenger capacity is not checked.",
+  },
+  {
+    id: "ki-skirmish-av34-t8-ceiling-01",
+    status: "fixed",
+    title: "Skirmish let a unit above armour value 34 or Toughness 8 through as the single allowed one (Discord, Birdy)",
+    description: "FIXED 2026-11-30. Missions, Skirmish: \"A single unit in your army may have a combined armour value of 34 ... A single unit may have Toughness 8.\" The check treated every unit at or above 34 (or T8) as a candidate for that single exception, so an Ironclad Dreadnought (13+13+10 = 36) and any T9 unit passed when alone. 34 and T8 are now the ceiling of the one allowed unit; a value above them is an error for every unit. New texts in all five languages (valSkirmishCombinedArmourOver, valSkirmishToughnessOver). Same reading as the Toughness rule next to it; ask the author if the wording was meant as a floor.",
+  },
+  {
     id: "ki-gh-313-318-per-model-inline-options-01",
     status: "fixed",
     title: "Two Changecasters: one Staff of change? Two Helbrutes: one psyker upgrade? (GH#313, GH#318)",
