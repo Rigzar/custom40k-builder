@@ -385,7 +385,8 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
     ],
   },
 
-  'Brood Brothers': { ...BASE,
+  // IG sheet: "May not select a Legacy." (GH#324: the picker was still offered, the flag was missing.)
+  'Brood Brothers': { ...BASE, noLegacy: true,
     forcedAbility: { name: 'Ambush', pointsPerWound: 1, creatureOnly: true },
     armoryOnlyFaction: 'genestealer_cults',
     // ods-verbatim: "Brood Brothers are treated like \"Genestealer Cults\" in the Ally matrix."
@@ -396,10 +397,12 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
       'Treated as Genestealer Cults in the Ally matrix, so Battle Brothers with them.',
       'All creature units must gain the "Ambush" ability at +1 pt per Wound (no opt-out).',
       'Models with Armory access may also use the Genestealer Cult Armory.',
+      'No Legacy may be selected.',
     ],
   },
 
-  'Gue\'vesa': { ...BASE,
+  // IG sheet: "May not select a Legacy." (GH#324)
+  'Gue\'vesa': { ...BASE, noLegacy: true,
     forcedAbility: { name: 'Supporting Fire', pointsPerWound: 1, pointsPerHull: 2 },
     armoryOnlyFaction: 'tau_empire',
     // ods-verbatim: "Gue'vesa are treated like \"Tau\" in the Ally matrix." Tau<->Tau is G.
@@ -409,6 +412,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
       'All units must gain "Supporting Fire" at +1 pt per Wound or +2 pts per Hull point (no opt-out).',
       'Creature units equipped with a Lasgun may exchange it for a Pulse rifle at +3 pts per model.',
       'Creature units equipped with a Hot-shot lasgun may exchange it for a Pulse rifle at +2 pts per model.',
+      'No Legacy may be selected.',
     ],
   },
 
