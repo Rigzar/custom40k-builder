@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v193a_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v193b_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -64,7 +64,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Rules explain themselves", "Hover or tap shows the Core Rules text for the keywords at the foot of a unit card, for rules written with a value (Ward(6+), Sunder(1), Blast(6)) and for unmistakable names (Deep Strike, Tank Hunter). An Armory item that says \"(see Warp Spiders)\" shows that datasheet's text too, in the builder and in the wiki (Celestine, TeCrisis)."],
         ["Fixed Marks are keywords", "A unit whose Mark the datasheet fixes (Rubric Marines, Plague Marines, Skull Cannon...) lists the god among its keywords, and every rule that reads keywords sees it: Khorne Berzerkers can take the Heavy bolter \"only for models with the Mark of Khorne\" (DemonGyro)."],
         ["Option wording", "Every ratio and every \"all models may swap\" sentence was compared with the limit the app enforces. The ones that disagreed are fixed and listed under their codex."],
-        ["Sheets", "Every codex, the supplements, Core Rules 1.49, the Missions and Planetary Assault were compared with the live sheets again: no change."],
+        ["Machine spirit", "Space Marines and Grey Knights: one weapon without any modifiers. Adeptus Custodes (Magos-class): two."],
+        ["Sheets", "Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.17, Grey Knights 1.5 and Adeptus Custodes 1.9 are in. Every other codex, the supplements, Core Rules 1.49, the Missions and Planetary Assault match the live sheets."],
       ] },
       { label: "Bugs", rows: [
         ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "One Dedicated Transport per selection of the army, so a Dreadnought or a Character gets its pod too (DemonGyro)."],
@@ -72,14 +73,18 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Chaos Space Marines", rows: [
         ["Accursed Cultists", "The Torment is capped at one per five cultists, and the one the sheet includes stays with the unit."],
+        ["Mark of Tzeentch", "Only a character from the HQ slot or a Monstrous Creature becomes a psyker: a Cultist Firebrand or a Master of Execution no longer does. The Master of Execution is a Character model."],
+        ["Daemonic possession", "Reduces BS by 1 and WS by 1 (WS to a maximum of 4+); the Daemon ability gives the 5+ ward save."],
       ] },
       { label: "Chaos Daemons", rows: [
         ["Mutalith Vortex Beast", "Its fixed Mark of Tzeentch makes it a psyker, as the Mark says (Sophtym, #323)."],
+        ["Mark of Tzeentch", "Same wording as Chaos Space Marines: only an HQ character or a Monstrous Creature becomes a psyker."],
       ] },
       { label: "Imperial Guard", rows: [
         ["Allied Commissar", "A Commissar or a Penal Legion Squad in an Allied Detachment no longer blanks the page when you open the allies tab (Truesight)."],
         ["Allied Traitor Guard", "An Allied Detachment that is itself Traitor Guard reaches the Chaos Space Marines armouries (general and its Mark's) and the Chaos psychic disciplines, so its Tzeentch Psyker can take Tzeentch powers (Truesight)."],
         ["Heavy Ordnance Carriage, Destroyer Tank Hunter", "Each carriage picks its own weapon; each Destroyer of a squadron of two may swap or take its weapon."],
+        ["Brood Brothers, Gue'vesa", "No Legacy can be selected, as the sheet says (#324)."],
       ] },
       { label: "Space Marines", rows: [
         ["Infiltrator Squad", "One Helix Adept per 5 models (two in a squad of 10), not one at any size."],
@@ -116,7 +121,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Regeln erklären sich selbst", "Hover oder Tippen zeigt den Core-Rules-Text für die Schlüsselwörter am Fuß der Einheitenkarte, für Regeln mit Wert (Ward(6+), Sunder(1), Blast(6)) und für eindeutige Namen (Deep Strike, Tank Hunter). Ein Rüstkammer-Gegenstand mit „(see Warp Spiders)“ zeigt auch den Text dieses Datenblatts, im Builder und im Wiki (Celestine, TeCrisis)."],
         ["Feste Marken sind Schlüsselwörter", "Eine Einheit, deren Marke das Datenblatt festlegt (Rubric Marines, Plague Marines, Skull Cannon...), führt den Gott unter ihren Schlüsselwörtern, und jede Regel, die Schlüsselwörter liest, sieht ihn: Khorne Berzerkers können den Heavy bolter „nur für Modelle mit dem Mal des Khorne“ nehmen (DemonGyro)."],
         ["Optionstexte", "Jedes Verhältnis und jeder Satz „alle Modelle dürfen tauschen“ wurde mit der Grenze verglichen, die die App durchsetzt. Was nicht übereinstimmte, ist korrigiert und steht unter dem jeweiligen Codex."],
-        ["Datenblätter", "Jeder Codex, die Supplements, Core Rules 1.49, die Missions und Planetary Assault wurden erneut mit den Online-Datenblättern verglichen: keine Änderung."],
+        ["Machine spirit", "Space Marines und Grey Knights: eine Waffe ohne Modifikatoren. Adeptus Custodes (Magos-Klasse): zwei."],
+        ["Datenblätter", "Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.17, Grey Knights 1.5 und Adeptus Custodes 1.9 sind eingearbeitet. Alle anderen Codices, die Supplements, Core Rules 1.49, die Missions und Planetary Assault stimmen mit den Online-Datenblättern überein."],
       ] },
       { label: "Fehler", rows: [
         ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "Ein Dedicated Transport pro Auswahl der Armee, damit auch ein Dreadnought oder ein Charakter seine Kapsel bekommt (DemonGyro)."],
@@ -124,14 +130,18 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Chaos Space Marines", rows: [
         ["Accursed Cultists", "Der Torment ist auf einen pro fünf Kultisten begrenzt, und der vom Datenblatt enthaltene bleibt bei der Einheit."],
+        ["Mal des Tzeentch", "Nur ein Charakter aus dem HQ-Slot oder ein Monstrous Creature wird zum Psioniker: ein Cultist Firebrand oder ein Master of Execution nicht mehr. Der Master of Execution ist ein Charaktermodell."],
+        ["Daemonic possession", "Senkt BS um 1 und WS um 1 (WS höchstens auf 4+); die Fähigkeit „Daemon“ gibt den 5+ Ward Save."],
       ] },
       { label: "Chaos Daemons", rows: [
         ["Mutalith Vortex Beast", "Seine feste Marke des Tzeentch macht ihn zum Psioniker, wie es die Marke sagt (Sophtym, #323)."],
+        ["Mal des Tzeentch", "Gleicher Wortlaut wie bei den Chaos Space Marines: nur ein HQ-Charakter oder ein Monstrous Creature wird zum Psioniker."],
       ] },
       { label: "Imperial Guard", rows: [
         ["Verbündeter Kommissar", "Ein Kommissar oder eine Penal Legion Squad in einem verbündeten Kontingent lässt die Seite beim Öffnen des Verbündeten-Tabs nicht mehr leer werden (Truesight)."],
         ["Verbündete Traitor Guard", "Ein verbündetes Kontingent, das selbst Traitor Guard ist, erreicht die Chaos-Space-Marines-Rüstkammern (allgemein und die seiner Marke) und die Chaos-Psi-Disziplinen; sein Tzeentch-Psioniker kann also Tzeentch-Kräfte nehmen (Truesight)."],
         ["Heavy Ordnance Carriage, Destroyer Tank Hunter", "Jede Lafette wählt ihre eigene Waffe; jeder Destroyer einer Staffel aus zwei darf seine Waffe tauschen oder nehmen."],
+        ["Brood Brothers, Gue'vesa", "Es kann keine Legacy gewählt werden, wie das Datenblatt sagt (#324)."],
       ] },
       { label: "Space Marines", rows: [
         ["Infiltrator Squad", "Ein Helix Adept pro 5 Modelle (zwei in einer Einheit von 10), nicht einer bei jeder Größe."],
@@ -168,7 +178,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Las reglas se explican solas", "Al pasar el ratón o tocar sale el texto de las Core Rules para las palabras clave al pie de la ficha, para las reglas escritas con valor (Ward(6+), Sunder(1), Blast(6)) y para nombres inconfundibles (Deep Strike, Tank Hunter). Un objeto de la Armería que dice \"(see Warp Spiders)\" muestra también el texto de esa ficha, en el constructor y en la wiki (Celestine, TeCrisis)."],
         ["Las Marcas fijas son palabras clave", "Una unidad cuya Marca fija la ficha (Rubric Marines, Plague Marines, Skull Cannon...) lleva al dios entre sus palabras clave, y toda regla que lee palabras clave lo ve: los Khorne Berzerkers pueden llevar el Heavy bolter \"solo para modelos con la Marca de Khorne\" (DemonGyro)."],
         ["Redacción de opciones", "Cada proporción y cada frase \"todos los modelos pueden cambiar\" se comparó con el límite que aplica la app. Las que no coincidían están corregidas y salen bajo su códice."],
-        ["Hojas", "Todos los códices, los suplementos, Core Rules 1.49, las Missions y Planetary Assault se compararon otra vez con las hojas en vivo: sin cambios."],
+        ["Machine spirit", "Space Marines y Grey Knights: un arma sin modificadores. Adeptus Custodes (clase Magos): dos."],
+        ["Hojas", "Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.17, Grey Knights 1.5 y Adeptus Custodes 1.9 están incorporadas. Los demás códices, los suplementos, Core Rules 1.49, las Missions y Planetary Assault coinciden con las hojas en vivo."],
       ] },
       { label: "Errores", rows: [
         ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "Un Dedicated Transport por selección del ejército, así que un Dreadnought o un Personaje también tiene su vaina (DemonGyro)."],
@@ -176,14 +187,18 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Chaos Space Marines", rows: [
         ["Accursed Cultists", "El Torment se limita a uno por cada cinco cultistas, y el que incluye la hoja se queda con la unidad."],
+        ["Marca de Tzeentch", "Solo un personaje de la ranura HQ o una Criatura Monstruosa se vuelve psíquico: un Cultist Firebrand o un Master of Execution ya no. El Master of Execution es un modelo Personaje."],
+        ["Daemonic possession", "Reduce BS en 1 y WS en 1 (WS hasta un máximo de 4+); la habilidad Daemon da la salvación de ward 5+."],
       ] },
       { label: "Chaos Daemons", rows: [
         ["Mutalith Vortex Beast", "Su Marca de Tzeentch fija lo hace psíquico, como dice la Marca (Sophtym, #323)."],
+        ["Marca de Tzeentch", "Misma redacción que en Chaos Space Marines: solo un personaje de HQ o una Criatura Monstruosa se vuelve psíquico."],
       ] },
       { label: "Imperial Guard", rows: [
         ["Comisario aliado", "Un Comisario o una Penal Legion Squad en un Destacamento Aliado ya no deja la página en blanco al abrir la pestaña de aliados (Truesight)."],
         ["Traitor Guard aliada", "Un Destacamento Aliado que es él mismo Traitor Guard llega a las armerías de Chaos Space Marines (la general y la de su Marca) y a las disciplinas psíquicas del Caos, así que su psíquico de Tzeentch puede elegir poderes de Tzeentch (Truesight)."],
         ["Heavy Ordnance Carriage, Destroyer Tank Hunter", "Cada cureña elige su propia arma; cada Destroyer de un escuadrón de dos puede cambiar o llevar su arma."],
+        ["Brood Brothers, Gue'vesa", "No se puede elegir Legacy, como dice la hoja (#324)."],
       ] },
       { label: "Space Marines", rows: [
         ["Infiltrator Squad", "Un Helix Adept por cada 5 modelos (dos en una unidad de 10), no uno con cualquier tamaño."],
@@ -220,7 +235,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Правила объясняют себя", "При наведении или касании показывается текст Core Rules для ключевых слов внизу карточки, для правил со значением (Ward(6+), Sunder(1), Blast(6)) и для однозначных названий (Deep Strike, Tank Hunter). Предмет арсенала со словами «(see Warp Spiders)» показывает и текст той карточки — в конструкторе и в вики (Celestine, TeCrisis)."],
         ["Фиксированные Метки — ключевые слова", "Отряд, у которого карточка фиксирует Метку (Rubric Marines, Plague Marines, Skull Cannon...), содержит бога среди ключевых слов, и каждое правило, читающее ключевые слова, его видит: Khorne Berzerkers могут взять Heavy bolter «только для моделей с Меткой Кхорна» (DemonGyro)."],
         ["Формулировки опций", "Каждая пропорция и каждая фраза «все модели могут заменить» сверена с ограничением, которое применяет приложение. Расхождения исправлены и указаны под своим кодексом."],
-        ["Таблицы", "Все кодексы, дополнения, Core Rules 1.49, Missions и Planetary Assault ещё раз сверены с актуальными таблицами: без изменений."],
+        ["Machine spirit", "Space Marines и Grey Knights: одно оружие без модификаторов. Adeptus Custodes (класс Magos): два."],
+        ["Таблицы", "Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.17, Grey Knights 1.5 и Adeptus Custodes 1.9 внесены. Остальные кодексы, дополнения, Core Rules 1.49, Missions и Planetary Assault совпадают с актуальными таблицами."],
       ] },
       { label: "Ошибки", rows: [
         ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "Один Dedicated Transport на каждый выбор армии, поэтому Dreadnought или Персонаж тоже получает свою капсулу (DemonGyro)."],
@@ -228,14 +244,18 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Chaos Space Marines", rows: [
         ["Accursed Cultists", "Torment ограничен одним на пять культистов, а тот, что входит по таблице, остаётся с отрядом."],
+        ["Метка Тзинча", "Пси-способным становится только персонаж из слота HQ или Monstrous Creature: Cultist Firebrand и Master of Execution — больше нет. Master of Execution — модель-персонаж."],
+        ["Daemonic possession", "Снижает BS на 1 и WS на 1 (WS максимум до 4+); способность Daemon даёт Ward-спасбросок 5+."],
       ] },
       { label: "Chaos Daemons", rows: [
         ["Mutalith Vortex Beast", "Его фиксированная Метка Тзинча делает его пси-способным, как сказано в Метке (Sophtym, #323)."],
+        ["Метка Тзинча", "Та же формулировка, что у Chaos Space Marines: пси-способным становится только персонаж HQ или Monstrous Creature."],
       ] },
       { label: "Imperial Guard", rows: [
         ["Союзный комиссар", "Комиссар или Penal Legion Squad в союзном отряде больше не оставляет пустую страницу при открытии вкладки союзников (Truesight)."],
         ["Союзный Traitor Guard", "Союзный отряд, который сам Traitor Guard, получает арсеналы Chaos Space Marines (общий и своей Метки) и пси-дисциплины Хаоса, поэтому его псайкер Тзинча может брать силы Тзинча (Truesight)."],
         ["Heavy Ordnance Carriage, Destroyer Tank Hunter", "Каждая установка выбирает своё оружие; каждый Destroyer в паре может заменить или взять оружие."],
+        ["Brood Brothers, Gue'vesa", "Legacy выбрать нельзя, как сказано в таблице (#324)."],
       ] },
       { label: "Space Marines", rows: [
         ["Infiltrator Squad", "Один Helix Adept на каждые 5 моделей (два в отряде из 10), а не один при любом размере."],
@@ -272,7 +292,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["ルールが自分で説明", "ホバーやタップで、ユニットカード下部のキーワード、数値付きのルール（Ward(6+)、Sunder(1)、Blast(6)）、はっきりした名前（Deep Strike、Tank Hunter）のCore Rulesの文章が出ます。「(see Warp Spiders)」と書かれたアーモリーのアイテムは、そのデータシートの文章も表示します（ビルダーとウィキ。Celestine、TeCrisis）。"],
         ["固定マークはキーワード", "データシートがマークを固定するユニット（Rubric Marines、Plague Marines、Skull Cannon...）は、その神をキーワードに持ち、キーワードを読むすべてのルールがそれを認識します。Khorne Berzerkersは「Mark of Khorneのモデルのみ」のHeavy bolterを持てます（DemonGyro）。"],
         ["オプションの文言", "すべての比率と「全モデルが交換できる」の文を、アプリが適用する上限と照合しました。食い違っていたものは修正し、各コデックスの項目に記載しています。"],
-        ["シート", "すべてのコデックス、サプリメント、Core Rules 1.49、Missions、Planetary Assaultを最新のシートと再び照合しました：変更なし。"],
+        ["Machine spirit", "Space MarinesとGrey Knights：修正なしの武器1つ。Adeptus Custodes（Magos級）：2つ。"],
+        ["シート", "Chaos Space Marines 1.13、Chaos Daemons 1.4、Space Marines 1.17、Grey Knights 1.5、Adeptus Custodes 1.9を反映しました。ほかのコデックス、サプリメント、Core Rules 1.49、Missions、Planetary Assaultは最新のシートと一致しています。"],
       ] },
       { label: "不具合", rows: [
         ["Drop Pod Assault、Tyrannocyte Assault、Dreadclaw Assault", "軍の選択ごとにDedicated Transportを1つ。Dreadnoughtやキャラクターもポッドを持てます（DemonGyro）。"],
@@ -280,14 +301,18 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Chaos Space Marines", rows: [
         ["Accursed Cultists", "Tormentはカルティスト5体につき1体までで、シートに含まれる1体はユニットに残ります。"],
+        ["Mark of Tzeentch", "HQ枠のキャラクターかMonstrous Creatureだけがサイカーになります。Cultist FirebrandとMaster of Executionはなりません。Master of Executionはキャラクターモデルです。"],
+        ["Daemonic possession", "BSを1、WSを1下げます（WSは最大4+まで）。Daemon能力が5+のウォードセーブを与えます。"],
       ] },
       { label: "Chaos Daemons", rows: [
         ["Mutalith Vortex Beast", "固定のMark of Tzeentchにより、マークの記述どおりサイカーになります（Sophtym、#323）。"],
+        ["Mark of Tzeentch", "Chaos Space Marinesと同じ文言：HQのキャラクターかMonstrous Creatureだけがサイカーになります。"],
       ] },
       { label: "Imperial Guard", rows: [
         ["同盟のコミッサー", "同盟部隊のコミッサーやPenal Legion Squadがいても、同盟タブを開いたときにページが真っ白にならなくなりました（Truesight）。"],
         ["同盟のTraitor Guard", "自身がTraitor Guardである同盟部隊は、Chaos Space Marinesのアーモリー（一般とそのマークのもの）とカオスのサイキック・ディシプリンを使えるため、Tzeentchのサイカーが Tzeentchのパワーを選べます（Truesight）。"],
         ["Heavy Ordnance Carriage、Destroyer Tank Hunter", "各キャリッジが自分の武器を選びます。2両の部隊の各Destroyerが武器を交換または取得できます。"],
+        ["Brood Brothers、Gue'vesa", "シートのとおり、Legacyは選べません（#324）。"],
       ] },
       { label: "Space Marines", rows: [
         ["Infiltrator Squad", "Helix Adeptは5モデルにつき1体（10体の部隊で2体）で、どの規模でも1体ではありません。"],
