@@ -14,6 +14,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     description: "FIXED 2026-11-30, as a READING for the author to confirm. Drop Pod Assault (Space Marines), Tyrannocyte Assault (Tyranids) and Dreadclaw Assault (Chaos Space Marines) say \"All units must start the game as passengers inside a ...\", while the Dedicated Transport cap of Pitched and Epic is \"one per Infantry type selection\". A Captain Dreadnought, a Character on foot or a Dreadnought has no Infantry type, so five units asked for five pods and the fifth was refused. Under these three archetypes the cap is now one per selection of the army (ArchetypeRule.everyUnitEmbarks; Dedicated Transports, Fortifications and Flyers are not counted). The sheets print no exception to the Infantry count, so whether a Dreadnought or a vehicle really rides in the pod is a question for the author. Open: a pod's passenger capacity is not checked.",
   },
   {
+    id: "ki-gh-324-brood-brothers-legacy-01",
+    status: "fixed",
+    title: "Brood Brothers and Gue'vesa still offered a Legacy (GH#324)",
+    description: "FIXED 2026-12-01. The Imperial Guard sheet says \"May not select a Legacy.\" for Brood Brothers and for Gue'vesa, but only Traitor Guard carried the engine flag (noLegacy), so the Legacy picker was still offered for the other two and a chosen Legacy raised no error. Both now carry it, like the other nine archetypes whose sheet says the same (checked against every faction's archetypes sheet; scripts/check_nolegacy_archetypes.ts keeps it that way).",
+  },
+  {
     id: "ki-skirmish-av34-t8-ceiling-01",
     status: "fixed",
     title: "Skirmish let a unit above armour value 34 or Toughness 8 through as the single allowed one (Discord, Birdy)",
