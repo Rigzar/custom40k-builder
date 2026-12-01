@@ -322,7 +322,7 @@ export const CORE_WEAPON_TYPES: Record<string, RuleEntry> = {
   },
   'grenade': {
     name: 'Grenade',
-    description: 'May be used with any order — Stand & Shoot, Move & Shoot, Advance, Charge and Fight. One model per unit may use a grenade instead of other eligible weapons. In melee, grenades have one attack and can only target Vehicles or Monstrous Creatures.',
+    description: 'May be used with any order — Stand & Shoot, Move & Shoot, Advance, Charge and Fight. One model per unit may use a grenade instead of other eligible weapons. In melee, grenades can only target Vehicles or Monstrous Creatures. A model can\'t make more than one attack in melee when using a grenade.',
   },
   'heavy': {
     name: 'Heavy',
