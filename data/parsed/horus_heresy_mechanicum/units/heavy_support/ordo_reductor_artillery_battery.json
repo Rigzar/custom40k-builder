@@ -116,7 +116,7 @@
     ],
     "option_groups": [
         {
-            "header": "All models in the unit may swap their Whirlwind launcher with one weapon from this list",
+            "header": "All models in the unit may swap their Whirlwind missile launcher with one weapon from this list",
             "constraint": {
                 "type": "every"
             },
@@ -155,7 +155,8 @@
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
-                "Whirlwind launcher"
+                "Whirlwind missile launcher - Castellan",
+                "Whirlwind missile launcher - Vengeance"
             ]
         },
         {
