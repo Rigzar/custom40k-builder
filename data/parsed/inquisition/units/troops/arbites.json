@@ -175,8 +175,7 @@
         }
     ],
     "abilities": [
-        "Arbites shield: The model gains \"Deflect\" and \"Parry\".",
-        "Monofilament: If the target enemy unit is in cover and at least one hit has been scored with the weapon, the terrain counts as difficult and dangerous terrain until the end of the next activation of the target unit."
+        "Arbites shield: The model gains \"Deflect\" and \"Parry\"."
     ],
     "unit_type": "Infantry",
     "keywords": [],
