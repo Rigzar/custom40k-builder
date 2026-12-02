@@ -172,7 +172,7 @@
         }
     ],
     "abilities": [
-        "Battle Servitor Control: This model gains Tank Hunter for all ranged weapons."
+        "Battle Servitor Control: This model's ranged weapons gain Tank Hunter."
     ],
     "unit_type": "Flyer, Vehicle",
     "keywords": [
