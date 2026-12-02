@@ -214,7 +214,7 @@
         "Tallyman:",
         "The Seven-fold Chant: Roll 2D6 each time the Tallyman is activated. On a roll of 7+, any of your own die may be re-rolled later in the game."
     ],
-    "unit_type": "Character model, Infantry",
+    "unit_type": "Character, Infantry",
     "keywords": [
         "Death Guard"
     ],
@@ -232,5 +232,15 @@
     "advisorRatio": 5,
     "slot": "Elites",
     "default_size": 1,
-    "min_cost": 62
+    "min_cost": 62,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

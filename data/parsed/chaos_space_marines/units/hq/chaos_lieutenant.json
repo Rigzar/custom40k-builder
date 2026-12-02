@@ -113,7 +113,7 @@
         "Veterans of the Long War: The Chaos Lieutenant can assign a free Veteran ability to himself and a friendly unit at the start of the deployment. Both units must be able to gain the veteran ability and it must be the same ability. It does not count against the limit on how many veteran abilities a unit can have.",
         "Chaos Lord: A Chaos Lord may use Veterans of the Long War a second time."
     ],
-    "unit_type": "Character model, Infantry",
+    "unit_type": "Character, Infantry",
     "keywords": [
         "Chaos Space Marine"
     ],
@@ -130,5 +130,15 @@
     "advisor": false,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 79
+    "min_cost": 79,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

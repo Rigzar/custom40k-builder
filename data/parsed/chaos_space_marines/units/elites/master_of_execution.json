@@ -88,7 +88,7 @@
         "Advisor, Command squad",
         "Trophy-taker: The model can re-roll 1 hit roll and 1 wound roll per activation."
     ],
-    "unit_type": "Character model, Infantry",
+    "unit_type": "Character, Infantry",
     "keywords": [
         "Chaos Space Marine"
     ],
@@ -105,5 +105,15 @@
     "advisor": true,
     "slot": "Elites",
     "default_size": 1,
-    "min_cost": 70
+    "min_cost": 70,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

@@ -123,7 +123,7 @@
         "Faithful: A Dark Apostle may pray once per battle round. A prayer is successful at a roll of 3+. A Dark Apostle knows all prayers from the Exalted Prayers discipline.",
         "Sinister Bishop: A Sinister Bishop may pray one additional time per battle round."
     ],
-    "unit_type": "Character model, Infantry",
+    "unit_type": "Character, Infantry",
     "keywords": [
         "Chaos Space Marine"
     ],
@@ -141,5 +141,15 @@
     "slot": "HQ",
     "default_size": 1,
     "min_cost": 134,
-    "is_priest": true
+    "is_priest": true,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

@@ -39,7 +39,7 @@
         "Possessed Lord: For every \"Eightbound\" unit, you may select one Slaughterbound without using up an Elite slot.",
         "Lord of the Eightbound: If this model is attached to an \"Eightbound\" unit, that unit gains \"Bodyguard\". If this model is set up in reserves with an \"Eightbound\" unit, that unit gains \"Deep Strike\". "
     ],
-    "unit_type": "Infantry",
+    "unit_type": "Infantry, Character",
     "keywords": [
         "World Eaters"
     ],
@@ -56,5 +56,15 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 1,
-    "min_cost": 148
+    "min_cost": 148,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }
