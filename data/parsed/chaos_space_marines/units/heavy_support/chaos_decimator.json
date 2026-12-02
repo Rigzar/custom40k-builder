@@ -183,7 +183,7 @@
     "is_character": false,
     "is_monster": false,
     "is_psyker": false,
-    "has_armory_access": false,
+    "has_armory_access": true,
     "champion_has_armory": false,
     "has_veteran_abilities": true,
     "veteran_required": false,
@@ -192,5 +192,14 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 1,
-    "min_cost": 182
+    "min_cost": 182,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }

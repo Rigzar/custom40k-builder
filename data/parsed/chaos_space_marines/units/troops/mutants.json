@@ -37,7 +37,17 @@
             "name": "Mutant Boss",
             "min": 0,
             "max": 1,
-            "points": 11
+            "points": 11,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Crude melee weapon; Frag grenades.",

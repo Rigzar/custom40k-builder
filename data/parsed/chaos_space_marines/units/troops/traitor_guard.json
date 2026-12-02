@@ -55,7 +55,17 @@
             "name": "Traitor Sergeant",
             "min": 0,
             "max": 1,
-            "points": 13
+            "points": 13,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every Traitor Guardsman is equipped with: Lasgun, Frag grenades. Every Chaos Ogryn is equipped with: Power maul.",

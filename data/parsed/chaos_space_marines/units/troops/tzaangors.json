@@ -55,7 +55,17 @@
             "name": "Aspiring Twistbray",
             "min": 0,
             "max": 1,
-            "points": 15
+            "points": 15,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Each model is equipped with: Warp autopistol; Chainsword.",
