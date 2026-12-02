@@ -52,6 +52,15 @@
             "abilities": "Armor pierching(3+), Master-crafted"
         },
         {
+            "name": "Bolt pistol",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
             "name": "Conversion beamer - Short range",
             "range": "0\" - 24\"",
             "type": "Heavy 1",
@@ -79,22 +88,13 @@
             "abilities": "AT(2), Blast(6)"
         },
         {
-            "name": "Eradication ray - Short range",
-            "range": "1\" - 12\"",
+            "name": "Graviton gun",
+            "range": "18\"",
             "type": "Heavy 1",
-            "s": "8",
-            "ap": "-5",
-            "d": "3",
-            "abilities": "AT(2)"
-        },
-        {
-            "name": "Eradication ray - Mid range",
-            "range": "12\" - 24\"",
-            "type": "Heavy 1",
-            "s": "6",
-            "ap": "-3",
+            "s": "5",
+            "ap": "-2",
             "d": "2",
-            "abilities": "Blast(4)"
+            "abilities": "Blast(4), Graviton, Sunder(2)"
         },
         {
             "name": "Las pistol",
@@ -106,6 +106,33 @@
             "abilities": "-"
         },
         {
+            "name": "Machinator Array - Melee",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Armourbane(1), Shred, Extra Attack(2)"
+        },
+        {
+            "name": "Machinator Array - Flamer",
+            "range": "9\"",
+            "type": "Assault 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1), Combi"
+        },
+        {
+            "name": "Machinator Array - Meltagun",
+            "range": "12\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "1",
+            "abilities": "AT(1), Melta, Combi"
+        },
+        {
             "name": "Meltagun",
             "range": "12\"",
             "type": "Assault 1",
@@ -115,6 +142,15 @@
             "abilities": "AT(1), Melta"
         },
         {
+            "name": "Photon gauntlet",
+            "range": "12\"",
+            "type": "Assault 2",
+            "s": "5",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "Beam, Blind, Overheating"
+        },
+        {
             "name": "Photon thruster",
             "range": "24\"",
             "type": "Assault 2",
@@ -122,6 +158,24 @@
             "ap": "-4",
             "d": "2",
             "abilities": "Armorbane(2), AT(1), Beam, Blind, Overheating"
+        },
+        {
+            "name": "Plasma pistol - Standard",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "7",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "AT(1)"
+        },
+        {
+            "name": "Plasma pistol - Overcharged",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "8",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "AT(2), Overheating"
         },
         {
             "name": "Plasma fusil - Standard",
@@ -160,22 +214,13 @@
             "abilities": "Suppression(3)"
         },
         {
-            "name": "Servo-arc claw",
+            "name": "Servo-arm",
             "range": "-",
             "type": "Melee",
             "s": "x2",
             "ap": "-3",
             "d": "2",
-            "abilities": "AT(2), Extra attack(1), Haywire, Limit(1)"
-        },
-        {
-            "name": "Transonic cannon",
-            "range": "12\"",
-            "type": "Assault 4",
-            "s": "4",
-            "ap": "-1",
-            "d": "1",
-            "abilities": "Auto Hit, Piercing(5+), Sunder(1), Suppression(3)"
+            "abilities": "AT(2), Extra Attack(1), Limit(1)"
         },
         {
             "name": "Volkite serpenta",

@@ -21,7 +21,7 @@
     }
   ],
   "variant_models": [],
-  "equipped_with": "Every model is equipped with: 2 Power blade arrays, 2 Light autocannons, Plasma cannon",
+  "equipped_with": "Every model is equipped with: 2 Power blade array with light autocannon, Plasma cannon",
   "weapons": [
     {
       "name": "Arc Scourge",
@@ -33,22 +33,22 @@
       "abilities": "Haywire"
     },
     {
-      "name": "Light autocannon",
+      "name": "Power blade array with light autocannon - Melee",
+      "range": "-",
+      "type": "Melee",
+      "s": "U",
+      "ap": "-2",
+      "d": "1",
+      "abilities": "Piercing(5+)"
+    },
+    {
+      "name": "Power blade array with light autocannon - Light autocannon",
       "range": "24\"",
       "type": "Assault 2",
       "s": "6",
       "ap": "-2",
       "d": "1",
       "abilities": "-"
-    },
-    {
-      "name": "Power blade array",
-      "range": "-",
-      "type": "Melee",
-      "s": "U",
-      "ap": "-2",
-      "d": "1",
-      "abilities": "AT(1), Piercing(5+)"
     },
     {
       "name": "Plasma cannon - Standard",
@@ -71,7 +71,7 @@
   ],
   "option_groups": [
     {
-      "header": "For each pair of Power blade array and Light autocannon, the model may replace one Power blade array and Light autocannon for one Arc Scourge for +0 points.",
+      "header": "May replace each Power blade array with light autocannon for one Arc Scourge for +0 points.",
       "constraint": {
         "type": "one"
       },
@@ -80,8 +80,7 @@
       "variant_link": null,
       "is_unique_per_army": false,
       "replaces": [
-        "Power blade array",
-        "Light autocannon"
+        "Power blade array with light autocannon"
       ],
       "per_model": true
     },

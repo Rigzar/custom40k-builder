@@ -43,6 +43,15 @@
   "equipped_with": "A Magos is equipped with: Bionics; Omnissiah power axe; Lucifex",
   "weapons": [
     {
+      "name": "Archaeotech pistol",
+      "range": "12\"",
+      "type": "Pistol 1",
+      "s": "6",
+      "ap": "-2",
+      "d": "2",
+      "abilities": "Armor pierching(3+), Master-crafted"
+    },
+    {
       "name": "Chain fist",
       "range": "-",
       "type": "Melee",
@@ -115,16 +124,7 @@
       "abilities": "Poison(2+), Rad"
     },
     {
-      "name": "Machinator Array",
-      "range": "",
-      "type": "",
-      "s": "",
-      "ap": "",
-      "d": "",
-      "abilities": "-"
-    },
-    {
-      "name": "- Melee",
+      "name": "Machinator Array - Melee",
       "range": "-",
       "type": "Melee",
       "s": "+1",
@@ -133,7 +133,7 @@
       "abilities": "Armourbane(1), Shred, Extra Attack(2)"
     },
     {
-      "name": "- Flamer",
+      "name": "Machinator Array - Flamer",
       "range": "9\"",
       "type": "Assault 1",
       "s": "4",
@@ -142,7 +142,7 @@
       "abilities": "Auto Hit, Sunder(1), Combi"
     },
     {
-      "name": "- Meltagun",
+      "name": "Machinator Array - Meltagun",
       "range": "12\"",
       "type": "Assault 1",
       "s": "8",
@@ -268,49 +268,13 @@
       "abilities": "Suppression(3)"
     },
     {
-      "name": "Servo-arc claw",
-      "range": "-",
-      "type": "Melee",
-      "s": "x2",
-      "ap": "-3",
-      "d": "2",
-      "abilities": "AT(2), Extra attack(1), Haywire, Limit(1)"
-    },
-    {
-      "name": "Servo arm",
+      "name": "Servo-arm",
       "range": "-",
       "type": "Melee",
       "s": "x2",
       "ap": "-3",
       "d": "2",
       "abilities": "AT(2), Extra Attack(1), Limit(1)"
-    },
-    {
-      "name": "Transonic cannon",
-      "range": "12\"",
-      "type": "Assault 4",
-      "s": "4",
-      "ap": "-1",
-      "d": "1",
-      "abilities": "Auto Hit, Piercing(5+), Sunder(1), Suppression(3)"
-    },
-    {
-      "name": "Volkite serpenta",
-      "range": "10\"",
-      "type": "Pistol 1",
-      "s": "5",
-      "ap": "-1",
-      "d": "1",
-      "abilities": "Soul burn(6+)"
-    },
-    {
-      "name": "Volkite blaster",
-      "range": "24\"",
-      "type": "Heavy 3",
-      "s": "6",
-      "ap": "-1",
-      "d": "1",
-      "abilities": "Soul burn(6+)"
     }
   ],
   "option_groups": [
@@ -432,15 +396,11 @@
           "points": 13
         },
         {
-          "name": "Conversion beamer",
-          "points": 71
-        },
-        {
           "name": "Graviton imploder",
           "points": 80
         },
         {
-          "name": "Machinator Array",
+          "name": "Machinator array",
           "points": 31
         },
         {

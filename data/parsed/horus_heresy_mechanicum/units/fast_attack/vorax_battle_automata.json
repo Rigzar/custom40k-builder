@@ -21,7 +21,7 @@
     }
   ],
   "variant_models": [],
-  "equipped_with": "Every model is equipped with: Bionics; 2 Power blade arrays; 2 Rotor cannon; Lightning gun",
+  "equipped_with": "Every model is equipped with: Bionics; 2 Power blade array; 2 Rotor cannon; Lightning gun",
   "weapons": [
     {
       "name": "Lightning gun - Arc",
@@ -42,13 +42,13 @@
       "abilities": "Piercing(5+), Shred"
     },
     {
-      "name": "Power blade arrays",
+      "name": "Power blade array",
       "range": "-",
       "type": "Melee",
       "s": "U",
       "ap": "-2",
       "d": "1",
-      "abilities": "AT(1), Piercing(5+)"
+      "abilities": "Piercing(5+)"
     },
     {
       "name": "Rad cleanser",

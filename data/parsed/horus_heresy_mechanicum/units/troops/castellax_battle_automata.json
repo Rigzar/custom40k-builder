@@ -21,7 +21,7 @@
     }
   ],
   "variant_models": [],
-  "equipped_with": "Every model is equipped with: Mauler boltcannon; 2 Shock charger; 2 Boltgun",
+  "equipped_with": "Every model is equipped with: Mauler boltcannon; 2 Shock-charger; 2 Boltgun",
   "weapons": [
     {
       "name": "Boltgun",
@@ -120,16 +120,11 @@
       ]
     },
     {
-      "header": "Any model may swap a Shock-charger and a Boltgun for a Siege wrecker for +15pts.",
+      "header": "Any model may swap one Shock-charger and one Boltgun for a Siege wrecker for +15pts.",
       "constraint": {
         "type": "every"
       },
-      "choices": [
-        {
-          "name": "Siege wrecker",
-          "points": 15
-        }
-      ],
+      "choices": [],
       "inline_pts": null,
       "variant_link": null,
       "is_unique_per_army": false,

@@ -1,164 +1,155 @@
 {
-    "name": "Knight Moirax Talon",
-    "models": [
+  "name": "Knight Moirax Talon",
+  "models": [
+    {
+      "stats": {
+        "M": "6\"",
+        "WS": "3+",
+        "BS": "3+",
+        "S": "7",
+        "FRONT": "12",
+        "SIDE": "11",
+        "REAR": "10",
+        "I": "4",
+        "A": "3",
+        "HP": "3"
+      },
+      "name": "Moirax",
+      "min": 1,
+      "max": 4,
+      "points": 222
+    }
+  ],
+  "variant_models": [],
+  "equipped_with": "An Moirax is equipped with: 2 Siege claw with in-built Rad cleanser; Rad furnace",
+  "weapons": [
+    {
+      "name": "Conversion beam cannon - Short range",
+      "range": "0\" - 18\"",
+      "type": "Heavy 1",
+      "s": "7",
+      "ap": "0",
+      "d": "1",
+      "abilities": "-"
+    },
+    {
+      "name": "Conversion beam cannon - Mid range",
+      "range": "18\" - 42\"",
+      "type": "Heavy 1",
+      "s": "9",
+      "ap": "-2",
+      "d": "2",
+      "abilities": "AT(1), Blind, Blast(4)"
+    },
+    {
+      "name": "Conversion beam cannon - Long range",
+      "range": "42\" - 72\"",
+      "type": "Heavy 1",
+      "s": "10",
+      "ap": "-5",
+      "d": "3",
+      "abilities": "AT(2), Blind, Blast(4)"
+    },
+    {
+      "name": "Graviton pulsar",
+      "range": "24\"",
+      "type": "Heavy 2",
+      "s": "5",
+      "ap": "-3",
+      "d": "1",
+      "abilities": "Blast(4), Grav, Graviton, Haywire"
+    },
+    {
+      "name": "Lightning lock",
+      "range": "36\"",
+      "type": "Assault 1",
+      "s": "7",
+      "ap": "-3",
+      "d": "1",
+      "abilities": "Blast(4), Piercing(5+), Shred"
+    },
+    {
+      "name": "Siege claw with Rad cleanser - Siege claw (Melee)",
+      "range": "-",
+      "type": "Melee",
+      "s": "x2",
+      "ap": "-3",
+      "d": "2",
+      "abilities": "AT(2)"
+    },
+    {
+      "name": "Siege claw with Rad cleanser - Rad cleanser (Ranged)",
+      "range": "9\"",
+      "type": "Assault 4",
+      "s": "5",
+      "ap": "-1",
+      "d": "1",
+      "abilities": "Auto Hit, Poison(2+), Rad, Sunder(1)"
+    },
+    {
+      "name": "Volkite Veuglaire",
+      "range": "30\"",
+      "type": "Heavy 5",
+      "s": "6",
+      "ap": "-2",
+      "d": "1",
+      "abilities": "Soul burn(6+)"
+    }
+  ],
+  "option_groups": [
+    {
+      "header": "May replace either Siege claw with in-built Rad cleanser",
+      "constraint": {
+        "type": "every"
+      },
+      "choices": [
         {
-            "stats": {
-                "M": "6\"",
-                "WS": "3+",
-                "BS": "3+",
-                "S": "7",
-                "FRONT": "12",
-                "SIDE": "11",
-                "REAR": "10",
-                "I": "4",
-                "A": "3",
-                "HP": "3"
-            },
-            "name": "Moirax",
-            "min": 1,
-            "max": 4,
-            "points": 222
+          "name": "Volkite Veuglaire",
+          "points": 48
+        },
+        {
+          "name": "Lightning lock",
+          "points": 42
+        },
+        {
+          "name": "Conversion beam cannon",
+          "points": 70
+        },
+        {
+          "name": "Graviton pulsar",
+          "points": 90
         }
-    ],
-    "variant_models": [],
-    "equipped_with": "An Moirax is equipped with: 2 Siege claw with in-built Rad-cleanser; Rad furnace",
-    "weapons": [
-        {
-            "name": "Conversion beam cannon - Short range",
-            "range": "0\" - 18\"",
-            "type": "Heavy 1",
-            "s": "7",
-            "ap": "0",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Conversion beam cannon - Mid range",
-            "range": "18\" - 42\"",
-            "type": "Heavy 1",
-            "s": "9",
-            "ap": "-2",
-            "d": "2",
-            "abilities": "AT(1), Blind, Blast(4)"
-        },
-        {
-            "name": "Conversion beam cannon - Long range",
-            "range": "42\" - 72\"",
-            "type": "Heavy 1",
-            "s": "10",
-            "ap": "-5",
-            "d": "3",
-            "abilities": "AT(2), Blind, Blast(4)"
-        },
-        {
-            "name": "Graviton pulsar",
-            "range": "24\"",
-            "type": "Heavy 2",
-            "s": "5",
-            "ap": "-3",
-            "d": "1",
-            "abilities": "Blast(4), Grav, Graviton, Haywire"
-        },
-        {
-            "name": "Lightning lock",
-            "range": "36\"",
-            "type": "Assault 1",
-            "s": "7",
-            "ap": "-3",
-            "d": "1",
-            "abilities": "Blast(4), Piercing(5+), Shred"
-        },
-        {
-            "name": "Siege claw with Rad-cleanser",
-            "range": "",
-            "type": "",
-            "s": "",
-            "ap": "",
-            "d": "",
-            "abilities": "-"
-        },
-        {
-            "name": "- Melee",
-            "range": "-",
-            "type": "Melee",
-            "s": "x2",
-            "ap": "-3",
-            "d": "2",
-            "abilities": "AT(2)"
-        },
-        {
-            "name": "- Ranged",
-            "range": "9\"",
-            "type": "Assault 4",
-            "s": "5",
-            "ap": "-1",
-            "d": "1",
-            "abilities": "Auto Hit, Poison(2+), Rad, Sunder(1)"
-        },
-        {
-            "name": "Volkite Veuglaire",
-            "range": "30\"",
-            "type": "Heavy 5",
-            "s": "6",
-            "ap": "-2",
-            "d": "1",
-            "abilities": "Soul burn(6+)"
-        }
-    ],
-    "option_groups": [
-        {
-            "header": "May replace either Siege claw with in-built Rad-cleanser",
-            "constraint": {
-                "type": "every"
-            },
-            "choices": [
-                {
-                    "name": "Volkite Veuglaire",
-                    "points": 48
-                },
-                {
-                    "name": "Lightning lock",
-                    "points": 42
-                },
-                {
-                    "name": "Conversion beam cannon",
-                    "points": 70
-                },
-                {
-                    "name": "Graviton pulsar",
-                    "points": 90
-                }
-            ],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false,
-            "replaces": [
-                "either Siege claw"
-            ]
-        }
-    ],
-    "abilities": [
-        "Squadron, Ward(5+)",
-        "Furioso: If the model has two melee weapons, it gains +2 attacks.",
-        "Ionic deflector: The model's ward save functions only against ranged attacks. This model explodes when it is destroyed.",
-        "May not be used in Skirmish battles."
-    ],
-    "unit_type": "Vehicle, Walker",
-    "keywords": [
-        "Armiger"
-    ],
-    "is_vehicle": true,
-    "is_character": false,
-    "is_monster": false,
-    "is_psyker": false,
-    "has_armory_access": true,
-    "champion_has_armory": false,
-    "has_veteran_abilities": false,
-    "veteran_required": false,
-    "veteran_max": null,
-    "locked_mark": null,
-    "advisor": false,
-    "slot": "Heavy Support",
-    "default_size": 1,
-    "min_cost": 222
+      ],
+      "inline_pts": null,
+      "variant_link": null,
+      "is_unique_per_army": false,
+      "replaces": [
+        "Siege claw with Rad cleanser"
+      ]
+    }
+  ],
+  "abilities": [
+    "Squadron, Ward(5+)",
+    "Furioso: If the model has two melee weapons, it gains +2 attacks.",
+    "Ionic deflector: The model's ward save functions only against ranged attacks. This model explodes when it is destroyed.",
+    "May not be used in Skirmish battles."
+  ],
+  "unit_type": "Vehicle, Walker",
+  "keywords": [
+    "Armiger"
+  ],
+  "is_vehicle": true,
+  "is_character": false,
+  "is_monster": false,
+  "is_psyker": false,
+  "has_armory_access": true,
+  "champion_has_armory": false,
+  "has_veteran_abilities": false,
+  "veteran_required": false,
+  "veteran_max": null,
+  "locked_mark": null,
+  "advisor": false,
+  "slot": "Heavy Support",
+  "default_size": 1,
+  "min_cost": 222
 }
