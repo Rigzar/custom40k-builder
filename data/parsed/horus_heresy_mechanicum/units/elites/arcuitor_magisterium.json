@@ -105,7 +105,7 @@
             "abilities": "AT(2), Overheating"
         },
         {
-            "name": "Servo arm",
+            "name": "Servo-arm",
             "range": "-",
             "type": "Melee",
             "s": "x2",
