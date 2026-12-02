@@ -54,5 +54,15 @@
     "slot": "Elites",
     "default_size": 1,
     "min_cost": 27,
-    "is_priest": true
+    "is_priest": true,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }
