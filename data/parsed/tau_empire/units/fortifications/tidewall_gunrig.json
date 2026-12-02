@@ -55,5 +55,14 @@
     "advisor": false,
     "slot": "Fortifications",
     "default_size": 1,
-    "min_cost": 375
+    "min_cost": 375,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }
