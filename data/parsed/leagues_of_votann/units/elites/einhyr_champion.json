@@ -65,5 +65,15 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 1,
-    "min_cost": 70
+    "min_cost": 70,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

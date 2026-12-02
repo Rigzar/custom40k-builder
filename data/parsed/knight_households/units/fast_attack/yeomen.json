@@ -35,7 +35,17 @@
             "name": "Yeoman Warden",
             "min": 1,
             "max": 1,
-            "points": 15
+            "points": 15,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "variant_models": [],
