@@ -169,5 +169,14 @@
     "advisor": false,
     "slot": "Fast Attack",
     "default_size": 1,
-    "min_cost": 108
+    "min_cost": 108,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": "It is already considered to have a Bulldozer Blade"
+        }
+    ]
 }
