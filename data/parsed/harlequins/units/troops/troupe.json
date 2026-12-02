@@ -37,7 +37,17 @@
             "name": "Lead Player",
             "min": 0,
             "max": 1,
-            "points": 46
+            "points": 46,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Harlequin weapons; Plasma grenades; Shuriken pistol.",
