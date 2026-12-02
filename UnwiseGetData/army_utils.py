@@ -14,8 +14,9 @@ CREATURE_FORMAT = ["No.","NAME","M","WS","BS","S","T","W","I","A","LD","SV","POI
 VEHICLE_FORMAT = ["No.","NAME","M","WS","BS","S","FRONT", "SIDE", "REAR", "I","A","HP", "POINTS"]
 WEAPON_FORMAT = ["WEAPON", "RANGE", "TYPE", "S", "AP", "D", "ABILITIES"]
 
-NUMBERS_DICT = {"a": 1, "an": 1, "the": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
-def convert_to_int(s):
+# None == all, any, each, every (entire unit)
+NUMBERS_DICT: dict[str, int|None] = {"a": 1, "an": 1, "the": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "all": None, "every": None, "each": None, "any": None}
+def convert_to_int(s) -> (int | None):
     return NUMBERS_DICT[s.lower()] if s.lower() in NUMBERS_DICT else int(s)
 
 # Sanitises a name

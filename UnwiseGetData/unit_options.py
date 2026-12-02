@@ -115,7 +115,7 @@ def add_armory_to_model(armory, model):
     if not "armory" in model:
         model.update({"armory": [armory]})
     else:
-        model.update({"armory": model["armory"].append(armory)})
+        model["armory"].append(armory)
 
 def add_armory_to_model_if_match(armory, check_name, model):
     if check_name == army_utils.sanitise_name(model["name"]) or (check_name in ALTERNATIVE_NAME_MAP and army_utils.sanitise_name(model["name"]) in ALTERNATIVE_NAME_MAP[check_name]):
@@ -224,8 +224,9 @@ def process_armory_access(header, app_unit_json):
         for m in app_unit_json["models"]:
             found_model |= add_armory_to_model_if_match(armory, check_name, m)
         for m in app_unit_json["variant_models"]:
-            found_model |= add_armory_to_model_if_match(armory, check_name, m)
-            app_unit_json["champion_has_armory"] = True
+            if add_armory_to_model_if_match(armory, check_name, m):
+                found_model = True
+                app_unit_json["champion_has_armory"] = True
         if found_model:
             return True
     
@@ -235,14 +236,12 @@ def process_unit_promotion(header, app_unit_json, portion_to_check = None):
     if not portion_to_check:
         portion_to_check = header
 
-    promo_check = re.findall(r"\b(the|one|a|any|all|every\d+)\b (.*) \b(may|can) be\b \b(upgraded|promoted)\b \bto\b \ban?\b (.*?) \bfor (\+(.*)(pts|points)\b)", portion_to_check, re.IGNORECASE)
+    promo_check = re.findall(r"\b(the|one|any|all|every|each|\d+)\b (.*) \b(may|can) be\b \b(upgraded|promoted)\b \bto\b \ban?\b (.*?) \bfor (\+(.*)(pts|points)\b)", portion_to_check, re.IGNORECASE)
     if not promo_check:
         return False
 
-    if not re.search(r"(any|all|every)", portion_to_check, re.IGNORECASE):
-        num_upgrade = army_utils.convert_to_int(promo_check[0][0].strip())
-    else:
-        num_upgrade = None
+    # None (unlimited/entire unit) or int
+    num_upgrade = army_utils.convert_to_int(promo_check[0][0].strip())
     upgrade_from = promo_check[0][1].strip()
     if (len(upgrade_from) == 0 or upgrade_from == 'model' or upgrade_from == 'models'):
         upgrade_from = None
