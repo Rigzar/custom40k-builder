@@ -35,7 +35,17 @@
             "name": "Nightmare",
             "min": 1,
             "max": 1,
-            "points": 32
+            "points": 32,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "variant_models": [],
