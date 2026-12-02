@@ -268,7 +268,7 @@
     "unit_type": "Jump pack, Monstrous Infantry",
     "keywords": [],
     "is_vehicle": false,
-    "is_character": true,
+    "is_character": false,
     "is_monster": false,
     "is_psyker": false,
     "has_armory_access": true,
@@ -280,5 +280,15 @@
     "advisor": false,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 106
+    "min_cost": 106,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": "May pick up to two SUPPORT SYSTEMS"
+        }
+    ]
 }
