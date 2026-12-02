@@ -200,6 +200,12 @@ export interface ArchetypeRule {
    */
   armoryOnlyFaction?: string | null;
   /**
+   * Armory items the faction's own sheet leaves unpriced ("-" in every price column = "not shown by default") that this archetype
+   * makes buyable at a flat price (HH Mechanicum: Dark Mechanicum "may take the Aethertek, Malamina, Malefikite or Nekrotek Orders of
+   * High Techno-Arcana for +15 points each"). Applied by withArmoryUnlocks() in engine/armorySource.ts; an item the sheet prices stays as is.
+   */
+  armoryUnlocks?: { items: string[]; points: number };
+  /**
    * Caps a specific slot's max BELOW whatever the engagement's AOP/multiAop would otherwise
    * allow (distinct from `hqOverride`, which only stops HQ from being multiplied, and from
    * `bannedSlots`, which bans a slot outright rather than capping it) — e.g. IG Mechanised
