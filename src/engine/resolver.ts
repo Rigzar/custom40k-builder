@@ -2594,9 +2594,27 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
             return header.toLowerCase().includes(wb.toLowerCase()) && (isExtra || !carries(wb));
           })
           .sort((a, b) => b.name.length - a.name.length)[0] : undefined;
+        // "Can be equipped with two Heavy bolters for +27 points" / "may take 2 Volkite calivers for +30 points": ONE tick buys the
+        // PAIR, and the card said "1x" (Valkyrie x3, Stormraven x2, HH Krios: TeCrisis). Read the number word in front of the weapon name.
+        const copiesIn = (name: string): number => {
+          const wb = baseName(name).replace(/\s*\([^)]*\)\s*$/, '').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          // "up to two ... +5 points EACH" is a per-copy count, not a pair, hence the lookbehind.
+          const m = header.match(new RegExp(`(?<!\\bup\\s+to\\s+)\\b(two|three|2|3)\\s+${wb}s?\\b`, 'i'));
+          return m ? ({ two: 2, three: 3, '2': 2, '3': 3 } as Record<string, number>)[m[1].toLowerCase()] : 1;
+        };
         if (extra) {
           const k = baseName(extra.name);
-          grantedQty.set(k, (grantedQty.get(k) ?? 0) + Number(ch['__inline']));
+          grantedQty.set(k, (grantedQty.get(k) ?? 0) + Number(ch['__inline']) * copiesIn(extra.name));
+        } else {
+          // "it may take 2 Volkite calivers": not an "equipped with"/"additional" header, so no `extra` above. Only a weapon the unit does
+          // not already carry, and only when the header spells a number in front of it, so every other "may take" header is untouched.
+          const pair = grp.weapons
+            .filter(w => copiesIn(w.name) > 1 && !carries(baseName(w.name).replace(/\s*\([^)]*\)\s*$/, '').trim()))
+            .sort((a, b) => b.name.length - a.name.length)[0];
+          if (pair) {
+            const k = baseName(pair.name);
+            grantedQty.set(k, (grantedQty.get(k) ?? 0) + Number(ch['__inline']) * copiesIn(pair.name));
+          }
         }
       }
       if (groupQty === 0) continue;
