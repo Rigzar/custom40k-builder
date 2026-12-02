@@ -37,7 +37,17 @@
             "name": "Solarite",
             "min": 0,
             "max": 1,
-            "points": 44
+            "points": 44,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Shardcarbine; Plasma grenades.",
