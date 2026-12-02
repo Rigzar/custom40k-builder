@@ -170,5 +170,14 @@
     "slot": "Fast Attack",
     "default_size": 1,
     "min_cost": 97,
-    "variant_models": []
+    "variant_models": [],
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }

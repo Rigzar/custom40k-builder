@@ -64,5 +64,14 @@
     "advisor": false,
     "slot": "Dedicated Transport",
     "default_size": 1,
-    "min_cost": 125
+    "min_cost": 125,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }

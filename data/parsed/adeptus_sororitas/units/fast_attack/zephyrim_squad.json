@@ -35,7 +35,17 @@
             "name": "Zephyrim Superior",
             "min": 1,
             "max": 1,
-            "points": 36
+            "points": 36,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "variant_models": [],

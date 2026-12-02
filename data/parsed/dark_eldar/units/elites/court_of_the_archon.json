@@ -53,7 +53,17 @@
             "name": "Sslyth",
             "min": 0,
             "max": 6,
-            "points": 53
+            "points": 53,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         },
         {
             "stats": {

@@ -30,7 +30,7 @@
             "s": "4",
             "ap": "0",
             "d": "1",
-            "abilities": "Cognis"
+            "abilities": "Cognis, Suppression(2)"
         },
         {
             "name": "Twin cognis heavy stubber",
@@ -61,5 +61,14 @@
     "advisor": false,
     "slot": "Dedicated Transport",
     "default_size": 1,
-    "min_cost": 160
+    "min_cost": 160,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }

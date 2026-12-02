@@ -224,5 +224,14 @@
     "advisor": false,
     "slot": "Flyers",
     "default_size": 1,
-    "min_cost": 228
+    "min_cost": 228,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }

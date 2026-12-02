@@ -37,7 +37,17 @@
             "name": "Nob",
             "min": 0,
             "max": 1,
-            "points": 27
+            "points": 27,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Choppa; Slugga; Stikkbombz.",
@@ -74,7 +84,7 @@
             "range": "18\"",
             "type": "Assault 1",
             "s": "8",
-            "ap": "3",
+            "ap": "-3",
             "d": "2",
             "abilities": "AT(2), Ammo(1)"
         },

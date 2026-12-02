@@ -169,5 +169,14 @@
     "advisor": false,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 287
+    "min_cost": 287,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

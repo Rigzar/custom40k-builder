@@ -37,7 +37,17 @@
             "name": "Sybarite",
             "min": 0,
             "max": 1,
-            "points": 19
+            "points": 19,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Splinter rifle.",

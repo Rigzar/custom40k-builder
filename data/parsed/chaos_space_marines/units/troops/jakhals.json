@@ -73,7 +73,17 @@
             "name": "Aspiring Jakhal Champion",
             "min": 0,
             "max": 1,
-            "points": 12
+            "points": 12,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every Jakhal and Jakhal Pack Leader is equipped with: Autopistol; Chainblades. Every Dishonored is equipped with: Chainblades.",

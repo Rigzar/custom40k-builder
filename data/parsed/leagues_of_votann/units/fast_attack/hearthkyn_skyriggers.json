@@ -38,7 +38,17 @@
             "name": "Theyn",
             "min": 0,
             "max": 1,
-            "points": 34
+            "points": 34,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Autoch-pattern bolt pistol; Gravitic concussion grenade; Plasma axe.",

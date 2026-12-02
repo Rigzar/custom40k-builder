@@ -53,5 +53,15 @@
         "Advisor, Command Squad",
         "Battle Historian: The attached unit (but not the Scribe Historicus himself!) gains the \"Counter-Attack\" ability."
     ],
-    "min_cost": 18
+    "min_cost": 18,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

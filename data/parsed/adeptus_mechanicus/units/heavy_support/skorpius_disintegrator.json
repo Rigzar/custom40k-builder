@@ -39,7 +39,7 @@
             "s": "4",
             "ap": "0",
             "d": "1",
-            "abilities": "Cognis"
+            "abilities": "Cognis, Suppression(2)"
         },
         {
             "name": "Disruptor missile launcher",
@@ -98,5 +98,14 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 1,
-    "min_cost": 309
+    "min_cost": 309,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }

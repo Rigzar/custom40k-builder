@@ -105,7 +105,7 @@
         "Master of Sorcery: The model can cast and deny 1 additional power per battle round.",
         "Psyker: The model can cast 1 power and deny 1 power per battle round. It knows Smite and all powers from a chosen discipline."
     ],
-    "unit_type": "Character model, Infantry",
+    "unit_type": "Character, Infantry",
     "keywords": [
         "Chaos Space Marine"
     ],
@@ -121,5 +121,15 @@
     "locked_mark": null,
     "advisor": false,
     "default_size": 1,
-    "min_cost": 92
+    "min_cost": 92,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

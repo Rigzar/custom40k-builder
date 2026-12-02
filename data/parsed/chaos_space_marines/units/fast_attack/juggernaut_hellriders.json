@@ -35,7 +35,17 @@
             "name": "Hellrider Champion",
             "min": 1,
             "max": 1,
-            "points": 109
+            "points": 109,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "variant_models": [],

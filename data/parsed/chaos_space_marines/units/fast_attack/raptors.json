@@ -55,7 +55,17 @@
             "name": "Aspiring Raptor Champion",
             "min": 0,
             "max": 1,
-            "points": 53
+            "points": 53,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Each model is equipped with: Astartes Chainsword; Bolt pistol; Frag grenades; Krak grenades.",

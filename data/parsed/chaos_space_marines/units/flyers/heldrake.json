@@ -21,10 +21,10 @@
         }
     ],
     "variant_models": [],
-    "equipped_with": "A Heldrake is a single model and equipped with: Baleflamer; Heldrake claws.",
+    "equipped_with": "A Heldrake is a single model and equipped with: Greater Baleflamer; Heldrake claws.",
     "weapons": [
         {
-            "name": "Baleflamer",
+            "name": "Greater Baleflamer",
             "range": "18\"",
             "type": "Assault 6",
             "s": "6",
@@ -100,7 +100,7 @@
     ],
     "abilities": [
         "Hover Mode",
-        "Warpfire: All weapons with the \"Auto Hit\" ability on the model gain +6\" range (already included in the Baleflamer's profile)."
+        "Warpfire: All weapons with the \"Auto Hit\" ability on the model gain +6\" range (already included in the Greater Baleflamer's profile)."
     ],
     "unit_type": "Flyer, Vehicle",
     "keywords": [
@@ -110,7 +110,7 @@
     "is_character": false,
     "is_monster": false,
     "is_psyker": false,
-    "has_armory_access": false,
+    "has_armory_access": true,
     "champion_has_armory": false,
     "has_veteran_abilities": true,
     "veteran_required": false,
@@ -119,5 +119,14 @@
     "advisor": false,
     "slot": "Flyers",
     "default_size": 1,
-    "min_cost": 202
+    "min_cost": 202,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }

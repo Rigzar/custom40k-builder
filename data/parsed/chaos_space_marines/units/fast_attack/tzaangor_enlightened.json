@@ -47,7 +47,8 @@
             "type": "Pistol 1",
             "s": "3",
             "ap": "0",
-            "d": "1"
+            "d": "1",
+            "abilities": "-"
         },
         {
             "name": "Chainsword",
@@ -55,7 +56,8 @@
             "type": "Melee",
             "s": "U",
             "ap": "-1",
-            "d": "1"
+            "d": "1",
+            "abilities": "-"
         },
         {
             "name": "Divining spear",

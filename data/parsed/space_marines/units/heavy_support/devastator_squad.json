@@ -55,7 +55,17 @@
             "name": "Veteran Devastator Sergeant",
             "min": 0,
             "max": 1,
-            "points": 45
+            "points": 45,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Boltgun; Bolt pistol; Frag grenades; Krak grenades.",

@@ -35,7 +35,17 @@
             "name": "Haemoxyte Acothyst",
             "min": 1,
             "max": 1,
-            "points": 18
+            "points": 18,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "variant_models": [],

@@ -41,7 +41,7 @@
         "The Chosen One: All melee weapons of the Abominant and its attached unit gain the \"Deflagrate(5+)\" ability.",
         "Unquestioning Loyalty: This model may join any Genestealer Cults creature unit (regardless of their unit type) like a Character. Additionally, that unit gains the \"Bodyguard\" ability."
     ],
-    "unit_type": "Character model, Monstrous Infantry",
+    "unit_type": "Character, Monstrous Infantry",
     "keywords": [],
     "is_vehicle": false,
     "is_character": true,
@@ -56,5 +56,15 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 1,
-    "min_cost": 55
+    "min_cost": 55,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

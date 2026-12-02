@@ -21,7 +21,7 @@
         }
     ],
     "variant_models": [],
-    "equipped_with": "A Tzaangor Shaman is a single character model equipped with: -.",
+    "equipped_with": "A Tzaangor Shaman is equipped with: -.",
     "weapons": [],
     "option_groups": [],
     "abilities": [
@@ -29,7 +29,7 @@
         "Bestial Prophet: The model and an attached unit of Tzaangors or Tzaangor Enlighteneds gain \"Deflagrate(5+)\" for all weapons.",
         "Psyker: A Tzaangor Shaman may cast and/or deny 1 psychic power. He knows smite as well as one psychic power of a chosen discipline."
     ],
-    "unit_type": "Character model, Infantry",
+    "unit_type": "Character, Infantry",
     "keywords": [
         "Cultist, Thousand Sons"
     ],
@@ -46,5 +46,15 @@
     "advisor": true,
     "slot": "Elites",
     "default_size": 1,
-    "min_cost": 31
+    "min_cost": 31,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }
