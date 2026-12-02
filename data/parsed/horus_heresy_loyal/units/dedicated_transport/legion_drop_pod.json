@@ -5,7 +5,7 @@
             "stats": {
                 "M": "-",
                 "WS": "-",
-                "BS": "4+",
+                "BS": "3+",
                 "S": "5",
                 "FRONT": "10",
                 "SIDE": "10",
@@ -51,11 +51,11 @@
             "choices": [
                 {
                     "name": "Storm bolter",
-                    "points": 8
+                    "points": 11
                 },
                 {
                     "name": "Deathwind missile launcher",
-                    "points": 22
+                    "points": 29
                 }
             ],
             "inline_pts": null,

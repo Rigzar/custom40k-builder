@@ -33,7 +33,7 @@
             "abilities": "AT(1), Blast(6), Indirect, Graviton, Haywire, Suppression(2)"
         },
         {
-            "name": "Heavy mortar",
+            "name": "Spicula Rocket System",
             "range": "72\"",
             "type": "Heavy 1",
             "s": "7",
@@ -68,7 +68,7 @@
             },
             "choices": [
                 {
-                    "name": "Heavy mortar",
+                    "name": "Spicula Rocket System",
                     "points": 31
                 },
                 {
