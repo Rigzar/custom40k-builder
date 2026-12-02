@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-csm-heldrake-greater-baleflamer-replace-01",
+    status: "known",
+    title: "Chaos Space Marines Heldrake: Hades autocannon does not replace the Greater Baleflamer",
+    description: "The unit update renamed the weapon to \"Greater Baleflamer\" (equipped_with and the weapon table), but the option group's header still reads \"May replace its Baleflamer\", so the replace no longer finds its weapon and both would show on the card. Needs the sheet's option header changed to \"Greater Baleflamer\" (Unwise), then a re-run of the unit update.",
+  },
+  {
     id: "ki-allied-commissar-no-traits-crash-01",
     status: "fixed",
     title: "A Commissar in an allied detachment blanked the page (Discord, Truesight)",

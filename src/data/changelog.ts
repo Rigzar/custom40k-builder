@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = 'c';
+export const REVISION = 'd';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -59,6 +59,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       "SKIRMISH ARMOUR VALUE AND TOUGHNESS CEILING (reported by Birdy). The one unit the Missions let reach a combined armour value of 34 (or Toughness 8) was taken as a licence for any higher number: an Ironclad Dreadnought (13+13+10 = 36) passed. 34 and T8 are the ceiling for that single unit; anything above is an error for every unit.",
       "TWO WEAPONS FOR ONE OPTION. An option that buys a pair (\"Can be equipped with two Heavy bolters\", \"2 Hurricane bolters\") added a single weapon to the card, so the Valkyrie (Imperial Navy, Inquisition, Looted Valkyrie) and the Stormraven (Space Marines, Grey Knights) showed 1x. They show 2x now; \"may take up to two ... for +5 points each\" still counts one per tick.",
       "T'AU ARMORY PRICES BY SLOT. The T'au Armory columns are POINTS and POINTS HQ, so they are priced by slot, not by Character: an Ethereal Guard (HQ slot, not a Character) now pays the HQ price (Fusion blade +19, Plasma blade +15) and the Elites Kroot Shaper pays the plain one. The Daemon Prince (Chaos Space Marines), Skorpekh Lord and Ancient Destructor Lord (Necrons) are marked to keep the Character price once their sheets stop listing them as Characters.",
+      "ARMORY DATA FROM THE SHEETS (DemonGyro, PR #328). The unit update script was re-run with the armory entries verified for every codex except Tyranids: 345 unit files carry the Armory their sheet lists (vehicles take vehicle equipment), 54 vehicles gain Armory access, and the champion of 12 units (Havocs, Lootas, Hearthkyn Warriors, Pathfinders...) can take Armory items. Where a sheet dropped Character from a single model's unit type (Tyranid Prime, Skorpekh Lord, Plasmacyte, Crusaders, Engineseer, Commander, Thunderfire Cannon) the flag follows it; the Daemon Prince, Skorpekh Lord, Ancient Destructor Lord and the other units marked armory_as_character keep the Character price. The Heldrake's Greater Baleflamer rename still needs the sheet's option header changed to match.",
     ],
   },
   {

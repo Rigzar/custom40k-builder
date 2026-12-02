@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v193c_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v193d_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -66,6 +66,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Option wording", "Every ratio and every \"all models may swap\" sentence was compared with the limit the app enforces. The ones that disagreed are fixed and listed under their codex."],
         ["Machine spirit", "Space Marines and Grey Knights: one weapon without any modifiers. Adeptus Custodes (Magos-class): two."],
         ["Sheets", "Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.17, Grey Knights 1.5 and Adeptus Custodes 1.9 are in. Every other codex, the supplements, Core Rules 1.49, the Missions and Planetary Assault match the live sheets."],
+        ["Armory data from the sheets", "Every codex now has the Armory access its sheet gives each unit: vehicles can take vehicle equipment, and the champion of units such as Havocs, Lootas, Hearthkyn Warriors and Pathfinders can take Armory items. A few single models (Tyranid Prime, Skorpekh Lord, Plasmacyte, Crusaders, Engineseer) follow their sheet's unit type (DemonGyro)."],
       ] },
       { label: "Bugs", rows: [
         ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "One Dedicated Transport per selection of the army, so a Dreadnought or a Character gets its pod too (DemonGyro)."],
@@ -125,6 +126,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Optionstexte", "Jedes Verhältnis und jeder Satz „alle Modelle dürfen tauschen“ wurde mit der Grenze verglichen, die die App durchsetzt. Was nicht übereinstimmte, ist korrigiert und steht unter dem jeweiligen Codex."],
         ["Machine spirit", "Space Marines und Grey Knights: eine Waffe ohne Modifikatoren. Adeptus Custodes (Magos-Klasse): zwei."],
         ["Datenblätter", "Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.17, Grey Knights 1.5 und Adeptus Custodes 1.9 sind eingearbeitet. Alle anderen Codices, die Supplements, Core Rules 1.49, die Missions und Planetary Assault stimmen mit den Online-Datenblättern überein."],
+        ["Rüstkammerdaten aus den Datenblättern", "Jeder Codex hat jetzt den Rüstkammerzugang, den sein Datenblatt jeder Einheit gibt: Fahrzeuge können Fahrzeugausrüstung nehmen, und der Anführer von Einheiten wie Havocs, Lootas, Hearthkyn Warriors und Pathfinders kann Rüstkammergegenstände nehmen. Einige Einzelmodelle (Tyranid Prime, Skorpekh Lord, Plasmacyte, Crusaders, Engineseer) folgen dem Einheitentyp ihres Datenblatts (DemonGyro)."],
       ] },
       { label: "Fehler", rows: [
         ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "Ein Dedicated Transport pro Auswahl der Armee, damit auch ein Dreadnought oder ein Charakter seine Kapsel bekommt (DemonGyro)."],
@@ -184,6 +186,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Redacción de opciones", "Cada proporción y cada frase \"todos los modelos pueden cambiar\" se comparó con el límite que aplica la app. Las que no coincidían están corregidas y salen bajo su códice."],
         ["Machine spirit", "Space Marines y Grey Knights: un arma sin modificadores. Adeptus Custodes (clase Magos): dos."],
         ["Hojas", "Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.17, Grey Knights 1.5 y Adeptus Custodes 1.9 están incorporadas. Los demás códices, los suplementos, Core Rules 1.49, las Missions y Planetary Assault coinciden con las hojas en vivo."],
+        ["Datos de armería de las hojas", "Cada códice tiene ahora el acceso a la armería que su hoja da a cada unidad: los vehículos pueden tomar equipo de vehículo, y el campeón de unidades como Havocs, Lootas, Hearthkyn Warriors y Pathfinders puede tomar objetos de la armería. Algunos modelos únicos (Tyranid Prime, Skorpekh Lord, Plasmacyte, Crusaders, Engineseer) siguen el tipo de unidad de su hoja (DemonGyro)."],
       ] },
       { label: "Errores", rows: [
         ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "Un Dedicated Transport por selección del ejército, así que un Dreadnought o un Personaje también tiene su vaina (DemonGyro)."],
@@ -243,6 +246,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Формулировки опций", "Каждая пропорция и каждая фраза «все модели могут заменить» сверена с ограничением, которое применяет приложение. Расхождения исправлены и указаны под своим кодексом."],
         ["Machine spirit", "Space Marines и Grey Knights: одно оружие без модификаторов. Adeptus Custodes (класс Magos): два."],
         ["Таблицы", "Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.17, Grey Knights 1.5 и Adeptus Custodes 1.9 внесены. Остальные кодексы, дополнения, Core Rules 1.49, Missions и Planetary Assault совпадают с актуальными таблицами."],
+        ["Данные арсенала из таблиц", "Теперь у каждого кодекса есть доступ к арсеналу, который таблица даёт каждому отряду: техника может брать оборудование техники, а чемпион таких отрядов, как Havocs, Lootas, Hearthkyn Warriors и Pathfinders, может брать предметы арсенала. Несколько одиночных моделей (Tyranid Prime, Skorpekh Lord, Plasmacyte, Crusaders, Engineseer) следуют типу отряда из своей таблицы (DemonGyro)."],
       ] },
       { label: "Ошибки", rows: [
         ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "Один Dedicated Transport на каждый выбор армии, поэтому Dreadnought или Персонаж тоже получает свою капсулу (DemonGyro)."],
@@ -302,6 +306,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["オプションの文言", "すべての比率と「全モデルが交換できる」の文を、アプリが適用する上限と照合しました。食い違っていたものは修正し、各コデックスの項目に記載しています。"],
         ["Machine spirit", "Space MarinesとGrey Knights：修正なしの武器1つ。Adeptus Custodes（Magos級）：2つ。"],
         ["シート", "Chaos Space Marines 1.13、Chaos Daemons 1.4、Space Marines 1.17、Grey Knights 1.5、Adeptus Custodes 1.9を反映しました。ほかのコデックス、サプリメント、Core Rules 1.49、Missions、Planetary Assaultは最新のシートと一致しています。"],
+        ["シートからの武器庫データ", "すべてのコーデックスで、シートが各ユニットに与える武器庫の利用権が反映されました。車両は車両装備を選べ、Havocs、Lootas、Hearthkyn Warriors、Pathfinders などのチャンピオンは武器庫アイテムを選べます。一部の単独モデル（Tyranid Prime、Skorpekh Lord、Plasmacyte、Crusaders、Engineseer）はシートのユニットタイプに従います（DemonGyro）。"],
       ] },
       { label: "不具合", rows: [
         ["Drop Pod Assault、Tyrannocyte Assault、Dreadclaw Assault", "軍の選択ごとにDedicated Transportを1つ。Dreadnoughtやキャラクターもポッドを持てます（DemonGyro）。"],
