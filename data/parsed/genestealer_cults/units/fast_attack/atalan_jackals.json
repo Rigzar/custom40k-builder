@@ -55,7 +55,17 @@
             "name": "Atalan Leader",
             "min": 0,
             "max": 1,
-            "points": 37
+            "points": 37,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Atalan small arms; Blasting charges. Every Atalan Wolfquad is additionally equipped with: Heavy stubber.",
