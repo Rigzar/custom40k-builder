@@ -292,5 +292,14 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 1,
-    "min_cost": 150
+    "min_cost": 150,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }

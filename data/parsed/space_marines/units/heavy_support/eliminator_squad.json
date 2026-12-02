@@ -55,7 +55,17 @@
             "name": "Veteran Eliminator Sergeant",
             "min": 0,
             "max": 1,
-            "points": 74
+            "points": 74,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Bolt sniper rifle; Bolt pistol; Frag grenades; Krak grenades.",
