@@ -37,7 +37,17 @@
             "name": "Neophyte Leader",
             "min": 0,
             "max": 1,
-            "points": 15
+            "points": 15,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Autogun; Autopistol; Blasting charges; Frag grenade.",
@@ -267,7 +277,7 @@
     "is_monster": false,
     "is_psyker": false,
     "has_armory_access": false,
-    "champion_has_armory": false,
+    "champion_has_armory": true,
     "has_veteran_abilities": false,
     "veteran_required": false,
     "veteran_max": null,
