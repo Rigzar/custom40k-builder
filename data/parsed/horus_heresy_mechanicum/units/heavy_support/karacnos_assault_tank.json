@@ -17,12 +17,21 @@
             "name": "Karacnos Assault Tank",
             "min": 1,
             "max": 1,
-            "points": 425
+            "points": 444
         }
     ],
     "variant_models": [],
     "equipped_with": "A Karacnos Assault Tank is equipped with: Karacnos mortar battery; 2 Lightning lock",
     "weapons": [
+        {
+            "name": "Hunter-killer missile",
+            "range": "120\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "Ammo(1), AT(2)"
+        },
         {
             "name": "Karacnos mortar battery",
             "range": "60\"",
@@ -53,12 +62,14 @@
     ],
     "option_groups": [
         {
-            "header": "May take up to two Hunter-killer missiles from the Armory.",
+            "header": "May take up to two Hunter-killer missiles for +5 points each.",
             "constraint": {
-                "type": "one"
+                "type": "per_n",
+                "per_n": 1,
+                "count_per_n": 2
             },
             "choices": [],
-            "inline_pts": null,
+            "inline_pts": 5,
             "variant_link": null,
             "is_unique_per_army": false
         }
@@ -84,5 +95,5 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 1,
-    "min_cost": 425
+    "min_cost": 444
 }

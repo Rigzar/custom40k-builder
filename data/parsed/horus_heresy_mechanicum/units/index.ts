@@ -14,6 +14,7 @@ import elites_domitar_battle_automata from './elites/domitar_battle_automata.jso
 import elites_myrmidon_secutor_host from './elites/myrmidon_secutor_host.json';
 import elites_tech_priest_auxilia from './elites/tech_priest_auxilia.json';
 import fast_attack_arlatax_battle_automata from './fast_attack/arlatax_battle_automata.json';
+import fast_attack_mechanicum_tarantula from './fast_attack/mechanicum_tarantula.json';
 import fast_attack_ursarax_cohort from './fast_attack/ursarax_cohort.json';
 import fast_attack_vorax_battle_automata from './fast_attack/vorax_battle_automata.json';
 import fast_attack_vulturax_stratos_automata from './fast_attack/vulturax_stratos_automata.json';
@@ -22,6 +23,7 @@ import heavy_support_karacnos_assault_tank from './heavy_support/karacnos_assaul
 import heavy_support_knight_moirax_talon from './heavy_support/knight_moirax_talon.json';
 import heavy_support_krios_squadron from './heavy_support/krios_squadron.json';
 import heavy_support_myrmidon_destructor_host from './heavy_support/myrmidon_destructor_host.json';
+import heavy_support_ordo_reductor_artillery_battery from './heavy_support/ordo_reductor_artillery_battery.json';
 import heavy_support_thanatar_siege_automata from './heavy_support/thanatar_siege_automata.json';
 import hq_magos_dominus from './hq/magos_dominus.json';
 import hq_magos_prime from './hq/magos_prime.json';
@@ -46,6 +48,7 @@ export const slot_to_units: Record<string, string[]> = {
   ],
   "Fast Attack": [
     "Arlatax Battle-Automata",
+    "Mechanicum Tarantula",
     "Ursarax Cohort",
     "Vorax Battle-Automata",
     "Vulturax Stratos-Automata"
@@ -66,6 +69,7 @@ export const slot_to_units: Record<string, string[]> = {
     "Knight Moirax Talon",
     "Krios Squadron",
     "Myrmidon Destructor Host",
+    "Ordo Reductor Artillery Battery",
     "Thanatar Siege-Automata"
   ],
   "Dedicated Transport": [
@@ -88,6 +92,7 @@ export const units: Record<string, Unit> = {
   "Myrmidon Secutor Host": elites_myrmidon_secutor_host as unknown as Unit,
   "Tech-Priest Auxilia": elites_tech_priest_auxilia as unknown as Unit,
   "Arlatax Battle-Automata": fast_attack_arlatax_battle_automata as unknown as Unit,
+  "Mechanicum Tarantula": fast_attack_mechanicum_tarantula as unknown as Unit,
   "Ursarax Cohort": fast_attack_ursarax_cohort as unknown as Unit,
   "Vorax Battle-Automata": fast_attack_vorax_battle_automata as unknown as Unit,
   "Vulturax Stratos-Automata": fast_attack_vulturax_stratos_automata as unknown as Unit,
@@ -102,6 +107,7 @@ export const units: Record<string, Unit> = {
   "Knight Moirax Talon": heavy_support_knight_moirax_talon as unknown as Unit,
   "Krios Squadron": heavy_support_krios_squadron as unknown as Unit,
   "Myrmidon Destructor Host": heavy_support_myrmidon_destructor_host as unknown as Unit,
+  "Ordo Reductor Artillery Battery": heavy_support_ordo_reductor_artillery_battery as unknown as Unit,
   "Thanatar Siege-Automata": heavy_support_thanatar_siege_automata as unknown as Unit,
   "Macrocarid Explorator": dedicated_transport_macrocarid_explorator as unknown as Unit,
   "Termite Assault Drill": dedicated_transport_termite_assault_drill as unknown as Unit,

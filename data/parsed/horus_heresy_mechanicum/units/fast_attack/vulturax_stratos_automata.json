@@ -44,7 +44,7 @@
     ],
     "option_groups": [
         {
-            "header": "If the unit-size is one model, the Vultarax Stratos-Automata may take the \"Paragon of Metal\" for 35pts.",
+            "header": "If this unit is one model, the Vultarax Stratos-Automata may take Paragon of Metal for 15pts.",
             "constraint": {
                 "type": "one"
             },
@@ -57,10 +57,13 @@
     "abilities": [
         "Cybernetica, Massive(1), Squadron, Anti-Grav, Deep Strike",
         "Djinn Sight: Ranged weapons of this unit ignore the -1 penalty to ranged hit rolls against models in cover.",
-        "Atomantic Deflector: This model gains Ward(5+)."
+        "Atomantic Deflector: This model gains Ward(5+).",
+        "Paragon of Metal: The model loses the \"Cybernetica\" rule and gains \"Fearless\". Unique."
     ],
     "unit_type": "Monstrous Creature",
-    "keywords": [],
+    "keywords": [
+        "Cybernetica"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": true,

@@ -24,6 +24,15 @@
     "equipped_with": "A Triaros is equipped with: Twin mauler bolt cannon; 2 Volkite calivers.",
     "weapons": [
         {
+            "name": "Hunter-killer missile",
+            "range": "120\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "Ammo(1), AT(2)"
+        },
+        {
             "name": "Twin mauler bolt cannon",
             "range": "24\"",
             "type": "Rapid Fire 4",
@@ -44,12 +53,14 @@
     ],
     "option_groups": [
         {
-            "header": "May take up to two Hunter-killer missiles from the Armory.",
+            "header": "May take up to two Hunter-killer missiles for +5 points each.",
             "constraint": {
-                "type": "one"
+                "type": "per_n",
+                "per_n": 1,
+                "count_per_n": 2
             },
             "choices": [],
-            "inline_pts": null,
+            "inline_pts": 5,
             "variant_link": null,
             "is_unique_per_army": false
         }

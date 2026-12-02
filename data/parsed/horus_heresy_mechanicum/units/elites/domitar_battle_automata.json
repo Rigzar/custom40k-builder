@@ -17,7 +17,7 @@
             "name": "Domitar Battle-Automata",
             "min": 1,
             "max": 5,
-            "points": 140
+            "points": 142
         }
     ],
     "variant_models": [],
@@ -71,7 +71,7 @@
     ],
     "option_groups": [
         {
-            "header": "If the unit-size is one model, the Domitar Battle-Automata may take the \"Paragon of Metal\" for 25pts.",
+            "header": "If this unit is one model, the Domitar Battle-Automata may take Paragon of Metal for 25pts.",
             "constraint": {
                 "type": "one"
             },
@@ -84,13 +84,16 @@
     "abilities": [
         "Cybernetica, Massive(2), Unyielding, Squadron",
         "Atomantic Deflector: This model gains Ward(5+).",
-        "Grav Wave: If a model with a Graviton hammer is the target of a \"Charge\" Order, it always benefits from the \"Hold Your Ground\" effect, regardless of its activation status."
+        "Grav Wave: If a model with a Graviton hammer is the target of a \"Charge\" Order, it always benefits from the \"Hold Your Ground\" effect, regardless of its activation status.",
+        "Paragon of Metal: The model loses the \"Cybernetica\" rule and gains \"Fearless\". Unique."
     ],
-    "unit_type": "Monstrous Infantry",
-    "keywords": [],
+    "unit_type": "Monstrous Creature",
+    "keywords": [
+        "Cybernetica"
+    ],
     "is_vehicle": false,
     "is_character": false,
-    "is_monster": false,
+    "is_monster": true,
     "is_psyker": false,
     "has_armory_access": false,
     "champion_has_armory": false,
@@ -101,5 +104,5 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 1,
-    "min_cost": 140
+    "min_cost": 142
 }

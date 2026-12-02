@@ -26,11 +26,11 @@
         {
             "name": "Graviton imploder",
             "range": "18\"",
-            "type": "Heavy 1",
-            "s": "9",
+            "type": "Heavy 2",
+            "s": "5",
             "ap": "-4",
             "d": "3",
-            "abilities": "AT(3), Graviton, Suppression(6)"
+            "abilities": "AT(1), Graviton, Suppression(6)"
         },
         {
             "name": "Lascannon",

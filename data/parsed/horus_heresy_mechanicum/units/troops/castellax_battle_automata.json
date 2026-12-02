@@ -17,7 +17,7 @@
             "name": "Castellax Battle-Automata",
             "min": 1,
             "max": 5,
-            "points": 95
+            "points": 122
         }
     ],
     "variant_models": [],
@@ -44,7 +44,7 @@
         {
             "name": "Flamer",
             "range": "9\"",
-            "type": "Assault 1",
+            "type": "Assault 4",
             "s": "4",
             "ap": "0",
             "d": "1",
@@ -98,18 +98,18 @@
     ],
     "option_groups": [
         {
-            "header": "Any model may swap its Mauler boltcannon for",
+            "header": "Any model may swap their Mauler boltcannon",
             "constraint": {
                 "type": "every"
             },
             "choices": [
                 {
                     "name": "Darkfire cannon",
-                    "points": 17
+                    "points": 14
                 },
                 {
                     "name": "Multi-melta",
-                    "points": 25
+                    "points": 15
                 }
             ],
             "inline_pts": null,
@@ -120,7 +120,7 @@
             ]
         },
         {
-            "header": "Any model may swap up to one Shock-charger and a Boltgun for a Siege wrecker for +10pts.",
+            "header": "Any model may swap a Shock-charger and a Boltgun for a Siege wrecker for +15pts.",
             "constraint": {
                 "type": "every"
             },
@@ -129,12 +129,12 @@
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
-                "up to one Shock-charger",
+                "a Shock-charger",
                 "a Boltgun"
             ]
         },
         {
-            "header": "Any model may swap either or both Boltguns for",
+            "header": "Any model may swap either or both Boltguns",
             "constraint": {
                 "type": "every"
             },
@@ -145,7 +145,7 @@
                 },
                 {
                     "name": "Flamer",
-                    "points": 5
+                    "points": 0
                 }
             ],
             "inline_pts": null,
@@ -156,7 +156,7 @@
             ]
         },
         {
-            "header": "If the unit-size is one model, the Castellax Battle-Automata may take the \"Paragon of Metal\" for 25pts.",
+            "header": "If the unit is one model, the Castellax Battle-Automata may take Paragon of Metal for 15pts.",
             "constraint": {
                 "type": "one"
             },
@@ -169,10 +169,13 @@
     "abilities": [
         "Cybernetica, Massive(2), Unyielding",
         "Atomantic Deflector: This model gains Ward(5+).",
-        "If a Castellax Battle-Automata has 2 Shock chargers, it gains +1 Attack."
+        "If a Castellax Battle-Automata has 2 Shock chargers it gains +1 Attack.",
+        "Paragon of Metal: The model loses the \"Cybernetica\" rule and gains \"Fearless\". Unique."
     ],
     "unit_type": "Monstrous Infantry",
-    "keywords": [],
+    "keywords": [
+        "Cybernetica"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,
@@ -186,5 +189,5 @@
     "advisor": false,
     "slot": "Troops",
     "default_size": 1,
-    "min_cost": 95
+    "min_cost": 122
 }

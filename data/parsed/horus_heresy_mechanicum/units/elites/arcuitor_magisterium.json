@@ -17,7 +17,7 @@
             "name": "Arcuitor Magisterium",
             "min": 1,
             "max": 1,
-            "points": 85
+            "points": 64
         }
     ],
     "variant_models": [],
@@ -87,8 +87,8 @@
             "abilities": "Master-crafted, Unwieldy"
         },
         {
-            "name": "Photon thruster",
-            "range": "24\"",
+            "name": "Photon gauntlet",
+            "range": "12\"",
             "type": "Assault 2",
             "s": "6",
             "ap": "-4",
@@ -185,7 +185,7 @@
     "abilities": [
         "Ward(5+)",
         "Assassin of the Magisterium: Only one unit of Arcuitor Magisterium may be taken per army.",
-        "Hunter Killer: May be joined by either a single Arlatax or Vorax model as part of this unit's AOP slot. These models may not detach. The joined models lose the \"Cybernetica\" rule and gains the \"Bodyguard\" ability. The joined model may receive any upgrade they would otherwise have access to, except the \"Paragon of Metal\" upgrade."
+        "Hunter Killer: May be joined by either a single Arlatax or Vorax model as part of this unit's AOP slot. These models may not detach. The joined models lose the Cybernetica ability and gains the Bodyguard ability. The joined model may receive any upgrade they would otherwise have access to, except the Paragon of Metal upgrade."
     ],
     "unit_type": "Character model, Infantry",
     "keywords": [],
@@ -202,5 +202,5 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 1,
-    "min_cost": 85
+    "min_cost": 64
 }

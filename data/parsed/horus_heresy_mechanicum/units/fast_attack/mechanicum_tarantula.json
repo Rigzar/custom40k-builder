@@ -1,0 +1,224 @@
+{
+    "name": "Mechanicum Tarantula",
+    "models": [
+        {
+            "stats": {
+                "M": "0\"",
+                "WS": "-",
+                "BS": "4+",
+                "S": "4",
+                "T": "6",
+                "W": "2",
+                "I": "1",
+                "A": "1",
+                "LD": "6",
+                "SV": "3+"
+            },
+            "name": "Mechanicum Tarantula",
+            "min": 1,
+            "max": 3,
+            "points": 94
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "Every model is equipped with: Twin heavy bolter",
+    "weapons": [
+        {
+            "name": "Twin heavy bolter",
+            "range": "36\"",
+            "type": "Rapid Fire 4",
+            "s": "5",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Twin heavy flamer",
+            "range": "9\"",
+            "type": "Assault 4",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1)"
+        },
+        {
+            "name": "Hyperios air defense missile launcher",
+            "range": "48\"",
+            "type": "Heavy 2",
+            "s": "8",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "AT(1), Anti-grav"
+        },
+        {
+            "name": "Twin photon thruster",
+            "range": "24\"",
+            "type": "Assault 2",
+            "s": "6",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "Armorbane(2), AT(1), Beam, Blind, Overheating"
+        },
+        {
+            "name": "Twin Mauler boltcannon",
+            "range": "24\"",
+            "type": "Rapid Fire 4",
+            "s": "6",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Twin volkite culverin",
+            "range": "48\"",
+            "type": "Heavy 3",
+            "s": "6",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Soul burn(6+)"
+        },
+        {
+            "name": "Twin lascannon",
+            "range": "48\"",
+            "type": "Heavy 2",
+            "s": "9",
+            "ap": "-4",
+            "d": "3",
+            "abilities": "AT(3)"
+        },
+        {
+            "name": "Twin rotor cannon",
+            "range": "30\"",
+            "type": "Assault 4",
+            "s": "5",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Suppression(3)"
+        },
+        {
+            "name": "Twin multi-laser",
+            "range": "36\"",
+            "type": "Heavy 6",
+            "s": "6",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Suppression(3)"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "Every model may swap their Twin heavy bolter",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Twin multi-laser",
+                    "points": 7
+                },
+                {
+                    "name": "Twin heavy flamer",
+                    "points": -26
+                },
+                {
+                    "name": "2 Twin rotor cannon",
+                    "points": -21,
+                    "effect": {
+                        "grants_weapons": [
+                            "Twin rotor cannon"
+                        ]
+                    }
+                },
+                {
+                    "name": "Twin Mauler boltcannon",
+                    "points": 0
+                },
+                {
+                    "name": "Twin volkite culverin",
+                    "points": 11
+                },
+                {
+                    "name": "Twin photon thruster",
+                    "points": 41
+                },
+                {
+                    "name": "Twin lascannon",
+                    "points": 112
+                },
+                {
+                    "name": "Hyperios air defense missile launcher",
+                    "points": 20
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Twin heavy bolter"
+            ]
+        },
+        {
+            "header": "One model with a Hyperios air defense missile launcher may take",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Hyperios command platform",
+                    "points": 10
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "The unit must choose one of the following Deployment methods",
+            "constraint": {
+                "type": "one",
+                "required": true
+            },
+            "choices": [
+                {
+                    "name": "Concealment",
+                    "points": 0
+                },
+                {
+                    "name": "Forward Deployment",
+                    "points": 5
+                },
+                {
+                    "name": "Drop capsule",
+                    "points": 15
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
+    "abilities": [
+        "Mindless, Unyielding, Squadron",
+        "Forward Deployment: The unit gains Vanguard.",
+        "Concealment: The unit has the Stealth ability until the end of its first activation.",
+        "Drop Capsule: The unit gains Deep Strike.",
+        "Hyperios command platform: This model gains Acute Senses and other models in this unit equipped with a Hyperios air defense missile launcher that have not activated this battle round may activate to shoot as part of this model's Acute Senses meta order as though the models lacked the Squadron ability and triggered the meta-order together as a single unit. Range requirements and line of sight requirements still apply.",
+        "Automated Artillery: This unit cannot perform melee attacks."
+    ],
+    "unit_type": "Monstrous Infantry",
+    "keywords": [],
+    "is_vehicle": false,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Fast Attack",
+    "default_size": 1,
+    "min_cost": 94
+}

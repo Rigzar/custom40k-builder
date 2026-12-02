@@ -17,11 +17,11 @@
             "name": "Cyber Occularis",
             "min": 1,
             "max": 3,
-            "points": 15
+            "points": 35
         }
     ],
     "variant_models": [],
-    "equipped_with": "Each Cyber-Occularis is equipped with: Bionics; Las pistol",
+    "equipped_with": "Each Cyber-Occularis is equipped with: Bionics;",
     "weapons": [
         {
             "name": "Las pistol",
@@ -33,12 +33,28 @@
             "abilities": "-"
         }
     ],
-    "option_groups": [],
+    "option_groups": [
+        {
+            "header": "May take",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Las pistol",
+                    "points": 3
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
     "abilities": [
         "Advisor, Unyielding, Stealth, Squadron",
-        "Slave-Automata: Automatically passes any Leadership test. May not capture or contest objectives. May not perform Meta-Orders. May not attach or be attached to.",
+        "Slave-Automata: Automatically passes any Leadership test. May not capture or contest objectives. May not perform Meta-Orders.",
         "Warning Relay: Once per activation, a friendly unit within 3\" may be given the \"Acute Senses\" ability until the end of it's activation so long as this model remains within 3\" and is not destroyed.",
-        "Augur Sweep: Once per activation, an enemy unit in cover within 12\" reduces the penalty to to incoming ranged hit rolls by -1 until the end of the battle round (eg. Friendly units targetting an affected enemy suffers no To-Hit penalty for the enemy unit being in Light Cover)"
+        "Augur Sweep: Once per activation, an enemy unit in cover within 12\" reduces the penalty to incoming ranged hit rolls by -1 until the end of the battle round (eg. Friendly units targetting an affected enemy suffers no To-Hit penalty for the enemy unit being in Light Cover)"
     ],
     "unit_type": "Jet Pack Infantry",
     "keywords": [],
@@ -55,5 +71,5 @@
     "advisor": true,
     "slot": "Elites",
     "default_size": 1,
-    "min_cost": 15
+    "min_cost": 35
 }

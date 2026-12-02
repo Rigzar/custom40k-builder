@@ -100,7 +100,7 @@
     ],
     "abilities": [
         "Mindless, Monotask, Unyielding",
-        "Induction Chargers: Las-locks and Mitra-locks in this unit become Assault 2 but gain the Overheating rule.",
+        "Induction Chargers: Las-locks and Mitra-locks become Assault 2 and gain the Overheating.",
         "Revenant Alchemistry: Gains Ward(5+). Cannot take Advance orders."
     ],
     "unit_type": "Infantry",

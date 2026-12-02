@@ -80,7 +80,7 @@
             "choices": [
                 {
                     "name": "Rad cleanser",
-                    "points": 15
+                    "points": 8
                 }
             ],
             "inline_pts": null,
@@ -107,7 +107,7 @@
             "is_unique_per_army": false
         },
         {
-            "header": "If the unit-size is one model, the Vorax Battle-Automata may take the \"Paragon of Metal\" for 25pts.",
+            "header": "If this unit is one model, the Vorax Battle-Automata may take Paragon of Metal for 15pts.",
             "constraint": {
                 "type": "one"
             },
@@ -119,10 +119,13 @@
     ],
     "abilities": [
         "Cybernetica, Massive(1), Outflank, Vanguard, Haste(2)",
-        "Bio-Corrosive rounds: This model's Rotor cannons gain Poison(4+)."
+        "Bio-Corrosive rounds: This model's Rotor cannons gain Poison(4+) and become Range 15\".",
+        "Paragon of Metal: The model loses the \"Cybernetica\" rule and gains \"Fearless\". Unique."
     ],
     "unit_type": "Monstrous Infantry",
-    "keywords": [],
+    "keywords": [
+        "Cybernetica"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

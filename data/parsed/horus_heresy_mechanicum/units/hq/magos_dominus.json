@@ -11,13 +11,13 @@
                 "W": "2",
                 "I": "3",
                 "A": "2",
-                "LD": "9",
+                "LD": "8",
                 "SV": "3+"
             },
             "name": "Magos Dominus",
             "min": 1,
             "max": 1,
-            "points": 100
+            "points": 55
         }
     ],
     "variant_models": [
@@ -31,16 +31,16 @@
                 "W": "3",
                 "I": "3",
                 "A": "2",
-                "LD": "10",
+                "LD": "9",
                 "SV": "2+"
             },
             "name": "Archmagos Dominus",
             "min": 0,
             "max": 1,
-            "points": 115
+            "points": 85
         }
     ],
-    "equipped_with": "A Magos is equipped with: Laspistol, Power sword, Cortex Controller",
+    "equipped_with": "A Magos is equipped with: Bionics; Las pistol, Power sword, Cortex Controller",
     "weapons": [
         {
             "name": "Archaeotech pistol",
@@ -97,6 +97,15 @@
             "abilities": "Blast(4)"
         },
         {
+            "name": "Las pistol",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "3",
+            "ap": "0",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
             "name": "Meltagun",
             "range": "12\"",
             "type": "Assault 1",
@@ -136,10 +145,10 @@
             "name": "Rad cleanser",
             "range": "9\"",
             "type": "Assault 4",
-            "s": "5",
-            "ap": "-1",
+            "s": "2",
+            "ap": "-2",
             "d": "1",
-            "abilities": "Auto Hit, Rad, Sunder(1)"
+            "abilities": "Auto Hit, Poison(2+), Rad, Sunder(1)"
         },
         {
             "name": "Rotor cannon",
@@ -315,12 +324,12 @@
             "is_unique_per_army": false
         },
         {
-            "header": "May take an Abeyant for 100pts. The model gains +1 Strength, +1 Toughness, +2 Wounds, the \"Anti-Grav\" ability, the \"Monstrous Infantry\" unit type.",
+            "header": "May take an Abeyant for +45 points. The model gains +1 Strength, +1 Toughness, +2 Wounds, the \"Anti-Grav\" ability, the \"Monstrous Infantry\" unit type.",
             "constraint": {
                 "type": "one"
             },
             "choices": [],
-            "inline_pts": null,
+            "inline_pts": 45,
             "variant_link": null,
             "is_unique_per_army": false
         }
@@ -345,5 +354,5 @@
     "advisor": false,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 100
+    "min_cost": 55
 }

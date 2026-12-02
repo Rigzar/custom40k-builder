@@ -17,7 +17,7 @@
             "name": "Ursarax",
             "min": 3,
             "max": 9,
-            "points": 55
+            "points": 64
         }
     ],
     "variant_models": [],
@@ -71,7 +71,7 @@
     ],
     "option_groups": [
         {
-            "header": "For every 3 models, one Ursara may swap their Pair of lightning claws",
+            "header": "For every 3 models, one Ursarax may swap their Pair of lightning claws",
             "constraint": {
                 "type": "per_n",
                 "per_n": 3,
@@ -80,7 +80,7 @@
             "choices": [
                 {
                     "name": "Pair of power fists",
-                    "points": 15
+                    "points": 10
                 }
             ],
             "inline_pts": null,
@@ -94,7 +94,7 @@
     "abilities": [
         "Canticles of the Omnissiah, Massive(1), Unyielding",
         "Lorica Thallax: May not pursue fleeing units during combat resolution.",
-        "Prisoned: When using the melee profile of the Volkite Incinerator, the model may only make 1 attack regardless of their Attack stat. This attack may not target vehicles or Monstrous Creatures."
+        "Prisoned: When using the melee profile of the Volkite Incinerator, the model may only make 1 attack regardless of their Attack stat and Extra Attack weapons. This attack may not target vehicles or Monstrous Creatures."
     ],
     "unit_type": "Jump Pack Infantry",
     "keywords": [],
@@ -111,5 +111,5 @@
     "advisor": false,
     "slot": "Fast Attack",
     "default_size": 3,
-    "min_cost": 165
+    "min_cost": 192
 }

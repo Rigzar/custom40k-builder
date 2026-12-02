@@ -2,6 +2,18 @@
   "name": "Armory",
   "weapons": [
     {
+      "name": "Abomination blades",
+      "term_compat": false,
+      "range": "-",
+      "type": "Melee",
+      "s": "U",
+      "ap": "-2",
+      "d": "1",
+      "abilities": "Extra Attack(1), Piercing(5+), Unwieldy",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
       "name": "Archaeotech pistol",
       "term_compat": false,
       "range": "12\"",
@@ -70,6 +82,30 @@
       "p_char": 5
     },
     {
+      "name": "Lucifexᵐ",
+      "term_compat": false,
+      "range": "6\"",
+      "type": "Pistol 1",
+      "s": "2",
+      "ap": "-1",
+      "d": "1",
+      "abilities": "Poison(2+), Rad",
+      "p_unit": null,
+      "p_char": 9
+    },
+    {
+      "name": "Photon Gauntletᵐ",
+      "term_compat": false,
+      "range": "12\"",
+      "type": "Assault 2",
+      "s": "5",
+      "ap": "-4",
+      "d": "2",
+      "abilities": "Beam, Blind, Overheating",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
       "name": "Paragon bladeᵐ",
       "term_compat": false,
       "range": "-",
@@ -82,6 +118,30 @@
       "p_char": 15
     },
     {
+      "name": "Power axe",
+      "term_compat": false,
+      "range": "-",
+      "type": "Melee",
+      "s": "+2",
+      "ap": "-2",
+      "d": "1",
+      "abilities": "-",
+      "p_unit": 5,
+      "p_char": 6
+    },
+    {
+      "name": "Power fist",
+      "term_compat": false,
+      "range": "-",
+      "type": "Melee",
+      "s": "x2",
+      "ap": "-3",
+      "d": "2",
+      "abilities": "AT(2), Slow(-2)",
+      "p_unit": 13,
+      "p_char": 17
+    },
+    {
       "name": "Rad grenade",
       "term_compat": false,
       "range": "6\"",
@@ -92,6 +152,30 @@
       "abilities": "Rad",
       "p_unit": 1,
       "p_char": 1
+    },
+    {
+      "name": "Power maul",
+      "term_compat": false,
+      "range": "-",
+      "type": "Melee",
+      "s": "+3",
+      "ap": "-1",
+      "d": "1",
+      "abilities": "-",
+      "p_unit": 5,
+      "p_char": 6
+    },
+    {
+      "name": "Power sword",
+      "term_compat": false,
+      "range": "-",
+      "type": "Melee",
+      "s": "+1",
+      "ap": "-3",
+      "d": "1",
+      "abilities": "-",
+      "p_unit": 5,
+      "p_char": 6
     },
     {
       "name": "Volkite serpenta",
@@ -129,7 +213,7 @@
     {
       "name": "Bionics",
       "term_compat": false,
-      "desc": "The model gains the \"Warded\" ability.",
+      "desc": "The model gains a 6+ ward save.",
       "p_unit": null,
       "p_char": 14
     },
@@ -139,6 +223,13 @@
       "desc": "The model gains a 4+ armour save.",
       "p_unit": 2,
       "p_char": 2
+    },
+    {
+      "name": "Conversion fieldᵐ",
+      "term_compat": false,
+      "desc": "The model receives Ward(4+).",
+      "p_unit": 10,
+      "p_char": 26
     },
     {
       "name": "Cortex Controller",
@@ -155,11 +246,32 @@
       "p_char": 5
     },
     {
+      "name": "Enhanced data-tether",
+      "term_compat": false,
+      "desc": "The model and its attached unit gains a +1 Leadership.",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Incunabulan Jet pack",
+      "term_compat": false,
+      "desc": "The model gains +6\" movement and the \"Jump pack\" rule. Only for infantry.",
+      "p_unit": 9,
+      "p_char": 19
+    },
+    {
       "name": "Mag-inverter shield",
       "term_compat": false,
       "desc": "The model gains the abilities \"Deflect\" and \"Parry\".",
       "p_unit": 2,
       "p_char": 6
+    },
+    {
+      "name": "Omnispex",
+      "term_compat": false,
+      "desc": "Ranged weapons of the model and its attached unit gain -1 AP against units in cover.",
+      "p_unit": 10,
+      "p_char": 10
     },
     {
       "name": "Paragon of Metal",
@@ -169,14 +281,28 @@
       "p_char": null
     },
     {
-      "name": "Rad Furnace",
+      "name": "Rad Furnaceᵐ",
       "term_compat": false,
       "desc": "All melee attacks by this model gain the \"Decimate\" special rule. This model is also immune to the effects of the \"Rad\" special rule.",
       "p_unit": null,
       "p_char": 20
     },
     {
-      "name": "ᵐ Only available to Magos Prime, Archmagos Prime, Magos Dominus, Archmagos Dominus, Magos Reductor, Archmagos Reductor",
+      "name": "Refractor field",
+      "term_compat": false,
+      "desc": "The model gains a 5+ ward save.",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Utan Jump Booster",
+      "term_compat": false,
+      "desc": "The model's movement is 12\". It may not perform Advance moves. It gains Anti-grav.",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "ᵐ Only available to <Magos> units.",
       "term_compat": false,
       "desc": "",
       "p_unit": null,
@@ -190,23 +316,30 @@
       "p_char": null
     },
     {
+      "name": "Aethertek",
+      "term_compat": false,
+      "desc": "Gains access to the Anima Malifica Cybertheurgy powers but may only use these Cybertheurgy powers. While friendly Venomcrawlers, Defilers, Decimators, Blood Slaughterers, Forgefiends, Maulerfiends, and Heldrakes from this army are within Cybernetica range of this model, they gain Favoured Enemy.",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
       "name": "Archmandrite",
       "term_compat": false,
-      "desc": "Gains access to an any one Cybertheurgy discipline. \"Battlesmith\" may also target units with the \"Cybernetica\" special rule and grant one of the following: The unit may use this model's BS until the end of its next activation; The unit gains \"Cognis\" on all ranged weapons.",
+      "desc": "Gains access to an any one Cybertheurgy discipline. \"Battlesmith\" may also target <Cybernetica> units and grant one of the following: The unit may use this model's BS until the end of its next activation; The unit gains \"Cognis\" on all ranged weapons.",
       "p_unit": null,
       "p_char": 15
     },
     {
       "name": "Cybernetica",
       "term_compat": false,
-      "desc": "All friendly Troops choices with the \"Cybernetica\" special rule gain \"Objective Secured!\". May join Monstrous Infantry units with the \"Cybernetica\" special rule.",
+      "desc": "All friendly <Cybernetica> units ranged weapons gain \"Sunder(1) ability. May join Monstrous Infantry units with the \"Cybernetica\" special rule.",
       "p_unit": 15,
       "p_char": 15
     },
     {
       "name": "Lacryraemarta",
       "term_compat": false,
-      "desc": "Gains access to the Ephemera Lacyraemarta Cybertheurgy powers but may only use these Cybertheurgy powers. To-Wound rolls against this model by weapons with the Poison special rule suffer a -1 modifier to the ability. \"Battlesmith\" may also target units with the \"Cybernetica\" special rule and grant one of the following: The unit regains 1 wound; The unit gains the \"Narthecium\" ability until the end of the battle round.",
+      "desc": "The model loses the \"Cybernetica\" rule, the <Cybernetica> keyword, and gains \"Fearless\". Unique. <Cybernetica> models only.",
       "p_unit": 15,
       "p_char": 15
     },
@@ -225,11 +358,32 @@
       "p_char": 15
     },
     {
+      "name": "Malamina",
+      "term_compat": false,
+      "desc": "Any model in this army may replace each Power axe, Power maul, Power sword or Power blade arrays with Abomination blades for free.",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Malefikite",
+      "term_compat": false,
+      "desc": "Gains access to the Machina Malefika Cybertheurgy powerss but may only use these Cybertheurgy powers. Units with the \"Cybernetica\" special rule in this army may swap their \"Cybernetica\" special rule for the \"Ruinous Cybernetica\" special rule instead for +10 points per model.",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
       "name": "Myrmidax",
       "term_compat": false,
       "desc": "Gains \"Favoured Enemy (Everything)\". Myrmidon Secutor and Myrmidon Destructor units gain \"Objective Secured!\".",
       "p_unit": 15,
       "p_char": 15
+    },
+    {
+      "name": "Nekrotek",
+      "term_compat": false,
+      "desc": "Gains access to the Ephemera Nekrotek Cybertheurgy powers but may only use these Cybertheurgy powers. Gains +1 Wound. All <Cybernetica> models gain the \"Regeneration(1)\" special rule.",
+      "p_unit": null,
+      "p_char": null
     },
     {
       "name": "Ordinator",
@@ -241,7 +395,7 @@
     {
       "name": "Reductor",
       "term_compat": false,
-      "desc": "Gains access to the Artificia Reductor Cybertheurgy powers but may only use these powers. \"Battlesmith\" may also target enemy vehicles or enemy units with the \"Cybernetica\" ability and perform one of the following actions: The target vehicle suffers a \"Critical Damage\" result on the Vehicle Damage Chart (vehicles only);  Cause 1 Mortal Wound (Unit with \"Cybernetica\" only).",
+      "desc": "Gains access to the Artificia Reductor Cybertheurgy powers but may only use these powers. \"Battlesmith\" may also target enemy vehicles or enemy <Cybernetica> units and perform one of the following actions: The target vehicle suffers a \"Critical Damage\" result on the Vehicle Damage Chart (vehicles only);  Cause 1 Mortal Wound (Unit with \"Cybernetica\" only).",
       "p_unit": 15,
       "p_char": 15
     },
@@ -351,10 +505,18 @@
       }
     },
     {
+      "name": "Broad spectrum data-tether",
+      "term_compat": false,
+      "desc": "Friendly units within 12\" radius gain +1 Leadership.",
+      "p_unit": 5,
+      "p_char": null,
+      "category": "vehicle"
+    },
+    {
       "name": "Galvanic Traction Drive",
       "term_compat": false,
       "desc": "This model may re-roll failed dangerous terrain tests and gains the \"Move through cover\" ability.",
-      "p_unit": null,
+      "p_unit": 5,
       "p_char": null,
       "category": "vehicle"
     },
@@ -362,7 +524,7 @@
       "name": "Additional armor",
       "term_compat": false,
       "desc": "The model ignores the first \"Crew Shaken\" vehicle damage each round.",
-      "p_unit": null,
+      "p_unit": 5,
       "p_char": null,
       "category": "vehicle"
     },
@@ -370,7 +532,15 @@
       "name": "Hunter-killer missile",
       "term_compat": false,
       "desc": "The model gains a Hunter-killer missile.",
-      "p_unit": null,
+      "p_unit": 5,
+      "p_char": null,
+      "category": "vehicle"
+    },
+    {
+      "name": "Infoslave skull",
+      "term_compat": false,
+      "desc": "The unit ignores the to hit penalty for Defensive fire.",
+      "p_unit": 10,
       "p_char": null,
       "category": "vehicle"
     },
@@ -378,7 +548,7 @@
       "name": "Machine spirit",
       "term_compat": false,
       "desc": "If the model is under the effect of \"Crew shaken\", it may fire one weapon at BS 3+.",
-      "p_unit": null,
+      "p_unit": 5,
       "p_char": null,
       "category": "vehicle"
     },
@@ -386,7 +556,7 @@
       "name": "Smoke Launcher",
       "term_compat": false,
       "desc": "The model may use its Smoke Launcher once per game:\n- During normal activation, instead of firing weapons.\n- If it has not yet carried out its order this round and is targeted by an enemy unit. The order is consumed by doing so.\nEnemy units may only deal glancing hits with ranged attacks until the next activation.",
-      "p_unit": null,
+      "p_unit": 15,
       "p_char": null,
       "category": "vehicle"
     }
