@@ -253,17 +253,7 @@
             "is_unique_per_army": true
         },
         {
-            "header": "Must be equipped with an Orders of High Techno-Arcana upgrade (see Armory).",
-            "constraint": {
-                "type": "one"
-            },
-            "choices": [],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false
-        },
-        {
-            "header": "May replace laspistol with",
+            "header": "May swap Las pistol with",
             "constraint": {
                 "type": "one"
             },
@@ -293,7 +283,7 @@
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
-                "laspistol"
+                "Las pistol"
             ]
         },
         {
