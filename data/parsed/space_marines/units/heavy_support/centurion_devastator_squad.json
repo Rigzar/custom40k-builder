@@ -55,7 +55,17 @@
             "name": "Veteran Centurion Sergeant",
             "min": 0,
             "max": 1,
-            "points": 130
+            "points": 130,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Grav cannon; Hurricane Boltgun.",

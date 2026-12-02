@@ -195,5 +195,14 @@
     "slot": "HQ",
     "default_size": 1,
     "min_cost": 251,
-    "is_priest": true
+    "is_priest": true,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }

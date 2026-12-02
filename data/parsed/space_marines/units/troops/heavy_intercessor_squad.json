@@ -55,7 +55,17 @@
             "name": "Veteran Intercessor Sergeant",
             "min": 0,
             "max": 1,
-            "points": 54
+            "points": 54,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Heavy bolt rifle; Bolt pistol; Frag grenades; Gravis armor; Krak grenades.",
