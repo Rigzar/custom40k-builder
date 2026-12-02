@@ -159,9 +159,9 @@
             ]
         },
         {
-            "header": "A battery equipped with a Medusa siege cannon may be equipped with additional ammunition",
+            "header": "Each model with a Medusa siege cannon may take",
             "constraint": {
-                "type": "one"
+                "type": "every"
             },
             "choices": [
                 {
@@ -185,7 +185,10 @@
             ],
             "inline_pts": null,
             "variant_link": null,
-            "is_unique_per_army": false
+            "is_unique_per_army": false,
+            "requires_choice": [
+                "Medusa siege cannon with HE shells"
+            ]
         },
         {
             "header": "All models in the unit may take Siege Plating for +5 points per model.",

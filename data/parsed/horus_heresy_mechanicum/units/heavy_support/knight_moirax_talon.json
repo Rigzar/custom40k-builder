@@ -98,7 +98,7 @@
   ],
   "option_groups": [
     {
-      "header": "May replace either Siege claw with in-built Rad cleanser",
+      "header": "May replace each Siege claw with in-built Rad cleanser",
       "constraint": {
         "type": "every"
       },
