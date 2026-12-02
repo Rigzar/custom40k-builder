@@ -96,7 +96,7 @@
             "abilities": "-"
         },
         {
-            "name": "Legion volkite caliver",
+            "name": "Legion volkite culverin",
             "range": "30\"",
             "type": "Heavy 3",
             "s": "6",
@@ -145,13 +145,13 @@
             "is_unique_per_army": false
         },
         {
-            "header": "May swap both Heavy bolters for 2 Legion volkite calivers for +8 points.",
+            "header": "May swap both Heavy bolters for 2 Legion volkite culverins for +8 points.",
             "constraint": {
                 "type": "one"
             },
             "choices": [
                 {
-                    "name": "Legion volkite caliver",
+                    "name": "Legion volkite culverin",
                     "points": 22
                 }
             ],

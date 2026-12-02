@@ -298,6 +298,9 @@ function getSlotUsage(
     // "may be selected as Troops ... Can't be a mandatory unit selection") fills the slot but
     // cannot satisfy the AOP minimum -- so the minimum check asks for the count without them.
     if (excludeSlotOptIns && hasSlotOptIn(i, u ?? undefined, printedSlot)) return false;
+    // "Support Squad: The unit occupies its AOP slot, but cannot fill mandatory AOP slots" (Horus Heresy, Tactical Support Squad):
+    // the ability sits in the datasheet's ability list ("Support squad, They Shall Know No Fear"), and the minimum check skips it.
+    if (excludeSlotOptIns && u?.abilities?.some(a => /(^|,\s*)support squad\b/i.test(String(a)))) return false;
     // "Only Kroot units count towards mandatory unit minimums" (Kroot Hunting Pack): this call is the minimum check.
     if (excludeSlotOptIns && rule?.minimumsOnlyKeyword && !(u && unitMatchesKeyword(u, rule.minimumsOnlyKeyword))) return false;
     // "Harlequins can not be the mandatory HQ selection" (Eldar / Dark Eldar): they fill HQ slots but not the minimum.

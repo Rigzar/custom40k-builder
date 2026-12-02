@@ -123,7 +123,7 @@
             "abilities": "Suppression(3)"
         },
         {
-            "name": "Legion volkite caliver",
+            "name": "Legion volkite culverin",
             "range": "30\"",
             "type": "Heavy 3",
             "s": "6",
@@ -157,7 +157,7 @@
                     "points": 12
                 },
                 {
-                    "name": "Legion volkite caliver",
+                    "name": "Legion volkite culverin",
                     "points": 17
                 },
                 {
@@ -194,7 +194,7 @@
         }
     ],
     "abilities": [
-        "They Shall Know No Fear",
+        "Support squad, They Shall Know No Fear",
         "-"
     ],
     "unit_type": "Infantry",
