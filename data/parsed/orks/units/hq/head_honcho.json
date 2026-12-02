@@ -85,5 +85,15 @@
             "variant_link": "Red Gobbo",
             "is_unique_per_army": true
         }
+    ],
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
     ]
 }
