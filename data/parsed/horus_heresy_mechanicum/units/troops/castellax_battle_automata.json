@@ -1,193 +1,205 @@
 {
-    "name": "Castellax Battle-Automata",
-    "models": [
+  "name": "Castellax Battle-Automata",
+  "models": [
+    {
+      "stats": {
+        "M": "7\"",
+        "WS": "4+",
+        "BS": "3+",
+        "S": "7",
+        "T": "6",
+        "W": "4",
+        "I": "3",
+        "A": "2",
+        "LD": "7",
+        "SV": "3+"
+      },
+      "name": "Castellax Battle-Automata",
+      "min": 1,
+      "max": 5,
+      "points": 122
+    }
+  ],
+  "variant_models": [],
+  "equipped_with": "Every model is equipped with: Mauler boltcannon; 2 Shock charger; 2 Boltgun",
+  "weapons": [
+    {
+      "name": "Boltgun",
+      "range": "-",
+      "type": "Rapid Fire 1",
+      "s": "4",
+      "ap": "-1",
+      "d": "1",
+      "abilities": "-"
+    },
+    {
+      "name": "Darkfire cannon",
+      "range": "36\"",
+      "type": "Heavy 2",
+      "s": "7",
+      "ap": "-4",
+      "d": "1",
+      "abilities": "Armorbane(2), AT(1), Beam, Blind, Overheating"
+    },
+    {
+      "name": "Flamer",
+      "range": "9\"",
+      "type": "Assault 4",
+      "s": "4",
+      "ap": "0",
+      "d": "1",
+      "abilities": "Auto Hit, Sunder(1)"
+    },
+    {
+      "name": "Maxima boltgun",
+      "range": "12\"",
+      "type": "Assault 3",
+      "s": "4",
+      "ap": "-1",
+      "d": "1",
+      "abilities": "-"
+    },
+    {
+      "name": "Mauler boltcannon",
+      "range": "24\"",
+      "type": "Rapid Fire 2",
+      "s": "6",
+      "ap": "-2",
+      "d": "1",
+      "abilities": "-"
+    },
+    {
+      "name": "Multi-melta",
+      "range": "24\"",
+      "type": "Assault 1",
+      "s": "8",
+      "ap": "-5",
+      "d": "2",
+      "abilities": "AT(2), Melta"
+    },
+    {
+      "name": "Shock-charger",
+      "range": "-",
+      "type": "Melee",
+      "s": "U",
+      "ap": "-3",
+      "d": "1",
+      "abilities": "AT(1)"
+    },
+    {
+      "name": "Siege wrecker",
+      "range": "-",
+      "type": "Melee",
+      "s": "x2",
+      "ap": "-4",
+      "d": "3",
+      "abilities": "AT(2), Tank hunter, Unwieldy"
+    }
+  ],
+  "option_groups": [
+    {
+      "header": "Any model may swap their Mauler boltcannon",
+      "constraint": {
+        "type": "every"
+      },
+      "choices": [
         {
-            "stats": {
-                "M": "7\"",
-                "WS": "4+",
-                "BS": "3+",
-                "S": "7",
-                "T": "6",
-                "W": "4",
-                "I": "3",
-                "A": "2",
-                "LD": "7",
-                "SV": "3+"
-            },
-            "name": "Castellax Battle-Automata",
-            "min": 1,
-            "max": 5,
-            "points": 122
+          "name": "Darkfire cannon",
+          "points": 14
+        },
+        {
+          "name": "Multi-melta",
+          "points": 15
         }
-    ],
-    "variant_models": [],
-    "equipped_with": "Every model is equipped with: Mauler boltcannon; 2 Shock charger; 2 Boltgun",
-    "weapons": [
+      ],
+      "inline_pts": null,
+      "variant_link": null,
+      "is_unique_per_army": false,
+      "replaces": [
+        "Mauler boltcannon"
+      ]
+    },
+    {
+      "header": "Any model may swap a Shock-charger and a Boltgun for a Siege wrecker for +15pts.",
+      "constraint": {
+        "type": "every"
+      },
+      "choices": [
         {
-            "name": "Boltgun",
-            "range": "-",
-            "type": "Rapid Fire 1",
-            "s": "4",
-            "ap": "-1",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Darkfire cannon",
-            "range": "36\"",
-            "type": "Heavy 2",
-            "s": "7",
-            "ap": "-4",
-            "d": "1",
-            "abilities": "Armorbane(2), AT(1), Beam, Blind, Overheating"
-        },
-        {
-            "name": "Flamer",
-            "range": "9\"",
-            "type": "Assault 4",
-            "s": "4",
-            "ap": "0",
-            "d": "1",
-            "abilities": "Auto Hit, Sunder(1)"
-        },
-        {
-            "name": "Maxima boltgun",
-            "range": "12\"",
-            "type": "Assault 3",
-            "s": "4",
-            "ap": "-1",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Mauler boltcannon",
-            "range": "24\"",
-            "type": "Rapid Fire 2",
-            "s": "6",
-            "ap": "-2",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Multi-melta",
-            "range": "24\"",
-            "type": "Assault 1",
-            "s": "8",
-            "ap": "-5",
-            "d": "2",
-            "abilities": "AT(2), Melta"
-        },
-        {
-            "name": "Shock-charger",
-            "range": "-",
-            "type": "Melee",
-            "s": "U",
-            "ap": "-3",
-            "d": "1",
-            "abilities": "AT(1)"
-        },
-        {
-            "name": "Siege wrecker",
-            "range": "-",
-            "type": "Melee",
-            "s": "x2",
-            "ap": "-4",
-            "d": "3",
-            "abilities": "AT(2), Tank hunter, Unwieldy"
+          "name": "Siege wrecker",
+          "points": 15
         }
-    ],
-    "option_groups": [
+      ],
+      "inline_pts": null,
+      "variant_link": null,
+      "is_unique_per_army": false,
+      "replaces": [
+        "Shock-charger",
+        "Boltgun"
+      ]
+    },
+    {
+      "header": "Any model may swap either or both Boltguns",
+      "constraint": {
+        "type": "every"
+      },
+      "choices": [
         {
-            "header": "Any model may swap their Mauler boltcannon",
-            "constraint": {
-                "type": "every"
-            },
-            "choices": [
-                {
-                    "name": "Darkfire cannon",
-                    "points": 14
-                },
-                {
-                    "name": "Multi-melta",
-                    "points": 15
-                }
-            ],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false,
-            "replaces": [
-                "Mauler boltcannon"
-            ]
+          "name": "Maxima boltgun",
+          "points": 0
         },
         {
-            "header": "Any model may swap a Shock-charger and a Boltgun for a Siege wrecker for +15pts.",
-            "constraint": {
-                "type": "every"
-            },
-            "choices": [],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false,
-            "replaces": [
-                "a Shock-charger",
-                "a Boltgun"
-            ]
-        },
-        {
-            "header": "Any model may swap either or both Boltguns",
-            "constraint": {
-                "type": "every"
-            },
-            "choices": [
-                {
-                    "name": "Maxima boltgun",
-                    "points": 0
-                },
-                {
-                    "name": "Flamer",
-                    "points": 0
-                }
-            ],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false,
-            "replaces": [
-                "either or both Boltgun"
-            ]
-        },
-        {
-            "header": "If the unit is one model, the Castellax Battle-Automata may take Paragon of Metal for 15pts.",
-            "constraint": {
-                "type": "one"
-            },
-            "choices": [],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false
+          "name": "Flamer",
+          "points": 0
         }
-    ],
-    "abilities": [
-        "Cybernetica, Massive(2), Unyielding",
-        "Atomantic Deflector: This model gains Ward(5+).",
-        "If a Castellax Battle-Automata has 2 Shock chargers it gains +1 Attack.",
-        "Paragon of Metal: The model loses the \"Cybernetica\" rule and gains \"Fearless\". Unique."
-    ],
-    "unit_type": "Monstrous Infantry",
-    "keywords": [
-        "Cybernetica"
-    ],
-    "is_vehicle": false,
-    "is_character": false,
-    "is_monster": false,
-    "is_psyker": false,
-    "has_armory_access": false,
-    "champion_has_armory": false,
-    "has_veteran_abilities": false,
-    "veteran_required": false,
-    "veteran_max": null,
-    "locked_mark": null,
-    "advisor": false,
-    "slot": "Troops",
-    "default_size": 1,
-    "min_cost": 122
+      ],
+      "inline_pts": null,
+      "variant_link": null,
+      "is_unique_per_army": false,
+      "replaces": [
+        "Boltgun"
+      ]
+    },
+    {
+      "header": "If the unit is one model, the Castellax Battle-Automata may take Paragon of Metal for 15pts.",
+      "constraint": {
+        "type": "one"
+      },
+      "choices": [
+        {
+          "name": "Paragon of Metal",
+          "points": 15,
+          "unique_per_army": true,
+          "unique_across_units": true
+        }
+      ],
+      "inline_pts": null,
+      "variant_link": null,
+      "is_unique_per_army": false
+    }
+  ],
+  "abilities": [
+    "Cybernetica, Massive(2), Unyielding",
+    "Atomantic Deflector: This model gains Ward(5+).",
+    "If a Castellax Battle-Automata has 2 Shock chargers it gains +1 Attack.",
+    "Paragon of Metal: The model loses the \"Cybernetica\" rule and gains \"Fearless\". Unique."
+  ],
+  "unit_type": "Monstrous Infantry",
+  "keywords": [
+    "Cybernetica"
+  ],
+  "is_vehicle": false,
+  "is_character": false,
+  "is_monster": false,
+  "is_psyker": false,
+  "has_armory_access": false,
+  "champion_has_armory": false,
+  "has_veteran_abilities": false,
+  "veteran_required": false,
+  "veteran_max": null,
+  "locked_mark": null,
+  "advisor": false,
+  "slot": "Troops",
+  "default_size": 1,
+  "min_cost": 122
 }
