@@ -48,10 +48,13 @@ def main():
                     update_unit_json = json.load(f)
                     
                 for k, v in update_unit_json.items():
-                    if k not in app_unit_json:
+                    # TODO - REMOVE ONCE WE IMPLEMENT ALL OPTION GROUPS
+                    if k == "option_groups":
+                        continue
+
+                    if k not in app_unit_json and k != "armory":
                         print(f"Key {k} not found in existing unit data. This shouldn't happen - quitting!")
                         exit()
-                    
                     app_unit_json[k] = v
                     
                 with open(app_dir / filename.name, "w") as f:
