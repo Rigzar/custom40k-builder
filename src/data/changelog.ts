@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = 'b';
+export const REVISION = 'c';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -57,6 +57,8 @@ export const CHANGELOG: ChangelogEntry[] = [
       "SHEETS OF 2026-11-30: Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.17, Grey Knights 1.5, Adeptus Custodes 1.9 (plus a Core Rules edit). Mark of Tzeentch: a character becomes a psyker only if it comes from the HQ slot (a Monstrous Creature still does), so a Cultist Firebrand or a Slaughterbound no longer does. The Master of Execution is now a Character model. Daemonic possession reduces BS by 1 and WS by 1 as two separate lines, and only the WS reduction stops at 4+; the Daemon ability keeps giving its 5+ ward save. Machine spirit: one weapon without any modifiers (two for the Custodes' Magos-class machine spirit). The Core Rules no longer list \"multiple instances of the same equipment\" in the modifier table; the wiki row is gone.",
       "BROOD BROTHERS AND GUE'VESA LEGACY (GH#324). The Imperial Guard sheet says neither may select a Legacy, but the picker was still offered for both and a chosen Legacy raised no error. Both now block it, like Traitor Guard and the nine other archetypes whose sheet says the same.",
       "SKIRMISH ARMOUR VALUE AND TOUGHNESS CEILING (reported by Birdy). The one unit the Missions let reach a combined armour value of 34 (or Toughness 8) was taken as a licence for any higher number: an Ironclad Dreadnought (13+13+10 = 36) passed. 34 and T8 are the ceiling for that single unit; anything above is an error for every unit.",
+      "TWO WEAPONS FOR ONE OPTION. An option that buys a pair (\"Can be equipped with two Heavy bolters\", \"2 Hurricane bolters\") added a single weapon to the card, so the Valkyrie (Imperial Navy, Inquisition, Looted Valkyrie) and the Stormraven (Space Marines, Grey Knights) showed 1x. They show 2x now; \"may take up to two ... for +5 points each\" still counts one per tick.",
+      "T'AU ARMORY PRICES BY SLOT. The T'au Armory columns are POINTS and POINTS HQ, so they are priced by slot, not by Character: an Ethereal Guard (HQ slot, not a Character) now pays the HQ price (Fusion blade +19, Plasma blade +15) and the Elites Kroot Shaper pays the plain one. The Daemon Prince (Chaos Space Marines), Skorpekh Lord and Ancient Destructor Lord (Necrons) are marked to keep the Character price once their sheets stop listing them as Characters.",
     ],
   },
   {

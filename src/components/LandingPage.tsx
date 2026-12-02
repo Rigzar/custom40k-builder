@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v193b_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v193c_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -70,6 +70,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Bugs", rows: [
         ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "One Dedicated Transport per selection of the army, so a Dreadnought or a Character gets its pod too (DemonGyro)."],
         ["Skirmish limits", "Combined armour value 34 and Toughness 8 are the ceiling of the single unit allowed: an Ironclad Dreadnought (36) is no longer valid (Birdy)."],
+        ["Weapon pairs", "Options that buy two weapons (Valkyrie: two Heavy bolters; Stormraven: two Hurricane bolters) show 2x on the card, not 1x."],
       ] },
       { label: "Chaos Space Marines", rows: [
         ["Accursed Cultists", "The Torment is capped at one per five cultists, and the one the sheet includes stays with the unit."],
@@ -105,6 +106,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "T'au Empire", rows: [
         ["Shas'el to Shas'o", "One per army, as the sheet says."],
+        ["Armory prices", "Priced by slot, as the sheet columns POINTS and POINTS HQ say: an Ethereal Guard (HQ, not a Character) pays the HQ price."],
       ] },
       { label: "Knight Households", rows: [
         ["Lancebreakers, Siegebreakers", "Each team picks its own weapon."],
@@ -127,6 +129,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Fehler", rows: [
         ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "Ein Dedicated Transport pro Auswahl der Armee, damit auch ein Dreadnought oder ein Charakter seine Kapsel bekommt (DemonGyro)."],
         ["Skirmish-Grenzen", "Kombinierter Panzerungswert 34 und Widerstand 8 sind die Obergrenze der einen erlaubten Einheit: ein Ironclad Dreadnought (36) ist nicht mehr gültig (Birdy)."],
+        ["Waffenpaare", "Optionen, die zwei Waffen kaufen (Valkyrie: zwei Heavy bolter; Stormraven: zwei Hurricane bolter), zeigen auf der Karte 2x statt 1x."],
       ] },
       { label: "Chaos Space Marines", rows: [
         ["Accursed Cultists", "Der Torment ist auf einen pro fünf Kultisten begrenzt, und der vom Datenblatt enthaltene bleibt bei der Einheit."],
@@ -162,6 +165,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "T'au Empire", rows: [
         ["Shas'el zu Shas'o", "Einer pro Armee, wie im Datenblatt."],
+        ["Rüstkammer-Preise", "Preis nach Slot, wie die Spalten POINTS und POINTS HQ im Datenblatt: eine Ethereal Guard (HQ, kein Charakter) zahlt den HQ-Preis."],
       ] },
       { label: "Knight Households", rows: [
         ["Lancebreakers, Siegebreakers", "Jedes Team wählt seine eigene Waffe."],
@@ -184,6 +188,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Errores", rows: [
         ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "Un Dedicated Transport por selección del ejército, así que un Dreadnought o un Personaje también tiene su vaina (DemonGyro)."],
         ["Límites de Skirmish", "El valor de blindaje combinado 34 y la Resistencia 8 son el techo de la única unidad permitida: un Ironclad Dreadnought (36) ya no es válido (Birdy)."],
+        ["Pares de armas", "Las opciones que compran dos armas (Valkyrie: dos Heavy bolters; Stormraven: dos Hurricane bolters) muestran 2x en la ficha, no 1x."],
       ] },
       { label: "Chaos Space Marines", rows: [
         ["Accursed Cultists", "El Torment se limita a uno por cada cinco cultistas, y el que incluye la hoja se queda con la unidad."],
@@ -219,6 +224,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "T'au Empire", rows: [
         ["Shas'el a Shas'o", "Uno por ejército, como dice la hoja."],
+        ["Precios de la armería", "Se cobra por slot, como dicen las columnas POINTS y POINTS HQ de la hoja: una Ethereal Guard (HQ, no Personaje) paga el precio HQ."],
       ] },
       { label: "Knight Households", rows: [
         ["Lancebreakers, Siegebreakers", "Cada equipo elige su propia arma."],
@@ -241,6 +247,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Ошибки", rows: [
         ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "Один Dedicated Transport на каждый выбор армии, поэтому Dreadnought или Персонаж тоже получает свою капсулу (DemonGyro)."],
         ["Ограничения Skirmish", "Суммарное значение брони 34 и Стойкость 8 — потолок для единственного разрешённого отряда: Ironclad Dreadnought (36) больше не проходит (Birdy)."],
+        ["Пары оружия", "Опции, дающие два оружия (Valkyrie: два Heavy bolter; Stormraven: два Hurricane bolter), показывают на карточке 2x, а не 1x."],
       ] },
       { label: "Chaos Space Marines", rows: [
         ["Accursed Cultists", "Torment ограничен одним на пять культистов, а тот, что входит по таблице, остаётся с отрядом."],
@@ -276,6 +283,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "T'au Empire", rows: [
         ["Shas'el в Shas'o", "Один на армию, как сказано в таблице."],
+        ["Цены арсенала", "Цена по слоту, как в столбцах POINTS и POINTS HQ таблицы: Ethereal Guard (HQ, не персонаж) платит цену HQ."],
       ] },
       { label: "Knight Households", rows: [
         ["Lancebreakers, Siegebreakers", "Каждая команда выбирает своё оружие."],
@@ -298,6 +306,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "不具合", rows: [
         ["Drop Pod Assault、Tyrannocyte Assault、Dreadclaw Assault", "軍の選択ごとにDedicated Transportを1つ。Dreadnoughtやキャラクターもポッドを持てます（DemonGyro）。"],
         ["Skirmishの上限", "合計装甲値34とToughness 8は、許される1ユニットの上限です。Ironclad Dreadnought（36）は無効になりました（Birdy）。"],
+        ["武器のペア", "武器を2つ購入するオプション（Valkyrie：Heavy bolter 2つ、Stormraven：Hurricane bolter 2つ）は、カードに1xではなく2xと表示されます。"],
       ] },
       { label: "Chaos Space Marines", rows: [
         ["Accursed Cultists", "Tormentはカルティスト5体につき1体までで、シートに含まれる1体はユニットに残ります。"],
@@ -333,6 +342,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "T'au Empire", rows: [
         ["Shas'elからShas'oへ", "シートどおり、軍に1つ。"],
+        ["アーモリーの価格", "シートの POINTS と POINTS HQ の列どおり、スロットで価格が決まります：Ethereal Guard（HQ、キャラクターではない）はHQ価格です。"],
       ] },
       { label: "Knight Households", rows: [
         ["Lancebreakers、Siegebreakers", "各チームが自分の武器を選びます。"],
