@@ -44,7 +44,7 @@ export const HH_ARCHETYPES: Record<string, ArchetypeRule> = {
   'Sons of Horus': r({}),
   // The Mechanicum book (alpha): what the rule table can carry; the ratio lines (more Cybernetica than not, more Castellax/Vorax than other Troops) stay as the sheet's text.
   // "Dark Mechanicum (HH)" carries the suffix because the Adeptus Mechanicus archetype of the same name already exists.
-  'Dark Mechanicum (HH)': r({}),
+  'Dark Mechanicum (HH)': r({ armoryUnlocks: { items: ['Aethertek', 'Malamina', 'Malefikite', 'Nekrotek'], points: 15 } }),
   'Ordo Reductor War Covenant': r({ requiresHqUnit: 'Magos Reductor' }),
   'Legio Cybernetica Battle Cohort': r({ requiresHqUnit: 'Magos Dominus' }),
   'Mandate of the Archmandrite': r({}),

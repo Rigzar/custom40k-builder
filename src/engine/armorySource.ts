@@ -1,5 +1,6 @@
 import { isAlliedEntry } from '../types/army';
-import type { FactionData } from '../types/data';
+import type { FactionData, ArmoryItem } from '../types/data';
+import type { ArchetypeRule } from './archetypes/base';
 
 /**
  * Which faction's Armory a roster entry shops from.
@@ -63,4 +64,29 @@ export function armoryDataFor(
   const supp = supplementData[item.factionSource];
   if (!supp) return data;
   return withParentArmory(supp, data);
+}
+
+
+const unlockCache = new WeakMap<FactionData, Map<string, FactionData>>();
+const unlockKey = (n: string) => n.toLowerCase().replace(/[^a-z0-9]+/g, '');
+
+/**
+ * Prices the armory items an archetype unlocks (`ArchetypeRule.armoryUnlocks`). Only items the sheet leaves with no price at all are
+ * touched, so a sheet that later prices them keeps its own number. Returns `data` itself when there is nothing to do.
+ */
+export function withArmoryUnlocks(data: FactionData, rule: ArchetypeRule | null | undefined): FactionData {
+  const u = rule?.armoryUnlocks;
+  const gen = data.armory_general;
+  if (!u || !gen) return data;
+  const key = u.points + ':' + u.items.join('|');
+  let byKey = unlockCache.get(data);
+  const hit = byKey?.get(key);
+  if (hit) return hit;
+  const names = new Set(u.items.map(unlockKey));
+  const patch = (arr: ArmoryItem[] | undefined) => (arr ?? []).map(a =>
+    names.has(unlockKey(a.name)) && a.p_unit == null && a.p_char == null ? { ...a, p_unit: u.points, p_char: u.points } : a);
+  const out: FactionData = { ...data, armory_general: { ...gen, weapons: patch(gen.weapons as ArmoryItem[]) as never, equipment: patch(gen.equipment as ArmoryItem[]) as never } };
+  if (!byKey) unlockCache.set(data, byKey = new Map());
+  byKey.set(key, out);
+  return out;
 }

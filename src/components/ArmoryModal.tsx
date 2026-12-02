@@ -10,7 +10,7 @@ import { weaponBaseName } from '../utils/weaponName';
 import { getArchetypeRule } from '../engine/archetypes';
 import { hhMarkFor } from '../engine/codex_horus_heresy/archetypes';
 import { effectiveLegacyFor } from '../engine/points';
-import { armoryDataFor } from '../engine/armorySource';
+import { armoryDataFor, withArmoryUnlocks } from '../engine/armorySource';
 import { isWeaponTrait, isUniqueItem, isUnwieldyItem, isMultipleAllowed, multiplesPerModel, isPerWeaponPurchase, requiresWeaponTarget, isOrkKustomJob, isEnumerableWeaponChoice, parseEnumerableWeaponChoices, parseNamedChoices, namedWeaponsBlockedBy, allowsMultipleCopies, weaponTargetKind, enhancementsUniquePerArmy, isBiomorph, isAdvancedBiomorph } from '../engine/equipMods';
 import { findArmoryItem, resolveUnitProfile, armoryWeaponTargets } from '../engine/resolver';
 import { getActiveVariant, gameSizePrice, liveArmoryPoints, vetPoolIsDoctrina } from '../engine/points';
@@ -255,7 +255,7 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
   // slot rule, Legacy armory access) must use this, not the bare isAllied above — isAllied
   // itself stays correct for "which faction's raw armory/unit DATA to read" (armoryDataFor and
   // the archetype-armory-tab gates below), since a supplement item still reads foreign data.
-  const activeData = armoryDataFor(item, data, alliedFaction, alliedData, supplementData);
+  const activeData = withArmoryUnlocks(armoryDataFor(item, data, alliedFaction, alliedData, supplementData), archetypeRuleForArmory);
   // Horus Heresy / Legio Titanicus only: the raw supplement/ally FactionData this item's own
   // armory ultimately comes from, before armoryDataFor merges in marks/legions. Its own
   // `armory_general` (HH's 5 items) stays separate from the host's (Chaos Space Marines'/Space
