@@ -30,7 +30,7 @@
             "s": "4",
             "ap": "0",
             "d": "1",
-            "abilities": "Cognis"
+            "abilities": "Cognis, Suppression(2)"
         },
         {
             "name": "Eradication beamer - Short range",
@@ -162,5 +162,14 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 1,
-    "min_cost": 236
+    "min_cost": 236,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }

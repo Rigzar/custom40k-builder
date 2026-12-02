@@ -55,7 +55,17 @@
             "name": "Veteran Sergeant",
             "min": 0,
             "max": 1,
-            "points": 30
+            "points": 30,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Frag grenades; Chainsword; Las pistol.",

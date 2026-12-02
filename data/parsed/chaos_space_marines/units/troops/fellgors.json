@@ -55,7 +55,17 @@
             "name": "Aspiring Fellgore Champion",
             "min": 0,
             "max": 1,
-            "points": 13
+            "points": 13,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Each model is equipped with: Autopistol; Close combat weapon.",

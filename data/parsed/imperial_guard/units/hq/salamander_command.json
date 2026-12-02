@@ -113,5 +113,14 @@
     "advisor": false,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 189
+    "min_cost": 189,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }

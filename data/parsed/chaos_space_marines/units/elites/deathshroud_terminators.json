@@ -35,7 +35,17 @@
             "name": "Deathshroud Terminator Champion",
             "min": 1,
             "max": 1,
-            "points": 122
+            "points": 122,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "variant_models": [],

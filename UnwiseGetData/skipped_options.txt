@@ -1,0 +1,2127 @@
+May swap their Flamer: >> Knight-Centura
+- Boltgun +3 points >> Knight-Centura
+- Executioner greatblade +3 points >> Knight-Centura
+Only one Shield-Captain per army. >> Shield-Captain on Jetbike
+May swap the Guardian spear: >> Shield-Captain
+- Sentinel blade; Storm shield +5 points >> Shield-Captain
+- Castellan axe +9 points >> Shield-Captain
+A Shield-Captain with either a Guardian spear or a Castellan axe may get an Allarus terminator armor and Relic balistus grenade launcher for +33 points. >> Shield-Captain
+The unit can gain a Veteran ability. >> Purgator Squad
+May swap their Lastrum bolt cannon: >> Shield-Captain on Jetbike
+- Hurricane bolter +13 points >> Vertus Praetors
+- Adrathic devastator +38 points >> Vertus Praetors
+- Salvo launcher +65 points >> Vertus Praetors
+- Twin las-pulser +116 points >> Vertus Praetors
+One model may be equipped with: >> Yeomen
+- Vexilia +15 points >> Custodian Guard
+Every model with a Guardian spear may swap their Bolt caster: >> Custodian Guard
+- Adrathic destructor +5 points >> Custodian Guard
+- Melta beam +6 points >> Custodian Guard
+Every model with a Bolt caster may swap their Guardian spear: >> Custodian Guard
+- Sentinel blade & Storm shield +0 points >> Custodian Guard
+Any model may swap their Boltgun: >> Sisters of Silence
+- Executioner greatblade +0 points >> Sisters of Silence
+- Flamer +0 points >> Assault Squad
+Every model may swap their Guardian spear: >> Custodian Wardens
+- Castellan axe +8 points >> Custodian Wardens
+Every model may swap their Infernus firepike: >> Aquilon Custodians
+- Lastrum storm bolter +19 points >> Galatus Contemptor Dreadnought
+- Twin adrathic destructor +22 points >> Galatus Contemptor Dreadnought
+Every model may swap their Solerite power gauntlet: >> Aquilon Custodians
+- Solerite power talon +11 points >> Aquilon Custodians
+May swap their Galatus shield and Galatus warblade: >> Galatus Contemptor Dreadnought
+- Achillus dreadspear & 2 Infernus incinerators +13 points >> Galatus Contemptor Dreadnought
+Can swap each Infernus incinerator: >> Galatus Contemptor Dreadnought
+May swap their Multi-melta: >> Venerable Contemptor Dreadnought
+- Kheres-pattern assault cannon +4 points >> Venerable Contemptor Dreadnought
+Any model may swap their Lastrum bolt cannon: >> Vertus Praetors
+Every model may swap their Venatari lance: >> Venatari Custodians
+-  Kinetic destroyer and Tarsus buckler +5 points >> Venatari Custodians
+May swap their Twin iliastus accelerator cannon: >> Caladius Grav-Tank
+- Twin arachnus heavy blaze cannon +88 points >> Caladius Grav-Tank
+May swap each Telemon caestus with Twin plasma projector: >> Telemon Heavy Dreadnought
+- Arachnus storm cannon +90 points >> Telemon Heavy Dreadnought
+- Iliastus accelerator culverin +60 points >> Telemon Heavy Dreadnought
+Can be equipped with a Storm bolter for +13 points. >> Venerable Land Raider
+Can be equipped with a Multi-melter for +46 points. >> Venerable Land Raider
+Can be equipped with an additional Storm bolter for +11 points. >> Rhino
+May be equipped with up to two different weapons: >> Magos
+- Transonic cannon +8 points >> Magos
+- Rad cleanser +13 points >> Magos
+- Servo-arc claw +13 points >> Magos
+- Rotor cannon +17 points >> Magos
+- Meltagun +21 points >> Magos
+- Volkite blaster +25 points >> Magos
+- Grav serpenta +28 points >> Magos
+- Magnarail lance +29 points >> Magos
+- Photon thruster +53 points >> Magos
+- Plasma Fusil +55 points >> Magos
+- Eradication ray +64 points >> Magos
+- Conversion beamer +71 points >> Magos
+May be upgraded to one of the following: >> Genestealer Brood
+- Datasmith +5 points >> Tech-Priest
+- Enginseer +5 points >> Tech-Priest
+- Manipulus +5 points >> Tech-Priest
+- Myrmidax +5 points >> Tech-Priest
+- Technoarchaeologist +5 points >> Tech-Priest
+- Underseer +5 points >> Tech-Priest
+Can select one Doctrina Imperative. >> Secutarii Axiarch
+One Ranger may be equipped with: >> Skitarii Rangers
+- Enhanced data-tether +10 points >> Secutarii Peltasts
+- Omnispex +10 points >> Secutarii Peltasts
+For every 10 models, up to two Rangers may swap their Galvanic rifles: >> Skitarii Rangers
+- Arc rifle +8 points >> Skitarii Vanguard
+- Grav serpenta +16 points >> Skitarii Vanguard
+- Plasma caliver +36 points >> Skitarii Vanguard
+- Transuranic arquebus +44 points >> Skitarii Vanguard
+The unit may select one Doctrina Imperative. >> Secutarii Peltasts
+One Vanguard may be equipped with: >> Skitarii Vanguard
+For every 10 models, up to two Vanguards may swap their Radium carbine: >> Skitarii Vanguard
+- >> Firesight Marksman
+Any model may swap their Arc claw: >> Kataphron Breachers
+- Hydraulic claw +9 points >> Kataphron Breachers
+Any model may swap their Heavy arc rifle: >> Kataphron Breachers
+- Torsion cannon +42 points >> Kataphron Breachers
+Any model may swap their Flamer: >> Kataphron Destroyers
+- Phosphor blaster +1 point >> Kataphron Destroyers
+Any model may swap their Heavy grav-cannon: >> Kataphron Destroyers
+- Plasma culverin +42 points >> Kataphron Destroyers
+Any model may swap their Paired shock chargers for a Shock charger and one of the following: >> Servitors
+- Phosphor blaster +7 points >> Servitors
+- Meltagun +13 points >> Legionnaires
+- Incendine combustor +14 points >> Servitors
+For every three Servitors in the unit, one may swap their Paired shock chargers for a Shock charger and one of the following: >> Servitors
+- Heavy bolter +13 points >> Devastator Squad
+- Heavy arc rifle +15 points >> Servitors
+- Multi-melta +27 points >> Servitors
+- Plasma cannon +50 points >> Servitors
+For each Magos, Archmagos, or Tech-Priest selection, one Servitor squad may be selected that does not occupy an Elite slot. >> Servitors
+Any model may swap their Flechette blaster and Taser goad: >> Sicaran Infiltrators
+- Power sword and Stubcarbine +2 points >> Sicaran Infiltrators
+Any model may swap their Transonic blades: >> Sicaran Ruststalkers
+- Chordclaw & Transonic razor +4 points >> Sicaran Ruststalkers
+May swap the Radium jezzail: >> Sydonian Skatros
+- Transuranic arquebus +8 points >> Sydonian Skatros
+Must be upgraded to one of the following: >> Foetid Virion
+One Raider may be equipped with: >> Serberys Raiders
+One Sulphurhound may be equipped with: >> Serberys Sulphurhounds
+For every 3 models, one Sulphurhound may swap both Phosphor pistols: >> Serberys Sulphurhounds
+- Phosphor blast carbine +9 points >> Serberys Sulphurhounds
+May swap the Taser lance: >> Sydonian Dragoons
+- Radium jezzail +32 points >> Sydonian Dragoons
+May be equipped with: >> Drop Pod
+- Phosphor serpenta +5 points >> Sydonian Dragoons
+May swap the Twin cognis autocannon: >> Ironstrider Ballistarii
+- Twin cognis lascannon +85 points >> Ironstrider Ballistarii
+Any model may swap their two Power fists: >> Kastelan Robots
+- Twin heavy phosphor blaster +26 points >> Kastelan Robots
+Any model may swap their Incendine combustor: >> Kastelan Robots
+- Heavy phosphor blaster +6 points >> Kastelan Robots
+May swap the Twin heavy phosphor blaster: >> Onager Dunecrawler
+- Eradication beamer +26 points >> Onager Dunecrawler
+- Icarus array +95 points >> Onager Dunecrawler
+- Cognis heavy stubber & Neutron laser +172 points >> Onager Dunecrawler
+Can be equipped with an additional Cognis heavy stubber for +15 points. >> Onager Dunecrawler
+May swap the Belleros energy cannon: >> Skorpius Disintegrator
+- Ferrumite cannon +59 points >> Skorpius Disintegrator
+May swap both Storm bolters: >> Canoness in Paragon Warsuit
+- 2 heavy flamers +5 points >> Termite
+- 2 twin-linked volkite chargers +19 points >> Termite
+May swap both Cognis heavy stubbers: >> Archaeopter
+- 2 Heavy phosphor blasters +24 points >> Archaeopter
+May reduce its transport capacity to 0 and take: >> Archaeopter
+- 2 Cognis heavy stubbers +24 points >> Archaeopter
+May swap the Twin-linked cognis heavy stubber: >> Archaeopter
+- Tectomagnic bomb rack +64 points >> Archaeopter
+- Twin-linked cognis lascannon +108 points >> Archaeopter
+Only one Canoness or Canoness in Paragon Warsuit per army. >> Palatine
+- Paragon grenade launcher +11 points >> Paragon Warsuits
+May swap the Heavy flamer: >> Ironclad Dreadnought
+- Heavy bolter +14 points >> Wolf Scout Squad
+- Multi-melta +37 points >> Impulsor
+May swap the Paragon war blade: >> Canoness in Paragon Warsuit
+- Paragon war lance +0 points >> Canoness in Paragon Warsuit
+- Paragon war mace +3 points >> Canoness in Paragon Warsuit
+For every Living Saint, the army may include one Geminae Superia unit that does not take up an HQ slot. >> Geminae Superia
+Only one Living Saint per army. >> Living Saint
+For every 5 models, one Battle Sister may swap their Boltgun: >> Battle Sisters Squad
+- Storm bolter +5 points >> Librarian Dreadnought
+- Heavy flamer +8 points >> Devastator Squad
+- Melta +12 points >> Legion of the Damned
+- Multi-melta +31 points >> Devastator Squad
+One model may receive a Simulacrum (see Armory) for +5 points. >> Retributor Squad
+Two Sister Novitiate may swap their Autoguns: >> Sisters Novitiate
+- Flamer +4 points >> Sisters Novitiate
+All Sister Novitiate may swap their Autoguns: >> Sisters Novitiate
+- Close combat weapon +0 points >> Sisters Novitiate
+The entire squad may receive one of the following upgrades per model: >> Crisis Honor Guard
+- Excruciants +1 point >> Celestian Squad
+- Insidiants +1 point >> Celestian Squad
+- Praesidiants +1 point >> Celestian Squad
+- Sacresancts +1 point >> Celestian Squad
+For every 5 models, two Celestians may be eqipped with: >> Celestian Squad
+- Blessed sword +6 points >> Celestian Squad
+- Heavy flamer +9 points >> Celestian Squad
+- Virge of Admonition +18 points >> Celestian Squad
+- Heavy bolter +23 points >> Celestian Squad
+- Multi-melta +46 points >> Chaplain Dreadnought
+One model may receive a Denuncia oratory for +5 points. >> Celestian Squad
+The unit may gain one Veteran ability. >> Terminator Squad
+Each model may swap both Storm bolters: >> Paragon Warsuits
+Each model may swap the Heavy flamer: >> Paragon Warsuits
+- Heavy bolter +5 points >> Leman Russ Commissar
+- Multi-melta +24 points >> Legion Heavy Support Squad
+Each model may swap the Paragon war blade: >> Paragon Warsuits
+- Paragon war mace +0 points >> Paragon Warsuits
+Up to four Dominions may swap their Boltgun: >> Dominion Squad
+Up to two Seraphim may swap both Bolt pistols: >> Seraphim Squad
+- 2 Hand flamers +0 points >> Seraphim Squad
+- 2 Inferno pistols +13 points >> Seraphim Squad
+May swap the Castigator autocannon: >> Castigator
+- Castigator battle cannon +45 points >> Castigator
+Each model may swap both Penitent flails: >> Penitent Engines
+- Penitent buzz-blade and Penitent flail +9 points >> Penitent Engines
+- 2 Penitent buzz-blades +17 points >> Penitent Engines
+Each model may swap both Heavy flamers: >> Penitent Engines
+- 2 Heavy bolters +10 points >> Penitent Engines
+Up to four Retributors may swap their Boltgun: >> Retributor Squad
+May swap both Heavy flamers: >> Immolator
+- Twin heavy bolter +10 points >> Razorback
+- Twin multi-melta +47 points >> Immolator
+Only one Greater Daemon of each type per army. >> Lord of Change
+Can be equipped with a Staff of change for +63 points. >> Changecaster
+Can exchange its Bileblade: >> Great Unclean One
+- Plague flail +0 points >> Great Unclean One
+Can exchange its Doomsday bell: >> Great Unclean One
+- Bilesword +0 points >> Great Unclean One
+- Icon of Chaos +10 points >> Tzaangors
+Another model may be equipped with: >> Yeomen
+- Instrument of Chaos +5 points >> Tzaangors
+The unit may be equipped with brass armor for +11 points per model. >> Bloodletters
+All models may receive a Mark of Chaos (points per model): >> Obliterator
+- Khorne +2 points >> Legion Heavy Support Squad
+- Slaanesh +2 points >> Legion Heavy Support Squad
+- Nurgle +2 points >> Legion Heavy Support Squad
+- Tzeentch +6 points >> Giant Chaos Spawn
+The unit may be equipped with brass armor for +41 points per model. >> Bloodcrushers
+- Khorne +1 points >> Dark Commune
+- Slaanesh +1 points >> Dark Commune
+- Nurgle +1 points >> Dark Commune
+- Tzeentch +3 points >> Furies
+May receive a Mark of Chaos: >> Heldrake
+- Khorne +11 points >> Daemon Prince
+- Slaanesh +11 points >> Daemon Prince
+- Nurgle +28 points >> Daemon Prince
+- Tzeentch +24 points >> Daemon Prince
+Can get one of the following weapons: >> Daemon Prince
+- Hellforged blade +18 points >> Daemon Prince
+If no Mark of Khorne is taken, can be upgraded to a psyker for +5 points. >> Daemon Prince
+Can be equipped with wings for +37 points to gain +6" M and the "Jump pack infantry" Unit type. >> Daemon Prince
+Can take a Mark of Chaos: >> Soul Grinder
+- Khorne +10 points >> Legion Sicaran Battle Tank
+- Slaanesh +10 points >> Legion Sicaran Battle Tank
+- Tzeentch +10 points >> Legion Sicaran Battle Tank
+- Nurgle +10 points >> Legion Sicaran Battle Tank
+- Undivided +0 points >> Master of Execution
+- Khorne +8 points >> Cultist Firebrand
+- Slaanesh +8 points >> Cultist Firebrand
+- Nurgle +20 points >> Cultist Firebrand
+- Tzeentch +15 points >> Cultist Firebrand
+May have up to 2 veteran abilities. >> Heldrake
+- Plague spewer (Nurgle only) +13 points >> Daemon Prince
+Can get the following weapon: >> Daemon Prince
+May have up to 1 veteran ability. >> Tzaangor Shaman
+- Nurgle +30 points >> Lord Discordant
+- Tzeentch +25 points >> Lord Discordant
+May replace its Baleflamer: >> Lord Discordant
+- Reaper Autocannon +26 points >> Lord Discordant
+May be equipped with one of the following: >> Hive Crone
+- Technovirus-Injector +10 points >> Lord Discordant
+- Magma cutter +26 points >> Lord Discordant
+All models may receive a mark of chaos (points per model): >> Dark Commune
+- Tzeentch +2 points >> Dark Commune
+Per 5 Accursed Cultist models you may set up 1 Torment. >> Accursed Cultists
+- Tzeentch +5 points >> Legion Heavy Support Squad
+For each 5 models, one Chaos Space Marine may swap their Bolter: >> Chaos Space Marines
+- Plasma gun +17 points >> Legion of the Damned
+- Reaper chaincannon +19 points >> Havocs
+- Autocannon +21 points >> Havocs
+- Missile launcher +35 points >> Devastator Squad
+- Lascannon +64 points >> Devastator Squad
+For each 5 models, one other Chaos Space Marine may swap their Astartes Chainsword and Bolter: >> Chaos Space Marines
+- Heavy chainaxe +9 points >> Legionnaires
+- Power fist +10 points >> Legionnaires
+Any model can swap their Machine gun: >> Cultists
+- Crude melee weapon & Machine pistol +0 points >> Cultists
+For every 10 models, one Cultist may swap their Machine gun: >> Cultists
+- Grenade launcher +4 points >> Atalan Jackals
+- Flamer +5 points >> Commander
+- Heavy machine gun +9 points >> Cultists
+For every 10 models, two Fellgore may swap their Autopistol with: >> Fellgors
+- Heavy power maul +3 points >> Fellgors
+- Corrupted stave +4 points >> Fellgors
+For every 8 models in the unit, one Jakhal may swap their Chainblade: >> Jakhals
+- Mauler chainblade +1 point >> Jakhals
+- Blood harpoon +3 points >> Jakhals
+For every 8 models in the unit, two Dishonored may swap their Chainblades: >> Jakhals
+- Skullsmasher +2 points >> Jakhals
+The entire unit may receive one of the following upgrades per model: >> Canoptek Scarabs
+- Burly, brawny or goatheaded +1 point >> Mutants
+- Horrifying, hypnotic or brightly coloured +1 point >> Mutants
+- Leaping, floating or winged +2 points >> Mutants
+- Bloated +3 points >> Mutants
+Any model may swap their Crude melee weapon: >> Mutants
+- Crude melee weapon & Machine pistol +1 point >> Mutants
+- Machine gun +1 point >> Big Mutants
+Up to three models may swap their Crude melee weapon: >> Mutants
+- Flamer +8 points >> Big Mutants
+- Heavy machine gun +8 points >> Big Mutants
+Each model's Lasgun may be replaced by a Chainsword and a Laspistol. >> Traitor Guard
+For each 10 models, one Traitor Guardsman's Lasgun may be replaced by: >> Traitor Guard
+- Meltagun +11 points >> Voidsmen
+- Plasma gun +15 points >> Voidsmen
+Each model's Warp autopistol and Chainsword may be replaced: >> Tzaangors
+- Eldritch shield and Tzaangor blade +0 points >> Tzaangors
+- Bloated +11 points >> Big Mutants
+Any model may be equipped with: >> Atalan Jackals
+Up to two models may be equipped with: >> Big Mutants
+Every Terminator may swap their Combi-bolter (points per model): >> Blightlord Terminators
+- Combi-flamer +0 points >> Legion Terminator Cataphractii Squad
+- Combi-melta +6 points >> Blightlord Terminators
+- Combi-plasma +10 points >> Chaos Bikers
+Every Terminator may swap their Balesword (points per model): >> Blightlord Terminators
+- Bubotic axe +0 points >> Blightlord Terminators
+- Power fist +8 points >> Blightlord Terminators
+For every 5 models, two Terminators may swap their Combi-bolters (points per model): >> Blightlord Terminators
+- Plague spewer +5 points >> Blightlord Terminators
+- Reaper autocannon +19 points >> Blightlord Terminators
+- Blight launcher +34 points >> Blightlord Terminators
+For every 5 models, two Terminators may swap their Combi-bolters and Baleswords (points per model): >> Blightlord Terminators
+- Heavy plague weapon -6 points >> Blightlord Terminators
+All models may receive a Mark of Chaos (pts per model): >> Chaos Terminators
+Every Chaos Terminator may swap their Combi-bolter with: >> Chaos Terminators
+- Combi-melta +5 points >> Chaos Bikers
+Every Chaos Terminator may swap their Power sword with: >> Chaos Terminators
+- Power axe +0 points >> Chaos Terminators
+- Power maul +0 points >> Royal Guard
+- Lightning claw +1 points >> Legion Terminator Cataphractii Squad
+- Power fist +9 points >> Legion Terminator Cataphractii Squad
+- Chain fist +15 points >> Chaos Terminators
+Every Chaos Terminator may swap their Combi-bolter and Power sword with: >> Chaos Terminators
+- Pair of lightning claws -13 points >> Chaos Terminators
+For each 5 models, two Terminators may swap their Combi-bolters with: >> Chaos Terminators
+- Heavy flamer +2 points >> Terminator Squad
+- Reaper autocannon +20 points >> Legion Terminator Cataphractii Squad
+- Dark Crusaders +2 points >> Chosen
+- Accursed Weaponry +3 points >> Chosen
+- Monstrous Visages +3 points >> Chosen
+- Malicious Ammuniton +5 points >> Chosen
+- Tip of the Spear +5 points >> Chosen
+- Clad in Midnight +10 points >> Chosen
+For each Cultists unit, one Cultist Firebrand unit may be selected that does not occupy an Elite slot. >> Cultist Firebrand
+The Eightbound Champion may swap their Eviscerating blade: >> Eightbound
+- Heavy chainglaive +6 points >> Eightbound
+All Eightbound and the Eightbound Champion may be upgraded to Exalted Eightbound: >> Eightbound
+- Per model +20 points >> Eightbound
+- Plague Surgeon +5pts >> Foetid Virion
+- Tallyman +5pts >> Foetid Virion
+- Noxious Blightbringer +8pts >> Foetid Virion
+- Biologus Putrifier +10pts >> Foetid Virion
+- Foul Blightspawn +29pts >> Foetid Virion
+Can gain a Veteran ability. >> Nemesis Dreadknight
+May replace its Helbrute fist: >> Helbrute
+- Reaper autocannon +15 points >> Helbrute
+- Twin heavy bolter +20 points >> Helbrute
+- Multi-melta +21 points >> Helbrute
+- Twin blastmaster +30 points >> Helbrute
+- Helbrute plasma cannon +86 points >> Helbrute
+- Twin lascannon +122 points >> Helbrute
+May replace its Power scourge: >> Helbrute
+- Helbrute fist +0 points >> Helbrute
+- Helbrute hammer +7 points >> Helbrute
+- Missile launcher +24 points >> Defiler
+For every Helbrute fist, it may be equipped with one of the following: >> Helbrute
+- Combi-bolter +11 points >> Chaos Rhino
+- Heavy flamer +13 points >> Land Speeder
+For each 4 models, two Berzerkers may swap their Bolt pistols: >> Juggernaut Hellriders
+- Plasma pistol +8 points >> Wolf Scout Squad
+- Eviscerator +12 points >> Juggernaut Hellriders
+This unit may receive one veteran ability. >> Juggernaut Hellriders
+For each 5 models, two Legionnaires may swap their Bolter: >> Legionnaires
+For each 5 models, two other Legionnaires may swap their Astartes Chainsword and Bolter: >> Legionnaires
+Must have one veteran ability and can pick a second veteran ability. >> Legionnaires
+- Khorne +6 points >> Master of Execution
+- Slaanesh +6 points >> Master of Execution
+- Nurgle +17 points >> Master of Execution
+- Tzeentch +12 points >> Master of Execution
+Can gain up to 2 veteran abilities. >> Master of Execution
+- Khorne +4 points >> Saturnine Terminator Squad
+- Slaanesh +4 points >> Saturnine Terminator Squad
+- Nurgle +4 points >> Saturnine Terminator Squad
+Each model's Bolt pistol may be replaced with: >> Noise Marines
+- Bolter +3 points >> Noise Marines
+- Sonic blaster +9 points >> Noise Marines
+Each model's Astartes Chainsword may be replaced with: >> Noise Marines
+- Duelling sabre +3 points >> Noise Marines
+Two Noise Marine's Bolt pistols can be replaced with: >> Noise Marines
+- Meltagun +15 Punkte >> Noise Marines
+- Plasma gun +20 Punkte >> Noise Marines
+- Blastmaster +30 Punkte >> Noise Marines
+If the unit consists of 12 models, another two Noise Marine's Bolt pistols may be replaced. >> Noise Marines
+This unit may have 1 veteran ability. >> Rubric Marines
+For every 5 models, two Plague Marines may swap their Bolters (points per model): >> Plague Marines
+- Plague belcher +0 points >> Plague Marines
+- Plague spewer +11 points >> Plague Marines
+- Heavy plague weapon +12 points >> Plague Marines
+- Plasma gun +16 points >> Rough Riders
+- Blight launcher +28 points >> Plague Marines
+For every 5 models, two additional Plague Marines may swap their Bolters: >> Plague Marines
+- Light plague weapon +3 points >> Plague Marines
+- Heavy plague weapon +8 points >> Plague Marines
+- Icon of Nurgle +10 points >> Plague Marines
+- Plague banner +25 points >> Plague Marines
+- Khorne +3 points >> Legion Sky-hunter Squadron
+- Slaanesh +3 points >> Legion Sky-hunter Squadron
+- Nurgle +3 points >> Legion Sky-hunter Squadron
+- Tzeentch +9 points >> Possessed
+All model may be equipped with Jump packs for +11 points per model. >> Possessed
+The Red Butcher Champion may swap their Twin power axe: >> Red Butcher Terminators
+- Twin chainfist +26 pts >> Red Butcher Terminators
+Each model's Inferno bolter may be replaced with: >> Rubric Marines
+- Warpflamer +4 points >> Rubric Marines
+One Rubric Marine's Inferno bolter may be replaced with: >> Rubric Marines
+- Soulreaper cannon +25 points >> Rubric Marines
+If the unit consists of 9 models, another Rubric Marine's Inferno bolter may be replaced with a Soulreaper cannon. >> Rubric Marines
+One Scarab Occult Terminator's Inferno Combi-bolter may be replaced by: >> Scarab Occult Terminators
+- Heavy warpflamer +4 points >> Scarab Occult Terminators
+- Soulreaper cannon +19 points >> Scarab Occult Terminators
+If the unit consists of 9 models, another Scarab Occult Terminator's Inferno Combi-bolter may be replaced. >> Scarab Occult Terminators
+One model may receive a Hellfyre Missile rack for +64 points. >> Scarab Occult Terminators
+If the unit consists of 9 models, an additional Scarab Occult Terminator may receive a Hellfyre missile rack. >> Scarab Occult Terminators
+Any model may swap their Pyreflux meltagun: >> Sekhetar Robots
+- Power claw and warpflame projector +5 points >> Sekhetar Robots
+- Tzeentch +7 points >> Legion Sky-hunter Squadron
+Two Chaos Bikers may be equipped with each each: >> Chaos Bikers
+- Melta +17 points >> Bike Squad
+- Plasma gun +22 points >> Bike Squad
+Alternatively, two Chaos Bikers may swap their Combi-bolter each: >> Chaos Bikers
+Each model may be upgraded with one of the following: >> Giant Chaos Spawn
+- Grasping Pseudopods +5 points >> Chaos Spawn
+- Toxic Haemorrhage +5 points >> Chaos Spawn
+- Subcutaneous Armor +16 points >> Chaos Spawn
+Can replace the Fleshmower: >> Foetid Bloat-Drone
+- Two plague spewers +41 points >> Foetid Bloat-Drone
+- Heavy blight launcher +74 points >> Foetid Bloat-Drone
+Can replace the Bile maw: >> Greater Blight Drone
+- Maw cannon +92 points >> Greater Blight Drone
+May be equipped with Bile spurt for +19 points. >> Myphitic Blight-Hauler
+Two Raptors may swap their Bolt pistols each: >> Raptors
+Alternatively, two Raptors may swap their Astartes chainswords and Bolt pistols each: >> Raptors
+- Meltagun +12 points >> Raptors
+Each model may swap their Autopistol and Chainsword: >> Tzaangor Enlightened
+- Divining spear +2 points >> Tzaangor Enlightened
+- Fatecaster greatbow +15 points >> Tzaangor Enlightened
+May replace one Dreadnought close combat weapon: >> Blood Slaughterer
+- Impaler +43 points >> Blood Slaughterer
+May have up to 1 veteran abilities. >> Blood Slaughterer
+May replace one Siege claw with Heavy flamer: >> Chaos Decimator
+- Conversion beamer +34 points >> Chaos Decimator
+May replace each Siege claw with Heavy flamer: >> Chaos Decimator
+- Soulburner petard +0 points >> Chaos Decimator
+- Storm laser +11 points >> Chaos Decimator
+- Butcher cannon +45 points >> Chaos Decimator
+- Combi-flamer +8 points >> Chaos Rhino
+- Combi-melta +18 points >> Chaos Rhino
+May be equipped with a Havoc launcher for +29pts. >> Chaos Rhino
+May replace the Predator autocannon: >> Chaos Predator
+- Twin entropy cannon (Nurgle only) +50 points >> Chaos Predator
+- Twin lascannon +50 points >> Chaos Predator
+- two Heavy bolters +54 points >> Chaos Predator
+- two lascannons +138 points >> Chaos Predator
+May be equipped with a Siege shield for +15 points. >> Vindicator
+May replace the Ectoplasma destructor: >> Defiler
+- Battle cannon +115 points >> Defiler
+May replace one Power scourge: >> Defiler
+- Reaper autocannon +14 points >> Defiler
+- Twin heavy bolter +19 points >> Defiler
+- Twin lascannon +121 points >> Defiler
+May replace the other Power scourge: >> Defiler
+- Heavy baleflamer +9 points >> Defiler
+- Twin heavy flamer +9 points >> Defiler
+- Havoc launcher +13 points >> Defiler
+- Two Excruciator cannons +27 points >> Defiler
+- Two Magma cutters +34 points >> Defiler
+May replace the two Hades autocannon: >> Forgefiend
+- two Ectoplasma guns +21 points >> Forgefiend
+May be equipped with an additional Ectoplasma gun for +75pts. >> Forgefiend
+- Grasping Pseudopods +5pts >> Giant Chaos Spawn
+- Toxic Haemorrhage +5pts >> Giant Chaos Spawn
+- Subcutaneous Armor +30 points >> Giant Chaos Spawn
+Up to four Chaos Havocs may replace their Bolter each: >> Havocs
+May replace its Lasher tendrils: >> Maulerfiend
+- two Magma cutters +17 points >> Maulerfiend
+Can replace the Rothail volley gun: >> Plagueburst Crawler
+- Heavy slugger +5 points >> Plagueburst Crawler
+Can replace two Plague spewers: >> Plagueburst Crawler
+- two Entropy cannons +27 points >> Plagueburst Crawler
+May replace its Greater Baleflamer: >> Heldrake
+- Hades autocannon +31 points >> Heldrake
+For each 5 models, one Kabalite may swap their Splinter rifle: >> Kabalite Warriors
+- Shredder +13 points >> Kabalite Trueborn
+- Blaster +29 points >> Reavers
+For each 10 models, one Kabalite may swap their Splinter rifle: >> Kabalite Warriors
+- Splinter cannon +18 points >> Kabalite Trueborn
+- Dark Lance +53 points >> Kabalite Trueborn
+For each 5 models, one Wrack may be equipped with: >> Wracks
+- Liquifier gun +15 points >> Haemoxytes
+- Ossefactor +23 points >> Haemoxytes
+For each 5 models, up to two Wyches my replace their Hekatarii blade: >> Wyches
+- Hydra gauntlets +1 point >> Hekatrix Bloodbrides
+- Razorflails +1 point >> Hekatrix Bloodbrides
+- Shardnet and impaler +1 point >> Hekatrix Bloodbrides
+For every Archon selection, the army may include one Court of the Archon unit. The unit consists of 3 to 10 models in any combination. >> Court of the Archon
+Every model may swap their Monstrous cleaver each: >> Grotesques
+- Liquifier gun +11 points >> Grotesques
+For every Haemonculus selection, the army may include one Haemoxytes unit. >> Haemoxytes
+For each 5 models, two Haemoxytes may be equipped with: >> Haemoxytes
+For every Succubus selection, the army may include one Hekatrix Bloodbrides unit. >> Hekatrix Bloodbrides
+For each 5 models, up to four Bloodbrides my replace their Hekatarii blade: >> Hekatrix Bloodbrides
+The Klaivex can be equipped with: >> Incubi
+- Bloodstone +19 points >> Incubi
+The Klaivex can be equipped with one of the following: >> Incubi
+- Murderous Assault +10 points >> Incubi
+- Onslaught +15 points >> Incubi
+For every Dracon (HQ) selection, the army may include one Kabalite Trueborn unit. >> Kabalite Trueborn
+For each 5 models, two Trueborn may swap their Splinter rifle: >> Kabalite Trueborn
+For each 10 models, two Trueborn may swap their Splinter rifle: >> Kabalite Trueborn
+The unit consists of 3 to 11 models in any combination. >> Beastpack
+Each model may swap their Splinter rifle: >> Reavers
+- Heat Lance +19 points >> Reavers
+For each 5 models, two Scourges may swap their Shardcarbines: >> Scourges
+- Haywire blaster +0 points >> Scourges
+- Shredder +2 points >> Scourges
+- Heat lance +8 points >> Scourges
+- Splinter cannon +9 points >> Scourges
+- Blaster +18 points >> Scourges
+- Dark lance +42 points >> Scourges
+- Spirit-leech tentacles +7 points >> Cronos
+- Spirit vortex +16 points >> Cronos
+Can replace each Disintegrator cannon: >> Ravager
+- Dark lance +17 points >> Ravager
+Can be equipped with a Flickerfield for +42 points. >> Reaper
+Can replace one Macro-scalpel: >> Talos
+- Talos ichor injector +0 points >> Talos
+- Twin liquifier gun +26 points >> Talos
+- Talos gauntlet +7 points >> Talos
+Can replace its Twin splinter rifle: >> Razorwing Jetfighter
+- Twin haywire blaster +10 points >> Talos
+- Twin heat lance +17 points >> Talos
+- Twin stinger pod +27 points >> Talos
+Can replace its Disintegrator cannon: >> Raider
+- Dark lance +15 points >> Raider
+Can be equipped with a Flickerfield for +40 points. >> Raider
+- Splinter cannon +15 points >> Venom
+Can be equipped with a Flickerfield for +32 points. >> Venom
+Can replace its two Disintegrator cannons: >> Razorwing Jetfighter
+- Two Dark lances +29 points >> Razorwing Jetfighter
+- Splinter cannon +6 points >> Razorwing Jetfighter
+Can be equipped with a Flickerfield for +41 points. >> Voidraven Bomber
+Can replace its two Dark scythes: >> Voidraven Bomber
+- Two Void lances +0 points >> Voidraven Bomber
+Can be equipped with Voidraven missiles for +51 points. >> Voidraven Bomber
+Only one Autarch per army. >> Autarch
+Only one Avatar of Khaine per army. >> Avatar of Khaine
+Can not be the mandatory HQ selection. >> Yncarne
+Only one Farseer per army. >> Farseer
+For every unit of Wraithblades, Wraithguard or Wraithlord, one Spiritseer may be selected without using a HQ slot. >> Spiritseer
+Only one Wraithseer per army. >> Wraithseer
+- Scatter laser +19 points >> Harlequin Wraithlord
+- Shuriken cannon +20 points >> Harlequin Wraithlord
+- Wraithcannon +38 points >> Wraithseer
+- Aeldari missile launcher +41 points >> Harlequin Wraithlord
+- Starcannon +49 points >> Harlequin Wraithlord
+- Bright lance +56 points >> Harlequin Wraithlord
+- D-Cannon +108 points >> Wraithseer
+Only one Yncarne per army. >> Yncarne
+Any Voidreaver may swap their Shuriken rifle: >> Corsair Voidreavers
+- Shuriken pistol & Power sword +1 points >> Corsair Voidreavers
+The Felarch may swap their Shuriken pistol: >> Corsair Voidscarred
+- Neuro disruptor +8 points >> Troupe
+The Felarch may be equipped with: >> Corsair Voidreavers
+- Mistshield +15 points >> Corsair Voidreavers
+For every 5 models, one Voidreaver may swap their Shuriken rifle: >> Corsair Voidreavers
+- Shredder +11 points >> Corsair Voidscarred
+- Blaster +27 points >> Corsair Voidscarred
+If this unit contains 10 models, one Voidreaver may swap their Shuriken rifle: >> Corsair Voidreavers
+- Shuriken cannon +15 points >> Corsair Voidscarred
+- Wraithcannon +32 points >> Corsair Voidscarred
+The unit may contain 1 Heavy weapon platform for every 5 Guardian Defenders. >> Guardian Defenders
+The entire squad my replace their Shuriken catapults: >> Guardian Defenders
+- Sun rifle +0 points >> Guardian Defenders
+Every Heavy weapon platform can swap their Scatter laser: >> Guardian Defenders
+- Shuriken cannon +1 point >> Vypers
+- Aeldari missile launcher +22 points >> War Walkers
+- Starcannon +30 points >> War Walkers
+- Bright lance +37 points >> War Walkers
+The entire squad my replace their Ranger long rifles: >> Shroud Runners
+- Ranger needle rifle +0 points >> Shroud Runners
+The entire squad my replace their Shuriken pistols: >> Rangers
+- Sun pistol +0 points >> Shroud Runners
+For every 5 Rangers, 1 model can be equipped with: >> Rangers
+- Gloom field +5 points >> Rangers
+- Wireweave net +5 points >> Rangers
+The unit may contain 1 Serpent scale platform for every 5 Storm Guardians. >> Storm Guardians
+For every 5 Guardians, 2 models can swap their Aeldari chainsword and Shuriken pistol: >> Storm Guardians
+- Aeldari flamer +2 points >> Storm Guardians
+- Fusion gun +13 points >> Storm Guardians
+All remaining Guardians can swap their Aeldari chainsword: >> Storm Guardians
+- Power sword +2 points >> Outrider Bikes
+All remaining Guardians can swap their Shuriken pistols: >> Storm Guardians
+May swap each Scatter laser: >> Hornets
+- Shuriken cannon +1 points >> War Walkers
+Any Voidscarred may swap their Shuriken rifle: >> Corsair Voidscarred
+- Shuriken pistol and Power sword +1 points >> Corsair Voidscarred
+The Felarch may be equipped with: +15 points Mistshield. >> Corsair Voidscarred
+For every 5 models, one Voidscarred may swap their Shuriken rifle: >> Corsair Voidscarred
+If this unit contains 10 models, one Voidscarred may swap their Shuriken rifle: >> Corsair Voidscarred
+- Fusion pistol & Power sword +15 points >> Corsair Voidscarred
+- Ranger long rifle +17 points >> Corsair Voidscarred
+1 Voidscarred may be equipped with a Faolchú for +10 points. >> Corsair Voidscarred
+The Exarch can swap their Diresword and Shuriken pistol: >> Dire Avengers
+- Power glaive & Shuriken pistol +0 points >> Dire Avengers
+- Avenger shuriken catapult +10 points >> Dire Avengers
+- 2 Avenger shuriken catapults +28 points >> Dire Avengers
+The Exarch can swap their Shuriken pistol: >> Dire Avengers
+The Exarch can be equipped with: >> Shining Spears
+- Shimmershield +5 points >> Dire Avengers
+The Exarch can gain one Exarch Power. >> Crimson Hunter
+The Exarch can swap their Dragon's breath flamer: >> Fire Dragons
+- Dragon fusion gun +29 points >> Fire Dragons
+- Firepike +53 points >> Fire Dragons
+The Exarch can swap their Banshee blade: >> Howling Banshees
+- Executioner +8 points >> Howling Banshees
+- Triskele +13 points >> Howling Banshees
+The Exarch can swap their Shuriken pistol and Banshee blade: >> Howling Banshees
+- Mirrorswords +0 points >> Howling Banshees
+All remaining models can swap their Shuriken pistols: >> Striking Scorpions
+The Exarch can swap their Prism rifle: >> Shadow Spectres
+- Haywire launcher +2 points >> Shadow Spectres
+- Prism blaster +6 points >> Shadow Spectres
+The Exarch can swap their Scorpion chainsword: >> Striking Scorpions
+- Biting blade +5 points >> Striking Scorpions
+- Scorpion claw +14 points >> Striking Scorpions
+For every 500 points of game size, a single Warlock may be included in the army that does not take up an Elite slot. >> Warlocks
+Any model may swap their Ghostswords: >> Wraithblades
+- Ghostaxe and Forceshield +2 points >> Wraithblades
+All models may swap their D-scythe: >> Wraithguard
+- Wraithcannon +54 points >> Wraithguard
+May swap both Shuriken catapults: >> Harlequin Wraithlord
+- 2 Aeldari flamers +1 point >> Harlequin Wraithlord
+Can be equipped with Ghostglaive for +11 points. >> Harlequin Wraithlord
+Can be equipped with two of the following: >> Harlequin Wraithlord
+- Pulse laser +103 points >> Hornets
+The Exarch can swap their Paragon sabre: >> Shining Spears
+- Laser lance +6 points >> Shining Spears
+- Star lance +14 points >> Shining Spears
+The Exarch can swap their Twin shuriken catapult: >> Shining Spears
+- Shuriken cannon +14 points >> Shining Spears
+- Shimmershield +10 points >> Shining Spears
+All models can swap their Shuriken pistols: >> Shroud Runners
+The Exarch can swap their Lasblaster: >> Swooping Hawks
+- Hawk's talon +3 points >> Swooping Hawks
+The Exarch can be equipped with a Power sword for +5 points. >> Swooping Hawks
+Each model may swap its Scatter laser: >> Vypers
+The Exarch can be equipped with a second Death spinner for +8 points. >> Warp Spiders
+The Exarch can additionally be equipped with Powerblades for +10 points. >> Warp Spiders
+Each model may swap its Twin shuriken catapult: >> Windriders
+- Scatter laser +8 points >> Windriders
+- Shuriken cannon +9 points >> Skyweavers
+The Exarch can swap their Shuriken cannon: >> Dark Reapers
+- Tempest launcher +18 points >> Dark Reapers
+- Aeldari missile launcher +26 points >> Death Jester
+- Reaper missile launcher +77 points >> Dark Reapers
+May swap the Scatter laser: >> Falcon
+May swap the Twin shuriken catapult: >> Wave Serpent
+Every model can swap their Shadow weaver: >> Support Weapons
+- Vibro cannon +21 points >> Support Weapons
+- D-cannon +82 points >> Support Weapons
+Each model may swap each Scatter laser: >> War Walkers
+May swap the Twin scatter laser: >> Wave Serpent
+- Twin shuriken cannon +2 points >> Wave Serpent
+- Twin Aeldari missile launcher +43 points >> Wave Serpent
+- Twin starcannon +61 points >> Wave Serpent
+- Twin bright lance +74 points >> Wave Serpent
+May swap both Starcannons: >> Crimson Hunter
+- 2 Bright lances +13 points >> Crimson Hunter
+May swap the Pulse laser: >> Phoenix
+- Twin starcannon +12 points >> Phoenix
+- Twin bright lance +25 points >> Phoenix
+Only one Acolyte Iconward per army. >> Acolyte Iconward
+Only one Magus per army. >> Magus
+Only one Patriarch per army. >> Patriarch
+May receive one of the following upgrades: >> Patriarch
+- Miasmic strain +1 points >> Patriarch
+- Reaperfex strain +2 point >> Patriarch
+- Psi strain +5 points >> Patriarch
+- Bulwark strain +29 point >> Patriarch
+Only one Primus per army. >> Primus
+Any model may replace their Autopistol: >> Hybrid Metamorphs
+- Hand flamer +1 point >> Hybrid Metamorphs
+One model may replace their Autopistol with a Cult icon for +15pts. >> Hybrid Metamorphs
+For each 5 models, two Acolytes may swap their Autopistol and Rending claws: >> Acolyte Hybrids
+- Heavy rock drill +5 points >> Acolyte Hybrids
+- Heavy rock saw +12 points >> Acolyte Hybrids
+- Demolition charge +13 points >> Special Weapon Squad
+- Heavy rock cutter +21 points >> Acolyte Hybrids
+Any model may replace their Autogun: >> Neophyte Hybrids
+- Shotgun +1 point >> Ratings
+One model may get a Cult icon for +15 points. >> Neophyte Hybrids
+For each 10 models, two Neophytes may swap their Autogun: >> Neophyte Hybrids
+- Webber +0 points >> Arbites
+- Heavy stubber +9 points >> Neophyte Hybrids
+- Seismic cannon +12 points >> Neophyte Hybrids
+- Mining laser +36 points >> Neophyte Hybrids
+Any model may swap their Power pick: >> Aberrants
+- Power hammer +9 points >> Aberrants
+For every 500 points of game size, one Abominant may be included in the army that does not take up an Elite slot. >> Abominant
+For every 500 points of game size, one Benefictus may be included in the army that does not take up an Elite slot. >> Benefictus
+For every 500 points of game size, one Biophagus may be included in the army that does not take up an Elite slot. >> Biophagus
+For every 500 points of game size, one Clamavus may be included in the army that does not take up an Elite slot. >> Clamavus
+Any model may be equipped with one of the following: >> Hybrid Metamorphs
+- Metamorph whip +4 points >> Hybrid Metamorphs
+- Metamorph claw +4 points >> Hybrid Metamorphs
+- Metamorph talon +4 points >> Hybrid Metamorphs
+For every 500 points of game size, one Kelermorph may be included in the army that does not take up an Elite slot. >> Kelermorph
+For every 500 points of game size, one Locus may be included in the army that does not take up an Elite slot. >> Locus
+For every 500 points of game size, one Nexos may be included in the army that does not take up an Elite slot. >> Nexos
+- Miasmic strain +1 point >> Purestrain Genestealers
+- Reaperfex strain +2 points >> Purestrain Genestealers
+- Bulwark strain +5 points >> Purestrain Genestealers
+All models may be equipped with: >> Ripper Swarms
+- Scything talons +1 point >> Genestealer Brood
+For every 500 points of game size, one Reductus Saboteur may be included in the army that does not take up an Elite slot. >> Reductus Saboteur
+- 1 Additional demolition charge +5 points >> Reductus Saboteur
+For every 500 points of game size, one Sanctus may be included in the army that does not take up an Elite slot. >> Sanctus
+May swap its Heavy mortar: >> Achilles Ridgerunners
+- Achilles missile launcher +18 points >> Achilles Ridgerunners
+- Heavy mining laser +21 points >> Achilles Ridgerunners
+- Atalan power weapon +3 points >> Atalan Jackals
+Any Atalan Jackal may be equipped with: >> Atalan Jackals
+- Demolition charge +15 points >> Atalan Jackals
+One Atalan Jackal may swap their Atalan small arms: >> Atalan Jackals
+Any Atalan Wolfquad may swap their Heavy stubber with: >> Atalan Jackals
+- Atalan incinerator +20 points >> Atalan Jackals
+- Mining laser +27 points >> Atalan Jackals
+May be equipped with a Cache of demolition charges for +15 points. >> Goliath Rockgrinder
+May swap its Heavy seismic cannon: >> Goliath Rockgrinder
+- Clearance incinerator +4 points >> Goliath Rockgrinder
+- Heavy mining laser +4 points >> Goliath Rockgrinder
+May be equipped with a Cache of demolition charges for +23 points. >> Goliath Truck
+Can replace the Nemesis force weapon: >> Apothecary
+- Nemesis warding stave +11 points >> Paladin Squad
+- Nemesis daemon hammer +23 points >> Paladin Squad
+Only one per army. >> Brotherhood Champion
+Can replace the Storm bolter: >> Apothecary
+- Incinerator -2 points >> Captain
+- Psilencer +9 points >> Captain
+- Psycannon +31 points >> Captain
+Only one Captain or Captain in Nemesis Armor per army. >> Captain in Nemesis Armor
+Can swap one Dreadfist: >> Nemesis Dreadknight
+- Nemesis greatweapon +3 points >> Nemesis Dreadknight
+- Heavy incinerator +13 points >> Captain in Nemesis Armor
+- Gatling psilencer +50 points >> Captain in Nemesis Armor
+- Heavy psycannon +78 points >> Captain in Nemesis Armor
+Can be equipped with a Teleporter for +54 points to get the "Jump pack" and "Shunt" abilities and +6" movement. >> Captain in Nemesis Armor
+Can replace the Nemesis falchions: >> Librarian
+- Nemesis warding stave +9 points >> Purgator Squad
+- Nemesis daemon hammer +19 points >> Purgator Squad
+Any model can replace their Nemesis force weapon: >> Purgator Squad
+For every 5 models, one Grey Knight may swap their Nemesis falchions and Storm bolter: >> Strike Squad
+- Incinerator +1 point >> Purgator Squad
+- Psilencer +2 points >> Purgator Squad
+- Psycannon +19 points >> Purgator Squad
+Each model may be equipped with Psy-ammunition for +1 point per model. >> Purgator Squad
+For every 5 models, two Terminators may swap their Storm bolters: >> Terminator Squad
+- Incinerator +6 points >> Paladin Squad
+- Psilencer +7 points >> Paladin Squad
+- Psycannon +24 points >> Paladin Squad
+Each model may be equipped with Psy-ammunition for +1 points per model. >> Terminator Squad
+Must be equipped with two of the following: >> Dreadnought
+- Dreadnought close combat weapon with Storm bolter +27 points >> Dreadnought
+- Assault cannon +32 points >> Land Speeder
+- Twin heavy bolter +36 points >> Redemptor Dreadnought
+- Missile launcher +41 points >> Redemptor Dreadnought
+- Twin autocannon +53 points >> Dreadnought
+- Heavy psycannon +63 points >> Nemesis Dreadknight
+- Plasma cannon +98 points >> Dreadnought
+- Twin lascannon +138 points >> Redemptor Dreadnought
+Can swap a Storm bolter: >> Legion Contemptor Dreadnought
+An army may only contain a single Ghost Terminator Squad. >> Ghost Terminator Squad
+Only one Paladin squad per army. >> Paladin Squad
+Any model can replace their Nemesis falchions: >> Paladin Squad
+For every 5 models, two Paladins may swap their Storm bolter: >> Paladin Squad
+Only one Purifier squad per army. >> Purifier Squad
+For every 5 models, two Purifiers may swap their Nemesis falchions and Storm bolter: >> Purifier Squad
+For every 5 models, one Interceptor may swap their Nemesis falchions and Storm bolter: >> Interceptor Squad
+Can replace the Twin heavy bolter: >> Stormraven Gunship
+- Twin heavy psycannon +45 points >> Land Raider
+Can be equipped with a Multi-melta for +37 points. >> Land Raider Redeemer
+Can replace the Twin assault cannon: >> Stormraven Gunship
+- Twin heavy psycannon +0 points >> Stormraven Gunship
+- Heavy incinerator +20 points >> Nemesis Dreadknight
+- Gatling psilencer +40 points >> Nemesis Dreadknight
+Can be equipped with a Teleporter for +36 points to get the "Jump pack" and "Shunt" abilities and +6" movement. >> Nemesis Dreadknight
+Four Purgators may swap their Nemesis falchions and Storm bolter: >> Purgator Squad
+Can replace the Twin heavy flamer: >> Razorback
+- Twin assault cannon +38 points >> Razorback
+- Twin heavy psycannon +55 points >> Razorback
+- Lascannon and Twin plasma gun +87 points >> Razorback
+- Twin lascannon +112 points >> Razorback
+Can be equipped with a Storm bolter for +11 points. >> Legion Sicaran Battle Tank
+- Twin lascannon +74 points >> Stormraven Gunship
+- Twin plasma cannon +132 points >> Stormraven Gunship
+- Twin heavy psycannon +21 points >> Stormraven Gunship
+- Twin multi-melta +37 points >> Stormraven Gunship
+- Typhoon missile launcher +45 points >> Stormtalon Gunship
+Can be equipped with 2 Hurricane bolters for +64 points. >> Stormraven Gunship
+Only one Great Harlequin per army. >> Great Harlequin
+Any model may replace its Shuriken pistol: >> Troupe
+- Fusion pistol +6 points >> Troupe
+Every model can swap their Shrieker cannon: >> Death Jester
+- Shuriken cannon +0 point >> Death Jester
+- Bright lance +45 points >> Death Jester
+Only one Solitaire per army. >> Solitaire
+Any model may replace its Zephyrglaive: >> Skyweavers
+- Star bolas +7 points >> Skyweavers
+Any model may replace its Twin shuriken cannon: >> Skyweavers
+- Haywire cannon +8 points >> Skyweavers
+Can replace its Haywire cannon: >> Voidweaver
+- Prismatic cannon +29 points >> Voidweaver
+One Hoplite may be equipped with: >> Secutarii Hoplites
+One Peltast may be equipped with: >> Secutarii Peltasts
+All tech-thralls may swap their Chainswords and Las-locks: >> Tech-thralls
+- Mitra-lock +0 points >> Tech-thralls
+For every 3 models, one Thallax may swap their Lightning gun: >> Thallax Cohort
+- Multilaser +3 points >> Thallax Cohort
+- Rad cleanser +8 points >> Thallax Cohort
+- Photon thruster +14 points >> Thallax Cohort
+- Phased plasma-fusil +17 points >> Thallax Cohort
+- Multi-melta +25 points >> Thallax Cohort
+Any model armed with a Lightning gun may be equipped with one of the following: >> Thallax Cohort
+- Chain bayonet +4 points >> Thallax Cohort
+All Thallax models in the unit may be equipped with Melta bombs for +5 points each. >> Thallax Cohort
+- Icarian +2 points >> Thallax Cohort
+- Ferrox +3 points >> Thallax Cohort
+- Destructor +3 points >> Thallax Cohort
+- Empyrite +5 points >> Thallax Cohort
+May swap one Shock charger: >> Thanatar Siege-Automata
+- Graviton ram +30 points >> Thanatar Siege-Automata
+May swap the Plasma mortar: >> Thanatar Siege-Automata
+- Sollex heavy-las +76 points >> Thanatar Siege-Automata
+May swap the Mauler bolt cannon: >> Macrocarid Explorator
+- Graviton imploder +37 points >> Macrocarid Explorator
+- 2 Twin rad cleanser +38 points >> Macrocarid Explorator
+- 2 Lascannons +138 points >> Predator
+May take up to two Hunter-killer missiles from the Armory. >> Triaros Armored Conveyor
+If the squad is part of a Space Marine army, all models in the unit must receive the "They Shall Know No Fear" ability (points per model): +1 point. >> Legion Heavy Support Squad
+If the squad is part of a Chaos Space Marine army, all models in the unit may receive a Mark of Chaos (points per model): >> Legion Heavy Support Squad
+For every 5 models, two Legionaries may swap their Bolt gun: >> Legion Breacher Squad
+- Volkite Charger +5 points >> Legion Breacher Squad
+- Graviton gun +31 points >> Legion Breacher Squad
+- Lascutter +53 points >> Legion Breacher Squad
+Any model armed with a Bolt gun may be equipped with one of the following: >> Legion Tactical Squad
+- Bayonet +1 point >> Legion Tactical Squad
+- Chain bayonet +3 points >> Legion Tactical Squad
+All Legionary models in the unit may be equipped with an Astartes chainsword for +5 points each. >> Legion Tactical Support Squad
+All models may swap their Flamer: >> Legion Tactical Support Squad
+- Volkite charger +5 points >> Legion Tactical Support Squad
+- Volkite caliver +12 points >> Legion Tactical Support Squad
+- Rotor cannon +14 points >> Legion Tactical Support Squad
+If the model is part of a Chaos Space Marine army, it may receive a Mark of Chaos: >> Legion Sicaran Battle Tank
+Must pick two weapons from this list: >> Dactylis
+- Dreadnought claw with Storm bolter +27 points >> Legion Contemptor Dreadnought
+- Kheres-pattern assault cannon +40 points >> Legion Contemptor Dreadnought
+- Conversion beamer +51 points >> Legion Contemptor Dreadnought
+- Twin volkite culverin +68 points >> Legion Leviathan Dreadnought
+- Graviton blaster +5 points >> Legion Contemptor Dreadnought
+- Plasma blaster +31 points >> Legion Contemptor Dreadnought
+Can be equipped with a Cyclone missile launcher for +80 points. >> Legion Contemptor Dreadnought
+- Tzeentch +0 points >> Saturnine Terminator Squad
+Every Legion Cataphractii may swap their Combi-bolter with: >> Legion Terminator Cataphractii Squad
+- Volkite charger -10 points >> Legion Terminator Cataphractii Squad
+- Combi-melta +10 points >> Legion Terminator Cataphractii Squad
+- Combi-plasma +15 points >> Legion Terminator Cataphractii Squad
+Every Legion Cataphractii may swap their Power sword with: >> Legion Terminator Cataphractii Squad
+- Thunder hammer +15 points >> Legion Terminator Cataphractii Squad
+- Chainfist +17 points >> Legion Terminator Cataphractii Squad
+- Pair of lightning claws +0 points >> Legion Terminator Cataphractii Squad
+For each 5 models, two Legion Cataphractii may swap their Combi-bolters with: >> Legion Terminator Cataphractii Squad
+- Heavy flamer +0 points >> Legion Terminator Cataphractii Squad
+- Plasma Blaster +20 points >> Legion Terminator Cataphractii Squad
+If the squad is part of a Space Marine army, all models in the unit must receive the "They Shall Know No Fear" ability (points per model): +2 points. >> Saturnine Terminator Squad
+Every model may swap their Power fist with: >> Saturnine Terminator Squad
+- Twin heavy disintegrator +18 points >> Saturnine Terminator Squad
+- Plasma bombard +47 points >> Saturnine Terminator Squad
+Every model may swap their Twin heavy disintegrator with: >> Saturnine Terminator Squad
+- Plasma bombard +29 points >> Saturnine Terminator Squad
+Every model with a Power fist may get: >> Saturnine Terminator Squad
+- Particle shredder +19 points >> Saturnine Terminator Squad
+Every model may swap their Heavy bolter with: >> Legion Sky-hunter Squadron
+- Volkite culverin +16 points >> Legion Sky-hunter Squadron
+- Multi-melta +19 points >> Eradicator Squad
+- Plasma cannon +80 points >> Legion Sky-hunter Squadron
+Every model may swap their Bolt pistol with: >> Legion Sky-hunter Squadron
+- Hand flamer +2 points >> Legion Sky-hunter Squadron
+- Volkite serpenta +2 points >> Legion Sky-hunter Squadron
+All models may swap their Heavy flamer for the same weapon: >> Legion Heavy Support Squad
+- Volkite caliver +9 points >> Legion Heavy Support Squad
+- Autocannon +14 points >> Salamander Command
+- Missile launcher +28 points >> Scout Squad
+- Lascannon +56 points >> Leman Russ Commissar
+- Plasma cannon +85 points >> Legion Heavy Support Squad
+- Grav-flux bombard +31 points >> Legion Leviathan Dreadnought
+- Leviathan siege claws with in-built Melta +33 points >> Legion Leviathan Dreadnought
+- Leviathan siege drill with in-built Melta +43 points >> Legion Leviathan Dreadnought
+- Quad autocannon +107 points >> Legion Leviathan Dreadnought
+- Cyclonic melta lance +141 points >> Legion Leviathan Dreadnought
+Can be equipped with up to three Hunter-killer missiles for +5 points each. >> Legion Leviathan Dreadnought
+- two Heavy flamers +26 points >> Leman Russ Commissar
+- two Heavy bolters +36 points >> Leman Russ Commissar
+- two Lascannons +138 points >> Legion Sicaran Battle Tank
+Only one Leman Russ Tank Commander or Rogal Dorn Tank Comander per army. >> Rogal Dorn Tank Commander
+May swap the Punisher gatling cannon: >> Leman Russ
+- Eradicator nova cannon +0 points >> Leman Russ
+- Exterminator autocannon +37 points >> Leman Russ Commissar
+- Vanquisher battle cannon +44 points >> Leman Russ Commissar
+- Twin lascannon +58 points >> Leman Russ Commissar
+- Executioner plasma cannon +116 points >> Leman Russ Commissar
+- Battle cannon +138 points >> Leman Russ Commissar
+- Demolisher battle cannon +147 points >> Leman Russ Commissar
+May be equipped with sponsons: >> Leman Russ
+- two Multi-meltas +73 points >> Leman Russ Commissar
+- two Plasma cannons +196 points >> Leman Russ Commissar
+Only one Lord Commissar per army. >> Lord Commissar
+May swap the Oppressor cannon with Co-axial autocannon: >> Rogal Dorn
+- Twin battle cannon +51 points >> Rogal Dorn Tank Commander
+May swap the Castigator gatling cannon: >> Rogal Dorn
+- Pulveriser cannon +49 points >> Rogal Dorn Tank Commander
+May be equipped with one of the following weapons: >> Wagon
+- two Heavy stubbers +30 points >> Rogal Dorn Tank Commander
+- two Meltas +34 points >> Rogal Dorn Tank Commander
+May swap one Heavy flamer: >> Salamander Command
+May swap the other Heavy flamer: >> Salamander Command
+Can't be selected without a Platoon Command Squad. >> Infantry Squad
+For every ten models, one Conscript may be equipped with a Special weapon: >> Conscript Infantry Platoon
+- Grenade launcher +3 points >> Conscript Infantry Platoon
+- Flamer +7 points >> Crisis Honor Guard
+For every ten models, two other Conscripts may form a Heavy weapons team: >> Conscript Infantry Platoon
+- Heavy bolter +8 points >> Conscript Infantry Platoon
+- Autocannon +12 points >> Conscript Infantry Platoon
+- Missile launcher +19 points >> Conscript Infantry Platoon
+- Orlock +0 points >> Hive Gangers
+- Cawdor +1 point >> Hive Gangers
+- Delaque +1 point >> Hive Gangers
+- Escher +1 point >> Hive Gangers
+- Goliath +2 points >> Hive Gangers
+- Van Saar +3 points >> Hive Gangers
+Each model may be equipped with: >> Dactylis
+- Close combat weapon +1 point >> Hive Gangers
+- Heavy close combat weapon +1 point >> Hive Gangers
+Up to two models may swap their Gang firearms: >> Hive Gangers
+- Gang flamer +1 point >> Hive Gangers
+- Gang power axe +1 point >> Hive Gangers
+- Gang power sword +1 point >> Hive Gangers
+- Gang shotgun +1 point >> Hive Gangers
+- Gang grenade launcher +5 points >> Hive Gangers
+- Gang plasma gun +5 points >> Hive Gangers
+- Gang melta +7 points >> Hive Gangers
+- Gang sniper +9 points >> Hive Gangers
+One model may swap the Gang firearm: >> Hive Gangers
+- Gang stubber +5 points >> Hive Gangers
+- Gang power fist +6 points >> Hive Gangers
+- Gang thunder hammer +9 points >> Hive Gangers
+- Gang autocannon +13 points >> Hive Gangers
+- Gang heavy flamer +15 points >> Hive Gangers
+- Gang multi-melta +16 points >> Hive Gangers
+- Gang plasma cannon +18 points >> Hive Gangers
+One Guardsman may be equipped with a vox for +5 points. >> Platoon Command Squad
+Two other Guardsmen may form a Heavy weapons team: >> Platoon Command Squad
+- Mortar +10 points >> Heavy Weapon Squad
+- Heavy bolter +12 points >> Heavy Weapon Squad
+- Autocannon +15 points >> Heavy Weapon Squad
+- Missile launcher +29 points >> Heavy Weapon Squad
+- Lascannon +50 points >> Heavy Weapon Squad
+Another Guardsman may swap their Lasgun: >> Mechanised Infantry
+- Grenade launcher +5 points >> Rough Riders
+- Melta +11 points >> Men-at-Arms
+- Sniper rifle +16 points >> Scout Squad
+If no Heavy weapons team is formed, another Guardsman may swap their Lasgun. >> Mechanised Infantry
+The unit must select a transport vehicle and start the game in it. 50% (round up) of the transport's point cost are counted towards the 25% Troops requirement. >> Mechanised Infantry
+- Close combat weapon and Las pistol +1 point >> Penal Legion Squad
+- Lasgun +2 points >> Penal Legion Squad
+The following units can/must be selected for each Platoon Command Squad. All selections including Platoon Command Squad occupy a single Troops slot and count as Troops:
+- 2-5 Infantry Squads
+- 0-1 Conscript Infantry Platoon
+- 0-2 Special Weapon Squads
+- 0-3 Heavy Weapon Teams >> Platoon Command Squad
+Two Guardsmen may be equipped with a Melee weapon: >> Platoon Command Squad
+- Las pistol and power sword +2 points >> Company Command Squad
+- Las pistol and power fist +7 points >> Platoon Command Squad
+Each remaining Guardman may swap their Lasgun: >> Company Command Squad
+May swap the Heavy bolter: >> Armoured Carrier
+- Twin-linked heavy stubber +9 points >> Trojan
+Any model may swap their Brute shield for a Plate shield for +17 points each. >> Bullgryns
+Any model may swap their Bullgryn maul for a Grenadier gauntlet for +17 points. >> Bullgryns
+One Veteran may be equipped with: +5 points Banner. >> Company Command Squad
+One Veteran may be equipped with: +5 points Vox. >> Veterans
+One Veteran may be equipped with: +5 points Medical bag. >> Company Command Squad
+One Veteran may be equipped with: +10 points Heavy flamer. >> Company Command Squad
+Two Veterans may form a Heavy weapons team: >> Company Command Squad
+- Mortar +13 points >> Veterans
+- Heavy bolter +15 points >> Heavy Intercessor Squad
+- Autocannon +24 points >> Veterans
+- Missile launcher +38 points >> Veterans
+- Lascannon +66 points >> Veterans
+Two Veterans may be equipped with a Melee weapon: >> Company Command Squad
+- Las pistol and power fist +9 points >> Company Command Squad
+- Flamer +2 points >> Wolf Scout Squad
+- Melta +10 points >> Company Command Squad
+- Plasma gun +19 points >> Wolf Scout Squad
+- Sniper rifle +20 points >> Veterans
+Up to 2 Servitors may be equipped with: >> Sacristan Enginseer Cohort
+- Power fist +5 points >> Sacristan Enginseer Cohort
+- Heavy bolter +9 points >> Sacristan Enginseer Cohort
+- Multi-melta +18 points >> Sacristan Enginseer Cohort
+- Plasma cannon +49 points >> Engineseer
+Only one Leman Russ Commissar per army. >> Leman Russ Commissar
+May swap the Brute shield: >> Ogryn Bodyguard
+- Plate shield +18 points >> Ogryn Bodyguard
+May swap the Bullgryn maul: >> Ogryn Bodyguard
+- Ripper gun +7 points >> Ogryn Bodyguard
+- Grenadier gauntlet +17 points >> Ogryn Bodyguard
+For every 5 models, one Brute may replace their Crude weapon: >> Ogryn Brutes
+- Power drill +20 points >> Ogryn Brutes
+For every 5 models, one Ratling may be equipped with: >> Ratlings
+- Tankstopper rifle +24 points >> Ratlings
+- Demolition charge +21 points >> Veterans
+The unit may be equipped with a Battlemutt fur +5 points. >> Ratlings
+One Guardsman may be equipped with a Vox for +5 points. >> Special Weapon Squad
+Three Guardsmen must swap their Lasguns with: >> Special Weapon Squad
+- Plasma gun +13 points >> Blood Claws
+One Stormtrooper may be equipped with: +5 points Banner. >> Stormtrooper Command Squad
+One Stormtrooper may be equipped with: +5 points Medical bag. >> Stormtrooper Command Squad
+Every Stormtrooper may swap their Hot-shot lasgun: >> Stormtrooper Command Squad
+- Flamer -1 point >> Stormtroopers
+- Grenade launcher +2 points >> Stormtroopers
+- Hot-shot volley gun +6 points >> Mounted Pistoleers
+- Sniper rifle +17 points >> Stormtroopers
+The unit may get one of these abilities (points per model): >> Yeomen
+- Deep strike +1 point >> Stormtroopers
+- Infiltrator +1 point >> Yeomen
+For every 5 models, two Stormtroopers may swap their Hot-shot lasguns: >> Stormtroopers
+Any number of Veterans may swap their Lasgun: >> Veterans
+- Autogun +0 points >> Veterans
+- Shotgun +0 points >> Veterans
+Up to three Veterans may swap their Lasguns: >> Veterans
+- Melta +14 points >> Wolf Scout Squad
+Instead of taking a Special weapon, one of the Veterans may be equipped with: >> Veterans
+- Heavy flamer +10 points >> Veterans
+Two other Veterans may form a Heavy weapons team: >> Veterans
+May swap the Multilaser: >> Valkyrie
+- Heavy flamer +3 points >> Sentinel
+- Autocannon +6 points >> Sentinel
+- Missile launcher +16 points >> Sentinel
+- Lascannon +38 points >> Valkyrie
+- Plasma cannon +59 points >> Armoured Sentinels
+May be equipped with: +15 points Sentinel chainsaw. >> Sentinel
+Any number of models may swap their Machine pistol: >> Combat Engineers
+- Shotgun +2 points >> Rough Riders
+For each 5 models, one Combat Engineer may swap their Machine pistol: >> Combat Engineers
+- Flamer +6 points >> Rough Riders
+May swap the Inferno cannon: >> Hellhounds
+- Chem cannon +0 points >> Hellhounds
+- Melta cannon +35 points >> Hellhounds
+- Heavy flamer +4 points >> Armoured Carrier
+May swap the Chiron gatling cannon: >> Hippogriff AFV
+- Vigilator cannon +15 points >> Hippogriff AFV
+- Lascannon +24 points >> Hippogriff AFV
+- Melta cannon +48 points >> Hippogriff AFV
+May swap the Heavy stubber: >> Armiger
+- Melta +2 points >> Knight Paladin
+- Attilan-Rider +2 points >> Rough Riders
+- Death-Rider +2 points >> Rough Riders
+- Chem-Rider +4 points >> Rough Riders
+- Mukaali-Rider +9 points >> Rough Riders
+One Rough Rider may be equipped with: +5 points Vox. >> Rough Riders
+Up to two Rough Riders may swap their Chainsword: >> Rough Riders
+- Goad lance +4 points >> Rough Riders
+- Melta lance +16 points >> Rough Riders
+All remaining models may swap their Chainsword: >> Rough Riders
+- Frag lance +2 points >> Rough Riders
+- Krak lance +4 points >> Rough Riders
+Up to two Rough Riders may swap their Lasguns: >> Rough Riders
+All remaining models may take one of the following: >> Rough Riders
+- Lasgun +1 point >> Rough Riders
+May swap one Heavy bolter: >> Salamander Scout
+- Autocannon +7 points >> Salamander Scout
+May swap the other Heavy bolter: >> Salamander Scout
+A Tauros may swap its Tauros grenade launcher: >> Tauros
+A Tauros Venator may swap its Twin-linked heavy stubber: >> Tauros
+- Twin multilaser +5 points >> Tauros
+- Twin lascannon +81 points >> Tauros
+May be equipped with additional ammunition: >> Medusa
+- Gas shells +10 points >> Siegebreakers
+- Twin heavy stubber +9 points >> Medusa
+May swap the Twin multilaser: >> Vulture
+- Twin autocannon +12 points >> Vulture
+- Volkite culverin +18 points >> Carnodon
+- Twin lascannon +75 points >> Vulture
+May swap both Heavy bolters: >> Carnodon
+- two Multilaser +2 points >> Carnodon
+- two Volkite calivers +3 points >> Carnodon
+- two Heavy flamers +8 points >> Carnodon
+- two Autocannons +13 points >> Carnodon
+- two Lascannons +77 points >> Carnodon
+May take one of the following: >> Grot Cutta
+May take a secondary weapon: >> Destroyer Tank Hunter
+- Twin-linked heavy stubber +23 points >> Destroyer Tank Hunter
+- Lascannon +52 points >> Malcador
+One Guardsman per Field Ordnance Battery may be equipped with: +5 points Vox. >> Field Ordnance Battery
+Must pick one weapon from this list: >> Harpy
+- Multiple rocket launcher +49 points >> Lancebreakers
+- Heavy mortar +59 points >> Lancebreakers
+- Heavy quad launcher +61 points >> Lancebreakers
+- Heavy lascannon +75 points >> Lancebreakers
+- Malleus rocket launcher +76 points >> Lancebreakers
+- Bombast field gun +80 points >> Lancebreakers
+- Siege cannon +169 points >> Lancebreakers
+One Guardsman per unit may be equipped with: +5 points Vox. >> Heavy Ordnance Carriage
+- Medusa siege cannon with HE shells +115 points >> Siegebreakers
+- Earthshaker cannon with HE shells +177 points >> Siegebreakers
+A battery equipped with a Medusa siege cannon may be equipped with additional ammunition: >> Siegebreakers
+- Bastion-breacher shells +10 points >> Siegebreakers
+A battery equipped with an Earthshaker cannon may be equipped with additional ammunition: >> Siegebreakers
+One Guardsman per Heavy Weapons Team may be equipped with: +5 points Vox. >> Heavy Weapon Squad
+Every Heavy Weapons Team must be equipped with one of the following: >> Heavy Weapon Squad
+- Heavy flamer +15 Punkte >> Heavy Weapon Squad
+- Twin heavy stubber +21 points >> Heavy Weapon Squad
+- Exterminator autocannon +28 points >> Leman Russ
+- Vanquisher battle cannon +33 points >> Leman Russ
+- Twin lascannon +44 points >> Leman Russ
+- Executioner plasma cannon +87 points >> Leman Russ
+- Battle cannon +103 points >> Leman Russ
+- Demolisher battle cannon +110 points >> Leman Russ
+- two Heavy bolters +27 points >> Valkyrie
+- two Heavy flamers +35 points >> Leman Russ
+- two Multi-meltas +55 points >> Rogal Dorn
+- two Plasma cannons +147 points >> Leman Russ
+Must equip a turret weapon: >> Malcador
+- four Heavy bolters +54 points >> Malcador
+- Vanquisher battle cannon +93 points >> Malcador
+- Twin lascannon +104 points >> Malcador
+- Inferno gun +156 points >> Malcador
+- Battle cannon +163 points >> Malcador
+May be equipped with a rump weapon: >> Malcador
+- Autocannon +20 points >> Armoured Carrier
+- Demolisher cannon +170 points >> Malcador
+May swap both Heavy stubbers: >> Malcador
+- two Heavy bolters +5 points >> Malcador
+- two Heavy flamers +12 points >> Malcador
+- two Autocannon +18 points >> Malcador
+- two Lascannons +81 points >> Malcador
+May swap the Sky eagle rockets: >> Manticore
+- Storm eagle rockets +56 points >> Manticore
+- Twin battle cannon +39 points >> Rogal Dorn
+- Pulveriser cannon +37 points >> Rogal Dorn
+- two Heavy stubbers +23 points >> Rogal Dorn
+- two Meltas +26 points >> Rogal Dorn
+- Heavy bolter +3 points >> Centaur Carrier
+- Heavy flamer +7 points >> Centaur Carrier
+- Twin heavy stubber +12 points >> Centaur Carrier
+- Multilaser +1 points >> Chimera
+- Twin heavy bolter +14 points >> Armoured Carrier
+- Taurox gatling cannon +36 points >> Taurox
+- Taurox battle cannon +73 points >> Taurox
+- Taurox missile launcher +81 points >> Taurox
+May swap both Hot-shot volley guns: >> Taurox
+- two Autocannons +29 points >> Taurox
+- Storm bolter +11 points >> Taurox
+- Heavy stubber +15 points >> Taurox
+- two Multiple rocket pods +37 points >> Valkyrie
+- two Hellstrike missiles +81 points >> Valkyrie
+You may select one Vigilator RSV per Commissar or Commissar Lord. >> Vigilator RSV
+- Tactical bombs +19 points >> Thunderbolt
+- Twin multilaser +29 points >> Avenger
+- Twin autocannon +40 points >> Avenger
+- Twin missile launcher +61 points >> Avenger
+- two Hellstrike missiles +78 points >> Vendetta
+- two Hellfury missiles +98 points >> Lightning
+- two Skystrike missiles +52 points >> Thunderbolt
+- May be equipped with: >> Vendetta
+- two Multiple rocket pods +9 points >> Vulture
+May swap the six hunter-killer missiles: >> Vulture
+- two Multiple rocket pods +7 points >> Vulture
+- two Skystrike missiles +22 points >> Vulture
+- three Tactical bombs +28 points >> Vulture
+- two Hellstrike missiles +48 points >> Vulture
+- two Hellfury missiles +68 points >> Vulture
+May swap both the Twin multilaser and six hunter-killer missiles: >> Vulture
+- Twin punisher gatling cannon +62 points >> Vulture
+Only one Rogue Trader per army. >> Rogue Trader
+The model may gain one Veteran ability. >> Rogue Trader
+Any number of Ratings may swap their Autogun: >> Ratings
+- Autopistol & Knife +0 points >> Ratings
+The whole unit may take Flak Armor: +2 points per model >> Ratings
+Any model may swap their lasguns: >> Breachers
+- Navis shotgun +4 points >> Voidsmen
+For every 5 models, one Voidsman may swap its lasgun: >> Voidsmen
+- Las-volley +4 points >> Voidsmen
+- Rotor cannon +8 points >> Voidsmen
+- Navis heavy shotgun & Boarding shield +15 points >> Voidsmen
+The whole unit may take Carapace Armor: +3 points per model >> Voidsmen
+- Autopistol & Power axe +2 points >> Breachers
+- Navis shotgun +6 point >> Breachers
+For every five models in the unit, two Breachers may swap their lasguns: >> Breachers
+- Las-volley +10 points >> Breachers
+- Rotor cannon +11 points >> Breachers
+- Meltagun +15 points >> Breachers
+- Navis heavy shotgun & Boarding shield +19 points >> Breachers
+- Autopistol & Chainfist +20 points >> Breachers
+One other Breacher may be equipped with a CAT Unit for +5 points. >> Breachers
+One other Breacher may be equipped with a Demolition charge and Gheistskull for +23 points. >> Breachers
+The whole unit may swap their Clubs: >> Impressed Ogryns
+- Ripper gun +8 points per model >> Impressed Ogryns
+- Boarding maul & boarding shield +9 points per model >> Impressed Ogryns
+- Charonite claws +23 points per model >> Impressed Ogryns
+- Grenadier gauntlet & boarding shield +26 points per model >> Impressed Ogryns
+The whole unit may take Frag bombs: +2 points per model >> Impressed Ogryns
+The whole unit may take Carapace Armor: +11 points per model >> Impressed Ogryns
+Each Missionary may be equipped with: >> Missionaries
+- Eviscerator +6 points >> Missionaries
+Any Servitor may swap their Paired shock chargers for a Shock charger and one of the following: >> Servitors
+- Multilaser +13 points >> Arvus
+- Priest +5 points >> Inquisitor
+- Psyker +5 points >> Inquisitor
+Can gain one Veteran ability. >> Inquisitor
+Two Arbitrators may swap their Arbites combat shotguns: >> Arbites
+- Arbites grenade launcher +2 points >> Arbites
+- Executioner shotgun +4 points >> Arbites
+- Heavy stubber +8 points >> Arbites
+Any remaining models may swap their Arbites combat shotguns: >> Arbites
+- Arbites shield & Shock maul +2 points >> Arbites
+- plasma gun +16 points >> Stormtroopers
+Can be equipped with: >> Triarch Stalker
+- Multi-melta +35 points >> Land Raider Redeemer
+May be equipped with a Multi-melta for +11 points. >> Land Raider Prometheus
+May be equipped with a Storm bolter for +11 points. >> Land Raider Prometheus
+Select up to one weapon per HQ selection: >> Sanctioned Bombardement
+- Barrage bomb +42 points >> Sanctioned Bombardement
+- Melta artillery +88 points >> Sanctioned Bombardement
+- Precision lance strike +90 points >> Sanctioned Bombardement
+May swap the Twin assault cannon: >> Corvus Blackstar
+May swap the Twin Blackstar rocket launcher: >> Corvus Blackstar
+- Stormstrike missile launcher +37 points >> Corvus Blackstar
+May be equipped with one Hurricane bolt gun for +32 points. >> Corvus Blackstar
+- Infernum Halo-launcher +5 points >> Corvus Blackstar
+- Auspex array +10 points >> Corvus Blackstar
+- Blaze gun +1 point >> Feudal Levy
+- Instrument +5 points >> Yeomen
+- Household banner +5 points >> Yeomen
+For every 10 models, two Man-at-Arms may swap their Las carbine: >> Men-at-Arms
+May swap a Reaper chain-cleaver: >> Armiger
+- Armiger autocannon +37 points >> Armiger
+- Thermal spear +39 points >> Armiger
+Every model may be equipped with: >> Land Speeder
+- Heavy armor +3 points >> Yeomen
+For every ten models, four Guards may swap their Las carbine: >> Royal Guard
+- Flamer +3 points >> Blood Claws
+- Melta +15 points >> Royal Guard
+Every model may swap their Power axe: >> Royal Guard
+- Power sword +0 points >> Royal Guard
+- Conversion beamer +28 points >> Sacristan Enginseer Cohort
+- Refractor Harnesses +4 points >> Lancers
+- Ceramite Barding +7 points >> Lancers
+For every five models, two Lancers may swap their Krak lances: >> Lancers
+- Melta lance +8 points >> Lancers
+For every five models, two Pistoleers may swap both their Hot-shot las pistols: >> Mounted Pistoleers
+- 2 Inferno pistols +9 points >> Mounted Pistoleers
+- 2 Plasma pistols +12 points >> Mounted Pistoleers
+- Hot-shot blunderbuss +12 points >> Mounted Pistoleers
+All remaining models may swap both Hot-shot las pistols: >> Mounted Pistoleers
+For every ten models, four Yeomen may swap their Hot-shot lasguns: >> Yeomen
+- Hot-shot volley gun +5 points >> Yeomen
+- Melta +9 points >> Blood Claws
+- Sniper rifle +14 points >> Yeomen
+- Outflank +1 point >> Yeomen
+Only one <Knight> unit may be selected for each <Scion> unit. >> Knight Paladin
+May swap the Thermal cannon: >> Knight Crusader
+- Rapid-fire battle cannon and Heavy stubber +286 points >> Knight Crusader
+May swap one Heavy stubber: >> Knight Paladin
+May select one of the following: >> Knight Paladin
+- Ironstorm missile pod +35 points >> Knight Paladin
+- Twin icarus autocannon +53 points >> Knight Paladin
+- Stormspear rocket pod +81 points >> Knight Paladin
+May select up to two Reputations. >> Knight Paladin
+May swap the Reaper chainsword: >> Knight Paladin
+- Thunderstrike gauntlet +8 points >> Knight Paladin
+For every 10 models, two Hearthkyn Warriors may swap their Autoch-pattern bolter: >> Hearthkyn Skyriggers
+- Plasma axe +0 points >> Hearthkyn Warriors
+- Plasma sword +0 points >> Hearthkyn Skyriggers
+- Concussion weapon +10 points >> Hearthkyn Skyriggers
+- HYLas auto rifle +19 points >> Hearthkyn Warriors
+- EtaCarn plasma beamer +27 points >> Hearthkyn Warriors
+- MPL7 missile launcher +37 points >> Hearthkyn Warriors
+- Magna-rail rifle +50 points >> Hearthkyn Warriors
+Up to 3 different Hearthkyn Warriors may each select one option from the following list. Each option can only be selected once: >> Hearthkyn Warriors
+- Medipack +5 points >> Hearthkyn Skyriggers
+- Multiwave comms array +5 points >> Hearthkyn Skyriggers
+- Pan spectral scanner +5 points >> Hearthkyn Skyriggers
+All remaining models in the unit may have their Autoch-pattern bolter swapped: >> Hearthkyn Skyriggers
+- Ion blaster +1 point >> Hearthkyn Warriors
+Each model may swap their Plasma sword: >> Ironkin Steeljacks
+- Heavy volkanite desintegrator +0 points >> Ironkin Steeljacks
+- Concussion gauntlet +11 points >> Ironkin Steeljacks
+Each model may swap their Heavy plasma axe: >> Cthonian Beserks
+For every 5 models, two Cthonian Beserk may swap their Heavy plasma axe: >> Cthonian Beserks
+- Mole grenade launcher +10 points >> Cthonian Beserks
+- Twin concussion weapon +11 points >> Cthonian Beserks
+For every unit of Einhyr Hearthguard taken in an Elite slot, a single Einhyr Champion may be included in the army that does not take up an Elite slot. >> Einhyr Champion
+Each model may swap their Plasma blade gauntlet: >> Einhyr Hearthguard
+- Concussion gauntlet +14 points >> Einhyr Hearthguard
+Each model may swap their Volkanite disintegrator: >> Einhyr Hearthguard
+- EtaCarn plasma gun +10 points >> Einhyr Hearthguard
+All models in the unit may take a crest: >> Einhyr Hearthguard
+- Teleportation crest +1 point per model >> Einhyr Hearthguard
+- Weavefield crest +3 points per model >> Einhyr Hearthguard
+For every 5 models, two Hernkyn Pioneers may swap their Bolt shotgun: >> Hernkyn Yaegirs
+- APM launcher +15 points >> Hernkyn Yaegirs
+- Magna-coil rifle +19 points >> Hernkyn Yaegirs
+All remaining models may swap their Bolt shotguns: >> Hernkyn Yaegirs
+- Bolt revolver and Plasma knife +1 point >> Hernkyn Yaegirs
+Up to 3 different Hearthkyn Warriors may take one of the following: >> Hearthkyn Skyriggers
+For every 3 models, one Hernkyn Pioneer may be equipped with: >> Hernkyn Pioneers
+- HYLas rotary cannon +47 points >> Hernkyn Pioneers
+- Ion beamer +47 points >> Hernkyn Pioneers
+The whole unit may take one of these upgrades: >> Hernkyn Pioneers
+- Multiwave comms array +2 points >> Hernkyn Pioneers
+- Pan spectral scanner +2 points >> Hernkyn Pioneers
+- Rollbar searchlight +2 points >> Hernkyn Pioneers
+Each model may swap their HYLas rotary cannon: >> Kapricus Defender
+- Magna-rail cannon +28 points >> Kapricus Defender
+All models may swap their Bolt cannon: >> Brôkhyr Thunderkyn
+- Graviton blast cannon +25 points >> Brôkhyr Thunderkyn
+- SP heavy conversion beamer +54 points >> Brôkhyr Thunderkyn
+Each model may swap their Tremor shells: >> Cthonian Earthshakers
+- Breacher ordnance +67 points >> Cthonian Earthshakers
+Can replace the SP heavy conversion beamer: >> Hekaton Land Fortress
+- Cyclic ion cannon +17 points >> Hekaton Land Fortress
+- Heavy magna-rail cannon +21 points >> Hekaton Land Fortress
+Can replace each Twin bolt cannon: >> Hekaton Land Fortress
+- Twin ion beamer +25 points >> Hekaton Land Fortress
+Can replace the Pan spectral scanner: >> Hekaton Land Fortress
+- Ancestor's vengeance warhead +0 points >> Hekaton Land Fortress
+- Kin's wrath warhead +10 points >> Hekaton Land Fortress
+- Mountain breaker warhead +10 points >> Hekaton Land Fortress
+Can replace the L7 missile launcher: >> Sagitaur
+- MATR autocannon +23 points >> Sagitaur
+- HYLas beam cannon +55 points >> Sagitaur
+- Sagitaur missile launcher +73 points >> Sagitaur
+Only one Ancient Destructor Lord per army. >> Ancient Destructor Lord
+Can not be selected without having an Overlord in the army. Does not use up an HQ slot. >> Catacomb Command Barge
+Can replace the Tesla cannon: >> Annihilation Barge
+- Gauss cannon +32 points >> Catacomb Command Barge
+Must be upgraded to one of the following. Each specialisation is unique per army: >> Cryptek
+- Dynasty Scion +14 points >> Cryptek
+- Astromancer +17 points >> Cryptek
+- Chronomancer +27 points >> Cryptek
+- Ethermancer +30 points >> Cryptek
+- Technomancer +35 points >> Cryptek
+- Geomancer +40 points >> Cryptek
+- Plasmancer +45 points >> Cryptek
+- Psychomancer +56 points >> Cryptek
+- Arcanomancer +77 points >> Cryptek
+May swap its Relic tesla carbine with a Relic gauss blaster for +8 points. >> Royal Warden
+The unit can swap their Tesla carbines: >> Immortals
+- Gauss Blaster +5 points/model >> Immortals
+The unit can be equipped with: >> Warriors
+- Disruptor field +2 points/model >> Immortals
+The unit can swap their Gauss flayers: >> Warriors
+- Gauss reaper +5 points/model >> Warriors
+- Disruptor field +1 point/model >> Warriors
+Only one C'tan Shard per army. >> C'tan Shard
+May select up to three of the following upgrades: >> C'tan Shard
+- Infinite Recursion +10 points >> C'tan Shard
+- Writhing Worldscape +10 points >> C'tan Shard
+- Spear of the Dragon +12 points >> C'tan Shard
+- Untamed Power +14 points >> C'tan Shard
+- Cosmic Tyrant +15 points >> C'tan Shard
+- Dread +15 points >> C'tan Shard
+- Entropic Touch +15 points >> C'tan Shard
+- Grand Illusion +15 points >> C'tan Shard
+- Transdimensional Displacement +15 points >> C'tan Shard
+- Gaze of Death +16 points >> C'tan Shard
+- Matter Absorption +20 points >> C'tan Shard
+- Scythe of the Nightbringer +20 points >> C'tan Shard
+- Misdirect +21 points >> C'tan Shard
+- Seismic Assault +34 points >> C'tan Shard
+- Sentient Necrodermis +35 points >> C'tan Shard
+- Voltaic Storm +45 points >> C'tan Shard
+- Hardened Necrodermis +56 points >> C'tan Shard
+Any number of models can each be equipped with: >> Canoptek Tomb Stalker
+- Dark prison +5 points >> Canoptek Spyders
+- Fabricator claw array +5 points >> Canoptek Spyders
+- Two particle beamers +27 points >> Canoptek Spyders
+For every Cryptek you may select a unit of Cryptothralls that take up no Elite-slot. >> Cryptothralls
+Any model can swap its Dispersion shield and Hyperphase sword: >> Lychguard
+- War scythe +20 points/model >> Lychguard
+For every HQ unit, you may pick one Lychguard unit. >> Lychguard
+For each started 500 points game size, one Plasmacyte may be taken without using up an Elite slot. >> Plasmacyte
+For every 3 Destroyers, one Destroyer may swap their Hyperphase threshers: >> Ophydian Destroyers
+- Hyperphase reap-blade +7 points >> Skorpekh Destroyers
+Can replace the Particle shredder: >> Triarch Stalker
+- Heat ray +36 points >> Triarch Stalker
+- Twin heavy gauss cannon +83 points >> Triarch Stalker
+- Reinforced forelimbs +13 points >> Triarch Stalker
+For each "Warriors" unit, one "Canoptek Scarabs" unit may be selected as Troops. Can't be a mandatory unit selection. >> Canoptek Scarabs
+- Bloodswarm Scarabs +3 points >> Canoptek Scarabs
+- Flensing Scarabs +3 points >> Canoptek Scarabs
+- Frenzied Scarabs +3 points >> Canoptek Scarabs
+Any model can each be equipped with one of the following: >> Canoptek Wraiths
+- Particle caster +2 points/model >> Canoptek Wraiths
+- Transdimensional beamer +12 points/model >> Canoptek Wraiths
+All models can additionally be equipped with: >> Canoptek Wraiths
+- Whip coils +5 points/model >> Canoptek Wraiths
+- Hyperphase reap-blade +6 points >> Ophydian Destroyers
+The unit can choose one of the following upgrades: >> Tomb Blades
+- Nebuloscope +8 points/model >> Tomb Blades
+- Shadowloom and shieldvanes +12 points/model >> Tomb Blades
+The unit can swap its Twin tesla carbines: >> Tomb Blades
+- Twin gauss blaster +8 points/model >> Tomb Blades
+- Particle beamer +10 points/model >> Tomb Blades
+Any model can swap its Particle casters and Voidblades: >> Triarch Praetorians
+- Rod of covenant +2 points/model >> Triarch Praetorians
+- Gauss cannon +25 points >> Annihilation Barge
+- Dark Prison +5 points >> Canoptek Tomb Stalker
+Any Destroyer can swap their Gaus cannon: >> Lokhust Destroyers
+- Enmitic exterminator +6 points >> Lokhust Destroyers
+- Heavy gauss cannon +24 points >> Lokhust Destroyers
+Can replace the 4 Gauss flux arcs: >> Monolith
+- 4 Death rays +148 points >> Monolith
+One Mek Boss per army may be equipped with a Shokk attack gun for +107 points. >> Big Mek
+Can get one Kustom job. >> Wazbom Blastajet
+For every 10 models, one Beast Snagga Boy may swap their Choppa and Slugga: >> Beast Snagga Boyz
+- Thump gun +2 points >> Beast Snagga Boyz
+- 'Eavy armour +6 points >> Lootas
+Any number of models may do one of the following: >> Boyz
+- Replace their Choppa and Slugga with a Shoota +0 points >> Boyz
+- Be additionally equipped with a Shoota +4 points >> Boyz
+For every 10 models, two Boyz equipped with a Shooter may swap it: >> Boyz
+- Big shoota +8 points >> Kommandos
+- Burna +8 points >> Boyz
+- Rokkit launcha +12 points >> Boyz
+The unit may contain one Runtherd for every 10 Gretchin models. >> Gretchins
+- Wildork +3 points >> Stormboyz
+- 'Eavy armour +3 points >> Skarboyz
+Any number of models may swap their Choppa and Slugga: >> Skarboyz
+- Shoota +0 points >> Skarboyz
+For every 5 models, one Skarboy may swap their Choppa and Slugga: >> Skarboyz
+- Burna +9 points >> Kommandos
+- Rokkit launcha +13 points >> Kommandos
+The unit may contain one Runtherd for every 3 Snotling Herd models. >> Snotlings
+- Wildork +2 points >> Tankbustas
+Up to three Burna Boyz may be upgraded to Spannas for +0 points each. >> Burna Boyz
+Every Spanna may swap their Choppa and Slugga: >> Lootas
+- Big shoota +6 points >> Lootas
+- Rokkit launcha +11 points >> Lootas
+- Kustom mega-blasta +12 points >> Lootas
+Any number of Cybork Slashas may swap their Choppa: >> Cybork Slashas
+- Big Choppa +1 points >> Cybork Slashas
+- Power Klaw +13 points >> Cybork Slashas
+Any number of Cybork Slashas may swap their Slugga: >> Cybork Slashas
+- Twin shoota +8 points >> Cybork Slashas
+- Kombi-rokkit launcha +9 points >> Cybork Slashas
+- Kombi-burna +10 points >> Cybork Slashas
+- Eavy armor +11 points >> Cybork Slashas
+- 'Eavy armour +7 points >> Nobz
+The squad may receive a Distraction grot for +2 points. >> Kommandos
+The squad may receive a Bomb squig for +8 points. >> Squighog Boyz
+Up to two Kommandos may swap their Choppa and Slugga: >> Kommandos
+- Snipa +10 points >> Kommandos
+May swap any of the big shootas: >> Mekboy Junka
+- Kustom mega-blasta +4 points >> Mekboy Junka
+- Rokkit launcha +4 points >> Trukk
+- Skorcha +11 points >> Mekboy Junka
+- Twin-linked big shoota +12 points >> Mekboy Junka
+- Twin-linked rokkit launcha +20 points >> Mekboy Junka
+May take one big gun: >> Mekboy Junka
+- Killkannon +27 points >> Mekboy Junka
+- Supa-skorcha +46 points >> Mekboy Junka
+- Big Zzappa +47 points >> Mekboy Junka
+- Two Grot bomms +68 points >> Mekboy Junka
+- Junka Shokk Attack Gun +72 points >> Mekboy Junka
+If the junka doesn't have a Shokk Attack Gun, it may take one mek rig: >> Mekboy Junka
+- Tellyport Tunnella +10 points >> Mekboy Junka
+- Big Drill +22 points >> Mekboy Junka
+- Junka Force Field +45 points >> Mekboy Junka
+May be equipped with 'Eavy plates for +16 points. >> Mekboy Junka
+- Wildork +5 points >> Lootas
+The squad may receive up to three Bomb squigs for +8 points each. >> Tankbustas
+Up to two Tankbusta may swap their Smasha hammas: >> Tankbustas
+- Rokkit hamma +0 points >> Tankbustas
+All remaining Tankbusta may swap their Smasha hammas: >> Tankbustas
+- Rokkit launcha +10 points >> Tankbustas
+- Wildork +4 points >> Deffkoptas
+- 'Eavy armour +9 points >> Deffkoptas
+Every model may swap their Kustom mega-blasta: >> Deffkoptas
+- Twin big shoota +8 points >> Deffkoptas
+- Kopta rokkits +16 points >> Deffkoptas
+For every 3 models, one Killakopta may be equipped with a Big bomb for +13 points. >> Deffkoptas
+Every model may swap their Skorcha: >> Grot Tanks
+- Big shoota +0 points >> Grot Tanks
+- Kustom mega-blasta +2 points >> Grot Tanks
+- Rokkit launcha +6 points >> Grot Tanks
+- Grotzooka +7 points >> Grot Tanks
+- 'Eavy armour +8 points >> Stormboyz
+May be equipped with one big gun: >> Warbuggy
+- Lobba +11 points >> Battlewagon
+- Kannon +16 points >> Battlewagon
+- Zzap gun +20 points >> Battlewagon
+- Squig launcha with Grot Gunner +25 points >> Warbuggy
+- Rivet gun +26 points >> Warbuggy
+- Grot bomm +34 points >> Warbuggy
+- Mek speshul +36 points >> Warbuggy
+- Shokk rifle with Grot Gunner +41 points >> Warbuggy
+May take up to three small guns: >> Warbuggy
+- Big shoota +12 points >> Wagon
+- Rokkit launcha +16 points >> Wagon
+- Squig launcha* +16 points >> Warbuggy
+- Skorcha +22 points >> Wagon
+- Twin-linked big shoota +23 points >> Wagon
+- Twin-linked rokkit launcha +31 points >> Wagon
+- Rokkit kannon* +43 points >> Warbuggy
+*A warbuggy may only take one of these small weapons in total. >> Warbuggy
+May take a crew weapon: >> Warbuggy
+- Stikkbombz +1 point >> Warbuggy
+- Burna bottles +4 points >> Warbuggy
+- Big shoota with Grot Gunner +17 points >> Wazbom Blastajet
+- Twin-linked Big shoota with Grot Gunner +35 points >> Wazbom Blastajet
+May take Pointy Bitz for +21 points. >> Warbuggy
+May swap the twin-linked deffgun: >> Warkopta
+- twin-linked supa-shoota +0 points >> Warkopta
+May swap the big shoota with grot gunner: >> Warkopta
+- Kustom mega-blasta with grot gunner +4 points >> Warkopta
+- Skorcha +5 points >> Warkopta
+- Rokkit launcha with grot gunner +7 points >> Warkopta
+- Big lobba +16 points >> Battlewagon
+- Killkannon +25 points >> Battlewagon
+- Flakka gunz +32 points >> Battlewagon
+- Big zzappa +45 points >> Battlewagon
+- Supa-lobba +59 points >> Battlewagon
+- Supa-kannon +64 points >> Battlewagon
+- Lifta-droppa +77 points >> Battlewagon
+May be equipped with up to four of the following weapons: >> Battlewagon
+Every model must pick two weapons: >> Deff Dreads
+- Kustom mega-blasta +15 points >> Deff Dreads
+- Dread klaw +16 points >> Deff Dreads
+Must take three big turrets: >> Grot Mega Tank
+- Twin-linked big shoota +34 points >> Grot Mega Tank
+- Twin-linked skorcha +34 points >> Grot Mega Tank
+- Twin-linked kustom mega-blasta +42 points >> Grot Mega Tank
+- Twin-linked rokkit launcha +46 points >> Grot Mega Tank
+- Twin-linked grotzooka +48 points >> Grot Mega Tank
+Must take four small turrets: >> Grot Mega Tank
+- Big shoota +17 points >> Grot Cutta
+- Skorcha +17 points >> Killa Kans
+- Kustom mega-blasta +21 points >> Grot Mega Tank
+- Rokkit launcha +23 points >> Grot Mega Tank
+- Grotzooka +24 points >> Grot Cutta
+May take two Boom canisters for +5 points. >> Grot Mega Tank
+Every model must pick one weapon: >> Killa Kans
+- Kustom mega-blasta +23 points >> Killa Kans
+- Rokkit launcha +24 points >> Killa Kans
+- Grotzooka +25 points >> Killa Kans
+Up to three Lootas may be upgraded to Spannas for -14 points each. >> Lootas
+Every Mek Gun must select one weapon: >> Mek Gunz
+- Lobba +16 pints >> Mek Gunz
+- Kannon +24 points >> Mek Gunz
+- Zzap gun +29 points >> Mek Gunz
+- Bubblechukka +37 points >> Mek Gunz
+- Smasha gun +55 points >> Mek Gunz
+- Traktor kannon +57 points >> Mek Gunz
+- Kustom mega-kannon +108 points >> Mek Gunz
+May be upgraded to a Big Lugga for +40 points. >> Wagon
+- Lobba +5 points >> Wagon
+- Kannon +10 points >> Wagon
+- Big lobba +12 points >> Wagon
+- Zzap gun +14 points >> Wagon
+- Killkannon +21 points >> Wagon
+- Flakka gunz +28 points >> Wagon
+- Big zzappa +41 points >> Wagon
+May be equipped with up to three of the following weapons: >> Wagon
+- Rokkit Launcha +23 points >> Grot Cutta
+Can replace the Multi-laser: >> Looted Valkyrie
+- Lascannon +25 points >> Looted Valkyrie
+Can be equipped with one of the following: >> Piranha
+- Multiple rocket pod +22 points >> Looted Valkyrie
+- 2 Hellstrike missiles +54 points >> Looted Valkyrie
+Can be equipped with two Heavy bolters for +27 points. >> Looted Valkyrie
+May swap the Lobba: >> Squiggoth
+- Zzap gun +9 points >> Squiggoth
+- Kannon +33 points >> Squiggoth
+May be upgraded to a Lugga for +15 points. >> Trukk
+May swap the Big shoota: >> Trukk
+May be equipped with up to three additional Big shootas for +12 points each. >> Big'ed Bossbunka
+May swap the twin-linked big shoota: >> Fighta-Bommer
+- twin-linked supa-shoota +10 points >> Fighta-Bommer
+May be equipped with one payload: >> Wazbom Blastajet
+- two Boom bomms +22 points >> Fighta-Bommer
+- twin-linked big shoota +23 points >> Fighta-Bommer
+- twin-linked supa-shoota +34 points >> Fighta-Bommer
+- two twin-linked big shootas +46 points >> Fighta-Bommer
+- two twin-linked supa-shootas +67 points >> Fighta-Bommer
+- two Grot bomms +68 points >> Wazbom Blastajet
+May be equipped with one wing armament. If the fighta-bommer doesn't have a payload, it may take up to four wing armaments: >> Fighta-Bommer
+- two bomms +5 points >> Fighta-Bommer
+- two skorcha missiles +6 points >> Fighta-Bommer
+- two rokkits +7 points >> Fighta-Bommer
+- two burna bomms +8 points >> Fighta-Bommer
+May take up to two defensive turrets: >> Fighta-Bommer
+May swap the smasha gun: >> Wazbom Blastajet
+- traktor kannon +6 points >> Wazbom Blastajet
+- big zzappa +16 points >> Wazbom Blastajet
+- Twin-linked tellyport mega-blasta +110 points >> Wazbom Blastajet
+- Twin-linked kustom mega-kannon +143 points >> Wazbom Blastajet
+May be equipped with one mek gubbin: >> Wazbom Blastajet
+- Stikkbomb flinga +7 points >> Wazbom Blastajet
+- Wazbom Force Field +20 points >> Wazbom Blastajet
+May take one defensive turret: >> Wazbom Blastajet
+- Dreadnought close combat weapon with Heavy flamer +29 points >> Chaplain Dreadnought
+- Dreadnought close combat weapon with Storm bolter +33 points >> Chaplain Dreadnought
+- Assault cannon +40 points >> Chaplain Dreadnought
+- Helfrost destructor +69 points >> Captain Dreadnought
+- Plasma cannon +123 points >> Chaplain Dreadnought
+- Twin lascannon +173 points >> Chaplain Dreadnought
+Only one Captain or Captain Dreadnought per army. >> Captain Dreadnought
+May gain one Veteran ability. >> Techmarine
+Only one Master of Sanctity or Chaplain Dreadnought per army. >> Chaplain Dreadnought
+- Inferno cannon +20 points >> Chaplain Dreadnought
+An army may only contain 1 Emperor's Champion. He also counts as a Chapter champion. >> Emperor's Champion
+Only one Chief Librarian or Librarian Dreadnought per army. >> Librarian Dreadnought
+- Melta +13 points >> Librarian Dreadnought
+For every five models, two Intercessor Marines may swap their Astartes chainsword: >> Assault Intercessor Squad
+- Power fist +11 points >> Outrider Bikes
+All models may gain Jump packs for +8 points each. They gain +6" Movement by doing so and change their unit type to "Jump pack infantry". Additionally, they count as "Fast Attack" units by doing so. >> Blood Claws
+Two Blood Claws may swap their Astartes chainsword: >> Blood Claws
+One Blood Claw may swap their Bolt pistol: >> Blood Claws
+- Plasma pistol +4 points >> Blood Claws
+For every 5 models, two Grey Hunters may swap their Boltgun: >> Grey Hunters
+One Grey Hunter may swap their Bolt pistol: >> Grey Hunters
+For every 5 models, two Intercessor Marines may swap their Heavy bolt rifle: >> Heavy Intercessor Squad
+- Multi-melta +28 points >> Heavy Intercessor Squad
+All Neophytes may swap their Astartes chainsword: >> Indomitus Crusader Squad
+- Astartes shotgun +1 point >> Indomitus Crusader Squad
+- Bolt carbine +1 point >> Indomitus Crusader Squad
+Each Initiate may swap their Astartes chainsword: >> Indomitus Crusader Squad
+- Bolt rifle +2 points >> Indomitus Crusader Squad
+For every 10 models, two Initiates may swap their Astartes chainsword: >> Indomitus Crusader Squad
+- Pyreblaster +1 point >> Intercessor Squad
+For every 10 models, two Initiates may swap their Heavy bolt pistols: >> Indomitus Crusader Squad
+- Pyre pistol +2 points >> Indomitus Crusader Squad
+- Plasma pistol +7 points >> Indomitus Crusader Squad
+For each 5 models, the unit may pick any or all of this: >> Infiltrator Squad
+- Haywire mine +10 points >> Infiltrator Squad
+- Omni scrambler +10 points >> Infiltrator Squad
+For every 5 models, two Intercessor Marines may swap their Bolt rifle: >> Intercessor Squad
+- Bolt Rifle and Grenade launcher +1 point >> Intercessor Squad
+- Pyrecannon +8 points >> Intercessor Squad
+- Heavy bolter +11 points >> Scout Squad
+- Plasma incinerator +13 points >> Intercessor Squad
+- Castellan missile launcher +33 points >> Intercessor Squad
+Every Scout may swap their Combat knife: >> Scout Squad
+- Astartes shotgun +2 point >> Wolf Scout Squad
+- Boltgun +2 point >> Wolf Scout Squad
+One Scout may swap their Combat knife: >> Scout Squad
+The whole squad may be equipped with Camo cloaks for +11 points per model. >> Wolf Scout Squad
+For every 5 models, one Tactical Marine may swap their Boltgun: >> Tactical Squad
+- Grav gun +3 points >> Legion of the Damned
+- Grav cannon +20 points >> Devastator Squad
+- Plasma cannon +93 points >> Devastator Squad
+All models in the unit may swap their Flamestorm gauntlets: >> Aggressor Squad
+- Auto boltstorm gauntlets and Fragstorm grenade launchers +12 points >> Aggressor Squad
+All model may be equipped with Jump packs for +9 points per model. >> Death Company
+Each model may replace their Power sword: >> Deathwing Knights
+- Mace of Absolution +1pt >> Deathwing Knights
+The Knight Master may replace his Power sword: >> Deathwing Knights
+- Relic blade +7pts >> Deathwing Knights
+- Flail of the Unforgiven +8pts >> Deathwing Knights
+- Dreadnought claw with Storm bolter +18 points >> Dreadnought
+- Frag cannon +32 points >> Dreadnought
+- Flamestorm cannon +30 points >> Dreadnought
+- Seismic hammer with Heavy flamer +42 points >> Dreadnought
+May swap each Storm bolter: >> Dreadnought
+- Melta +6 points >> Dreadnought
+- Dark Furies +1 point >> Honor Guard or Veterans
+- Inner Circle +1 point >> Honor Guard or Veterans
+- Vanguard +1 point >> Honor Guard or Veterans
+- Sanguine Guard +2 points >> Honor Guard or Veterans
+- Sword Brethren +2 points >> Honor Guard or Veterans
+- Wolf Guard +2 points >> Honor Guard or Veterans
+- Sternguard +3 points >> Honor Guard or Veterans
+- Bladeguard +6 points >> Honor Guard or Veterans
+May replace the Incendium cannon: >> Invictor Battlesuit
+- Twin ironhail autocannon +40 points >> Invictor Battlesuit
+May swap the Storm bolter: >> Ironclad Dreadnought
+- Melta +4 points >> Ironclad Dreadnought
+May swap the Dreadnought close combat weapon with Storm bolter: >> Ironclad Dreadnought
+- Flamestorm cannon +3 points >> Ironclad Dreadnought
+- Hurricane Boltgun +5 points >> Ironclad Dreadnought
+May swap the Seismic hammer: >> Ironclad Dreadnought
+- Dreadnought chainfist +2 points >> Ironclad Dreadnought
+May be equipped with up to two Hunter-killer missiles from the Armory. >> Ironclad Dreadnought
+Up to four Veterans may select a weapon: >> Kill Team Veterans
+- Heavy bolter +18 points >> Kill Team Veterans
+- Infernus heavy bolter +22 points >> Kill Team Veterans
+- Frag cannon +35 points >> Kill Team Veterans
+All models got access to weapons and gear from Legacy Armories, even if the respective Legacy is not chosen. Each model may only pick from a single Legacy Armory. >> Kill Team Veterans
+Up to three models that are equipped with a Power fist, a Storm bolter and Terminator armor may take any upgrade from the Terminator Squad datasheet at the given cost. >> Kill Team Veterans
+Only one Legion of the Damned unit per army. >> Legion of the Damned
+For every 5 models, one Legionnaire may swap their Boltgun: >> Legion of the Damned
+- Redemptor claw +19 points >> Redemptor Dreadnought
+- Redemptor fist with Storm bolter +27 points >> Redemptor Dreadnought
+- Redemptor fist with Heavy flamer +29 points >> Redemptor Dreadnought
+- Redemptor fist with Onslaught gatling cannon +53 points >> Redemptor Dreadnought
+- Heavy onslaught gatling cannon +52 points >> Redemptor Dreadnought
+- Macro plasma incinerator +203 points >> Redemptor Dreadnought
+- Twin storm bolter +21 points >> Redemptor Dreadnought
+- Twin multi-melta +73 points >> Redemptor Dreadnought
+- Icarus rocket pod +35 points >> Repulsor Executioner
+- Twin ironhail skytalon array +61 points >> Redemptor Dreadnought
+All models in the unit may swap their Bolt carbine: >> Reiver Marines
+- Combat knife +0 points >> Reiver Marines
+Every Terminator may swap their Power fist: >> Terminator Squad
+- Chain fist +7 points >> Terminator Squad
+Every Terminator may swap their Power fist and Storm bolter: >> Terminator Squad
+- Pair of lightning claws -18 points >> Terminator Squad
+- Thunder hammer & Storm shield +0 points >> Terminator Squad
+- Assault cannon +21 points >> Terminator Squad
+- Storm bolter and Cyclone missile launcher +81 points >> Terminator Squad
+- Plasma cannon +87 points >> Terminator Squad
+Every Wolf Scout may swap their Combat knife: >> Wolf Scout Squad
+- Sniper rifle +19 points >> Wolf Scout Squad
+One Wolf Scout may swap their Combat knife: >> Wolf Scout Squad
+- Missile launcher +37 points >> Wolf Scout Squad
+Two Wolf Scouts may swap their Bolt pistol: >> Wolf Scout Squad
+- Power sword +5 points >> Wolf Scout Squad
+All models may remove their Jump packs for -9 points each. They lose -6" Movement by doing so and change their unit type to solely "Infantry". >> Assault Squad
+All models may swap their Bolt pistol with a Heavy bolt pistol for +1 point each. >> Assault Squad
+Up to two Assault Marines may swap their Astartes chainswords and Bolt pistols: >> Assault Squad
+- Astartes chainsword and Plasma pistol +8 points >> Assault Squad
+- Eviscerator and Bolt pistol +11 points >> Assault Squad
+Every Attack Bike may swap their Heavy bolter: >> Bike Squad
+Two Bikers may be equipped with one each: >> Bike Squad
+- Grav gun +9 points >> Bike Squad
+All models may swap their two Assault bolters: >> Inceptor Squad
+- two Plasma exterminators +10 points >> Inceptor Squad
+Every model may swap their Onslaught gatling cannon: >> Invader-Quad
+- Multi-melta +0 points >> Outrider Bikes
+- Tempest +5 points >> Land Speeder
+- Dark Shroud +10 points >> Land Speeder
+- Vengeance +26 points >> Land Speeder
+Every model may swap their Heavy Bolter: >> Land Speeder
+- Assault cannon +14 points >> Land Speeder
+- Pyrecannon +15 points >> Land Speeder
+- Typhoon missile launcher +81 points >> Land Speeder
+For every three models, one Outrider Marine may swap their Astartes chainsword: >> Outrider Bikes
+Every Invader-Quad may swap their Onslaught gatling cannon: >> Outrider Bikes
+For each three models, one Black Knight may swap its Plasma talon: >> Ravenwing Black Knights
+- Ravenwing Grenade launcher +0 points >> Ravenwing Black Knights
+May swap their Onslaught gatling cannon: >> Storm Speeder
+- Las-talon +37 points >> Storm Speeder
+- Melta destroyer +73 points >> Storm Speeder
+May swap their 2 Fragstorm grenade launcher: >> Storm Speeder
+- 2 Krakstorm grenade launcher +1 point >> Storm Speeder
+- Stormfury missiles +58 points >> Storm Speeder
+May swap their Twin Icarus rocket pod: >> Storm Speeder
+- Twin ironhail autocannon +3 points >> Storm Speeder
+- Hammerstrike missile launcher +17 points >> Storm Speeder
+ >> Wolf Companions
+Any model may swap the Grav cannon: >> Centurion Devastator Squad
+Any model may swap the Hurricane Boltgun: >> Centurion Devastator Squad
+- Missile launcher +9 points >> Centurion Devastator Squad
+The Desloation Sergeant may swap their Castellan missile launcher: >> Desolation Squad
+- Vengor launcher +3 points >> Desolation Squad
+Up to four Devastator Marines may swap their Boltguns: >> Devastator Squad
+All models in the unit may swap their Bolt sniper rifle: >> Eliminator Squad
+- Las fusil +21 points >> Eliminator Squad
+For every three models, one Eradicator Marine may swap their Melta rifle: >> Eradicator Squad
+All remaining models may swap their Melta rifle: >> Eradicator Squad
+- Heavy bolter +0 points >> Eradicator Squad
+- Heavy melta rifle +18 points >> Eradicator Squad
+Every model may swap their Twin accelerator autocannon: >> Firestrike Servo-turret
+- Twin las-talon +117 points >> Firestrike Servo-turret
+May swap their Twin Heavy onslaught gatling cannon: >> Gladiator
+- Laser destroyer +36 points >> Gladiator
+- Twin Las-talon +43 points >> Gladiator
+May swap their two Fragstorm grenade launcher: >> Gladiator
+- two Storm bolter +7 points >> Gladiator
+- two Tempest Boltgun +33 points >> Gladiator
+- two Multi-melta +59 points >> Gladiator
+- Ironhail heavy stubber +15 points >> Impulsor
+May be equipped with an additional Storm bolter for +11 points. >> Rhino
+May swap their Twin assault cannon: >> Land Raider Ares
+May swap their Twin heavy flamer: >> Razorback
+- 2 Hurricane Boltguns +38 points >> Land Raider Ares
+May swap their Twin flamestorm cannon: >> Predator
+- Twin assault cannon +4 points >> Predator
+- Predator autocannon +28 points >> Predator
+- Executioner plasma cannon +74 points >> Predator
+- Twin lascannon +78 points >> Predator
+- 2 Heavy flamers +26 points >> Predator
+- 2 Heavy bolter +36 points >> Predator
+May swap their Heavy onslaught gatling cannon: >> Repulsor
+- Las-talon +21 points >> Repulsor
+May swap their Twin Heavy bolter: >> Repulsor
+- Twin lascannon +102 points >> Stormtalon Gunship
+May swap one Ironhail heavy stubber: >> Repulsor
+- Onslaught gatling cannon +37 points >> Repulsor
+May swap 2 Fragstorm grenade launcher: >> Repulsor
+- 2 Storm bolters +7 points >> Repulsor
+May swap one Fragstorm grenade launcher: >> Repulsor
+- Storm bolter +3 points >> Repulsor
+- Icarus Ironhail heavy stubber +8 points >> Repulsor
+- Icarus rocket pod +27 points >> Repulsor
+May swap their Laser destroyer: >> Repulsor Executioner
+- Macro plasma incinerator +63 points >> Repulsor Executioner
+- Storm bolter +8 points >> Drop Pod
+- Deathwind missile launcher +22 points >> Drop Pod
+May swap the 2 Fragstorm grenade launcher: >> Impulsor
+- 2 Storm bolter +7 points >> Impulsor
+May be equipped with two of the following: >> Impulsor
+- Orbital vox relay +5 points >> Impulsor
+- Ironhail skytalon array +31 points >> Impulsor
+- Shield dome +32 points >> Impulsor
+- Bellicatus missile array +41 points >> Impulsor
+May swap the 2 Heavy bolter arrays: >> Hammerfall Bunker
+- 2 Heavy flamer arrays +15 points >> Hammerfall Bunker
+May replace the 2 Twin hellstrike launchers: >> Fire Raptor Gunship
+- 2 Twin lascannons +60 points >> Fire Raptor Gunship
+May replace the 2 Twin autocannons: >> Fire Raptor Gunship
+- 2 Quad heavy bolters +37 points >> Fire Raptor Gunship
+May replace the Avenger mega bolter: >> Nephilim Jetfighter
+- Twin lascannon +90 points >> Nephilim Jetfighter
+May replace the Twin heavy bolter: >> Stormtalon Gunship
+- Skyhammer missile launcher +68 points >> Stormtalon Gunship
+- 2 Twin multi-melta +111 points >> Stormfang Gunship
+May replace the Stormstrike missile launcher: >> Stormfang Gunship
+- Twin lascannon +56 points >> Stormfang Gunship
+May replace the Icarus stormcannon: >> Stormhawk Interceptor
+- Las-talon +33 points >> Stormhawk Interceptor
+May replace the Twin assault cannon: >> Stormraven Gunship
+May be equipped with 2 Hurricane bolters for +64 points. >> Stormraven Gunship
+Can be equipped with up to three of the following: >> Commander
+- Airbursting fragmentation projector +10 points >> Commander
+- Burst cannon +12 points >> Piranha
+- Plasma rifle +19 points >> Commander
+- High-output burst cannonˣ +27 points >> Commander
+- Missile pod +28 points >> Commander
+- Fusion blaster +34 points >> Commander
+- High-intensity plasma rifleˣ +45 points >> Commander
+- Cyclic ion blasterˣ +53 points >> Commander
+May buy a Drone controller for +0 points and up to two Tau Drones in any combination. >> Riptide Battlesuit
+Can swap the Equalisers: >> Ethereal
+- Honour blade +0 points >> Ethereal Guard
+- Honour stave +0 points >> Ethereal Guard
+1 unit of Ethereal Guard can be taken for each Ethereal. Does not occupy an HQ slot. >> Ethereal Guard
+Each model can swap the Equalisers: >> Ethereal Guard
+May be equipped with up to two of the following: >> Kroot Shaper
+- Kroot pistol +1 point >> Kroot Shaper
+- Shaper's blade +5 points >> Kroot Master Shaper
+- Twin ritualistic blades +5 points >> Kroot Master Shaper
+- Dart-bow +6 points >> Kroot Master Shaper
+- Kroot rifle +6 points >> Kroot Master Shaper
+- Pulse rifle +6 points >> Kroot Master Shaper
+- Kroot carbine +8 points >> Kroot Master Shaper
+- Kroot scattergun +8 points >> Kroot Master Shaper
+- Pulse carbine +8 points >> Kroot Master Shaper
+- Bladestave +11 points >> Kroot Master Shaper
+- Flesh Shaper +5 points >> Kroot Shaper
+- Shaman +5 points >> Kroot Master Shaper
+- Trail Shaper +5 points >> Kroot Shaper
+- War Shaper +5 points >> Kroot Shaper
+For every unit of Commander or Ethereal, one Sub-Commander unit may be taken without using a HQ slot. >> Sub-Commander
+- Cadre Fireblade +5 points >> Sub-Commander
+- Darkstrider +5 points >> Sub-Commander
+- Longstrike +50 points >> Sub-Commander
+May swap the Pulse rifle: >> Sub-Commander
+- Pulse carbine +1 point >> Strike Team
+- Pulse blaster +5 points >> Sub-Commander
+May take a Markerlight for +10 points. >> Sub-Commander
+A Shas'ui may buy a Drone controller for +0 points and up to two Tau Drones in any combination. >> Strike Team
+For every 5 non-Kroot hound models in the unit, one Carnivore may replace their Kroot rifle: >> Kroot Carnivores
+- Tanglebomb launcher +3 points >> Kroot Carnivores
+The Long-quill may swap their Kroot rifle: >> Kroot Carnivores
+- Kroot carbine +2 points >> Kroot Trackers
+Any model may swap their Pulse rifle: >> Strike Team
+Can only be selected if at least one other "Troops" unit is being taken. Can't be a mandatory unit selection. >> Support Turrets
+Each Support turret may swap its Flamer: >> Support Turrets
+- Airbursting fragmentation projector +1 point >> Support Turrets
+- Burst cannon +5 points >> Ghostkeel Battlesuits
+- Plasma rifle +7 points >> Support Turrets
+- Missile pod +14 points >> Support Turrets
+- Smart missile system +14 points >> Support Turrets
+- Fusion blaster +19 points >> Ghostkeel Battlesuits
+Any model can be equipped with up to three of the following: >> Crisis Honor Guard
+- Airbursting fragmentation projector +8 points >> Crisis Honor Guard
+- Plasma rifle +14 points >> Crisis Honor Guard
+- Missile pod +21 points >> Crisis Honor Guard
+- Fusion blaster +26 points >> Piranha
+A Shas'vre may buy a Drone controller for +0 points and up to two Tau Drones in any combination. >> Broadside Battlesuits
+- XV86-2 Coldstar +2 points >> Crisis Honor Guard
+- XV86-3 Supernova +4 points >> Crisis Honor Guard
+- XV22-2 Stalker +5 points >> Crisis Honor Guard
+- XV85-2 Enforcer +14 points >> Crisis Honor Guard
+May swap its Cyclic ion raker: >> Ghostkeel Battlesuits
+- Fusion collider +49 points >> Ghostkeel Battlesuits
+May swap each flamer: >> Ghostkeel Battlesuits
+Any model may swap their Kroot rifle: >> Kroot Vultures
+- Kroot pistol +0 points >> Kroot Vultures
+- Kroot scattergun +2 points >> Kroot Vultures
+For every 5 non-Kroot hound models in the unit, one Farstalker may replace their Kroot rifle: >> Kroot Farstalkers
+- Accelerator bow +10 points >> Kroot Vultures
+- Londaxi tribalest +13 points >> Kroot Vultures
+- Dvorgite skinner +14 points >> Kroot Vultures
+- Kroot hunting rifle +16 points >> Kroot Vultures
+One Farstalker may be equipped with a Pech'ra for +10 points. >> Kroot Farstalkers
+The Kill-Broker may swap their Kroot rifle: >> Kroot Farstalkers
+- Pulse rifle +2 points >> Kroot Farstalkers
+- Pulse carbine +3 points >> Kroot Farstalkers
+For every unit of Kroot Carnivores, one Kroot Lone-Spear may be taken without using an ELITE slot. >> Kroot Lone-Spear
+Any Lone-Spear may swap their Kroot long gun: >> Kroot Lone-Spear
+- Kroot javelins +42 points >> Kroot Lone-Spear
+For every Master Shaper or unit of Kroot Carnivores, one Kroot Shaper may be taken without using an Elite slot. >> Kroot Shaper
+- Shaper's blade +4 points >> Kroot Shaper
+- Twin ritualistic blades +4 points >> Kroot Shaper
+- Dart-bow +5 points >> Kroot Shaper
+- Kroot rifle +5 points >> Kroot Shaper
+- Kroot carbine +6 points >> Kroot Shaper
+- Kroot scattergun +6 points >> Kroot Shaper
+- Bladestave +9 points >> Kroot Shaper
+Every models may swap their Burst cannon: >> Stealth Battlesuits
+- Fusion blaster +15 points >> Stealth Battlesuits
+Any model may swap each Pulse submunition rifle: >> Hazard Battlesuits
+- Phased ion gun +4 points >> Hazard Battlesuits
+- Twin burst cannon +7 points >> Hazard Battlesuits
+- Fusion cascade +15 points >> Hazard Battlesuits
+For every unit of Kroot Carnivores, one unit of Kroot Hounds may be taken without using a FAST ATTACK slot. >> Kroot Hounds
+Any number of models may replace their Kroot rifle: >> Kroot Trackers
+- Kroot knife and kroot pistol +0 points >> Kroot Trackers
+- Kroot hunting rifle +13 points >> Kroot Trackers
+For every 5 models in the unit, one Vulture may replace their Kroot rifle: >> Kroot Vultures
+For every unit of Kroot Carnivores, one unit of Krootox Rampagers may be taken without using an ELITE slot. >> Krootox Rampagers
+Up to three models may swap their Markerlight and Pulse carbine: >> Pathfinder Team
+- Ion rifle +0 points >> Pathfinder Team
+- Rail rifle +17 points >> Pathfinder Team
+One model with a Pulse carbine may be equipped with: >> Pathfinder Team
+- Semi-automatic grenade launcher +21 points >> Pathfinder Team
+Can replace both Twin pulse carbines: >> Devilfish
+- two Plasma rifles +4 points >> Piranha
+- two Missile pods +18 points >> Piranha
+- two Rail rifles +41 points >> Piranha
+Can buy up to two Hunter-seeker missiles. >> Piranha
+Any model may pick up to two SUPPORT SYSTEMS from the armory. >> Tetras
+For every 5 models, one Stingwing may swap their Neutron blaster: >> Vespid Stingwings
+- Flamer -4 points >> Vespid Stingwings
+- Neutron grenade launcher +11 points >> Vespid Stingwings
+- Neutron rail rifle +16 points >> Vespid Stingwings
+Any model can swap their two High-yield missile pods: >> Broadside Battlesuits
+- Heavy rail rifle +58 points >> Broadside Battlesuits
+Any model can be equipped with one of the following: >> Broadside Battlesuits
+- Seeker missile +5 points >> Broadside Battlesuits
+- Twin smart missile system +21 points >> Broadside Battlesuits
+- Twin plasma rifle +28 points >> Broadside Battlesuits
+Can replace the Twin Swiftstrike burst cannon: >> Hammerhead Gunship
+- Ion cannon +62 points >> Hammerhead Gunship
+- Railgun +69 points >> Hammerhead Gunship
+- Two burst cannons +0 points >> Devilfish
+- two Smart missile systems +20 points >> Devilfish
+Any Great Knarloc may be equipped with: >> Kroot Great Knarloc
+- Knarloc armor +27 points >> Kroot Great Knarloc
+Any Great Knarloc may be equipped with one howdah: >> Kroot Great Knarloc
+- Repeater cannon +15 points >> Kroot Great Knarloc
+- Kroot long gun +22 points >> Kroot Great Knarloc
+- Kroot bolt thrower +66 points >> Kroot Great Knarloc
+For every unit of Kroot Carnivores, one unit of Krootox Riders may be taken without using an ELITE slot. >> Krootox Riders
+Any number of models may replace their Tanglecannon: >> Krootox Riders
+- Repeater cannon +3 points >> Krootox Riders
+May swap the Heavy burst cannon: >> Riptide Battlesuit
+- Ion accelerator +136 points >> Riptide Battlesuit
+May swap the Twin plasma rifle: >> Riptide Battlesuit
+- Twin smart missile system +16 points >> Riptide Battlesuit
+- Twin fusion blaster +23 points >> Riptide Battlesuit
+- Two Smart missile systems +20 points >> Sky Ray Gunship
+May buy up to four Tau Drones in any combination. >> Tidewall Droneport
+Can replace both Long-barrelled burst cannons: >> Barracuda Air Superiority Fighter
+- Cyclic ion blaster +5 points >> Barracuda Air Superiority Fighter
+Can replace its Swiftstrike burst cannon: >> Barracuda Air Superiority Fighter
+- Ion cannon +93 points >> Barracuda Air Superiority Fighter
+- Swiftstrike railgun +96 points >> Barracuda Air Superiority Fighter
+Can get up to 4 Seeker missiles from the Armory. >> Barracuda Air Superiority Fighter
+Can replace its Burst cannon: >> Razorshark Strike Fighter
+- Missile pod +9 points >> Razorshark Strike Fighter
+May get an additional Missile pod for +21 points. >> Sun Shark Bomber
+May swap each of its Monstrous scything talons: >> Hive Tyrant
+- Monstrous piercing claws +0 points >> Hive Tyrant
+- Twin devourer with brainleech worms +8 points >> Hive Tyrant
+- Lash whip and bonesword +10 points >> Hive Tyrant
+- Bone sabres +17 points >> Hive Tyrant
+- Stranglethorn cannon +19 points >> Hive Tyrant
+- Twin deathspitter with slimer maggots +25 points >> Hive Tyrant
+- Heavy venom cannon +113 points >> Hive Tyrant
+- Prehensile pincer +20 points >> Hive Tyrant
+- Desiccator larvae +7 points >> Tyrannofex
+- Shreddershard beetles +15 points >> Hive Tyrant
+- Electroshock grubs +22 points >> Hive Tyrant
+May be upgraded to one of the following specialisation: >> Norn
+- Alien Cunning +10 points >> Hive Tyrant
+- Old Adversary +10 points >> Hive Tyrant
+- Swarm Leader +10 points >> Hive Tyrant
+- Hive Commander +15 points >> Hive Tyrant
+- Indescribable Horror +15 points >> Hive Tyrant
+May select one Special Biomorph: >> Hive Crone
+- Norn Crown +10 points >> Tervigon
+- Regeneration +30 points >> Trygon
+- Winged +42 points >> Hive Tyrant
+- Hardened Carapace +47 points >> Maleceptor
+May additionally select any number of Basic and Advanced Biomorphs (see Armory). >> Hive Crone
+May additionally select items from the Hive Fleet Armory. >> Tyranid Prime
+- Regeneration +15 points >> Malanthrope
+- Hardened Carapace +31 points >> Malanthrope
+- Feeder Tendrils +5 points >> Von Ryan´s Leaper Brood
+- Regeneration +25 points >> Hive Crone
+- Hardened Carapace +35 points >> Neurotyrant
+May swap its Monstrous scything talons: >> Tervigon
+- Crushing claws +6 points >> Tervigon
+- Shreddershard beetles +9 points >> Tyrannofex
+- Electroshock grubs +13 points >> Tyrannofex
+- Resonator +21 points >> Exocrine
+- Hardened Carapace +32 points >> Exocrine
+- Regeneration +35 points >> Tyrannofex
+May swap its Scything talons: >> Tyranid Prime
+- Rending claws +3 points >> Tyranid Warrior Brood
+- Boneswords +6 points >> Tyranid Warrior Brood
+- Lash whip and Bonesword +6 points >> Tyranid Warrior Brood
+May swap its Spinefists: >> Tyranid Prime
+- Scything talons +0 points >> Tyranid Prime
+- Devourer +2 points >> Tyranid Warrior Brood
+- Deathspitter +2 points >> Tyranid Warrior Brood
+- Resonator +9 points >> Tyranid Prime
+- Leaping +12 points >> Tyranid Prime
+- Regeneration +12 points >> Tyranid Prime
+- Winged +14 points >> Tyranid Prime
+- Hardened Carapace +18 points >> Tyranid Prime
+For every Hive Tyrant or Neurotyrant selection, the army may include one Tyrant Guard Brood that does not take up an HQ slot. >> Tyrant Guard Brood
+Each model may swap their Scything talons: >> Tyrant Guard Brood
+- Lash whip and Bonesword +2 points >> Tyrant Guard Brood
+- Mashing claws +10 points >> Tyrant Guard Brood
+- Resonator +8 points >> Parasite of Mortrex
+- Hardened Carapace +12 points >> Ravener Brood
+- Scuttlers +1 point >> Gargoyle Brood
+- Hardened Carapace +3 points >> Termagant Brood
+- Endless +17 points >> Barbgaunt Brood
+- Ymgarl Genestealers +0pts >> Genestealer Brood
+- Feeder Tendrils +1 point >> Genestealer Brood
+- Hardened Carapace +6 points >> Genestealer Brood
+- Endless +4 points >> Termagant Brood
+- Hardened Carapace +4 points >> Gargoyle Brood
+- Spinefists +1 point >> Ripper Swarms
+- Scuttlers +3 points >> Ripper Swarms
+- Winged +4 points >> Ripper Swarms
+- Endless +8 points >> Ripper Swarms
+Each model may swap their Spinefists: >> Termagant Brood
+- Lesser devourer +1 point >> Termagant Brood
+- Fleshborer +2 points >> Termagant Brood
+For every 10 models, one Termagant may swap their Fleshborer: >> Termagant Brood
+- Strangleweb +0 point >> Termagant Brood
+- Shardlauncher +6 points >> Termagant Brood
+- Spike rifle +10 points >> Termagant Brood
+For every three models, one Tyranid Warrior may swap one of their Scything talons: >> Tyranid Warrior Brood
+- Barbed strangler +21 points >> Tyranid Warrior Brood
+- Venom cannon +21 points >> Tyranid Warrior Brood
+Each model may swap one of their Scything talons: >> Tyranid Warrior Brood
+- Spinefists +2 points >> Tyranid Warrior Brood
+- Resonator +4 points >> Hive Guard Brood
+- Leaping +6 points >> Tyranid Warrior Brood
+- Winged +7 points >> Tyranid Warrior Brood
+- Hardened Carapace +9 points >> Tyranid Warrior Brood
+- Synaptic Node +15 points >> Hive Crone
+- Hardened Carapace +27 points >> Trygon
+- Resonator +26 points >> Tyrannofex
+Any model can swap its Shock cannon: >> Hive Guard Brood
+- Impaler cannon +43 points >> Hive Guard Brood
+- Hardened Carapace +7 points >> Hive Guard Brood
+Each Lictor may be upgraded to one of the following specialisation: >> Lictor Brood
+- Neurolictor +15pts >> Lictor Brood
+- Resonator +7 points >> Biovore Brood
+- Scuttlers +5 points >> Ravener Brood
+- Resonator +3 points >> Von Ryan´s Leaper Brood
+- Hardened Carapace +8 points >> Von Ryan´s Leaper Brood
+- Endless +7 points >> Gargoyle Brood
+Each model may be equipped with one of the following: >> Tyrannofex
+- Prehensile pincer +16 points >> Trygon
+- Toxinspike +20 points >> Trygon
+- Resonator +18 points >> Trygon
+- Regeneration +9 points >> Parasite of Mortrex
+- Hardened Carapace +17 points >> Parasite of Mortrex
+- Resonator +16 points >> Ravener Alpha
+- Hardened Carapace +25 points >> Psychophage
+- Hardened Carapace +10 points >> Biovore Brood
+- Hardened Carapace +30 points >> Ravener Alpha
+Any model may exchange one pair of Scything talons: >> Ravener Brood
+- Rending Claws +0 points >> Ravener Brood
+Any model may take one of the following: >> Ravener Brood
+- Spinefists +3 points >> Ravener Brood
+- Devourer +6 points >> Ravener Brood
+- Deathspitter +12 points >> Ravener Brood
+All models must pick the same weapon from this list: >> Spore Mine Cluster
+- Aerial spore mine +7 points >> Spore Mine Cluster
+- Toxin spore mine +8 points >> Spore Mine Cluster
+- Chitin spore mine +8 points >> Spore Mine Cluster
+- Bio acid spore mine +9 points >> Spore Mine Cluster
+- Aerial spore mine +37 points >> Dactylis
+- Toxin spore mine +38 points >> Dactylis
+- Chitin spore mine +38 points >> Dactylis
+- Bio acid spore mine +41 points >> Dactylis
+Each model may swap one of their Monstrous scything talons: >> Carnifex Brood
+- Crushing claws +3 points >> Norn
+- Twin devourer with brainleech worms +3 points >> Carnifex Brood
+- Stranglethorn cannon +14 points >> Carnifex Brood
+- Twin deathspitter with slimer maggots +19 points >> Carnifex Brood
+- Heavy venom cannon +90 points >> Carnifex Brood
+- Spine banks +7 points >> Carnifex Brood
+- Bio plasma +27 points >> Carnifex Brood
+- Thresher scythe +6 points >> Exocrine
+- Bone mace +13 points >> Carnifex Brood
+- Resonator +14 points >> Carnifex Brood
+- Hardened Carapace +21 points >> Carnifex Brood
+- Mucolid spore mine +112 points >> Dactylis
+- Spasmic launcher +15 points >> Dactylis
+May swap its Monstrous piercing claws: >> Norn
+- Monstrous flesh hooks +13 points >> Norn
+- Norn Emissary +45 points >> Norn
+Each Trygon may be upgraded to one of the following specialisation: >> Trygon
+- Trygon Prime +15pts >> Trygon
+Each model may swap their Acid spray: >> Tyrannofex
+- Fleshborer hive +50 points >> Tyrannofex
+- Rupture cannon +118 points >> Tyrannofex
+May replace all Deathspitters: >> Sporocyst
+- 5 Barbed stranglers +24 points >> Sporocyst
+- 5 Venom cannons +36 points >> Sporocyst
+- Aerial spore mine cysts +12 points >> Harpy
+- Toxin spore mine cysts +13 points >> Harpy
+- Chitin spore mine cysts +13 points >> Harpy
+- Bio acid spore mine cysts +16 points >> Harpy
+May replace its Twin stranglethorn cannon: >> Harpy
+- Twin heavy venom cannon +151 point >> Harpy
+- Stinger salvo +22 points >> Hive Crone
+- Resonator +13 points >> Hive Crone
+- Hardened Carapace +28 points >> Hive Crone

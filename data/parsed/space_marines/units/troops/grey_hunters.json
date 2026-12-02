@@ -55,7 +55,17 @@
             "name": "Wolf Guard Pack Leader",
             "min": 0,
             "max": 1,
-            "points": 50
+            "points": 50,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Astartes Chainsword; Boltgun; Bolt pistol; Frag grenades; Krak grenades.",

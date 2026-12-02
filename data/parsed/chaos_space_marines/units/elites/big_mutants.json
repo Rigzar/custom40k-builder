@@ -37,7 +37,17 @@
             "name": "Boss Mutant",
             "min": 0,
             "max": 1,
-            "points": 36
+            "points": 36,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Big crude melee weapon.",

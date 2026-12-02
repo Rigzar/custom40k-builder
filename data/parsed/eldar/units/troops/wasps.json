@@ -161,5 +161,14 @@
     "advisor": false,
     "slot": "Troops",
     "default_size": 1,
-    "min_cost": 122
+    "min_cost": 122,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }

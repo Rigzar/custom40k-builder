@@ -35,7 +35,17 @@
             "name": "Infiltrator Princeps",
             "min": 1,
             "max": 1,
-            "points": 37
+            "points": 37,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "variant_models": [],

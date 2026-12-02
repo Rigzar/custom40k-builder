@@ -35,7 +35,17 @@
             "name": "Terminator Champion",
             "min": 1,
             "max": 1,
-            "points": 114
+            "points": 114,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "variant_models": [],

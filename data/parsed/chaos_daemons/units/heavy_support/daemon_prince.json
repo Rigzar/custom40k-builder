@@ -172,5 +172,14 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 1,
-    "min_cost": 184
+    "min_cost": 184,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "gear"
+            ],
+            "conditions": "like a Greater Daemon"
+        }
+    ]
 }

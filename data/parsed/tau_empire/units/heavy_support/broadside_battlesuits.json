@@ -222,5 +222,15 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 1,
-    "min_cost": 129
+    "min_cost": 129,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": "Each may pick up to two SUPPORT SYSTEMS"
+        }
+    ]
 }

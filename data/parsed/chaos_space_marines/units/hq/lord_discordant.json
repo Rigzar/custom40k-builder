@@ -170,7 +170,7 @@
         "Move through cover",
         "Technovirus-Injector: Melee attacks gain the \"Tank hunter\" ability."
     ],
-    "unit_type": "Character model, Monstrous Creature",
+    "unit_type": "Character, Monstrous Creature",
     "keywords": [
         "Chaos Space Marine"
     ],
@@ -187,5 +187,15 @@
     "advisor": false,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 170
+    "min_cost": 170,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

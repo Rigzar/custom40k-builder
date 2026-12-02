@@ -160,7 +160,7 @@
         "Chaos Space Marine"
     ],
     "is_vehicle": false,
-    "is_character": true,
+    "is_character": false,
     "armory_as_character": true,
     "is_monster": true,
     "is_psyker": false,
@@ -173,5 +173,15 @@
     "advisor": false,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 184
+    "min_cost": 184,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": "like a character model"
+        }
+    ]
 }

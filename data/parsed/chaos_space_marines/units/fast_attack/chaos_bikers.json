@@ -55,7 +55,17 @@
             "name": "Aspiring Chaos Biker Champion",
             "min": 0,
             "max": 1,
-            "points": 76
+            "points": 76,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Each model is equipped with: Astartes chainsword; Bolt pistol; Combi-bolter; Frag grenades; Krak grenades.",
