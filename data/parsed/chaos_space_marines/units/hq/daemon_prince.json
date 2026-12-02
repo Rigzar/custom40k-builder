@@ -161,6 +161,7 @@
     ],
     "is_vehicle": false,
     "is_character": true,
+    "armory_as_character": true,
     "is_monster": true,
     "is_psyker": false,
     "has_armory_access": true,

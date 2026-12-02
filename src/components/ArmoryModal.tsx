@@ -582,7 +582,9 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
   // Warsuit, Dogmata on Throne of Condemnation): grants Character-tier armory pricing/items
   // without making is_character true (that would wrongly add the "Character" keyword for
   // joining/sniper-targeting purposes — the .ods scopes this strictly to the Armory).
-  const isChar = unit.is_character || !!unit.armory_as_character;
+  // T'au price their Armory by SLOT, not by type: the sheet's columns are "POINTS" / "POINTS HQ" (Ethereal Guard, an HQ that is not a
+  // Character, pays the HQ column; the Elites Kroot Shaper, a Character, pays the plain one). Every other faction keys it on Character.
+  const isChar = activeData.faction === 'Tau Empire' ? unit.slot === 'HQ' : (unit.is_character || !!unit.armory_as_character);
   const isVehicle = unit.is_vehicle;
 
   const activeVariant = getActiveVariant(item, unit);
