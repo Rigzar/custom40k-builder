@@ -178,7 +178,7 @@
             "abilities": "Suppression(3)"
         },
         {
-            "name": "Servo arm",
+            "name": "Servo-arm",
             "range": "-",
             "type": "Melee",
             "s": "x2",

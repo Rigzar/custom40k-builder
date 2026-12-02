@@ -42,16 +42,7 @@
             "abilities": "Extra Attack(2), AT(2), Slow(-2)"
         },
         {
-            "name": "Volkite Incinerator",
-            "range": "",
-            "type": "",
-            "s": "",
-            "ap": "",
-            "d": "",
-            "abilities": "-"
-        },
-        {
-            "name": "- Melee",
+            "name": "Volkite Incinerator - Melee",
             "range": "-",
             "type": "Melee",
             "s": "+2",
@@ -60,7 +51,7 @@
             "abilities": "Limit(1)"
         },
         {
-            "name": "- Ranged",
+            "name": "Volkite Incinerator - Ranged",
             "range": "10\"",
             "type": "Assault 2",
             "s": "5",

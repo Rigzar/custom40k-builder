@@ -43,6 +43,15 @@
   "equipped_with": "A Magos is equipped with: Bionics; Omnissiah power axe; Volkite serpenta, Cortex Controller",
   "weapons": [
     {
+      "name": "Archaeotech pistol",
+      "range": "12\"",
+      "type": "Pistol 1",
+      "s": "6",
+      "ap": "-2",
+      "d": "2",
+      "abilities": "Armor pierching(3+), Master-crafted"
+    },
+    {
       "name": "Chain fist",
       "range": "-",
       "type": "Melee",
@@ -142,16 +151,7 @@
       "abilities": "Poison(2+), Rad"
     },
     {
-      "name": "Machinator Array",
-      "range": "",
-      "type": "",
-      "s": "",
-      "ap": "",
-      "d": "",
-      "abilities": "-"
-    },
-    {
-      "name": "- Melee",
+      "name": "Machinator Array - Melee",
       "range": "-",
       "type": "Melee",
       "s": "+1",
@@ -160,7 +160,7 @@
       "abilities": "Armourbane(1), Shred, Extra Attack(2)"
     },
     {
-      "name": "- Flamer",
+      "name": "Machinator Array - Flamer",
       "range": "9\"",
       "type": "Assault 1",
       "s": "4",
@@ -169,7 +169,7 @@
       "abilities": "Auto Hit, Sunder(1), Combi"
     },
     {
-      "name": "- Meltagun",
+      "name": "Machinator Array - Meltagun",
       "range": "12\"",
       "type": "Assault 1",
       "s": "8",
@@ -313,7 +313,7 @@
       "abilities": "AT(2), Extra attack(1), Haywire, Limit(1)"
     },
     {
-      "name": "Servo arm",
+      "name": "Servo-arm",
       "range": "-",
       "type": "Melee",
       "s": "x2",
@@ -351,13 +351,13 @@
   ],
   "option_groups": [
     {
-      "header": "One Magos Prime per army can be upgraded to an Archmagos Reductor for +15 points.",
+      "header": "One Magos Prime per army can be upgraded to an Archmagos Prime for +15 points.",
       "constraint": {
         "type": "unique_upgrade"
       },
       "choices": [],
       "inline_pts": 15,
-      "variant_link": "Archmagos Reductor",
+      "variant_link": "Archmagos Prime",
       "is_unique_per_army": true
     },
     {
@@ -440,7 +440,7 @@
           "points": 80
         },
         {
-          "name": "Machinator Array",
+          "name": "Machinator array",
           "points": 31
         }
       ],
@@ -548,7 +548,7 @@
   "abilities": [
     "Cybertheurgist, Choir Master, Unyielding, Ward(5+), Battlesmith(4+)",
     "Archmagos Prime: May perform two Cybertheurgy powers each activation. The army may only contain one Archmagos Reductor, Archmagos Dominus or Archmagos Prime. An Archmagos Prime must always be the army's Warlord.",
-    "Machinator Array: A model with a Machinator Array gains +2 to Battlesmith rolls.",
+    "Machinator Array *",
     "Rad Furnace: All melee attacks by this model gain the \"Decimate\" special rule. This model is also immune to the effects of the \"Rad\" special rule."
   ],
   "unit_type": "Character model, Infantry",

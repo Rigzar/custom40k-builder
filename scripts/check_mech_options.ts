@@ -44,12 +44,14 @@ const ok = (c: boolean, m: string) => { console.log((c ? 'PASS ' : 'FAIL ') + m)
   ok(hc?.points === 5 && hc.per_model === true && JSON.stringify(hc.effect?.grants_weapons) === '["Galvanic Caster - Hammershot"]', 'Peltasts: Hammershot ammunition is +5 per model and grants the Hammershot profile');
   // KNOWN, left for the sheet: the loadout line says "Galvanic caster" with no profile, so all three profiles show even before the ammunition is bought.
 
-  // every swap names a weapon the unit has (four known naming slips are the sheet author's)
-  const known = new Set(['Tech-Priest Auxilia::Servo-arm', 'Knight Moirax Talon::either Siege claw', 'Ordo Reductor Artillery Battery::Whirlwind launcher', 'Magos Dominus::laspistol']);
+  // every swap names a weapon the unit has (two known naming slips are the sheet author's)
+  const known = new Set(['Ordo Reductor Artillery Battery::Whirlwind launcher', 'Magos Dominus::laspistol']);
   const bad: string[] = [];
   for (const [n, u] of Object.entries<Any>(d.units)) {
-    const have = new Set((u.weapons ?? []).map((w: Any) => w.name));
-    for (const g of u.option_groups ?? []) for (const r of g.replaces ?? []) if (!have.has(r) && !known.has(`${n}::${r}`)) bad.push(`${n}: "${r}"`);
+    // the engine matches a swap to a weapon by base name (mode and plural stripped), not by the full "Name - Mode" row
+    const wkey = (x: string) => x.split(' - ')[0].replace(/\s*\([^)]*\)\s*$/, '').trim().toLowerCase().replace(/^(?:a pair of|a|an|two|three|four|five|six|\d+)\s+/, '').replace(/s$/, '');
+    const have = new Set((u.weapons ?? []).map((w: Any) => wkey(w.name)));
+    for (const g of u.option_groups ?? []) for (const r of g.replaces ?? []) if (!have.has(wkey(r)) && !known.has(`${n}::${r}`)) bad.push(`${n}: "${r}"`);
   }
   ok(!bad.length, 'no Mechanicum swap names a weapon the unit does not have' + (bad.length ? ' -> ' + bad.join('; ') : ''));
 

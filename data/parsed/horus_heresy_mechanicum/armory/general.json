@@ -274,13 +274,6 @@
       "p_char": 10
     },
     {
-      "name": "Paragon of Metal",
-      "term_compat": false,
-      "desc": "The model loses the \"Cybernetica\" rule and gains \"Fearless\". Unique. Models with \"Cybernetica\" only.",
-      "p_unit": 10,
-      "p_char": null
-    },
-    {
       "name": "Rad Furnaceᵐ",
       "term_compat": false,
       "desc": "All melee attacks by this model gain the \"Decimate\" special rule. This model is also immune to the effects of the \"Rad\" special rule.",

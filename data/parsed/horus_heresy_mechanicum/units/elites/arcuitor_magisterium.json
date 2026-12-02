@@ -171,10 +171,6 @@
                 {
                     "name": "Servo-arm",
                     "points": 5
-                },
-                {
-                    "name": "Machinator Array",
-                    "points": 25
                 }
             ],
             "inline_pts": null,
