@@ -41,6 +41,7 @@ import fast_attack_legion_sky_hunter_squadron from './fast_attack/legion_sky_hun
 import fast_attack_outrider_squadron from './fast_attack/outrider_squadron.json';
 import fast_attack_proteus_land_speeder_squadron from './fast_attack/proteus_land_speeder_squadron.json';
 import fast_attack_sabre_strike_tank from './fast_attack/sabre_strike_tank.json';
+import flyers_avenger_strike_fighter from './flyers/avenger_strike_fighter.json';
 import flyers_caestus_assault_ram from './flyers/caestus_assault_ram.json';
 import flyers_fire_raptor_gunship from './flyers/fire_raptor_gunship.json';
 import flyers_storm_eagle from './flyers/storm_eagle.json';
@@ -104,6 +105,7 @@ export const slot_to_units: Record<string, string[]> = {
     "Templar Brethren Squad"
   ],
   "Flyers": [
+    "Avenger Strike Fighter",
     "Caestus Assault Ram",
     "Fire Raptor Gunship",
     "Storm Eagle",
@@ -193,6 +195,7 @@ export const units: Record<string, Unit> = {
   "Saturnine Terminator Squad": elites_saturnine_terminator_squad as unknown as Unit,
   "Techmarine": elites_techmarine as unknown as Unit,
   "Templar Brethren Squad": elites_templar_brethren_squad as unknown as Unit,
+  "Avenger Strike Fighter": flyers_avenger_strike_fighter as unknown as Unit,
   "Caestus Assault Ram": flyers_caestus_assault_ram as unknown as Unit,
   "Fire Raptor Gunship": flyers_fire_raptor_gunship as unknown as Unit,
   "Storm Eagle": flyers_storm_eagle as unknown as Unit,
