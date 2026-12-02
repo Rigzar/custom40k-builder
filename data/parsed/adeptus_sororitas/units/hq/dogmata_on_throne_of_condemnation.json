@@ -103,5 +103,14 @@
     "advisor": false,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 246
+    "min_cost": 246,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "gear"
+            ],
+            "conditions": "like a Character model"
+        }
+    ]
 }
