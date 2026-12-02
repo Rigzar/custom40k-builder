@@ -92,5 +92,15 @@
     "advisor": false,
     "slot": "Fast Attack",
     "default_size": 1,
-    "min_cost": 400
+    "min_cost": 400,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": "May pick up to two SUPPORT SYSTEMS"
+        }
+    ]
 }

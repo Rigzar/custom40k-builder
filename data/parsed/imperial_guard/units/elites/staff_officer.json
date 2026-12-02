@@ -53,5 +53,15 @@
         "Advisor, Command Squad",
         "Planner: You may re-roll one die during each Reinforcement phase."
     ],
-    "min_cost": 18
+    "min_cost": 18,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

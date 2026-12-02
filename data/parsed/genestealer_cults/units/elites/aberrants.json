@@ -37,7 +37,17 @@
             "name": "Aberrant Hypermorph",
             "min": 0,
             "max": 1,
-            "points": 40
+            "points": 40,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Power pick.",
@@ -101,7 +111,7 @@
     "is_monster": false,
     "is_psyker": false,
     "has_armory_access": false,
-    "champion_has_armory": false,
+    "champion_has_armory": true,
     "has_veteran_abilities": false,
     "veteran_required": false,
     "veteran_max": null,

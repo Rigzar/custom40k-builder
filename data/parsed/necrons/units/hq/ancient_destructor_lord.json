@@ -73,7 +73,7 @@
         "Lord, Necron"
     ],
     "is_vehicle": false,
-    "is_character": true,
+    "is_character": false,
     "armory_as_character": true,
     "is_monster": true,
     "is_psyker": false,
@@ -87,5 +87,14 @@
     "advisor": false,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 420
+    "min_cost": 420,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "gear"
+            ],
+            "conditions": "like a Lord"
+        }
+    ]
 }

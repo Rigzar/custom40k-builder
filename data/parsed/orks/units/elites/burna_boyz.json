@@ -37,7 +37,17 @@
             "name": "Spanna",
             "min": 0,
             "max": 1,
-            "points": 16
+            "points": 16,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every Burna Boy is equipped with: Burna.\nEvery Spanna is equipped with: Choppa; Slugga.",
@@ -203,7 +213,7 @@
     "is_monster": false,
     "is_psyker": false,
     "has_armory_access": true,
-    "champion_has_armory": false,
+    "champion_has_armory": true,
     "has_veteran_abilities": false,
     "veteran_required": false,
     "veteran_max": null,

@@ -55,7 +55,17 @@
             "name": "Fire Warrior Shas'ui",
             "min": 0,
             "max": 1,
-            "points": 22
+            "points": 22,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "All Fire Warriors and the Fire Warrior Shas'la are equipped with: Photon grenades; Pulse blaster; Pulse pistol.",

@@ -55,5 +55,15 @@
     "veteran_max": null,
     "locked_mark": null,
     "advisor": true,
-    "option_groups": []
+    "option_groups": [],
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

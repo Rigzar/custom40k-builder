@@ -35,7 +35,16 @@
             "name": "Red Butcher Champion",
             "min": 1,
             "max": 1,
-            "points": 78
+            "points": 78,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "variant_models": [],

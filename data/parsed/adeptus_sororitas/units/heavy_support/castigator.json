@@ -64,7 +64,7 @@
             "range": "24\"",
             "type": "Rapid Fire 2",
             "s": "4",
-            "ap": "1",
+            "ap": "-1",
             "d": "1",
             "abilities": "-"
         }
@@ -117,5 +117,14 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 1,
-    "min_cost": 339
+    "min_cost": 339,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }

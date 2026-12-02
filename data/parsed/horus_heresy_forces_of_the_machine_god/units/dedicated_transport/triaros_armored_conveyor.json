@@ -75,5 +75,14 @@
     "unit_type": "Vehicle",
     "slot": "Dedicated Transport",
     "default_size": 1,
-    "min_cost": 330
+    "min_cost": 330,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }

@@ -53,5 +53,15 @@
         "Advisor, Command squad",
         "Diplomatic Ruse: After all units have been placed in the Deployment phase, the you may remove and redeploy one of your units."
     ],
-    "min_cost": 17
+    "min_cost": 17,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

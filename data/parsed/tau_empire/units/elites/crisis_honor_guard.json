@@ -303,5 +303,15 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 2,
-    "min_cost": 118
+    "min_cost": 118,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": "Each may pick up to two SUPPORT SYSTEMS"
+        }
+    ]
 }

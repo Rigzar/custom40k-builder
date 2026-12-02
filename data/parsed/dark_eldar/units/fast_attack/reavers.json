@@ -37,7 +37,17 @@
             "name": "Arena Champion",
             "min": 0,
             "max": 1,
-            "points": 43
+            "points": 43,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Bladevanes; Splinter pistol; Splinter rifle.",
