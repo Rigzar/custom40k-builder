@@ -48,12 +48,12 @@
         "Flesh-eater Court: The Skorpekh Lord may join a unit of Skorpekh Destroyers like a Character.",
         "Royal Necrodermis: Reduces AP of enemy attacks by -1 (to a minimum of 0)."
     ],
-    "unit_type": "Character model, Monstrous Creature",
+    "unit_type": "Monstrous Creature",
     "keywords": [
         "Lord, Necron"
     ],
     "is_vehicle": false,
-    "is_character": true,
+    "is_character": false,
     "armory_as_character": true,
     "is_monster": true,
     "is_psyker": false,
@@ -66,5 +66,15 @@
     "advisor": false,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 287
+    "min_cost": 287,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": "like a Lord"
+        }
+    ]
 }
