@@ -17,7 +17,7 @@
             "name": "Myrmidon Destructor",
             "min": 2,
             "max": 9,
-            "points": 60
+            "points": 63
         },
         {
             "stats": {
@@ -35,11 +35,11 @@
             "name": "Destructor Lord",
             "min": 1,
             "max": 1,
-            "points": 70
+            "points": 78
         }
     ],
     "variant_models": [],
-    "equipped_with": "An Engineseer is equipped with: Shock charger; Frag grenades; Krak grenades; Volkite culverin Every Servitor is equipped with: -",
+    "equipped_with": "An Engineseer is equipped with: Shock charger; Frag grenades; Krak grenades; Volkite culverin; Refractor field Every Servitor is equipped with: -",
     "weapons": [
         {
             "name": "Shock-charger",
@@ -51,13 +51,13 @@
             "abilities": "-"
         },
         {
-            "name": "Graviton Imploder",
+            "name": "Graviton imploder",
             "range": "18\"",
-            "type": "Heavy 1",
-            "s": "9",
+            "type": "Heavy 2",
+            "s": "5",
             "ap": "-4",
             "d": "3",
-            "abilities": "AT(3), Graviton, Suppression(6)"
+            "abilities": "AT(1), Graviton, Suppression(6)"
         },
         {
             "name": "Darkfire cannon",
@@ -140,20 +140,20 @@
             },
             "choices": [
                 {
-                    "name": "Conversion beamer",
-                    "points": 80
-                },
-                {
-                    "name": "Graviton Imploder",
-                    "points": 25
+                    "name": "Irradiation engine",
+                    "points": 23
                 },
                 {
                     "name": "Darkfire cannon",
-                    "points": 40
+                    "points": 47
                 },
                 {
-                    "name": "Irradiation engine",
-                    "points": 45
+                    "name": "Conversion beamer",
+                    "points": 71
+                },
+                {
+                    "name": "Graviton imploder",
+                    "points": 80
                 }
             ],
             "inline_pts": null,
@@ -162,7 +162,8 @@
         }
     ],
     "abilities": [
-        "Massive(1), Ward(5+), Unyielding, Favoured Enemy"
+        "Massive(1), Ward(5+), Unyielding, Favoured Enemy",
+        "Refractor field: The model gains a 5+ ward save."
     ],
     "unit_type": "Infantry",
     "keywords": [],
@@ -179,5 +180,5 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 3,
-    "min_cost": 190
+    "min_cost": 204
 }

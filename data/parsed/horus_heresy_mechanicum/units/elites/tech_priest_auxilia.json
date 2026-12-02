@@ -97,6 +97,15 @@
             "abilities": "Auto Hit, Sunder(1)"
         },
         {
+            "name": "Graviton Imploder",
+            "range": "18\"",
+            "type": "Heavy 1",
+            "s": "9",
+            "ap": "-4",
+            "d": "3",
+            "abilities": "AT(3), Graviton, Suppression(6)"
+        },
+        {
             "name": "Heavy bolter",
             "range": "36\"",
             "type": "Rapid Fire 2",
@@ -281,7 +290,7 @@
             "is_unique_per_army": false
         },
         {
-            "header": "Magos Auxilia with the Reductor Techno-Arcana may exchange their Servo-arm for",
+            "header": "Magos Auxilia with the Reductor Techno-Arcana may swap their Servo-arm",
             "constraint": {
                 "type": "one"
             },
@@ -297,7 +306,10 @@
             ],
             "inline_pts": null,
             "variant_link": null,
-            "is_unique_per_army": false
+            "is_unique_per_army": false,
+            "replaces": [
+                "Servo-arm"
+            ]
         }
     ],
     "abilities": [

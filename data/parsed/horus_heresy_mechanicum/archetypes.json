@@ -2,15 +2,15 @@
   "archetypes": [
     {
       "name": "Dark Mechanicum (HH)",
-      "desc": "- Venomcrawlers, Defilers, Decimators, Blood Slaughterers, Forgefiends, Maulerfiends, and Heldrakes may be taken from the \"Chaos Space Marine\" codex.\n- Models with access to the Armory can also access the Chaos Space Marine Armory.\n- Unique equipment, or equipment with the same description or effect, cannot be selected twice."
+      "desc": "- Venomcrawlers, Defilers, Decimators, Blood Slaughterers, Forgefiends, Maulerfiends, and Heldrakes may be taken from the \"Chaos Space Marine\" codex. These gain the \"Corrupted Engine\" keyword.\n- May take the Aethertek, Malamina, Malifikite or Nekrotek Orders of High Techno Arcana for +15 points each.\n- Models with access to the Armory can also access the Chaos Space Marine Armory.\n- Unique equipment, or equipment with the same description or effect, cannot be selected twice."
     },
     {
       "name": "Ordo Reductor War Covenant",
-      "desc": "- Must include a Magos Reductor/Archmagos Reductor. \n- Must include Thallax as Troops.\n- Cannot have more units with the \"Cybernetica\" special rule than total units without."
+      "desc": "- Must include a Magos Reductor/Archmagos Reductor. \n- Must include Thallax Cohort as Troops.\n- Cannot have more <Cybernetica> units than total units without."
     },
     {
       "name": "Legio Cybernetica Battle Cohort",
-      "desc": "- Must include a Magos Dominus/Archmagos Dominus. \n- Cannot have more units per slot than those with the \"Cybernetica\" special rule. \n- Cybernetica range is increased to 24\"."
+      "desc": "- Must include a Magos Dominus/Archmagos Dominus. \n- The majority of units per slot must be <Cybernetica> units. \n- Cybernetica range is increased to 24\"."
     },
     {
       "name": "Mandate of the Archmandrite",
@@ -22,7 +22,7 @@
     },
     {
       "name": "Stataraga",
-      "desc": "- Vorax Battle-Automata may be taken as Troops.\n- Must have more Castellax Battle-Automata and Vorax Battle-Automata (combine the total number of units) than other Troops.\n- May take up to one vehicle."
+      "desc": "- Vorax Battle-Automata may be taken as Troops.\n- Must have more Castellax Battle-Automata and Vorax Battle-Automata (combine the total number of units) than other Troops.\n- May take only one vehicle."
     }
   ],
   "legacies": [],
@@ -38,11 +38,56 @@
     },
     {
       "name": "Legion of Steel",
-      "desc": "Units with the \"Cybernetica\" special rule gain +1 Initiative when within \"Cybernetica range\".",
-      "pts_unit": "2*",
+      "desc": "<Cybernetica> units gain +1 Initiative when within Cybernetica range.",
+      "pts_unit": "2",
+      "pts_char": "0",
+      "pts_monster": "2*",
+      "pts_veh": "2*",
+      "enables_second_legacy": false
+    },
+    {
+      "name": "Blessed Autosimulacra",
+      "desc": "Vehicles repair either one Engine Damage or Weapon Damage on themselves during each Rally phase.",
+      "pts_unit": "0",
       "pts_char": "0",
       "pts_monster": "5*",
       "pts_veh": "5*",
+      "enables_second_legacy": false
+    },
+    {
+      "name": "Dread Rites",
+      "desc": "The unit gains the Aegis(6+) ability",
+      "pts_unit": "5",
+      "pts_char": "5",
+      "pts_monster": "5",
+      "pts_veh": "5",
+      "enables_second_legacy": false
+    },
+    {
+      "name": "Perfected Targeting",
+      "desc": "The unit may re-roll one armor penetration or wound roll per activation.",
+      "pts_unit": "5",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": "5",
+      "enables_second_legacy": false
+    },
+    {
+      "name": "Predictive Augury",
+      "desc": "The unit does not suffer the to hit penalty from Defensive Fire.",
+      "pts_unit": "5",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": "5",
+      "enables_second_legacy": false
+    },
+    {
+      "name": "Enhanced Locomotion",
+      "desc": "The unit gains Haste(2\").",
+      "pts_unit": null,
+      "pts_char": null,
+      "pts_monster": null,
+      "pts_veh": null,
       "enables_second_legacy": false
     }
   ],

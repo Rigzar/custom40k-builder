@@ -17,12 +17,39 @@
             "name": "Krios",
             "min": 1,
             "max": 3,
-            "points": 225
+            "points": 255
         }
     ],
     "variant_models": [],
     "equipped_with": "A Krios is equipped with: Lightning cannon; Flare Shield",
     "weapons": [
+        {
+            "name": "Hunter-killer missile",
+            "range": "120\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "Ammo(1), AT(2)"
+        },
+        {
+            "name": "Irradiation blaster - Focused",
+            "range": "18\"",
+            "type": "Heavy 1",
+            "s": "7",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "AT(1), Poison(2+), Rad, Beam"
+        },
+        {
+            "name": "Irradiation blaster - Dispersed",
+            "range": "18\"",
+            "type": "Assault 8",
+            "s": "2",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Auto Hit, Poison(2+), Rad, Sunder(1)"
+        },
         {
             "name": "Lightning cannon",
             "range": "36\"",
@@ -53,12 +80,14 @@
     ],
     "option_groups": [
         {
-            "header": "May take up to two Hunter-killer missiles from the Armory.",
+            "header": "May take up to two Hunter-killer missiles for +5 points each.",
             "constraint": {
-                "type": "one"
+                "type": "per_n",
+                "per_n": 1,
+                "count_per_n": 2
             },
             "choices": [],
-            "inline_pts": null,
+            "inline_pts": 5,
             "variant_link": null,
             "is_unique_per_army": false
         },
@@ -73,12 +102,21 @@
             "is_unique_per_army": false
         },
         {
-            "header": "May replace its Lightning cannon with a Pulsar-fusil for +25 points.",
+            "header": "May swap their Lightning cannon",
             "constraint": {
-                "type": "one"
+                "type": "every"
             },
-            "choices": [],
-            "inline_pts": 25,
+            "choices": [
+                {
+                    "name": "Pulsar-fusil",
+                    "points": 135
+                },
+                {
+                    "name": "Irradiation blaster",
+                    "points": -14
+                }
+            ],
+            "inline_pts": null,
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
@@ -105,5 +143,5 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 1,
-    "min_cost": 225
+    "min_cost": 255
 }

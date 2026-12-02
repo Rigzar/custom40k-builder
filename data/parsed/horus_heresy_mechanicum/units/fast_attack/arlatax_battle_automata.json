@@ -17,7 +17,7 @@
             "name": "Arlatax Battle-Automata",
             "min": 1,
             "max": 3,
-            "points": 150
+            "points": 195
         }
     ],
     "variant_models": [],
@@ -71,12 +71,12 @@
     ],
     "option_groups": [
         {
-            "header": "For each pair of Power blade array and LIght autocannon, the model may replace one Power blade array and Light autocannon for one Arc Scourge for +20 points.",
+            "header": "For each pair of Power blade array and Light autocannon, the model may replace one Power blade array and Light autocannon for one Arc Scourge for +0 points.",
             "constraint": {
                 "type": "one"
             },
             "choices": [],
-            "inline_pts": 20,
+            "inline_pts": 0,
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
@@ -86,7 +86,7 @@
             "per_model": true
         },
         {
-            "header": "If the unit-size is one model, the Arlatax Battle-Automata may take the \"Paragon of Metal\" for 35pts.",
+            "header": "If this unit is one model, the Arlatax Battle-Automata may take Paragon of Metal for 15pts.",
             "constraint": {
                 "type": "one"
             },
@@ -99,10 +99,13 @@
     "abilities": [
         "Cybernetica, Massive(2), Squadron",
         "Atomantic Deflector: This model gains Ward(5+).",
-        "Weapon Pairs: If a model has 2 Power blade arrays gains +1 Attack."
+        "Weapon Pairs: If a model has 2 Power blade arrays it gains +1 Attack.",
+        "Paragon of Metal: The model loses the \"Cybernetica\" rule and gains \"Fearless\". Unique."
     ],
     "unit_type": "Monstrous Infantry",
-    "keywords": [],
+    "keywords": [
+        "Cybernetica"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,
@@ -116,5 +119,5 @@
     "advisor": false,
     "slot": "Fast Attack",
     "default_size": 1,
-    "min_cost": 150
+    "min_cost": 195
 }

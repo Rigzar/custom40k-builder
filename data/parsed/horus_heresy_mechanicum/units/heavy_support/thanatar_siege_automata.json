@@ -80,7 +80,7 @@
     ],
     "option_groups": [
         {
-            "header": "May swap one Shock charger",
+            "header": "May swap a Shock charger",
             "constraint": {
                 "type": "one"
             },
@@ -94,7 +94,7 @@
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
-                "Shock charger"
+                "a Shock charger"
             ]
         },
         {
@@ -114,14 +114,27 @@
             "replaces": [
                 "Plasma mortar"
             ]
+        },
+        {
+            "header": "May take Paragon of Metal for 15pts.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
         }
     ],
     "abilities": [
         "Ward(5+), Cybernetica",
-        "Grav Wave: If a model with a Graviton Ram is the target of a \"Charge\" Order, it always benefits from the \"Hold Your Ground\" effect, regardless of its activation status."
+        "Grav Wave: If a model with a Graviton Ram is the target of a \"Charge\" Order, it always benefits from the \"Hold Your Ground\" effect, regardless of its activation status.",
+        "Paragon of Metal: The model loses the \"Cybernetica\" rule and gains \"Fearless\". Unique."
     ],
     "unit_type": "Vehicle, Walker",
-    "keywords": [],
+    "keywords": [
+        "Cybernetica"
+    ],
     "is_vehicle": true,
     "is_character": false,
     "is_monster": false,

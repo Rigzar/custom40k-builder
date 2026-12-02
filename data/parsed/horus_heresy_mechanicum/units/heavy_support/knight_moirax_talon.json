@@ -17,20 +17,47 @@
             "name": "Moirax",
             "min": 1,
             "max": 4,
-            "points": 270
+            "points": 222
         }
     ],
     "variant_models": [],
-    "equipped_with": "An Moirax is equipped with: Siege claw with in-built Rad-cleanser; Volkite Veuglaire; Rad furnace",
+    "equipped_with": "An Moirax is equipped with: 2 Siege claw with in-built Rad-cleanser; Rad furnace",
     "weapons": [
         {
-            "name": "Volkite Veuglaire",
-            "range": "30\"",
-            "type": "Heavy 5",
-            "s": "6",
-            "ap": "-2",
+            "name": "Conversion beam cannon - Short range",
+            "range": "0\" - 18\"",
+            "type": "Heavy 1",
+            "s": "7",
+            "ap": "0",
             "d": "1",
-            "abilities": "Soul burn(6+)"
+            "abilities": "-"
+        },
+        {
+            "name": "Conversion beam cannon - Mid range",
+            "range": "18\" - 42\"",
+            "type": "Heavy 1",
+            "s": "9",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "AT(1), Blind, Blast(4)"
+        },
+        {
+            "name": "Conversion beam cannon - Long range",
+            "range": "42\" - 72\"",
+            "type": "Heavy 1",
+            "s": "10",
+            "ap": "-5",
+            "d": "3",
+            "abilities": "AT(2), Blind, Blast(4)"
+        },
+        {
+            "name": "Graviton pulsar",
+            "range": "24\"",
+            "type": "Heavy 2",
+            "s": "5",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Blast(4), Grav, Graviton, Haywire"
         },
         {
             "name": "Lightning lock",
@@ -66,63 +93,32 @@
             "s": "5",
             "ap": "-1",
             "d": "1",
-            "abilities": "Auto Hit, Rad, Sunder(1)"
+            "abilities": "Auto Hit, Poison(2+), Rad, Sunder(1)"
         },
         {
-            "name": "Graviton pulsar",
-            "range": "24\"",
-            "type": "Heavy 2",
-            "s": "5",
-            "ap": "-3",
-            "d": "1",
-            "abilities": "Blast(4), Grav, Graviton, Haywire"
-        },
-        {
-            "name": "Conversion beam cannon - Short range",
-            "range": "0\" - 18\"",
-            "type": "Heavy 1",
-            "s": "7",
-            "ap": "0",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Conversion beam cannon - Mid range",
-            "range": "18\" - 42\"",
-            "type": "Heavy 1",
-            "s": "9",
+            "name": "Volkite Veuglaire",
+            "range": "30\"",
+            "type": "Heavy 5",
+            "s": "6",
             "ap": "-2",
-            "d": "2",
-            "abilities": "AT(1), Blind, Blast(4)"
-        },
-        {
-            "name": "Conversion beam cannon - Long range",
-            "range": "42\" - 72\"",
-            "type": "Heavy 1",
-            "s": "10",
-            "ap": "-5",
-            "d": "3",
-            "abilities": "AT(2), Blind, Blast(4)"
+            "d": "1",
+            "abilities": "Soul burn(6+)"
         }
     ],
     "option_groups": [
         {
-            "header": "May swap either Siege claw with in-built Rad-cleanser and/or Volkite Veuglaire for",
+            "header": "May replace either Siege claw with in-built Rad-cleanser",
             "constraint": {
                 "type": "every"
             },
             "choices": [
                 {
-                    "name": "Siege claw with in-built Rad-cleanser",
-                    "points": 0
-                },
-                {
                     "name": "Volkite Veuglaire",
-                    "points": 0
+                    "points": 48
                 },
                 {
                     "name": "Lightning lock",
-                    "points": 39
+                    "points": 42
                 },
                 {
                     "name": "Conversion beam cannon",
@@ -130,7 +126,7 @@
                 },
                 {
                     "name": "Graviton pulsar",
-                    "points": 55
+                    "points": 90
                 }
             ],
             "inline_pts": null,
@@ -164,5 +160,5 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 1,
-    "min_cost": 270
+    "min_cost": 222
 }

@@ -10,19 +10,28 @@
                 "T": "5",
                 "W": "2",
                 "I": "3",
-                "A": "3",
+                "A": "2",
                 "LD": "6",
                 "SV": "4+"
             },
             "name": "Scyllax",
             "min": 4,
             "max": 16,
-            "points": 61
+            "points": 52
         }
     ],
     "variant_models": [],
     "equipped_with": "Every model is equipped with: Bionics; Kraken boltgun; Rad furnace",
     "weapons": [
+        {
+            "name": "Kraken boltgun",
+            "range": "30\"",
+            "type": "Rapid Fire 1",
+            "s": "4",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "-"
+        },
         {
             "name": "Flamer",
             "range": "9\"",
@@ -118,15 +127,15 @@
                 },
                 {
                     "name": "Flamer",
-                    "points": 5
+                    "points": 0
                 },
                 {
                     "name": "Rotor cannon",
-                    "points": 5
+                    "points": 10
                 },
                 {
                     "name": "Volkite charger",
-                    "points": 5
+                    "points": 1
                 }
             ],
             "inline_pts": null,
@@ -137,7 +146,7 @@
             ]
         },
         {
-            "header": "For every 4 models, one Scyllax may swap their Kraken boltgun for",
+            "header": "For every 4 models, one Scyllax may swap their Kraken boltgun",
             "constraint": {
                 "type": "per_n",
                 "per_n": 4,
@@ -145,20 +154,20 @@
             },
             "choices": [
                 {
-                    "name": "Graviton gun",
-                    "points": 2
-                },
-                {
-                    "name": "Plasma gun",
-                    "points": 3
-                },
-                {
                     "name": "Irad-cleanser",
-                    "points": 3
+                    "points": 8
                 },
                 {
                     "name": "Meltagun",
-                    "points": 5
+                    "points": 8
+                },
+                {
+                    "name": "Plasma gun",
+                    "points": 13
+                },
+                {
+                    "name": "Graviton gun",
+                    "points": 27
                 }
             ],
             "inline_pts": null,
@@ -188,5 +197,5 @@
     "advisor": false,
     "slot": "Troops",
     "default_size": 4,
-    "min_cost": 244
+    "min_cost": 208
 }

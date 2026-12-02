@@ -1,0 +1,223 @@
+{
+    "name": "Ordo Reductor Artillery Battery",
+    "models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "-",
+                "BS": "3+",
+                "S": "6",
+                "FRONT": "12",
+                "SIDE": "10",
+                "REAR": "10",
+                "I": "3",
+                "A": "1",
+                "HP": "3"
+            },
+            "name": "Ordo Reductor Artillery Battery",
+            "min": 1,
+            "max": 3,
+            "points": 159
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "Every model is equipped with: Whirlwind launcher with Castellan and Vengeance missile ammuntion.",
+    "weapons": [
+        {
+            "name": "Demolisher cannon",
+            "range": "24\"",
+            "type": "Heavy 1",
+            "s": "10",
+            "ap": "-4",
+            "d": "3",
+            "abilities": "AT(4), Blast(6), Tank hunter"
+        },
+        {
+            "name": "Dual melta cannon",
+            "range": "24\"",
+            "type": "Heavy 2",
+            "s": "8",
+            "ap": "-5",
+            "d": "1",
+            "abilities": "AT(1), Melta"
+        },
+        {
+            "name": "Earthshaker cannon",
+            "range": "240\"",
+            "type": "Heavy 1",
+            "s": "9",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(3), Blast(6), Indirect"
+        },
+        {
+            "name": "Mars-Colossus siege cannon",
+            "range": "240\"",
+            "type": "Heavy 1",
+            "s": "6",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Blast(8), Indirect, Seeking, Suppression(3)"
+        },
+        {
+            "name": "Medusa siege cannon - HE shells",
+            "range": "36\"",
+            "type": "Heavy 1",
+            "s": "10",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(4), Blast(6)"
+        },
+        {
+            "name": "Medusa siege cannon - Bastion-breacher shells",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "10",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "AT(4), Blast(4), Tank hunter"
+        },
+        {
+            "name": "Medusa siege cannon - Phosphex canister shot",
+            "range": "36\"",
+            "type": "Heavy 1",
+            "s": "5",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "Blast(4), Poison(2+), Rad, Suppression(3)"
+        },
+        {
+            "name": "Quad lascannon",
+            "range": "48\"",
+            "type": "Heavy 4",
+            "s": "9",
+            "ap": "-4",
+            "d": "3",
+            "abilities": "AT(3)"
+        },
+        {
+            "name": "Whirlwind missile launcher - Castellan",
+            "range": "48\"",
+            "type": "Heavy 2",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Blast(4), Indirect, Seeking, Suppression(3)"
+        },
+        {
+            "name": "Whirlwind missile launcher - Vengeance",
+            "range": "48\"",
+            "type": "Heavy 2",
+            "s": "6",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Blast(4), Indirect, Suppression(3)"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "All models in the unit may swap their Whirlwind launcher with one weapon from this list",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Demolisher cannon",
+                    "points": 65
+                },
+                {
+                    "name": "Quad lascannon",
+                    "points": 80
+                },
+                {
+                    "name": "Dual melta cannon",
+                    "points": 55
+                },
+                {
+                    "name": "Medusa siege cannon with HE shells",
+                    "points": 115,
+                    "effect": {
+                        "grants_weapons": [
+                            "Medusa siege cannon"
+                        ]
+                    }
+                },
+                {
+                    "name": "Earthshaker cannon",
+                    "points": 177
+                },
+                {
+                    "name": "Mars-Colossus siege cannon",
+                    "points": 120
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Whirlwind launcher"
+            ]
+        },
+        {
+            "header": "A battery equipped with a Medusa siege cannon may be equipped with additional ammunition",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Bastion-breacher shells",
+                    "points": 10,
+                    "effect": {
+                        "grants_weapons": [
+                            "Medusa siege cannon - Bastion-breacher shells"
+                        ]
+                    }
+                },
+                {
+                    "name": "Phosphex canister shot",
+                    "points": 35,
+                    "effect": {
+                        "grants_weapons": [
+                            "Medusa siege cannon - Phosphex canister shot"
+                        ]
+                    }
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "All models in the unit may take Siege Plating for +5 points per model.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 5,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "per_model": true
+        }
+    ],
+    "abilities": [
+        "Squadron",
+        "Siege Plating: The vehicle's front armour value increases to 13.",
+        "Ordo Reductor: The unit may only be taken in an army with a Magos Reductor/Archmagos Reductor."
+    ],
+    "unit_type": "Vehicle",
+    "keywords": [],
+    "is_vehicle": true,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Heavy Support",
+    "default_size": 1,
+    "min_cost": 159
+}

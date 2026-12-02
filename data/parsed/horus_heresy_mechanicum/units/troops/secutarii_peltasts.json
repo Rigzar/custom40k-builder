@@ -17,7 +17,7 @@
             "name": "Peltast",
             "min": 4,
             "max": 19,
-            "points": 16
+            "points": 19
         },
         {
             "stats": {
@@ -35,23 +35,93 @@
             "name": "Peltast Alpha",
             "min": 1,
             "max": 1,
-            "points": 21
+            "points": 24
         }
     ],
     "variant_models": [],
-    "equipped_with": "Every model is equipped with: Galvanic caster.",
+    "equipped_with": "Every model is equipped with: Galvanic caster with Flechette and Ignis ammunition",
     "weapons": [
         {
-            "name": "Galvanic Caster",
+            "name": "Arc rifle",
             "range": "24\"",
-            "type": "Assault 1",
-            "s": "3",
+            "type": "Assault 2",
+            "s": "6",
             "ap": "-1",
             "d": "1",
             "abilities": "Haywire"
+        },
+        {
+            "name": "Galvanic Caster - Fletchette",
+            "range": "24\"",
+            "type": "Rapid Fire 1",
+            "s": "3",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Shred"
+        },
+        {
+            "name": "Galvanic Caster - Ignis",
+            "range": "18\"",
+            "type": "Assault 2",
+            "s": "2",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Blind, Sunder(1)"
+        },
+        {
+            "name": "Galvanic Caster - Hammershot",
+            "range": "30\"",
+            "type": "Assault 1",
+            "s": "4",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Deadly(6+)"
+        },
+        {
+            "name": "Radium carbine",
+            "range": "18\"",
+            "type": "Assault 3",
+            "s": "3",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Rad"
         }
     ],
     "option_groups": [
+        {
+            "header": "All Peltasts with a Galvanic caster may be equipped with Hammershot ammunition for +5pts each.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "Any Peltast may swap their Galvanic caster with",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Radium carbine",
+                    "points": -3
+                },
+                {
+                    "name": "Arc rifle",
+                    "points": 5
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Galvanic Caster - Fletchette",
+                "Galvanic Caster - Ignis",
+                "Galvanic Caster - Hammershot"
+            ]
+        },
         {
             "header": "One Peltast may be equipped with",
             "constraint": {
@@ -91,5 +161,5 @@
     "advisor": false,
     "slot": "Troops",
     "default_size": 5,
-    "min_cost": 85
+    "min_cost": 100
 }
