@@ -545,8 +545,8 @@
       "type": "Grenade 1",
       "s": "5",
       "ap": "-4",
-      "d": "1",
-      "abilities": "Blast(6), Poison(4+), Ammo(1)",
+      "d": "2",
+      "abilities": "Blast(4), Poison(2+), Rad, Suppression(3), Ammo(1)",
       "p_unit": null,
       "p_char": 20,
       "armour_compat": [
