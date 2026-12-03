@@ -80,7 +80,7 @@
             "is_unique_per_army": false
         },
         {
-            "header": "May replace its Baleflamer",
+            "header": "May replace its Greater Baleflamer",
             "constraint": {
                 "type": "one"
             },
@@ -94,7 +94,7 @@
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
-                "Baleflamer"
+                "Greater Baleflamer"
             ]
         }
     ],

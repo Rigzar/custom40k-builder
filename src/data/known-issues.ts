@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-orks-dakkarig-equipped-with-empty-01",
+    status: "known",
+    title: "Orks Big Mek Dakkarig: the sheet's \"equipped with\" line names no weapons",
+    description: "Orks 1.9 adds the Big Mek Dakkarig (a Walker, 250 points, one per Big Mek, no HQ slot). Its tab reads \"A Big Mek Dakkarig is equipped with:\" and then nothing, although the weapon table lists the Blitzkannon and the Multi-busta launcha. The app lists both; the sheet needs the line completed (Dominic).",
+  },
+  {
     id: "ki-de-reavers-bladevanes-profile-01",
     status: "known",
     title: "Dark Eldar Reavers: the Bladevanes profile is not on the datasheet",
@@ -15,9 +21,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-csm-heldrake-greater-baleflamer-replace-01",
-    status: "known",
+    status: "fixed",
     title: "Chaos Space Marines Heldrake: Hades autocannon does not replace the Greater Baleflamer",
-    description: "The unit update renamed the weapon to \"Greater Baleflamer\" (equipped_with and the weapon table), but the option group's header still reads \"May replace its Baleflamer\", so the replace no longer finds its weapon and both would show on the card. Needs the sheet's option header changed to \"Greater Baleflamer\" (Unwise), then a re-run of the unit update.",
+    description: "FIXED 2026-12-03: the sheet now says \"May replace its Greater Baleflamer\" and the data follows; the Hades autocannon replaces the weapon again. (Before: The unit update renamed the weapon to \"Greater Baleflamer\" (equipped_with and the weapon table), but the option group's header still reads \"May replace its Baleflamer\", so the replace no longer finds its weapon and both would show on the card. Needs the sheet's option header changed to \"Greater Baleflamer\" (Unwise), then a re-run of the unit update.)",
   },
   {
     id: "ki-allied-commissar-no-traits-crash-01",

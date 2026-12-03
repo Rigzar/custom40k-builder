@@ -86,7 +86,7 @@ export const CATEGORIES: FactionCategory[] = [
     factions: [
       { key: 'tau_empire',        name: 'Tau Empire',        available: true, status: 'complete', version: '1.11' },
       { key: 'necrons',           name: 'Necrons',           available: true, status: 'complete', version: '1.14' },
-      { key: 'orks',              name: 'Orks',              available: true, status: 'complete', version: '1.8' },
+      { key: 'orks',              name: 'Orks',              available: true, status: 'complete', version: '1.9' },
       { key: 'eldar',             name: 'Eldar',             available: true, status: 'complete', version: '1.14' },
       { key: 'dark_eldar',        name: 'Dark Eldar',        available: true, status: 'complete', version: '1.10' },
       { key: 'genestealer_cults', name: 'Genestealer Cults', available: true, status: 'complete', version: '1.7' },

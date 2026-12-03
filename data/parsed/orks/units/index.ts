@@ -11,6 +11,7 @@
 import type { Unit } from '../../../../src/types/data';
 
 import hq_big_mek from './hq/big_mek.json';
+import hq_big_mek_dakkarig from './hq/big_mek_dakkarig.json';
 import hq_boss from './hq/boss.json';
 import hq_dok from './hq/dok.json';
 import hq_head_honcho from './hq/head_honcho.json';
@@ -63,6 +64,7 @@ export const faction = "Orks";
 export const slot_to_units: Record<string, string[]> = {
   "HQ": [
     "Big Mek",
+    "Big Mek Dakkarig",
     "Boss",
     "Dok",
     "Head Honcho",
@@ -131,6 +133,7 @@ export const slot_to_units: Record<string, string[]> = {
 /** All units keyed by name. */
 export const units: Record<string, Unit> = {
   "Big Mek": hq_big_mek as Unit,
+  "Big Mek Dakkarig": hq_big_mek_dakkarig as Unit,
   "Boss": hq_boss as Unit,
   "Dok": hq_dok as Unit,
   "Head Honcho": hq_head_honcho as Unit,
