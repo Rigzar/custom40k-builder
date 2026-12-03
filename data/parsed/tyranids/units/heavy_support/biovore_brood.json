@@ -136,7 +136,7 @@
     "is_vehicle": false,
     "is_character": false,
     "is_psyker": false,
-    "has_armory_access": false,
+    "has_armory_access": true,
     "champion_has_armory": true,
     "has_veteran_abilities": false,
     "veteran_required": false,
@@ -146,5 +146,15 @@
     "slot": "Heavy Support",
     "default_size": 1,
     "min_cost": 41,
-    "is_monster": false
+    "is_monster": false,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "basic",
+                "advanced"
+            ],
+            "conditions": ""
+        }
+    ]
 }

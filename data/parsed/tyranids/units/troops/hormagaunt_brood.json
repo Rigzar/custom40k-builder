@@ -90,7 +90,7 @@
     "is_vehicle": false,
     "is_character": false,
     "is_psyker": false,
-    "has_armory_access": false,
+    "has_armory_access": true,
     "champion_has_armory": true,
     "has_veteran_abilities": false,
     "veteran_required": false,
@@ -100,5 +100,15 @@
     "slot": "Troops",
     "default_size": 10,
     "min_cost": 50,
-    "is_monster": false
+    "is_monster": false,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "basic",
+                "advanced"
+            ],
+            "conditions": ""
+        }
+    ]
 }

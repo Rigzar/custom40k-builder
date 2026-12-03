@@ -415,5 +415,23 @@
     "slot": "HQ",
     "default_size": 1,
     "min_cost": 256,
-    "is_monster": true
+    "is_monster": true,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "basic",
+                "advanced"
+            ],
+            "conditions": ""
+        },
+        {
+            "name": "Hive Fleet",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

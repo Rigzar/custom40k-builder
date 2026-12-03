@@ -109,23 +109,22 @@ def process_swap_option(header, option_data, unit):
 
 def add_armory_to_models(armory, models):
     for m in models:
-        add_armory_to_model(armory, m)
+        append_armory(armory, m)
 
-def add_armory_to_model(armory, model):
-    if not "armory" in model:
-        model.update({"armory": [armory]})
+def append_armory(armory, json):
+    if not "armory" in json:
+        json.update({"armory": [armory]})
     else:
-        model["armory"].append(armory)
+        json["armory"].append(armory)
 
 def add_armory_to_model_if_match(armory, check_name, model):
     if check_name == army_utils.sanitise_name(model["name"]) or (check_name in ALTERNATIVE_NAME_MAP and army_utils.sanitise_name(model["name"]) in ALTERNATIVE_NAME_MAP[check_name]):
-        add_armory_to_model(armory, model)
+        append_armory(armory, model)
         return True
     return False
 
 
 ARMORY_CATEGORIES = ["melee weapons", "ranged weapons", "gear", "vehicle equipment", "weapons"]
-
 def get_armory_category(raw):
     cleaned = re.sub(r"\band\b", ",", raw, flags=re.IGNORECASE)
     cleaned = re.sub(r"\bfrom\b", "", cleaned, flags=re.IGNORECASE)
@@ -141,6 +140,22 @@ def get_armory_category(raw):
 
     # Map categories
     return [c for c in list(map(lambda x: x.strip(), csv_cats)) if c in ARMORY_CATEGORIES]
+
+BIOMORPH_CATEGORIES = ["basic", "advanced", "special"]
+def get_biomorph_categories(raw):
+    cleaned = re.sub(r"\b(and|or)\b", ",", raw.lower(), flags=re.IGNORECASE)
+    csv_cats = cleaned.split(",")
+    # default access is basic and advanced
+    if len(csv_cats) == 0 or len(csv_cats[0]) == 0:
+        return ["basic", "advanced"]
+    
+    # Warn about missing categories
+    unknown_entries = [c for c in list(map(lambda x: x.strip(), csv_cats)) if c not in BIOMORPH_CATEGORIES]
+    if len(unknown_entries) > 0:
+        print(f"Unknown biomorph categories: {unknown_entries}")
+
+    # Map categories
+    return [c for c in list(map(lambda x: x.strip(), csv_cats)) if c in BIOMORPH_CATEGORIES]
 
 # When a different name is used, we need to map to the expected name
 # All names are army_utils.sanitise_name() return format
@@ -191,7 +206,8 @@ def process_armory_access(header, app_unit_json):
         # if no model or condition, it applies to the whole unit
         # all/each/every, applies to the whole unit
         if (len(model_or_condition) == 0 or re.search(r"\b(all|every|each)\b model", header, re.IGNORECASE)):
-            app_unit_json.update({"armory": [armory], "has_armory_access": True})
+            append_armory(armory, app_unit_json)
+            app_unit_json["has_armory_access"] = True
             return True
 
         # Some entries use split upgrade/promoted. This causes the model_or_condition to be <promotion>. The <name> ..., so we split on the last period
@@ -229,7 +245,33 @@ def process_armory_access(header, app_unit_json):
                 app_unit_json["champion_has_armory"] = True
         if found_model:
             return True
+
     
+    additional_armory = re.findall(r"^May additionally select items from the\b (.*) \bArmory", header, re.IGNORECASE)
+    print(f"select items? {additional_armory}")
+    if (additional_armory):
+        armory = {
+            "name": additional_armory[0].strip(),
+            "categories": ["weapons", "gear"],
+            "conditions": ""
+        }
+        append_armory(armory, app_unit_json)
+        app_unit_json["has_armory_access"] = True
+        return True
+    
+    biomorphs = re.findall(r"^May additionally select any number of\b (.*) \bBiomorphs \(see Armory\)", header, re.IGNORECASE)
+    print(f"biomorphs? {biomorphs}")
+    if (biomorphs):
+        armory = {
+            "name": "-",
+            "categories": get_biomorph_categories(biomorphs[0]),
+            "conditions": ""
+        }
+        append_armory(armory, app_unit_json)
+        app_unit_json["has_armory_access"] = True
+        return True
+
+    # no matches found
     return False
 
 def process_unit_promotion(header, app_unit_json, portion_to_check = None):
