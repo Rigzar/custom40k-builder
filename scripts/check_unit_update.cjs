@@ -26,7 +26,7 @@ const changed = git('-c', 'core.quotepath=false', 'status', '--porcelain', '--un
   .filter(x => /units\/.*\.json$/.test(x.file));
 
 const structure = u => JSON.stringify([u.default_size, (u.models || []).map(m => [m.name, m.min, m.max]), (u.variant_models || []).length]);
-const blocking = [], review = [], added = [], removed = [], details = [];
+const blocking = [], warnings = [], review = [], added = [], removed = [], details = [];
 
 /** What changed inside one unit, as short lines: stats and points per model, weapon profiles,
  *  abilities, the "equipped with" sentence, keywords, unit type. */
@@ -73,7 +73,9 @@ for (const { st, file } of changed) {
   const bad = (now.abilities || []).findIndex(a => typeof a !== 'string');
   if (bad >= 0) blocking.push(`${short}: abilities[${bad}] is ${JSON.stringify((now.abilities || [])[bad])}, not text (a table or power block was flattened)`);
   if (!Array.isArray(now.models) || !now.models.length) blocking.push(`${short}: no models`);
-  if (!now.default_size || !now.min_cost) blocking.push(`${short}: default_size ${now.default_size} / min_cost ${now.min_cost}`);
+  if (!now.min_cost) blocking.push(`${short}: min_cost ${now.min_cost}`);
+  // default_size 0 is a warning, not a block (Unwise, 2026-12-03): a unit whose model rows are all 0-N (Court of the Archon) sums to 0 and the app falls back to 1.
+  if (!now.default_size) warnings.push(`${short}: default_size ${now.default_size} (every model row has a minimum of 0; the app treats it as 1)`);
   let old = null;
   try { old = JSON.parse(git('show', `HEAD:${file}`)); } catch { /* new file */ }
   if (!old) { added.push(short); continue; }
@@ -97,6 +99,7 @@ const list = (title, a, n = 60) => {
   if (a.length > n) out.push(`- … and ${a.length - n} more`);
 };
 list('BLOCKING — fix before merging', blocking);
+list('Warnings (not blocking)', warnings);
 list('Squad size / cost changed — compare with the sheet', review);
 list('New files (the script normally refuses to add units)', added);
 list('Removed files', removed);
