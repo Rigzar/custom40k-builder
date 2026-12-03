@@ -64,7 +64,7 @@
     {
       "name": "Hot-shot lasgun",
       "term_compat": false,
-      "range": "24\"",
+      "range": "18\"",
       "type": "Rapid Fire 1",
       "s": "3",
       "ap": "-2",

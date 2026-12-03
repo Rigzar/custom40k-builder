@@ -1,0 +1,133 @@
+{
+    "name": "Big Mek Dakkarig",
+    "models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "3+",
+                "BS": "4+",
+                "S": "6",
+                "FRONT": "12",
+                "SIDE": "11",
+                "REAR": "10",
+                "I": "3",
+                "A": "1",
+                "HP": "3"
+            },
+            "name": "Big Mek Dakkarig",
+            "min": 1,
+            "max": 1,
+            "points": 250
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "A Big Mek Dakkarig is equipped with: Blitzkannon; Multi-busta launcha.",
+    "weapons": [
+        {
+            "name": "Blitzkannon",
+            "range": "24\"",
+            "type": "Rapid Fire 4",
+            "s": "6",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Deflagrate(5+), Piercing(5+)"
+        },
+        {
+            "name": "Multi-busta launcha",
+            "range": "24\"",
+            "type": "Assault 2",
+            "s": "8",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(2), Anti-air"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "Can get one Kustom job.",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Da Booma",
+                    "points": 25
+                },
+                {
+                    "name": "More Dakka",
+                    "points": 15,
+                    "effect": {
+                        "grants_abilities": [
+                            "More Dakka: Roll 1D6 when the unit is activated. On a 4+, the unit may fire an additional shot with a single weapon. Vehicle only."
+                        ]
+                    }
+                },
+                {
+                    "name": "Press the Button",
+                    "points": 10,
+                    "effect": {
+                        "grants_abilities": [
+                            "Press the Button: Roll a die at the start of the model's activation. Vehicle only.\n1-2: The model suffers a glancing hit.\n3-4: The model receives the special rule \"Deflagrate(5+)\" for all weapons until the end of the battle round.\n5-6: The model receives the special rule \"Piercing(5+)\" for all weapons until the end of the battle round."
+                        ]
+                    }
+                },
+                {
+                    "name": "Shokka Hull",
+                    "points": 5,
+                    "effect": {
+                        "grants_abilities": [
+                            "Shokka Hull: Attackers receive an automatic hit with S:4 AP:0 D:1 for each hit in the melee. Vehicle only."
+                        ]
+                    }
+                },
+                {
+                    "name": "Stompamatic Pistons",
+                    "points": 5,
+                    "effect": {
+                        "grants_abilities": [
+                            "Stompamatic Pistons: The vehicle receives +2\" Movement. Walker only."
+                        ],
+                        "stat_mod": [
+                            {
+                                "stat": "M",
+                                "delta": 2
+                            }
+                        ]
+                    }
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
+    "abilities": [
+        "Dakka Dakka Dakka, Ramshackle, Waaagh!, Ward(5+)",
+        "Chariot: The Big Mek starts the battle embarked in the Big Mek Dakkarig and cannot disembark until it is destroyed. No other models may embark it. The Big Mek does not receive a separate Order and activates together with the Big Mek Dakkarig, but may fight normally in melee and be targeted separately by enemy units. The Big Mek benefits from Charge bonuses as usual, while the Big Mek Dakkarig may perform Tank Shock as normal."
+    ],
+    "unit_type": "Walker",
+    "keywords": [],
+    "is_vehicle": true,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": true,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "HQ",
+    "default_size": 1,
+    "min_cost": 250,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
+}

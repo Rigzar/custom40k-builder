@@ -82,7 +82,7 @@
         "Psi strain: The models gains +1 to all tests for manifesting a psychic power.",
         "Reaperfex strain: The model gains the \"Frenzy(2\")\" ability."
     ],
-    "unit_type": "Character model, Infantry",
+    "unit_type": "Character model, Monstrous Infantry",
     "keywords": [],
     "is_vehicle": false,
     "is_character": true,

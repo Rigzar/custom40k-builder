@@ -926,6 +926,24 @@ export function computeCatacombBargeFreeSlots(
 }
 
 /**
+ * Orks 1.9: the Big Mek Dakkarig is listed under HQ and "Can not be selected without having a Big Mek in the army. Does not use up an HQ slot."
+ * Same shape as the Catacomb Command Barge: one Dakkarig per Big Mek is exempted (the Big Mek starts the battle inside it).
+ */
+export function computeBigMekDakkarigFreeSlots(
+  army: RosterEntry[],
+  data: FactionData,
+): { hq: number; notes: string[] } {
+  if (data.faction !== 'Orks') return { hq: 0, notes: [] };
+  const dakkarigs = army.filter(i => i.unitName === 'Big Mek Dakkarig' && !i.factionSource).length;
+  const meks = army.filter(i => i.unitName === 'Big Mek' && !i.factionSource).length;
+  if (dakkarigs === 0) return { hq: 0, notes: [] };
+  const credited = Math.min(dakkarigs, meks);
+  const notes = [`Big Mek Dakkarig: ${credited} of ${dakkarigs} exempted from the HQ slot (needs a Big Mek, one per Big Mek; have ${meks}).`];
+  if (dakkarigs > meks) notes.push(`Big Mek Dakkarig: ${dakkarigs - meks} without a Big Mek to carry still occupy${dakkarigs - meks === 1 ? 's' : ''} a normal HQ slot.`);
+  return { hq: credited, notes };
+}
+
+/**
  * T'au Ethereal Guard: same wrong-anchor bug — "1 unit of Ethereal Guard can be taken for each
  * Ethereal. Does not occupy an HQ slot", anchored to Ethereal count specifically, not any HQ.
  */
@@ -1377,10 +1395,11 @@ export function computeFreeSlotAdjustments(
   const ringleader      = computeRingleaderFreeSlots(army, data);
   const overseerAuxilia = alliedScope ? { troops: 0, notes: [] as string[] } : computeOverseerAuxiliaFreeSlots(army);
   const barge           = computeCatacombBargeFreeSlots(army, data);
+  const dakkarig        = computeBigMekDakkarigFreeSlots(army, data);
 
   return {
     hq: cd.hq + geminaeSuperia.hq + archetypeHq.hq + tyrantGuard.hq + subCommander.hq
-      + etherealGuard.hq + spiritseer.hq + royalCourt.hq + hqShared.hq + navy.hq + retinue.hq + ringleader.hq + barge.hq,
+      + etherealGuard.hq + spiritseer.hq + royalCourt.hq + hqShared.hq + navy.hq + retinue.hq + ringleader.hq + barge.hq + dakkarig.hq,
     elites: assassin.elites + warlock.elites + crusaders.elites + servitor.elites + gscElite.elites
       + einhyrChampion.elites + cultistFirebrand.elites + commissar.elites + krootEscort.elites
       + krootShaper.elites + plasmacyte.elites + cryptothralls.elites + hexmark.elites + navy.elites + possessedLord.elites,
@@ -1393,7 +1412,7 @@ export function computeFreeSlotAdjustments(
       ...einhyrChampion.notes, ...tyrantGuard.notes, ...cultistFirebrand.notes, ...commissar.notes,
       ...subCommander.notes, ...etherealGuard.notes, ...krootEscort.notes, ...krootShaper.notes,
       ...plasmacyte.notes, ...cryptothralls.notes, ...possessedLord.notes, ...hexmark.notes, ...spiritseer.notes,
-      ...royalCourt.notes, ...hqShared.notes, ...navy.notes, ...retinue.notes, ...ringleader.notes, ...overseerAuxilia.notes, ...barge.notes,
+      ...royalCourt.notes, ...hqShared.notes, ...navy.notes, ...retinue.notes, ...ringleader.notes, ...overseerAuxilia.notes, ...barge.notes, ...dakkarig.notes,
     ],
   };
 }
