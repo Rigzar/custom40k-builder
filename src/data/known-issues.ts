@@ -9,9 +9,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-de-reavers-bladevanes-profile-01",
-    status: "known",
+    status: "fixed",
     title: "Dark Eldar Reavers: the Bladevanes profile is not on the datasheet",
-    description: "The Reavers are \"equipped with: Bladevanes\" but their weapon table has no Bladevanes row; the profile only exists in the general Armory (S+1, AP-1, D1, every enemy model moved over takes one automatic hit), so it shows nowhere on the card, the print or the wiki (Dave and Ed, 2026-12-02). Needs the Bladevanes row added to the Reavers sheet (Unwise / Dominic); only unit in the game with this gap.",
+    description: "The Reavers are \"equipped with: Bladevanes\" but their weapon table has no Bladevanes row; the profile only exists in the general Armory (S+1, AP-1, D1, every enemy model moved over takes one automatic hit), so it shows nowhere on the card, the print or the wiki (Dave and Ed, 2026-12-02). FIXED 2026-12-03: Unwise added the Bladevanes row to the Reavers sheet and the weapon is on the unit now (guard: check_reavers_bladevanes). The sheet writes \"Melee\" in the Range cell where every other melee weapon has \"-\"; the app follows the sheet.",
   },
   {
     id: "ki-oct-dave-storm-shield-swap-veterans-traits-01",
