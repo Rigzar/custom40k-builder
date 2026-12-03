@@ -95,6 +95,8 @@ export interface ResolvedProfile {
   /** True when unit.has_veteran_abilities OR archetype.grantVetAbilities includes this unit. */
   effectiveHasVetAbilities: boolean;
   equippedWith: string;
+  /** `equippedWith` after a single-model unit's swaps (the Print View line): swapped-out items gone, new ones named. Undefined when nothing changed. */
+  equippedWithNow?: string;
   weapons: Weapon[];
   /** Archetype-driven cosmetic rename/ability-injection (e.g. Plaguehost's "Combi-flamer" →
    * "Combi-plague belcher" + Poison) applied AFTER computeWeaponsToShow's gating, never before —
@@ -1641,6 +1643,24 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
       return known.length > 0 && !known.some(n => _selChoiceNorm.has(_choiceNorm(n)));
     });
 
+  // "Can swap its Galatus shield and Galatus warblade": once the swap is bought, the shield's own ability line goes too (Dave, 2026-12-02).
+  // Single-model units only: in a squad some models may keep the item.
+  if ((unit.models ?? []).reduce((n, m) => n + (m.max ?? 0), 0) === 1) {
+    for (const [gi, g] of unit.option_groups.entries()) {
+      const sel = item.optionQty?.[gi];
+      if (!sel || !Object.entries(sel).some(([ci, q]) => ci !== '__inline' && !!q)) continue;
+      const gone = new Set(_headerSwapped(g.header));
+      // "Scatter shield and Suncannon" swaps the Scatter shield FOR itself plus a gun: what the chosen option still names stays.
+      g.choices.forEach((c, ci) => { if (sel[String(ci)]) for (const part of c.name.split(/\s+&\s+|\s+and\s+/i)) gone.delete(_eqNorm(part)); });
+      if (gone.size === 0) continue;
+      for (const a of unit.abilities ?? []) {
+        const c = a.indexOf(':'); if (c <= 0) continue;
+        const label = a.slice(0, c).trim();
+        if (gone.has(_eqNorm(label)) && !hiddenUpgradeAbilityLabels.includes(label)) hiddenUpgradeAbilityLabels.push(label);
+      }
+    }
+  }
+
   const _norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
   const _baseTypeNorm = _norm(unit.unit_type);
   const _baseAbilNorm = (unit.abilities ?? []).flatMap(a => a.split(/[,;]/)).map(p => _norm(p.split(':')[0]));
@@ -1688,6 +1708,19 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
       }
       applyEffect(choice?.effect);
       grantChoiceWeapons(choice?.effect);
+      // A bundle that names a piece of EQUIPMENT ("Sentinel blade & Storm shield", "Thunder hammer & Storm shield") whose rule the datasheet
+      // never writes: the blade shows as a weapon, the shield showed nowhere (Dave, 2026-12-02: Custodian Guard). Show the Armory's own line for it.
+      if (choice && /&/.test(choice.name)) {
+        const wn = new Set(unit.weapons.map(w => _choiceNorm(w.name.split(' - ')[0])));
+        const abN = new Set((unit.abilities ?? []).map(a => _choiceNorm(a.split(':')[0].split(/\r?\n/)[0])));
+        for (const part of choice.name.split(/\s+&\s+/)) {
+          const k = _choiceNorm(part);
+          if (!k || wn.has(k) || abN.has(k)) continue;
+          const eq = (data.armory_general?.equipment ?? []).find(e => _choiceNorm(e.name) === k && e.desc);
+          const line = eq ? `${eq.name}: ${eq.desc}` : '';
+          if (line && !choiceAbilities.includes(line)) choiceAbilities.push(line);
+        }
+      }
       // The datasheet states the upgrade's stat / save change only as text ("Grasping Pseudopods: The model gains +2 Attacks."): paid for, never shown
       // (found by buying every option and reading the profile). Read it like an Armory item's text, minus the stats the option declares itself.
       if (choice) {
@@ -1818,7 +1851,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
 
   // Free Veteran abilities the character assigns to himself ("Battle Tactics", "Veterans of the Long War", "Combat tactics"):
   // granted like a bought Veteran ability, so the card, the print and the battle view list them with their rule text.
-  const freeVetCap = freeVeteranCap(unit.abilities);
+  const freeVetCap = freeVeteranCap(unit.abilities, variantActive ? variant?.name : null);
   if (freeVetCap > 0 && item.freeVeterans?.length) {
     const vets = veteranAbilityItems(data.armory_general);
     for (const vn of item.freeVeterans.slice(0, freeVetCap)) {
@@ -1943,7 +1976,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     isTzeentchPsyker, isOptionalPsyker, psykerGroupIdx, effectivePsyker,
     isFavored: false,
     effectiveHasVetAbilities,
-    equippedWith, weapons, weaponsToShow: weapons, weaponGroups: [], attachedDrones: [], armoryGrantedWeapons, weaponTraitMap, championWeaponTraitMap, championBoostSelIds,
+    equippedWith, equippedWithNow: equippedWithAfterSwaps(unit, item), weapons, weaponsToShow: weapons, weaponGroups: [], attachedDrones: [], armoryGrantedWeapons, weaponTraitMap, championWeaponTraitMap, championBoostSelIds,
     injectedAbilities: choiceAbilities,
     hiddenUpgradeAbilityLabels,
     hiddenUpgradeAbilityLines: hiddenUpgradeLines(unit, item),
@@ -3515,6 +3548,50 @@ const FACTION_SLUG_TO_NAME: Record<string, string> = {
 };
 
 // ── Public API ────────────────────────────────────────────────────────────────
+
+const _eqNorm = (x: string) => x.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim().replace(/s$/, '');
+/** "Galatus warblade - Melee" -> base "galatus warblade"; "2 Infernus incinerators" -> count 2, base "infernus incinerator". */
+function _eqParse(entry: string): { count: number; base: string } {
+  const m = entry.trim().match(/^(\d+)\s*x?\s+(.*)$/i);
+  return { count: m ? parseInt(m[1], 10) : 1, base: _eqNorm((m ? m[2] : entry).split(' - ')[0]) };
+}
+/** The things an option group's header says it swaps out: "Can swap its Galatus shield and Galatus warblade" -> [galatus shield, galatus warblade]. */
+function _headerSwapped(header: string): string[] {
+  const m = header.match(/\b(?:swap|replace)\s+(?:(?:its|their|his|her|the|each|every|one|a|an)\s+)*(.+)$/i);
+  if (!m) return [];
+  return m[1].split(/\s*(?:,|\band\b|\bor\b)\s*/i).map(p => _eqNorm(p.replace(/\s+(?:for|with)\b.*$/i, ''))).filter(Boolean);
+}
+/**
+ * The "equipped with" line of a SINGLE-model unit after its swaps (Dave, 2026-12-02: a Contemptor upgraded with an Achillus dreadspear still
+ * printed "equipped with the Galatus shield"). Several-model units keep the datasheet line: who swapped what is not one sentence there.
+ */
+function equippedWithAfterSwaps(unit: Unit, item: RosterEntry): string | undefined {
+  const total = (unit.models ?? []).reduce((n, m) => n + (m.max ?? 0), 0);
+  if (total !== 1 || !unit.equipped_with) return undefined;
+  const m = unit.equipped_with.match(/^(.*?equipped with:\s*)(.*?)\.?$/i);
+  if (!m) return undefined;
+  let list = m[2].split(/;\s*/).map(x => x.trim()).filter(Boolean);
+  let changed = false;
+  unit.option_groups.forEach((g, gi) => {
+    const sel = item.optionQty?.[gi]; if (!sel) return;
+    const swapped = new Set<string>([...(g.replaces ?? []).map(r => _eqParse(r).base), ..._headerSwapped(g.header)]);
+    g.choices.forEach((c, ci) => {
+      const q = Number(sel[String(ci)] ?? 0); if (!q || swapped.size === 0) return;
+      const next: string[] = [];
+      const left = new Map<string, number>([...swapped].map(n => [n, q] as [string, number]));
+      for (const e of list) {
+        const p = _eqParse(e);
+        const rem = left.get(p.base) ?? 0;
+        if (rem <= 0) { next.push(e); continue; }
+        const take = Math.min(p.count, rem); left.set(p.base, rem - take); changed = true;
+        if (p.count - take > 0) next.push(p.count - take === 1 ? e.replace(/^\d+\s*x?\s+/i, '').replace(/s$/i, '') : e.replace(/^\d+/, String(p.count - take)));
+      }
+      for (const part of c.name.split(/\s+&\s+/)) next.push(q > 1 && !/^\d/.test(part.trim()) ? q + ' ' + part.trim() : part.trim());
+      list = next; changed = true;
+    });
+  });
+  return changed ? m[1] + list.join('; ') + '.' : undefined;
+}
 
 export function resolveUnitProfile(
   item: RosterEntry,

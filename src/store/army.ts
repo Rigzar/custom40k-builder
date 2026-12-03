@@ -436,7 +436,14 @@ export const useArmyStore = create<ArmyStore>()(
 
       setAlliedData: (d) => set((s) => {
         if (!s.data) return { alliedData: d };
-        return { alliedData: d, data: mergeAlliedIntoData(s.data, s.alliedFaction, d) };
+        const data = mergeAlliedIntoData(s.data, s.alliedFaction, d);
+        // A loaded list brings its allied Trait picks BEFORE the ally's data has been fetched, so importRoster costed the detachment's
+        // units with no data and they lost their Traits while the Configuration page still showed the picks (Sophtym, 2026-12-02:
+        // "reselecting either trait fixes the issue"). Cost them again now that the data is here.
+        if (d && s.alliedFaction && (s.alliedTraitPool?.length ?? 0) > 0) {
+          return { alliedData: d, data, army: applyArmyTraits(s.army, s.traitPool, data, s.archetype, s.legacy, s.alliedFaction, d, s.alliedTraitPool) };
+        }
+        return { alliedData: d, data };
       }),
 
       setAlliedFaction: (key) => set((s) => {

@@ -16,14 +16,24 @@ import type { Armory, ArmoryItem } from '../types/data';
 const WORD_TO_NUMBER: Record<string, number> = { a: 1, an: 1, one: 1, two: 2, three: 3 };
 
 /** How many free Veteran abilities the unit's own rules let it assign (0 when it has no such rule). */
-export function freeVeteranCap(abilities: string[] | undefined): number {
+export function freeVeteranCap(abilities: string[] | undefined, variantName?: string | null): number {
+  let cap = 0;
   for (const a of abilities ?? []) {
     const m = a.match(/\b(?:can|may) assign (a|an|one|two|three|\d+) free Veteran abilit(?:y|ies)\b/i);
     if (!m) continue;
     const w = m[1].toLowerCase();
-    return WORD_TO_NUMBER[w] ?? (parseInt(w, 10) || 0);
+    cap = WORD_TO_NUMBER[w] ?? (parseInt(w, 10) || 0);
+    break;
   }
-  return 0;
+  // A promoted model can add to it: "Chaos Lord: A Chaos Lord may use Veterans of the Long War a second time." gives the Chaos Lord
+  // variant a second one (Firagon, 2026-12-02). `variantName` is the ACTIVE variant model, so the Lieutenant keeps one.
+  if (cap > 0 && variantName) {
+    const v = variantName.trim().toLowerCase();
+    for (const a of abilities ?? []) {
+      if (a.split(':')[0].trim().toLowerCase() === v && /\bmay use [^.]*\bsecond time\b/i.test(a)) cap += 1;
+    }
+  }
+  return cap;
 }
 
 /** The faction's Veteran abilities: every Armory item of category 'veteran', in sheet order. */
