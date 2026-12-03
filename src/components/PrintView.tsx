@@ -633,7 +633,7 @@ function UnitPrintCard({ item, data, armoryData }: { item: RosterEntry; data: Fa
             )}
             {rp.equippedWith && (
               <span style={{ ...pillBase, background: 'rgba(255,255,255,.08)', border: '1px solid rgba(255,255,255,.13)', color: 'rgba(255,255,255,.75)' }}>
-                {eqText(rp.equippedWith)}
+                {eqText(rp.equippedWithNow ?? rp.equippedWith)}
               </span>
             )}
             {joinedName && (

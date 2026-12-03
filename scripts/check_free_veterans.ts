@@ -30,6 +30,20 @@ const check = (ok: boolean, msg: string) => { console.log((ok ? 'ok   ' : 'FAIL 
     check(picked.some(a => /furious charge/i.test(a)), `${name}: first pick reaches the profile (${picked.join(', ')})`);
     check(picked.length === cap, `${name}: capped at ${cap} (got ${picked.length})`);
   }
+  // Chaos Lord (promoted Chaos Lieutenant): "may use Veterans of the Long War a second time" = two free picks (Firagon, 2026-12-02)
+  {
+    const csm: Any = await FACTION_LOADERS.chaos_space_marines();
+    const lt = csm.units['Chaos Lieutenant'];
+    const gi = lt.option_groups.findIndex((g: Any) => g.variant_link === 'Chaos Lord');
+    check(gi >= 0, 'Chaos Lieutenant has the Chaos Lord promotion group');
+    check(freeVeteranCap(lt.abilities, null) === 1, 'Lieutenant: one free Veteran ability');
+    check(freeVeteranCap(lt.abilities, 'Chaos Lord') === 2, 'Chaos Lord: two free Veteran abilities');
+    const state: Any = { faction: csm.faction, army: [], traits: {}, traitPool: [], archetype: null, legacy: null, legacy2: null, hqMark: null, engagement: 'pitched', pointLimit: 2000, alliedFaction: null, alliedArchetype: null };
+    const mk = (promote: boolean): Any => ({ id: 'x', unitName: 'Chaos Lieutenant', slot: lt.slot, size: 1, optionQty: promote ? { [gi]: { __inline: 1 } } : {}, armory: [], traits: [], powers: [], prayers: [], pacts: [], mark: null, freeVeterans: ['Furious charge', 'Vanguard', 'Outflank'] });
+    const run = (it: Any) => (resolveUnitProfile(it, lt, { ...state, army: [it] }, csm).equipMods.grantedAbilities as string[]).filter(a => /furious charge|vanguard|outflank/i.test(a));
+    check(run(mk(false)).length === 1, 'Lieutenant: only one pick reaches the card (' + run(mk(false)).join(', ') + ')');
+    check(run(mk(true)).length === 2, 'Chaos Lord: two picks reach the card (' + run(mk(true)).join(', ') + ')');
+  }
   // a unit without the rule offers nothing and grants nothing
   const sm: Any = await FACTION_LOADERS.space_marines();
   const tac = sm.units['Tactical Squad'] ?? Object.values<Any>(sm.units)[0];

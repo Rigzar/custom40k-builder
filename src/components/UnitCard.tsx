@@ -839,7 +839,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
            Shield-Captain "Battle Tactics", Chaos Lieutenant, SM / GK Captain, Lieutenant, Centurion...). Free, and not counted
            against the veteran limit. The friendly unit gets the same ones: the note says so, the player applies them. ── */}
       {(() => {
-        const cap = freeVeteranCap(u.abilities);
+        const cap = freeVeteranCap(u.abilities, variantActive ? variant?.name : null);
         const options = cap > 0 ? veteranAbilityItems(data?.armory_general) : [];
         if (!cap || options.length === 0) return null;
         const selected = (item.freeVeterans ?? []).filter(n => options.some(o => o.name === n));

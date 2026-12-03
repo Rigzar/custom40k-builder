@@ -2,6 +2,18 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-de-reavers-bladevanes-profile-01",
+    status: "known",
+    title: "Dark Eldar Reavers: the Bladevanes profile is not on the datasheet",
+    description: "The Reavers are \"equipped with: Bladevanes\" but their weapon table has no Bladevanes row; the profile only exists in the general Armory (S+1, AP-1, D1, every enemy model moved over takes one automatic hit), so it shows nowhere on the card, the print or the wiki (Dave and Ed, 2026-12-02). Needs the Bladevanes row added to the Reavers sheet (Unwise / Dominic); only unit in the game with this gap.",
+  },
+  {
+    id: "ki-oct-dave-storm-shield-swap-veterans-traits-01",
+    status: "fixed",
+    title: "Storm shield not shown, swapped item still printed, Chaos Lord free Veteran, allied Traits lost on load",
+    description: "FIXED 2026-12-03 (Discord: Dave, Firagon, Sophtym). (1) Bundle choices naming Storm shield (5 units) printed nothing for the shield: the resolver now adds the Armory line when the datasheet has none. (2) Galatus Contemptor swapping its shield and warblade still printed both and kept the shield ability: single-model units now print the line after the swaps and hide the swapped item's ability. (3) The Chaos Lord variant gets a second free Veteran ability (freeVeteranCap reads the variant line). (4) setAlliedData recosts the army when the ally's data arrives after importRoster. Guards: check_swapped_item_gone, check_free_veterans, check_allied_traits_on_load.",
+  },
+  {
     id: "ki-csm-heldrake-greater-baleflamer-replace-01",
     status: "known",
     title: "Chaos Space Marines Heldrake: Hades autocannon does not replace the Greater Baleflamer",
