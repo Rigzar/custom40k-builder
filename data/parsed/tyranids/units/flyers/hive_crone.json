@@ -167,5 +167,15 @@
     "advisor": false,
     "slot": "Flyers",
     "default_size": 1,
-    "min_cost": 156
+    "min_cost": 156,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "basic",
+                "advanced"
+            ],
+            "conditions": ""
+        }
+    ]
 }
