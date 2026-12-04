@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = 'e';
+export const REVISION = '';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -36,6 +36,17 @@ export interface KnownIssue {
 // KNOWN_ISSUES lives in known-issues.ts — import from there.
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '1.94',
+    date: '2026-12-04',
+    title: "Armory weapons are tagged, a Mark's Armoury goes with the Mark, Warded stacks, Reavers' Bladevanes",
+    changes: [
+      "DARK ELDAR REAVERS: BLADEVANES ON THE CARD (Dave and Ed). The Reavers tab now has the Bladevanes weapon row (S+1, AP-1, D1, every enemy model moved over takes one automatic hit), so it shows on the unit card, the print and the wiki. The unit update check no longer blocks a pull request for a default_size of 0 (Court of the Archon); it lists it as a warning.",
+      "A MARK'S ARMOURY GOES WITH THE MARK (DemonGyro). A Chaos Lord that bought the Khorne Eviscerating blade and the Slaanesh Blastmaster and was then made Nurgle kept both, with no error. Changing or removing a Mark (also dropping the Black Crusade champion or the Ascended Daemon Prince upgrade) now asks first and takes the items bought from the Mark armouries it no longer covers; a list that already carries them shows an error naming each one.",
+      "WARDED STACKS WITH A WARD SAVE FROM ANOTHER SOURCE (Unwise). Warded improves an existing ward save by +1 (never past 4+) and is cumulative with itself, but each source was resolved on its own and the better flat save won: the Honor Guard's Bladeguard upgrade (Warded, 6+) with the Armory's Refractor field (5+) stayed at 5+. Warded from the datasheet, an option, equipment or a Mark is now pooled and applied once to the best save, so that unit reads 4+.",
+      "ARMORY WEAPONS ARE TAGGED (Sophtym). The rules treat a weapon bought from the Armory apart from the datasheet's (a model fires all its datasheet weapons OR one Armory weapon, and only one Armory weapon gives extra attacks), so those rows now carry a small \"Armory\" tag, with the rule in its tooltip, on the unit card, the print view and the battle view. A weapon the datasheet already lists is never tagged.",
+    ],
+  },
   {
     version: '1.93',
     date: '2026-11-29',
@@ -62,10 +73,6 @@ export const CHANGELOG: ChangelogEntry[] = [
       "ARMORY DATA FROM THE SHEETS (DemonGyro, PR #328). The unit update script was re-run with the armory entries verified for every codex except Tyranids: 345 unit files carry the Armory their sheet lists (vehicles take vehicle equipment), 54 vehicles gain Armory access, and the champion of 12 units (Havocs, Lootas, Hearthkyn Warriors, Pathfinders...) can take Armory items. Where a sheet dropped Character from a single model's unit type (Tyranid Prime, Skorpekh Lord, Plasmacyte, Crusaders, Engineseer, Commander, Thunderfire Cannon) the flag follows it; the Daemon Prince, Skorpekh Lord, Ancient Destructor Lord and the other units marked armory_as_character keep the Character price. The Heldrake's Greater Baleflamer rename still needs the sheet's option header changed to match.",
       "STORM SHIELD, SWAPPED WARGEAR, FREE VETERANS, ALLIED TRAITS ON LOAD (Discord, Dave, Firagon, Sophtym). A bundle that names a Storm shield (Custodian Guard, Shield-Captain, Space Marine Terminators) showed the blade and no shield; the Armory's own line (Deflect and Parry) now appears once the bundle is taken. A single-model unit whose swap removes an item (the Galatus Contemptor trading its Galatus shield and warblade) no longer prints that item in the Print View's \"equipped with\" line and no longer lists its ability. The Chaos Lord (a promoted Chaos Lieutenant) can pick two free Veteran abilities, as \"may use Veterans of the Long War a second time\" says. Loading a list with an allied detachment kept its Trait picks on the Configuration page but dropped them from the units and the cost; they are costed again as soon as the ally's data arrives.",
       "SHEETS OF 2026-12-03: ORKS 1.9 AND SMALL CHANGES. New Orks unit, the Big Mek Dakkarig (HQ list, Walker, 250 points, Blitzkannon and Multi-busta launcha, one Kustom job, vehicle equipment): one per Big Mek, and it does not use up an HQ slot (the Catacomb Command Barge rule); Kommandos already had AP -3. Tyranid Prime: 3 Attacks, 87 points, and the Alpha Warrior text says \"bonus\". The Hot-shot lasgun of the Imperial Guard, Inquisition, Imperial Navy and Knight Households Armory has a range of 18\" (it was 24\"). Genestealer Cults Patriarch is Monstrous Infantry. Heldrake: the Hades autocannon replaces the Greater Baleflamer again. Everything else that moved in those sheets was already in the app.",
-      "DARK ELDAR REAVERS: BLADEVANES ON THE CARD (Dave and Ed). The Reavers tab now has the Bladevanes weapon row (S+1, AP-1, D1, every enemy model moved over takes one automatic hit), so it shows on the unit card, the print and the wiki. The unit update check no longer blocks a pull request for a default_size of 0 (Court of the Archon); it lists it as a warning.",
-      "A MARK'S ARMOURY GOES WITH THE MARK (DemonGyro). A Chaos Lord that bought the Khorne Eviscerating blade and the Slaanesh Blastmaster and was then made Nurgle kept both, with no error. Changing or removing a Mark (also dropping the Black Crusade champion or the Ascended Daemon Prince upgrade) now asks first and takes the items bought from the Mark armouries it no longer covers; a list that already carries them shows an error naming each one.",
-      "WARDED STACKS WITH A WARD SAVE FROM ANOTHER SOURCE (Unwise). Warded improves an existing ward save by +1 (never past 4+) and is cumulative with itself, but each source was resolved on its own and the better flat save won: the Honor Guard's Bladeguard upgrade (Warded, 6+) with the Armory's Refractor field (5+) stayed at 5+. Warded from the datasheet, an option, equipment or a Mark is now pooled and applied once to the best save, so that unit reads 4+.",
-      "ARMORY WEAPONS ARE TAGGED (Sophtym). The rules treat a weapon bought from the Armory apart from the datasheet's (a model fires all its datasheet weapons OR one Armory weapon, and only one Armory weapon gives extra attacks), so those rows now carry a small \"Armory\" tag, with the rule in its tooltip, on the unit card, the print view and the battle view. A weapon the datasheet already lists is never tagged.",
     ],
   },
   {
