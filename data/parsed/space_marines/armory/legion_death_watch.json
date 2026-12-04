@@ -227,7 +227,7 @@
         "Terminator",
         "Gravis"
       ],
-      "desc": "All Bolt weapons of the model can receive one of the following benefits during each activation:\n- Poison(3+)\n- Sunder(2)\n- +6\" range and -1 AP\nCombi-weapons may use this ammunition with the \"Bolt\" part of their profile.",
+      "desc": "All of the model's Bolt weapons may receive one of the following benefits during each activation: • Poison(3+) • Sunder(2) • +6\" range and -1 AP Combi-weapons may use this ammunition with the \"Bolt\" part of their profile.",
       "p_unit": 4,
       "p_char": 4
     },

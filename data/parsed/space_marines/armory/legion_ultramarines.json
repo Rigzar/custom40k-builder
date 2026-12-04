@@ -126,7 +126,7 @@
         "Terminator",
         "Gravis"
       ],
-      "desc": "The model gains a 4+ ward save and the \"Aegis(4+)\" ability.",
+      "desc": "The model gains Ward(4+) and the \"Aegis(4+)\" ability.",
       "p_unit": null,
       "p_char": 35
     },

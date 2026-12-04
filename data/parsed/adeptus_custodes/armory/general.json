@@ -127,7 +127,7 @@
     {
       "name": "Praetorian plate",
       "term_compat": true,
-      "desc": "The model gains a 4+ ward save.",
+      "desc": "The model gains Ward(4+).",
       "p_unit": 15,
       "p_char": null
     },

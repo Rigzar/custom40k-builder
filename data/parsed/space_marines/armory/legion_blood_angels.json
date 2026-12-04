@@ -78,7 +78,7 @@
     {
       "name": "Black Rage",
       "term_compat": false,
-      "desc": "The model gains +1 Attack and the \"Blind Rage\" and \"Furious Charge\" abilities. It can only join units with the \"Blind Rage\" ability.",
+      "desc": "The model gains +1 Attack and the \"Blind Rage\" and \"Furious Charge\" abilities. It may only join units with the \"Blind Rage\" ability.",
       "p_unit": null,
       "p_char": 8
     },
@@ -141,14 +141,14 @@
     {
       "name": "Overcharged engine",
       "term_compat": false,
-      "desc": "Instead of shooting, a vehicle can move an additional 1d6\". At the end of the additional movement, the vehicle must make a difficult terrain test. The additional movement does not count towards the distance the vehicle has moved in relation to passenger orders.",
+      "desc": "Instead of shooting, a vehicle may move an additional 1d6\". At the end of the additional movement, the vehicle must make a difficult terrain test. The additional movement does not count towards the distance the vehicle has moved in relation to passenger orders.",
       "p_unit": null,
       "p_char": 5
     },
     {
       "name": "Overcharged engine",
       "category": "vehicle",
-      "desc": "Instead of shooting, a vehicle can move an additional 1d6\". At the end of the additional movement, the vehicle must make a difficult terrain test. The additional movement does not count towards the distance the vehicle has moved in relation to passenger orders.",
+      "desc": "Instead of shooting, a vehicle may move an additional 1d6\". At the end of the additional movement, the vehicle must make a difficult terrain test. The additional movement does not count towards the distance the vehicle has moved in relation to passenger orders.",
       "p_unit": 5,
       "p_char": null
     }

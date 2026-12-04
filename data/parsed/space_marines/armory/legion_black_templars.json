@@ -40,7 +40,7 @@
         "Terminator",
         "Gravis"
       ],
-      "desc": "The model can dispel 1 psychic power per battle round like a psyker.",
+      "desc": "The model may dispel 1 psychic power per battle round like a psyker.",
       "p_unit": 5,
       "p_char": 5
     },
