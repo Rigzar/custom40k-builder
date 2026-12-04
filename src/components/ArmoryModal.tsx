@@ -546,6 +546,8 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
       if (getItemPts(arm) === null) {
         // Name the real cause: the sheet prices most weapons in two columns (unit / character model) and leaves one empty.
         const unitPrice = parsePrice(arm.p_unit), charPrice = parsePrice(arm.p_char);
+        // A Biomorph with no Basic Bioform price is for Advanced Bioform units, not for "Character models" (Discord, tick 2026-12-04).
+        if (isAdvancedBiomorph(arm.desc) && unitPrice == null) return t('armReasonAdvBioform');
         if (!isChar && charPrice != null && unitPrice == null) return t('armReasonCharOnly');
         if (isChar && unitPrice != null && charPrice == null) return t('armReasonNotChar');
         return t('armReasonNoPrice');
@@ -634,7 +636,9 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
     // A null column (e.g. Tusked's p_unit) already means "not for this buyer" via the null-price
     // block in isAddBlocked, so this alone also covers the five items only Advanced Bioforms may
     // take at all — no separate requires_keywords needed for that axis.
-    if (isAdvancedBiomorph(arm.desc)) return (_effectiveKws ?? []).includes('Advanced Bioform') ? cp : up;
+    // _effectiveKws is LOWER CASE (effectiveKeywords), so the comparison must be too: with 'Advanced Bioform' it never matched and every buyer,
+    // Trygons included, paid the Basic column (Discord, tick 2026-12-04: Acid Blood +1 on a Trygon instead of +5; Tusked shut for everyone).
+    if (isAdvancedBiomorph(arm.desc)) return _effectiveKws.includes('advanced bioform') ? cp : up;
     if (isCD) return isGreaterDaemon ? cp : up;
     // Eldar: a lone character buyer (Autarch/Farseer/Spiritseer/Wraithseer) prices off the
     // column matching its own role — see resolveEldarCharPrice. A squad buyer (e.g. Warlocks)
