@@ -26,6 +26,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     description: "Found while auditing the refreshed sheets; the app keeps the working spelling in each case. (1) Space Marines: the Holy Orb (Black Templars) and the Stasis bomb (Death Watch) are written \"Ammunition(1)\"; the Core Rules ability is \"Ammo(x)\", so the app shows Ammo(1). (2) Custodes: the Shield-Captain's swap options are named \"Sentinel blade; Storm shield\" and \"Castellan axe\" but his weapon rows are the \"Relic sentinel blade\" and \"Relic castellan axe\", so the app uses the Relic names (a swap choice has to name the weapon it grants).",
   },
   {
+    id: "ki-ig-option-names-vs-weapon-rows-01",
+    status: "known",
+    title: "Imperial Guard 1.16: two swap options are named differently from the weapon rows they hand over",
+    description: "The Malcador's rump-weapon option is \"Demolisher cannon\" but its weapon table lists the \"Demolisher battle cannon\"; the Wyvern's option is \"Twin-linked heavy stubber\" but its weapon table lists the \"Twin heavy stubber\". A swap choice has to name the weapon it grants, so the app uses the weapon-table names (the points are the sheet's: 170 and 9). For Dominic or Unwise to make the two spellings agree on the sheet.",
+  },
+  {
     id: "ki-de-reavers-bladevanes-profile-01",
     status: "fixed",
     title: "Dark Eldar Reavers: the Bladevanes profile is not on the datasheet",
