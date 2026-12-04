@@ -563,7 +563,7 @@ export const FACTION_SIGNATURE_RULES: Record<string, RuleEntry> = {
   // Adeptus Custodes
   'shield host': {
     name: 'Shield Host',
-    description: 'The model can contest a mission objective while in the same table quarter and hold one while within 12" (instead of the normal 3"). It gains "Objective secured!". If it would gain two Battleshock tokens, it is set to one instead. If it would lose a melee combat, the result is changed to a draw. It may never receive the "Escape" order or the "Take Cover" Meta order. All its attacks gain "Precision(5+)".',
+    description: 'The model can contest a mission objective while in the same table quarter and hold one while within 12" (instead of the normal 3"). It gains "Objective secured!". It can never have more than one Battleshock token. If it would lose a melee combat, the result is changed to a draw. It may never receive the "Escape" order or the "Take Cover" Meta order. All its attacks gain "Precision(5+)".',
   },
 
   // Adeptus Mechanicus / Forces of the Machine God

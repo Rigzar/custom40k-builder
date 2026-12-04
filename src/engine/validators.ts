@@ -24,7 +24,7 @@ import { validateDarkEldar } from './codex_dark_eldar/validator';
 import { findArmoryItem, isOptionAvailable, resolveUnitProfile } from './resolver';
 import { enforcerWeaponBonus, enforcerCount, supportSystemCap, supportSystemsOwned } from '../lib/supportSystems';
 import { secondTraitGate, archetypeRequiredLegacy, unitRequiredLegacy, unitRequiredArchetype, archetypeOpensUnit, primarchOpened } from '../lib/legacyGatedChoices';
-import { parseInvSaveFromAbilities } from './equipMods';
+import { parseInvSaveFromAbilities, wardSaveIn } from './equipMods';
 import { ownWardAbilities } from '../lib/wardSave';
 import { parseEquipMods, isUniqueItem, weaponCopiesPerModel, enhancementsUniquePerArmy } from './equipMods';
 import { CSM_LEGACY_ITEM_RESTRICTIONS, csmLegacySlotBonus, legacySlotBonusOnly } from './codex_csm/legacies';
@@ -3338,8 +3338,8 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
         if (mods.invulnSave !== null && mods.invulnSave <= 4) {
           const culprit = item.armory.find(a => {
             const ai = findArmoryItem(data, a);
-            return ai?.desc && /(\d)\+\s+(?:ward|invulnerab(?:le|ility))/i.test(ai.desc ?? '') &&
-              parseInt((ai.desc.match(/(\d)\+\s+(?:ward|invulnerab(?:le|ility))/i)?.[1] ?? '9')) <= 4;
+            const v = wardSaveIn(ai?.desc);
+            return v !== null && v <= 4;
           });
           items.push({ type: 'error', text: T('valSkirmishInvSaveGain', { unit: item.unitName, culprit: culprit?.itemName ?? 'equipment' }) });
         }
@@ -3916,7 +3916,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
 
   // Iron Within, Iron Without: warn if unit already has a ward save from its datasheet
   if (data.faction === 'Chaos Space Marines' && state.traitPool.includes('Iron Within, Iron Without')) {
-    const INV_SAVE_PATTERNS = /(?:ward|invulnerab(?:le|ility)) save/i;
+    const INV_SAVE_PATTERNS = { test: (a: string) => wardSaveIn(a) !== null };
     for (const entry of state.army) {
       if (!entry.traits.some(t => t.name === 'Iron Within, Iron Without')) continue;
       const u = resolveUnit(entry, data);

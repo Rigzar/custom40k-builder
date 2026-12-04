@@ -875,7 +875,7 @@
     {
       "name": "Aquila Imperialis",
       "term_compat": true,
-      "desc": "Instead of rolling for it, the model and the attached unit can automatically pass a Leadership test once per game. Unique",
+      "desc": "Instead of rolling for it, the model and the attached unit may automatically pass a Leadership test once per game. Unique",
       "p_unit": 5,
       "p_char": 5,
       "gravis_compat": true,
@@ -887,7 +887,7 @@
     {
       "name": "Armorium cherub",
       "term_compat": true,
-      "desc": "Instead of using its own weapons, the model can use the Armorium cherub to let another model in the same unit or attached unit fire a weapon twice during one activation. Each unit can benefit from this effect only once per round. Ammo(1).",
+      "desc": "Instead of using its own weapons, the model may use the Armorium cherub to let another model in the same unit or attached unit fire a weapon twice during one activation. Each unit May benefit from this effect only once per round. Ammo(1).",
       "p_unit": 5,
       "p_char": 5,
       "gravis_compat": true,
@@ -953,7 +953,7 @@
       "armour_compat": [
         "Terminator"
       ],
-      "desc": "The unit gains a bonus of +1 to Leadership and Combat resolutions. As long as the banner bearer is alive, Mission objectives that are held by this unit can not be contested by enemy units. Additionally, all models in the unit gain +1 Attack. Unique. Only for Ancients.",
+      "desc": "The unit gains a bonus of +1 to Leadership and Combat resolutions. As long as the banner bearer is alive, Mission objectives that are held by this unit may not be contested by enemy units. Additionally, all models in the unit gain +1 Attack. Unique. Only for Ancients.",
       "p_unit": null,
       "p_char": 15,
       "requires_keywords": [
@@ -978,14 +978,14 @@
     {
       "name": "Gravis armor",
       "term_compat": false,
-      "desc": "The model gains +1 Toughness, a 6+ ward save and the special rules \"Massive(1)\" and \"Unyielding\". Not combinable with other armors.",
+      "desc": "The model gains +1 Toughness and the special rules \"Massive(1)\", \"Unyielding\" and \"Ward(6+)\". Not combinable with other armors.",
       "p_unit": 6,
       "p_char": 13
     },
     {
       "name": "Iron halo",
       "term_compat": true,
-      "desc": "The model gains a 4+ ward save.",
+      "desc": "The model gains Ward(4+).",
       "p_unit": null,
       "p_char": 30,
       "gravis_compat": true,
@@ -1083,7 +1083,7 @@
       "armour_compat": [
         "Terminator"
       ],
-      "desc": "The model knows one additional psychic power from one of their chosen psychic disciplines. If it already knows all powers from each discipline, it may instead learn one power from a new discipline it has access to. Can be taken multiple times.",
+      "desc": "The model knows one additional psychic power from one of their chosen psychic disciplines. If it already knows all powers from each discipline, it may instead learn one power from a new discipline it has access to. May be taken multiple times.",
       "p_unit": 5,
       "p_char": 5
     },
@@ -1102,7 +1102,7 @@
     {
       "name": "Refractor field",
       "term_compat": false,
-      "desc": "The model gains a 5+ ward save.",
+      "desc": "The model gains Ward(5+).",
       "p_unit": 9,
       "p_char": 19,
       "gravis_compat": true,
@@ -1113,7 +1113,7 @@
     {
       "name": "Relic blade",
       "term_compat": true,
-      "desc": "One melee weapon of the model gains +1 Damage. The point cost for this equipment is the same as for the weapon that it enhances. Can only be used on weapons with D:1. Only for Lieutenants.",
+      "desc": "One melee weapon of the model gains +1 Damage. The point cost for this equipment is the same as for the weapon that it enhances. May only be used on weapons with D:1. Only for Lieutenants.",
       "p_unit": null,
       "p_char": null,
       "gravis_compat": true,
@@ -1128,7 +1128,7 @@
     {
       "name": "Relic of the Chapter",
       "term_compat": true,
-      "desc": "One weapon of the model gains one of the following:\n- Additional +6\" Range (only for ranged weapons)\n- Additional +1 Strength\n- Additional -1 AP\n- Additional +1 AT\nEvery enhancement is unique per army. Can be taken multiple times.",
+      "desc": "One weapon of the model gains one of the following: - Additional +6\" Range (only for ranged weapons) - Additional +1 Strength - Additional -1 AP - Additional +1 AT Every enhancement is unique per army. May be taken multiple times.",
       "p_unit": null,
       "p_char": 10,
       "gravis_compat": true,
@@ -1143,7 +1143,7 @@
       "armour_compat": [
         "Terminator"
       ],
-      "desc": "At the end of its movement, the model can attempt to heal a creature within 3\". On a 4+, a model regains up to 1 lost Wound. Only for Apothecaries. Unique.",
+      "desc": "At the end of its movement, the model may attempt to heal a creature within 3\". On a 4+, a model regains up to 1 lost Wound. Only for Apothecaries. Unique.",
       "p_unit": null,
       "p_char": 5,
       "requires_keywords": [
@@ -1222,7 +1222,7 @@
     {
       "name": "Terminator armor",
       "term_compat": false,
-      "desc": "The model gains +1 Toughness, +1 Attack, 2+ armor save, 5+ ward save, and the abilities \"Massive(1)\", \"Deep Strike\" and \"Unyielding.\" Only for infantry. Not combinable with other armors.",
+      "desc": "The model gains +1 Toughness, +1 Attack, 2+ armor save and the abilities \"Massive(1)\", \"Deep Strike\", \"Unyielding\", \"Ward(5+)\". Only for infantry. Not combinable with other armors.",
       "p_unit": 23,
       "p_char": 46,
       "requires_keywords": [
@@ -1370,7 +1370,7 @@
     },
     {
       "name": "Improved targeting",
-      "desc": "The model does not have to declare its ranged weapons at all targets before firing, and can choose a new target for each weapon.",
+      "desc": "The model does not have to declare its ranged weapons at all targets before firing, and may choose a new target for each weapon.",
       "p_unit": 5,
       "p_char": null,
       "category": "vehicle"
@@ -1391,7 +1391,7 @@
     },
     {
       "name": "Smoke Launcher",
-      "desc": "The model can use its Smoke Launcher once per game:\n- During normal activation, instead of firing weapons.\n- If it has not yet carried out its order this round and is targeted by an enemy unit. The order is consumed by doing so.\nEnemy units can only deal glancing hits with ranged attacks until the next activation.",
+      "desc": "The model may use its Smoke Launcher once per game: - During normal activation, instead of firing weapons. - If it has not yet carried out its order this round and is targeted by an enemy unit. The order is consumed by doing so. Enemy units may only deal glancing hits with ranged attacks until the next activation.",
       "p_unit": 15,
       "p_char": null,
       "category": "vehicle"

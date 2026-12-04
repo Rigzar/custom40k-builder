@@ -62,8 +62,18 @@ const AURA_PHRASES = /\+\d+ \w+ for (?:these|those) (?:melee |ranged )?attacks|a
  */
 const TEMPORARY = /\b(?:until|when|whenever|during|once per|at the start|at the end|everytime|every time|each time|for the rest|may activate)\b/i;
 const POSITIONAL = /\b(?:if|as long as|may choose|can choose|may gain|instead|roll \d*d\d)\b/i;
+/**
+ * Does this text state a ward save, and which one? "a 4+ ward save", "a 4+ ward saving throw" (Orks, Fortress on Wheels) and the
+ * "Ward(4+)" ability spelling the sheets now use. Every place that asks "does this item/datasheet already give a ward save" goes
+ * through here, so a new spelling in the sheets cannot silently stop one of them from matching.
+ */
+export const WARD_SAVE_TEXT = /(\d)\+\s+(?:ward|invulnerab(?:le|ility))\s+sav(?:e|ing throw)|\bWard\((\d)\+\)/i;
+export function wardSaveIn(text: string | null | undefined): number | null {
+  const m = (text ?? '').match(WARD_SAVE_TEXT);
+  return m ? parseInt(m[1] ?? m[2]) : null;
+}
 /** The first bonus a sentence states: "+1 Strength", "+1" Movement", "a 4+ ward save", "Ward(4+)". */
-const BONUS = /\+\d|\d\+\s+(?:armou?r|ward|invulnerab\w+)\s+save|\bgains an? \d\+ save|\bWard\(\d\+\)/i;
+const BONUS = /\+\d|\d\+\s+(?:armou?r|ward|invulnerab\w+)\s+sav(?:e|ing throw)|\bgains an? \d\+ save|\bWard\(\d\+\)/i;
 
 /** Is the bonus of this sentence only conditional / temporary? */
 function isConditional(sentence: string): boolean {
@@ -134,8 +144,8 @@ function baseAbilitySet(baseAbilities: string[]): Set<string> {
 /** Lower save = better. Extract (armorSave, invulnSave) from a description for ranking armour. */
 function readSaves(desc: string): { sv: number; inv: number } {
   const a = desc.match(/(\d)\+\s+armou?r\s+save/i);
-  const i = desc.match(/(\d)\+\s+(?:ward|invulnerab(?:le|ility))\s+save/i) ?? desc.match(/\bWard\((\d)\+\)/i);
-  return { sv: a ? parseInt(a[1]) : 99, inv: i ? parseInt(i[1]) : 99 };
+  const i = desc.match(WARD_SAVE_TEXT);
+  return { sv: a ? parseInt(a[1]) : 99, inv: i ? parseInt(i[1] ?? i[2]) : 99 };
 }
 
 /** Parse a stat value string to a numeric comparison value (lower = better for saves/skills).
@@ -263,8 +273,8 @@ export function parseEquipMods(
     const armor = permanent.match(/(\d)\+\s+armou?r\s+save/i) ?? permanent.match(/\bgains an? (\d)\+ save\b(?!\s+against)/i);
     if (armor) { const v = parseInt(armor[1]); if (mods.armorSave === null || v < mods.armorSave) mods.armorSave = v; }
     // "Ward(X+)" is the new spelling in the sheets (2026-10); the sentence form still works for sheets not moved yet.
-    const invuln = permanent.match(/(\d)\+\s+(?:ward|invulnerab(?:le|ility))\s+save/i) ?? permanent.match(/\bWard\((\d)\+\)/i);
-    if (invuln) { const v = parseInt(invuln[1]); if (mods.invulnSave === null || v < mods.invulnSave) mods.invulnSave = v; }
+    const invuln = permanent.match(WARD_SAVE_TEXT);
+    if (invuln) { const v = parseInt(invuln[1] ?? invuln[2]); if (mods.invulnSave === null || v < mods.invulnSave) mods.invulnSave = v; }
     // "The model gains the "Daemon" ability": Core Rules Daemon = 5+ ward save, Greater Daemon = 4+. The Daemonic possession sheet used to spell
     // the save out ("Note: Ward(5+)"); CSM 1.13 dropped the note, so the ability name itself has to carry it.
     const daemonGrant = permanent.match(/\bgains? the\s+["“”]?(Greater Daemon|Daemon)["“”]?\s+ability/i);
@@ -850,7 +860,7 @@ export function parseInvSaveFromAbilities(abilities: string[], includeWarded = t
   let best: number | null = null;
   for (const ab of abilities) {
     // Direct patterns: "X+ ward save" / "X+ ward save"
-    const direct = ab.match(/(\d)\+\s+(?:ward|invulnerab(?:le|ility))\s+save/gi);
+    const direct = ab.match(/(\d)\+\s+(?:ward|invulnerab(?:le|ility))\s+sav(?:e|ing throw)/gi);
     if (direct) {
       for (const m of direct) {
         const v = parseInt(m);

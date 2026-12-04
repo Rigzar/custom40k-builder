@@ -481,7 +481,7 @@
         {
             "name": "Cybork bodyᴹ",
             "term_compat": false,
-            "desc": "The model receives a 5+ ward save.",
+            "desc": "The model receives Ward(5+).",
             "p_unit": 7,
             "p_char": 20
         },
@@ -502,7 +502,7 @@
         {
             "name": "Gold teeth armor",
             "term_compat": false,
-            "desc": "The model gains a 3+ armor save and a 5+ ward save. Unique",
+            "desc": "The model gains a 3+ armor save and Ward(5+). Unique",
             "p_unit": null,
             "p_char": 46
         },
@@ -712,7 +712,7 @@
         {
             "name": "Wildorkᴹ",
             "term_compat": false,
-            "desc": "The model receives the <Wildork> keyword and a 6+ ward save. Melee hit rolls against vehicles or monstrous creatures gain the \"Armorbane(1)\" and \"Decimate\" abilities.",
+            "desc": "The model receives the <Wildork> keyword and Ward(6+). Melee hit rolls against vehicles or monstrous creatures gain the \"Armorbane(1)\" and \"Decimate\" abilities.",
             "p_unit": null,
             "p_char": 10
         },
@@ -754,7 +754,7 @@
         {
             "name": "Fortress on Wheels",
             "term_compat": false,
-            "desc": "This model receives a 5+ ward save. Battlewagon and Battle Fortress only.",
+            "desc": "This model receives a 5+ ward saving throw. Battlewagon and Battle Fortress only.",
             "p_unit": 75,
             "p_char": null
         },

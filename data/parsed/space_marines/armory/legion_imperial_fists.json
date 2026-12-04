@@ -23,7 +23,7 @@
     {
       "name": "Auric Aquila",
       "term_compat": true,
-      "desc": "The model gains a 4+ ward save. Additionally, once per game, the model may gain a 3+ ward save until the start of its next activation. Unique.",
+      "desc": "The model gains Ward(4+). Additionally, once per game, the model may gain Ward(3+) until the start of its next activation. Unique.",
       "p_unit": null,
       "p_char": 45,
       "gravis_compat": true,
@@ -70,7 +70,7 @@
     {
       "name": "The Angel of Sacrifice",
       "term_compat": true,
-      "desc": "If the model loses its last Wound, it is only removed after the last possible activation of the owning player (for the current battle round) and can perform all valid actions until then. During this time, the model gains the \"Fearless\" ability. Unique. Only for Chaplains.",
+      "desc": "If the model loses its last Wound, it is only removed after the last possible activation of the owning player (for the current battle round) and may perform all valid actions until then. During this time, the model gains the \"Fearless\" ability. Unique. Only for Chaplains.",
       "p_unit": null,
       "p_char": 10,
       "gravis_compat": true,

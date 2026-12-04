@@ -13,7 +13,7 @@ import { withKnownPowers } from '../engine/knownPowers';
 import { applyUnitRenames, applyArmoryRenames, applyOptionGroupRemovals, migrateTyranidBiomorphsToArmory, isPreArmoryTyranidList } from '../engine/unitRenames';
 import { findArmoryItem } from '../engine/resolver';
 import { isPsykerOnlyTrait, traitExcludesUnit } from '../engine/traitEffects';
-import { parseInvSaveFromAbilities } from '../engine/equipMods';
+import { parseInvSaveFromAbilities, wardSaveIn } from '../engine/equipMods';
 import { effectiveSubfactions, traitRequiredSubfaction } from '../engine/codex_dark_eldar/subfaction';
 import { armoryItemsLostByDeselecting, repairOrphanedArmory, dropLegacyArmory, dropMarkArmory } from '../utils/armoryGuard';
 import { enforcerWeaponBonus } from '../lib/supportSystems';
@@ -66,7 +66,7 @@ function alreadyHasInvulnSave(unit: Unit, item: RosterEntry, data: FactionData):
   if (parseInvSaveFromAbilities(unit.abilities ?? []) !== null) return true;
   return (item.armory ?? []).some(sel => {
     const ai = findArmoryItem(data, sel);
-    return ai?.desc != null && /\d\+\s+(?:ward|invulnerab(?:le|ility))\s+save/i.test(ai.desc);
+    return wardSaveIn(ai?.desc) !== null;
   });
 }
 
