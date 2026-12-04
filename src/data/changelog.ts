@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = 'a';
+export const REVISION = 'b';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -51,6 +51,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       "TYRANID ADVANCED BIOMORPHS PRICED BY THE BUYER'S BIOFORM (Discord, tick). The Armory and the resolver looked for the keyword \"Advanced Bioform\" in a list that is all lower case, so it never matched: every unit, Trygons and Hive Tyrants included, paid the Basic Bioform column. Acid Blood on a Trygon cost +1 instead of +5 per model, Infrasonic Roar always gave Suppression(3) (Basic Bioforms should get Suppression(2)), Acid Blood gave Retribution(1) to everyone (Advanced Bioforms get Retribution(3)), and the five Biomorphs only Advanced Bioforms may take (Tusked, Implant Attack, Resonance Barb, Symbiote Rippers, Living Battering Ram) now say \"Only for Advanced Bioform units\" on a Basic Bioform unit instead of \"Only for Character models\". Lists you already saved keep their stored price until you re-add the Biomorph.",
       "UNITS THAT \"CAN'T BE A MANDATORY SELECTION\" NO LONGER FILL THE MINIMUM. The Eldar Avatar of Khaine and Yncarne (\"Can not be the mandatory HQ selection\"), the Corsair Voidreavers (\"can't be a mandatory Troop selection\") and the T'au Support Turrets (\"Can't be a mandatory unit selection\") took a slot but were also counted toward the HQ / Troops minimum, so a list with only an Avatar as HQ passed. The sentence on the datasheet is now the rule, for any unit that carries it; the Canoptek Scarabs keep their own check.",
       "ORK BATTLE FORTRESS LISTS ITS KUSTOM JOBS. It printed \"Can get one Kustom job\" with nothing to pick (the v1.06 fix covered the vehicles that existed then); it now offers the same seven as the Battlewagon, Fortress on Wheels included. The Kommandos datasheet no longer says it (Unwise removed the line, and the empty option is gone); the same line on 20 other infantry, bike and character units (Boyz, Big Mek...) has no legal job behind it: every Kustom job is restricted to vehicles or Meks by its own text, so that is a question for the sheet authors (Known Issues, DemonGyro).",
+      "ORKS KOMMANDOS NO LONGER PRINT AN EMPTY KUSTOM JOB LINE. Unwise removed \"Can get one Kustom job\" from the Kommandos sheet (DemonGyro had noticed there was no job to take), so the empty option group is gone from the unit. The same line is still on 20 other infantry, bike and character units until their sheets change (Known Issues).",
     ],
   },
   {

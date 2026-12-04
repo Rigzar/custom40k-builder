@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v194a_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v194b_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -82,6 +82,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Orks", rows: [
         ["Kill Rig", "The Kill Rig and the Battle Fortress list their Kustom jobs, like the Hunta Rig."],
+        ["Kommandos", "No longer print \"Can get one Kustom job\" with nothing to pick: the sheet dropped the line (DemonGyro)."],
       ] },
       { label: "Imperial Guard", rows: [
         ["Penal Legion Squad", "Its two per-model upgrades are named as the sheet names them: Close combat weapon and Las pistol (+1), Lasgun (+2)."],
@@ -116,6 +117,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Orks", rows: [
         ["Kill Rig", "Kill Rig und Battle Fortress listen ihre Kustom jobs, wie der Hunta Rig."],
+        ["Kommandos", "Zeigen nicht mehr \"Can get one Kustom job\" ohne etwas zum Wählen: das Datenblatt hat die Zeile gestrichen (DemonGyro)."],
       ] },
       { label: "Imperial Guard", rows: [
         ["Penal Legion Squad", "Die zwei Upgrades pro Modell heißen wie im Datenblatt: Close combat weapon and Las pistol (+1), Lasgun (+2)."],
@@ -150,6 +152,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Orks", rows: [
         ["Kill Rig", "El Kill Rig y el Battle Fortress listan sus Kustom jobs, como el Hunta Rig."],
+        ["Kommandos", "Ya no muestran \"Can get one Kustom job\" sin nada que elegir: la hoja quitó esa línea (DemonGyro)."],
       ] },
       { label: "Imperial Guard", rows: [
         ["Penal Legion Squad", "Sus dos mejoras por modelo se llaman como en la hoja: Close combat weapon and Las pistol (+1), Lasgun (+2)."],
@@ -184,6 +187,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Orks", rows: [
         ["Kill Rig", "Kill Rig и Battle Fortress показывают свои Kustom job, как Hunta Rig."],
+        ["Kommandos", "Больше не показывают \"Can get one Kustom job\", когда выбирать нечего: лист убрал эту строку (DemonGyro)."],
       ] },
       { label: "Imperial Guard", rows: [
         ["Penal Legion Squad", "Два улучшения на модель называются как в листе: Close combat weapon and Las pistol (+1), Lasgun (+2)."],
@@ -218,6 +222,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Orks", rows: [
         ["Kill Rig", "Kill Rig と Battle Fortress は Hunta Rig と同じく Kustom job の一覧を表示します。"],
+        ["Kommandos", "選べるものがないのに \"Can get one Kustom job\" と表示されることはなくなりました。シートがその行を削除しました (DemonGyro)。"],
       ] },
       { label: "Imperial Guard", rows: [
         ["Penal Legion Squad", "モデルごとの2つのアップグレードはシートどおりの名前になりました：Close combat weapon and Las pistol (+1)、Lasgun (+2)。"],
