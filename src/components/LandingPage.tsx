@@ -67,6 +67,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["A Mark's Armoury goes with the Mark", "Changing or removing a Mark asks first and removes what was bought from the Mark armouries the unit no longer carries (a Chaos Lord made Nurgle kept Khorne and Slaanesh gear). A saved list that still has such items shows an error (DemonGyro)."],
         ["Warded", "Warded now improves a ward save that comes from other gear: an Honor Guard with the Bladeguard upgrade and a Refractor field reads 4+, not 5+ (Unwise)."],
       ] },
+      { label: "Tyranids", rows: [
+        ["Armory access", "41 units whose sheet says \"may select any number of Basic and Advanced Biomorphs\" now have the Armory for the whole unit, not only a promoted champion (DemonGyro, #329)."],
+      ] },
       { label: "Dark Eldar", rows: [
         ["Reavers", "The Bladevanes weapon row is on the unit card, the print and the wiki (Dave, Ed)."],
       ] },
@@ -84,6 +87,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Fehler", rows: [
         ["Die Rüstkammer eines Mals geht mit dem Mal", "Beim Ändern oder Entfernen eines Mals wird zuerst gefragt, dann entfällt, was aus den Mal-Rüstkammern gekauft wurde, die die Einheit nicht mehr trägt (ein Chaos Lord, der zu Nurgle wurde, behielt Khorne- und Slaanesh-Ausrüstung). Eine gespeicherte Liste mit solchen Gegenständen zeigt einen Fehler (DemonGyro)."],
         ["Warded", "Warded verbessert jetzt einen Ward-Rettungswurf, der von anderer Ausrüstung kommt: Eine Honor Guard mit dem Bladeguard-Upgrade und einem Refractor field steht auf 4+, nicht 5+ (Unwise)."],
+      ] },
+      { label: "Tyranids", rows: [
+        ["Rüstkammerzugang", "41 Einheiten, deren Datenblatt „beliebig viele Basic und Advanced Biomorphs“ erlaubt, haben die Rüstkammer jetzt für die ganze Einheit, nicht nur für einen beförderten Anführer (DemonGyro, #329)."],
       ] },
       { label: "Dark Eldar", rows: [
         ["Reavers", "Die Waffenzeile der Bladevanes steht auf Einheitenkarte, Druck und Wiki (Dave, Ed)."],
@@ -103,6 +109,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["La armería de una Marca se va con la Marca", "Cambiar o quitar una Marca pregunta antes y quita lo comprado en las armerías de Marca que la unidad ya no lleva (un Chaos Lord pasado a Nurgle conservaba equipo de Khorne y Slaanesh). Una lista guardada que aún tenga esos objetos muestra un error (DemonGyro)."],
         ["Warded", "Warded ahora mejora una salvación de ward que viene de otro equipo: una Honor Guard con la mejora Bladeguard y un Refractor field queda en 4+, no en 5+ (Unwise)."],
       ] },
+      { label: "Tyranids", rows: [
+        ["Acceso a la armería", "41 unidades cuya hoja dice \"cualquier número de biomorfos Basic y Advanced\" tienen ahora la armería para toda la unidad, no solo para un campeón promovido (DemonGyro, #329)."],
+      ] },
       { label: "Dark Eldar", rows: [
         ["Reavers", "La fila del arma Bladevanes está en la ficha, la impresión y el wiki (Dave, Ed)."],
       ] },
@@ -121,6 +130,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Арсенал Метки уходит вместе с Меткой", "Смена или снятие Метки сначала спрашивает, затем убирает купленное в арсеналах Метки, которой у отряда больше нет (Chaos Lord, ставший Nurgle, сохранял снаряжение Khorne и Slaanesh). Сохранённый список с такими предметами показывает ошибку (DemonGyro)."],
         ["Warded", "Warded теперь улучшает ward, полученный от другого снаряжения: Honor Guard с улучшением Bladeguard и Refractor field имеет 4+, а не 5+ (Unwise)."],
       ] },
+      { label: "Tyranids", rows: [
+        ["Доступ к арсеналу", "41 отряд, в карточке которого сказано «любое число биоморфов Basic и Advanced», теперь имеет арсенал для всего отряда, а не только для повышенного лидера (DemonGyro, #329)."],
+      ] },
       { label: "Dark Eldar", rows: [
         ["Reavers", "Строка оружия Bladevanes есть в карточке отряда, в печати и в вики (Dave, Ed)."],
       ] },
@@ -138,6 +150,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "不具合", rows: [
         ["印の武器庫は印と共に消える", "印を変更または外すときは先に確認し、部隊がもう持たない印の武器庫で購入したものを外します（Nurgleにした Chaos Lord が Khorne と Slaanesh の装備を持ち続けていました）。そのようなアイテムが残る保存済みリストにはエラーが表示されます (DemonGyro)。"],
         ["Warded", "Wardedは他の装備によるウォードセーブも改善するようになりました：Bladeguard 強化と Refractor field を持つ Honor Guard は 5+ ではなく 4+ になります (Unwise)。"],
+      ] },
+      { label: "Tyranids", rows: [
+        ["武器庫の利用", "データシートに「Basic と Advanced のバイオモーフを任意の数」とある41ユニットは、昇格したチャンピオンだけでなく部隊全体が武器庫を使えます (DemonGyro, #329)。"],
       ] },
       { label: "Dark Eldar", rows: [
         ["Reavers", "Bladevanes の武器行がユニットカード、印刷、Wiki に載りました (Dave, Ed)。"],
