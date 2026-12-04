@@ -119,7 +119,7 @@
     "is_vehicle": false,
     "is_character": false,
     "is_psyker": false,
-    "has_armory_access": false,
+    "has_armory_access": true,
     "champion_has_armory": true,
     "has_veteran_abilities": false,
     "veteran_required": false,
@@ -129,5 +129,15 @@
     "slot": "Elites",
     "default_size": 1,
     "min_cost": 200,
-    "is_monster": true
+    "is_monster": true,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "basic",
+                "advanced"
+            ],
+            "conditions": ""
+        }
+    ]
 }
