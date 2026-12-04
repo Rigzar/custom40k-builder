@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v193e_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v194_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,366 +56,91 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: rules explain themselves, fixed Marks are keywords, option wording checked",
-    intro: "Hover or tap on a rule shows its text in many more places, a Mark a datasheet fixes counts as a keyword, and every option sentence was compared with the limit the app enforces. An allied Traitor Guard detachment reaches the Chaos armouries.",
+    title: "{v}: Armory weapons are tagged, a Mark's Armoury goes with the Mark, Warded stacks",
+    intro: "Weapons bought from the Armory carry a small tag, the gear bought from a Mark's Armoury is removed when the unit loses that Mark, and Warded now improves any other ward save.",
     install: "",
     sections: [
       { label: "General", rows: [
-        ["Rules explain themselves", "Hover or tap shows the Core Rules text for the keywords at the foot of a unit card, for rules written with a value (Ward(6+), Sunder(1), Blast(6)) and for unmistakable names (Deep Strike, Tank Hunter). An Armory item that says \"(see Warp Spiders)\" shows that datasheet's text too, in the builder and in the wiki (Celestine, TeCrisis)."],
-        ["Fixed Marks are keywords", "A unit whose Mark the datasheet fixes (Rubric Marines, Plague Marines, Skull Cannon...) lists the god among its keywords, and every rule that reads keywords sees it: Khorne Berzerkers can take the Heavy bolter \"only for models with the Mark of Khorne\" (DemonGyro)."],
-        ["Option wording", "Every ratio and every \"all models may swap\" sentence was compared with the limit the app enforces. The ones that disagreed are fixed and listed under their codex."],
-        ["Machine spirit", "Space Marines and Grey Knights: one weapon without any modifiers. Adeptus Custodes (Magos-class): two."],
-        ["Sheets", "Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.17, Grey Knights 1.5 Adeptus Custodes 1.9 and Orks 1.9 are in. Every other codex, the supplements, Core Rules 1.49, the Missions and Planetary Assault match the live sheets."],
-        ["Armory data from the sheets", "Every codex now has the Armory access its sheet gives each unit: vehicles can take vehicle equipment, and the champion of units such as Havocs, Lootas, Hearthkyn Warriors and Pathfinders can take Armory items. A few single models (Tyranid Prime, Skorpekh Lord, Plasmacyte, Crusaders, Engineseer) follow their sheet's unit type (DemonGyro)."],
+        ["Armory weapons are tagged", "A weapon bought from the Armory carries a small Armory tag on the unit card, the print view and the battle view. Hover for the rule: a model fires all its datasheet weapons or one Armory weapon, and only one Armory weapon gives extra attacks (Sophtym)."],
       ] },
       { label: "Bugs", rows: [
-        ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "One Dedicated Transport per selection of the army, so a Dreadnought or a Character gets its pod too (DemonGyro)."],
-        ["Skirmish limits", "Combined armour value 34 and Toughness 8 are the ceiling of the single unit allowed: an Ironclad Dreadnought (36) is no longer valid (Birdy)."],
-        ["Weapon pairs", "Options that buy two weapons (Valkyrie: two Heavy bolters; Stormraven: two Hurricane bolters) show 2x on the card, not 1x."],
-        ["Allied Traits on load", "A saved list with an Allied Detachment keeps the Traits of its units when you open it (Sophtym)."],
-        ["Storm shield", "Bundles such as \"Sentinel blade & Storm shield\" show the shield in the equipment list again (Dave)."],
-        ["Swapped wargear", "When a single model swaps a weapon, the printed \"equipped with\" line and the ability of the replaced item follow the swap (Dave)."],
+        ["A Mark's Armoury goes with the Mark", "Changing or removing a Mark asks first and removes what was bought from the Mark armouries the unit no longer carries (a Chaos Lord made Nurgle kept Khorne and Slaanesh gear). A saved list that still has such items shows an error (DemonGyro)."],
+        ["Warded", "Warded now improves a ward save that comes from other gear: an Honor Guard with the Bladeguard upgrade and a Refractor field reads 4+, not 5+ (Unwise)."],
       ] },
-      { label: "Chaos Space Marines", rows: [
-        ["Accursed Cultists", "The Torment is capped at one per five cultists, and the one the sheet includes stays with the unit."],
-        ["Mark of Tzeentch", "Only a character from the HQ slot or a Monstrous Creature becomes a psyker: a Cultist Firebrand or a Master of Execution no longer does. The Master of Execution is a Character model."],
-        ["Daemonic possession", "Reduces BS by 1 and WS by 1 (WS to a maximum of 4+); the Daemon ability gives the 5+ ward save."],
-        ["Chaos Lord", "A Chaos Lord, a promoted Chaos Lieutenant, gets its second free Veteran ability (Firagon)."],
-        ["Heldrake", "The Greater Baleflamer can be swapped again: the sheet header now names it."],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Mutalith Vortex Beast", "Its fixed Mark of Tzeentch makes it a psyker, as the Mark says (Sophtym, #323)."],
-        ["Mark of Tzeentch", "Same wording as Chaos Space Marines: only an HQ character or a Monstrous Creature becomes a psyker."],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Allied Commissar", "A Commissar or a Penal Legion Squad in an Allied Detachment no longer blanks the page when you open the allies tab (Truesight)."],
-        ["Allied Traitor Guard", "An Allied Detachment that is itself Traitor Guard reaches the Chaos Space Marines armouries (general and its Mark's) and the Chaos psychic disciplines, so its Tzeentch Psyker can take Tzeentch powers (Truesight)."],
-        ["Heavy Ordnance Carriage, Destroyer Tank Hunter", "Each carriage picks its own weapon; each Destroyer of a squadron of two may swap or take its weapon."],
-        ["Brood Brothers, Gue'vesa", "No Legacy can be selected, as the sheet says (#324)."],
-        ["Hot-shot lasgun", "Range 18\" in the Armory of the Imperial Guard, Inquisition, Imperial Navy and Knight Households, as the sheets say."],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Infiltrator Squad", "One Helix Adept per 5 models (two in a squad of 10), not one at any size."],
-      ] },
-      { label: "Adeptus Sororitas", rows: [
-        ["Sisters Novitiate", "Each of them may swap its Autogun, not just one model."],
-      ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Mark and Doctrina", "A Dark Mechanicum Magos or Tech-Priest with a Mark of Chaos can still take its Doctrina Imperative (DemonGyro)."],
-        ["Onager Dunecrawler, Archaeopter", "In a squadron of two, each vehicle may swap or take a weapon."],
-      ] },
-      { label: "Orks", rows: [
-        ["Deff Dreads", "\"Every model must pick two weapons\" is two per Deff Dread now, and the list reports one that has not picked them."],
-        ["Limits", "Looted Valkyrie: each vehicle of a squadron of two. The Runtherd of the Snotlings (per 3 models) and of the Gretchins (per 10): capped by the models of their unit. Head Honcho to Red Gobbo: one per army."],
-        ["Orks 1.9: Big Mek Dakkarig", "New HQ Walker with a Blitzkannon and a Multi-busta launcha. It needs a Big Mek in the army and does not use an HQ slot (one per Big Mek)."],
-      ] },
-      { label: "Tyranids", rows: [
-        ["Tyranid Prime", "3 Attacks and 87 points, as the sheet says."],
-      ] },
-      { label: "Genestealer Cults", rows: [
-        ["Patriarch", "Unit type Monstrous Infantry, as the sheet says."],
-      ] },
-      { label: "Eldar", rows: [
-        ["Platforms", "Guardian Defenders' Heavy weapon platform and Storm Guardians' Serpent scale platform: one per 5 models."],
-      ] },
-      { label: "T'au Empire", rows: [
-        ["Shas'el to Shas'o", "One per army, as the sheet says."],
-        ["Armory prices", "Priced by slot, as the sheet columns POINTS and POINTS HQ say: an Ethereal Guard (HQ, not a Character) pays the HQ price."],
-      ] },
-      { label: "Knight Households", rows: [
-        ["Lancebreakers, Siegebreakers", "Each team picks its own weapon."],
+      { label: "Dark Eldar", rows: [
+        ["Reavers", "The Bladevanes weapon row is on the unit card, the print and the wiki (Dave, Ed)."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Regeln erklären sich selbst, feste Marken sind Schlüsselwörter, Optionstexte geprüft",
-    intro: "Regeltexte erscheinen an viel mehr Stellen per Hover oder Tippen, eine im Datenblatt festgelegte Marke zählt als Schlüsselwort, und jeder Optionssatz wurde mit der Grenze verglichen, die die App durchsetzt. Ein verbündetes Traitor-Guard-Kontingent erreicht die Chaos-Rüstkammern.",
+    title: "{v}: Armory-Waffen markiert, Mal-Rüstkammer geht mit dem Mal, Warded addiert sich",
+    intro: "Waffen aus der Armory tragen ein kleines Kennzeichen, Ausrüstung aus der Rüstkammer eines Mals verschwindet, wenn die Einheit dieses Mal verliert, und Warded verbessert jetzt jeden anderen Ward-Rettungswurf.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
-        ["Regeln erklären sich selbst", "Hover oder Tippen zeigt den Core-Rules-Text für die Schlüsselwörter am Fuß der Einheitenkarte, für Regeln mit Wert (Ward(6+), Sunder(1), Blast(6)) und für eindeutige Namen (Deep Strike, Tank Hunter). Ein Rüstkammer-Gegenstand mit „(see Warp Spiders)“ zeigt auch den Text dieses Datenblatts, im Builder und im Wiki (Celestine, TeCrisis)."],
-        ["Feste Marken sind Schlüsselwörter", "Eine Einheit, deren Marke das Datenblatt festlegt (Rubric Marines, Plague Marines, Skull Cannon...), führt den Gott unter ihren Schlüsselwörtern, und jede Regel, die Schlüsselwörter liest, sieht ihn: Khorne Berzerkers können den Heavy bolter „nur für Modelle mit dem Mal des Khorne“ nehmen (DemonGyro)."],
-        ["Optionstexte", "Jedes Verhältnis und jeder Satz „alle Modelle dürfen tauschen“ wurde mit der Grenze verglichen, die die App durchsetzt. Was nicht übereinstimmte, ist korrigiert und steht unter dem jeweiligen Codex."],
-        ["Machine spirit", "Space Marines und Grey Knights: eine Waffe ohne Modifikatoren. Adeptus Custodes (Magos-Klasse): zwei."],
-        ["Datenblätter", "Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.17, Grey Knights 1.5 Adeptus Custodes 1.9 und Orks 1.9 sind eingearbeitet. Alle anderen Codices, die Supplements, Core Rules 1.49, die Missions und Planetary Assault stimmen mit den Online-Datenblättern überein."],
-        ["Rüstkammerdaten aus den Datenblättern", "Jeder Codex hat jetzt den Rüstkammerzugang, den sein Datenblatt jeder Einheit gibt: Fahrzeuge können Fahrzeugausrüstung nehmen, und der Anführer von Einheiten wie Havocs, Lootas, Hearthkyn Warriors und Pathfinders kann Rüstkammergegenstände nehmen. Einige Einzelmodelle (Tyranid Prime, Skorpekh Lord, Plasmacyte, Crusaders, Engineseer) folgen dem Einheitentyp ihres Datenblatts (DemonGyro)."],
+        ["Armory-Waffen sind markiert", "Eine Waffe aus der Armory trägt auf Einheitenkarte, Druckansicht und Kampfansicht ein kleines Armory-Kennzeichen. Hover zeigt die Regel: Ein Modell schießt mit allen Waffen seines Datenblatts oder mit einer Armory-Waffe, und nur eine Armory-Waffe gibt Extra Attacks (Sophtym)."],
       ] },
       { label: "Fehler", rows: [
-        ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "Ein Dedicated Transport pro Auswahl der Armee, damit auch ein Dreadnought oder ein Charakter seine Kapsel bekommt (DemonGyro)."],
-        ["Skirmish-Grenzen", "Kombinierter Panzerungswert 34 und Widerstand 8 sind die Obergrenze der einen erlaubten Einheit: ein Ironclad Dreadnought (36) ist nicht mehr gültig (Birdy)."],
-        ["Waffenpaare", "Optionen, die zwei Waffen kaufen (Valkyrie: zwei Heavy bolter; Stormraven: zwei Hurricane bolter), zeigen auf der Karte 2x statt 1x."],
-        ["Verbündete Eigenschaften beim Laden", "Eine gespeicherte Liste mit verbündetem Kontingent behält beim Öffnen die Eigenschaften ihrer Einheiten (Sophtym)."],
-        ["Sturmschild", "Bündel wie \"Sentinel blade & Storm shield\" zeigen das Schild wieder in der Ausrüstungsliste (Dave)."],
-        ["Getauschte Ausrüstung", "Tauscht ein Einzelmodell eine Waffe, folgen die gedruckte \"equipped with\"-Zeile und die Fähigkeit des ersetzten Gegenstands dem Tausch (Dave)."],
+        ["Die Rüstkammer eines Mals geht mit dem Mal", "Beim Ändern oder Entfernen eines Mals wird zuerst gefragt, dann entfällt, was aus den Mal-Rüstkammern gekauft wurde, die die Einheit nicht mehr trägt (ein Chaos Lord, der zu Nurgle wurde, behielt Khorne- und Slaanesh-Ausrüstung). Eine gespeicherte Liste mit solchen Gegenständen zeigt einen Fehler (DemonGyro)."],
+        ["Warded", "Warded verbessert jetzt einen Ward-Rettungswurf, der von anderer Ausrüstung kommt: Eine Honor Guard mit dem Bladeguard-Upgrade und einem Refractor field steht auf 4+, nicht 5+ (Unwise)."],
       ] },
-      { label: "Chaos Space Marines", rows: [
-        ["Accursed Cultists", "Der Torment ist auf einen pro fünf Kultisten begrenzt, und der vom Datenblatt enthaltene bleibt bei der Einheit."],
-        ["Mal des Tzeentch", "Nur ein Charakter aus dem HQ-Slot oder ein Monstrous Creature wird zum Psioniker: ein Cultist Firebrand oder ein Master of Execution nicht mehr. Der Master of Execution ist ein Charaktermodell."],
-        ["Daemonic possession", "Senkt BS um 1 und WS um 1 (WS höchstens auf 4+); die Fähigkeit „Daemon“ gibt den 5+ Ward Save."],
-        ["Chaos Lord", "Ein Chaos Lord, ein beförderter Chaos Lieutenant, erhält seine zweite kostenlose Veteranenfähigkeit (Firagon)."],
-        ["Heldrake", "Der Greater Baleflamer lässt sich wieder tauschen: Die Kopfzeile im Datenblatt nennt ihn jetzt."],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Mutalith Vortex Beast", "Seine feste Marke des Tzeentch macht ihn zum Psioniker, wie es die Marke sagt (Sophtym, #323)."],
-        ["Mal des Tzeentch", "Gleicher Wortlaut wie bei den Chaos Space Marines: nur ein HQ-Charakter oder ein Monstrous Creature wird zum Psioniker."],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Verbündeter Kommissar", "Ein Kommissar oder eine Penal Legion Squad in einem verbündeten Kontingent lässt die Seite beim Öffnen des Verbündeten-Tabs nicht mehr leer werden (Truesight)."],
-        ["Verbündete Traitor Guard", "Ein verbündetes Kontingent, das selbst Traitor Guard ist, erreicht die Chaos-Space-Marines-Rüstkammern (allgemein und die seiner Marke) und die Chaos-Psi-Disziplinen; sein Tzeentch-Psioniker kann also Tzeentch-Kräfte nehmen (Truesight)."],
-        ["Heavy Ordnance Carriage, Destroyer Tank Hunter", "Jede Lafette wählt ihre eigene Waffe; jeder Destroyer einer Staffel aus zwei darf seine Waffe tauschen oder nehmen."],
-        ["Brood Brothers, Gue'vesa", "Es kann keine Legacy gewählt werden, wie das Datenblatt sagt (#324)."],
-        ["Hot-shot lasgun", "Reichweite 18\" in der Rüstkammer von Imperial Guard, Inquisition, Imperial Navy und Knight Households, wie die Datenblätter es sagen."],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Infiltrator Squad", "Ein Helix Adept pro 5 Modelle (zwei in einer Einheit von 10), nicht einer bei jeder Größe."],
-      ] },
-      { label: "Adeptus Sororitas", rows: [
-        ["Sisters Novitiate", "Jede von ihnen darf ihre Autogun tauschen, nicht nur ein Modell."],
-      ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Marke und Doctrina", "Ein Magos oder Tech-Priest der Dark Mechanicum mit einer Marke des Chaos kann weiterhin seine Doctrina Imperative nehmen (DemonGyro)."],
-        ["Onager Dunecrawler, Archaeopter", "In einer Staffel aus zwei darf jedes Fahrzeug eine Waffe tauschen oder nehmen."],
-      ] },
-      { label: "Orks", rows: [
-        ["Deff Dreads", "„Jedes Modell muss zwei Waffen wählen“ gilt jetzt pro Deff Dread, und die Liste meldet einen, der sie nicht gewählt hat."],
-        ["Grenzen", "Looted Valkyrie: jedes Fahrzeug einer Staffel aus zwei. Der Runtherd der Snotlings (pro 3 Modelle) und der Gretchins (pro 10): begrenzt durch die Modelle ihrer Einheit. Head Honcho zu Red Gobbo: einer pro Armee."],
-        ["Orks 1.9: Big Mek Dakkarig", "Neuer HQ-Läufer mit Blitzkannon und Multi-busta launcha. Er braucht einen Big Mek in der Armee und belegt keinen HQ-Platz (einer pro Big Mek)."],
-      ] },
-      { label: "Tyranids", rows: [
-        ["Tyranid Prime", "3 Attacken und 87 Punkte, wie im Datenblatt."],
-      ] },
-      { label: "Genestealer Cults", rows: [
-        ["Patriarch", "Einheitentyp Monstrous Infantry, wie im Datenblatt."],
-      ] },
-      { label: "Eldar", rows: [
-        ["Plattformen", "Heavy weapon platform der Guardian Defenders und Serpent scale platform der Storm Guardians: eine pro 5 Modelle."],
-      ] },
-      { label: "T'au Empire", rows: [
-        ["Shas'el zu Shas'o", "Einer pro Armee, wie im Datenblatt."],
-        ["Rüstkammer-Preise", "Preis nach Slot, wie die Spalten POINTS und POINTS HQ im Datenblatt: eine Ethereal Guard (HQ, kein Charakter) zahlt den HQ-Preis."],
-      ] },
-      { label: "Knight Households", rows: [
-        ["Lancebreakers, Siegebreakers", "Jedes Team wählt seine eigene Waffe."],
+      { label: "Dark Eldar", rows: [
+        ["Reavers", "Die Waffenzeile der Bladevanes steht auf Einheitenkarte, Druck und Wiki (Dave, Ed)."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: las reglas se explican solas, las Marcas fijas son palabras clave, redacción de opciones revisada",
-    intro: "El texto de una regla aparece al pasar el ratón o tocar en muchos más sitios, una Marca que fija la hoja cuenta como palabra clave y cada frase de opciones se comparó con el límite que aplica la app. Un destacamento aliado de Traitor Guard llega a las armerías del Caos.",
+    title: "{v}: armas de armería marcadas, la armería de una Marca se va con la Marca, Warded se acumula",
+    intro: "Las armas compradas en la armería llevan una etiqueta pequeña, el equipo comprado en la armería de una Marca se quita cuando la unidad pierde esa Marca, y Warded ahora mejora cualquier otra salvación de ward.",
     install: "",
     sections: [
       { label: "General", rows: [
-        ["Las reglas se explican solas", "Al pasar el ratón o tocar sale el texto de las Core Rules para las palabras clave al pie de la ficha, para las reglas escritas con valor (Ward(6+), Sunder(1), Blast(6)) y para nombres inconfundibles (Deep Strike, Tank Hunter). Un objeto de la Armería que dice \"(see Warp Spiders)\" muestra también el texto de esa ficha, en el constructor y en la wiki (Celestine, TeCrisis)."],
-        ["Las Marcas fijas son palabras clave", "Una unidad cuya Marca fija la ficha (Rubric Marines, Plague Marines, Skull Cannon...) lleva al dios entre sus palabras clave, y toda regla que lee palabras clave lo ve: los Khorne Berzerkers pueden llevar el Heavy bolter \"solo para modelos con la Marca de Khorne\" (DemonGyro)."],
-        ["Redacción de opciones", "Cada proporción y cada frase \"todos los modelos pueden cambiar\" se comparó con el límite que aplica la app. Las que no coincidían están corregidas y salen bajo su códice."],
-        ["Machine spirit", "Space Marines y Grey Knights: un arma sin modificadores. Adeptus Custodes (clase Magos): dos."],
-        ["Hojas", "Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.17, Grey Knights 1.5 Adeptus Custodes 1.9 y Orks 1.9 están incorporadas. Los demás códices, los suplementos, Core Rules 1.49, las Missions y Planetary Assault coinciden con las hojas en vivo."],
-        ["Datos de armería de las hojas", "Cada códice tiene ahora el acceso a la armería que su hoja da a cada unidad: los vehículos pueden tomar equipo de vehículo, y el campeón de unidades como Havocs, Lootas, Hearthkyn Warriors y Pathfinders puede tomar objetos de la armería. Algunos modelos únicos (Tyranid Prime, Skorpekh Lord, Plasmacyte, Crusaders, Engineseer) siguen el tipo de unidad de su hoja (DemonGyro)."],
+        ["Las armas de armería están marcadas", "Un arma comprada en la armería lleva una etiqueta Armería en la ficha, la impresión y la vista de batalla. Pasa el ratón para ver la regla: un modelo dispara con todas las armas de su hoja o con una arma de armería, y solo una arma de armería da ataques extra (Sophtym)."],
       ] },
       { label: "Errores", rows: [
-        ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "Un Dedicated Transport por selección del ejército, así que un Dreadnought o un Personaje también tiene su vaina (DemonGyro)."],
-        ["Límites de Skirmish", "El valor de blindaje combinado 34 y la Resistencia 8 son el techo de la única unidad permitida: un Ironclad Dreadnought (36) ya no es válido (Birdy)."],
-        ["Pares de armas", "Las opciones que compran dos armas (Valkyrie: dos Heavy bolters; Stormraven: dos Hurricane bolters) muestran 2x en la ficha, no 1x."],
-        ["Rasgos de aliados al cargar", "Una lista guardada con destacamento aliado conserva los rasgos de sus unidades al abrirla (Sophtym)."],
-        ["Escudo de tormenta", "Los paquetes como \"Sentinel blade & Storm shield\" vuelven a mostrar el escudo en la lista de equipo (Dave)."],
-        ["Equipo cambiado", "Cuando un modelo único cambia un arma, la línea impresa \"equipped with\" y la habilidad del objeto sustituido siguen el cambio (Dave)."],
+        ["La armería de una Marca se va con la Marca", "Cambiar o quitar una Marca pregunta antes y quita lo comprado en las armerías de Marca que la unidad ya no lleva (un Chaos Lord pasado a Nurgle conservaba equipo de Khorne y Slaanesh). Una lista guardada que aún tenga esos objetos muestra un error (DemonGyro)."],
+        ["Warded", "Warded ahora mejora una salvación de ward que viene de otro equipo: una Honor Guard con la mejora Bladeguard y un Refractor field queda en 4+, no en 5+ (Unwise)."],
       ] },
-      { label: "Chaos Space Marines", rows: [
-        ["Accursed Cultists", "El Torment se limita a uno por cada cinco cultistas, y el que incluye la hoja se queda con la unidad."],
-        ["Marca de Tzeentch", "Solo un personaje de la ranura HQ o una Criatura Monstruosa se vuelve psíquico: un Cultist Firebrand o un Master of Execution ya no. El Master of Execution es un modelo Personaje."],
-        ["Daemonic possession", "Reduce BS en 1 y WS en 1 (WS hasta un máximo de 4+); la habilidad Daemon da la salvación de ward 5+."],
-        ["Chaos Lord", "Un Chaos Lord, un Chaos Lieutenant ascendido, recibe su segunda habilidad de veterano gratis (Firagon)."],
-        ["Heldrake", "El Greater Baleflamer se puede cambiar otra vez: la cabecera de la hoja ya lo nombra."],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Mutalith Vortex Beast", "Su Marca de Tzeentch fija lo hace psíquico, como dice la Marca (Sophtym, #323)."],
-        ["Marca de Tzeentch", "Misma redacción que en Chaos Space Marines: solo un personaje de HQ o una Criatura Monstruosa se vuelve psíquico."],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Comisario aliado", "Un Comisario o una Penal Legion Squad en un Destacamento Aliado ya no deja la página en blanco al abrir la pestaña de aliados (Truesight)."],
-        ["Traitor Guard aliada", "Un Destacamento Aliado que es él mismo Traitor Guard llega a las armerías de Chaos Space Marines (la general y la de su Marca) y a las disciplinas psíquicas del Caos, así que su psíquico de Tzeentch puede elegir poderes de Tzeentch (Truesight)."],
-        ["Heavy Ordnance Carriage, Destroyer Tank Hunter", "Cada cureña elige su propia arma; cada Destroyer de un escuadrón de dos puede cambiar o llevar su arma."],
-        ["Brood Brothers, Gue'vesa", "No se puede elegir Legacy, como dice la hoja (#324)."],
-        ["Hot-shot lasgun", "Alcance 18\" en la armería de Imperial Guard, Inquisition, Imperial Navy y Knight Households, como dicen las hojas."],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Infiltrator Squad", "Un Helix Adept por cada 5 modelos (dos en una unidad de 10), no uno con cualquier tamaño."],
-      ] },
-      { label: "Adeptus Sororitas", rows: [
-        ["Sisters Novitiate", "Cada una puede cambiar su Autogun, no solo un modelo."],
-      ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Marca y Doctrina", "Un Magos o Tech-Priest de la Dark Mechanicum con una Marca del Caos puede seguir llevando su Doctrina Imperative (DemonGyro)."],
-        ["Onager Dunecrawler, Archaeopter", "En un escuadrón de dos, cada vehículo puede cambiar o llevar un arma."],
-      ] },
-      { label: "Orks", rows: [
-        ["Deff Dreads", "\"Cada modelo debe elegir dos armas\" es ahora por Deff Dread, y la lista avisa de uno que no las ha elegido."],
-        ["Límites", "Looted Valkyrie: cada vehículo de un escuadrón de dos. El Runtherd de los Snotlings (por 3 modelos) y de los Gretchins (por 10): limitado por los modelos de su unidad. Head Honcho a Red Gobbo: uno por ejército."],
-        ["Orks 1.9: Big Mek Dakkarig", "Nuevo Walker de HQ con Blitzkannon y Multi-busta launcha. Necesita un Big Mek en el ejército y no ocupa ranura de HQ (uno por Big Mek)."],
-      ] },
-      { label: "Tyranids", rows: [
-        ["Tyranid Prime", "3 ataques y 87 puntos, como dice la hoja."],
-      ] },
-      { label: "Genestealer Cults", rows: [
-        ["Patriarch", "Tipo de unidad Monstrous Infantry, como dice la hoja."],
-      ] },
-      { label: "Eldar", rows: [
-        ["Plataformas", "Heavy weapon platform de los Guardian Defenders y Serpent scale platform de los Storm Guardians: una por 5 modelos."],
-      ] },
-      { label: "T'au Empire", rows: [
-        ["Shas'el a Shas'o", "Uno por ejército, como dice la hoja."],
-        ["Precios de la armería", "Se cobra por slot, como dicen las columnas POINTS y POINTS HQ de la hoja: una Ethereal Guard (HQ, no Personaje) paga el precio HQ."],
-      ] },
-      { label: "Knight Households", rows: [
-        ["Lancebreakers, Siegebreakers", "Cada equipo elige su propia arma."],
+      { label: "Dark Eldar", rows: [
+        ["Reavers", "La fila del arma Bladevanes está en la ficha, la impresión y el wiki (Dave, Ed)."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: правила объясняют себя, фиксированные Метки — ключевые слова, формулировки опций проверены",
-    intro: "Текст правила теперь показывается при наведении или касании в гораздо большем числе мест, Метка, заданная в карточке, считается ключевым словом, а каждая фраза про опции сверена с ограничением, которое применяет приложение. Союзный отряд Traitor Guard получает доступ к арсеналам Хаоса.",
+    title: "{v}: оружие из арсенала помечено, арсенал Метки уходит вместе с Меткой, Warded суммируется",
+    intro: "Оружие, купленное в арсенале, получает небольшую метку, снаряжение из арсенала Метки снимается, когда отряд теряет эту Метку, а Warded теперь улучшает любое другое защитное спасение (ward).",
     install: "",
     sections: [
       { label: "Общее", rows: [
-        ["Правила объясняют себя", "При наведении или касании показывается текст Core Rules для ключевых слов внизу карточки, для правил со значением (Ward(6+), Sunder(1), Blast(6)) и для однозначных названий (Deep Strike, Tank Hunter). Предмет арсенала со словами «(see Warp Spiders)» показывает и текст той карточки — в конструкторе и в вики (Celestine, TeCrisis)."],
-        ["Фиксированные Метки — ключевые слова", "Отряд, у которого карточка фиксирует Метку (Rubric Marines, Plague Marines, Skull Cannon...), содержит бога среди ключевых слов, и каждое правило, читающее ключевые слова, его видит: Khorne Berzerkers могут взять Heavy bolter «только для моделей с Меткой Кхорна» (DemonGyro)."],
-        ["Формулировки опций", "Каждая пропорция и каждая фраза «все модели могут заменить» сверена с ограничением, которое применяет приложение. Расхождения исправлены и указаны под своим кодексом."],
-        ["Machine spirit", "Space Marines и Grey Knights: одно оружие без модификаторов. Adeptus Custodes (класс Magos): два."],
-        ["Таблицы", "Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.17, Grey Knights 1.5 Adeptus Custodes 1.9 и Orks 1.9 внесены. Остальные кодексы, дополнения, Core Rules 1.49, Missions и Planetary Assault совпадают с актуальными таблицами."],
-        ["Данные арсенала из таблиц", "Теперь у каждого кодекса есть доступ к арсеналу, который таблица даёт каждому отряду: техника может брать оборудование техники, а чемпион таких отрядов, как Havocs, Lootas, Hearthkyn Warriors и Pathfinders, может брать предметы арсенала. Несколько одиночных моделей (Tyranid Prime, Skorpekh Lord, Plasmacyte, Crusaders, Engineseer) следуют типу отряда из своей таблицы (DemonGyro)."],
+        ["Оружие из арсенала помечено", "Оружие, купленное в арсенале, получает метку «Арсенал» в карточке отряда, в печатной версии и в боевом виде. Наведите курсор, чтобы увидеть правило: модель стреляет всем оружием из своей карточки или одним оружием из арсенала, и только одно оружие из арсенала даёт дополнительные атаки (Sophtym)."],
       ] },
       { label: "Ошибки", rows: [
-        ["Drop Pod Assault, Tyrannocyte Assault, Dreadclaw Assault", "Один Dedicated Transport на каждый выбор армии, поэтому Dreadnought или Персонаж тоже получает свою капсулу (DemonGyro)."],
-        ["Ограничения Skirmish", "Суммарное значение брони 34 и Стойкость 8 — потолок для единственного разрешённого отряда: Ironclad Dreadnought (36) больше не проходит (Birdy)."],
-        ["Пары оружия", "Опции, дающие два оружия (Valkyrie: два Heavy bolter; Stormraven: два Hurricane bolter), показывают на карточке 2x, а не 1x."],
-        ["Черты союзников при загрузке", "Сохранённый список с союзным отрядом сохраняет черты своих отрядов при открытии (Sophtym)."],
-        ["Штормовой щит", "Наборы вроде \"Sentinel blade & Storm shield\" снова показывают щит в списке снаряжения (Dave)."],
-        ["Заменённое снаряжение", "Когда одиночная модель меняет оружие, печатная строка \"equipped with\" и способность заменённого предмета следуют за заменой (Dave)."],
+        ["Арсенал Метки уходит вместе с Меткой", "Смена или снятие Метки сначала спрашивает, затем убирает купленное в арсеналах Метки, которой у отряда больше нет (Chaos Lord, ставший Nurgle, сохранял снаряжение Khorne и Slaanesh). Сохранённый список с такими предметами показывает ошибку (DemonGyro)."],
+        ["Warded", "Warded теперь улучшает ward, полученный от другого снаряжения: Honor Guard с улучшением Bladeguard и Refractor field имеет 4+, а не 5+ (Unwise)."],
       ] },
-      { label: "Chaos Space Marines", rows: [
-        ["Accursed Cultists", "Torment ограничен одним на пять культистов, а тот, что входит по таблице, остаётся с отрядом."],
-        ["Метка Тзинча", "Пси-способным становится только персонаж из слота HQ или Monstrous Creature: Cultist Firebrand и Master of Execution — больше нет. Master of Execution — модель-персонаж."],
-        ["Daemonic possession", "Снижает BS на 1 и WS на 1 (WS максимум до 4+); способность Daemon даёт Ward-спасбросок 5+."],
-        ["Chaos Lord", "Chaos Lord, повышенный Chaos Lieutenant, получает вторую бесплатную способность ветерана (Firagon)."],
-        ["Heldrake", "Greater Baleflamer снова можно заменить: заголовок в таблице теперь называет его."],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Mutalith Vortex Beast", "Его фиксированная Метка Тзинча делает его пси-способным, как сказано в Метке (Sophtym, #323)."],
-        ["Метка Тзинча", "Та же формулировка, что у Chaos Space Marines: пси-способным становится только персонаж HQ или Monstrous Creature."],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Союзный комиссар", "Комиссар или Penal Legion Squad в союзном отряде больше не оставляет пустую страницу при открытии вкладки союзников (Truesight)."],
-        ["Союзный Traitor Guard", "Союзный отряд, который сам Traitor Guard, получает арсеналы Chaos Space Marines (общий и своей Метки) и пси-дисциплины Хаоса, поэтому его псайкер Тзинча может брать силы Тзинча (Truesight)."],
-        ["Heavy Ordnance Carriage, Destroyer Tank Hunter", "Каждая установка выбирает своё оружие; каждый Destroyer в паре может заменить или взять оружие."],
-        ["Brood Brothers, Gue'vesa", "Legacy выбрать нельзя, как сказано в таблице (#324)."],
-        ["Hot-shot lasgun", "Дальность 18\" в арсенале Imperial Guard, Inquisition, Imperial Navy и Knight Households, как в таблицах."],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Infiltrator Squad", "Один Helix Adept на каждые 5 моделей (два в отряде из 10), а не один при любом размере."],
-      ] },
-      { label: "Adeptus Sororitas", rows: [
-        ["Sisters Novitiate", "Каждая из них может заменить свой Autogun, а не только одна модель."],
-      ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Метка и Doctrina", "Magos или Tech-Priest Dark Mechanicum с Меткой Хаоса по-прежнему может взять Doctrina Imperative (DemonGyro)."],
-        ["Onager Dunecrawler, Archaeopter", "В паре каждая машина может заменить или взять оружие."],
-      ] },
-      { label: "Orks", rows: [
-        ["Deff Dreads", "«Каждая модель должна выбрать два оружия» теперь считается на каждого Deff Dread, а список сообщает о том, кто их не выбрал."],
-        ["Ограничения", "Looted Valkyrie: каждая машина в паре. Runtherd у Snotlings (на 3 модели) и у Gretchins (на 10): ограничен числом моделей отряда. Head Honcho в Red Gobbo: один на армию."],
-        ["Orks 1.9: Big Mek Dakkarig", "Новый шагоход HQ с Blitzkannon и Multi-busta launcha. Ему нужен Big Mek в армии, и он не занимает слот HQ (один на каждого Big Mek)."],
-      ] },
-      { label: "Tyranids", rows: [
-        ["Tyranid Prime", "3 атаки и 87 очков, как в таблице."],
-      ] },
-      { label: "Genestealer Cults", rows: [
-        ["Patriarch", "Тип отряда Monstrous Infantry, как в таблице."],
-      ] },
-      { label: "Eldar", rows: [
-        ["Платформы", "Heavy weapon platform у Guardian Defenders и Serpent scale platform у Storm Guardians: одна на 5 моделей."],
-      ] },
-      { label: "T'au Empire", rows: [
-        ["Shas'el в Shas'o", "Один на армию, как сказано в таблице."],
-        ["Цены арсенала", "Цена по слоту, как в столбцах POINTS и POINTS HQ таблицы: Ethereal Guard (HQ, не персонаж) платит цену HQ."],
-      ] },
-      { label: "Knight Households", rows: [
-        ["Lancebreakers, Siegebreakers", "Каждая команда выбирает своё оружие."],
+      { label: "Dark Eldar", rows: [
+        ["Reavers", "Строка оружия Bladevanes есть в карточке отряда, в печати и в вики (Dave, Ed)."],
       ] },
     ],
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: ルールが自分で説明、固定マークはキーワード、オプション文言を確認",
-    intro: "ルールの文章をホバーやタップで見られる場所が大きく増え、データシートが固定するマークはキーワードとして扱われ、すべてのオプション文がアプリの上限と照合されました。同盟のTraitor Guardはカオスのアーモリーを使えます。",
+    title: "{v}: 武器庫の武器にタグ、印の武器庫は印と共に消える、Wardedが重なる",
+    intro: "武器庫で購入した武器に小さなタグが付き、印の武器庫で購入した装備は部隊がその印を失うと外れ、Wardedは他のウォードセーブも改善するようになりました。",
     install: "",
     sections: [
       { label: "全般", rows: [
-        ["ルールが自分で説明", "ホバーやタップで、ユニットカード下部のキーワード、数値付きのルール（Ward(6+)、Sunder(1)、Blast(6)）、はっきりした名前（Deep Strike、Tank Hunter）のCore Rulesの文章が出ます。「(see Warp Spiders)」と書かれたアーモリーのアイテムは、そのデータシートの文章も表示します（ビルダーとウィキ。Celestine、TeCrisis）。"],
-        ["固定マークはキーワード", "データシートがマークを固定するユニット（Rubric Marines、Plague Marines、Skull Cannon...）は、その神をキーワードに持ち、キーワードを読むすべてのルールがそれを認識します。Khorne Berzerkersは「Mark of Khorneのモデルのみ」のHeavy bolterを持てます（DemonGyro）。"],
-        ["オプションの文言", "すべての比率と「全モデルが交換できる」の文を、アプリが適用する上限と照合しました。食い違っていたものは修正し、各コデックスの項目に記載しています。"],
-        ["Machine spirit", "Space MarinesとGrey Knights：修正なしの武器1つ。Adeptus Custodes（Magos級）：2つ。"],
-        ["シート", "Chaos Space Marines 1.13、Chaos Daemons 1.4、Space Marines 1.17、Grey Knights 1.5、Adeptus Custodes 1.9、Orks 1.9を反映しました。ほかのコデックス、サプリメント、Core Rules 1.49、Missions、Planetary Assaultは最新のシートと一致しています。"],
-        ["シートからの武器庫データ", "すべてのコーデックスで、シートが各ユニットに与える武器庫の利用権が反映されました。車両は車両装備を選べ、Havocs、Lootas、Hearthkyn Warriors、Pathfinders などのチャンピオンは武器庫アイテムを選べます。一部の単独モデル（Tyranid Prime、Skorpekh Lord、Plasmacyte、Crusaders、Engineseer）はシートのユニットタイプに従います（DemonGyro）。"],
+        ["武器庫の武器にタグ", "武器庫で購入した武器には、ユニットカード、印刷ビュー、バトルビューで小さな「武器庫」タグが付きます。ホバーでルールを表示：モデルはデータシートの全ての武器、または武器庫の武器1つで射撃し、追加攻撃を与えられる武器庫の武器は1つだけです (Sophtym)。"],
       ] },
       { label: "不具合", rows: [
-        ["Drop Pod Assault、Tyrannocyte Assault、Dreadclaw Assault", "軍の選択ごとにDedicated Transportを1つ。Dreadnoughtやキャラクターもポッドを持てます（DemonGyro）。"],
-        ["Skirmishの上限", "合計装甲値34とToughness 8は、許される1ユニットの上限です。Ironclad Dreadnought（36）は無効になりました（Birdy）。"],
-        ["武器のペア", "武器を2つ購入するオプション（Valkyrie：Heavy bolter 2つ、Stormraven：Hurricane bolter 2つ）は、カードに1xではなく2xと表示されます。"],
-        ["同盟軍の特性の読み込み", "同盟部隊付きの保存リストを開いても、各ユニットの特性が保持されます（Sophtym）。"],
-        ["ストームシールド", "\"Sentinel blade & Storm shield\" のようなセットで、装備リストにシールドが再び表示されます（Dave）。"],
-        ["交換した装備", "単独モデルが武器を交換すると、印刷される \"equipped with\" の行と、交換された品目の能力も交換に従います（Dave）。"],
+        ["印の武器庫は印と共に消える", "印を変更または外すときは先に確認し、部隊がもう持たない印の武器庫で購入したものを外します（Nurgleにした Chaos Lord が Khorne と Slaanesh の装備を持ち続けていました）。そのようなアイテムが残る保存済みリストにはエラーが表示されます (DemonGyro)。"],
+        ["Warded", "Wardedは他の装備によるウォードセーブも改善するようになりました：Bladeguard 強化と Refractor field を持つ Honor Guard は 5+ ではなく 4+ になります (Unwise)。"],
       ] },
-      { label: "Chaos Space Marines", rows: [
-        ["Accursed Cultists", "Tormentはカルティスト5体につき1体までで、シートに含まれる1体はユニットに残ります。"],
-        ["Mark of Tzeentch", "HQ枠のキャラクターかMonstrous Creatureだけがサイカーになります。Cultist FirebrandとMaster of Executionはなりません。Master of Executionはキャラクターモデルです。"],
-        ["Daemonic possession", "BSを1、WSを1下げます（WSは最大4+まで）。Daemon能力が5+のウォードセーブを与えます。"],
-        ["Chaos Lord", "昇格した Chaos Lieutenant である Chaos Lord が、2つ目の無料ベテラン能力を得ます（Firagon）。"],
-        ["Heldrake", "Greater Baleflamer を再び交換できます。シートの見出しがこの名前になりました。"],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Mutalith Vortex Beast", "固定のMark of Tzeentchにより、マークの記述どおりサイカーになります（Sophtym、#323）。"],
-        ["Mark of Tzeentch", "Chaos Space Marinesと同じ文言：HQのキャラクターかMonstrous Creatureだけがサイカーになります。"],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["同盟のコミッサー", "同盟部隊のコミッサーやPenal Legion Squadがいても、同盟タブを開いたときにページが真っ白にならなくなりました（Truesight）。"],
-        ["同盟のTraitor Guard", "自身がTraitor Guardである同盟部隊は、Chaos Space Marinesのアーモリー（一般とそのマークのもの）とカオスのサイキック・ディシプリンを使えるため、Tzeentchのサイカーが Tzeentchのパワーを選べます（Truesight）。"],
-        ["Heavy Ordnance Carriage、Destroyer Tank Hunter", "各キャリッジが自分の武器を選びます。2両の部隊の各Destroyerが武器を交換または取得できます。"],
-        ["Brood Brothers、Gue'vesa", "シートのとおり、Legacyは選べません（#324）。"],
-        ["Hot-shot lasgun", "Imperial Guard、Inquisition、Imperial Navy、Knight Households の武器庫で射程18\"（シートのとおり）。"],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Infiltrator Squad", "Helix Adeptは5モデルにつき1体（10体の部隊で2体）で、どの規模でも1体ではありません。"],
-      ] },
-      { label: "Adeptus Sororitas", rows: [
-        ["Sisters Novitiate", "1体だけでなく、各自がAutogunを交換できます。"],
-      ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["マークとDoctrina", "カオスのマークを持つDark MechanicumのMagosやTech-Priestも、Doctrina Imperativeを持てます（DemonGyro）。"],
-        ["Onager Dunecrawler、Archaeopter", "2両の部隊では、各車両が武器を交換または取得できます。"],
-      ] },
-      { label: "Orks", rows: [
-        ["Deff Dreads", "「全モデルが2つの武器を選ぶ」はDeff Dread1体ごとになり、選んでいないものはリストが警告します。"],
-        ["上限", "Looted Valkyrie：2両の部隊の各車両。SnotlingsとGretchinsのRuntherd（3モデルにつき／10モデルにつき）：ユニットのモデル数で上限。Head HonchoのRed Gobbo化：軍に1つ。"],
-        ["Orks 1.9: Big Mek Dakkarig", "Blitzkannon と Multi-busta launcha を持つ新しい HQ ウォーカー。軍に Big Mek が必要で、HQ 枠を使いません（Big Mek 1体につき1体）。"],
-      ] },
-      { label: "Tyranids", rows: [
-        ["Tyranid Prime", "シートのとおり、攻撃3回、87ポイント。"],
-      ] },
-      { label: "Genestealer Cults", rows: [
-        ["Patriarch", "シートのとおり、ユニットタイプは Monstrous Infantry。"],
-      ] },
-      { label: "Eldar", rows: [
-        ["プラットフォーム", "Guardian DefendersのHeavy weapon platformとStorm GuardiansのSerpent scale platform：5モデルにつき1つ。"],
-      ] },
-      { label: "T'au Empire", rows: [
-        ["Shas'elからShas'oへ", "シートどおり、軍に1つ。"],
-        ["アーモリーの価格", "シートの POINTS と POINTS HQ の列どおり、スロットで価格が決まります：Ethereal Guard（HQ、キャラクターではない）はHQ価格です。"],
-      ] },
-      { label: "Knight Households", rows: [
-        ["Lancebreakers、Siegebreakers", "各チームが自分の武器を選びます。"],
+      { label: "Dark Eldar", rows: [
+        ["Reavers", "Bladevanes の武器行がユニットカード、印刷、Wiki に載りました (Dave, Ed)。"],
       ] },
     ],
     contrib: "👁️ 間違いを見つけましたか？アプリ内の不具合報告フォームをご利用ください — 部隊、交戦規模、アーキタイプ、画像を添えられます。",
