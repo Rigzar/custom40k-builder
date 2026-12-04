@@ -43,6 +43,12 @@ const allWeapons = (rp: Any): Any[] => (rp.weaponGroups ?? []).flatMap((g: Any) 
   ok(!!dw?.fromArmory, 'Digital weapons is tagged as an Armory weapon');
   ok(!!hf && hf.type === 'Pistol 2' && String(hf.s) === '3', `Hand flamer is Pistol 2, S3 (got ${hf?.type} S${hf?.s})`);
 
+  const ig: Any = await (FACTION_LOADERS as Any)['imperial_guard']();
+  const pl = ig.units['Penal Legion Squad'];
+  ok(JSON.stringify(pl.option_groups[0].choices.map((c: Any) => [c.name, c.points])) === JSON.stringify([['Close combat weapon and Las pistol', 1], ['Lasgun', 2]]), 'Penal Legion upgrades carry the sheet names and prices');
+  const plItem = (ci: number): Any => ({ id: 'p', unitName: 'Penal Legion Squad', slot: pl.slot, size: 10, mark: null, traits: [], optionQty: { 0: { [ci]: 10 } }, armory: [], powers: [], prayers: [], pacts: [] });
+  ok(allWeapons(prof(ig, plItem(1))).some(w => w.name === 'Lasgun') && allWeapons(prof(ig, plItem(0))).some(w => w.name === 'Las pistol'), 'Penal Legion: each upgrade still hands over its weapons');
+
   console.log(failures ? `\n${failures} FAILED` : '\nall passed');
   process.exit(failures ? 1 : 0);
 })();
