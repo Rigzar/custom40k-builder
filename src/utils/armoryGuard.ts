@@ -1,6 +1,7 @@
 import type { Unit, OptionGroup, FactionData } from '../types/data';
 import type { RosterEntry, ArmorySelection } from '../types/army';
 import { findArmoryItem } from '../engine/resolver';
+import { hasAllMarksVariant } from '../engine/slotOverrides';
 
 /**
  * Gate for switching OFF an upgrade that is the only thing granting a unit Armory access.
@@ -90,6 +91,44 @@ export function repairOrphanedArmory(entry: RosterEntry, unit: Unit, data?: Fact
  * bought from a Legacy armory under it are dropped when the promotion goes, as the Veteran-Sergeant
  * gate above does, so a Carnifex that is no longer an HQ is not left carrying (and paying for) them.
  */
+/**
+ * A Mark's Armoury is open to a unit only while it carries that Mark. Reported on Discord 2026-12-03
+ * (DemonGyro): a Chaos Lord that bought the Khorne Eviscerating blade and the Slaanesh Blastmaster
+ * and was then made Nurgle kept both — nothing unequipped them and nothing flagged them, so the list
+ * kept paying for gear the unit could no longer take.
+ *
+ * Selections from a Mark armoury are stored with the source "<God> Armoury" (ArmoryModal). The
+ * Marks a unit holds right now: its datasheet's locked Mark, else the one picked (forced by an
+ * archetype it is written onto the entry), or all four for the Black Crusade champion and the
+ * Ascended Daemon Prince.
+ */
+const MARK_ARMOURY_SOURCE = /^(Khorne|Nurgle|Slaanesh|Tzeentch) Armoury$/;
+const GOD_MARKS = ['Khorne', 'Nurgle', 'Slaanesh', 'Tzeentch'];
+
+function marksHeld(entry: Pick<RosterEntry, 'mark' | 'blackCrusadeHQ' | 'optionQty'>, unit: Unit | undefined): Set<string> {
+  if (entry.blackCrusadeHQ || (unit && hasAllMarksVariant(entry as RosterEntry, unit))) return new Set(GOD_MARKS);
+  const m = unit?.locked_mark ?? entry.mark;
+  return new Set(m ? [m] : []);
+}
+
+/** The Mark-armoury purchases that the entry's current Marks no longer allow. */
+export function markArmoryLost(entry: RosterEntry, unit: Unit | undefined): ArmorySelection[] {
+  if (!entry.armory?.length) return [];
+  const held = marksHeld(entry, unit);
+  return entry.armory.filter(a => {
+    const m = MARK_ARMOURY_SOURCE.exec(a.source);
+    return !!m && !held.has(m[1]);
+  });
+}
+
+/** `entry` without the Mark-armoury purchases its Marks no longer allow; the same object when none. */
+export function dropMarkArmory(entry: RosterEntry, unit: Unit | undefined): RosterEntry {
+  const lost = markArmoryLost(entry, unit);
+  if (lost.length === 0) return entry;
+  const gone = new Set(lost.map(a => a.id));
+  return { ...entry, armory: entry.armory.filter(a => !gone.has(a.id)) };
+}
+
 export function dropLegacyArmory(entry: RosterEntry, data: FactionData): RosterEntry {
   if (!entry.armory?.length) return entry;
   const legacyNames = new Set(Object.entries(data.armory_legions ?? {}).flatMap(([k, v]) => [k, (v as { name?: string }).name ?? k]));

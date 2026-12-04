@@ -18,6 +18,7 @@ import {
 } from './archetypes';
 import { applyVariantSlotOverride, hasSlotOptIn, variantIsHq, hasAllMarksVariant } from './slotOverrides';
 import { removedUnitNote } from './unitRenames';
+import { markArmoryLost } from '../utils/armoryGuard';
 import { validateSpaceMarines } from './codex_space_marines/validator';
 import { validateDarkEldar } from './codex_dark_eldar/validator';
 import { findArmoryItem, isOptionAvailable, resolveUnitProfile } from './resolver';
@@ -2393,6 +2394,18 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
         });
       }
     }
+  }
+
+  // A Mark's Armoury is open only while the unit carries that Mark (DemonGyro, Discord 2026-12-03:
+  // Khorne + Slaanesh gear left on a Nurgle Chaos Lord, no error). The store drops these when the Mark
+  // changes; this catches a list saved or imported before it did.
+  for (const entry of state.army) {
+    const lost = markArmoryLost(entry, resolveUnit(entry, data));
+    if (lost.length === 0) continue;
+    items.push({
+      type: 'error',
+      text: T('valMarkArmoryStale', { unit: entry.unitName, items: lost.map(a => `${a.itemName} (${a.source})`).join(', ') }),
+    });
   }
 
   // Legacy of the Alien Hunters: RETIRED v0.71 — the 2026-06-14 .ods redefined this Legacy to

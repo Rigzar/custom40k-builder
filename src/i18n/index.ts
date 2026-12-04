@@ -74,6 +74,8 @@ export type TranslationKey =
   | 'changeFactionConfirm' | 'backToConfig' | 'backToUnits' | 'saveAndExport' | 'alliedSeparateDetachment'
   | 'skirmishDropsAllyConfirm' | 'skirmishDropsArchetypeConfirm' | 'skirmishArchetypesOnly'
   | 'armoryLostOnDowngradeConfirm'
+  | 'armoryLostOnMarkChangeConfirm'
+  | 'valMarkArmoryStale'
   | 'transportCapacityLabel'
   | 'reaverLordPickLabel' | 'reaverLordChosenLabel' | 'reaverLordSearch'
   | 'noCustomisationOptions' | 'battleSetup' | 'armyDoctrine' | 'notAvailableInSkirmish' | 'onlyForArmiesWithMarkOf' | 'alliedNoObjectiveSecured' | 'deploymentUpgradeLabel' | 'deploymentUpgradeFull' | 'takenLabel'
@@ -860,6 +862,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     skirmishDropsAllyConfirm: 'Skirmish allows no allies, so switching to it REMOVES your Allied Detachment and every unit in it. Going back to another engagement will not bring them back. Continue?',
     transportCapacityLabel: 'Transport',
     armoryLostOnDowngradeConfirm: 'Only the upgraded model has access to the Armory, so removing the upgrade also REMOVES the {count} item(s) bought for it: {items}. Continue?',
+    armoryLostOnMarkChangeConfirm: 'A Mark\'s Armoury is only open while the unit carries that Mark, so this change also REMOVES the {count} item(s) bought from it: {items}. Continue?',
+    valMarkArmoryStale: '{unit}: {items} come from a Mark armoury the unit no longer has the Mark for. Remove them or give the unit that Mark again.',
     campaign: 'Campaign',
     campaignAlphaTooltip: 'Planetary Assault campaigns (ALPHA)',
     login: 'Log in',
@@ -2084,6 +2088,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     skirmishDropsAllyConfirm: 'Skirmish erlaubt keine Verbündeten. Der Wechsel dorthin ENTFERNT dein verbündetes Detachment und alle seine Einheiten. Ein Wechsel zurück bringt sie nicht wieder. Fortfahren?',
     transportCapacityLabel: 'Transport',
     armoryLostOnDowngradeConfirm: 'Nur das verbesserte Modell hat Zugriff auf die Armory. Wird die Verbesserung entfernt, verschwinden auch die {count} dafür gekauften Gegenstände: {items}. Fortfahren?',
+    armoryLostOnMarkChangeConfirm: 'Die Rüstkammer eines Mals steht nur offen, solange die Einheit dieses Mal trägt. Diese Änderung ENTFERNT daher auch die {count} daraus gekauften Gegenstände: {items}. Fortfahren?',
+    valMarkArmoryStale: '{unit}: {items} stammen aus einer Mal-Rüstkammer, deren Mal die Einheit nicht mehr trägt. Entferne sie oder gib der Einheit das Mal zurück.',
     campaign: 'Feldzug',
     campaignAlphaTooltip: 'Planetary-Assault-Feldzüge (ALPHA)',
     login: 'Anmelden',
@@ -3306,6 +3312,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     skirmishDropsAllyConfirm: 'Skirmish no permite aliados, así que cambiar a él ELIMINA tu Destacamento Aliado y todas sus unidades. Volver a otro tipo de batalla no los recupera. ¿Continuar?',
     transportCapacityLabel: 'Transporte',
     armoryLostOnDowngradeConfirm: 'Solo el modelo mejorado tiene acceso a la armería, así que quitar la mejora ELIMINA también los {count} objeto(s) comprados para él: {items}. ¿Continuar?',
+    armoryLostOnMarkChangeConfirm: 'La armería de una Marca solo está abierta mientras la unidad lleva esa Marca, así que este cambio ELIMINA también los {count} objeto(s) comprados en ella: {items}. ¿Continuar?',
+    valMarkArmoryStale: '{unit}: {items} vienen de una armería de Marca que la unidad ya no tiene. Quítalos o devuélvele esa Marca.',
     campaign: 'Campaña',
     campaignAlphaTooltip: 'Campañas Planetary Assault (ALPHA)',
     login: 'Iniciar sesión',
