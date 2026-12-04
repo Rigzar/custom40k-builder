@@ -32,6 +32,13 @@ const allWeapons = (rp: Any): Any[] => (rp.weaponGroups ?? []).flatMap((g: Any) 
     ok(pb - pa === 15, `More Dakka costs 15 (got ${pb - pa})`);
   }
 
+  // Every ORK VEHICLE that prints "Can get one Kustom job" must list the jobs (Battle Fortress had the line and no choices: DemonGyro, Discord).
+  for (const [n, un] of Object.entries<Any>(orks.units)) {
+    if (!un.is_vehicle) continue;
+    const g = (un.option_groups ?? []).find((x: Any) => /Kustom job/i.test(x.header));
+    if (g) ok(g.choices.length > 0, `${n} (vehicle) lists its Kustom jobs`);
+  }
+
   const sm: Any = await (FACTION_LOADERS as Any)['space_marines']();
   const u = sm.units['Lieutenant'];
   const sel = (itemName: string, source: string, section: string) => ({ id: itemName, itemName, source, section, points: 5, isCharacter: true });
