@@ -38,6 +38,12 @@ export interface Weapon {
   ap: string;
   d: string;
   abilities: string;
+  /**
+   * Set on the rows of a resolved weapon group for a weapon that was BOUGHT from the Armory and is not on the unit's own
+   * datasheet. The Core Rules treat the two differently (a model fires all its datasheet weapons OR one Armory weapon; only one
+   * Armory weapon gives extra attacks), so the card, the print and the battle view mark it (Sophtym, Discord 2026-12-03).
+   */
+  fromArmory?: boolean;
 }
 
 export interface Choice {

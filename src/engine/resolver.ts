@@ -3652,6 +3652,12 @@ export function resolveUnitProfile(
   }
   if (removedByChoice.size) profile.weaponsToShow = profile.weaponsToShow.filter(w => !removedByChoice.has(w.name.toLowerCase()));
   profile.weaponGroups = computeWeaponGroups(unit, item, profile);
+  // Mark what came from the Armory (and is not already a datasheet weapon of the unit) on the rows the views draw.
+  const datasheetNames = new Set(unit.weapons.map(w => w.name));
+  const boughtNames = new Set(profile.armoryGrantedWeapons.filter(n => !datasheetNames.has(n)));
+  if (boughtNames.size) {
+    for (const g of profile.weaponGroups) g.weapons = g.weapons.map(w => boughtNames.has(w.name) ? { ...w, fromArmory: true } : w);
+  }
   profile.modelRowCounts = computeModelRowCounts(unit, item, profile);
   fillMissingWeaponCounts(unit, item, profile.weaponGroups);
   applyGueVesaSwaps(item, profile);

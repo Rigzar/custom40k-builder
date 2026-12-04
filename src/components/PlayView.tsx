@@ -28,6 +28,7 @@ import { wardSave, ownWardAbilities, markWardedCount } from '../lib/wardSave';
 import { getFactionCat, entryFaction, HDR_BG, HDR_BORDER } from '../lib/factionTheme';
 import { unitPowerSummary, collectPowerBook, powerBookIsEmpty } from '../utils/powerBook';
 import { useT, useLanguage } from '../i18n';
+import { ArmoryWeaponTag } from './ArmoryWeaponTag';
 import type { RosterEntry } from '../types/army';
 import type { FactionData, Weapon } from '../types/data';
 import { nm } from '../utils/localName';
@@ -59,7 +60,7 @@ function WeaponTable({ rows, title }: { rows: Weapon[]; title: string }) {
           <tbody>
             {rows.map((w, i) => (
               <tr key={`${w.name}-${i}`} className="border-t border-zinc-800/70 align-top">
-                <td className="text-zinc-200 py-0.5 pr-1">{nm(w.name)}</td>
+                <td className="text-zinc-200 py-0.5 pr-1">{nm(w.name)}{w.fromArmory && <ArmoryWeaponTag />}</td>
                 <td className="text-zinc-400 text-right px-1 tabular-nums">{w.range}</td>
                 <td className="text-zinc-400 px-1"><WeaponTypeTip type={w.type} /></td>
                 <td className="text-zinc-300 text-right px-1 tabular-nums">{w.s}</td>

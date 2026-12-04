@@ -265,6 +265,8 @@
  "armoryLostOnDowngradeConfirm": "武器庫を使えるのは強化後のモデルだけなので、強化を外すとそのために購入した {count} 個のアイテムも削除されます：{items}。続けますか？",
  "armoryLostOnMarkChangeConfirm": "印の武器庫は、部隊がその印を持っている間だけ使えるため、この変更でそこから購入した {count} 個のアイテムも削除されます：{items}。続けますか？",
  "valMarkArmoryStale": "{unit}：{items} は、部隊がもう持っていない印の武器庫のものです。外すか、その印を付け直してください。",
+ "armoryWeaponTag": "武器庫",
+ "armoryWeaponTip": "武器庫で購入した武器。モデルはデータシートの全ての武器、または武器庫の武器1つで射撃でき、追加攻撃を与えられる武器庫の武器は1つだけです。",
  "campaign": "キャンペーン",
  "campaignAlphaTooltip": "惑星強襲キャンペーン（アルファ）",
  "login": "ログイン",
