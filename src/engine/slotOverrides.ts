@@ -66,6 +66,28 @@ export function variantIsHq(item: RosterEntry, unit: Unit | undefined, baseSlot:
   });
 }
 
+/**
+ * "Can not be the mandatory HQ selection" (Eldar Avatar of Khaine, Yncarne), "This unit can't be a mandatory Troop selection" (Corsair
+ * Voidreavers), "Can't be a mandatory unit selection" (Tau Support Turrets): the datasheet's own sentence says the unit fills its slot but
+ * never counts toward the AOP minimum. Read from the unit's ability lines and option headers, so a new unit with the same sentence needs no
+ * code. A sentence that names a slot applies to that slot only; one that names none applies to wherever the unit sits. The Canoptek Scarabs
+ * header ("may be selected as Troops ... Can't be a mandatory unit selection") is the slot opt-in above and is skipped here: it only applies once
+ * the opt-in is taken, and that case already has its own check.
+ */
+const CANNOT_BE_MANDATORY = /(?:can(?:'|no)?t|can not|cannot)\s+(?:be|fill)\s+(?:the\s+|a\s+|an\s+)?mandatory(?:\s+(HQ|Troops?|Elites?|Fast Attack|Heavy Support))?/i;
+export function cannotFillMandatory(unit: Unit | undefined, slot: string): boolean {
+  if (!unit) return false;
+  const texts = [...(unit.abilities ?? []), ...(unit.option_groups ?? []).map(g => g.header)].map(String);
+  for (const t of texts) {
+    const m = t.match(CANNOT_BE_MANDATORY);
+    if (!m || SLOT_OPT_INS.some(r => r.test.test(t))) continue;
+    if (!m[1]) return true;
+    const named = /^troop/i.test(m[1]) ? 'Troops' : /^elite/i.test(m[1]) ? 'Elites' : m[1].replace(/\b\w/g, c => c.toUpperCase());
+    if (named.toLowerCase() === slot.toLowerCase()) return true;
+  }
+  return false;
+}
+
 /** True when this entry has opted into a different slot (used to exclude it from AOP minimums). */
 export function hasSlotOptIn(item: RosterEntry, unit: Unit | undefined, baseSlot: string): boolean {
   if (!unit) return false;

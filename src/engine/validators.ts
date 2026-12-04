@@ -16,7 +16,7 @@ import {
   getArchetypeRule, getEffectiveSlotFor, getEffectiveHqLimits, archetypeSlotBonus, countsTroops, cleanArchetypeName,
   unlockingLegacies,
 } from './archetypes';
-import { applyVariantSlotOverride, hasSlotOptIn, variantIsHq, hasAllMarksVariant } from './slotOverrides';
+import { applyVariantSlotOverride, hasSlotOptIn, variantIsHq, hasAllMarksVariant, cannotFillMandatory } from './slotOverrides';
 import { removedUnitNote } from './unitRenames';
 import { markArmoryLost } from '../utils/armoryGuard';
 import { validateSpaceMarines } from './codex_space_marines/validator';
@@ -302,6 +302,9 @@ function getSlotUsage(
     // "Support Squad: The unit occupies its AOP slot, but cannot fill mandatory AOP slots" (Horus Heresy, Tactical Support Squad):
     // the ability sits in the datasheet's ability list ("Support squad, They Shall Know No Fear"), and the minimum check skips it.
     if (excludeSlotOptIns && u?.abilities?.some(a => /(^|,\s*)support squad\b/i.test(String(a)))) return false;
+    // "Can not be the mandatory HQ selection" / "can't be a mandatory Troop selection" (Avatar of Khaine, Yncarne, Corsair Voidreavers,
+    // Support Turrets): the unit's own sentence, read in cannotFillMandatory.
+    if (excludeSlotOptIns && cannotFillMandatory(u ?? undefined, slot)) return false;
     // "Only Kroot units count towards mandatory unit minimums" (Kroot Hunting Pack): this call is the minimum check.
     if (excludeSlotOptIns && rule?.minimumsOnlyKeyword && !(u && unitMatchesKeyword(u, rule.minimumsOnlyKeyword))) return false;
     // "Harlequins can not be the mandatory HQ selection" (Eldar / Dark Eldar): they fill HQ slots but not the minimum.
