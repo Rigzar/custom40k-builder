@@ -1283,6 +1283,7 @@
  "armReasonPickWeapon": "Выберите ниже оружие, к которому оно относится",
  "armReasonPickEnh": "Выберите ниже улучшение",
  "armReasonCharOnly": "Только для моделей-персонажей",
+ "armReasonAdvBioform": "Только для отрядов с Advanced Bioform",
  "armReasonNotChar": "Не для моделей-персонажей",
  "navCampaignAlphaOpen": "Кампания — Альфа",
  "campaignRulesLink": "Читать правила кампании (Google Doc)",

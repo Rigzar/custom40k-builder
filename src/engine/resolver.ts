@@ -1566,7 +1566,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
       const isMelee = weapon.range === '-' || /^melee/i.test(weapon.type ?? '');
       if ((grant.scope === 'ranged') === isMelee) continue;
       if (grant.excludeWeapons?.includes(weapon.name)) continue;
-      const granted = grant.basicBioform && (keywords ?? []).includes('Basic Bioform')
+      const granted = grant.basicBioform && (keywords ?? []).includes('basic bioform')
         ? grant.basicBioform
         : grant.ability;
       weaponTraitMap.set(weapon.name, [...(weaponTraitMap.get(weapon.name) ?? []), granted]);
@@ -1875,7 +1875,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // AND Retribution(3) after buying it). Same shape as Infrasonic Roar's tiered Suppression
   // above, just a general ability rather than a weapon-scoped one.
   if (isNamedChoiceActive(unit, item, 'Acid Blood')) {
-    const wrong = (keywords ?? []).includes('Advanced Bioform') ? 'Retribution(1)' : 'Retribution(3)';
+    const wrong = (keywords ?? []).includes('advanced bioform') ? 'Retribution(1)' : 'Retribution(3)';
     equipMods.grantedAbilities = equipMods.grantedAbilities.filter(a => a !== wrong);
   }
 
