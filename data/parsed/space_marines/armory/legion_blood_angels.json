@@ -33,7 +33,7 @@
       "s": "8",
       "ap": "-5",
       "d": "1",
-      "abilities": "Melta",
+      "abilities": "AT(1), Melta",
       "p_unit": 8,
       "p_char": 10
     }

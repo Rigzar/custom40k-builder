@@ -20,6 +20,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     description: "Orks 1.9 adds the Big Mek Dakkarig (a Walker, 250 points, one per Big Mek, no HQ slot). Its tab reads \"A Big Mek Dakkarig is equipped with:\" and then nothing, although the weapon table lists the Blitzkannon and the Multi-busta launcha. The app lists both; the sheet needs the line completed (Dominic).",
   },
   {
+    id: "ki-dec04-sheet-notes-sm-custodes-orks-01",
+    status: "known",
+    title: "Sheets of 2026-12-04 (Custodes 1.9, Orks 1.9, Space Marines 1.17): two small things for the authors",
+    description: "Found while auditing the refreshed sheets; the app keeps the working spelling in each case. (1) Space Marines: the Holy Orb (Black Templars) and the Stasis bomb (Death Watch) are written \"Ammunition(1)\"; the Core Rules ability is \"Ammo(x)\", so the app shows Ammo(1). (2) Custodes: the Shield-Captain's swap options are named \"Sentinel blade; Storm shield\" and \"Castellan axe\" but his weapon rows are the \"Relic sentinel blade\" and \"Relic castellan axe\", so the app uses the Relic names (a swap choice has to name the weapon it grants).",
+  },
+  {
     id: "ki-de-reavers-bladevanes-profile-01",
     status: "fixed",
     title: "Dark Eldar Reavers: the Bladevanes profile is not on the datasheet",
