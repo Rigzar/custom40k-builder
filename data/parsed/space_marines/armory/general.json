@@ -87,10 +87,10 @@
           "s": "4",
           "ap": "0",
           "d": "1",
-          "abilities": "Combi, Auto Hit, Sunder(1)"
+          "abilities": "Auto Hit, Combi, Sunder(1)"
         },
         {
-          "name": "Assault ammo",
+          "name": "Bolter assault ammo",
           "range": "24\"",
           "type": "Assault 2",
           "s": "4",
@@ -131,7 +131,7 @@
           "abilities": "AT(2), Combi, Overheating"
         },
         {
-          "name": "Assault ammo",
+          "name": "Bolter assault ammo",
           "range": "24\"",
           "type": "Assault 2",
           "s": "4",
@@ -305,7 +305,7 @@
           "s": "4",
           "ap": "0",
           "d": "1",
-          "abilities": "Combi, Auto Hit, Sunder(1)"
+          "abilities": "Auto Hit, Combi, Sunder(1)"
         }
       ]
     },
@@ -475,8 +475,8 @@
       "name": "Hand flamer",
       "term_compat": false,
       "range": "6\"",
-      "type": "Pistol 4",
-      "s": "4",
+      "type": "Pistol 2",
+      "s": "3",
       "ap": "0",
       "d": "1",
       "abilities": "Auto Hit, Sunder(1)",
@@ -773,7 +773,7 @@
           "s": "+3",
           "ap": "-3",
           "d": "2",
-          "abilities": "AT(1), Quick(+1), Charge"
+          "abilities": "AT(1), Charge, Quick(+1)"
         },
         {
           "name": "Melee",
@@ -824,8 +824,8 @@
       "name": "Pyre pistol",
       "term_compat": false,
       "range": "9\"",
-      "type": "Pistol 4",
-      "s": "4",
+      "type": "Pistol 2",
+      "s": "3",
       "ap": "0",
       "d": "1",
       "abilities": "Auto Hit, Sunder(1)",

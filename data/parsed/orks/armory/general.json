@@ -9,7 +9,7 @@
             "s": "3",
             "ap": "-1",
             "d": "1",
-            "abilities": "The wearer inflicts 4 automatic hits with this weapon in each melee",
+            "abilities": "Auto Hit, Extra Attack(4), Limit(4)",
             "p_unit": 5,
             "p_char": 6
         },
@@ -81,7 +81,7 @@
             "s": "8",
             "ap": "-3",
             "d": "2",
-            "abilities": "AT(2), Ammo(1). During activation, the model can release a Bomb squig. Roll 1D6. On a 2+, the Bomb squig automatically hits the nearest enemy unit within 18\". On a 1, it automatically hits the nearest friendly unit within 18\". Vehicles are favored in both cases.",
+            "abilities": "AT(2), Ammo(1). During its activation, the model can release a Bomb squig. Roll 1D6. On a 2+, the Bomb squig automatically hits the nearest enemy unit within 18\". On a 1, it automatically hits the nearest friendly unit within 18\". Vehicles are favored in both cases.",
             "p_unit": 8,
             "p_char": 8
         },
@@ -172,7 +172,7 @@
                     "s": "4",
                     "ap": "0",
                     "d": "1",
-                    "abilities": "Auto Hit, Sunder(1), Combi."
+                    "abilities": "Auto Hit, Combi, Sunder(1)"
                 },
                 {
                     "name": "Shoota",
@@ -181,7 +181,7 @@
                     "s": "4",
                     "ap": "0",
                     "d": "1",
-                    "abilities": "Combi."
+                    "abilities": "Combi"
                 }
             ]
         },
@@ -204,7 +204,7 @@
                     "s": "8",
                     "ap": "-3",
                     "d": "2",
-                    "abilities": "AT(2), Anti-air, Combi."
+                    "abilities": "AT(2), Anti-air, Combi"
                 },
                 {
                     "name": "Shoota",
@@ -213,7 +213,7 @@
                     "s": "4",
                     "ap": "0",
                     "d": "1",
-                    "abilities": "Combi."
+                    "abilities": "Combi"
                 }
             ]
         },
