@@ -1,4 +1,4 @@
-import { parseInvSaveFromAbilities } from '../engine/equipMods';
+import { parseInvSaveFromAbilities, countWarded } from '../engine/equipMods';
 import { hiddenUpgradeLines } from './upgradeGroups';
 
 /**
@@ -122,16 +122,26 @@ function fromTraitAbilities(traits: Array<{ name: string }> | null | undefined):
   return best;
 }
 
+/**
+ * Every "Warded" the model has, from ANY source: its datasheet, an option it took, its equipment, a Mark. The ability is a modifier on
+ * the best save ("improves an existing ward save by +1... Cumulative with itself"), so it is counted here and applied once, after
+ * the flat sources have settled -- applied per source, a Bladeguard Honor Guard's own Warded gave 6+ and a Refractor field's 5+ won
+ * outright instead of the two making 4+ (Unwise, Discord 2026-12-03).
+ */
+function wardedInstances(src: WardSources): number {
+  return (src.markWarded ?? 0) + equipWardedCount(src.equipAbilities) + countWarded(src.abilities ?? []) + countWarded(src.optionAbilities ?? []);
+}
+
 export function wardSave(src: WardSources): number | null {
   const candidates = [
-    parseInvSaveFromAbilities(src.abilities ?? []),
+    parseInvSaveFromAbilities(src.abilities ?? [], false),
     fromNamedAbilities(src.abilities),
     src.equipInvSave ?? null,
-    parseInvSaveFromAbilities(src.optionAbilities ?? []),
+    parseInvSaveFromAbilities(src.optionAbilities ?? [], false),
     fromNamedAbilities(src.optionAbilities),
     fromTraitAbilities(src.traitAbilities),
   ].filter((v): v is number => v !== null);
-  return applyMarkWarded(candidates.length ? Math.min(...candidates) : null, (src.markWarded ?? 0) + equipWardedCount(src.equipAbilities));
+  return applyMarkWarded(candidates.length ? Math.min(...candidates) : null, wardedInstances(src));
 }
 
 /**
@@ -151,8 +161,9 @@ export function wardSources(src: WardSources): {
   const equipment = src.equipInvSave ?? null;
   const option = parseInvSaveFromAbilities(src.optionAbilities ?? []);
   const trait = fromTraitAbilities(src.traitAbilities);
-  const present = [datasheet, equipment, option, trait].filter((v): v is number => v !== null);
-  return { value: applyMarkWarded(present.length ? Math.min(...present) : null, (src.markWarded ?? 0) + equipWardedCount(src.equipAbilities)), datasheet, equipment, option, trait };
+  // The value pools "Warded" across every source (see wardedInstances), so the flat saves it improves are read without it.
+  const flat = [parseInvSaveFromAbilities(src.abilities ?? [], false), equipment, parseInvSaveFromAbilities(src.optionAbilities ?? [], false), trait].filter((v): v is number => v !== null);
+  return { value: applyMarkWarded(flat.length ? Math.min(...flat) : null, wardedInstances(src)), datasheet, equipment, option, trait };
 }
 
 /**
