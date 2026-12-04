@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v194_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v194a_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,106 +56,171 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: Armory weapons are tagged, a Mark's Armoury goes with the Mark, Warded stacks",
-    intro: "Weapons bought from the Armory carry a small tag, the gear bought from a Mark's Armoury is removed when the unit loses that Mark, and Warded now improves any other ward save.",
+    title: "{v}: Tyranid Advanced Biomorphs priced by bioform, sheets of Custodes, Orks and Space Marines applied",
+    intro: "Advanced Biomorphs now cost what the unit's bioform says, units that can't be a mandatory selection stop filling the minimum, and the new Custodes, Orks and Space Marines sheets are in, on top of the Armory tags and the Mark Armoury change.",
     install: "",
     sections: [
       { label: "General", rows: [
         ["Armory weapons are tagged", "A weapon bought from the Armory carries a small Armory tag on the unit card, the print view and the battle view. Hover for the rule: a model fires all its datasheet weapons or one Armory weapon, and only one Armory weapon gives extra attacks (Sophtym)."],
+        ["Sheets updated", "Custodes 1.9, Orks 1.9 and Space Marines 1.17 are applied."],
       ] },
       { label: "Bugs", rows: [
         ["A Mark's Armoury goes with the Mark", "Changing or removing a Mark asks first and removes what was bought from the Mark armouries the unit no longer carries (a Chaos Lord made Nurgle kept Khorne and Slaanesh gear). A saved list that still has such items shows an error (DemonGyro)."],
         ["Warded", "Warded now improves a ward save that comes from other gear: an Honor Guard with the Bladeguard upgrade and a Refractor field reads 4+, not 5+ (Unwise)."],
+        ["Can't be a mandatory selection", "The Eldar Avatar of Khaine and Yncarne, the Corsair Voidreavers and the T'au Support Turrets no longer count toward the HQ or Troops minimum, as their datasheets say."],
+        ["Ward saves written Ward(X+)", "The sheets now write ward saves as Ward(4+); the Bionics exemption, the Skirmish note and the Iron Within, Iron Without exemption still see them."],
       ] },
       { label: "Tyranids", rows: [
         ["Armory access", "41 units whose sheet says \"may select any number of Basic and Advanced Biomorphs\" now have the Armory for the whole unit, not only a promoted champion (DemonGyro, #329)."],
+        ["Advanced Biomorphs", "Acid Blood and the other Advanced Biomorphs cost the Advanced Bioform price on Trygons and the like (+5, not +1), Tusked and the four other Advanced-only ones can be taken, and Acid Blood and Infrasonic Roar give the right Retribution and Suppression (tick)."],
       ] },
       { label: "Dark Eldar", rows: [
         ["Reavers", "The Bladevanes weapon row is on the unit card, the print and the wiki (Dave, Ed)."],
+      ] },
+      { label: "Space Marines", rows: [
+        ["Death Watch", "Digital weapons is a real melee weapon on the unit card; the Hand flamer and Pyre pistol are Pistol 2, S3; bikes gain Devastating assault."],
+      ] },
+      { label: "Orks", rows: [
+        ["Kill Rig", "The Kill Rig and the Battle Fortress list their Kustom jobs, like the Hunta Rig."],
+      ] },
+      { label: "Imperial Guard", rows: [
+        ["Penal Legion Squad", "Its two per-model upgrades are named as the sheet names them: Close combat weapon and Las pistol (+1), Lasgun (+2)."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Armory-Waffen markiert, Mal-Rüstkammer geht mit dem Mal, Warded addiert sich",
-    intro: "Waffen aus der Armory tragen ein kleines Kennzeichen, Ausrüstung aus der Rüstkammer eines Mals verschwindet, wenn die Einheit dieses Mal verliert, und Warded verbessert jetzt jeden anderen Ward-Rettungswurf.",
+    title: "{v}: Tyranid Advanced Biomorphs nach Bioform bepreist, Datenblätter von Custodes, Orks und Space Marines eingearbeitet",
+    intro: "Advanced Biomorphs kosten jetzt, was die Bioform der Einheit vorgibt, Einheiten, die keine verpflichtende Auswahl sein dürfen, füllen das Minimum nicht mehr, und die neuen Datenblätter von Custodes, Orks und Space Marines sind drin, zusätzlich zu den Armory-Kennzeichen und der Mal-Rüstkammer-Änderung.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
         ["Armory-Waffen sind markiert", "Eine Waffe aus der Armory trägt auf Einheitenkarte, Druckansicht und Kampfansicht ein kleines Armory-Kennzeichen. Hover zeigt die Regel: Ein Modell schießt mit allen Waffen seines Datenblatts oder mit einer Armory-Waffe, und nur eine Armory-Waffe gibt Extra Attacks (Sophtym)."],
+        ["Datenblätter aktualisiert", "Custodes 1.9, Orks 1.9 und Space Marines 1.17 sind eingearbeitet."],
       ] },
       { label: "Fehler", rows: [
         ["Die Rüstkammer eines Mals geht mit dem Mal", "Beim Ändern oder Entfernen eines Mals wird zuerst gefragt, dann entfällt, was aus den Mal-Rüstkammern gekauft wurde, die die Einheit nicht mehr trägt (ein Chaos Lord, der zu Nurgle wurde, behielt Khorne- und Slaanesh-Ausrüstung). Eine gespeicherte Liste mit solchen Gegenständen zeigt einen Fehler (DemonGyro)."],
         ["Warded", "Warded verbessert jetzt einen Ward-Rettungswurf, der von anderer Ausrüstung kommt: Eine Honor Guard mit dem Bladeguard-Upgrade und einem Refractor field steht auf 4+, nicht 5+ (Unwise)."],
+        ["Keine verpflichtende Auswahl", "Avatar of Khaine und Yncarne der Eldar, Corsair Voidreavers und Support Turrets der T'au zählen nicht mehr für das HQ- bzw. Truppen-Minimum, wie es ihre Datenblätter sagen."],
+        ["Ward-Rettungswürfe als Ward(X+)", "Die Datenblätter schreiben Ward-Rettungswürfe jetzt als Ward(4+); die Bionics-Ausnahme, der Skirmish-Hinweis und die Ausnahme von Iron Within, Iron Without erkennen sie weiterhin."],
       ] },
       { label: "Tyranids", rows: [
         ["Rüstkammerzugang", "41 Einheiten, deren Datenblatt „beliebig viele Basic und Advanced Biomorphs“ erlaubt, haben die Rüstkammer jetzt für die ganze Einheit, nicht nur für einen beförderten Anführer (DemonGyro, #329)."],
+        ["Advanced Biomorphs", "Acid Blood und die anderen Advanced Biomorphs kosten bei Trygons und Co. den Advanced-Bioform-Preis (+5 statt +1), Tusked und die vier weiteren nur für Advanced Bioforms sind wählbar, und Acid Blood und Infrasonic Roar geben das richtige Retribution und Suppression (tick)."],
       ] },
       { label: "Dark Eldar", rows: [
         ["Reavers", "Die Waffenzeile der Bladevanes steht auf Einheitenkarte, Druck und Wiki (Dave, Ed)."],
+      ] },
+      { label: "Space Marines", rows: [
+        ["Death Watch", "Digital weapons ist eine echte Nahkampfwaffe auf der Einheitenkarte; Hand flamer und Pyre pistol sind Pistol 2, S3; Bikes erhalten Devastating assault."],
+      ] },
+      { label: "Orks", rows: [
+        ["Kill Rig", "Kill Rig und Battle Fortress listen ihre Kustom jobs, wie der Hunta Rig."],
+      ] },
+      { label: "Imperial Guard", rows: [
+        ["Penal Legion Squad", "Die zwei Upgrades pro Modell heißen wie im Datenblatt: Close combat weapon and Las pistol (+1), Lasgun (+2)."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: armas de armería marcadas, la armería de una Marca se va con la Marca, Warded se acumula",
-    intro: "Las armas compradas en la armería llevan una etiqueta pequeña, el equipo comprado en la armería de una Marca se quita cuando la unidad pierde esa Marca, y Warded ahora mejora cualquier otra salvación de ward.",
+    title: "{v}: biomorfos Advanced de Tyranids por bioforma, hojas de Custodes, Orks y Space Marines aplicadas",
+    intro: "Los biomorfos Advanced cuestan ahora lo que dice la bioforma de la unidad, las unidades que no pueden ser selección obligatoria dejan de llenar el mínimo, y las hojas nuevas de Custodes, Orks y Space Marines están aplicadas, además de las etiquetas de armería y el cambio de la armería de Marca.",
     install: "",
     sections: [
       { label: "General", rows: [
         ["Las armas de armería están marcadas", "Un arma comprada en la armería lleva una etiqueta Armería en la ficha, la impresión y la vista de batalla. Pasa el ratón para ver la regla: un modelo dispara con todas las armas de su hoja o con una arma de armería, y solo una arma de armería da ataques extra (Sophtym)."],
+        ["Hojas actualizadas", "Custodes 1.9, Orks 1.9 y Space Marines 1.17 aplicadas."],
       ] },
       { label: "Errores", rows: [
         ["La armería de una Marca se va con la Marca", "Cambiar o quitar una Marca pregunta antes y quita lo comprado en las armerías de Marca que la unidad ya no lleva (un Chaos Lord pasado a Nurgle conservaba equipo de Khorne y Slaanesh). Una lista guardada que aún tenga esos objetos muestra un error (DemonGyro)."],
         ["Warded", "Warded ahora mejora una salvación de ward que viene de otro equipo: una Honor Guard con la mejora Bladeguard y un Refractor field queda en 4+, no en 5+ (Unwise)."],
+        ["Selección obligatoria", "El Avatar of Khaine y el Yncarne de Eldar, los Corsair Voidreavers y las Support Turrets de T'au ya no cuentan para el mínimo de HQ o Tropas, como dicen sus hojas."],
+        ["Salvaciones ward escritas Ward(X+)", "Las hojas ahora escriben las salvaciones ward como Ward(4+); la exención de Bionics, la nota de Skirmish y la exención de Iron Within, Iron Without las siguen reconociendo."],
       ] },
       { label: "Tyranids", rows: [
         ["Acceso a la armería", "41 unidades cuya hoja dice \"cualquier número de biomorfos Basic y Advanced\" tienen ahora la armería para toda la unidad, no solo para un campeón promovido (DemonGyro, #329)."],
+        ["Biomorfos Advanced", "Acid Blood y los demás biomorfos Advanced cuestan el precio de Advanced Bioform en Trygons y similares (+5, no +1), Tusked y los otros cuatro solo para Advanced Bioform se pueden coger, y Acid Blood e Infrasonic Roar dan la Retribution y la Suppression correctas (tick)."],
       ] },
       { label: "Dark Eldar", rows: [
         ["Reavers", "La fila del arma Bladevanes está en la ficha, la impresión y el wiki (Dave, Ed)."],
+      ] },
+      { label: "Space Marines", rows: [
+        ["Death Watch", "Digital weapons es un arma cuerpo a cuerpo real en la ficha; el Hand flamer y la Pyre pistol son Pistol 2, S3; las motos ganan Devastating assault."],
+      ] },
+      { label: "Orks", rows: [
+        ["Kill Rig", "El Kill Rig y el Battle Fortress listan sus Kustom jobs, como el Hunta Rig."],
+      ] },
+      { label: "Imperial Guard", rows: [
+        ["Penal Legion Squad", "Sus dos mejoras por modelo se llaman como en la hoja: Close combat weapon and Las pistol (+1), Lasgun (+2)."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: оружие из арсенала помечено, арсенал Метки уходит вместе с Меткой, Warded суммируется",
-    intro: "Оружие, купленное в арсенале, получает небольшую метку, снаряжение из арсенала Метки снимается, когда отряд теряет эту Метку, а Warded теперь улучшает любое другое защитное спасение (ward).",
+    title: "{v}: Advanced Biomorphs тиранидов по цене Bioform, листы Custodes, Orks и Space Marines применены",
+    intro: "Advanced Biomorphs теперь стоят столько, сколько указывает Bioform отряда, отряды, которые не могут быть обязательным выбором, больше не закрывают минимум, а новые листы Custodes, Orks и Space Marines применены — в дополнение к меткам арсенала и изменению арсенала Метки.",
     install: "",
     sections: [
       { label: "Общее", rows: [
         ["Оружие из арсенала помечено", "Оружие, купленное в арсенале, получает метку «Арсенал» в карточке отряда, в печатной версии и в боевом виде. Наведите курсор, чтобы увидеть правило: модель стреляет всем оружием из своей карточки или одним оружием из арсенала, и только одно оружие из арсенала даёт дополнительные атаки (Sophtym)."],
+        ["Листы обновлены", "Применены Custodes 1.9, Orks 1.9 и Space Marines 1.17."],
       ] },
       { label: "Ошибки", rows: [
         ["Арсенал Метки уходит вместе с Меткой", "Смена или снятие Метки сначала спрашивает, затем убирает купленное в арсеналах Метки, которой у отряда больше нет (Chaos Lord, ставший Nurgle, сохранял снаряжение Khorne и Slaanesh). Сохранённый список с такими предметами показывает ошибку (DemonGyro)."],
         ["Warded", "Warded теперь улучшает ward, полученный от другого снаряжения: Honor Guard с улучшением Bladeguard и Refractor field имеет 4+, а не 5+ (Unwise)."],
+        ["Обязательный выбор", "Avatar of Khaine и Yncarne у Eldar, Corsair Voidreavers и Support Turrets у T'au больше не считаются в минимум HQ или Troops, как сказано в их карточках."],
+        ["Ward записан как Ward(X+)", "В листах ward теперь записан как Ward(4+); исключение Bionics, пометка Skirmish и исключение Iron Within, Iron Without по-прежнему его распознают."],
       ] },
       { label: "Tyranids", rows: [
         ["Доступ к арсеналу", "41 отряд, в карточке которого сказано «любое число биоморфов Basic и Advanced», теперь имеет арсенал для всего отряда, а не только для повышенного лидера (DemonGyro, #329)."],
+        ["Advanced Biomorphs", "Acid Blood и остальные Advanced Biomorphs у Trygon и подобных стоят по цене Advanced Bioform (+5, а не +1), Tusked и ещё четыре только для Advanced Bioform можно брать, а Acid Blood и Infrasonic Roar дают верные Retribution и Suppression (tick)."],
       ] },
       { label: "Dark Eldar", rows: [
         ["Reavers", "Строка оружия Bladevanes есть в карточке отряда, в печати и в вики (Dave, Ed)."],
+      ] },
+      { label: "Space Marines", rows: [
+        ["Death Watch", "Digital weapons — настоящее оружие ближнего боя в карточке; Hand flamer и Pyre pistol — Pistol 2, S3; байки получают Devastating assault."],
+      ] },
+      { label: "Orks", rows: [
+        ["Kill Rig", "Kill Rig и Battle Fortress показывают свои Kustom job, как Hunta Rig."],
+      ] },
+      { label: "Imperial Guard", rows: [
+        ["Penal Legion Squad", "Два улучшения на модель называются как в листе: Close combat weapon and Las pistol (+1), Lasgun (+2)."],
       ] },
     ],
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: 武器庫の武器にタグ、印の武器庫は印と共に消える、Wardedが重なる",
-    intro: "武器庫で購入した武器に小さなタグが付き、印の武器庫で購入した装備は部隊がその印を失うと外れ、Wardedは他のウォードセーブも改善するようになりました。",
+    title: "{v}: Tyranid の Advanced Biomorphs をバイオフォーム別価格に、Custodes・Orks・Space Marines のシートを反映",
+    intro: "Advanced Biomorphs は部隊のバイオフォームどおりの価格になり、必須の選択になれないユニットは最低数を満たさなくなり、新しい Custodes・Orks・Space Marines のシートを反映しました。武器庫タグと印の武器庫の変更に加えての更新です。",
     install: "",
     sections: [
       { label: "全般", rows: [
         ["武器庫の武器にタグ", "武器庫で購入した武器には、ユニットカード、印刷ビュー、バトルビューで小さな「武器庫」タグが付きます。ホバーでルールを表示：モデルはデータシートの全ての武器、または武器庫の武器1つで射撃し、追加攻撃を与えられる武器庫の武器は1つだけです (Sophtym)。"],
+        ["シート更新", "Custodes 1.9、Orks 1.9、Space Marines 1.17 を反映しました。"],
       ] },
       { label: "不具合", rows: [
         ["印の武器庫は印と共に消える", "印を変更または外すときは先に確認し、部隊がもう持たない印の武器庫で購入したものを外します（Nurgleにした Chaos Lord が Khorne と Slaanesh の装備を持ち続けていました）。そのようなアイテムが残る保存済みリストにはエラーが表示されます (DemonGyro)。"],
         ["Warded", "Wardedは他の装備によるウォードセーブも改善するようになりました：Bladeguard 強化と Refractor field を持つ Honor Guard は 5+ ではなく 4+ になります (Unwise)。"],
+        ["必須枠にならない", "Eldar の Avatar of Khaine と Yncarne、Corsair Voidreavers、T'au の Support Turrets は、データシートどおり HQ や Troops の最低数に数えなくなりました。"],
+        ["Ward を Ward(X+) と表記", "シートがウォードセーブを Ward(4+) と書くようになりました。Bionics の例外、Skirmish の注記、Iron Within, Iron Without の例外は引き続きこれを認識します。"],
       ] },
       { label: "Tyranids", rows: [
         ["武器庫の利用", "データシートに「Basic と Advanced のバイオモーフを任意の数」とある41ユニットは、昇格したチャンピオンだけでなく部隊全体が武器庫を使えます (DemonGyro, #329)。"],
+        ["Advanced Biomorphs", "Trygon などでは Acid Blood など Advanced Biomorphs が Advanced Bioform の価格（+1 ではなく +5）になり、Tusked と他の4つの Advanced 専用も選べます。Acid Blood と Infrasonic Roar は正しい Retribution と Suppression を与えます (tick)。"],
       ] },
       { label: "Dark Eldar", rows: [
         ["Reavers", "Bladevanes の武器行がユニットカード、印刷、Wiki に載りました (Dave, Ed)。"],
+      ] },
+      { label: "Space Marines", rows: [
+        ["Death Watch", "Digital weapons はユニットカード上の本物の近接武器になりました。Hand flamer と Pyre pistol は Pistol 2、S3。バイクは Devastating assault を得ます。"],
+      ] },
+      { label: "Orks", rows: [
+        ["Kill Rig", "Kill Rig と Battle Fortress は Hunta Rig と同じく Kustom job の一覧を表示します。"],
+      ] },
+      { label: "Imperial Guard", rows: [
+        ["Penal Legion Squad", "モデルごとの2つのアップグレードはシートどおりの名前になりました：Close combat weapon and Las pistol (+1)、Lasgun (+2)。"],
       ] },
     ],
     contrib: "👁️ 間違いを見つけましたか？アプリ内の不具合報告フォームをご利用ください — 部隊、交戦規模、アーキタイプ、画像を添えられます。",

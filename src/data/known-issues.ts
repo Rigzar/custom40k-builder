@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-orks-kustom-job-line-no-jobs-01",
+    status: "known",
+    title: "Orks: 21 infantry, bike and character units print \"Can get one Kustom job\" but no Kustom job can be taken by them",
+    description: "Reported by DemonGyro (Discord 2026-12-04) on the Kommandos; the same line is on Boyz, Skarboyz, Beast Snagga Boyz, Burna Boyz, Cybork Slashas, Nobz, Tankbustas, Flash Gitz, Lootas, Mek Gunz, Stormboyz, Deffkoptas, Warbikers, Squighog Boyz, Boss, Dok, Weirdboy, Painboyz, Mekboyz and Big Mek. The Orks Armory's Kustom jobs are each limited by their own text (\"Vehicle only\", \"Walker only\", \"Warbuggy only\", \"Mek, Big Mek, and Spanna only\"...), so a Boyz mob, a Kommando or a Weirdboy has no legal job and the line is a dead end; only the Meks reach theirs, through the Armory. Vehicles are fine (v1.06 listed the jobs on all of them; the Kill Rig and the Battle Fortress were missing them and are fixed). Not a script problem: the choice lists on these units have been empty since at least October. For Dominic or Unwise: either remove the line from those datasheets or say which jobs they may take.",
+  },
+  {
     id: "ki-warded-stacks-across-sources-01",
     status: "fixed",
     title: "GENERAL — a Warded upgrade did not improve a ward save that came from different gear",
