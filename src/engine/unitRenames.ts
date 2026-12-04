@@ -307,21 +307,33 @@ export function applyOptionGroupRemovals<T extends { unitName: string; optionQty
   return changed ? next : army;
 }
 
-/** Rewrite every armoury selection's itemName through {@link RENAMED_ARMORY_ITEMS}. */
-export function applyArmoryRenames<T extends { armory?: { itemName: string }[] }>(
+/**
+ * Armoury items the author MOVED to another section of the same armoury (faction → item → section).
+ * A saved selection stores which section it came from, and the resolver looks the item up there, so
+ * without this a moved item silently stops resolving. December 2026: Space Marines 1.17 turned the
+ * Death Watch "Digital weapons" from an equipment line into a real melee weapon.
+ */
+export const MOVED_ARMORY_SECTION: Record<string, Record<string, 'weapons' | 'equipment' | 'daemon_weapons'>> = {
+  'Space Marines': { 'Digital weapons': 'weapons' },
+};
+
+/** Rewrite every armoury selection's itemName through {@link RENAMED_ARMORY_ITEMS}, and its section through {@link MOVED_ARMORY_SECTION}. */
+export function applyArmoryRenames<T extends { armory?: { itemName: string; section?: string }[] }>(
   faction: string, army: T[],
 ): T[] {
   const table = RENAMED_ARMORY_ITEMS[faction];
-  if (!table) return army;
+  const moved = MOVED_ARMORY_SECTION[faction];
+  if (!table && !moved) return army;
   let changed = false;
   const next = army.map(e => {
     if (!e.armory?.length) return e;
     let hit = false;
     const armory = e.armory.map(a => {
-      const name = table[a.itemName];
-      if (!name) return a;
+      const name = table?.[a.itemName] ?? a.itemName;
+      const section = moved?.[name];
+      if (name === a.itemName && (!section || section === a.section)) return a;
       hit = true;
-      return { ...a, itemName: name };
+      return { ...a, itemName: name, ...(section ? { section } : {}) };
     });
     if (!hit) return e;
     changed = true;
