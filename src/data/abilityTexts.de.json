@@ -1641,7 +1641,6 @@
  "ab.flvt62": "Der Träger und seine angeschlossene Einheit erhalten die Fähigkeit „Seeking“ gegen feindliche Einheiten innerhalb von 12″.",
  "ab.9inxul": "Das Modell erhält die Fähigkeiten „Move Through Cover“ und „Infiltrator“. Nicht mit anderen Rüstungen kombinierbar.",
  "ab.1mrfp4t": "Statt seine eigenen Fernkampfwaffen einzusetzen, kann das Modell einem befreundeten Kreatur-Modell innerhalb von 6″ in dieser Runde +1 auf Trefferwürfe gewähren.",
- "ab.1fd7jum": "Das Modell erhält +6″ Movement, +1 Toughness, +1 Wound, ein Twin bolt rifle, den Typ „Bike“ und „Devastating Charge“ (siehe Outrider Squads). Nur für Infanterie.",
  "ab.obp4d9": "Das Modell erhält die Fähigkeiten „Deflect“ und „Parry“. Nur für Infanterie- und Jump-Pack-Einheiten.",
  "ab.1icyqyz": "Das Modell erhält +1 Toughness, +1 Attack, einen 2+ Armor-Rettungswurf, einen 5+ Ward-Rettungswurf und die Fähigkeiten „Massive(1)“, „Deep Strike“ und „Unyielding“. Nur für Infanterie. Nicht mit anderen Rüstungen kombinierbar.",
  "ab.1sl50l8": "Das Modell kann wie ein Psyker pro Kampfrunde 1 psychische Kraft bannen.",
@@ -1670,7 +1669,6 @@
  "ab.13leyy9": "Das Modell erhält die Fähigkeit „Stealth“, solange es keiner Einheit angeschlossen ist. Einzigartig.",
  "ab.jxwbps": "Eine Fernkampfwaffe des Modells erhält die Fähigkeit „Deadly(5+)“.",
  "ab.1ao459n": "Eine befreundete Einheit, die per Deep Strike innerhalb von 6″ des Trägers ankommt, weicht nicht ab.",
- "ab.z58ee0": "Das Modell kann pro Runde einen zusätzlichen Nahkampfangriff ausführen. Strength: 2 AP: -4 Damage: 1. Treffer verwunden automatisch.",
  "ab.f7awnz": "Eine Nahkampfwaffe des Modells erhält die Fähigkeit „Shield breaker(-1)“.",
  "ab.12fhktl": "Alle Bolt-Waffen des Modells können bei jeder Aktivierung einen der folgenden Vorteile erhalten:\n- Poison(3+)\n- Sunder(2)\n- +6″ Reichweite und -1 AP\nCombi-Waffen dürfen diese Munition mit dem „Bolt“-Teil ihres Profils nutzen.",
  "ab.tpodpy": "Das Modell und seine angeschlossene Einheit dürfen in jeder Rally-Phase eine einzelne Veteran-Fähigkeit wählen, die für die aktuelle Kampfrunde aktiv ist. Einzigartig.",
@@ -3302,5 +3300,7 @@
  "ab.x99z0l": "Fabricator claw array: Am Ende seiner Bewegung kann das Modell versuchen, ein Fahrzeug innerhalb von 3\" zu reparieren. Bei 4+ wird ein Ergebnis „Engine Damage“ oder „Weapon Damage“ vom Fahrzeug entfernt oder 1 Hull Point wiederhergestellt.",
  "ab.4rv9ks": "Enhanced Sporecloud: Befreundete Modelle innerhalb von 9\" profitieren von Obscuring Terrain.",
  "ab.1dag0b": "Sporecloud: Befreundete Einheiten innerhalb von 3\" profitieren von Obscuring Terrain. Die Reichweite erhöht sich um +3\" für jeden weiteren Venomthrope in der Einheit.",
- "ab.13ayn4c": "Resource Transmutation: Das Modell und seine angeschlossene Einheit erhalten „Deflagrate(5+)“ für alle Fernkampfwaffen."
+ "ab.13ayn4c": "Resource Transmutation: Das Modell und seine angeschlossene Einheit erhalten „Deflagrate(5+)“ für alle Fernkampfwaffen.",
+ "ab.6zqym1": "Das Modell erhält +6″ Movement, +1 Toughness, +1 Wound, ein Twin bolt rifle, den Typ „Bike“ und „Devastating assault“ (siehe Outrider Squads). Nur für Infanterie.",
+ "ab.3btr2f": "Die Einheit erhält einen Bonus von +1 auf Leadership und Kampfergebnisse. Solange der Bannerträger lebt, können Missionsziele, die von dieser Einheit gehalten werden, nicht von feindlichen Einheiten angefochten werden. Zusätzlich erhalten alle Modelle der Einheit +1 Attack. Einzigartig."
 }

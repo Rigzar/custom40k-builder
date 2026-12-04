@@ -1641,7 +1641,6 @@
  "ab.flvt62": "El portador y su unidad unida obtienen la habilidad «Seeking» contra unidades enemigas a 12″.",
  "ab.9inxul": "El modelo obtiene las habilidades «Move Through Cover» e «Infiltrator». No se puede combinar con otras armaduras.",
  "ab.1mrfp4t": "En lugar de usar sus propias armas a distancia, el modelo puede conceder a un modelo de criatura amigo a 6″ +1 a las tiradas de impactar esta ronda.",
- "ab.1fd7jum": "El modelo obtiene +6″ de movimiento, +1 Toughness, +1 Wound, un Twin bolt rifle, el tipo «Bike» y «Devastating Charge» (ver Outrider Squads). Solo para infantería.",
  "ab.obp4d9": "El modelo obtiene las habilidades «Deflect» y «Parry». Solo para unidades de infantería y Jump pack.",
  "ab.1icyqyz": "El modelo obtiene +1 Toughness, +1 Attack, una salvación de armadura de 2+, una salvación ward de 5+ y las habilidades «Massive(1)», «Deep Strike» y «Unyielding». Solo para infantería. No se puede combinar con otras armaduras.",
  "ab.1sl50l8": "El modelo puede disipar 1 poder psíquico por ronda de batalla como un psyker.",
@@ -1670,7 +1669,6 @@
  "ab.13leyy9": "El modelo obtiene la habilidad «Stealth» mientras no esté unido a una unidad. Único.",
  "ab.jxwbps": "Un arma a distancia del modelo obtiene la habilidad «Deadly(5+)».",
  "ab.1ao459n": "Una unidad amiga que llegue por Deep Strike a 6″ del portador no se desvía.",
- "ab.z58ee0": "El modelo puede hacer un ataque cuerpo a cuerpo adicional por ronda. Strength: 2 AP: -4 Damage: 1. Los impactos hieren automáticamente.",
  "ab.f7awnz": "Un arma cuerpo a cuerpo del modelo obtiene la habilidad «Shield breaker(-1)».",
  "ab.12fhktl": "Todas las armas Bolt del modelo pueden recibir uno de los siguientes beneficios en cada activación:\n- Poison(3+)\n- Sunder(2)\n- +6″ de alcance y -1 AP\nLas armas Combi pueden usar esta munición con la parte «Bolt» de su perfil.",
  "ab.tpodpy": "El modelo y su unidad unida pueden elegir una única habilidad de Veteran durante cada fase de Rally para que esté activa durante la ronda de batalla actual. Único.",
@@ -3302,5 +3300,7 @@
  "ab.x99z0l": "Fabricator claw array: Al final de su movimiento, el modelo puede intentar reparar un vehículo a menos de 3\". Con 4+, se elimina del vehículo un resultado de «Engine Damage» o «Weapon Damage», o se recupera 1 Hull Point.",
  "ab.4rv9ks": "Enhanced Sporecloud: Los modelos amigos a menos de 9\" se benefician de Obscuring Terrain.",
  "ab.1dag0b": "Sporecloud: Las unidades amigas a menos de 3\" se benefician de Obscuring Terrain. El alcance aumenta en +3\" por cada Venomthrope adicional en la unidad.",
- "ab.13ayn4c": "Resource Transmutation: El modelo y su unidad adjunta ganan «Deflagrate(5+)» para todas las armas a distancia."
+ "ab.13ayn4c": "Resource Transmutation: El modelo y su unidad adjunta ganan «Deflagrate(5+)» para todas las armas a distancia.",
+ "ab.6zqym1": "El modelo obtiene +6″ de movimiento, +1 Toughness, +1 Wound, un Twin bolt rifle, el tipo «Bike» y «Devastating assault» (ver Outrider Squads). Solo para infantería.",
+ "ab.3btr2f": "La unidad obtiene un bonificador de +1 a Leadership y a las resoluciones de combate. Mientras el portaestandarte esté vivo, los objetivos de misión que mantenga esta unidad no pueden ser disputados por unidades enemigas. Además, todos los modelos de la unidad obtienen +1 Attack. Único."
 }

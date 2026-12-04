@@ -104,6 +104,23 @@
       ]
     },
     {
+      "name": "Digital weapons",
+      "term_compat": true,
+      "gravis_compat": true,
+      "armour_compat": [
+        "Terminator",
+        "Gravis"
+      ],
+      "range": "-",
+      "type": "Melee",
+      "s": "2",
+      "ap": "-4",
+      "d": "1",
+      "abilities": "Extra Attack(1), Limit(1), Hits automatically wound the target",
+      "p_unit": null,
+      "p_char": 5
+    },
+    {
       "name": "Stasis bomb",
       "term_compat": false,
       "range": "6\"",
@@ -189,18 +206,6 @@
       "desc": "A friendly unit arriving within 6\" of the bearer via Deep Strike does not scatter.",
       "p_unit": 15,
       "p_char": 15
-    },
-    {
-      "name": "Digital weapons",
-      "term_compat": true,
-      "gravis_compat": true,
-      "armour_compat": [
-        "Terminator",
-        "Gravis"
-      ],
-      "desc": "The model can make one additional melee attack per round. Strength: 2 AP: -4 Damage: 1. Hits wound automatically.",
-      "p_unit": null,
-      "p_char": 5
     },
     {
       "name": "Phase weapon",

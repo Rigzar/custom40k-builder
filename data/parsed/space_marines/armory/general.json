@@ -1165,7 +1165,7 @@
     {
       "name": "Space Marine bike",
       "term_compat": false,
-      "desc": "The model gains +6\" movement, +1 Toughness, +1 Wound, a Twin bolt rifle, the \"Bike\" type, and \"Devastating Charge\" (see Outrider Squads). Only for infantry.",
+      "desc": "The model gains +6\" movement, +1 Toughness, +1 Wound, a Twin bolt rifle, the \"Bike\" type, and \"Devastating assault\" (see Outrider Squads). Only for infantry.",
       "p_unit": 36,
       "p_char": 47,
       "requires_keywords": [

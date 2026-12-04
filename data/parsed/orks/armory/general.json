@@ -674,7 +674,7 @@
         {
             "name": "Waaagh!-Bannerᴹ",
             "term_compat": false,
-            "desc": "The unit gains a bonus of +1 to Leadership and Combat resolutions. As long as the banner bearer is alive, Mission objectives that are held by this unit can not be contested by enemy units. Additionally, all models in the unot gain +1 Attack. Unique.",
+            "desc": "The unit gains a bonus of +1 to Leadership and Combat resolutions. As long as the banner bearer is alive, Mission objectives that are held by this unit can not be contested by enemy units. Additionally, all models in the unit gain +1 Attack. Unique.",
             "p_unit": 25,
             "p_char": 25
         },
