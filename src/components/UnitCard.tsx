@@ -10,7 +10,7 @@ import { localiseAbility, parseAbility } from '../data/coreRules';
 import { isWeaponTrait, extractWeaponGains, weaponCopiesPerModel, isOrkKustomJob } from '../engine/equipMods';
 import { wardSources, ownWardAbilities, markWardedCount } from '../lib/wardSave';
 import { resolveUnitProfile, isOptionAvailable, loadoutClauseFor, resolveClauseItems, findArmoryItem, removedAbilityNames, dropRemovedAbilities } from '../engine/resolver';
-import { armoryItemsLostByDeselecting, dropLegacyArmory } from '../utils/armoryGuard';
+import { armoryItemsLostByDeselecting, dropLegacyArmory, markArmoryLost } from '../utils/armoryGuard';
 import { OPT_IN_TRAITS, optInTraitApplies } from '../store/army';
 import { usesReputations, factionSymbolFile } from '../utils/factionLabel';
 import { powerMetaByName, powerEffectByName } from '../utils/psychicFormat';
@@ -1312,7 +1312,15 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
               {traitPool.includes('Black Crusade') && effectiveSlot === 'HQ' && (
                 <div className="mb-2">
                   <button
-                    onClick={() => store.setBlackCrusadeHQ(item.id, !item.blackCrusadeHQ)}
+                    onClick={() => {
+                      if (item.blackCrusadeHQ) {
+                        const lost = markArmoryLost({ ...item, blackCrusadeHQ: undefined }, u);
+                        if (lost.length > 0 && !confirm(tpl(t('armoryLostOnMarkChangeConfirm'), {
+                          count: lost.length, items: lost.map(a => a.itemName).join(', '),
+                        }))) return;
+                      }
+                      store.setBlackCrusadeHQ(item.id, !item.blackCrusadeHQ);
+                    }}
                     className={`w-full text-left text-[11px] px-3 py-1.5 border transition-colors
                       ${item.blackCrusadeHQ
                         ? 'bg-amber-900/40 border-amber-600 text-amber-300 font-semibold'
@@ -1346,7 +1354,15 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                         return (
                           <button
                             key={m}
-                            onClick={() => updateUnit(item.id, { mark: active ? null : m })}
+                            onClick={() => {
+                              // The old Mark's Armoury goes with it (Discord 2026-12-03): say so before it does.
+                              const nextMark = active ? null : m;
+                              const lost = markArmoryLost({ ...item, mark: nextMark }, u);
+                              if (lost.length > 0 && !confirm(tpl(t('armoryLostOnMarkChangeConfirm'), {
+                                count: lost.length, items: lost.map(a => a.itemName).join(', '),
+                              }))) return;
+                              updateUnit(item.id, { mark: nextMark });
+                            }}
                             className={`flex flex-col items-center gap-1 py-1.5 px-1 border transition-colors ${active ? st.active : `bg-zinc-950 ${st.idle} hover:bg-zinc-800/60`}`}
                           >
                             {MARK_ICON[m] && (
@@ -1517,6 +1533,11 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                           const lost = armoryItemsLostByDeselecting(item, u, realGi);
                           if (lost.length > 0 && !confirm(tpl(t('armoryLostOnDowngradeConfirm'), {
                             count: lost.length, items: lost.map(a => a.itemName).join(', '),
+                          }))) return;
+                          // Ascended Daemon Prince: the upgrade is every Mark, so the Mark armouries go with it.
+                          const markLost = markArmoryLost({ ...item, optionQty: { ...item.optionQty, [realGi]: { ...(item.optionQty?.[realGi] ?? {}), __inline: 0 } } }, u);
+                          if (markLost.length > 0 && !confirm(tpl(t('armoryLostOnMarkChangeConfirm'), {
+                            count: markLost.length, items: markLost.map(a => a.itemName).join(', '),
                           }))) return;
                         }
                         setQty(realGi, '__inline', active ? 0 : 1);

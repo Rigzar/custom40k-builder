@@ -263,6 +263,8 @@
  "skirmishDropsAllyConfirm": "スカーミッシュでは同盟軍を使えないため、切り替えると同盟分遣隊とその全部隊が削除されます。他の交戦規模に戻しても復元されません。続けますか？",
  "transportCapacityLabel": "輸送",
  "armoryLostOnDowngradeConfirm": "武器庫を使えるのは強化後のモデルだけなので、強化を外すとそのために購入した {count} 個のアイテムも削除されます：{items}。続けますか？",
+ "armoryLostOnMarkChangeConfirm": "印の武器庫は、部隊がその印を持っている間だけ使えるため、この変更でそこから購入した {count} 個のアイテムも削除されます：{items}。続けますか？",
+ "valMarkArmoryStale": "{unit}：{items} は、部隊がもう持っていない印の武器庫のものです。外すか、その印を付け直してください。",
  "campaign": "キャンペーン",
  "campaignAlphaTooltip": "惑星強襲キャンペーン（アルファ）",
  "login": "ログイン",

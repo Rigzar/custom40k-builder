@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-mark-armory-survives-mark-change-01",
+    status: "fixed",
+    title: "GENERAL — gear bought from a Mark's Armoury stayed on the unit after its Mark changed",
+    description: "Reported by DemonGyro (Discord 2026-12-03): a Chaos Lord with the Khorne Eviscerating blade and the Slaanesh Blastmaster, then set to Nurgle, kept both and nothing flagged them. The Mark armouries are open only while the unit carries that Mark. Changing or removing a Mark, dropping the Black Crusade champion or un-Ascending a Daemon Prince now confirms and removes what the unit can no longer take; a saved list that still has such items shows an error naming them. Guard: scripts/check_mark_armory_follows_mark.ts.",
+  },
+  {
     id: "ki-orks-dakkarig-equipped-with-empty-01",
     status: "known",
     title: "Orks Big Mek Dakkarig: the sheet's \"equipped with\" line names no weapons",

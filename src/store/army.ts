@@ -15,7 +15,7 @@ import { findArmoryItem } from '../engine/resolver';
 import { isPsykerOnlyTrait, traitExcludesUnit } from '../engine/traitEffects';
 import { parseInvSaveFromAbilities } from '../engine/equipMods';
 import { effectiveSubfactions, traitRequiredSubfaction } from '../engine/codex_dark_eldar/subfaction';
-import { armoryItemsLostByDeselecting, repairOrphanedArmory, dropLegacyArmory } from '../utils/armoryGuard';
+import { armoryItemsLostByDeselecting, repairOrphanedArmory, dropLegacyArmory, dropMarkArmory } from '../utils/armoryGuard';
 import { enforcerWeaponBonus } from '../lib/supportSystems';
 // TRAIT_EFFECTS import removed — vehicle trait cost now uses canonical pts_veh/pts_monster directly
 
@@ -642,9 +642,11 @@ export const useArmyStore = create<ArmyStore>()(
 
       setBlackCrusadeHQ: (id: string, v: boolean) => set((s: S) => ({
         army: s.army.map(e => {
-          if (e.id === id) return { ...e, blackCrusadeHQ: v || undefined };
+          // The champion holds all four Marks, so losing the flag takes the Mark armouries the other Marks do not cover.
+          const lose = (x: RosterEntry) => s.data ? dropMarkArmory(x, resolveUnit(x, s.data)) : x;
+          if (e.id === id) return lose({ ...e, blackCrusadeHQ: v || undefined });
           // Designating a new champion clears the flag on all other units
-          if (v) return { ...e, blackCrusadeHQ: undefined };
+          if (v) return lose({ ...e, blackCrusadeHQ: undefined });
           return e;
         }),
       })),
@@ -784,7 +786,9 @@ export const useArmyStore = create<ArmyStore>()(
         const newArmy = s.army.map((e: RosterEntry) => {
           if (e.id !== id) return e;
           const next = { ...e, ...patch };
-          return 'size' in patch && s.data ? clampOptionsToSize(next, s.data) : next;
+          const sized = 'size' in patch && s.data ? clampOptionsToSize(next, s.data) : next;
+          // A Mark's Armoury goes with the Mark (Discord 2026-12-03); UnitCard asks first.
+          return ('mark' in patch) && s.data ? dropMarkArmory(sized, resolveUnit(sized, s.data)) : sized;
         });
         // Re-sync traits when the mark changes (mark uses a veteran slot) OR when a Dark Eldar
         // unit's sub-faction pick changes — the pick gates which traits it pays for.
@@ -860,9 +864,11 @@ export const useArmyStore = create<ArmyStore>()(
           // load, duplicate — can leave gear behind that nothing grants; UnitCard asks first.
           const unit = qty === 0 && s.data ? resolveUnit(e, s.data) : null;
           const lost = unit ? armoryItemsLostByDeselecting(e, unit, gi, s.data!) : [];
-          if (lost.length === 0) return { ...e, optionQty: oq };
+          // Same for the Ascended Daemon Prince, whose upgrade is what gives it every Mark.
+          const dropMarks = (x: RosterEntry) => unit ? dropMarkArmory(x, unit) : x;
+          if (lost.length === 0) return dropMarks({ ...e, optionQty: oq });
           const dropped = new Set(lost.map(a => a.id));
-          return { ...e, optionQty: oq, armory: e.armory.filter(a => !dropped.has(a.id)) };
+          return dropMarks({ ...e, optionQty: oq, armory: e.armory.filter(a => !dropped.has(a.id)) });
         }),
       })),
 
