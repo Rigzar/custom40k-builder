@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-warded-stacks-across-sources-01",
+    status: "fixed",
+    title: "GENERAL — a Warded upgrade did not improve a ward save that came from different gear",
+    description: "Reported by Unwise (Discord 2026-12-03): the Honor Guard's Warded upgrade did not stack with Armory gear such as the Refractor field. Core Rules: Warded \"gains a 6+ ward save, or improves an existing ward save by +1 (to a maximum of 4+). Cumulative with itself.\" The ward save was worked out per source (datasheet, option, equipment, Mark) and the best one won, so a Bladeguard with a Refractor field read 5+. Warded is now counted across every source and applied once to the best save (4+ here). Guard: scripts/check_warded_stacks_across_sources.ts.",
+  },
+  {
     id: "ki-mark-armory-survives-mark-change-01",
     status: "fixed",
     title: "GENERAL — gear bought from a Mark's Armoury stayed on the unit after its Mark changed",

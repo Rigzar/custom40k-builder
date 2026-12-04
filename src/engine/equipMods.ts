@@ -835,7 +835,18 @@ const NUMBER_WORDS: Record<string, number> = {
  * corruption=4+, Warded=6+ (or improves existing), etc.
  * Returns the numeric value (e.g. 5 for "5+") or null if none found.
  */
-export function parseInvSaveFromAbilities(abilities: string[]): number | null {
+/** How many instances of the "Warded" ability these lines carry (a "...while within 6" of an objective" line is a moment, not a ward save, so it does not count). */
+export function countWarded(abilities: string[]): number {
+  return abilities.filter(ab => /(^|[^A-Za-z])Warded\b/i.test(ab) && !/\b(?:while|when|if)\b[^.]*\bwithin\b/i.test(ab)).length;
+}
+
+/**
+ * `includeWarded: false` leaves the "Warded" modifier out, for a caller that pools the ability across SEVERAL sources
+ * (datasheet, an option, equipment, a Mark) and applies it once to the best flat save: Warded "improves an existing ward
+ * save by +1", and that save may come from a different source than the Warded does (Honor Guard Bladeguard + Refractor
+ * field, Unwise, Discord 2026-12-03).
+ */
+export function parseInvSaveFromAbilities(abilities: string[], includeWarded = true): number | null {
   let best: number | null = null;
   for (const ab of abilities) {
     // Direct patterns: "X+ ward save" / "X+ ward save"
@@ -881,7 +892,7 @@ export function parseInvSaveFromAbilities(abilities: string[]): number | null {
   // It has to be applied AFTER the flat sources above, because what it improves is whatever they
   // settled on — and counted, not just detected, since two instances stack.
   // "...gain the Warded ability while within 6" of an objective" is a condition of a moment, not a ward save the unit has: it does not count here.
-  const warded = abilities.filter(ab => /(^|[^A-Za-z])Warded\b/i.test(ab) && !/\b(?:while|when|if)\b[^.]*\bwithin\b/i.test(ab)).length;
+  const warded = includeWarded ? countWarded(abilities) : 0;
   if (warded > 0) {
     // No ward save yet: the first instance grants 6+, and each further one improves it.
     let v = best ?? 7;
