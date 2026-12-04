@@ -232,16 +232,6 @@
             "inline_pts": 15,
             "variant_link": "Nob",
             "is_unique_per_army": false
-        },
-        {
-            "header": "Can get one Kustom job.",
-            "constraint": {
-                "type": "one"
-            },
-            "choices": [],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false
         }
     ],
     "abilities": [
