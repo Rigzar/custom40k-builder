@@ -39,6 +39,9 @@ const allWeapons = (rp: Any): Any[] => (rp.weaponGroups ?? []).flatMap((g: Any) 
     if (g) ok(g.choices.length > 0, `${n} (vehicle) lists its Kustom jobs`);
   }
 
+  // Unwise removed the line from the Kommandos datasheet (2026-12-04): no empty Kustom job group is left on it.
+  ok(!(orks.units['Kommandos'].option_groups ?? []).some((x: Any) => /Kustom job/i.test(x.header)), 'Kommandos has no Kustom job group');
+
   const sm: Any = await (FACTION_LOADERS as Any)['space_marines']();
   const u = sm.units['Lieutenant'];
   const sel = (itemName: string, source: string, section: string) => ({ id: itemName, itemName, source, section, points: 5, isCharacter: true });
