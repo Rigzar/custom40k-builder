@@ -325,6 +325,7 @@ function WeaponSection({ title, weapons, color, iconUrl }: {
 }
 
 function WeaponRow({ weapon: w, shade, color }: { weapon: PrintWeapon; shade: boolean; color: string }) {
+  const { language: lang } = useLanguage();
   // The name-only header of a multi-profile weapon has no stats on purpose — keep it, or the
   // weapon's own name never appears and the card shows two orphan "— Standard"/"— Overcharged"
   // lines (GitHub #77, Lieutenant with a Plasma pistol).
@@ -340,11 +341,16 @@ function WeaponRow({ weapon: w, shade, color }: { weapon: PrintWeapon; shade: bo
     ? ` <span style="font-size:.7em;font-weight:700;color:${color};opacity:.75;text-transform:uppercase"> [${rl(w.abilities)}]</span>`
     : '';
   const bg = shade ? PARCH_ALT : PARCHMENT;
+  // A weapon bought from the Armory is tagged (the rules treat it apart from the datasheet's); a firing-mode row ("— Overcharged") is not,
+  // its header line already carries the tag.
+  const armoryTag = w.fromArmory && !w.name.startsWith('— ')
+    ? ` <span style="font-size:.62em;font-weight:700;color:${color};border:1px solid ${color};opacity:.8;padding:0 3px;margin-left:3px;text-transform:uppercase;vertical-align:middle" title="${tFn(lang, 'armoryWeaponTip').replace(/"/g, '&quot;')}">${tFn(lang, 'armoryWeaponTag')}</span>`
+    : '';
   return (
     <>
       <tr style={{ backgroundColor: bg }}>
         <td style={{ textAlign: 'left', padding: '2px 7px', fontSize: '.79em', color: '#111', borderLeft: `2px solid ${color}28` }}>
-          <span dangerouslySetInnerHTML={{ __html: nm(w.name) + typeTag + abilityTag }} />
+          <span dangerouslySetInnerHTML={{ __html: nm(w.name) + armoryTag + typeTag + abilityTag }} />
         </td>
         {[w.range ?? '-', w.s ?? '-', w.ap ?? '-', w.d ?? '-'].map((v, i) => (
           <td key={i} style={{ textAlign: 'center', padding: '2px 4px', fontSize: '.79em', color: '#444' }}>{v}</td>

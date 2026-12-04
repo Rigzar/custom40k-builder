@@ -75,6 +75,8 @@ export type TranslationKey =
   | 'skirmishDropsAllyConfirm' | 'skirmishDropsArchetypeConfirm' | 'skirmishArchetypesOnly'
   | 'armoryLostOnDowngradeConfirm'
   | 'armoryLostOnMarkChangeConfirm'
+  | 'armoryWeaponTag'
+  | 'armoryWeaponTip'
   | 'valMarkArmoryStale'
   | 'transportCapacityLabel'
   | 'reaverLordPickLabel' | 'reaverLordChosenLabel' | 'reaverLordSearch'
@@ -864,6 +866,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     armoryLostOnDowngradeConfirm: 'Only the upgraded model has access to the Armory, so removing the upgrade also REMOVES the {count} item(s) bought for it: {items}. Continue?',
     armoryLostOnMarkChangeConfirm: 'A Mark\'s Armoury is only open while the unit carries that Mark, so this change also REMOVES the {count} item(s) bought from it: {items}. Continue?',
     valMarkArmoryStale: '{unit}: {items} come from a Mark armoury the unit no longer has the Mark for. Remove them or give the unit that Mark again.',
+    armoryWeaponTag: 'Armory',
+    armoryWeaponTip: 'Bought from the Armory. A model fires all the weapons on its datasheet OR one Armory weapon, and only one Armory weapon can give it extra attacks.',
     campaign: 'Campaign',
     campaignAlphaTooltip: 'Planetary Assault campaigns (ALPHA)',
     login: 'Log in',
@@ -2090,6 +2094,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     armoryLostOnDowngradeConfirm: 'Nur das verbesserte Modell hat Zugriff auf die Armory. Wird die Verbesserung entfernt, verschwinden auch die {count} dafür gekauften Gegenstände: {items}. Fortfahren?',
     armoryLostOnMarkChangeConfirm: 'Die Rüstkammer eines Mals steht nur offen, solange die Einheit dieses Mal trägt. Diese Änderung ENTFERNT daher auch die {count} daraus gekauften Gegenstände: {items}. Fortfahren?',
     valMarkArmoryStale: '{unit}: {items} stammen aus einer Mal-Rüstkammer, deren Mal die Einheit nicht mehr trägt. Entferne sie oder gib der Einheit das Mal zurück.',
+    armoryWeaponTag: 'Armory',
+    armoryWeaponTip: 'Aus der Armory gekauft. Ein Modell schießt mit allen Waffen seines Datenblatts ODER mit einer Armory-Waffe, und nur eine Armory-Waffe kann ihm Extra Attacks geben.',
     campaign: 'Feldzug',
     campaignAlphaTooltip: 'Planetary-Assault-Feldzüge (ALPHA)',
     login: 'Anmelden',
@@ -3314,6 +3320,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     armoryLostOnDowngradeConfirm: 'Solo el modelo mejorado tiene acceso a la armería, así que quitar la mejora ELIMINA también los {count} objeto(s) comprados para él: {items}. ¿Continuar?',
     armoryLostOnMarkChangeConfirm: 'La armería de una Marca solo está abierta mientras la unidad lleva esa Marca, así que este cambio ELIMINA también los {count} objeto(s) comprados en ella: {items}. ¿Continuar?',
     valMarkArmoryStale: '{unit}: {items} vienen de una armería de Marca que la unidad ya no tiene. Quítalos o devuélvele esa Marca.',
+    armoryWeaponTag: 'Armería',
+    armoryWeaponTip: 'Comprada en la armería. Un modelo dispara con todas las armas de su hoja O con una arma de armería, y solo una arma de armería puede darle ataques extra.',
     campaign: 'Campaña',
     campaignAlphaTooltip: 'Campañas Planetary Assault (ALPHA)',
     login: 'Iniciar sesión',

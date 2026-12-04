@@ -18,6 +18,7 @@ import { weaponBaseName, weaponMode, isModeRow, resolveChoiceWeapons } from '../
 import { getArchetypeRule, promotionFragment } from '../engine/archetypes';
 import { isSupportSystemGroup, supportSystemCap, supportSystemsOwned, enforcerWeaponBonus } from '../lib/supportSystems';
 import { markAccess } from '../lib/markAccess';
+import { ArmoryWeaponTag } from './ArmoryWeaponTag';
 import { hasAllMarksVariant, ascendedKeywordLine } from '../engine/slotOverrides';
 import { isAttendantModel, armoryTypeHolders } from '../lib/battleProfile';
 import { isPlatoonMemberUnit, listPlatoonAnchors, PLATOON_ANCHOR_UNIT } from '../engine/codex_imperial_guard/platoon';
@@ -2866,13 +2867,13 @@ function WeaponTable({ weapons, traitMap, count, countOverrides }: { weapons: We
               {startsModeGroup && (
                 <tr className="border-b border-zinc-700/40">
                   <td className="pt-1.5 pr-2 font-medium text-zinc-100 break-words">
-                    {rowCountRaw != null ? `${rowCountRaw}x ` : ''}{nm(base)}
+                    {rowCountRaw != null ? `${rowCountRaw}x ` : ''}{nm(base)}{w.fromArmory && <ArmoryWeaponTag />}
                   </td>
                   <td colSpan={6} />
                 </tr>
               )}
               <tr className={`border-b border-zinc-700/40 ${i % 2 !== 0 ? 'bg-zinc-800/30' : ''}`}>
-                <td className={`py-1.5 pr-2 font-medium break-words ${modeRow ? 'pl-3 text-zinc-400 text-[11px]' : 'text-zinc-100'}`}>{rowCount != null ? `${rowCount}x ` : ''}{displayName}</td>
+                <td className={`py-1.5 pr-2 font-medium break-words ${modeRow ? 'pl-3 text-zinc-400 text-[11px]' : 'text-zinc-100'}`}>{rowCount != null ? `${rowCount}x ` : ''}{displayName}{w.fromArmory && !modeRow && <ArmoryWeaponTag />}</td>
                 <td className="py-1.5 px-1 font-mono text-center text-zinc-300">{w.range || '—'}</td>
                 <td className="py-1.5 px-1 text-zinc-400 text-[11px] break-words">
                   {(() => {
