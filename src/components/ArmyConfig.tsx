@@ -470,7 +470,7 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                     {openTraitSlot !== null && (
                       <TraitPickerModal
                         traits={(() => {
-                          const openTraits = data.traits.filter(t => (!t.requires_archetype || t.requires_archetype === archetype) && !(traitGate && openTraitSlot === 0 && !traitGate.includes(t.name)));   // a trait the sheet writes "Blackshields only" is not offered to the other armies
+                          const openTraits = data.traits.filter(t => (!t.requires_archetype || t.requires_archetype === archetype) && (!t.requires_legacy || t.requires_legacy === legacy || t.requires_legacy === legacy2) && !(traitGate && openTraitSlot === 0 && !traitGate.includes(t.name)));   // a trait the sheet writes "Blackshields only" is not offered to the other armies
                           const own = openTraits.filter(t => !t.foreign_faction);
                           if (!foreignTraitMax) return own;
                           // This slot may still offer the borrowed list while the army is under

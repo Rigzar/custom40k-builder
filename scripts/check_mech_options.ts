@@ -35,12 +35,12 @@ const ok = (c: boolean, m: string) => { console.log((c ? 'PASS ' : 'FAIL ') + m)
     const unit = d.units[name]; const st: Any = { ...useArmyStore.getState(), data: d, traitPool: [] };
     return resolveUnitProfile(mk('p', name, optionQty), unit, st, d) as Any;
   };
-  const gs = groupOf('Castellax Battle-Automata', /Siege wrecker/);
+  const gs = groupOf('Castellax Battle-Automata', /Shock-charger and one Boltgun/);
   ok(gs >= 0 && JSON.stringify(d.units['Castellax Battle-Automata'].option_groups[gs].replaces) === '["Shock-charger","Boltgun"]', 'Castellax Siege wrecker swap names its real weapons: Shock-charger and Boltgun');
   const wc = d.units['Castellax Battle-Automata'].option_groups[gs].choices[0];
   ok(wc?.name === 'Siege wrecker' && wc.points === 15, 'Castellax Siege wrecker is a priced choice (15 pts), so it is not shown before it is bought');
-  const gb = groupOf('Castellax Battle-Automata', /either or both Boltguns/);
-  ok(JSON.stringify(d.units['Castellax Battle-Automata'].option_groups[gb].replaces) === '["Boltgun"]', 'Castellax "either or both Boltguns" replaces Boltgun');
+  const gb = groupOf('Castellax Battle-Automata', /swap each Boltgun/);
+  ok(JSON.stringify(d.units['Castellax Battle-Automata'].option_groups[gb].replaces) === '["Boltgun"]', 'Castellax "swap each Boltgun" replaces Boltgun');
   const gh = groupOf('Secutarii Peltasts', /Hammershot/);
   const hc = d.units['Secutarii Peltasts'].option_groups[gh].choices[0];
   ok(hc?.points === 5 && hc.per_model === true && JSON.stringify(hc.effect?.grants_weapons) === '["Galvanic Caster - Hammershot"]', 'Peltasts: Hammershot ammunition is +5 per model and grants the Hammershot profile');

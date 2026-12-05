@@ -3862,6 +3862,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
   for (const tn of state.traitPool) {
     const tr = data.traits.find(t => t.name === tn);
     if (tr?.requires_archetype && tr.requires_archetype !== state.archetype) items.push({ type: 'error', text: `${tn} can only be taken with the ${tr.requires_archetype} archetype.` });
+    if (tr?.requires_legacy && tr.requires_legacy !== state.legacy && tr.requires_legacy !== state.legacy2) items.push({ type: 'error', text: `${tn} requires the ${tr.requires_legacy} Legacy.` });
   }
   const traitGate = secondTraitGate(data.archetypes.find(x => x.name === state.archetype));
   if (traitGate && state.traitPool.length > 1 && !traitGate.includes(state.traitPool[0])) {
