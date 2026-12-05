@@ -42,6 +42,7 @@ const CloudSavesModal  = lazy(() => import('./components/CloudSavesModal').then(
 const CampaignModal    = lazy(() => import('./components/CampaignModal').then(m => ({ default: m.CampaignModal })));
 const EventsModal      = lazy(() => import('./components/EventsModal').then(m => ({ default: m.EventsModal })));
 const GitfindaModal    = lazy(() => import('./components/GitfindaModal').then(m => ({ default: m.GitfindaModal })));
+const CodexReader      = lazy(() => import('./components/CodexReader').then(m => ({ default: m.CodexReader })));
 const PrefsModal       = lazy(() => import('./components/PrefsModal').then(m => ({ default: m.PrefsModal })));
 const AdminPanel       = lazy(() => import('./components/AdminPanel').then(m => ({ default: m.AdminPanel })));
 
@@ -198,6 +199,9 @@ export default function App() {
   // admins until it has been run through with test data (see LandingPage's gated button).
   const [showEvents, setShowEvents]             = useState(false);
   const [showGitfinda, setShowGitfinda]         = useState(false);
+  // Codex reader (admins and alpha testers only): a faction's codex as an app. Opened by the 📖 button or by /?codex=<faction key>.
+  const [showCodex, setShowCodex]               = useState(false);
+  const [codexFaction, setCodexFaction]         = useState<string | undefined>(undefined);
   // Set when opened via the Account tab's "My Campaigns" quick-open, so CampaignModal expands
   // straight to that campaign instead of the plain index.
   const [campaignInitialOpenId, setCampaignInitialOpenId] = useState<number | undefined>(undefined);
@@ -207,6 +211,15 @@ export default function App() {
     if (!authLoading && isAlphaFaction(selectedFaction) && !canSeeAlpha) setSelectedFaction(null);
   }, [authLoading, selectedFaction, canSeeAlpha]);
   const [showAdmin, setShowAdmin] = useState(false);
+  useEffect(() => {
+    if (authLoading) return;
+    const params = new URLSearchParams(window.location.search);
+    const raw = params.get('codex');
+    if (raw === null) return;
+    params.delete('codex');
+    window.history.replaceState(null, '', window.location.pathname + (params.toString() ? `?${params}` : '') + window.location.hash);
+    if (canSeeAlpha) { setCodexFaction(raw || undefined); setShowCodex(true); }   // for anyone else the link does nothing
+  }, [authLoading, canSeeAlpha]);
   const [savedMsg, setSavedMsg]                 = useState('');
   const pendingLoad                             = useRef<SavedArmy | null>(null);
   // Admin-editable public settings — fetched once here (the landing page used to fetch them, which
@@ -841,6 +854,16 @@ export default function App() {
 
       {/* ── Field Manual — floating button, always visible on every screen ── */}
       {/* Hidden while Gitfinda is open: on a phone it sat right over the chat's Send button. */}
+      {!showGitfinda && !showCodex && canSeeAlpha && (
+      <button
+        onClick={() => setShowCodex(true)}
+        title="Codex reader"
+        className="fixed bottom-16 right-4 z-[60] flex items-center gap-1.5 bg-zinc-900/90 hover:bg-amber-800 text-amber-400 hover:text-white border border-amber-800/70 hover:border-amber-500 px-3 py-2 text-[11px] uppercase tracking-wide shadow-lg backdrop-blur transition-colors print:hidden"
+      >
+        <span>📖</span>
+        <span className="hidden sm:inline">Codex</span>
+      </button>
+      )}
       {!showGitfinda && (
       <button
         onClick={() => setShowCheatSheets(true)}
@@ -1326,6 +1349,9 @@ export default function App() {
         {showGitfinda && username && (
           <GitfindaModal username={username} focusPostId={gitfindaFocus ?? undefined}
             onClose={() => { setShowGitfinda(false); setGitfindaFocus(null); }} />
+        )}
+        {showCodex && canSeeAlpha && (
+          <CodexReader canSeeAlpha={canSeeAlpha} initialFaction={codexFaction} onClose={() => setShowCodex(false)} />
         )}
       </Suspense>
 
