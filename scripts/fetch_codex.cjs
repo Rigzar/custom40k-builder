@@ -44,7 +44,7 @@ const SHEETS = {
   leagues_of_votann:  ['1lZ6MxdCM710N-d4ba9RUSdhmeN8iJjzM5hlpVf73iPY', 'LeaguesofVotann1.8.ods'],
   necrons:            ['1hkc7MKcM4NrWr3GWIKcF9lYBx55CfQ9pBI6srKuzwOA', 'Necrons1.14.ods'],
   orks:               ['1gt2q98cnPczVyaujVWX56r2F_GJXBFp8IW9VpAWZ6qI', 'Orks1.9.ods'],
-  space_marines:      ['16Ri3G9Jx1NAzguMbTKtxsL8uaOq6hik3h7NVuU85mZA', 'SpaceMarines1.17.ods'],
+  space_marines:      ['16Ri3G9Jx1NAzguMbTKtxsL8uaOq6hik3h7NVuU85mZA', 'SpaceMarines1.18.ods'],
   tau_empire:         ['1S1Uub6VvvlBuxlqh61S5DhZYIKtdRHvkRs1CsIRgu8s', 'TauEmpire1.11.ods'],
   // The Core Rules doc links two Tyranid workbooks. The live one has 46 tabs and a normal Index;
   // the other has 40 and opens with "Designer's notes" — that is the author's test copy, not canon.

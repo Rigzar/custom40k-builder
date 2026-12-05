@@ -318,9 +318,9 @@
     {
       "name": "Skimmer bike",
       "term_compat": false,
-      "desc": "The model gains +6\" Movement, +1 Toughness, +1 Wound, a Magna-coil autocannon, the \"Jet bike\" type and the \"Vanguard\" ability. Only for infantry.",
+      "desc": "The model gains +6\" Movement, +1 Toughness, +1 Wound, a Magna-coil autocannon, and the \"Jet bike\" type. Only for infantry.",
       "p_unit": null,
-      "p_char": 85,
+      "p_char": 83,
       "effect": {
         "grants_weapons": [
           "Magna-coil autocannon"
