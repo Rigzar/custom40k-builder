@@ -120,7 +120,7 @@ function computeTraitSelections(
       // every faction regardless of how the effect's applies_to was modelled. Matches all phrasings:
       // "Only for creatures." / "Only for creature units." / "Only for creature models …".
       // A trait that ALSO has a vehicle part ("...Vehicles repair either one Engine Damage...", The Flesh is Weak) is open to vehicles.
-      if (unit.is_vehicle && /only for creature/i.test(def.desc) && !/vehicles?/i.test(def.desc)) return null;
+      if (unit.is_vehicle && /only for creature/i.test(def.desc) && !/\bvehicles?\b/i.test(def.desc)) return null;
 
       // "Only for Psykers." — Eldar's Children of Prophecy and Space Marines' Knowledge is Power.
       // The engine has only ever given these to psykers, and the picker stopped offering them to
@@ -1184,7 +1184,7 @@ function clampOptionsToSize(e: RosterEntry, data: FactionData): RosterEntry {
     if (g.applies_to_model || g.independent_choices || !oq[gi]) return;
     const c = g.constraint;
     // "All models may..." is taken by the whole unit or not at all (UnitCard toggles it): follow the size in both directions
-    if (c.type === 'every' && /^(all|the whole)/i.test(String(g.header).trim()) && !/each|any of the/i.test(g.header)) {
+    if (c.type === 'every' && /^(all|the whole)\b/i.test(String(g.header).trim()) && !/\beach\b|any of the/i.test(g.header)) {
       const group = Object.fromEntries(Object.entries(oq[gi]).map(([k, v]) => [k, k === '__inline' || !v ? v : e.size]));
       oq = { ...oq, [gi]: group as typeof oq[number] };
       return;

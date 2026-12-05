@@ -467,7 +467,10 @@ export function requiresWeaponTarget(desc: string | undefined): boolean {
  * and seven more). The other eleven are one per model.
  */
 export function allowsMultipleCopies(desc: string | undefined): boolean {
-  return /can be taken multiple times/i.test(desc ?? '');
+  // TWO WORDINGS: the Space Marines sheet 1.17 says "MAY be taken multiple times" (Relic of the
+  // Chapter, Psychic training), every other codex says "CAN be". Matching only "can" left both SM
+  // items stuck at one copy per model (Discord, R'shar and DemonGyro, 2026-12-04).
+  return /(?:can|may) be taken multiple times/i.test(desc ?? '');
 }
 
 /**
@@ -513,7 +516,12 @@ export function isEnumerableWeaponChoice(desc: string | undefined): boolean {
  *  Heavenfall blade (melee-only) lists just +1 Strength/-1 AP/+1 AT, no Range option. */
 export function parseEnumerableWeaponChoices(desc?: string | null): string[] {
   if (!desc) return [];
-  return Array.from(desc.matchAll(/-\s*Additional\s+([^\n(]+?)\s*(?:\(only for ranged weapons\))?\s*(?=\n|$)/gi))
+  // The list may reach us with its line breaks flattened to spaces ("...(only for ranged weapons)
+  // - Additional +1 Strength - Additional -1 AP - Additional +1 AT Every enhancement is unique...",
+  // which is how the Space Marines Relic of the Chapter was stored for a while and left its picker
+  // empty). So an option ends at a line break, at the next "- Additional", or at the closing
+  // "Every/Each enhancement..." sentence, not only at a line break.
+  return Array.from(desc.matchAll(/-\s*Additional\s+([^\n(]+?)\s*(?:\(only for ranged weapons\))?\s*(?=\n|$|\s-\s*Additional\b|\s(?:Every|Each)\s+(?:enhancement|improvement)\b)/gi))
     .map(m => m[1].trim());
 }
 
@@ -740,7 +748,7 @@ export const CHOSEN_WEAPON_GRANT_ITEMS: Record<string, ChosenWeaponEffect> = {
  *   "Must be purchased for each weapon separately."       → Master-crafted weapon
  */
 export function isMultipleAllowed(desc: string | undefined): boolean {
-  return /can be taken multiple times|purchased for each weapon/i.test(desc ?? '');
+  return /(?:can|may) be taken multiple times|purchased for each weapon/i.test(desc ?? '');
 }
 
 /**

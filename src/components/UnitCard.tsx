@@ -139,15 +139,6 @@ function unitMaxSize(u: Unit) {
   return u.models.reduce((s, m) => s + m.max, 0) || 1;
 }
 
-/** Look up an armory item's full data (range, type, stats) across all armory sources — the same ones the resolver
- *  searches, including the foreign armory an archetype grants (Traitor Guard: the Chaos Space Marines Armory and the
- *  Mark armories), supplements, allies and borrowed armories. The card had its own shorter list, so an item that only
- *  exists in a foreign armory (Juggernaut of Khorne, Daemonic armor...) was found for nothing: no description under it,
- *  no veteran/vehicle category (Discord, 2026-10-20). */
-function findArmoryItemData(data: FactionData, sel: ArmorySelection): ArmoryItem | undefined {
-  return findArmoryItem(data, sel);
-}
-
 const CAP_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 /** "up to three" is the sheet's number; when a promotion (Yngir) raises the cap the header states the cap in force. */
 function headerForPromotedCap(header: string, g: { constraint: { max?: number }; promoted_constraint?: unknown }, gc: { max?: number }): string {
@@ -187,6 +178,16 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   const rule = getArchetypeRule(effectiveArchetypeFor(item, store));
   const promoRule = item.archetypeHqUpgrade ? rule?.hqPromotion : null;
   const u = promoRule?.grantsArmoryAccess && promotionFragment(promoRule, uPlain.name) ? { ...uPlain, armory_as_character: true } : uPlain;
+  // Look up an armory item's full data (range, type, stats) across all armory sources — the same ones the resolver
+  // searches, including the foreign armory an archetype grants (Traitor Guard: the Chaos Space Marines Armory and the
+  // Mark armories), supplements, allies and borrowed armories. The card had its own shorter list, so an item that only
+  // exists in a foreign armory (Juggernaut of Khorne, Daemonic armor...) was found for nothing: no description under it,
+  // no veteran/vehicle category (Discord, 2026-10-20).
+  // Nineteen armoury items exist twice under one name: once for models and once as the VEHICLE
+  // version (Black Templars' Blessed hull, IG's Vox, T'au's Target lock...). Looking one up without
+  // saying who is asking returned the first, so a vehicle's upgrade was filed under "general
+  // equipment" and left out of the Vehicle upgrades list on its own card.
+  const findArmoryItemData = (d: FactionData, sel: ArmorySelection): ArmoryItem | undefined => findArmoryItem(d, sel, !!u.is_vehicle);
 
   const rp = resolveUnitProfile(item, u, store, data);
   const {
@@ -1793,7 +1794,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
               const qty = item.optionQty?.[realGi]?.[ci] ?? 0;
               // "All models may swap / remove / be equipped with..." is ONE decision for the whole unit: a toggle that takes every model at once, never a count one by one
               // ("Every Terminator may..." keeps its stepper: there each model decides). Taking one entry of such a list drops the others.
-              const allOrNothing = isEvery && /^(all|the whole)/i.test(String(g.header).trim()) && groupMax != null && !_perCopyHeader;
+              const allOrNothing = isEvery && /^(all|the whole)\b/i.test(String(g.header).trim()) && groupMax != null && !_perCopyHeader;
               const canUseQty = ['per_n', 'fixed_max', 'every'].includes(gc.type) && !allOrNothing;
               // Independent choices measure against their own quantity, capped at 1 each — Tyranid
               // Biomorphs are a one-time flat buy per unit ("Point costs are paid per unit," ods
