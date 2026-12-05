@@ -320,8 +320,8 @@
       "name": "Revoltingly Resilient",
       "term_compat": true,
       "desc": "The model gains the \"Regeneration(1)\" ability.",
-      "p_unit": 15,
-      "p_char": 25,
+      "p_unit": 12,
+      "p_char": 15,
       "armour_compat": [
         "Terminator"
       ]

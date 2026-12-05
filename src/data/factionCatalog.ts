@@ -68,7 +68,7 @@ export const CATEGORIES: FactionCategory[] = [
     icon: '/category-icons/imperium.svg',
     pillFg: '#c8b56a', pillFgLight: '#6b5a17', dividerColor: '#3a3520',
     factions: [
-      { key: 'space_marines',      name: 'Space Marines',      available: true, status: 'complete', version: '1.17' },
+      { key: 'space_marines',      name: 'Space Marines',      available: true, status: 'complete', version: '1.18' },
       { key: 'imperial_guard',     name: 'Imperial Guard',     available: true, status: 'complete', version: '1.16' },
       { key: 'adeptus_mechanicus', name: 'Adeptus Mechanicus', available: true, status: 'complete', version: '1.7' },
       { key: 'adeptus_custodes',   name: 'Adeptus Custodes',   available: true, status: 'complete', version: '1.9' },

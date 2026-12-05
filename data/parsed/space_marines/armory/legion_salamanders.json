@@ -57,6 +57,30 @@
       "p_char": 5
     },
     {
+      "name": "Forgefather",
+      "term_compat": true,
+      "gravis_compat": true,
+      "armour_compat": [
+        "Terminator",
+        "Gravis"
+      ],
+      "desc": "Select one creature unit at the start of the first battle round. The model and the unit gain a cumulative instance of the \"Master-crafted\" ability on all their melee and \"Auto Hit\" weapons. Unique.",
+      "p_unit": null,
+      "p_char": 15
+    },
+    {
+      "name": "Miraculous constitution",
+      "term_compat": true,
+      "gravis_compat": true,
+      "armour_compat": [
+        "Terminator",
+        "Gravis"
+      ],
+      "desc": "The model gains the \"Regeneration(1)\" ability.",
+      "p_unit": null,
+      "p_char": 12
+    },
+    {
       "name": "Promethean masterwork",
       "term_compat": true,
       "gravis_compat": true,
