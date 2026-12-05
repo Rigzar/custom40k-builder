@@ -17,7 +17,7 @@
             "name": "Magos Dominus",
             "min": 1,
             "max": 1,
-            "points": 55
+            "points": 60
         }
     ],
     "variant_models": [
@@ -37,10 +37,10 @@
             "name": "Archmagos Dominus",
             "min": 0,
             "max": 1,
-            "points": 85
+            "points": 90
         }
     ],
-    "equipped_with": "A Magos is equipped with: Bionics; Las pistol, Power sword, Cortex Controller",
+    "equipped_with": "A Magos is equipped with: Bionics; Las pistol, Cortex Controller",
     "weapons": [
         {
             "name": "Archaeotech pistol",
@@ -196,6 +196,24 @@
             "abilities": "AT(2), Overheating"
         },
         {
+            "name": "Power axe",
+            "range": "-",
+            "type": "Melee",
+            "s": "+2",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Power maul",
+            "range": "-",
+            "type": "Melee",
+            "s": "+3",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
             "name": "Power sword",
             "range": "-",
             "type": "Melee",
@@ -238,7 +256,7 @@
             "s": "5",
             "ap": "-1",
             "d": "1",
-            "abilities": "Soul burn(6+)"
+            "abilities": "Deadly(5+)"
         }
     ],
     "option_groups": [
@@ -251,6 +269,29 @@
             "inline_pts": 15,
             "variant_link": "Archmagos Dominus",
             "is_unique_per_army": true
+        },
+        {
+            "header": "May take one of the following",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Power sword",
+                    "points": 6
+                },
+                {
+                    "name": "Power axe",
+                    "points": 6
+                },
+                {
+                    "name": "Power maul",
+                    "points": 6
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
         },
         {
             "header": "May swap Las pistol with",
@@ -271,12 +312,12 @@
                     "points": 13
                 },
                 {
-                    "name": "Photon gauntlet",
-                    "points": 17
-                },
-                {
                     "name": "Plasma pistol",
                     "points": 21
+                },
+                {
+                    "name": "Photon gauntlet",
+                    "points": 30
                 }
             ],
             "inline_pts": null,
@@ -287,7 +328,7 @@
             ]
         },
         {
-            "header": "May be equipped with one of the following",
+            "header": "May take one of the following",
             "constraint": {
                 "type": "one"
             },
@@ -302,7 +343,7 @@
                 },
                 {
                     "name": "Machinator Array",
-                    "points": 30
+                    "points": 41
                 }
             ],
             "inline_pts": null,
@@ -310,7 +351,7 @@
             "is_unique_per_army": false
         },
         {
-            "header": "May be equipped with one of the following",
+            "header": "May take one of the following",
             "constraint": {
                 "type": "one"
             },
@@ -368,7 +409,7 @@
             "is_unique_per_army": false
         },
         {
-            "header": "May take an Abeyant for +45 points. The model gains +1 Strength, +1 Toughness, +2 Wounds, the \"Anti-Grav\" ability, the \"Monstrous Infantry\" unit type.",
+            "header": "May take an Abeyant for +45 points. The model gains +1 Strength, +1 Toughness, +1 Wounds, the \"Anti-Grav\" ability, the \"Monstrous Infantry\" unit type.",
             "constraint": {
                 "type": "one"
             },
@@ -398,5 +439,5 @@
     "advisor": false,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 55
+    "min_cost": 60
 }

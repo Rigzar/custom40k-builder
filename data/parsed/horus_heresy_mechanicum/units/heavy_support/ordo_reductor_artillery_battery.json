@@ -21,7 +21,7 @@
         }
     ],
     "variant_models": [],
-    "equipped_with": "Every model is equipped with: Whirlwind launcher with Castellan and Vengeance missile ammuntion.",
+    "equipped_with": "Every model is equipped with: Whirlwind missile launcher.",
     "weapons": [
         {
             "name": "Demolisher cannon",
@@ -93,7 +93,7 @@
             "s": "9",
             "ap": "-4",
             "d": "3",
-            "abilities": "AT(3)"
+            "abilities": "AT(2)"
         },
         {
             "name": "Whirlwind missile launcher - Castellan",
@@ -209,7 +209,9 @@
         "Ordo Reductor: The unit may only be taken in an army with a Magos Reductor/Archmagos Reductor."
     ],
     "unit_type": "Vehicle",
-    "keywords": [],
+    "keywords": [
+        "Ordo Reductor"
+    ],
     "is_vehicle": true,
     "is_character": false,
     "is_monster": false,

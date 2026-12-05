@@ -72,7 +72,7 @@
             "name": "Rad cleanser",
             "range": "9\"",
             "type": "Assault 4",
-            "s": "5",
+            "s": "2",
             "ap": "-1",
             "d": "1",
             "abilities": "Auto Hit, Rad, Sunder(1)"
@@ -111,7 +111,7 @@
             "s": "5",
             "ap": "-1",
             "d": "1",
-            "abilities": "Soul Burn(6+)"
+            "abilities": "Deadly(5+)"
         }
     ],
     "option_groups": [

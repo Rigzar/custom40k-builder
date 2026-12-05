@@ -3,7 +3,7 @@
     "models": [
         {
             "stats": {
-                "M": "12\"",
+                "M": "10\"",
                 "WS": "-",
                 "BS": "3+",
                 "S": "7",
@@ -12,7 +12,7 @@
                 "REAR": "14",
                 "I": "3",
                 "A": "1",
-                "HP": "4"
+                "HP": "5"
             },
             "name": "Macrocarid Explorator",
             "min": 1,
@@ -24,6 +24,33 @@
     "equipped_with": "A Macrocarid Explorator is equipped with: Mauler bolt cannon.",
     "weapons": [
         {
+            "name": "Conversion beamer - Short range",
+            "range": "0\" - 24\"",
+            "type": "Heavy 1",
+            "s": "6",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Conversion beamer - Mid range",
+            "range": "24\" - 48\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "AT(1), Blast(4)"
+        },
+        {
+            "name": "Conversion beamer - Long range",
+            "range": "48\" - 72\"",
+            "type": "Heavy 1",
+            "s": "10",
+            "ap": "-3",
+            "d": "3",
+            "abilities": "AT(2), Blast(4)"
+        },
+        {
             "name": "Graviton imploder",
             "range": "18\"",
             "type": "Heavy 2",
@@ -33,13 +60,22 @@
             "abilities": "AT(1), Graviton, Suppression(6)"
         },
         {
+            "name": "Irradiation engine",
+            "range": "18\"",
+            "type": "Assault 4",
+            "s": "5",
+            "ap": "-4",
+            "d": "1",
+            "abilities": "Auto Hit, Poison(2+), Rad, Sunder(1)"
+        },
+        {
             "name": "Lascannon",
             "range": "48\"",
             "type": "Heavy 1",
             "s": "9",
             "ap": "-4",
             "d": "3",
-            "abilities": "AT(3)"
+            "abilities": "AT(2)"
         },
         {
             "name": "Mauler bolt cannon",
@@ -51,13 +87,76 @@
             "abilities": "-"
         },
         {
+            "name": "Multi-melta",
+            "range": "24\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "2",
+            "abilities": "AT(2), Melta"
+        },
+        {
+            "name": "Servo-rig",
+            "range": "3\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "-"
+        },
+        {
+            "name": "Twin plasma fusil - Standard",
+            "range": "24\"",
+            "type": "Heavy 4",
+            "s": "7",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "AT(1)"
+        },
+        {
+            "name": "Twin plasma fusil - Overheating",
+            "range": "24\"",
+            "type": "Heavy 4",
+            "s": "8",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "AT(2), Overheating"
+        },
+        {
+            "name": "Twin mauler bolt cannon",
+            "range": "24\"",
+            "type": "Rapid Fire 4",
+            "s": "6",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Twin lascannon",
+            "range": "48\"",
+            "type": "Heavy 2",
+            "s": "9",
+            "ap": "-4",
+            "d": "3",
+            "abilities": "AT(2)"
+        },
+        {
             "name": "Twin rad cleanser",
-            "range": "18\"",
-            "type": "Assault 8",
+            "range": "9\"",
+            "type": "Assault 4",
             "s": "2",
             "ap": "-4",
             "d": "1",
-            "abilities": "Auto Hit, Poison(2+), Rad, Sunder(1)"
+            "abilities": "Auto Hit, Poison(2+), Shred, Rad, Sunder(1)"
+        },
+        {
+            "name": "Volkite culverin",
+            "range": "45\"",
+            "type": "Heavy 3",
+            "s": "6",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Deadly(5+)"
         }
     ],
     "option_groups": [
@@ -68,8 +167,32 @@
             },
             "choices": [
                 {
+                    "name": "Volkite culverin",
+                    "points": 4
+                },
+                {
+                    "name": "Multi-melta",
+                    "points": 15
+                },
+                {
+                    "name": "Lascannon",
+                    "points": 37
+                },
+                {
                     "name": "Graviton imploder",
                     "points": 37
+                },
+                {
+                    "name": "Twin rad cleanser",
+                    "points": 38
+                },
+                {
+                    "name": "Twin plasma fusil",
+                    "points": 63
+                },
+                {
+                    "name": "Conversion beamer",
+                    "points": 71
                 }
             ],
             "inline_pts": null,
@@ -80,28 +203,46 @@
             ]
         },
         {
+            "header": "May be equipped with one of the following",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Twin mauler bolt cannon",
+                    "points": 0
+                },
+                {
+                    "name": "2 Irradiation engine",
+                    "points": 46,
+                    "effect": {
+                        "grants_weapons": [
+                            "Irradiation engine"
+                        ]
+                    }
+                },
+                {
+                    "name": "Twin lascannons",
+                    "points": 138
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
             "header": "May be equipped with",
             "constraint": {
                 "type": "one"
             },
             "choices": [
                 {
-                    "name": "2 Twin rad cleanser",
-                    "points": 38,
-                    "effect": {
-                        "grants_weapons": [
-                            "Twin rad cleanser"
-                        ]
-                    }
+                    "name": "Servo-rig",
+                    "points": 5
                 },
                 {
-                    "name": "2 Lascannons",
-                    "points": 138,
-                    "effect": {
-                        "grants_weapons": [
-                            "Lascannon"
-                        ]
-                    }
+                    "name": "Exploratory Augury Web",
+                    "points": 15
                 }
             ],
             "inline_pts": null,
@@ -113,7 +254,8 @@
         "Move Through Cover",
         "Anbaric claw: The model causes double hits when performing a Tank Shock",
         "Flare Shield: Ranged attacks against the front armor of this vehicle have -1 Strength.",
-        "Transport: This model has a transport capacity of 10 infantry models."
+        "Explorator Augury Web: At the beginning of this model's activation, choose to either gain the benefits of \"Augury scanner\" or \"Nuncio-vox\". The model's transport capacity is reduced to 8.",
+        "Transport: This model has a transport capacity of 13 infantry models. Models ignore Massive(1) for calculating carry capacity.. Models with Massive(2) or higher count their value as being 1 lower (eg. Massive(2) is treated as Massive(1), etc)."
     ],
     "unit_type": "Vehicle",
     "keywords": [],

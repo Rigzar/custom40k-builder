@@ -75,7 +75,7 @@
             "s": "5",
             "ap": "-4",
             "d": "1",
-            "abilities": "Auto Hit, Rad, Sunder(1)"
+            "abilities": "Auto Hit, Poison(2+), Rad, Sunder(1)"
         },
         {
             "name": "Conversion beamer - Short range",
@@ -106,12 +106,12 @@
         },
         {
             "name": "Volkite culverin",
-            "range": "48\"",
+            "range": "45\"",
             "type": "Heavy 3",
             "s": "6",
             "ap": "-1",
             "d": "1",
-            "abilities": "Soul burn(6+)"
+            "abilities": "Deadly(5+)"
         },
         {
             "name": "Krak grenades",

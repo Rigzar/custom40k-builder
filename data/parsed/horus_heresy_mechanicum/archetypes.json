@@ -2,7 +2,7 @@
   "archetypes": [
     {
       "name": "Dark Mechanicum (HH)",
-      "desc": "- Venomcrawlers, Defilers, Decimators, Blood Slaughterers, Forgefiends, Maulerfiends, and Heldrakes may be taken from the \"Chaos Space Marine\" codex. These gain the \"Corrupted Engine\" keyword.\n- May take the Aethertek, Malamina, Malifikite or Nekrotek Orders of High Techno Arcana for +15 points each.\n- Models with access to the Armory can also access the Chaos Space Marine Armory.\n- Unique equipment, or equipment with the same description or effect, cannot be selected twice."
+      "desc": "- Venomcrawlers, Defilers, Decimators, Blood Slaughterers, Forgefiends, Maulerfiends, and Heldrakes may be taken from the \"Chaos Space Marine\" codex. These gain the <Corrupted Engine> keyword.\n- Models with access to the Armory can also access the Chaos Space Marine Armory.\n- Unique equipment, or equipment with the same description or effect, cannot be selected twice.\n- May only select the Servants of the Warmaster Legacy."
     },
     {
       "name": "Ordo Reductor War Covenant",
@@ -10,22 +10,31 @@
     },
     {
       "name": "Legio Cybernetica Battle Cohort",
-      "desc": "- Must include a Magos Dominus/Archmagos Dominus. \n- The majority of units per slot must be <Cybernetica> units. \n- Cybernetica range is increased to 24\"."
-    },
-    {
-      "name": "Mandate of the Archmandrite",
-      "desc": "- Must include a Magos Prime or Archmagos Prime with the Archmandrite upgrade. \n- The army gets access to to all units from the \"Adeptus Mechanicus\" codex.\n- May select Army traits from this codex and/or from the \"Adeptus Mechanicus\" codex."
+      "desc": "- Must include a Magos Dominus/Archmagos Dominus. \n- The majority of units per slot must be <Cybernetica> units. \n- Cybernetica range is increased to 24\".\n- May not use <Ordo Reductor> units."
     },
     {
       "name": "Magii of the Autokratoris",
-      "desc": "- Must include a Magos Prime or Archmagos Prime with the Ordinator upgrade.\n- Must have more Secutarii Hoplites or Secutarii Peltasts (combine the total number of units) than other Troops.\n- Ordinator Bombardment replaces Ammo(1) with Ammo(2)."
+      "desc": "- Must include a Magos Prime or Archmagos Prime with the Ordinator upgrade.\n- Must have more Skitarii Battle-Pilgrym Corpus, Secutarii Hoplites or Secutarii Peltasts (combine the total number of units) than other Troops.\n- Friendly Troops units gain Vanguard.\n- May not take <Cybernetica> units."
     },
     {
       "name": "Stataraga",
-      "desc": "- Vorax Battle-Automata may be taken as Troops.\n- Must have more Castellax Battle-Automata and Vorax Battle-Automata (combine the total number of units) than other Troops.\n- May take only one vehicle."
+      "desc": "- Vorax Battle-Automata may be taken as Troops.\n- Must have more Castellax Battle-Automata and Vorax Battle-Automata (combine the total number of units) than other Troops.\n- May take only one vehicle. \n- May not take <Ordo Reductor> units."
     }
   ],
-  "legacies": [],
+  "legacies": [
+    {
+      "name": "Servants of the Emperor",
+      "desc": "Gains access to the Loyalist Armory. All models gain <Loyalist>."
+    },
+    {
+      "name": "Servants of the Warmaster",
+      "desc": "Gains access to the Traitor Armory. All models gain <Traitor>."
+    },
+    {
+      "name": "Scions of the Explorator Fleets",
+      "desc": "Gains access to the Explorator Armory."
+    }
+  ],
   "traits": [
     {
       "name": "Walkers in Ruin",
@@ -47,7 +56,7 @@
     },
     {
       "name": "Blessed Autosimulacra",
-      "desc": "Vehicles repair either one Engine Damage or Weapon Damage on themselves during each Rally phase.",
+      "desc": "Vehicles repair either one Engine Damage or Weapon Damage on themselves during each Rally phase. (This cannot restore weapons with Ammo(X))",
       "pts_unit": "0",
       "pts_char": "0",
       "pts_monster": "5*",
@@ -56,7 +65,7 @@
     },
     {
       "name": "Dread Rites",
-      "desc": "The unit gains the Aegis(6+) ability",
+      "desc": "The unit gains the Aegis(6+) ability.",
       "pts_unit": "5",
       "pts_char": "5",
       "pts_monster": "5",
@@ -84,10 +93,55 @@
     {
       "name": "Enhanced Locomotion",
       "desc": "The unit gains Haste(2\").",
-      "pts_unit": null,
-      "pts_char": null,
-      "pts_monster": null,
-      "pts_veh": null,
+      "pts_unit": "5",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": "5",
+      "enables_second_legacy": false
+    },
+    {
+      "name": "Entrenchment Protocols",
+      "desc": "Non-vehicle unit gain \"Use Cover\" when performing Stand and Shoot orders until end of their first activation.",
+      "pts_unit": "5",
+      "pts_char": "5",
+      "pts_monster": "0",
+      "pts_veh": "0",
+      "enables_second_legacy": false
+    },
+    {
+      "name": "Work of the Malefikiteᵂ",
+      "desc": "Units with the \"Cybernetica\" special rule in this army may swap their \"Cybernetica\" special rule for the \"Ruinous Cybernetica\" special rule instead.",
+      "pts_unit": "5",
+      "pts_char": "0",
+      "pts_monster": "10",
+      "pts_veh": "10",
+      "enables_second_legacy": false
+    },
+    {
+      "name": "Work of the Nekrotekᵂ",
+      "desc": "All friendly <Cybernetica> models gain the \"Regeneration(1)\" special rule.",
+      "pts_unit": "5",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": "5",
+      "enables_second_legacy": false
+    },
+    {
+      "name": "Work of the Malagra",
+      "desc": "Friendly Tech-Priest Auxilia units gain Outflank and Vanguard.",
+      "pts_unit": "5",
+      "pts_char": "0",
+      "pts_monster": "0",
+      "pts_veh": "0",
+      "enables_second_legacy": false
+    },
+    {
+      "name": "Work of the Cybernetica",
+      "desc": "All friendly <Cybernetica> units ranged weapons gain Sunder(1) ability.",
+      "pts_unit": "5",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": "5",
       "enables_second_legacy": false
     }
   ],

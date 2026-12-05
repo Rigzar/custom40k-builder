@@ -1,0 +1,21 @@
+{
+  "name": "Explorator Armory",
+  "weapons": [],
+  "equipment": [
+    {
+      "name": "Decima Invictus",
+      "term_compat": false,
+      "desc": "This model gains Regeneration(1).",
+      "p_unit": null,
+      "p_char": 5
+    },
+    {
+      "name": "Teleport Protocol",
+      "term_compat": false,
+      "desc": "Once per game at the end of this model's activation, if it is not engaged in Melee Combat, you can put it in reserves. The model gains Deep Strike. Unique.",
+      "p_unit": null,
+      "p_char": 10
+    }
+  ],
+  "daemon_weapons": []
+}

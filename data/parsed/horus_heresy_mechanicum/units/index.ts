@@ -29,10 +29,12 @@ import hq_magos_dominus from './hq/magos_dominus.json';
 import hq_magos_prime from './hq/magos_prime.json';
 import hq_magos_reductor from './hq/magos_reductor.json';
 import hq_secutarii_axiarch from './hq/secutarii_axiarch.json';
+import hq_skitarii_battle_pilgrym_marshal from './hq/skitarii_battle_pilgrym_marshal.json';
 import troops_castellax_battle_automata from './troops/castellax_battle_automata.json';
 import troops_scyllax_guardian_automata from './troops/scyllax_guardian_automata.json';
 import troops_secutarii_hoplites from './troops/secutarii_hoplites.json';
 import troops_secutarii_peltasts from './troops/secutarii_peltasts.json';
+import troops_skitarii_battle_pilgrym_corpus from './troops/skitarii_battle_pilgrym_corpus.json';
 import troops_tech_thralls from './troops/tech_thralls.json';
 import troops_thallax_cohort from './troops/thallax_cohort.json';
 
@@ -61,6 +63,7 @@ export const slot_to_units: Record<string, string[]> = {
     "Scyllax Guardian-Automata",
     "Secutarii Hoplites",
     "Secutarii Peltasts",
+    "Skitarii Battle-Pilgrym Corpus",
     "Tech-thralls",
     "Thallax Cohort"
   ],
@@ -81,7 +84,8 @@ export const slot_to_units: Record<string, string[]> = {
     "Magos Dominus",
     "Magos Prime",
     "Magos Reductor",
-    "Secutarii Axiarch"
+    "Secutarii Axiarch",
+    "Skitarii Battle-Pilgrym Marshal"
   ]
 };
 
@@ -101,6 +105,7 @@ export const units: Record<string, Unit> = {
   "Scyllax Guardian-Automata": troops_scyllax_guardian_automata as unknown as Unit,
   "Secutarii Hoplites": troops_secutarii_hoplites as unknown as Unit,
   "Secutarii Peltasts": troops_secutarii_peltasts as unknown as Unit,
+  "Skitarii Battle-Pilgrym Corpus": troops_skitarii_battle_pilgrym_corpus as unknown as Unit,
   "Tech-thralls": troops_tech_thralls as unknown as Unit,
   "Thallax Cohort": troops_thallax_cohort as unknown as Unit,
   "Karacnos Assault Tank": heavy_support_karacnos_assault_tank as unknown as Unit,
@@ -116,4 +121,5 @@ export const units: Record<string, Unit> = {
   "Magos Prime": hq_magos_prime as unknown as Unit,
   "Magos Reductor": hq_magos_reductor as unknown as Unit,
   "Secutarii Axiarch": hq_secutarii_axiarch as unknown as Unit,
+  "Skitarii Battle-Pilgrym Marshal": hq_skitarii_battle_pilgrym_marshal as unknown as Unit,
 };

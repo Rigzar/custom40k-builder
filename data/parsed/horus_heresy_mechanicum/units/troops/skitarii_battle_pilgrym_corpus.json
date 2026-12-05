@@ -1,0 +1,173 @@
+{
+    "name": "Skitarii Battle-Pilgrym Corpus",
+    "models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "4+",
+                "BS": "4+",
+                "S": "3",
+                "T": "4",
+                "W": "1",
+                "I": "3",
+                "A": "2",
+                "LD": "6",
+                "SV": "4+"
+            },
+            "name": "Battle-Pilgrym",
+            "min": 7,
+            "max": 15,
+            "points": 24
+        },
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "4+",
+                "BS": "3+",
+                "S": "3",
+                "T": "4",
+                "W": "1",
+                "I": "3",
+                "A": "2",
+                "LD": "7",
+                "SV": "4+"
+            },
+            "name": "Ordinator-Pilgrym",
+            "min": 1,
+            "max": 1,
+            "points": 27
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "Every model is equipped with: Bionics; Voltlock arquebus; Krak grenades; Frag grenades",
+    "weapons": [
+        {
+            "name": "Voltlock arquebus - Melee",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Voltlock arquebus - Ranged",
+            "range": "20\"",
+            "type": "Assault 2",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Deflagrate(5+)"
+        },
+        {
+            "name": "Krak grenades",
+            "range": "6\"",
+            "type": "Grenade 1",
+            "s": "6",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Frag grenades",
+            "range": "6\"",
+            "type": "Grenade 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Blast(4)"
+        },
+        {
+            "name": "Haywire grenade",
+            "range": "6\"",
+            "type": "Grenade 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Haywire"
+        },
+        {
+            "name": "Rad grenade",
+            "range": "6\"",
+            "type": "Grenade 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Rad"
+        },
+        {
+            "name": "Voltlock handgun",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Deflagrate(5+)"
+        },
+        {
+            "name": "Power sword",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "-"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "Any model may take Rad grenades for +2 points each.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 2,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "per_model": true
+        },
+        {
+            "header": "Any model may take Haywire grenades for +2 points each.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 2,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "per_model": true
+        },
+        {
+            "header": "The Ordinator-Pilgrym may swap their Voltlock arquebus with a Power sword and Voltlock handgun for +10 points.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 10,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Voltlock arquebu"
+            ]
+        }
+    ],
+    "abilities": [
+        "Haste(2\")"
+    ],
+    "unit_type": "Infantry",
+    "keywords": [],
+    "is_vehicle": false,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Troops",
+    "default_size": 8,
+    "min_cost": 195
+}

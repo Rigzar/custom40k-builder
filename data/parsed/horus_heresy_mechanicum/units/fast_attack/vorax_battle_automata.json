@@ -54,7 +54,7 @@
       "name": "Rad cleanser",
       "range": "9\"",
       "type": "Assault 4",
-      "s": "5",
+      "s": "2",
       "ap": "-1",
       "d": "1",
       "abilities": "Auto Hit, Rad, Sunder(1)"
@@ -77,12 +77,7 @@
         "per_n": 3,
         "count_per_n": 1
       },
-      "choices": [
-        {
-          "name": "Rad cleanser",
-          "points": 8
-        }
-      ],
+      "choices": [],
       "inline_pts": null,
       "variant_link": null,
       "is_unique_per_army": false,

@@ -71,18 +71,22 @@
   ],
   "option_groups": [
     {
-      "header": "May replace each Power blade array with light autocannon for one Arc Scourge for +0 points.",
+      "header": "May swap each Power blade array with light autocannon for",
       "constraint": {
-        "type": "one"
+        "type": "every"
       },
-      "choices": [],
-      "inline_pts": 0,
+      "choices": [
+        {
+          "name": "Arc Scourge",
+          "points": 0
+        }
+      ],
+      "inline_pts": null,
       "variant_link": null,
       "is_unique_per_army": false,
       "replaces": [
         "Power blade array with light autocannon"
-      ],
-      "per_model": true
+      ]
     },
     {
       "header": "If this unit is one model, the Arlatax Battle-Automata may take Paragon of Metal for 15pts.",
@@ -108,7 +112,7 @@
     "Weapon Pairs: If a model has 2 Power blade arrays it gains +1 Attack.",
     "Paragon of Metal: The model loses the \"Cybernetica\" rule and gains \"Fearless\". Unique."
   ],
-  "unit_type": "Monstrous Infantry",
+  "unit_type": "Jump Pack Monstrous Infantry",
   "keywords": [
     "Cybernetica"
   ],

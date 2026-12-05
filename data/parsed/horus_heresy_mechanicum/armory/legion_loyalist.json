@@ -1,0 +1,27 @@
+{
+  "name": "Loyalist Armory",
+  "weapons": [
+    {
+      "name": "Curse of the Omnissiah",
+      "term_compat": false,
+      "range": "18\"",
+      "type": "Heavy D6",
+      "s": "3",
+      "ap": "-3",
+      "d": "1",
+      "abilities": "Ammo(1), Haywire",
+      "p_unit": null,
+      "p_char": 15
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Battlefield Analysis",
+      "term_compat": false,
+      "desc": "During the Reinforcement step, select one friendly unit. That unit's ranged weapons gain a cumulative Sunder(1) until the end of their activation.",
+      "p_unit": null,
+      "p_char": 5
+    }
+  ],
+  "daemon_weapons": []
+}
