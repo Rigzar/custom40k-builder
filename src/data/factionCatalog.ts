@@ -59,8 +59,8 @@ export const CATEGORIES: FactionCategory[] = [
     icon: '/category-icons/chaos.svg',
     pillFg: '#cc8888', pillFgLight: '#8a3236', dividerColor: '#3a1a1a',
     factions: [
-      { key: 'chaos_space_marines', name: 'Chaos Space Marines', available: true, status: 'complete', version: '1.12' },
-      { key: 'chaos_daemons',       name: 'Chaos Daemons',       available: true, status: 'complete', version: '1.3' },
+      { key: 'chaos_space_marines', name: 'Chaos Space Marines', available: true, status: 'complete', version: '1.13' },
+      { key: 'chaos_daemons',       name: 'Chaos Daemons',       available: true, status: 'complete', version: '1.4' },
     ],
   },
   {
@@ -68,12 +68,12 @@ export const CATEGORIES: FactionCategory[] = [
     icon: '/category-icons/imperium.svg',
     pillFg: '#c8b56a', pillFgLight: '#6b5a17', dividerColor: '#3a3520',
     factions: [
-      { key: 'space_marines',      name: 'Space Marines',      available: true, status: 'complete', version: '1.16' },
+      { key: 'space_marines',      name: 'Space Marines',      available: true, status: 'complete', version: '1.17' },
       { key: 'imperial_guard',     name: 'Imperial Guard',     available: true, status: 'complete', version: '1.16' },
       { key: 'adeptus_mechanicus', name: 'Adeptus Mechanicus', available: true, status: 'complete', version: '1.7' },
-      { key: 'adeptus_custodes',   name: 'Adeptus Custodes',   available: true, status: 'complete', version: '1.7' },
+      { key: 'adeptus_custodes',   name: 'Adeptus Custodes',   available: true, status: 'complete', version: '1.9' },
       { key: 'adeptus_sororitas',  name: 'Adeptus Sororitas',  available: true, status: 'complete', version: '1.4' },
-      { key: 'grey_knights',       name: 'Grey Knights',       available: true, status: 'complete', version: '1.4' },
+      { key: 'grey_knights',       name: 'Grey Knights',       available: true, status: 'complete', version: '1.5' },
       { key: 'inquisition',        name: 'Inquisition',        available: true, status: 'complete', version: '1.6' },
       { key: 'imperial_navy',      name: 'Imperial Navy',      available: true, status: 'complete', version: '1.3' },
       { key: 'knight_households',  name: 'Knight Households',  available: true, status: 'unreviewed', version: '1.1' },
