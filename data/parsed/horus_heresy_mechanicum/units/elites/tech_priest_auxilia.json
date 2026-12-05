@@ -288,11 +288,11 @@
             "choices": [
                 {
                     "name": "Conversion beamer",
-                    "points": 25
+                    "points": 71
                 },
                 {
                     "name": "Graviton Imploder",
-                    "points": 25
+                    "points": 80
                 }
             ],
             "inline_pts": null,

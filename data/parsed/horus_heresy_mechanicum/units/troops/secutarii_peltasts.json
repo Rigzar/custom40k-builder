@@ -154,7 +154,7 @@
     }
   ],
   "abilities": [
-    "Canticles of the Omnissiah, Ward(5+)",
+    "Ward(5+)",
     "Blind Barrage: Once per game, if the unit contains 5 Peltast or Peltast Alpha models, confer Stealth to a friendly unit within 18\" until end of battle round. Line of Sight is not required."
   ],
   "unit_type": "Infantry",

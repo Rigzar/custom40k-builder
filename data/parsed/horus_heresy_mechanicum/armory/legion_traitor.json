@@ -1,0 +1,21 @@
+{
+  "name": "Traitor Armory",
+  "weapons": [],
+  "equipment": [
+    {
+      "name": "Xanathite Abeyant",
+      "term_compat": false,
+      "desc": "This model gains +1 Strength, +1 Toughness, +2 Wounds. It also comes with 2 Archaeotech pistols and a Photon thruster. The model also gains Massive(3). The model gains the \"Monstrous Infantry\" unit type. Unique. May not be taken by a model with an Abeyant.",
+      "p_unit": null,
+      "p_char": 100
+    },
+    {
+      "name": "Liquifractor",
+      "term_compat": false,
+      "desc": "Once per game, when this model is activated, select an enemy model this model is in base-contact with and roll 3D6. Every roll of 5+ the target model suffers 1 Mortal Wound if the target is a non-vehicle model, or a Penetrating Hit (treated as AT(1)) if the target is a vehicle. Unique.",
+      "p_unit": null,
+      "p_char": 10
+    }
+  ],
+  "daemon_weapons": []
+}

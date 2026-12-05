@@ -17,7 +17,7 @@
       "name": "Vulturax Stratos-Automata",
       "min": 1,
       "max": 3,
-      "points": 100
+      "points": 160
     }
   ],
   "variant_models": [],
@@ -84,5 +84,5 @@
   "advisor": false,
   "slot": "Fast Attack",
   "default_size": 1,
-  "min_cost": 100
+  "min_cost": 160
 }
