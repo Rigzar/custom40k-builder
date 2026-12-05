@@ -471,7 +471,7 @@
     "Rad Furnace: All melee attacks by this model gain the Rad special rule. This model is also immune to the effects of the \"Rad\" special rule.",
     "Master of Destruction: The model's ranged and melee weapons all have Sunder(1) and Tank Hunter. Instead of firing any ranged weapons, this model can confer the \"Master of Destruction\" ability to all Heavy ranged weapons of a friendly vehicle or unit within 6\" until this model's next activation.",
     "Retinue: Attached Scyllax or Tech-Priest Auxilia units gain the \"Bodyguard\" special rule.",
-    "Djinn-Skeinn: Units arriving via Deep Strike have the \"Hunter\" ability when deploying within 6\" of a model with the Djinn-Skeinn. Once per battle round, a friendly unit within 6\" of a Cyber Occularis may gain +1 BS until the end of their activation."
+    "Djinn-Skein: Units arriving via Deep Strike have the \"Hunter\" ability when deploying within 6\" of a model with the Djinn-Skeinn. Once per battle round, a friendly unit within 6\" of a Cyber Occularis may gain +1 BS until the end of their activation."
   ],
   "unit_type": "Character model, Infantry",
   "keywords": [],

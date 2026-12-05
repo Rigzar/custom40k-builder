@@ -77,7 +77,12 @@
         "per_n": 3,
         "count_per_n": 1
       },
-      "choices": [],
+      "choices": [
+        {
+          "name": "Rad cleanser",
+          "points": 8
+        }
+      ],
       "inline_pts": null,
       "variant_link": null,
       "is_unique_per_army": false,
