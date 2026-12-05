@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v194b_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v194c_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -63,6 +63,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "General", rows: [
         ["Armory weapons are tagged", "A weapon bought from the Armory carries a small Armory tag on the unit card, the print view and the battle view. Hover for the rule: a model fires all its datasheet weapons or one Armory weapon, and only one Armory weapon gives extra attacks (Sophtym)."],
         ["Sheets updated", "Custodes 1.9, Orks 1.9 and Space Marines 1.17 are applied."],
+        ["Version badges", "The faction list shows the sheet in use: Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.17, Custodes 1.9, Grey Knights 1.5."],
       ] },
       { label: "Bugs", rows: [
         ["A Mark's Armoury goes with the Mark", "Changing or removing a Mark asks first and removes what was bought from the Mark armouries the unit no longer carries (a Chaos Lord made Nurgle kept Khorne and Slaanesh gear). A saved list that still has such items shows an error (DemonGyro)."],
@@ -79,6 +80,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Space Marines", rows: [
         ["Death Watch", "Digital weapons is a real melee weapon on the unit card; the Hand flamer and Pyre pistol are Pistol 2, S3; bikes gain Devastating assault."],
+        ["Relic of the Chapter", "Offers its four enhancements again and can be taken several times (the sheet now says \"May be taken\"); Psychic training too (R'shar, DemonGyro)."],
+        ["Vehicle upgrades", "Vehicles can buy the vehicle upgrades of their Legacy armoury (Blessed hull, Overcharged engine, Teleport homing beacon, Auspex array, Blizzard shield)."],
+        ["The Flesh is Weak", "Now reaches vehicles; six other broken text checks work again, so the \"All models may...\" options follow the squad size."],
       ] },
       { label: "Orks", rows: [
         ["Kill Rig", "The Kill Rig and the Battle Fortress list their Kustom jobs, like the Hunta Rig."],
@@ -98,6 +102,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Allgemein", rows: [
         ["Armory-Waffen sind markiert", "Eine Waffe aus der Armory trägt auf Einheitenkarte, Druckansicht und Kampfansicht ein kleines Armory-Kennzeichen. Hover zeigt die Regel: Ein Modell schießt mit allen Waffen seines Datenblatts oder mit einer Armory-Waffe, und nur eine Armory-Waffe gibt Extra Attacks (Sophtym)."],
         ["Datenblätter aktualisiert", "Custodes 1.9, Orks 1.9 und Space Marines 1.17 sind eingearbeitet."],
+        ["Versionsanzeige", "Die Fraktionsliste zeigt das verwendete Datenblatt: Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.17, Custodes 1.9, Grey Knights 1.5."],
       ] },
       { label: "Fehler", rows: [
         ["Die Rüstkammer eines Mals geht mit dem Mal", "Beim Ändern oder Entfernen eines Mals wird zuerst gefragt, dann entfällt, was aus den Mal-Rüstkammern gekauft wurde, die die Einheit nicht mehr trägt (ein Chaos Lord, der zu Nurgle wurde, behielt Khorne- und Slaanesh-Ausrüstung). Eine gespeicherte Liste mit solchen Gegenständen zeigt einen Fehler (DemonGyro)."],
@@ -114,6 +119,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Space Marines", rows: [
         ["Death Watch", "Digital weapons ist eine echte Nahkampfwaffe auf der Einheitenkarte; Hand flamer und Pyre pistol sind Pistol 2, S3; Bikes erhalten Devastating assault."],
+        ["Relic of the Chapter", "Bietet wieder ihre vier Verbesserungen und kann mehrfach genommen werden (das Datenblatt sagt jetzt \"May be taken\"); Psychic training ebenso (R'shar, DemonGyro)."],
+        ["Fahrzeug-Upgrades", "Fahrzeuge können die Fahrzeug-Upgrades ihrer Legacy-Rüstkammer kaufen (Blessed hull, Overcharged engine, Teleport homing beacon, Auspex array, Blizzard shield)."],
+        ["The Flesh is Weak", "Erreicht jetzt Fahrzeuge; sechs weitere defekte Textprüfungen funktionieren wieder, daher folgen die \"All models may...\"-Optionen der Trupp-Größe."],
       ] },
       { label: "Orks", rows: [
         ["Kill Rig", "Kill Rig und Battle Fortress listen ihre Kustom jobs, wie der Hunta Rig."],
@@ -133,6 +141,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "General", rows: [
         ["Las armas de armería están marcadas", "Un arma comprada en la armería lleva una etiqueta Armería en la ficha, la impresión y la vista de batalla. Pasa el ratón para ver la regla: un modelo dispara con todas las armas de su hoja o con una arma de armería, y solo una arma de armería da ataques extra (Sophtym)."],
         ["Hojas actualizadas", "Custodes 1.9, Orks 1.9 y Space Marines 1.17 aplicadas."],
+        ["Etiquetas de versión", "La lista de facciones muestra la hoja en uso: Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.17, Custodes 1.9, Grey Knights 1.5."],
       ] },
       { label: "Errores", rows: [
         ["La armería de una Marca se va con la Marca", "Cambiar o quitar una Marca pregunta antes y quita lo comprado en las armerías de Marca que la unidad ya no lleva (un Chaos Lord pasado a Nurgle conservaba equipo de Khorne y Slaanesh). Una lista guardada que aún tenga esos objetos muestra un error (DemonGyro)."],
@@ -149,6 +158,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Space Marines", rows: [
         ["Death Watch", "Digital weapons es un arma cuerpo a cuerpo real en la ficha; el Hand flamer y la Pyre pistol son Pistol 2, S3; las motos ganan Devastating assault."],
+        ["Relic of the Chapter", "Vuelve a ofrecer sus cuatro mejoras y se puede coger varias veces (la hoja ahora dice \"May be taken\"); Psychic training también (R'shar, DemonGyro)."],
+        ["Mejoras de vehículo", "Los vehículos pueden comprar las mejoras de vehículo de su armería de Legado (Blessed hull, Overcharged engine, Teleport homing beacon, Auspex array, Blizzard shield)."],
+        ["The Flesh is Weak", "Ahora llega a los vehículos; otras seis comprobaciones de texto rotas funcionan de nuevo, así que las opciones \"All models may...\" siguen el tamaño del escuadrón."],
       ] },
       { label: "Orks", rows: [
         ["Kill Rig", "El Kill Rig y el Battle Fortress listan sus Kustom jobs, como el Hunta Rig."],
@@ -168,6 +180,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Общее", rows: [
         ["Оружие из арсенала помечено", "Оружие, купленное в арсенале, получает метку «Арсенал» в карточке отряда, в печатной версии и в боевом виде. Наведите курсор, чтобы увидеть правило: модель стреляет всем оружием из своей карточки или одним оружием из арсенала, и только одно оружие из арсенала даёт дополнительные атаки (Sophtym)."],
         ["Листы обновлены", "Применены Custodes 1.9, Orks 1.9 и Space Marines 1.17."],
+        ["Метки версий", "Список фракций показывает используемый лист: Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.17, Custodes 1.9, Grey Knights 1.5."],
       ] },
       { label: "Ошибки", rows: [
         ["Арсенал Метки уходит вместе с Меткой", "Смена или снятие Метки сначала спрашивает, затем убирает купленное в арсеналах Метки, которой у отряда больше нет (Chaos Lord, ставший Nurgle, сохранял снаряжение Khorne и Slaanesh). Сохранённый список с такими предметами показывает ошибку (DemonGyro)."],
@@ -184,6 +197,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Space Marines", rows: [
         ["Death Watch", "Digital weapons — настоящее оружие ближнего боя в карточке; Hand flamer и Pyre pistol — Pistol 2, S3; байки получают Devastating assault."],
+        ["Relic of the Chapter", "Снова предлагает четыре улучшения и берётся несколько раз (лист теперь пишет \"May be taken\"); Psychic training тоже (R'shar, DemonGyro)."],
+        ["Улучшения техники", "Техника может покупать улучшения техники из своей Legacy-оружейной (Blessed hull, Overcharged engine, Teleport homing beacon, Auspex array, Blizzard shield)."],
+        ["The Flesh is Weak", "Теперь действует на технику; ещё шесть сломанных текстовых проверок снова работают, поэтому опции \"All models may...\" следуют размеру отряда."],
       ] },
       { label: "Orks", rows: [
         ["Kill Rig", "Kill Rig и Battle Fortress показывают свои Kustom job, как Hunta Rig."],
@@ -203,6 +219,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "全般", rows: [
         ["武器庫の武器にタグ", "武器庫で購入した武器には、ユニットカード、印刷ビュー、バトルビューで小さな「武器庫」タグが付きます。ホバーでルールを表示：モデルはデータシートの全ての武器、または武器庫の武器1つで射撃し、追加攻撃を与えられる武器庫の武器は1つだけです (Sophtym)。"],
         ["シート更新", "Custodes 1.9、Orks 1.9、Space Marines 1.17 を反映しました。"],
+        ["バージョン表示", "勢力リストに使用中のシートを表示します：Chaos Space Marines 1.13、Chaos Daemons 1.4、Space Marines 1.17、Custodes 1.9、Grey Knights 1.5。"],
       ] },
       { label: "不具合", rows: [
         ["印の武器庫は印と共に消える", "印を変更または外すときは先に確認し、部隊がもう持たない印の武器庫で購入したものを外します（Nurgleにした Chaos Lord が Khorne と Slaanesh の装備を持ち続けていました）。そのようなアイテムが残る保存済みリストにはエラーが表示されます (DemonGyro)。"],
@@ -219,6 +236,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Space Marines", rows: [
         ["Death Watch", "Digital weapons はユニットカード上の本物の近接武器になりました。Hand flamer と Pyre pistol は Pistol 2、S3。バイクは Devastating assault を得ます。"],
+        ["Relic of the Chapter", "4つの強化が再び選べ、複数回取得できます（シートは \"May be taken\" 表記に変更）。Psychic training も同様です (R'shar, DemonGyro)。"],
+        ["車両アップグレード", "車両は Legacy アーモリーの車両アップグレードを購入できます (Blessed hull、Overcharged engine、Teleport homing beacon、Auspex array、Blizzard shield)。"],
+        ["The Flesh is Weak", "車両にも適用されます。壊れていた他の6つのテキスト判定も直り、\"All models may...\" オプションが部隊サイズに従います。"],
       ] },
       { label: "Orks", rows: [
         ["Kill Rig", "Kill Rig と Battle Fortress は Hunta Rig と同じく Kustom job の一覧を表示します。"],
