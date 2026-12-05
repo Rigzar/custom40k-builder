@@ -1212,11 +1212,27 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
       .filter(a => a.category === 'vehicle')
     : []
   );
+  // Third armoury with the same fault: a vehicle's VEHICLE UPGRADES from the army's LEGACY armoury
+  // (Black Templars' Blessed hull, Blood Angels' Overcharged engine, Dark Angels' Teleport homing
+  // beacon, Death Watch's Auspex array, Space Wolves' Blizzard shield). They live on the "legion"
+  // tab, the vehicle panel hides the tab bar, and nothing appended them (Discord, R'shar and
+  // DemonGyro, 2026-12-05: "legacy armories aren't working for vehicles"). Same filters as the tab
+  // itself, and a Mixed Warband lock still limits it to the chosen armoury.
+  const legionVehicleSource = new Map<string, string>();
+  const legionVehicleEquip: ArmoryItem[] = (isVehicle && filterCategory === 'vehicle')
+    ? Object.entries(activeData.armory_legions)
+        .filter(([k]) => (mixedWarbandActive && unitLegacyLock) ? k === unitLegacyLock : activeLegionKeys.includes(k))
+        .flatMap(([k, leg]) => filterArmoryList(((leg.equipment ?? []) as ArmoryItem[]).filter(a => a.category === 'vehicle').filter(allowedByLegacy))
+          .map(a => { if (!legionVehicleSource.has(a.name)) legionVehicleSource.set(a.name, k); return a; }))
+    : [];
   const foreignVehicleNames = new Set(foreignVehicleEquip.map(a => a.name));
   const foreignSourceLabel = `${isTrueAllyUnit ? alliedArchetype : archetype} — ${archetypeArmoryData?.faction ?? ''} Armoury`;
-  const vehicleEquipBase = markVehicleEquip.length
+  const vehicleEquipMarked = markVehicleEquip.length
     ? [...vehicleEquip, ...markVehicleEquip.filter(a => !vehicleEquip.some(v => v.name === a.name))]
     : vehicleEquip;
+  const vehicleEquipBase = legionVehicleEquip.length
+    ? [...vehicleEquipMarked, ...legionVehicleEquip.filter(a => !vehicleEquipMarked.some(v => v.name === a.name))]
+    : vehicleEquipMarked;
   const vehicleEquipAll = foreignVehicleEquip.length
     ? [...vehicleEquipBase, ...foreignVehicleEquip.filter(a => !vehicleEquipBase.some(v => v.name === a.name))]
     : vehicleEquipBase;
@@ -1800,6 +1816,7 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
                 // not to the unit's own "General" — the source is what the roster shows and what
                 // the legacy-armoury lock reads.
                 const src = foreignVehicleNames.has(arm.name) ? foreignSourceLabel
+                  : (filterCategory === 'vehicle' && legionVehicleSource.has(arm.name) && !markVehicleEquip.some(m => m.name === arm.name) && !vehicleEquip.some(v => v.name === arm.name)) ? legionVehicleSource.get(arm.name)!
                   : tab === 'mark' ? `${effectiveMark} Armoury` : 'General';
                 add(arm, src, effectiveSection, tw, cp);
               }}

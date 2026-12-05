@@ -561,7 +561,7 @@ function normaliseKeywordList(data: FactionData): void {
 function normaliseEveryModelPick(data: FactionData): void {
   for (const unit of Object.values(data.units)) {
     for (const g of unit.option_groups ?? []) {
-      if (!g.per_model && g.constraint?.type === 'one' && /^Every\s.+\smust select one/i.test(g.header ?? '')) g.per_model = true;
+      if (!g.per_model && g.constraint?.type === 'one' && /^Every\s.+\smust select one\b/i.test(g.header ?? '')) g.per_model = true;
     }
   }
 }

@@ -400,7 +400,7 @@ export function buildTtsExport(state: ArmyState, data: FactionData): TtsExport {
       joinedTo: item.joinedToUnit ?? null,
       grantsToUnit: (item.armory ?? []).flatMap(a => {
         const desc = findArmoryItem(data, a)?.desc ?? '';
-        return /(attached unit|its unit|the unit it (?:has )?joined|its attached)/i.test(desc) ? [{ source: a.itemName, text: desc }] : [];
+        return /\b(attached unit|its unit|the unit it (?:has )?joined|its attached)/i.test(desc) ? [{ source: a.itemName, text: desc }] : [];
       }),
       wardSave: ward,
       equippedWith: rp.equippedWith ?? '',
