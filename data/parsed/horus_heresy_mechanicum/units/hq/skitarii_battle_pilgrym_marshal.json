@@ -1,195 +1,196 @@
 {
-    "name": "Skitarii Battle-Pilgrym Marshal",
-    "models": [
+  "name": "Skitarii Battle-Pilgrym Marshal",
+  "models": [
+    {
+      "stats": {
+        "M": "6\"",
+        "WS": "2+",
+        "BS": "3+",
+        "S": "3",
+        "T": "4",
+        "W": "3",
+        "I": "4",
+        "A": "3",
+        "LD": "9",
+        "SV": "4+"
+      },
+      "name": "Skitarii Battle-Pilgrym Marshal",
+      "min": 1,
+      "max": 1,
+      "points": 49
+    }
+  ],
+  "variant_models": [],
+  "equipped_with": "Every model is equipped with: Bionics; Voltlock handgun; Krak grenades; Frag grenades; Auctorit sceptre",
+  "weapons": [
+    {
+      "name": "Voltlock handgun",
+      "range": "12\"",
+      "type": "Pistol 1",
+      "s": "5",
+      "ap": "-1",
+      "d": "1",
+      "abilities": "Deflagrate(5+)"
+    },
+    {
+      "name": "Krak grenades",
+      "range": "6\"",
+      "type": "Grenade 1",
+      "s": "6",
+      "ap": "-2",
+      "d": "1",
+      "abilities": "-"
+    },
+    {
+      "name": "Frag grenades",
+      "range": "6\"",
+      "type": "Grenade 1",
+      "s": "4",
+      "ap": "0",
+      "d": "1",
+      "abilities": "Blast(4)"
+    },
+    {
+      "name": "Haywire grenade",
+      "range": "6\"",
+      "type": "Grenade 1",
+      "s": "4",
+      "ap": "0",
+      "d": "1",
+      "abilities": "Haywire"
+    },
+    {
+      "name": "Rad grenade",
+      "range": "6\"",
+      "type": "Grenade 1",
+      "s": "4",
+      "ap": "0",
+      "d": "1",
+      "abilities": "Rad"
+    },
+    {
+      "name": "Auctorit sceptre",
+      "range": "-",
+      "type": "Melee",
+      "s": "+1",
+      "ap": "-2",
+      "d": "1",
+      "abilities": "Rending(5+)"
+    },
+    {
+      "name": "Corposant stave",
+      "range": "-",
+      "type": "Melee",
+      "s": "+2",
+      "ap": "-2",
+      "d": "2",
+      "abilities": "Haywire"
+    },
+    {
+      "name": "Phase claw",
+      "range": "-",
+      "type": "Melee",
+      "s": "+3",
+      "ap": "-2",
+      "d": "2",
+      "abilities": "Slow(3), Piercing(6+)"
+    }
+  ],
+  "option_groups": [
+    {
+      "header": "May take Rad grenades for +2 points.",
+      "constraint": {
+        "type": "one"
+      },
+      "choices": [],
+      "inline_pts": 2,
+      "variant_link": null,
+      "is_unique_per_army": false
+    },
+    {
+      "header": "May take Haywire grenades for +2 points.",
+      "constraint": {
+        "type": "one"
+      },
+      "choices": [],
+      "inline_pts": 2,
+      "variant_link": null,
+      "is_unique_per_army": false
+    },
+    {
+      "header": "May swap Auctorit sceptre",
+      "constraint": {
+        "type": "one"
+      },
+      "choices": [
         {
-            "stats": {
-                "M": "6\"",
-                "WS": "2+",
-                "BS": "3+",
-                "S": "3",
-                "T": "4",
-                "W": "3",
-                "I": "4",
-                "A": "3",
-                "LD": "9",
-                "SV": "4+"
-            },
-            "name": "Skitarii Battle-Pilgrym Marshal",
-            "min": 1,
-            "max": 1,
-            "points": 49
+          "name": "Corposant stave",
+          "points": 5
+        },
+        {
+          "name": "Phase claw",
+          "points": 9
         }
-    ],
-    "variant_models": [],
-    "equipped_with": "Every model is equipped with: Bionics; Voltlock handgun; Krak grenades; Frag grenades; Auctorit sceptre",
-    "weapons": [
+      ],
+      "inline_pts": null,
+      "variant_link": null,
+      "is_unique_per_army": false,
+      "replaces": [
+        "Auctorit sceptre"
+      ]
+    },
+    {
+      "header": "Must select a Skitarii Martial Doctrine",
+      "constraint": {
+        "type": "one",
+        "required": true
+      },
+      "choices": [
         {
-            "name": "Voltlock handgun",
-            "range": "12\"",
-            "type": "Pistol 1",
-            "s": "5",
-            "ap": "-1",
-            "d": "1",
-            "abilities": "Deflagrate(5+)"
+          "name": "Acquisitor",
+          "points": 10
         },
         {
-            "name": "Krak grenades",
-            "range": "6\"",
-            "type": "Grenade 1",
-            "s": "6",
-            "ap": "-2",
-            "d": "1",
-            "abilities": "-"
+          "name": "Expurgator",
+          "points": 5
         },
         {
-            "name": "Frag grenades",
-            "range": "6\"",
-            "type": "Grenade 1",
-            "s": "4",
-            "ap": "0",
-            "d": "1",
-            "abilities": "Blast(4)"
+          "name": "Vindictorᴱ",
+          "points": 10
         },
         {
-            "name": "Haywire grenade",
-            "range": "6\"",
-            "type": "Grenade 1",
-            "s": "4",
-            "ap": "0",
-            "d": "1",
-            "abilities": "Haywire"
-        },
-        {
-            "name": "Rad grenade",
-            "range": "6\"",
-            "type": "Grenade 1",
-            "s": "4",
-            "ap": "0",
-            "d": "1",
-            "abilities": "Rad"
-        },
-        {
-            "name": "Auctorit sceptre",
-            "range": "-",
-            "type": "Melee",
-            "s": "+1",
-            "ap": "-2",
-            "d": "1",
-            "abilities": "Rending(5+)"
-        },
-        {
-            "name": "Corposant stave",
-            "range": "-",
-            "type": "Melee",
-            "s": "+2",
-            "ap": "-2",
-            "d": "2",
-            "abilities": "Haywire"
-        },
-        {
-            "name": "Phase claw",
-            "range": "-",
-            "type": "Melee",
-            "s": "+3",
-            "ap": "-2",
-            "d": "2",
-            "abilities": "Slow(3), Piercing(6+)"
+          "name": "Scourgerᵂ",
+          "points": 5,
+          "requires_legacy": "Servants of the Warmaster"
         }
-    ],
-    "option_groups": [
-        {
-            "header": "May take Rad grenades for +2 points.",
-            "constraint": {
-                "type": "one"
-            },
-            "choices": [],
-            "inline_pts": 2,
-            "variant_link": null,
-            "is_unique_per_army": false
-        },
-        {
-            "header": "May take Haywire grenades for +2 points.",
-            "constraint": {
-                "type": "one"
-            },
-            "choices": [],
-            "inline_pts": 2,
-            "variant_link": null,
-            "is_unique_per_army": false
-        },
-        {
-            "header": "May swap Auctorit sceptre",
-            "constraint": {
-                "type": "one"
-            },
-            "choices": [
-                {
-                    "name": "Corposant stave",
-                    "points": 5
-                },
-                {
-                    "name": "Phase claw",
-                    "points": 9
-                }
-            ],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false,
-            "replaces": [
-                "Auctorit sceptre"
-            ]
-        },
-        {
-            "header": "Must select a Skitarii Martial Doctrine",
-            "constraint": {
-                "type": "one",
-                "required": true
-            },
-            "choices": [
-                {
-                    "name": "Acquisitor",
-                    "points": 10
-                },
-                {
-                    "name": "Expurgator",
-                    "points": 5
-                },
-                {
-                    "name": "Vindictorᴱ",
-                    "points": 10
-                },
-                {
-                    "name": "Scourgerᵂ",
-                    "points": 5
-                }
-            ],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false
-        }
-    ],
-    "abilities": [
-        "Haste(2\"), Advisor",
-        "Skitarii Martial Doctrine",
-        "Acquisitor: This model and its attached unit gain Warded when within 6\" of an Objective Marker.",
-        "Expurgator: This model and its attached unit gain Vanguard. If this model and its attached unit already have Vanguard, increase its Vanguard move from 6\" to 9\".",
-        "Vindictor: All Voltlock weapons on this model and its attached unit improve their Deflagrate by 1, to Deflagrate(4+).",
-        "Scourger: This model and its attached unit gain Frenzy(2\")"
-    ],
-    "unit_type": "Infantry",
-    "keywords": [],
-    "is_vehicle": false,
-    "is_character": false,
-    "is_monster": false,
-    "is_psyker": false,
-    "has_armory_access": false,
-    "champion_has_armory": false,
-    "has_veteran_abilities": false,
-    "veteran_required": false,
-    "veteran_max": null,
-    "locked_mark": null,
-    "advisor": true,
-    "slot": "HQ",
-    "default_size": 1,
-    "min_cost": 49
+      ],
+      "inline_pts": null,
+      "variant_link": null,
+      "is_unique_per_army": false
+    }
+  ],
+  "abilities": [
+    "Haste(2\"), Advisor",
+    "Skitarii Martial Doctrine",
+    "Acquisitor: This model and its attached unit gain Warded when within 6\" of an Objective Marker.",
+    "Expurgator: This model and its attached unit gain Vanguard. If this model and its attached unit already have Vanguard, increase its Vanguard move from 6\" to 9\".",
+    "Vindictor: All Voltlock weapons on this model and its attached unit improve their Deflagrate by 1, to Deflagrate(4+).",
+    "Scourger: This model and its attached unit gain Frenzy(2\")"
+  ],
+  "unit_type": "Infantry",
+  "keywords": [],
+  "is_vehicle": false,
+  "is_character": false,
+  "is_monster": false,
+  "is_psyker": false,
+  "has_armory_access": false,
+  "champion_has_armory": false,
+  "has_veteran_abilities": false,
+  "veteran_required": false,
+  "veteran_max": null,
+  "locked_mark": null,
+  "advisor": true,
+  "slot": "HQ",
+  "default_size": 1,
+  "min_cost": 49
 }

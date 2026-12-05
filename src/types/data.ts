@@ -638,6 +638,8 @@ export interface Trait {
   legion?: string;
   /** A trait the sheet writes "Blackshields only": only an army with this archetype may take it (picker and validator). */
   requires_archetype?: string;
+  /** A trait the sheet marks with the W sign ("Requires the Servants of the Warmaster Legacy"): only an army with this Legacy may take it (picker and validator). */
+  requires_legacy?: string;
   /**
    * Set only on a trait borrowed from ANOTHER codex's list, to the display name of that codex
    * (Space Marines' Renegades archetype borrows from Chaos Space Marines). Used to cap how many

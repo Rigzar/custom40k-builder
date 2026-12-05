@@ -115,7 +115,8 @@
       "pts_char": "0",
       "pts_monster": "10",
       "pts_veh": "10",
-      "enables_second_legacy": false
+      "enables_second_legacy": false,
+      "requires_legacy": "Servants of the Warmaster"
     },
     {
       "name": "Work of the Nekrotekᵂ",
@@ -124,7 +125,8 @@
       "pts_char": "0",
       "pts_monster": "5",
       "pts_veh": "5",
-      "enables_second_legacy": false
+      "enables_second_legacy": false,
+      "requires_legacy": "Servants of the Warmaster"
     },
     {
       "name": "Work of the Malagra",
