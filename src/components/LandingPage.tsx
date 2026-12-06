@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v194e_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v194f_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -97,6 +97,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Inquisition", rows: [
         ["Henchman Warband", "In a mixed warband each weapon now counts only the models that carry it (Arco flail 1, Las pistol 4, Paired shock chargers 2...), not the whole unit; a bought or swapped weapon takes the Shock chargers off by the same number (DemonGyro)."],
       ] },
+      { label: "Necrons", rows: [
+        ["Yngir C'tan Shard", "A C'tan Shard in an allied Yngir detachment is now an HQ with five upgrades and the +30 points, like the one in your own army (Sophtym, GH#332)."],
+      ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
@@ -141,6 +144,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Inquisition", rows: [
         ["Henchman Warband", "In einer gemischten Warband z\u00e4hlt jede Waffe jetzt nur die Modelle, die sie tragen (Arco flail 1, Las pistol 4, Paired shock chargers 2...), nicht die ganze Einheit; eine gekaufte oder getauschte Waffe nimmt die Shock chargers um dieselbe Zahl weg (DemonGyro)."],
+      ] },
+      { label: "Necrons", rows: [
+        ["Yngir C'tan Shard", "Ein C'tan Shard in einem verbündeten Yngir-Kontingent ist jetzt ein HQ mit fünf Aufwertungen und den +30 Punkten, wie der in der eigenen Armee (Sophtym, GH#332)."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
@@ -187,6 +193,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Inquisition", rows: [
         ["Henchman Warband", "En una banda mixta cada arma cuenta ahora solo los modelos que la llevan (Arco flail 1, Las pistol 4, Paired shock chargers 2...), no toda la unidad; un arma comprada o cambiada quita los Shock chargers en la misma cantidad (DemonGyro)."],
       ] },
+      { label: "Necrons", rows: [
+        ["C'tan Shard de Yngir", "Un C'tan Shard en un destacamento aliado Yngir es ahora un HQ con cinco mejoras y los +30 puntos, igual que el del ejército propio (Sophtym, GH#332)."],
+      ] },
     ],
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
@@ -232,6 +241,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Inquisition", rows: [
         ["Henchman Warband", "В смешанном отряде каждое оружие теперь считает только моделей, которые его несут (Arco flail 1, Las pistol 4, Paired shock chargers 2...), а не весь отряд; купленное или замененное оружие убирает Shock chargers на то же число (DemonGyro)."],
       ] },
+      { label: "Necrons", rows: [
+        ["C'tan Shard Yngir", "C'tan Shard в союзном отряде Yngir теперь HQ с пятью улучшениями и +30 очками, как в собственной армии (Sophtym, GH#332)."],
+      ] },
     ],
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
@@ -276,6 +288,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Inquisition", rows: [
         ["Henchman Warband", "混成の部隊では、各武器は部隊全体ではなくそれを持つモデルだけを数えるようになりました（Arco flail 1、Las pistol 4、Paired shock chargers 2…）。購入または交換した武器は同じ数だけ Shock chargers を減らします（DemonGyro）。"],
+      ] },
+      { label: "Necrons", rows: [
+        ["Yngir の C'tan Shard", "同盟の Yngir 部隊にいる C'tan Shard が、自軍のものと同じく HQ・強化5つ・+30ポイントになりました（Sophtym、GH#332）。"],
       ] },
     ],
     contrib: "👁️ 間違いを見つけましたか？アプリ内の不具合報告フォームをご利用ください — 部隊、交戦規模、アーキタイプ、画像を添えられます。",
