@@ -434,13 +434,17 @@ async function loadFaction(key: string): Promise<FactionData> {
     // Alpha faction (admins and Servitors only, see factionCatalog.alpha): the Mechanicum book of the Horus Heresy project (TeCrisis's draft), built by
     // scratch_cx/hh_codex/build_*.cjs + build_mech_extras.cjs. No Legions: units, one general Armory, its archetypes and traits, and the Cybertheurgy powers.
     case 'horus_heresy_mechanicum': {
-      const [u, g, arch, discs] = await Promise.all([
+      const [u, g, arch, discs, l0, l1, l2] = await Promise.all([
         import('../../data/parsed/horus_heresy_mechanicum/units/index').then(m => ({ default: { faction: m.faction, slot_to_units: m.slot_to_units, units: m.units } })),
         import('../../data/parsed/horus_heresy_mechanicum/armory/general.json'),
         import('../../data/parsed/horus_heresy_mechanicum/archetypes.json'),
         import('../../data/parsed/horus_heresy_mechanicum/disciplines.json'),
+        import('../../data/parsed/horus_heresy_mechanicum/armory/legion_loyalist.json'),
+        import('../../data/parsed/horus_heresy_mechanicum/armory/legion_traitor.json'),
+        import('../../data/parsed/horus_heresy_mechanicum/armory/legion_explorator.json'),
       ]);
-      return asm(u, g, arch, noRules, {}, {}, { disciplines: discs });
+      // The three Legacies each open one Armory tab ("Gains access to the Loyalist / Traitor / Explorator Armory"), keyed by the Legacy's armory_key.
+      return asm(u, g, arch, noRules, {}, { "Loyalist": l0, "Traitor": l1, "Explorator": l2 }, { disciplines: discs });
     }
 
     case 'legion_of_the_damned': {

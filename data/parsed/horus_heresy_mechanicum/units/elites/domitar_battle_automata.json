@@ -89,7 +89,7 @@
     }
   ],
   "abilities": [
-    "Cybernetica, Massive(2), Unyielding, Squadron",
+    "Cybernetica, Massive(2), Squadron",
     "Atomantic Deflector: This model gains Ward(5+).",
     "Grav Wave: If a model with a Graviton hammer is the target of a \"Charge\" Order, it always benefits from the \"Hold Your Ground\" effect, regardless of its activation status.",
     "Paragon of Metal: The model loses the \"Cybernetica\" rule and gains \"Fearless\". Unique."
