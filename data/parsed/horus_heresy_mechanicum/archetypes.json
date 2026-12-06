@@ -24,15 +24,18 @@
   "legacies": [
     {
       "name": "Servants of the Emperor",
-      "desc": "Gains access to the Loyalist Armory. All models gain <Loyalist>."
+      "desc": "Gains access to the Loyalist Armory. All models gain <Loyalist>.",
+      "armory_key": "Loyalist"
     },
     {
       "name": "Servants of the Warmaster",
-      "desc": "Gains access to the Traitor Armory. All models gain <Traitor>."
+      "desc": "Gains access to the Traitor Armory. All models gain <Traitor>.",
+      "armory_key": "Traitor"
     },
     {
       "name": "Scions of the Explorator Fleets",
-      "desc": "Gains access to the Explorator Armory."
+      "desc": "Gains access to the Explorator Armory.",
+      "armory_key": "Explorator"
     }
   ],
   "traits": [

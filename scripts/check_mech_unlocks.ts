@@ -42,6 +42,8 @@ const LEG = 'Servants of the Warmaster';
   ok(errs({ traitPool: [wt[0]] }).some(e => /requires the Servants of the Warmaster Legacy/.test(e)), 'a W Trait without the Legacy is an error');
   ok(!errs({ traitPool: [wt[0]], legacy: LEG }).some(e => /requires the Servants of the Warmaster Legacy/.test(e)), 'a W Trait with the Legacy is not');
 
+  // each Legacy opens its own Armory tab: the key must name an Armory that is actually loaded
+  ok(d.legacies.length === 3 && d.legacies.every((l: Any) => l.armory_key && d.armory_legions[l.armory_key]), `every Legacy has a loaded Armory (${d.legacies.map((l: Any) => l.armory_key).join(', ')})`);
   console.log(failures ? `\n${failures} FAILED` : '\nall passed');
   process.exit(failures ? 1 : 0);
 })();
