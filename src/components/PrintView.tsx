@@ -1092,14 +1092,14 @@ function SimpleUnitCard({ item, data, armoryData }: { item: RosterEntry; data: F
         <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 4 }}>
           <thead><tr>
             <th style={{ ...simpleTh, textAlign: 'left' }}>{tFn(lang, 'rangedWeaponsHeader')}</th>
-            <th style={simpleTh}>{tFn(lang, 'range')}</th><th style={simpleTh}>S</th><th style={simpleTh}>AP</th><th style={simpleTh}>D</th>
+            <th style={simpleTh}>{tFn(lang, 'range')}</th><th style={simpleTh}>{tFn(lang, 'weaponTypeCol')}</th><th style={simpleTh}>S</th><th style={simpleTh}>AP</th><th style={simpleTh}>D</th>
             <th style={{ ...simpleTh, textAlign: 'left' }}>{tFn(lang, 'keywords')}</th>
           </tr></thead>
           <tbody>
             {ranged.map((w, i) => (
               <tr key={i}>
                 <td style={{ ...simpleTd, textAlign: 'left' }}>{nm(w.name)}</td>
-                <td style={simpleTd}>{w.range}</td><td style={simpleTd}>{w.s}</td><td style={simpleTd}>{w.ap}</td><td style={simpleTd}>{w.d}</td>
+                <td style={simpleTd}>{w.range}</td><td style={simpleTd}>{w.type && w.type !== '-' ? rl(w.type) : ''}</td><td style={simpleTd}>{w.s}</td><td style={simpleTd}>{w.ap}</td><td style={simpleTd}>{w.d}</td>
                 <td style={{ ...simpleTd, textAlign: 'left' }}>{w.abilities && w.abilities !== '-' ? rl(w.abilities) : ''}</td>
               </tr>
             ))}

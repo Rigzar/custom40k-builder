@@ -153,7 +153,7 @@ export type TranslationKey =
   | 'subfactionLabel' | 'combatDrugsLabel' | 'freeVeteransLabel' | 'freeVeteransNote'
   | 'markBonusAsteriskNote' | 'traitBonusDaggerNote' | 'equipmentDiamondNote' | 'modelHeader' | 'buildLabel'
   | 'fixedLabel' | 'totalLabel' | 'modelsWord' | 'theWord' | 'armoryAccessSuffix' | 'selectToEnableArmory'
-  | 'addOnBadge' | 'everyWord' | 'isEquippedWithSuffix' | 'rangedWeaponsHeader' | 'meleeWeaponsHeader'
+  | 'addOnBadge' | 'everyWord' | 'isEquippedWithSuffix' | 'rangedWeaponsHeader' | 'meleeWeaponsHeader' | 'weaponTypeCol'
   | 'blackCrusadeChampionActiveLabel' | 'blackCrusadeChampionToggleOff' | 'blackCrusadeChampionDesc'
   | 'tyrantGuardDeclineActiveLabel' | 'tyrantGuardDeclineToggleOff' | 'tyrantGuardDeclineDesc'
   | 'advisorDeclineActiveLabel' | 'advisorDeclineToggleOff' | 'advisorDeclineDesc'
@@ -1198,6 +1198,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     everyWord: 'Every',
     isEquippedWithSuffix: 'is equipped with:',
     rangedWeaponsHeader: 'Ranged Weapons',
+    weaponTypeCol: 'Type',
     meleeWeaponsHeader: 'Melee Weapons',
     blackCrusadeChampionActiveLabel: '⚜ Black Crusade Champion — carries all four Chaos god marks',
     blackCrusadeChampionToggleOff: '○ Designate as Black Crusade Champion (all four god marks)',
@@ -2427,6 +2428,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     everyWord: 'Jedes',
     isEquippedWithSuffix: 'ist ausgerüstet mit:',
     rangedWeaponsHeader: 'Fernkampfwaffen',
+    weaponTypeCol: 'Typ',
     meleeWeaponsHeader: 'Nahkampfwaffen',
     blackCrusadeChampionActiveLabel: '⚜ Black-Crusade-Champion — trägt alle vier Chaosgötter-Male',
     blackCrusadeChampionToggleOff: '○ Als Black-Crusade-Champion bestimmen (alle vier Götter-Male)',
@@ -3654,6 +3656,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     everyWord: 'Cada',
     isEquippedWithSuffix: 'va equipado con:',
     rangedWeaponsHeader: 'Armas a Distancia',
+    weaponTypeCol: 'Tipo',
     meleeWeaponsHeader: 'Armas Cuerpo a Cuerpo',
     blackCrusadeChampionActiveLabel: '⚜ Campeón de la Cruzada Negra — porta las cuatro marcas de los dioses del Caos',
     blackCrusadeChampionToggleOff: '○ Designar como Campeón de la Cruzada Negra (las cuatro marcas)',
