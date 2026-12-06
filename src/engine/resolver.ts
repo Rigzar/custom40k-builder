@@ -2884,6 +2884,28 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
         if (!owners) return true;
         return owners.some(o => presentSpecialists.has(o));
       });
+      // How many models carry each weapon. The group's count is the whole warband (8 specialists read "8x Las pistol",
+      // "8x Power sword"), but a weapon belongs to the specialists that start with it, and a weapon bought through an option
+      // belongs to as many models as bought it (DemonGyro, Discord 2026-12-06: "Mixed unit for Henchmen shows full unit number
+      // for weapons instead of expected number"). Counts the existing swap logic already set are left alone.
+      const ov = grp.countOverrides ?? new Map<string, number>();
+      const qtyOf = (gi: number) => Object.values(item.optionQty?.[gi] ?? {}).reduce((s: number, q) => s + Number(q ?? 0), 0);
+      for (const w of grp.weapons) {
+        const bn = baseName(w.name);
+        // Swapped away: "Any Servitor may swap their Paired shock chargers ..." takes one pair off per swap.
+        const swappedAway = unit.option_groups.reduce((s, g, gi) => s + ((g.replaces ?? []).some(r => r.toLowerCase() === bn.toLowerCase()) ? qtyOf(gi) : 0), 0);
+        if (bn === 'Shock charger') { ov.set(w.name, servitorSwapGi >= 0 ? qtyOf(servitorSwapGi) : 0); continue; }
+        const owners = weaponOwners.get(bn);
+        if (owners) { ov.set(w.name, Math.max(0, [...new Set(owners)].reduce((s, o) => s + (item.modelSizes?.[o] ?? 0), 0) - swappedAway)); continue; }
+        let bought = 0;
+        unit.option_groups.forEach((g, gi) => {
+          const q = item.optionQty?.[gi] ?? {};
+          g.choices.forEach((c, ci) => { if (weaponBaseName(c.name).toLowerCase() === weaponBaseName(w.name).toLowerCase()) bought += Number(q[ci] ?? 0); });
+          if (!g.choices.length && new RegExp('\\b' + weaponBaseName(w.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(g.header)) bought += Number(q.__inline ?? 0);
+        });
+        if (bought > 0) ov.set(w.name, bought);
+      }
+      if (ov.size > 0) grp.countOverrides = ov;
     }
   }
 
