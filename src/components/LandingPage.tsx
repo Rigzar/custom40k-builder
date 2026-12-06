@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v194d_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v194e_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -64,6 +64,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Armory weapons are tagged", "A weapon bought from the Armory carries a small Armory tag on the unit card, the print view and the battle view. Hover for the rule: a model fires all its datasheet weapons or one Armory weapon, and only one Armory weapon gives extra attacks (Sophtym)."],
         ["Sheets updated", "Custodes 1.9, Orks 1.9 and Space Marines 1.18 are applied."],
         ["Version badges", "The faction list shows the sheet in use: Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.18, Custodes 1.9, Grey Knights 1.5."],
+        ["Simple print shows weapon types", "Ranged weapons in the Simple print now have a Type column (Assault 2, Rapid Fire 1, Heavy 2...), so the number of shots can be read (Sophtym)."],
       ] },
       { label: "Bugs", rows: [
         ["A Mark's Armoury goes with the Mark", "Changing or removing a Mark asks first and removes what was bought from the Mark armouries the unit no longer carries (a Chaos Lord made Nurgle kept Khorne and Slaanesh gear). A saved list that still has such items shows an error (DemonGyro)."],
@@ -93,6 +94,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Imperial Guard", rows: [
         ["Penal Legion Squad", "Its two per-model upgrades are named as the sheet names them: Close combat weapon and Las pistol (+1), Lasgun (+2)."],
       ] },
+      { label: "Inquisition", rows: [
+        ["Henchman Warband", "In a mixed warband each weapon now counts only the models that carry it (Arco flail 1, Las pistol 4, Paired shock chargers 2...), not the whole unit; a bought or swapped weapon takes the Shock chargers off by the same number (DemonGyro)."],
+      ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
@@ -105,6 +109,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Armory-Waffen sind markiert", "Eine Waffe aus der Armory trägt auf Einheitenkarte, Druckansicht und Kampfansicht ein kleines Armory-Kennzeichen. Hover zeigt die Regel: Ein Modell schießt mit allen Waffen seines Datenblatts oder mit einer Armory-Waffe, und nur eine Armory-Waffe gibt Extra Attacks (Sophtym)."],
         ["Datenblätter aktualisiert", "Custodes 1.9, Orks 1.9 und Space Marines 1.18 sind eingearbeitet."],
         ["Versionsanzeige", "Die Fraktionsliste zeigt das verwendete Datenblatt: Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.18, Custodes 1.9, Grey Knights 1.5."],
+        ["Simple-Druck zeigt Waffentypen", "Fernkampfwaffen im Simple-Druck haben jetzt eine Typ-Spalte (Assault 2, Rapid Fire 1, Heavy 2...), sodass die Zahl der Schüsse lesbar ist (Sophtym)."],
       ] },
       { label: "Fehler", rows: [
         ["Die Rüstkammer eines Mals geht mit dem Mal", "Beim Ändern oder Entfernen eines Mals wird zuerst gefragt, dann entfällt, was aus den Mal-Rüstkammern gekauft wurde, die die Einheit nicht mehr trägt (ein Chaos Lord, der zu Nurgle wurde, behielt Khorne- und Slaanesh-Ausrüstung). Eine gespeicherte Liste mit solchen Gegenständen zeigt einen Fehler (DemonGyro)."],
@@ -134,6 +139,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Imperial Guard", rows: [
         ["Penal Legion Squad", "Die zwei Upgrades pro Modell heißen wie im Datenblatt: Close combat weapon and Las pistol (+1), Lasgun (+2)."],
       ] },
+      { label: "Inquisition", rows: [
+        ["Henchman Warband", "In einer gemischten Warband z\u00e4hlt jede Waffe jetzt nur die Modelle, die sie tragen (Arco flail 1, Las pistol 4, Paired shock chargers 2...), nicht die ganze Einheit; eine gekaufte oder getauschte Waffe nimmt die Shock chargers um dieselbe Zahl weg (DemonGyro)."],
+      ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
@@ -146,6 +154,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Las armas de armería están marcadas", "Un arma comprada en la armería lleva una etiqueta Armería en la ficha, la impresión y la vista de batalla. Pasa el ratón para ver la regla: un modelo dispara con todas las armas de su hoja o con una arma de armería, y solo una arma de armería da ataques extra (Sophtym)."],
         ["Hojas actualizadas", "Custodes 1.9, Orks 1.9 y Space Marines 1.18 aplicadas."],
         ["Etiquetas de versión", "La lista de facciones muestra la hoja en uso: Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.18, Custodes 1.9, Grey Knights 1.5."],
+        ["La impresión Simple muestra el tipo de arma", "Las armas a distancia de la impresión Simple tienen ahora una columna Tipo (Assault 2, Rapid Fire 1, Heavy 2...), así se leen los disparos (Sophtym)."],
       ] },
       { label: "Errores", rows: [
         ["La armería de una Marca se va con la Marca", "Cambiar o quitar una Marca pregunta antes y quita lo comprado en las armerías de Marca que la unidad ya no lleva (un Chaos Lord pasado a Nurgle conservaba equipo de Khorne y Slaanesh). Una lista guardada que aún tenga esos objetos muestra un error (DemonGyro)."],
@@ -175,6 +184,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Imperial Guard", rows: [
         ["Penal Legion Squad", "Sus dos mejoras por modelo se llaman como en la hoja: Close combat weapon and Las pistol (+1), Lasgun (+2)."],
       ] },
+      { label: "Inquisition", rows: [
+        ["Henchman Warband", "En una banda mixta cada arma cuenta ahora solo los modelos que la llevan (Arco flail 1, Las pistol 4, Paired shock chargers 2...), no toda la unidad; un arma comprada o cambiada quita los Shock chargers en la misma cantidad (DemonGyro)."],
+      ] },
     ],
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
@@ -187,6 +199,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Оружие из арсенала помечено", "Оружие, купленное в арсенале, получает метку «Арсенал» в карточке отряда, в печатной версии и в боевом виде. Наведите курсор, чтобы увидеть правило: модель стреляет всем оружием из своей карточки или одним оружием из арсенала, и только одно оружие из арсенала даёт дополнительные атаки (Sophtym)."],
         ["Листы обновлены", "Применены Custodes 1.9, Orks 1.9 и Space Marines 1.18."],
         ["Метки версий", "Список фракций показывает используемый лист: Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.18, Custodes 1.9, Grey Knights 1.5."],
+        ["Простая печать показывает тип оружия", "У дальнобойного оружия в Простой печати теперь есть колонка «Тип» (Assault 2, Rapid Fire 1, Heavy 2...), поэтому число выстрелов можно прочитать (Sophtym)."],
       ] },
       { label: "Ошибки", rows: [
         ["Арсенал Метки уходит вместе с Меткой", "Смена или снятие Метки сначала спрашивает, затем убирает купленное в арсеналах Метки, которой у отряда больше нет (Chaos Lord, ставший Nurgle, сохранял снаряжение Khorne и Slaanesh). Сохранённый список с такими предметами показывает ошибку (DemonGyro)."],
@@ -216,6 +229,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Imperial Guard", rows: [
         ["Penal Legion Squad", "Два улучшения на модель называются как в листе: Close combat weapon and Las pistol (+1), Lasgun (+2)."],
       ] },
+      { label: "Inquisition", rows: [
+        ["Henchman Warband", "В смешанном отряде каждое оружие теперь считает только моделей, которые его несут (Arco flail 1, Las pistol 4, Paired shock chargers 2...), а не весь отряд; купленное или замененное оружие убирает Shock chargers на то же число (DemonGyro)."],
+      ] },
     ],
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
@@ -228,6 +244,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["武器庫の武器にタグ", "武器庫で購入した武器には、ユニットカード、印刷ビュー、バトルビューで小さな「武器庫」タグが付きます。ホバーでルールを表示：モデルはデータシートの全ての武器、または武器庫の武器1つで射撃し、追加攻撃を与えられる武器庫の武器は1つだけです (Sophtym)。"],
         ["シート更新", "Custodes 1.9、Orks 1.9、Space Marines 1.18 を反映しました。"],
         ["バージョン表示", "勢力リストに使用中のシートを表示します：Chaos Space Marines 1.13、Chaos Daemons 1.4、Space Marines 1.18、Custodes 1.9、Grey Knights 1.5。"],
+        ["シンプル印刷に武器の種別を表示", "シンプル印刷の遠距離武器に種別の列（Assault 2、Rapid Fire 1、Heavy 2…）が付き、射撃回数が読めるようになりました（Sophtym）。"],
       ] },
       { label: "不具合", rows: [
         ["印の武器庫は印と共に消える", "印を変更または外すときは先に確認し、部隊がもう持たない印の武器庫で購入したものを外します（Nurgleにした Chaos Lord が Khorne と Slaanesh の装備を持ち続けていました）。そのようなアイテムが残る保存済みリストにはエラーが表示されます (DemonGyro)。"],
@@ -256,6 +273,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Imperial Guard", rows: [
         ["Penal Legion Squad", "モデルごとの2つのアップグレードはシートどおりの名前になりました：Close combat weapon and Las pistol (+1)、Lasgun (+2)。"],
+      ] },
+      { label: "Inquisition", rows: [
+        ["Henchman Warband", "混成の部隊では、各武器は部隊全体ではなくそれを持つモデルだけを数えるようになりました（Arco flail 1、Las pistol 4、Paired shock chargers 2…）。購入または交換した武器は同じ数だけ Shock chargers を減らします（DemonGyro）。"],
       ] },
     ],
     contrib: "👁️ 間違いを見つけましたか？アプリ内の不具合報告フォームをご利用ください — 部隊、交戦規模、アーキタイプ、画像を添えられます。",
