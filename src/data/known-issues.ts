@@ -2,6 +2,18 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-necrons-yngir-allied-ctan-shard-01",
+    status: "fixed",
+    title: "NECRONS — a C'tan Shard in an allied Yngir detachment stayed an Elite with three upgrades (GH#332)",
+    description: "Reported by Sophtym (GH#332): the C'tan Shard of a Yngir detachment was in the Elite slot and could take only 3 upgrades instead of 5. Yngir's HQ slot, five upgrades and +30 points hang on a per-entry flag (`ctanYngirUpgrade`) that the store set only when the PRIMARY army was Yngir. An allied Necron detachment that is itself Yngir never got it, so the shard counted as an Elite, kept the cap of 3 and did not pay the +30. Adding a shard to a Yngir ally now sets the flag, choosing Yngir on the ally gives it to the shards already there, and leaving Yngir takes it back. The primary army's own shard is untouched by the ally's archetype. Guard: `scripts/check_yngir_allied_ctan.ts`."
+  },
+  {
+    id: "ki-ig-veterans-autogun-count-vs-special-weapons-01",
+    status: "known",
+    title: "IMPERIAL GUARD — Veterans: the Lasgun count follows only the Autogun swap, not the models carrying Special or Heavy weapons (GH#331)",
+    description: "Reported by deadshotdrew007 (GH#331). Veterans are 9 Veterans and a Sergeant, all with a Lasgun; \"Any number of Veterans may swap their Lasgun\" for an Autogun, and up to three more carry a Special weapon and two form a Heavy weapons team. The card prints Lasgun = 10 - Autoguns whatever the Special and Heavy choices are (9 Autoguns, 3 Flamers and a Mortar read 9 Autoguns, 3 Flamers, 1 Lasgun, 1 Mortar; lowering the Autoguns to 5 makes the Lasgun count 5). The reporter expects the models that carry a Special or Heavy weapon to stop counting as Lasgun / Autogun carriers. That is NOT how the app treats the Infantry Squad: the author (atypicalhero, GH#284) answered that nothing replaces a Lasgun, so the Special and Heavy weapons are printed in addition. Waiting for the author: does a model that takes a Special weapon, or crews a Heavy weapons team, keep its Lasgun / Autogun? If not, every Guard squad with these groups (Infantry Squad, Veterans, the Command Squads, Special and Heavy Weapon Squads, Mechanised Infantry, Conscripts) changes, not only the Veterans."
+  },
+  {
     id: "ki-orks-kustom-job-line-no-jobs-01",
     status: "known",
     title: "Orks: 20 infantry, bike and character units still print \"Can get one Kustom job\" but no Kustom job can be taken by them",
