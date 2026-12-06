@@ -592,6 +592,7 @@
  "everyWord": "各",
  "isEquippedWithSuffix": "の装備：",
  "rangedWeaponsHeader": "遠距離武器",
+ "weaponTypeCol": "種別",
  "meleeWeaponsHeader": "近接武器",
  "blackCrusadeChampionActiveLabel": "⚜ ブラック・クルセイド・チャンピオン — 四柱すべての混沌の神の印を所持",
  "blackCrusadeChampionToggleOff": "○ ブラック・クルセイド・チャンピオンに指定（四柱すべての神の印）",
