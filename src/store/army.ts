@@ -628,7 +628,11 @@ export const useArmyStore = create<ArmyStore>()(
         return { army };
       }),
 
-      setAlliedArchetype: (a: string) => set({ alliedArchetype: a }),
+      // The ally's Yngir upgrade is a per-entry flag like the primary's (see setArchetype): choosing Yngir gives every allied C'tan Shard it, leaving Yngir takes it back.
+      setAlliedArchetype: (a: string) => set((s: S) => ({
+        alliedArchetype: a,
+        army: s.army.map((e: RosterEntry) => !!e.factionSource && !e.ownArmy && e.factionSource === s.alliedFaction && /^C'tan Shard/.test(e.unitName) && !!e.ctanYngirUpgrade !== (a === 'Yngir') ? { ...e, ctanYngirUpgrade: a === 'Yngir' } : e),
+      })),
 
       setAlliedLegacy: (l: string) => set({ alliedLegacy: l }),
 
@@ -721,7 +725,8 @@ export const useArmyStore = create<ArmyStore>()(
           pacts: [],
           ...(modelSizes ? { modelSizes } : {}),
           // Yngir: every C'tan Shard is the HQ one (Necrons 1.5), so the flag is set for them, not picked.
-          ...(s.archetype === 'Yngir' && !factionSource && /^C'tan Shard/.test(unitName) ? { ctanYngirUpgrade: true } : {}),
+          // An allied Necron detachment that is itself Yngir gets it too (GH#332: "C'tan Shard on an Yngir archetype detachment is in elite slot, but can select only 3 upgrades"): the flag was only set for the primary army.
+          ...(/^C'tan Shard/.test(unitName) && ((s.archetype === 'Yngir' && !factionSource) || (isAlliedScopeUnit && s.alliedArchetype === 'Yngir')) ? { ctanYngirUpgrade: true } : {}),
         };
         // Special Operations: auto-select Infiltrator for Cultists
         if (s.archetype === 'Special Operations' && unitName === 'Cultists') {
