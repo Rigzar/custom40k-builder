@@ -35,7 +35,17 @@
             "name": "Legion Sky-hunter Sergeant",
             "min": 1,
             "max": 1,
-            "points": 92
+            "points": 92,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "variant_models": [],
@@ -129,7 +139,7 @@
             "s": "6",
             "ap": "-1",
             "d": "1",
-            "abilities": "Soul burn(6+)"
+            "abilities": "Deadly(5+)"
         },
         {
             "name": "Legion volkite serpenta",
@@ -138,7 +148,7 @@
             "s": "5",
             "ap": "-1",
             "d": "1",
-            "abilities": "Soul burn(6+)"
+            "abilities": "Deadly(5+)"
         }
     ],
     "option_groups": [
