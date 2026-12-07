@@ -1,6 +1,7 @@
 import type { FactionResolverFn } from '../resolver';
 import { applyVehicleWeaponOverrides, applyEquippedWithOverride } from './archetypes/weapon-overrides';
 import { effectiveArchetypeFor } from '../points';
+import { championHasArmoryAccess } from '../../data/armoryAccess';
 
 const SACRED_NUMBERS: Record<string, number> = {
   Khorne: 8, Nurgle: 7, Slaanesh: 6, Tzeentch: 9,
@@ -41,7 +42,7 @@ export const csmResolve: FactionResolverFn = (base, item, unit, state, data) => 
   // sole access to the armory"). Where the leader only gets that access from an upgrade (Aspiring Champion, Traitor Sergeant,
   // Mutant Boss: a `variant_models` row), the upgrade has to be taken; a unit whose every model has access (Chosen) has no single
   // leader. GH#309 (DemonGyro): 8 plain Chaos Space Marines were Favored with no Aspiring Champion.
-  const hasArmoryLeader = unit.variant_models?.length ? base.variantActive : !!unit.champion_has_armory;
+  const hasArmoryLeader = unit.variant_models?.length ? base.variantActive : !!championHasArmoryAccess(unit);
   const isFavored =
     !!base.effectiveMark &&
     base.effectiveMark !== 'Undivided' &&
