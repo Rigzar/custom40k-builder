@@ -1,5 +1,5 @@
 {
-    "name": "Termite Assault Drill",
+    "name": "Termite",
     "models": [
         {
             "stats": {
@@ -124,5 +124,14 @@
     "advisor": false,
     "slot": "Dedicated Transport",
     "default_size": 1,
-    "min_cost": 239
+    "min_cost": 239,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }
