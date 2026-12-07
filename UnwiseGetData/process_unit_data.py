@@ -234,11 +234,9 @@ def process_faction(faction, UNITS = []):
                 elif unit_sheet[0] != ["KEYWORDS"] and unit_sheet[0] != ["KEYWORD"]:
                     # TODO - REMOVE THIS WHEN DATA IN SHEET IS FIXED
                     # HH Traitor - Red Butcher Terminators bad data format
-                    if "Red Butcher Terminators" in unit_name:
-                        continue
-
-                    print(f"Keywords format mismatch for {unit}. Expected ['KEYWORDS'], got {unit_sheet[0]}. Stopping the program.")
-                    exit()
+                    if not "Red Butcher Terminators" in unit_name:
+                        print(f"Keywords format mismatch for {unit}. Expected ['KEYWORDS'], got {unit_sheet[0]}. Stopping the program.")
+                        exit()
                 else:
                     unit_sheet = unit_sheet[1:]
                     app_unit_json["keywords"] = unit_sheet[0]

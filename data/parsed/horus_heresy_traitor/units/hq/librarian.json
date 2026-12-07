@@ -77,8 +77,7 @@
         "They Shall Know No Fear",
         "Chief Librarian: The model may cast and deny 1 additional power per battle round.",
         "Psychic hood: Add +1 to rolls to deny enemy psychic powers.",
-        "Psyker: The model may cast 1 power and deny 1 power per battle round. It knows Smite and all powers from a chosen discipline.",
-        "Restriction: Only one Chief Librarian per army."
+        "Psyker: The model may cast 1 power and deny 1 power per battle round. It knows Smite and all powers from a chosen discipline."
     ],
     "unit_type": "Character model, Infantry",
     "keywords": [],
@@ -95,5 +94,15 @@
     "advisor": false,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 97
+    "min_cost": 97,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

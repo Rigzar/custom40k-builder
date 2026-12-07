@@ -57,7 +57,7 @@
             "s": "6",
             "ap": "-1",
             "d": "1",
-            "abilities": "Soul burn(6+)"
+            "abilities": "Deadly(5+)"
         },
         {
             "name": "Graviton gun",
@@ -174,5 +174,14 @@
     "advisor": false,
     "slot": "Fast Attack",
     "default_size": 1,
-    "min_cost": 84
+    "min_cost": 84,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }
