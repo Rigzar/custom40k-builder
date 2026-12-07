@@ -119,5 +119,14 @@
   "advisor": false,
   "slot": "Lords of War",
   "default_size": 1,
-  "min_cost": 878
+  "min_cost": 878,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }
