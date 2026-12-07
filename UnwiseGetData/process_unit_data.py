@@ -3,6 +3,7 @@ import re
 import os
 import army_utils
 import unit_options
+import copy
 
 FACTION_NAME_MAP={
     "Horus Heresy Loyal": "Horus Heresy Legiones Astartes",
@@ -80,12 +81,22 @@ def process_faction(faction, UNITS = []):
     faction_units = process_faction_units(faction_path, faction)
     print(f"Faction troops: {faction_units}")
             
+    if ("Henchman Warband" in [unit for units in faction_units.values() for unit in units]):
+        henchman_warband={"name": "Henchman Warband", "models": [], "weapons": [], "abilities": []}
+    else:
+        henchman_warband=None
+
     for category, units in faction_units.items():
         for unit in units:
             unit_name = "".join(unit)
 
             # Skip duplicated section names (HH Loyal/Traitor)
             if unit_name == category:
+                continue
+
+            # Process warband at the end
+            if unit_name == "Henchman Warband":
+                henchman_warband["slot"] = category
                 continue
                 
             # Skip any units
@@ -225,13 +236,37 @@ def process_faction(faction, UNITS = []):
                 else:
                     unit_sheet = unit_sheet[1:]
                     app_unit_json["keywords"] = unit_sheet[0]
-            
+
+            if henchman_warband is not None:
+                for keyword in app_unit_json["keywords"]:
+                    if re.search(r"\bspecialist\b", keyword, re.IGNORECASE):
+                        henchman_warband["weapons"] = henchman_warband["weapons"] + (app_unit_json["weapons"])
+                        for ability in app_unit_json["abilities"]:
+                            henchman_warband["abilities"].append("(" + app_unit_json["name"] + ") " + ability)
+                        for model in app_unit_json["models"]:
+                            henchman = copy.deepcopy(model)
+                            henchman["min"] = 0
+                            if "armory" in app_unit_json:
+                                henchman["armory"] = copy.deepcopy(app_unit_json["armory"])
+
+                            henchman_warband["models"].append(henchman)
+
+                
             # Save the processed unit data to its respective path.
             processed_unit_dir = f"processed/{faction_path}/{army_utils.UNIT_PATH[category]}"
             processed_unit_path = f"{processed_unit_dir}/{unit_lowercase_name}.json"
             os.makedirs(processed_unit_dir, exist_ok=True)
             with open(processed_unit_path, "w") as f:
                 json.dump(app_unit_json, f, indent=4)
+    
+    # Save the processed the Henchman Warband file
+    if henchman_warband is not None:
+        processed_unit_dir = f"processed/{faction_path}/{army_utils.UNIT_PATH[henchman_warband["slot"] if "slot" in henchman_warband else "Troops"]}"
+        processed_unit_path = f"{processed_unit_dir}/henchman_warband.json"
+        os.makedirs(processed_unit_dir, exist_ok=True)
+        with open(processed_unit_path, "w") as f:
+            json.dump(henchman_warband, f, indent=4)
+
     return skipped_options
 
 if __name__ == "__main__":
