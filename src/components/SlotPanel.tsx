@@ -2,7 +2,7 @@ import { Fragment, useState } from 'react';
 import { unitRequiredLegacy, unitRequiredArchetype, archetypeOpensUnit, primarchOpened } from '../lib/legacyGatedChoices';
 import { useArmyStore, type ArmyStore } from '../store/army';
 import { SLOT_ORDER, ALLIED_AOP, engagementFor } from '../engine/engagements';
-import { SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX } from '../engine/skirmishRules';
+import { SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX, skirmishBarredAtStart } from '../engine/skirmishRules';
 import { alliedSlotFactor } from '../engine/navyRules';
 import { retinueFactionKeys, retinueEligible, RETINUE_MAX_MODELS } from '../engine/legendaryRetinue';
 import { ironLordGuardKeys, ironLordGuardEligible } from '../engine/ironLordGuard';
@@ -73,6 +73,8 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
   const archetype = (isAllied ? store.alliedArchetype : store.archetype) ?? '';
 
   if (!data) return null;
+  // Battle Setup, Skirmish: leave out of the list the units that are barred before anything is bought (same check as the validator).
+  const hideBarred = engagement === 'skirmish' && store.hideSkirmishInvalid;
   if (isAllied && !Object.keys(data.units).length) {
     return <div className="text-[11px] text-zinc-700 px-1 py-1.5 italic">{t('noUnitsAvailable')}</div>;
   }
@@ -166,6 +168,16 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
     // `data` here is the ally's SLICE of data.allied (units and slots, no traits), which is not a FactionData: the engine resolves
     // every ally unit against what it is handed, and a unit with a veteran cap reads data.traits (Truesight, 2026-11-30: a Commissar in
     // an allied Traitor Guard detachment blanked the page). The ally's own full data is what the validator passes, so pass the same.
+    let hiddenSkirmish = 0;
+    if (hideBarred) {
+      for (const slot of SLOT_ORDER) {
+        effectiveSlotUnits[slot] = effectiveSlotUnits[slot].filter(e => {
+          const d = e.factionSource ? data.allied?.[e.factionSource]?.units[e.name] : data.units[e.name];
+          if (d && skirmishBarredAtStart(d)) { hiddenSkirmish++; return false; }
+          return true;
+        });
+      }
+    }
     const allyFree = computeAlliedFreeSlotAdjustments(army, (store.alliedData ?? data) as FactionData, alliedFactionKey, store);
     const usedAllied = (slot: string) =>
       Math.max(0, getSlotUsage(army, store.data!, slot, rule, alliedFactionKey ?? undefined, true, engagement) - freeSlotsFor(allyFree, slot));
@@ -256,6 +268,9 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
             </div>
           );
         })}
+        {hiddenSkirmish > 0 && (
+          <div className="px-3 py-1.5 text-[10px] italic text-zinc-600">{t('skirmishHiddenCount').replace('{n}', String(hiddenSkirmish))}</div>
+        )}
       </div>
     );
   }
@@ -446,6 +461,17 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
     }
   }
 
+  let hiddenSkirmish = 0;
+  if (hideBarred) {
+    for (const slot of SLOT_ORDER) {
+      effectiveSlotUnits[slot] = effectiveSlotUnits[slot].filter(e => {
+        const d = e.factionSource ? primaryData.allied?.[e.factionSource]?.units[e.name] : primaryData.units[e.name];
+        if (d && skirmishBarredAtStart(d)) { hiddenSkirmish++; return false; }
+        return true;
+      });
+    }
+  }
+
   return (
     <div className="divide-y divide-zinc-800/50">
       {SLOT_ORDER.map(slot => {
@@ -549,6 +575,9 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
           </div>
         );
       })}
+      {hiddenSkirmish > 0 && (
+        <div className="px-3 py-1.5 text-[10px] italic text-zinc-600">{t('skirmishHiddenCount').replace('{n}', String(hiddenSkirmish))}</div>
+      )}
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { useT } from '../i18n';
 import { visibleCategories, isAlphaFaction, STATUS_DOT, STATUS_I18N_KEY, newerCodexVersion } from '../data/factionCatalog';
 import { ENGAGEMENTS } from '../engine/engagements';
 import { allowEngagementChange, commitPointsLimit } from '../utils/engagementGuard';
+import { HideSkirmishInvalidToggle } from './HideSkirmishInvalidToggle';
 import type { SavedArmy } from '../hooks/useSavedArmies';
 import type { EngagementType } from '../types/army';
 
@@ -122,6 +123,9 @@ export function FactionStep({
               <span className="text-[10px] text-zinc-600">pts</span>
               <span className="text-[10px] text-zinc-600">({ENGAGEMENTS[engagement].range})</span>
             </div>
+
+            {/* Skirmish: hide the units the Missions bar from the start */}
+            {engagement === 'skirmish' && <HideSkirmishInvalidToggle />}
 
           </div>
         </div>

@@ -273,6 +273,9 @@ export interface ArmyStore extends ArmyState {
   setPlatoonLink: (id: string, platoonId: string | null) => void;
   setEngagement: (e: EngagementType) => void;
   setPointLimit: (n: number) => void;
+  /** Battle Setup, Skirmish only: leave out of the catalogue the units that are out before anything is bought (see skirmishBarredAtStart). A view setting, not part of the saved list. */
+  hideSkirmishInvalid: boolean;
+  setHideSkirmishInvalid: (v: boolean) => void;
   setHqMark: (m: Mark) => void;
   setArchetype: (a: string) => void;
   setLegacy: (l: string) => void;
@@ -401,6 +404,8 @@ export const useArmyStore = create<ArmyStore>()(
   persist(
     (set, get) => ({
       ...defaultState,
+      // A view setting, deliberately NOT in defaultState: clearArmy and loading a saved list spread that object and must not switch it off.
+      hideSkirmishInvalid: false,
       data: null,
       alliedData: null,
       supplementData: {} as Record<string, FactionData>,
@@ -493,6 +498,7 @@ export const useArmyStore = create<ArmyStore>()(
         return { engagement: e, pointLimit: ENGAGEMENTS[e].default, traitPool: clipped, army: retrait(s.army) };
       }),
       setPointLimit: (n: number) => set({ pointLimit: n }),
+      setHideSkirmishInvalid: (v: boolean) => set({ hideSkirmishInvalid: v }),
       setHqMark: (m: Mark) => set({ hqMark: m }),
 
       setArchetype: (a: string) => set((s: S) => {
@@ -1163,7 +1169,7 @@ export const useArmyStore = create<ArmyStore>()(
       },
       partialize: (s: ArmyStore) => ({
         armyName: s.armyName, faction: s.faction, engagement: s.engagement,
-        pointLimit: s.pointLimit, hqMark: s.hqMark, archetype: s.archetype,
+        pointLimit: s.pointLimit, hqMark: s.hqMark, archetype: s.archetype, hideSkirmishInvalid: s.hideSkirmishInvalid,
         legacy: s.legacy, legacy2: s.legacy2, legacy3: s.legacy3, traitPool: s.traitPool, traitSubChoices: s.traitSubChoices, campaignTraitBonus: s.campaignTraitBonus,
         campaignId: s.campaignId, campaignFaction: s.campaignFaction, army: s.army,
         // alliedData itself is NOT persisted (re-fetched via FACTION_LOADERS by App.tsx's
