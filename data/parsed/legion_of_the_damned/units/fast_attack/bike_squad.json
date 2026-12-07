@@ -53,7 +53,17 @@
             "name": "Legionnaire Biker Sergeant",
             "min": 1,
             "max": 1,
-            "points": 94
+            "points": 94,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "variant_models": [],
