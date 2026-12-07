@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v194f_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v194g_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -61,6 +61,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Skirmish: hide illegal units", "Battle Setup has a new switch in Skirmish that hides the units the datasheet already bars (2+ save, 4+ ward, Toughness above 8, combined armour above 34), with a count of how many are hidden (TeCrisis)."],
         ["Armory weapons are tagged", "A weapon bought from the Armory carries a small Armory tag on the unit card, the print view and the battle view. Hover for the rule: a model fires all its datasheet weapons or one Armory weapon, and only one Armory weapon gives extra attacks (Sophtym)."],
         ["Sheets updated", "Custodes 1.9, Orks 1.9 and Space Marines 1.18 are applied."],
         ["Version badges", "The faction list shows the sheet in use: Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.18, Custodes 1.9, Grey Knights 1.5."],
@@ -109,6 +110,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "Allgemein", rows: [
+        ["Skirmish: nicht erlaubte Einheiten ausblenden", "Battle Setup hat im Skirmish einen neuen Schalter, der Einheiten ausblendet, die das Datenblatt schon ausschließt (2+ Rettungswurf, 4+ Ward, Widerstand über 8, kombinierte Panzerung über 34), mit der Anzahl der ausgeblendeten (TeCrisis)."],
         ["Armory-Waffen sind markiert", "Eine Waffe aus der Armory trägt auf Einheitenkarte, Druckansicht und Kampfansicht ein kleines Armory-Kennzeichen. Hover zeigt die Regel: Ein Modell schießt mit allen Waffen seines Datenblatts oder mit einer Armory-Waffe, und nur eine Armory-Waffe gibt Extra Attacks (Sophtym)."],
         ["Datenblätter aktualisiert", "Custodes 1.9, Orks 1.9 und Space Marines 1.18 sind eingearbeitet."],
         ["Versionsanzeige", "Die Fraktionsliste zeigt das verwendete Datenblatt: Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.18, Custodes 1.9, Grey Knights 1.5."],
@@ -157,6 +159,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Skirmish: ocultar unidades no legales", "Battle Setup tiene un interruptor nuevo en Skirmish que oculta las unidades que la hoja ya prohíbe (salvación 2+, ward 4+, Resistencia mayor que 8, armadura combinada mayor que 34), con el número de ocultas (TeCrisis)."],
         ["Las armas de armería están marcadas", "Un arma comprada en la armería lleva una etiqueta Armería en la ficha, la impresión y la vista de batalla. Pasa el ratón para ver la regla: un modelo dispara con todas las armas de su hoja o con una arma de armería, y solo una arma de armería da ataques extra (Sophtym)."],
         ["Hojas actualizadas", "Custodes 1.9, Orks 1.9 y Space Marines 1.18 aplicadas."],
         ["Etiquetas de versión", "La lista de facciones muestra la hoja en uso: Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.18, Custodes 1.9, Grey Knights 1.5."],
@@ -205,6 +208,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "Общее", rows: [
+        ["Skirmish: скрыть недопустимые отряды", "В Battle Setup для Skirmish появился переключатель, скрывающий отряды, которые уже запрещены по листу данных (сейв 2+, ward 4+, Стойкость выше 8, суммарная броня выше 34), с числом скрытых (TeCrisis)."],
         ["Оружие из арсенала помечено", "Оружие, купленное в арсенале, получает метку «Арсенал» в карточке отряда, в печатной версии и в боевом виде. Наведите курсор, чтобы увидеть правило: модель стреляет всем оружием из своей карточки или одним оружием из арсенала, и только одно оружие из арсенала даёт дополнительные атаки (Sophtym)."],
         ["Листы обновлены", "Применены Custodes 1.9, Orks 1.9 и Space Marines 1.18."],
         ["Метки версий", "Список фракций показывает используемый лист: Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.18, Custodes 1.9, Grey Knights 1.5."],
@@ -253,6 +257,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "全般", rows: [
+        ["Skirmish: 使えないユニットを隠す", "Battle Setup のSkirmishに、データシートで既に禁止されているユニット(2+セーブ、4+ウォード、耐久8超、合計装甲34超)を隠すスイッチが加わり、隠した数も表示されます (TeCrisis)。"],
         ["武器庫の武器にタグ", "武器庫で購入した武器には、ユニットカード、印刷ビュー、バトルビューで小さな「武器庫」タグが付きます。ホバーでルールを表示：モデルはデータシートの全ての武器、または武器庫の武器1つで射撃し、追加攻撃を与えられる武器庫の武器は1つだけです (Sophtym)。"],
         ["シート更新", "Custodes 1.9、Orks 1.9、Space Marines 1.18 を反映しました。"],
         ["バージョン表示", "勢力リストに使用中のシートを表示します：Chaos Space Marines 1.13、Chaos Daemons 1.4、Space Marines 1.18、Custodes 1.9、Grey Knights 1.5。"],
