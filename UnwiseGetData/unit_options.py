@@ -179,7 +179,7 @@ def promotion_constraint(num: int | None):
     else:
         return {"max": str(num)}
 
-def process_armory_access(header, app_unit_json):
+def process_armory_access(header, app_unit_json: dict[str, any]):
     # Checks first for generic "model has access to armory" line
     # If multi-sentence, splits on period and uses first portion to check for promotion and second part for armory
     # Falls back to check for one-line "and gains access" variant for promotions

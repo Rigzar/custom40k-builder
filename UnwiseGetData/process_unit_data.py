@@ -95,7 +95,7 @@ def process_faction(faction, UNITS = []):
             unit_lowercase_name = army_utils.sanitise_name(unit_name)
             raw_unit_path = f"raw/{faction_path}/{unit_lowercase_name}"
                     
-            app_unit_json = {"name" : unit_name, "models": []}
+            app_unit_json = {"name" : unit_name, "models": [], "champion_has_armory": False, "has_armory_access": False}
             with open(f"{raw_unit_path}.json", "r") as f:
                 unit_sheet = json.load(f)
                 print(f"\nProcessing {unit} at {raw_unit_path}.json")
