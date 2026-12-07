@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-skirmish-hide-switch-covers-datasheet-caps-only-01",
+    status: "known",
+    title: "SKIRMISH — the \"hide units that are not legal\" switch hides only what the datasheet bars, not the point caps or Squadrons",
+    description: "Added 2026-12-07 at TeCrisis's request (Battle Setup, Skirmish only). It hides the units barred before anything is bought: a 2+ armour save, a ward save of 4+ or better from the unit's own abilities, Toughness above 8, a combined armour value above 34. It does NOT hide a unit whose cheapest build already breaks a points cap (HQ over 150, any other non-Troops over 300), nor a Squadron beyond one model (that one is a size you choose, not a fixed fact of the datasheet). A unit that is exactly on armour value 34 or Toughness 8 is also shown, because one such unit is allowed. A unit built from optional model groups (the Henchman Warband with its 2+ Crusaders) is hidden only if every build of it is barred. scripts/check_skirmish_hide.ts runs every unit of every faction through the validator and the filter and fails if they disagree.",
+  },
+  {
     id: "ki-necrons-yngir-allied-ctan-shard-01",
     status: "fixed",
     title: "NECRONS — a C'tan Shard in an allied Yngir detachment stayed an Elite with three upgrades (GH#332)",

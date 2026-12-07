@@ -405,6 +405,7 @@ tts/            Tabletop Simulatorのmod（Lua）とそのヘッドレステス�
 | `components/StepBar.tsx` | ステップバー本体＋`Step` 型と `STEP_ORDER`。ステップ②〜④は勢力のデータが読み込まれるまでロックされる。スマホでは現在のステップだけがラベルを保つ。 |
 | `components/LandingPage.tsx` | 玄関口だけ — ロゴ、リリースノート、管理者のお知らせ、クイックロード、補足。独自の画面を増やしてはならない。 |
 | `components/FactionStep.tsx` | ① Battle Setup＋保存した軍勢＋勢力のグリッド。 |
+| `components/HideSkirmishInvalidToggle.tsx` | Battle Setup のスイッチ（Skirmish のみ）。Missions が最初から禁止しているユニットをカタログから隠す。 |
 | `components/ReviewStep.tsx` | ④ 判定、ポイント（デタッチメントごとに分割）、検証の全リスト、保存／印刷／エクスポート。 |
 | `data/factionCatalog.ts` | `CATEGORIES` / `ALL_FACTIONS` / `DEFAULT_CODEX_VERSIONS` — 勢力グリッドと管理パネルで共有する単純なデータ。 |
 
@@ -429,7 +430,7 @@ tts/            Tabletop Simulatorのmod（Lua）とそのヘッドレステス�
 | `codex_<faction>/` | 勢力ごとのエンジンモジュール（勢力に1つ） — その勢力のエンジンのファイルはすべてここにあります：`legacies.ts`、`traits.ts`、`resolver.ts`、`validator.ts`、`archetypes/{index.ts,rules.ts}`（勢力が必要とする場合）、さらに `special-abilities.ts`（勢力のルールを一字一句そのまま保持し、`scripts/audit_faction_rule_coverage.cjs` が読む）と監査用の参照 `digest.md` |
 | `dataOverrides.ts` | 読み込み時に適用される管理者の修正；シートが書く勢力では無視される（シートが優先） |
 | `slotOverrides.ts` | ロスターのエントリに依存するスロット／バリアントのルール（`hasAllMarksVariant`、`ascendedKeywordLine`、…） |
-| `skirmishRules.ts`, `navyRules.ts`, `legendaryRetinue.ts` | Skirmish の同盟軍編成（Troops 1 + Elite / Fast Attack / Heavy Support のいずれか最大 1、`skirmish: true` のアーキタイプ）、Imperial Navy の「Warrant of Trade」（同盟軍の枠 ×2）、Legendary Retinue（Navy / Inquisition の HQ：他コーデックスの HQ 歩兵モデルを最大 4 体、HQ 枠 1 つで）|
+| `skirmishRules.ts`, `navyRules.ts`, `legendaryRetinue.ts` | Skirmish の同盟軍編成（Troops 1 + Elite / Fast Attack / Heavy Support のいずれか最大 1、`skirmish: true` のアーキタイプ）、Imperial Navy の「Warrant of Trade」（同盟軍の枠 ×2）、Legendary Retinue（Navy / Inquisition の HQ：他コーデックスの HQ 歩兵モデルを最大 4 体、HQ 枠 1 つで）; `skirmishPrintedStats` / `skirmishBarredAtStart`：Skirmish の上限（2+アーマーセーブ、4+ウォード、タフネス9以上、装甲値35以上）のうちデータシートで決まる部分。バリデーターとこのスイッチで共用し、食い違わないようにしている。 |
 | `transportGate.ts`、`deploymentUpgrades.ts`、`traitEffects.ts`、`engagements.ts`、`sourceCompare.ts` | 輸送の可否；Webway strike / Lightning strike / Tellyportaの価格；特性の効果；Skirmish / Pitched / Epicの上限；ユニットを出典と比較 |
 | `equipMods.ts` | 装備の能力値修正（例：「+1 S」）を解析する |
 | `keywords.ts` | 装備の使用可否のためのキーワード導出の継ぎ目 — ケイオスのマーク要件（`itemRequiredMark`）、ターミネーター装甲との互換性（`modelRestrictsToTermSubset`）、Gravisとの互換性（`modelRestrictsToGravisSubset`）、InquisitionのOrdo/レガシー解放ヘルパー（`inquisitionLegacyOrdoUnlocks`、`chamberMilitantOrdo`）を一か所で導出します。装甲／マーク／Ordoの制限の導出方法を変えるときは、`ArmoryModal` ではなくここを編集してください。**グリフの規約：** `ᵀ` = ターミネーター互換（Tzeentchのマークでは「ない」）；マークのグリフは `ᴷ`/`ᴺ`/`ˢ`（Khorne/Nurgle/Slaanesh）だけ — Tzeentchはセクションで判定し（`armory_marks.Tzeentch`）、`ᶻ` はグリフが必要になったときのために予約されています。**TzeentchとTerminatorの区別に関わる作業では、メンテナーに確認してください — 推測しないこと。** |

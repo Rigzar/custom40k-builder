@@ -25,12 +25,11 @@ import { findArmoryItem, isOptionAvailable, resolveUnitProfile } from './resolve
 import { enforcerWeaponBonus, enforcerCount, supportSystemCap, supportSystemsOwned } from '../lib/supportSystems';
 import { secondTraitGate, archetypeRequiredLegacy, unitRequiredLegacy, unitRequiredArchetype, archetypeOpensUnit, primarchOpened } from '../lib/legacyGatedChoices';
 import { parseInvSaveFromAbilities, wardSaveIn } from './equipMods';
-import { ownWardAbilities } from '../lib/wardSave';
 import { parseEquipMods, isUniqueItem, weaponCopiesPerModel, enhancementsUniquePerArmy } from './equipMods';
 import { CSM_LEGACY_ITEM_RESTRICTIONS, csmLegacySlotBonus, legacySlotBonusOnly } from './codex_csm/legacies';
 import { getAssassinAccessAlignment, entryHasKeyword } from './keywords';
 import { FACTION_NAMES } from '../utils/factionLabel';
-import { archetypeAllowedInSkirmish, SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX } from './skirmishRules';
+import { archetypeAllowedInSkirmish, skirmishPrintedStats, SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX } from './skirmishRules';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
 import { SM_LEGACY_DISC_MAP } from './codex_space_marines/legacies';
 import {
@@ -3229,9 +3228,11 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
       // mechanism modifies FRONT/SIDE/REAR (grepped: zero stat_mod entries target them, and
       // "Quantum Shielding" doesn't exist as an item/ability in any faction's data), so the
       // canonical "include Quantum Shielding" clause is a no-op here; base stats are final.
+      // The datasheet half of these caps lives in skirmishPrintedStats, shared with the catalogue's "hide units not legal in Skirmish" switch.
+      const printed = skirmishPrintedStats(u, item);
       const vStats = u.models[0]?.stats;
-      if (vStats?.FRONT && vStats?.SIDE && vStats?.REAR) {
-        const combined = parseInt(vStats.FRONT) + parseInt(vStats.SIDE) + parseInt(vStats.REAR);
+      if (printed.combinedArmour !== null && vStats) {
+        const combined = printed.combinedArmour;
         // "A single unit in your army may have a combined armour value of 34": 34 is the CEILING of that one unit, not a licence for any
         // larger number (an Ironclad Dreadnought, 13+13+10 = 36, is out even as the single unit - Birdy, Discord 2026-11-30).
         if (combined > 34) {
@@ -3253,17 +3254,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
       // ── the printed datasheet, per the author's ruling ──────────────────────────────────
       // Only the models that are really in the list: the Henchman Warband's optional "Crusader 0-4" (SV 2+) made every Warband illegal in
       // Skirmish although none was taken (TeCrisis, Discord).
-      const presentModels = (() => {
-        const all = u.models ?? [];
-        const here = all.filter(m => (m.min ?? 0) > 0 || (item.modelSizes?.[m.name] ?? 0) > 0);
-        return item.modelSizes ? here : (here.length ? here : all);   // a unit built from model groups has only the groups that were taken
-      })();
-      const svPrinted = presentModels
-        .map(m => (m.stats as Record<string, string>)?.SV)
-        .map(v => String(v ?? '').match(/^(\d)\+$/)?.[1])
-        .filter((v): v is string => !!v)
-        .map(v => parseInt(v, 10));
-      const bestSv = svPrinted.length ? Math.min(...svPrinted) : null;
+      const bestSv = printed.bestSv;
       if (bestSv !== null && bestSv <= 2) {
         items.push({ type: 'error', text: T('valSkirmishArmourSaveBase', { unit: item.unitName, sv: bestSv }) });
       }
@@ -3271,15 +3262,12 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
       // A ward save from the datasheet's OWN abilities. Equipment-granted ones stay with the
       // equipment check below, so a unit is never reported twice for the same save.
       // Only the abilities the unit really has: the lines of an upgrade nobody bought (the Magos' Technoarchaeologist "Warded") are not its ward save (TeCrisis 2026-11-05).
-      const wardBase = parseInvSaveFromAbilities(ownWardAbilities(u, item));
+      const wardBase = printed.wardBase;
       if (wardBase !== null && wardBase <= 4) {
         items.push({ type: 'error', text: T('valSkirmishInvSaveBase', { unit: item.unitName, sv: wardBase }) });
       }
 
-      const tPrinted = presentModels
-        .map(m => parseInt(String((m.stats as Record<string, string>)?.T ?? ''), 10))
-        .filter(v => Number.isFinite(v));
-      const bestT = tPrinted.length ? Math.max(...tPrinted) : null;
+      const bestT = printed.bestT;
       // Same shape as the armour value: the one unit may have Toughness 8, nothing above it.
       if (bestT !== null && bestT > 8) {
         items.push({ type: 'error', text: T('valSkirmishToughnessOver', { unit: item.unitName, t: bestT }) });

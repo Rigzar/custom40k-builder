@@ -1,4 +1,6 @@
-import type { FactionData } from '../types/data';
+import type { FactionData, Unit } from '../types/data';
+import { parseInvSaveFromAbilities } from './equipMods';
+import { ownWardAbilities } from '../lib/wardSave';
 
 /**
  * Custom40k Missions (Skirmish), the Army Building Basics:
@@ -24,3 +26,70 @@ export function archetypeAllowedInSkirmish(data: Pick<FactionData, 'archetypes'>
 export const SKIRMISH_ALLY_TROOPS = 1;
 export const SKIRMISH_ALLY_EXTRA_SLOTS: readonly string[] = ['Elites', 'Fast Attack', 'Heavy Support'];
 export const SKIRMISH_ALLY_EXTRA_MAX = 1;
+
+/**
+ * Custom40k Missions (Skirmish), Unit Restrictions: no unit may have a 2+ armour save, a 4+ invulnerable (ward) save or Toughness above 8,
+ * and none a combined armour value above 34 (the single unit allowed AT 34 or Toughness 8 is a separate, army-wide count, see the validator).
+ * The author settled that the PRINTED datasheet counts ("Yes, datasheet included", 2026-09-19).
+ *
+ * This is the datasheet half of the check, in ONE place: `validateArmy` reports from it and the unit catalogue's "hide units that are not
+ * legal in Skirmish" switch hides from it, so the two can never disagree about which units are out from the start.
+ */
+export interface SkirmishPrintedStats {
+  /** FRONT + SIDE + REAR of the first model, or null for a unit without armour values. */
+  combinedArmour: number | null;
+  /** Best (lowest) printed armour save among the models really in the list. */
+  bestSv: number | null;
+  /** The datasheet's OWN ward save (lowest), not the ones an upgrade nobody bought would give. */
+  wardBase: number | null;
+  /** Best (highest) printed Toughness among the models really in the list. */
+  bestT: number | null;
+}
+
+/** `item` is the roster entry when there is one; without it the unit is read as it starts (minimum models, nothing bought). */
+export function skirmishPrintedStats(
+  u: Unit,
+  item?: { modelSizes?: Record<string, number> | null; optionQty?: Record<number, Record<number, number>> | null } | null,
+  /** For a list without the unit's real build (the catalogue): a unit made of optional model groups is read by its WEAKEST models, so it is only called barred if every build is. */
+  lenient = false,
+): SkirmishPrintedStats {
+  const vStats = u.models[0]?.stats;
+  const combinedArmour = vStats?.FRONT && vStats?.SIDE && vStats?.REAR
+    ? parseInt(vStats.FRONT) + parseInt(vStats.SIDE) + parseInt(vStats.REAR)
+    : null;
+
+  // Only the models that are really in the list: the Henchman Warband's optional "Crusader 0-4" (SV 2+) made every Warband illegal in
+  // Skirmish although none was taken (TeCrisis, Discord). A unit built from model groups has only the groups that were taken.
+  const all = u.models ?? [];
+  const sizes = item?.modelSizes;
+  const here = all.filter(m => (m.min ?? 0) > 0 || (sizes?.[m.name] ?? 0) > 0);
+  const presentModels = sizes ? here : (here.length ? here : all);
+  const groupBuilt = lenient && !sizes && here.length === 0;
+  const svPrinted = presentModels
+    .map(m => (m.stats as Record<string, string>)?.SV)
+    .map(v => String(v ?? '').match(/^(\d)\+$/)?.[1])
+    .filter((v): v is string => !!v)
+    .map(v => parseInt(v, 10));
+  const tPrinted = presentModels
+    .map(m => parseInt(String((m.stats as Record<string, string>)?.T ?? ''), 10))
+    .filter(v => Number.isFinite(v));
+
+  return {
+    combinedArmour: combinedArmour !== null && Number.isFinite(combinedArmour) ? combinedArmour : null,
+    bestSv: svPrinted.length ? (groupBuilt ? Math.max(...svPrinted) : Math.min(...svPrinted)) : null,
+    wardBase: parseInvSaveFromAbilities(ownWardAbilities(u, item ?? { optionQty: null })),
+    bestT: tPrinted.length ? (groupBuilt ? Math.min(...tPrinted) : Math.max(...tPrinted)) : null,
+  };
+}
+
+/**
+ * A unit that is out in Skirmish before a single upgrade is bought: a 2+ armour save, a ward save of 4+ or better, Toughness above 8 or a
+ * combined armour value above 34 on the datasheet. A unit sitting exactly on 34 / Toughness 8 is NOT in here: one such unit is allowed in the army.
+ */
+export function skirmishBarredAtStart(u: Unit): boolean {
+  const s = skirmishPrintedStats(u, null, true);
+  return (s.combinedArmour !== null && s.combinedArmour > 34)
+    || (s.bestSv !== null && s.bestSv <= 2)
+    || (s.wardBase !== null && s.wardBase <= 4)
+    || (s.bestT !== null && s.bestT > 8);
+}

@@ -72,7 +72,7 @@ export type TranslationKey =
   | 'stepFaction' | 'stepConfig' | 'stepUnits' | 'stepReview' | 'homeLabel' | 'stepLockedHint'
   | 'continueLabel' | 'continueArmy' | 'discardArmyConfirm' | 'startNewArmy' | 'loadGuardText' | 'saveAndOpen' | 'openWithoutSaving' | 'saveAndStartNew' | 'importReplacesConfirm' | 'armReasonSupport' | 'reviewList' | 'detachmentPrimary' | 'changeLabel'
   | 'changeFactionConfirm' | 'backToConfig' | 'backToUnits' | 'saveAndExport' | 'alliedSeparateDetachment'
-  | 'skirmishDropsAllyConfirm' | 'skirmishDropsArchetypeConfirm' | 'skirmishArchetypesOnly'
+  | 'skirmishDropsAllyConfirm' | 'skirmishDropsArchetypeConfirm' | 'skirmishArchetypesOnly' | 'skirmishHideInvalid' | 'skirmishHideInvalidHint' | 'skirmishHiddenCount'
   | 'armoryLostOnDowngradeConfirm'
   | 'armoryLostOnMarkChangeConfirm'
   | 'armoryWeaponTag'
@@ -878,6 +878,9 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     notAvailableInSkirmish: 'Not available in Skirmish.',
     skirmishDropsArchetypeConfirm: 'This army has an archetype that is not available in Skirmish, so switching to Skirmish REMOVES it. Going back to another battle type will not bring it back. Continue?',
     skirmishArchetypesOnly: 'Skirmish: only the archetypes this codex marks as available in Skirmish are listed.',
+    skirmishHideInvalid: 'Hide units that are not legal in Skirmish',
+    skirmishHideInvalidHint: 'Leaves out of the unit lists the units the Missions bar before anything is bought: a 2+ armour save, a ward save of 4+ or better, Toughness above 8 or a combined armour value above 34. A unit exactly on 34 or Toughness 8 stays, because one is allowed.',
+    skirmishHiddenCount: '{n} units hidden: not legal in Skirmish.',
     onlyForArmiesWithMarkOf: 'Only for armies with Mark of',
     alliedNoObjectiveSecured: "Not in an allied detachment: allied units can never use “Objective secured!” (Core Rules, Allies).",
     deploymentUpgradeLabel: 'Set up with {ability} ({rule}) — +{pts} pts',
@@ -2108,6 +2111,9 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     notAvailableInSkirmish: 'Im Scharmützel nicht verfügbar.',
     skirmishDropsArchetypeConfirm: 'Diese Armee hat einen Archetyp, der in Skirmish nicht verfügbar ist, daher ENTFERNT der Wechsel zu Skirmish ihn. Ein Wechsel zurück bringt ihn nicht wieder. Fortfahren?',
     skirmishArchetypesOnly: 'Skirmish: Es werden nur die Archetypen angezeigt, die dieser Codex für Skirmish freigibt.',
+    skirmishHideInvalid: 'Einheiten ausblenden, die in Skirmish nicht erlaubt sind',
+    skirmishHideInvalidHint: 'Blendet in den Einheitenlisten die Einheiten aus, die die Missions von Anfang an ausschließen: Rüstungswurf 2+, Ward-Rettungswurf 4+ oder besser, Widerstand über 8 oder ein Gesamtpanzerwert über 34. Eine Einheit genau auf 34 oder Widerstand 8 bleibt sichtbar, weil eine erlaubt ist.',
+    skirmishHiddenCount: '{n} Einheiten ausgeblendet: in Skirmish nicht erlaubt.',
     onlyForArmiesWithMarkOf: 'Nur für Armeen mit Mal von',
     alliedNoObjectiveSecured: "Nicht in einer verbündeten Abordnung: verbündete Einheiten können „Objective secured!“ nie nutzen (Core Rules, Allies).",
     deploymentUpgradeLabel: 'Aufstellen mit {ability} ({rule}) — +{pts} Pkt.',
@@ -3336,6 +3342,9 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     notAvailableInSkirmish: 'No disponible en Skirmish.',
     skirmishDropsArchetypeConfirm: 'Este ejército tiene un arquetipo que no está disponible en Skirmish, así que cambiar a Skirmish lo QUITA. Volver a otro tipo de batalla no lo recuperará. ¿Continuar?',
     skirmishArchetypesOnly: 'Skirmish: solo se muestran los arquetipos que este códice marca como disponibles en Skirmish.',
+    skirmishHideInvalid: 'Ocultar las unidades que no son legales en Skirmish',
+    skirmishHideInvalidHint: 'Deja fuera de las listas de unidades las que las Missions prohíben antes de comprar nada: salvación de armadura 2+, salvación Ward de 4+ o mejor, Resistencia superior a 8 o un valor de blindaje combinado superior a 34. Una unidad justo en 34 o Resistencia 8 se queda, porque se permite una.',
+    skirmishHiddenCount: '{n} unidades ocultas: no son legales en Skirmish.',
     onlyForArmiesWithMarkOf: 'Solo para ejércitos con Marca de',
     alliedNoObjectiveSecured: "No en un destacamento aliado: las unidades aliadas nunca pueden usar «Objective secured!» (Core Rules, Allies).",
     deploymentUpgradeLabel: 'Desplegar con {ability} ({rule}) — +{pts} ptos',
