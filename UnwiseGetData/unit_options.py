@@ -238,7 +238,11 @@ def process_armory_access(header, app_unit_json: dict[str, any]):
         print(f"Checking for {check_name}")
         found_model = False
         for m in app_unit_json["models"]:
-            found_model |= add_armory_to_model_if_match(armory, check_name, m)
+            if add_armory_to_model_if_match(armory, check_name, m):
+                found_model = True
+                if m["min"] and m["max"] and m["min"] == m["max"] == 1:
+                    app_unit_json["champion_has_armory"] = app_unit_json["models"][0] != m
+                    app_unit_json["has_armory_access"] = app_unit_json["models"][0] == m
         for m in app_unit_json["variant_models"]:
             if add_armory_to_model_if_match(armory, check_name, m):
                 found_model = True

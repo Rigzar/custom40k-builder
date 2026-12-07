@@ -44,7 +44,7 @@ import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade, deploymentUpgradeCo
 import { nm, eqText } from '../utils/localName';
 import { AbilityTokens, WeaponTypeTip, RuleText, UnitTypeTip, KeywordTip } from './AbilityTokens';
 import { knowsEveryPower } from '../engine/knownPowers';
-import { championHasArmoryAccess, hasArmoryAccess, squadLeaderHasArmoryAccess, variantHasArmoryAccess } from '../data/armoryAccess';
+import { championHasArmoryAccess, squadLeaderHasArmoryAccess, variantHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 import { ArmoryButton, VehicleEquipmentButton, VeteranButton } from './ActionButton';
 
 // NOTE: marks shown per unit come from the unit's mark option_group choices[], not this array.
@@ -307,7 +307,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   // Armory in a variant block is surfaced inside that block — the global action-row button
   // must not also appear. Detect: any variant_link group when champion_has_armory is true,
   // OR a variant_link whose header explicitly mentions "armory".
-  const entireUnitHasArmory = hasArmoryAccess(u);
+  const entireUnitHasArmory = unitHasArmoryAccess(u);
   const armoryGatedByVariant = variantHasArmoryAccess(u) && !championArmoryInOwnBlock && !entireUnitHasArmory;
   // "Any model may pick up to two SUPPORT SYSTEMS from the armory" (the Remora Stealth Drones): the group is there to be bought from the Armory, so the button is too,
   // even though the datasheet carries no general access flag (Sedroc 2026-11-05: "Remoras can't take any upgrades. There is no button for that.").

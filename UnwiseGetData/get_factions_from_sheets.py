@@ -24,7 +24,7 @@ SHEET_NAME_OVERRIDES = {
     "prosperine_arcana_psychic_disci" : "prosperine_arcana_psychic_disciplines"
     }
 
-SKIPPED_SHEETS = ["Henchman Warband", "Legendary Retinue", "Changelog"]
+SKIPPED_SHEETS = ["Legendary Retinue", "Changelog"]
 SKIPPED_SHEETS_LOWERCASE = [army_utils.sanitise_name(s) for s in SKIPPED_SHEETS]
 
 def download_sheet(faction, sheet_id):

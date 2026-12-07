@@ -27,7 +27,7 @@ import { nm, rl } from '../utils/localName';
 import { AbilityTokens, WeaponTypeTip, RuleText } from './AbilityTokens';
 import { armoryAccessorCount, championArmoryBuyers, armoryTypeHolders } from '../lib/battleProfile';
 import { supportSystemCap, supportSystemsOwned, isSupportSystemGroup } from '../lib/supportSystems';
-import { hasArmoryAccess } from '../data/armoryAccess';
+import { unitHasArmoryAccess } from '../data/armoryAccess';
 
 // "Authority of the Inquisition" (Inquisition Index special rule, ki-inquisition-authority-
 // unenforced-01): every model with Armory access may select a single item from any Imperial
@@ -315,7 +315,7 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
     // codex's own "Point costs are paid per unit/model" is about price, never quantity) — never
     // scale the cap by item.size the way an ordinary has_armory_access squad's gear would.
     if (isBiomorph(arm.desc)) return 1;
-    const accessorCount = isVehicle ? item.size : (!hasArmoryAccess(unit) && unit.armory_model_types?.length) ? armoryTypeHolders(unit, item.modelSizes) : (hasArmoryAccess(unit) || (unit.option_groups ?? []).some(g => isSupportSystemGroup(g))) ? armoryAccessorCount(unit, item.size) : championArmoryBuyers(unit, item.modelSizes);
+    const accessorCount = isVehicle ? item.size : (!unitHasArmoryAccess(unit) && unit.armory_model_types?.length) ? armoryTypeHolders(unit, item.modelSizes) : (unitHasArmoryAccess(unit) || (unit.option_groups ?? []).some(g => isSupportSystemGroup(g))) ? armoryAccessorCount(unit, item.size) : championArmoryBuyers(unit, item.modelSizes);
     const cap = (isOrkKustomJob(arm.name) && effectiveTraitPool?.includes('Waaagh! Coast Kustoms'))
       ? accessorCount + 1
       // "Must be purchased separately for each weapon" (Master-crafted weapon, Forgewrought

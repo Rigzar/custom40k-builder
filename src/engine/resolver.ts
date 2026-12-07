@@ -25,7 +25,7 @@ import { admechResolve } from './codex_adeptus_mechanicus/resolver';
 import { markStatMods } from '../lib/markMods';
 import { hiddenUpgradeLines } from '../lib/upgradeGroups';
 import { expandAllRemaining } from './allRemaining';
-import { championHasArmoryAccess, hasArmoryAccess } from '../data/armoryAccess';
+import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 
 // ── Output type ───────────────────────────────────────────────────────────────
 
@@ -411,7 +411,7 @@ export function loadoutClauseFor(modelName: string, loose = false): RegExp {
  */
 export function armoryWeaponTargets(unit: Unit, item: RosterEntry, profile: ResolvedProfile): Weapon[] {
   const base = (n: string) => n.split(' - ')[0].replace(/\s*\([^)]*\)\s*$/, '').trim().toLowerCase();
-  const championOnly = !hasArmoryAccess(unit) &&
+  const championOnly = !unitHasArmoryAccess(unit) &&
     (!!championHasArmoryAccess(unit) || unit.option_groups.some(g => g.variant_link && /armory/i.test(g.header)));
   if (!championOnly) return profile.weaponsToShow;
   const active = getActiveVariant(item, unit);
@@ -1082,7 +1082,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // to the champion even if it also carries a p_unit price (e.g. Nurgle "Plague ammunition", both
   // p_unit and p_char set: without this it wrongly gave Poison(3+) to every Cultist's ranged weapon
   // instead of just the Aspiring Cultist Champion's — GH#73).
-  const championOnlyArmory = !!championHasArmoryAccess(unit) && !hasArmoryAccess(unit);
+  const championOnlyArmory = !!championHasArmoryAccess(unit) && !unitHasArmoryAccess(unit);
   const weaponTraitMap = new Map<string, string[]>();
   const championWeaponTraitMap = new Map<string, string[]>();
   const championBoostSelIds: string[] = [];

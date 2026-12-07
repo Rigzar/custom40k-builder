@@ -2,7 +2,7 @@ import type { Unit, OptionGroup, FactionData } from '../types/data';
 import type { RosterEntry, ArmorySelection } from '../types/army';
 import { findArmoryItem } from '../engine/resolver';
 import { hasAllMarksVariant } from '../engine/slotOverrides';
-import { championHasArmoryAccess, hasArmoryAccess } from '../data/armoryAccess';
+import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 
 /**
  * Gate for switching OFF an upgrade that is the only thing granting a unit Armory access.
@@ -63,7 +63,7 @@ function isVeteranSelection(sel: ArmorySelection, data: FactionData | undefined)
 export function armoryItemsLostByDeselecting(
   entry: Pick<RosterEntry, 'armory'>, unit: Unit, gi: number, data?: FactionData,
 ): ArmorySelection[] {
-  if (hasArmoryAccess(unit)) return [];
+  if (unitHasArmoryAccess(unit)) return [];
   if (!isArmoryGateGroup(unit, unit.option_groups[gi])) return [];
   return (entry.armory ?? []).filter(a => !ACCESS_FREE_ITEMS.has(a.itemName) && !isVeteranSelection(a, data));
 }
@@ -77,7 +77,7 @@ export function armoryItemsLostByDeselecting(
  * no-op and object identity is preserved.
  */
 export function repairOrphanedArmory(entry: RosterEntry, unit: Unit, data?: FactionData): RosterEntry {
-  if (hasArmoryAccess(unit) || !(entry.armory?.length)) return entry;
+  if (unitHasArmoryAccess(unit) || !(entry.armory?.length)) return entry;
   const gateGi = unit.option_groups.findIndex(g => isArmoryGateGroup(unit, g));
   if (gateGi < 0) return entry;
   if (entry.optionQty?.[gateGi]?.['__inline']) return entry;      // upgrade still selected
