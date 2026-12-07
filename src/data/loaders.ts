@@ -29,6 +29,7 @@ import { applyModelRatios } from './modelRatios';
 import { registerHhMarks } from '../engine/codex_horus_heresy/archetypes';
 import { applyDataOverrides, type DataOverrides } from '../engine/dataOverrides';
 import { applyKnightHouseholdRules } from './knightRules';
+import { hasArmoryAccess } from './armoryAccess';
 
 type Mod = { default: any };
 const d = (m: Mod) => m.default;
@@ -614,7 +615,7 @@ const ARMORY_MODEL_TYPES: Record<string, Record<string, string[]>> = {
 function applyArmoryModelTypes(data: FactionData, key: string): void {
   for (const [unitName, types] of Object.entries(ARMORY_MODEL_TYPES[key] ?? {})) {
     const unit = data.units[unitName];
-    if (unit && !unit.has_armory_access) unit.armory_model_types = types.filter(t => unit.models.some(m => m.name === t));
+    if (unit && !hasArmoryAccess(unit)) unit.armory_model_types = types.filter(t => unit.models.some(m => m.name === t));
   }
 }
 

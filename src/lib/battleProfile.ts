@@ -12,6 +12,7 @@
 import type { FactionData, Model, Unit, Weapon } from '../types/data';
 import type { RosterEntry } from '../types/army';
 import { traitsFor } from '../utils/weaponName';
+import { championHasArmoryAccess, hasArmoryAccess } from '../data/armoryAccess';
 
 /** The subset of `resolveUnitProfile`'s result this module needs. */
 export interface BattleProfileInput {
@@ -210,7 +211,7 @@ export function armoryTypeHolders(u: Unit, modelSizes?: Record<string, number>):
  * champion's access when the unit is champion-armory only.
  */
 export function extraArmoryHolders(u: Unit): Model[] {
-  if (u.has_armory_access || !u.champion_has_armory || u.models.length < 3) return [];
+  if (hasArmoryAccess(u) || !championHasArmoryAccess(u) || u.models.length < 3) return [];
   const champ = u.models[1];
   if (!(champ.min === 1 && champ.max === 1)) return [];
   return u.models.slice(2).filter(m => m.max === 1);
@@ -234,12 +235,12 @@ export function championArmoryBuyers(u: Unit, modelSizes?: Record<string, number
  */
 export function equipTargetsModel(u: Unit, m: Model, variant?: Model | null): boolean {
   if (isAttendantModel(u, m)) return false;
-  if (u.has_armory_access) return true;
+  if (hasArmoryAccess(u)) return true;
   if (u.armory_model_types?.length) return u.armory_model_types.includes(m.name);
   const gatedByVariant = u.option_groups.some(g =>
-    g.variant_link && (/armory/i.test(g.header) || u.champion_has_armory));
+    g.variant_link && (/armory/i.test(g.header) || championHasArmoryAccess(u)));
   const champion = u.models.length > 1 && u.models[1].min === 1 && u.models[1].max === 1 ? u.models[1] : null;
-  const scoped = (!!champion && u.champion_has_armory && !gatedByVariant) || gatedByVariant;
+  const scoped = (!!champion && championHasArmoryAccess(u) && !gatedByVariant) || gatedByVariant;
   if (!scoped) return true;
   return (!!variant && m === variant) || m === champion || extraArmoryHolders(u).includes(m);
 }
