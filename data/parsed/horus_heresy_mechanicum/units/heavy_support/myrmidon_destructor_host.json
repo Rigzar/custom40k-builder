@@ -39,7 +39,7 @@
         }
     ],
     "variant_models": [],
-    "equipped_with": "An Engineseer is equipped with: Shock charger; Frag grenades; Krak grenades; Volkite culverin; Refractor field Every Servitor is equipped with: -",
+    "equipped_with": "Each model is equipped with: Shock charger; Frag grenades; Krak grenades; Volkite culverin; Refractor field",
     "weapons": [
         {
             "name": "Shock-charger",

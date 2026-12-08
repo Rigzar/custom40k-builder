@@ -6,36 +6,36 @@
 import type { Unit } from '../../../../src/types/data';
 
 import dedicated_transport_macrocarid_explorator from './dedicated_transport/macrocarid_explorator.json';
-import dedicated_transport_termite_assault_drill from './dedicated_transport/termite_assault_drill.json';
+import dedicated_transport_termite from './dedicated_transport/termite.json';
 import dedicated_transport_triaros_armored_conveyor from './dedicated_transport/triaros_armored_conveyor.json';
 import elites_arcuitor_magisterium from './elites/arcuitor_magisterium.json';
 import elites_cyber_occularis from './elites/cyber_occularis.json';
-import elites_domitar_battle_automata from './elites/domitar_battle_automata.json';
+import elites_domitar_battle_automata from './elites/domitar_battle-automata.json';
 import elites_myrmidon_secutor_host from './elites/myrmidon_secutor_host.json';
-import elites_tech_priest_auxilia from './elites/tech_priest_auxilia.json';
-import fast_attack_arlatax_battle_automata from './fast_attack/arlatax_battle_automata.json';
+import elites_tech_priest_auxilia from './elites/tech-priest_auxilia.json';
+import fast_attack_arlatax_battle_automata from './fast_attack/arlatax_battle-automata.json';
 import fast_attack_mechanicum_tarantula from './fast_attack/mechanicum_tarantula.json';
 import fast_attack_ursarax_cohort from './fast_attack/ursarax_cohort.json';
-import fast_attack_vorax_battle_automata from './fast_attack/vorax_battle_automata.json';
-import fast_attack_vulturax_stratos_automata from './fast_attack/vulturax_stratos_automata.json';
+import fast_attack_vorax_battle_automata from './fast_attack/vorax_battle-automata.json';
+import fast_attack_vulturax_stratos_automata from './fast_attack/vulturax_stratos-automata.json';
 import flyers_avenger_strike_fighter from './flyers/avenger_strike_fighter.json';
 import heavy_support_karacnos_assault_tank from './heavy_support/karacnos_assault_tank.json';
 import heavy_support_knight_moirax_talon from './heavy_support/knight_moirax_talon.json';
 import heavy_support_krios_squadron from './heavy_support/krios_squadron.json';
 import heavy_support_myrmidon_destructor_host from './heavy_support/myrmidon_destructor_host.json';
 import heavy_support_ordo_reductor_artillery_battery from './heavy_support/ordo_reductor_artillery_battery.json';
-import heavy_support_thanatar_siege_automata from './heavy_support/thanatar_siege_automata.json';
+import heavy_support_thanatar_siege_automata from './heavy_support/thanatar_siege-automata.json';
 import hq_magos_dominus from './hq/magos_dominus.json';
 import hq_magos_prime from './hq/magos_prime.json';
 import hq_magos_reductor from './hq/magos_reductor.json';
 import hq_secutarii_axiarch from './hq/secutarii_axiarch.json';
-import hq_skitarii_battle_pilgrym_marshal from './hq/skitarii_battle_pilgrym_marshal.json';
-import troops_castellax_battle_automata from './troops/castellax_battle_automata.json';
-import troops_scyllax_guardian_automata from './troops/scyllax_guardian_automata.json';
+import hq_skitarii_battle_pilgrym_marshal from './hq/skitarii_battle-pilgrym_marshal.json';
+import troops_castellax_battle_automata from './troops/castellax_battle-automata.json';
+import troops_scyllax_guardian_automata from './troops/scyllax_guardian-automata.json';
 import troops_secutarii_hoplites from './troops/secutarii_hoplites.json';
 import troops_secutarii_peltasts from './troops/secutarii_peltasts.json';
-import troops_skitarii_battle_pilgrym_corpus from './troops/skitarii_battle_pilgrym_corpus.json';
-import troops_tech_thralls from './troops/tech_thralls.json';
+import troops_skitarii_battle_pilgrym_corpus from './troops/skitarii_battle-pilgrym_corpus.json';
+import troops_tech_thralls from './troops/tech-thralls.json';
 import troops_thallax_cohort from './troops/thallax_cohort.json';
 
 export const faction = "Horus Heresy: Mechanicum";
@@ -77,7 +77,7 @@ export const slot_to_units: Record<string, string[]> = {
   ],
   "Dedicated Transport": [
     "Macrocarid Explorator",
-    "Termite Assault Drill",
+    "Termite",
     "Triaros Armored Conveyor"
   ],
   "HQ": [
@@ -115,7 +115,7 @@ export const units: Record<string, Unit> = {
   "Ordo Reductor Artillery Battery": heavy_support_ordo_reductor_artillery_battery as unknown as Unit,
   "Thanatar Siege-Automata": heavy_support_thanatar_siege_automata as unknown as Unit,
   "Macrocarid Explorator": dedicated_transport_macrocarid_explorator as unknown as Unit,
-  "Termite Assault Drill": dedicated_transport_termite_assault_drill as unknown as Unit,
+  "Termite": dedicated_transport_termite as unknown as Unit,
   "Triaros Armored Conveyor": dedicated_transport_triaros_armored_conveyor as unknown as Unit,
   "Magos Dominus": hq_magos_dominus as unknown as Unit,
   "Magos Prime": hq_magos_prime as unknown as Unit,

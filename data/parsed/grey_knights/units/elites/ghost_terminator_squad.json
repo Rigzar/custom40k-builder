@@ -109,12 +109,12 @@
         {
             "header": "An army may only contain a single Ghost Terminator Squad.",
             "constraint": {
-                "type": "one"
+                "type": "unique_upgrade"
             },
             "choices": [],
             "inline_pts": null,
             "variant_link": null,
-            "is_unique_per_army": false
+            "is_unique_per_army": true
         },
         {
             "header": "Any model can replace their Nemesis force weapon",
@@ -190,7 +190,7 @@
     "is_monster": false,
     "is_psyker": false,
     "has_armory_access": false,
-    "champion_has_armory": true,
+    "champion_has_armory": false,
     "has_veteran_abilities": false,
     "veteran_required": false,
     "veteran_max": null,

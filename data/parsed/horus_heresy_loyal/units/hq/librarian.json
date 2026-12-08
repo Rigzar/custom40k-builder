@@ -63,22 +63,26 @@
     ],
     "option_groups": [
         {
-            "header": "One Librarian per army May be upgraded to a Chief Librarian for +15 points.",
+            "header": "One Librarian per army may be upgraded to a Chief Librarian for +15 points.",
             "constraint": {
                 "type": "unique_upgrade"
             },
             "choices": [],
             "inline_pts": 15,
             "variant_link": "Chief Librarian",
-            "is_unique_per_army": true
+            "is_unique_per_army": true,
+            "effect": {
+                "grants_abilities": [
+                    "Chief Librarian: The model may cast and deny 1 additional power per battle round."
+                ]
+            }
         }
     ],
     "abilities": [
         "They Shall Know No Fear",
         "Chief Librarian: The model may cast and deny 1 additional power per battle round.",
         "Psychic hood: Add +1 to rolls to deny enemy psychic powers.",
-        "Psyker: The model may cast 1 power and deny 1 power per battle round. It knows Smite and all powers from a chosen discipline.",
-        "Restriction: Only one Chief Librarian per army."
+        "Psyker: The model may cast 1 power and deny 1 power per battle round. It knows Smite and all powers from a chosen discipline."
     ],
     "unit_type": "Character model, Infantry",
     "keywords": [],
@@ -95,5 +99,15 @@
     "advisor": false,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 97
+    "min_cost": 97,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

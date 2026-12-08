@@ -55,7 +55,7 @@
             "name": "Magos Auxilia",
             "min": 0,
             "max": 1,
-            "points": 0
+            "points": 50
         }
     ],
     "equipped_with": "An Engineseer is equipped with: Omnissiah power axe; Servo arm. Every Servitor is equipped with: -",
@@ -306,9 +306,9 @@
     "abilities": [
         "Cybertheurgist (Magos Auxilia only), Battlesmith(5+)(Tech-Priests only), Battlesmith(4+)(Magos Auxilia only)",
         "Techno-Arcanas",
-        "Enginseer: Tech Priests and Magos Auxilia in the unit are equipped with a Servo arm. While the unit contains any number of Servo-automata, the unit improves all Battlesmith rolls by +1.",
+        "Enginseer: While the unit contains any number of Servo-automata, the unit improves all Battlesmith rolls by +1.",
         "Lachrimallus: Tech Priests, Magos Auxilia and Servo-automata gain Warded. Tech-thralls within 6\" of this unit also gain Warded.",
-        "Reductor: Tech Priests and Magos Auxilia in the unit are equipped with a Servo arm. All models in this unit gain Tank hunter.",
+        "Reductor: All models in this unit gain Tank hunter.",
         "Servitor: As long as the Engineseer is alive, Servitors get +1 to hit rolls."
     ],
     "unit_type": "Infantry",

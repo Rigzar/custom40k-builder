@@ -35,7 +35,17 @@
             "name": "Legion Sergeant",
             "min": 1,
             "max": 1,
-            "points": 48
+            "points": 48,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "variant_models": [],

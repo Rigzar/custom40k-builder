@@ -73,7 +73,17 @@
             "name": "Veteran Biker Sergeant",
             "min": 0,
             "max": 1,
-            "points": 75
+            "points": 75,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every Attack Bike is equipped with: Heavy bolter; Bolt pistol; Frag grenades; Krak grenades; Twin boltgun. Every other model is equipped with: Astartes chainsword; Bolt pistol; Frag grenades; Krak grenades; Twin boltgun.",

@@ -22,17 +22,7 @@
     ],
     "variant_models": [],
     "equipped_with": "A Secutarii Axiarch is equipped with: -.",
-    "weapons": [
-        {
-            "name": "-",
-            "range": "",
-            "type": "",
-            "s": "",
-            "ap": "",
-            "d": "",
-            "abilities": "-"
-        }
-    ],
+    "weapons": [],
     "option_groups": [
         {
             "header": "Can select one Doctrina Imperative.",
@@ -64,5 +54,15 @@
     "advisor": true,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 35
+    "min_cost": 35,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }
