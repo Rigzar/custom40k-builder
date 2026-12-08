@@ -167,8 +167,7 @@
         }
     ],
     "abilities": [
-        "Combat squads, They Shall Know No Fear",
-        "Terminator upgrades: Up to three models that are equipped with a Power fist, a Storm bolter and Tartaros armor may take any upgrade from the Terminator Squad datasheet at the given cost."
+        "Combat squads, They Shall Know No Fear"
     ],
     "unit_type": "Infantry",
     "keywords": [],
@@ -185,5 +184,15 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 5,
-    "min_cost": 185
+    "min_cost": 185,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

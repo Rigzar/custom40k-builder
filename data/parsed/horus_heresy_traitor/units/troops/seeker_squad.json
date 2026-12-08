@@ -55,7 +55,17 @@
             "name": "Veteran Infiltrator Sergeant",
             "min": 0,
             "max": 1,
-            "points": 52
+            "points": 52,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "equipped_with": "Every model is equipped with: Kraken bolter; Bolt pistol; Combat knife; Frag grenades; Krak grenades; Smoke grenades.",

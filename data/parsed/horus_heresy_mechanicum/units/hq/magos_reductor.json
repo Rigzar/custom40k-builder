@@ -1,492 +1,504 @@
 {
-  "name": "Magos Reductor",
-  "models": [
-    {
-      "stats": {
-        "M": "6\"",
-        "WS": "3+",
-        "BS": "2+",
-        "S": "4",
-        "T": "4",
-        "W": "2",
-        "I": "4",
-        "A": "2",
-        "LD": "9",
-        "SV": "3+"
-      },
-      "name": "Magos Reductor",
-      "min": 1,
-      "max": 1,
-      "points": 65
-    }
-  ],
-  "variant_models": [
-    {
-      "stats": {
-        "M": "6\"",
-        "WS": "2+",
-        "BS": "2+",
-        "S": "5",
-        "T": "5",
-        "W": "3",
-        "I": "4",
-        "A": "2",
-        "LD": "10",
-        "SV": "2+"
-      },
-      "name": "Archmagos Reductor",
-      "min": 0,
-      "max": 1,
-      "points": 80
-    }
-  ],
-  "equipped_with": "A Magos is equipped with: Bionics; Omnissiah power axe; Lucifex",
-  "weapons": [
-    {
-      "name": "Archaeotech pistol",
-      "range": "12\"",
-      "type": "Pistol 1",
-      "s": "6",
-      "ap": "-2",
-      "d": "2",
-      "abilities": "Armor pierching(3+), Master-crafted"
-    },
-    {
-      "name": "Chain fist",
-      "range": "-",
-      "type": "Melee",
-      "s": "x2",
-      "ap": "-3",
-      "d": "3",
-      "abilities": "AT(3), Piercing(5+), Slow(-3), Unwieldy"
-    },
-    {
-      "name": "Conversion beamer - Short range",
-      "range": "0\" - 24\"",
-      "type": "Heavy 1",
-      "s": "6",
-      "ap": "-1",
-      "d": "1",
-      "abilities": "-"
-    },
-    {
-      "name": "Conversion beamer - Mid range",
-      "range": "24\" - 48\"",
-      "type": "Heavy 1",
-      "s": "7",
-      "ap": "-2",
-      "d": "2",
-      "abilities": "AT(1), Blast(4)"
-    },
-    {
-      "name": "Conversion beamer - Long range",
-      "range": "48\" - 72\"",
-      "type": "Heavy 1",
-      "s": "8",
-      "ap": "-3",
-      "d": "3",
-      "abilities": "AT(2), Blast(6)"
-    },
-    {
-      "name": "Corposant stave",
-      "range": "-",
-      "type": "Melee",
-      "s": "+2",
-      "ap": "-2",
-      "d": "2",
-      "abilities": "Haywire"
-    },
-    {
-      "name": "Graviton gun",
-      "range": "18\"",
-      "type": "Heavy 1",
-      "s": "5",
-      "ap": "-2",
-      "d": "2",
-      "abilities": "Blast(4), Graviton, Sunder(2)"
-    },
-    {
-      "name": "Graviton imploder",
-      "range": "18\"",
-      "type": "Heavy 2",
-      "s": "5",
-      "ap": "-4",
-      "d": "3",
-      "abilities": "AT(1), Graviton, Suppression(6)"
-    },
-    {
-      "name": "Lucifex",
-      "range": "6\"",
-      "type": "Pistol 1",
-      "s": "2",
-      "ap": "-1",
-      "d": "1",
-      "abilities": "Poison(2+), Rad"
-    },
-    {
-      "name": "Machinator Array - Melee",
-      "range": "-",
-      "type": "Melee",
-      "s": "+1",
-      "ap": "-3",
-      "d": "1",
-      "abilities": "Armourbane(1), Shred, Extra Attack(2)"
-    },
-    {
-      "name": "Machinator Array - Flamer",
-      "range": "9\"",
-      "type": "Assault 1",
-      "s": "4",
-      "ap": "0",
-      "d": "1",
-      "abilities": "Auto Hit, Sunder(1), Combi"
-    },
-    {
-      "name": "Machinator Array - Meltagun",
-      "range": "12\"",
-      "type": "Assault 1",
-      "s": "8",
-      "ap": "-5",
-      "d": "1",
-      "abilities": "AT(1), Melta, Combi"
-    },
-    {
-      "name": "Maxima boltgun",
-      "range": "12\"",
-      "type": "Assault 3",
-      "s": "4",
-      "ap": "-1",
-      "d": "1",
-      "abilities": "-"
-    },
-    {
-      "name": "Meltagun",
-      "range": "12\"",
-      "type": "Assault 1",
-      "s": "8",
-      "ap": "-5",
-      "d": "1",
-      "abilities": "AT(1), Melta"
-    },
-    {
-      "name": "Omnissiah power axe",
-      "range": "-",
-      "type": "Melee",
-      "s": "+2",
-      "ap": "-2",
-      "d": "2",
-      "abilities": "-"
-    },
-    {
-      "name": "Paragon blade",
-      "range": "-",
-      "type": "Melee",
-      "s": "+1",
-      "ap": "-4",
-      "d": "2",
-      "abilities": "Master-crafted, Unwieldy"
-    },
-    {
-      "name": "Photon gauntlet",
-      "range": "12\"",
-      "type": "Assault 2",
-      "s": "5",
-      "ap": "-4",
-      "d": "2",
-      "abilities": "Beam, Blind, Overheating"
-    },
-    {
-      "name": "Photon thruster",
-      "range": "24\"",
-      "type": "Assault 2",
-      "s": "6",
-      "ap": "-4",
-      "d": "2",
-      "abilities": "Armorbane(2), AT(1), Beam, Blind, Overheating"
-    },
-    {
-      "name": "Plasma pistol - Standard",
-      "range": "12\"",
-      "type": "Pistol 1",
-      "s": "7",
-      "ap": "-3",
-      "d": "1",
-      "abilities": "AT(1)"
-    },
-    {
-      "name": "Plasma pistol - Overcharged",
-      "range": "12\"",
-      "type": "Pistol 1",
-      "s": "8",
-      "ap": "-4",
-      "d": "2",
-      "abilities": "AT(2), Overheating"
-    },
-    {
-      "name": "Plasma fusil - Standard",
-      "range": "24\"",
-      "type": "Heavy 2",
-      "s": "7",
-      "ap": "-3",
-      "d": "1",
-      "abilities": "AT(1)"
-    },
-    {
-      "name": "Plasma fusil - Overheating",
-      "range": "24\"",
-      "type": "Heavy 2",
-      "s": "8",
-      "ap": "-4",
-      "d": "2",
-      "abilities": "AT(2), Overheating"
-    },
-    {
-      "name": "Power fist",
-      "range": "-",
-      "type": "Melee",
-      "s": "x2",
-      "ap": "-3",
-      "d": "2",
-      "abilities": "AT(2), Slow(-2)"
-    },
-    {
-      "name": "Rad cleanser",
-      "range": "9\"",
-      "type": "Assault 4",
-      "s": "2",
-      "ap": "-2",
-      "d": "1",
-      "abilities": "Auto Hit, Poison(2+), Rad, Sunder(1)"
-    },
-    {
-      "name": "Rotor cannon",
-      "range": "30\"",
-      "type": "Assault 4",
-      "s": "3",
-      "ap": "0",
-      "d": "1",
-      "abilities": "Suppression(3)"
-    },
-    {
-      "name": "Servo-arm",
-      "range": "-",
-      "type": "Melee",
-      "s": "x2",
-      "ap": "-3",
-      "d": "2",
-      "abilities": "AT(2), Extra Attack(1), Limit(1)"
-    }
-  ],
-  "option_groups": [
-    {
-      "header": "One Magos Reductor per army can be upgraded to an Archmagos Reductor for +15 points.",
-      "constraint": {
-        "type": "unique_upgrade"
-      },
-      "choices": [],
-      "inline_pts": 15,
-      "variant_link": "Archmagos Reductor",
-      "is_unique_per_army": true
-    },
-    {
-      "header": "An Archmagos Reductor may be equipped with a Djinn-Skein for 25pts.",
-      "constraint": {
-        "type": "one"
-      },
-      "choices": [
+    "name": "Magos Reductor",
+    "models": [
         {
-          "name": "Djinn-Skein",
-          "points": 25
+            "stats": {
+                "M": "6\"",
+                "WS": "3+",
+                "BS": "2+",
+                "S": "4",
+                "T": "4",
+                "W": "2",
+                "I": "4",
+                "A": "2",
+                "LD": "9",
+                "SV": "3+"
+            },
+            "name": "Magos Reductor",
+            "min": 1,
+            "max": 1,
+            "points": 65
         }
-      ],
-      "inline_pts": null,
-      "variant_link": null,
-      "is_unique_per_army": false
-    },
-    {
-      "header": "May swap their Lucifex",
-      "constraint": {
-        "type": "one"
-      },
-      "choices": [
+    ],
+    "variant_models": [
         {
-          "name": "Archaeotech pistol",
-          "points": 8
-        },
-        {
-          "name": "Plasma pistol",
-          "points": 13
-        },
-        {
-          "name": "Corposant stave",
-          "points": 14
-        },
-        {
-          "name": "Maxima boltgun",
-          "points": 15
-        },
-        {
-          "name": "Power fist",
-          "points": 17
-        },
-        {
-          "name": "Photon gauntlet",
-          "points": 30
+            "stats": {
+                "M": "6\"",
+                "WS": "2+",
+                "BS": "2+",
+                "S": "5",
+                "T": "5",
+                "W": "3",
+                "I": "4",
+                "A": "2",
+                "LD": "10",
+                "SV": "2+"
+            },
+            "name": "Archmagos Reductor",
+            "min": 0,
+            "max": 1,
+            "points": 80
         }
-      ],
-      "inline_pts": null,
-      "variant_link": null,
-      "is_unique_per_army": false,
-      "replaces": [
-        "Lucifex"
-      ]
-    },
-    {
-      "header": "May swap their Omnissiah power axe",
-      "constraint": {
-        "type": "one"
-      },
-      "choices": [
+    ],
+    "equipped_with": "A Magos is equipped with: Bionics; Omnissiah power axe; Lucifex",
+    "weapons": [
         {
-          "name": "Archaeotech pistol",
-          "points": 8
+            "name": "Archaeotech pistol",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "6",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "Armor pierching(3+), Master-crafted"
         },
         {
-          "name": "Plasma pistol",
-          "points": 13
+            "name": "Chain fist",
+            "range": "-",
+            "type": "Melee",
+            "s": "x2",
+            "ap": "-3",
+            "d": "3",
+            "abilities": "AT(3), Piercing(5+), Slow(-3), Unwieldy"
         },
         {
-          "name": "Corposant stave",
-          "points": 14
+            "name": "Conversion beamer - Short range",
+            "range": "0\" - 24\"",
+            "type": "Heavy 1",
+            "s": "6",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
         },
         {
-          "name": "Maxima boltgun",
-          "points": 15
+            "name": "Conversion beamer - Mid range",
+            "range": "24\" - 48\"",
+            "type": "Heavy 1",
+            "s": "7",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "AT(1), Blast(4)"
         },
         {
-          "name": "Power fist",
-          "points": 17
+            "name": "Conversion beamer - Long range",
+            "range": "48\" - 72\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-3",
+            "d": "3",
+            "abilities": "AT(2), Blast(6)"
         },
         {
-          "name": "Photon gauntlet",
-          "points": 30
+            "name": "Corposant stave",
+            "range": "-",
+            "type": "Melee",
+            "s": "+2",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "Haywire"
+        },
+        {
+            "name": "Graviton gun",
+            "range": "18\"",
+            "type": "Heavy 1",
+            "s": "5",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "Blast(4), Graviton, Sunder(2)"
+        },
+        {
+            "name": "Graviton imploder",
+            "range": "18\"",
+            "type": "Heavy 2",
+            "s": "5",
+            "ap": "-4",
+            "d": "3",
+            "abilities": "AT(1), Graviton, Suppression(6)"
+        },
+        {
+            "name": "Lucifex",
+            "range": "6\"",
+            "type": "Pistol 1",
+            "s": "2",
+            "ap": "-1",
+            "d": "1",
+            "abilities": " Poison(2+), Rad"
+        },
+        {
+            "name": "Machinator Array - Melee",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Armourbane(1), Shred, Extra Attack(2)"
+        },
+        {
+            "name": "Machinator Array - Flamer",
+            "range": "9\"",
+            "type": "Assault 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1), Combi"
+        },
+        {
+            "name": "Machinator Array - Meltagun",
+            "range": "12\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "1",
+            "abilities": "AT(1), Melta, Combi"
+        },
+        {
+            "name": "Maxima boltgun",
+            "range": "12\"",
+            "type": "Assault 3",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Meltagun",
+            "range": "12\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "1",
+            "abilities": "AT(1), Melta"
+        },
+        {
+            "name": "Omnissiah power axe",
+            "range": "-",
+            "type": "Melee",
+            "s": "+2",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "-"
+        },
+        {
+            "name": "Paragon blade",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "Master-crafted, Unwieldy"
+        },
+        {
+            "name": "Photon gauntlet",
+            "range": "12\"",
+            "type": "Assault 2",
+            "s": "5",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "Beam, Blind, Overheating"
+        },
+        {
+            "name": "Photon thruster",
+            "range": "24\"",
+            "type": "Assault 2",
+            "s": "6",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "Armorbane(2), AT(1), Beam, Blind, Overheating"
+        },
+        {
+            "name": "Plasma pistol - Standard",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "7",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "AT(1)"
+        },
+        {
+            "name": "Plasma pistol - Overcharged",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "8",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "AT(2), Overheating"
+        },
+        {
+            "name": "Plasma fusil - Standard",
+            "range": "24\"",
+            "type": "Heavy 2",
+            "s": "7",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "AT(1)"
+        },
+        {
+            "name": "Plasma fusil - Overheating",
+            "range": "24\"",
+            "type": "Heavy 2",
+            "s": "8",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "AT(2), Overheating"
+        },
+        {
+            "name": "Power fist",
+            "range": "-",
+            "type": "Melee",
+            "s": "x2",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(2), Slow(-2)"
+        },
+        {
+            "name": "Rad cleanser",
+            "range": "9\"",
+            "type": "Assault 4",
+            "s": "2",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Auto Hit, Poison(2+), Rad, Sunder(1)"
+        },
+        {
+            "name": "Rotor cannon",
+            "range": "30\"",
+            "type": "Assault 4",
+            "s": "3",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Suppression(3)"
+        },
+        {
+            "name": "Servo-arm",
+            "range": "-",
+            "type": "Melee",
+            "s": "x2",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(2), Extra Attack(1), Limit(1)"
         }
-      ],
-      "inline_pts": null,
-      "variant_link": null,
-      "is_unique_per_army": false,
-      "replaces": [
-        "Omnissiah power axe"
-      ]
-    },
-    {
-      "header": "May take one from this list",
-      "constraint": {
-        "type": "one"
-      },
-      "choices": [
+    ],
+    "option_groups": [
         {
-          "name": "Rad cleanser",
-          "points": 13
+            "header": "One Magos Reductor per army can be upgraded to an Archmagos Reductor for +15 points.",
+            "constraint": {
+                "type": "unique_upgrade"
+            },
+            "choices": [],
+            "inline_pts": 15,
+            "variant_link": "Archmagos Reductor",
+            "is_unique_per_army": true
         },
         {
-          "name": "Rotor cannon",
-          "points": 17
+            "header": "An Archmagos Reductor may be equipped with a Djinn-Skein for 25pts.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Djinn-Skein",
+                    "points": 25
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
         },
         {
-          "name": "Meltagun",
-          "points": 21
+            "header": "May swap their Lucifex",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Archaeotech pistol",
+                    "points": 8
+                },
+                {
+                    "name": "Plasma pistol",
+                    "points": 13
+                },
+                {
+                    "name": "Corposant stave",
+                    "points": 14
+                },
+                {
+                    "name": "Maxima boltgun",
+                    "points": 15
+                },
+                {
+                    "name": "Power fist",
+                    "points": 17
+                },
+                {
+                    "name": "Photon gauntlet",
+                    "points": 30
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Lucifex"
+            ]
         },
         {
-          "name": "Chain fist",
-          "points": 24
+            "header": "May swap their Omnissiah power axe",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Archaeotech pistol",
+                    "points": 8
+                },
+                {
+                    "name": "Plasma pistol",
+                    "points": 13
+                },
+                {
+                    "name": "Corposant stave",
+                    "points": 14
+                },
+                {
+                    "name": "Maxima boltgun",
+                    "points": 15
+                },
+                {
+                    "name": "Power fist",
+                    "points": 17
+                },
+                {
+                    "name": "Photon gauntlet",
+                    "points": 30
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Omnissiah power axe"
+            ]
         },
         {
-          "name": "Paragon blade (Archmagos Reductor only)",
-          "points": 28
+            "header": "May take one from this list",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Rad cleanser",
+                    "points": 13
+                },
+                {
+                    "name": "Rotor cannon",
+                    "points": 17
+                },
+                {
+                    "name": "Meltagun",
+                    "points": 21
+                },
+                {
+                    "name": "Chain fist",
+                    "points": 24
+                },
+                {
+                    "name": "Paragon blade (Archmagos Reductor only)",
+                    "points": 28
+                },
+                {
+                    "name": "Graviton gun",
+                    "points": 31
+                },
+                {
+                    "name": "Photon thruster",
+                    "points": 53
+                },
+                {
+                    "name": "Plasma Fusil",
+                    "points": 55
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
         },
         {
-          "name": "Graviton gun",
-          "points": 31
+            "header": "May take one from this list",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Servo-arm",
+                    "points": 13
+                },
+                {
+                    "name": "Rad furnace",
+                    "points": 21
+                },
+                {
+                    "name": "Machinator array",
+                    "points": 41
+                },
+                {
+                    "name": "Conversion beamer",
+                    "points": 71
+                },
+                {
+                    "name": "Graviton imploder",
+                    "points": 80
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
         },
         {
-          "name": "Photon thruster",
-          "points": 53
-        },
-        {
-          "name": "Plasma Fusil",
-          "points": 55
+            "header": "May take an Abeyant for +45 points. The model gains +1 Strength, +1 Toughness, +1 Wounds, the \"Anti-Grav\" ability, the \"Monstrous Infantry\" unit type.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 45,
+            "variant_link": null,
+            "is_unique_per_army": false
         }
-      ],
-      "inline_pts": null,
-      "variant_link": null,
-      "is_unique_per_army": false
-    },
-    {
-      "header": "May take one from this list",
-      "constraint": {
-        "type": "one"
-      },
-      "choices": [
+    ],
+    "abilities": [
+        "Unyielding, Ward(5+), Battlesmith(5+)(Magos Reductor only), Battlesmith(4+)(Archmagos Reductor only)",
+        "Archmagos Reductor: The army may only contain one Archmagos Reductor, Archmagos Dominus or Archmagos Prime.",
+        "Machinator Array: A model with a Machinator Array gains +2 to Battlesmith rolls.",
+        "Rad Furnace: All melee attacks by this model gain the Rad special rule. This model is also immune to the effects of the \"Rad\" special rule.",
+        "Master of Destruction: The model's ranged and melee weapons all have Sunder(1) and Tank Hunter. Instead of firing any ranged weapons, this model can confer the \"Master of Destruction\" ability to all Heavy ranged weapons of a friendly vehicle or unit within 6\" until this model's next activation.",
+        "Retinue: Attached Scyllax or Tech-Priest Auxilia units gain the \"Bodyguard\" special rule.",
+        "Djinn-Skein: Units arriving via Deep Strike have the \"Hunter\" ability when deploying within 6\" of a model with the Djinn-Skeinn. Once per battle round, a friendly unit within 6\" of a Cyber Occularis may gain +1 BS until the end of their activation."
+    ],
+    "unit_type": "Character model, Infantry",
+    "keywords": [
+        "Magos, Archmagos (Archmagos Reductor only), Ordo Reductor"
+    ],
+    "is_vehicle": false,
+    "is_character": true,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": true,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "HQ",
+    "default_size": 1,
+    "min_cost": 65,
+    "armory": [
         {
-          "name": "Servo-arm",
-          "points": 13
-        },
-        {
-          "name": "Rad furnace",
-          "points": 21
-        },
-        {
-          "name": "Machinator array",
-          "points": 41
-        },
-        {
-          "name": "Conversion beamer",
-          "points": 71
-        },
-        {
-          "name": "Graviton imploder",
-          "points": 80
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
         }
-      ],
-      "inline_pts": null,
-      "variant_link": null,
-      "is_unique_per_army": false
-    },
-    {
-      "header": "May take an Abeyant for +45 points. The model gains +1 Strength, +1 Toughness, +1 Wounds, the \"Anti-Grav\" ability, the \"Monstrous Infantry\" unit type.",
-      "constraint": {
-        "type": "one"
-      },
-      "choices": [],
-      "inline_pts": 45,
-      "variant_link": null,
-      "is_unique_per_army": false
-    }
-  ],
-  "abilities": [
-    "Unyielding, Ward(5+), Battlesmith(5+)(Magos Reductor only), Battlesmith(4+)(Archmagos Reductor only)",
-    "Archmagos Reductor: The army may only contain one Archmagos Reductor, Archmagos Dominus or Archmagos Prime.",
-    "Machinator Array: A model with a Machinator Array gains +2 to Battlesmith rolls.",
-    "Rad Furnace: All melee attacks by this model gain the Rad special rule. This model is also immune to the effects of the \"Rad\" special rule.",
-    "Master of Destruction: The model's ranged and melee weapons all have Sunder(1) and Tank Hunter. Instead of firing any ranged weapons, this model can confer the \"Master of Destruction\" ability to all Heavy ranged weapons of a friendly vehicle or unit within 6\" until this model's next activation.",
-    "Retinue: Attached Scyllax or Tech-Priest Auxilia units gain the \"Bodyguard\" special rule.",
-    "Djinn-Skein: Units arriving via Deep Strike have the \"Hunter\" ability when deploying within 6\" of a model with the Djinn-Skeinn. Once per battle round, a friendly unit within 6\" of a Cyber Occularis may gain +1 BS until the end of their activation."
-  ],
-  "unit_type": "Character model, Infantry",
-  "keywords": [],
-  "is_vehicle": false,
-  "is_character": true,
-  "is_monster": false,
-  "is_psyker": false,
-  "has_armory_access": true,
-  "champion_has_armory": false,
-  "has_veteran_abilities": false,
-  "veteran_required": false,
-  "veteran_max": null,
-  "locked_mark": null,
-  "advisor": false,
-  "slot": "HQ",
-  "default_size": 1,
-  "min_cost": 65
+    ]
 }

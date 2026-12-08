@@ -425,7 +425,9 @@
         "Machinator Array: A model with a Machinator Array gains +2 to Battlesmith rolls."
     ],
     "unit_type": "Character model, Infantry",
-    "keywords": [],
+    "keywords": [
+        "Magos, Archmagos (Archmagos Dominus only)"
+    ],
     "is_vehicle": false,
     "is_character": true,
     "is_monster": false,
@@ -439,5 +441,15 @@
     "advisor": false,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 60
+    "min_cost": 60,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

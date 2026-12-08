@@ -219,7 +219,7 @@
             "s": "6",
             "ap": "-1",
             "d": "1",
-            "abilities": "Soul burn(6+)"
+            "abilities": "Deadly(5+)"
         }
     ],
     "option_groups": [
@@ -349,5 +349,14 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 1,
-    "min_cost": 192
+    "min_cost": 192,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }
