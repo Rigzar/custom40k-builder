@@ -6,7 +6,7 @@
 import type { Unit } from '../../../../src/types/data';
 
 import dedicated_transport_macrocarid_explorator from './dedicated_transport/macrocarid_explorator.json';
-import dedicated_transport_termite from './dedicated_transport/termite.json';
+import dedicated_transport_termite_assault_drill from './dedicated_transport/termite_assault_drill.json';
 import dedicated_transport_triaros_armored_conveyor from './dedicated_transport/triaros_armored_conveyor.json';
 import elites_arcuitor_magisterium from './elites/arcuitor_magisterium.json';
 import elites_cyber_occularis from './elites/cyber_occularis.json';
@@ -77,7 +77,7 @@ export const slot_to_units: Record<string, string[]> = {
   ],
   "Dedicated Transport": [
     "Macrocarid Explorator",
-    "Termite",
+    "Termite Assault Drill",
     "Triaros Armored Conveyor"
   ],
   "HQ": [
@@ -115,7 +115,7 @@ export const units: Record<string, Unit> = {
   "Ordo Reductor Artillery Battery": heavy_support_ordo_reductor_artillery_battery as unknown as Unit,
   "Thanatar Siege-Automata": heavy_support_thanatar_siege_automata as unknown as Unit,
   "Macrocarid Explorator": dedicated_transport_macrocarid_explorator as unknown as Unit,
-  "Termite": dedicated_transport_termite as unknown as Unit,
+  "Termite Assault Drill": dedicated_transport_termite_assault_drill as unknown as Unit,
   "Triaros Armored Conveyor": dedicated_transport_triaros_armored_conveyor as unknown as Unit,
   "Magos Dominus": hq_magos_dominus as unknown as Unit,
   "Magos Prime": hq_magos_prime as unknown as Unit,

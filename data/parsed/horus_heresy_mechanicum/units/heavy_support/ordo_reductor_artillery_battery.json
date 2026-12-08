@@ -122,16 +122,8 @@
             },
             "choices": [
                 {
-                    "name": "Demolisher cannon",
-                    "points": 65
-                },
-                {
-                    "name": "Quad lascannon",
-                    "points": 80
-                },
-                {
                     "name": "Dual melta cannon",
-                    "points": 55
+                    "points": -33
                 },
                 {
                     "name": "Medusa siege cannon with HE shells",
@@ -143,12 +135,20 @@
                     }
                 },
                 {
+                    "name": "Mars-Colossus siege cannon",
+                    "points": 120
+                },
+                {
+                    "name": "Demolisher cannon",
+                    "points": 157
+                },
+                {
                     "name": "Earthshaker cannon",
                     "points": 177
                 },
                 {
-                    "name": "Mars-Colossus siege cannon",
-                    "points": 120
+                    "name": "Quad lascannon",
+                    "points": 207
                 }
             ],
             "inline_pts": null,
@@ -160,7 +160,7 @@
             ]
         },
         {
-            "header": "Each model with a Medusa siege cannon may take",
+            "header": "Each model with a Medusa siege cannon may take any of the following",
             "constraint": {
                 "type": "every"
             },
@@ -216,7 +216,7 @@
     "is_character": false,
     "is_monster": false,
     "is_psyker": false,
-    "has_armory_access": false,
+    "has_armory_access": true,
     "champion_has_armory": false,
     "has_veteran_abilities": false,
     "veteran_required": false,
@@ -225,5 +225,14 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 1,
-    "min_cost": 195
+    "min_cost": 195,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }

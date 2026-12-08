@@ -51,7 +51,7 @@
             "abilities": "Blast(4), Graviton, Sunder(2)"
         },
         {
-            "name": "Irad-cleanser",
+            "name": "Rad-cleanser",
             "range": "9\"",
             "type": "Assault 4",
             "s": "2",
@@ -154,7 +154,7 @@
             },
             "choices": [
                 {
-                    "name": "Irad-cleanser",
+                    "name": "Rad-cleanser",
                     "points": 8
                 },
                 {
@@ -179,7 +179,7 @@
         }
     ],
     "abilities": [
-        "Canticles of the Omnissiah, Move through cover, Unyielding",
+        "Move through cover, Unyielding",
         "Guardian-Automata: Unless joined by a character, this unit may not perform Advance Orders and suffers a -1 to Initiative."
     ],
     "unit_type": "Infantry",

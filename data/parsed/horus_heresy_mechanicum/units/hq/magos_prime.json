@@ -40,7 +40,7 @@
             "points": 108
         }
     ],
-    "equipped_with": "A Magos is equipped with: Bionics; Omnissiah power axe; Volkite serpenta, Cortex Controller",
+    "equipped_with": "A Magos is equipped with: Bionics; Omnissiah power axe; Volkite serpenta; Cortex Controller",
     "weapons": [
         {
             "name": "Archaeotech pistol",
@@ -49,7 +49,7 @@
             "s": "6",
             "ap": "-2",
             "d": "2",
-            "abilities": "Armor pierching(3+), Master-crafted"
+            "abilities": "Pierching(3+), Master-crafted"
         },
         {
             "name": "Chain fist",
@@ -97,33 +97,6 @@
             "abilities": "Haywire"
         },
         {
-            "name": "Eradication ray - Short range",
-            "range": "1\" - 12\"",
-            "type": "Heavy 1",
-            "s": "8",
-            "ap": "-5",
-            "d": "3",
-            "abilities": "AT(2)"
-        },
-        {
-            "name": "Eradication ray - Mid range",
-            "range": "12\" - 24\"",
-            "type": "Heavy 1",
-            "s": "6",
-            "ap": "-3",
-            "d": "2",
-            "abilities": "Blast(4)"
-        },
-        {
-            "name": "Grav serpenta",
-            "range": "18\"",
-            "type": "Assault 1",
-            "s": "5",
-            "ap": "-3",
-            "d": "1",
-            "abilities": "Blast(4), Grav"
-        },
-        {
             "name": "Graviton gun",
             "range": "18\"",
             "type": "Heavy 1",
@@ -148,7 +121,7 @@
             "s": "2",
             "ap": "-1",
             "d": "1",
-            "abilities": " Poison(2+), Rad"
+            "abilities": "Poison(2+), Rad"
         },
         {
             "name": "Machinator Array - Melee",
@@ -157,7 +130,7 @@
             "s": "+1",
             "ap": "-3",
             "d": "1",
-            "abilities": "Armourbane(1), Shred, Extra Attack(2)"
+            "abilities": "Armourbane(1), Shred, Extra Attack(2), Limit(2)"
         },
         {
             "name": "Machinator Array - Flamer",
@@ -176,15 +149,6 @@
             "ap": "-5",
             "d": "1",
             "abilities": "AT(1), Melta, Combi"
-        },
-        {
-            "name": "Magnarail lance",
-            "range": "36\"",
-            "type": "Heavy 1",
-            "s": "7",
-            "ap": "-3",
-            "d": "2",
-            "abilities": "AT(1), Beam"
         },
         {
             "name": "Maxima boltgun",
@@ -304,15 +268,6 @@
             "abilities": "Suppression(3)"
         },
         {
-            "name": "Servo-arc claw",
-            "range": "-",
-            "type": "Melee",
-            "s": "x2",
-            "ap": "-3",
-            "d": "2",
-            "abilities": "AT(2), Extra attack(1), Haywire, Limit(1)"
-        },
-        {
             "name": "Servo-arm",
             "range": "-",
             "type": "Melee",
@@ -320,15 +275,6 @@
             "ap": "-3",
             "d": "2",
             "abilities": "AT(2), Extra Attack(1), Limit(1)"
-        },
-        {
-            "name": "Transonic cannon",
-            "range": "12\"",
-            "type": "Assault 4",
-            "s": "4",
-            "ap": "-1",
-            "d": "1",
-            "abilities": "Auto Hit, Piercing(5+), Sunder(1), Suppression(3)"
         },
         {
             "name": "Volkite serpenta",
@@ -340,13 +286,13 @@
             "abilities": "Deadly(5+)"
         },
         {
-            "name": "Volkite blaster",
-            "range": "24\"",
-            "type": "Heavy 3",
-            "s": "6",
-            "ap": "-1",
-            "d": "1",
-            "abilities": "Deadly(5+)"
+            "name": "Ordinator Bombardment",
+            "range": "Unlimited",
+            "type": "Heavy D3",
+            "s": "8",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "Ammo(1), AT(2), Blast(6), Suppression(6), Tank Hunter"
         }
     ],
     "option_groups": [
@@ -368,17 +314,17 @@
             },
             "choices": [
                 {
-                    "name": "Aethertek\u1d42",
+                    "name": "Aethertekᵂ",
                     "points": 15,
                     "requires_legacy": "Servants of the Warmaster"
                 },
                 {
                     "name": "Archmandrite",
-                    "points": 15
+                    "points": 10
                 },
                 {
                     "name": "Cybernetica",
-                    "points": 15
+                    "points": 5
                 },
                 {
                     "name": "Lacryraemarta",
@@ -393,31 +339,31 @@
                     "points": 15
                 },
                 {
-                    "name": "Malamina\u1d42",
-                    "points": 15,
+                    "name": "Malaminaᵂ",
+                    "points": 5,
                     "requires_legacy": "Servants of the Warmaster"
                 },
                 {
-                    "name": "Malefikite\u1d42",
-                    "points": 15,
+                    "name": "Malefikiteᵂ",
+                    "points": 5,
                     "requires_legacy": "Servants of the Warmaster"
                 },
                 {
                     "name": "Myrmidax",
-                    "points": 15
+                    "points": 5
                 },
                 {
-                    "name": "Nekrotek\u1d42",
+                    "name": "Nekrotekᵂ",
                     "points": 15,
                     "requires_legacy": "Servants of the Warmaster"
                 },
                 {
                     "name": "Ordinator",
-                    "points": 15
+                    "points": 10
                 },
                 {
                     "name": "Reductor",
-                    "points": 15
+                    "points": 10
                 }
             ],
             "inline_pts": null,
@@ -439,16 +385,16 @@
                     "points": 9
                 },
                 {
+                    "name": "Plasma pistol",
+                    "points": 13
+                },
+                {
                     "name": "Maxima boltgun",
                     "points": 15
                 },
                 {
                     "name": "Photon gauntlet",
                     "points": 30
-                },
-                {
-                    "name": "Plasma pistol",
-                    "points": 13
                 }
             ],
             "inline_pts": null,
@@ -477,12 +423,12 @@
                     "points": 13
                 },
                 {
-                    "name": "Power fist",
-                    "points": 17
-                },
-                {
                     "name": "Corposant stave",
                     "points": 14
+                },
+                {
+                    "name": "Power fist",
+                    "points": 17
                 },
                 {
                     "name": "Chain fist",
@@ -511,16 +457,16 @@
                     "points": 13
                 },
                 {
+                    "name": "Machinator array",
+                    "points": 41
+                },
+                {
                     "name": "Conversion beamer",
                     "points": 71
                 },
                 {
                     "name": "Graviton imploder",
                     "points": 80
-                },
-                {
-                    "name": "Machinator array",
-                    "points": 41
                 }
             ],
             "inline_pts": null,
@@ -534,15 +480,7 @@
             },
             "choices": [
                 {
-                    "name": "Transonic cannon",
-                    "points": 8
-                },
-                {
                     "name": "Rad cleanser",
-                    "points": 13
-                },
-                {
-                    "name": "Servo-arc claw",
                     "points": 13
                 },
                 {
@@ -554,16 +492,8 @@
                     "points": 21
                 },
                 {
-                    "name": "Volkite blaster",
-                    "points": 25
-                },
-                {
-                    "name": "Grav serpenta",
-                    "points": 28
-                },
-                {
-                    "name": "Magnarail lance",
-                    "points": 29
+                    "name": "Rad furnace",
+                    "points": 21
                 },
                 {
                     "name": "Graviton gun",
@@ -576,14 +506,6 @@
                 {
                     "name": "Plasma Fusil",
                     "points": 55
-                },
-                {
-                    "name": "Eradication ray",
-                    "points": 64
-                },
-                {
-                    "name": "Rad furnace",
-                    "points": 21
                 }
             ],
             "inline_pts": null,
@@ -614,7 +536,7 @@
             "is_unique_per_army": false
         },
         {
-            "header": "Is this model does not have the Malagra, Ordinator, or Myrmidax Orders of High Techno-Arcana upgrade, they may take an Abeyant for +45 points. This model gains +1 Strength, +1 Toughness, +1 Wounds, the \"Anti-Grav\" ability, the \"Monstrous Infantry\" unit type.",
+            "header": "If this model does not have the Malagra, Ordinator, or Myrmidax Orders of High Techno-Arcana upgrade, they may take an Abeyant for +45 points. This model gains +1 Strength, +1 Toughness, +1 Wounds, the \"Anti-Grav\" ability, the \"Monstrous Infantry\" unit type.",
             "constraint": {
                 "type": "one"
             },
@@ -625,27 +547,28 @@
         }
     ],
     "abilities": [
-        "Cybertheurgist, Choir Master, Unyielding, Ward(5+), Battlesmith(4+)",
+        "Cybertheurgist, Unyielding, Ward(5+), Battlesmith(4+)",
         "Archmagos Prime: May perform two Cybertheurgy powers each activation. The army may only contain one Archmagos Reductor, Archmagos Dominus or Archmagos Prime. An Archmagos Prime must always be the army's Warlord.",
-        "Machinator Array: A model with a Machinator Array gains +2 to Battlesmith rolls.",
+        "Machinator Array: A model with a Machinator Array gains +1 to Battlesmith rolls.",
         "Rad Furnace: All melee attacks by this model gain the Rad special rule. This model is also immune to the effects of the \"Rad\" special rule.",
-        "Orders of High Techno-Arcana ",
-        "Aethertek\u1d42:\n- Gains access to the Anima Malifica Cybertheurgy powers but may only use these Cybertheurgy powers.\n- While friendly <Corrupted Engine> units or <Ruinous Cybernetica> units are within Cybernetica range of this model, they gain Favoured Enemy.",
+        "Orders of High Techno-Arcana",
+        "Aethertekᵂ:\n- Gains access to the Anima Malifica Cybertheurgy powers but may only use these Cybertheurgy powers.\n- While friendly <Corrupted Engine> units or <Ruinous Cybernetica> units are within Cybernetica range of this model, they gain Favoured Enemy.",
         "Archmandrite:\n- Gains access to an additional Cybertheurgy discipline: Artificia Cybernetica, Artificia Machina or Ephemera Incursus.\n- Battlesmith may also target <Cybernetica> units and grant one of the following: The unit may use this model's BS until the end of its next activation; The unit gains \"Cognis\" on all ranged weapons.",
         "Cybernetica:\n- May join Monstrous Infantry <Cybernetica> units.",
         "Lacryraemarta:\n- Gains access to the Ephemera Lacyraemarta Cybertheurgy powers but may only use these Cybertheurgy powers.\n- To-Wound rolls against this model by weapons with the Poison special rule suffer a -1 modifier to the ability (eg. Poison(3+) becomes Poison(4+)) to a maximum of Poison(6+).\n- Battlesmith may also target units with the \"Cybernetica\" special rule and grant one of the following: The unit regains 1 wound; The unit gains the \"Narthecium\" ability until the end of the battle round.",
         "Makrotek:\n- This model may re-roll \"Battlesmith\" rolls.\n- Tech-Priest Auxilia may be taken as Troops slots.",
         "Malagra:\n- This model's WS becomes 2+.\n- A single Arcuitor Magisterium unit may be taken as part of this unit's HQ slot. This unit size becomes 1-3, they gain \"Squadron\" and lose the \"Hunter Killer\" ability.",
-        "Malamina\u1d42:\n- Any model in this army may replace each Power axe, Power maul, Power sword or Power blade array with Abomination blades for +0 points.",
-        "Malefikite\u1d42:\n- Gains access to the Machina Malefika Cybertheurgy powers but may only use these Cybertheurgy powers.",
+        "Malaminaᵂ:\n- Any model in this army may replace each Power axe, Power maul, Power sword or Power blade array with Abomination blades for +0 points.",
+        "Malefikiteᵂ:\n- Gains access to the Machina Malefika Cybertheurgy powers but may only use these Cybertheurgy powers.",
         "Myrmidax:\n- This model and any attached unit gain the Favoured Enemy ability.",
-        "Nekrotek\u1d42:\n- Gains access to the Ephemera Nekrotek Cybertheurgy powers but may only use these Cybertheurgy powers.\n- Gains +1 Wound.",
-        "Ordinator:\n- This model gains Tank Hunter.\n- This model gains 1 Ordinator Bombardment weapon from the Armory.",
+        "Nekrotekᵂ:\n- Gains access to the Ephemera Nekrotek Cybertheurgy powers but may only use these Cybertheurgy powers.\n- Gains +1 Wound.",
+        "Ordinator:\n- This model gains Tank Hunter.\n- This model gains 1 Ordinator Bombardment.",
         "Reductor:\n- This model gains access to the Artificia Reductor Cybertheurgy powers but may only use these powers.\n- Battlesmith may also target enemy vehicles or enemy <Cybernetica> units and perform one of the following actions: The target vehicle suffers a \"Critical Damage\" result on the Vehicle Damage Chart (vehicles only);  Cause 1 Mortal Wound (Unit with \"Cybernetica\" only)."
     ],
     "unit_type": "Character model, Infantry",
     "keywords": [
-        "Magos, Archmagos (Archmagos Prime only)"
+        "Magos",
+        "Archmagos (Archmagos Prime only)"
     ],
     "is_vehicle": false,
     "is_character": true,

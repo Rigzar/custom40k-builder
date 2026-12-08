@@ -95,7 +95,9 @@
         "Ward(5+)"
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Secutarii"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

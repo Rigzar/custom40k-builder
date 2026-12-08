@@ -32,7 +32,7 @@ const LEG = 'Servants of the Warmaster';
   const item = (n: string): Any => ({ id: 'e', unitName: 'Magos Prime', slot: prime.slot, size: 1, optionQty: { [ag]: { __inline: 1 }, [og]: { [idx(n)]: 1 } }, armory: [], traits: [], powers: [], prayers: [], pacts: [] });
   const pts = (n: string, legacy: string) => computeUnitPoints(item(n), prime, '', 'horus_heresy_mechanicum', 2000, legacy);
   const free = computeUnitPoints({ ...item('Ordinator'), optionQty: { [ag]: { __inline: 1 } } }, prime, '', 'horus_heresy_mechanicum', 2000, LEG);
-  ok(pts('Ordinator', LEG) - free === 15, `Ordinator costs +15 with any Legacy (got ${pts('Ordinator', LEG) - free})`);
+  ok(pts('Ordinator', LEG) - free === 10, `Ordinator costs +10 with any Legacy (got ${pts('Ordinator', LEG) - free})`);
   ok(pts('Aethertek', LEG) - free === 15, 'Aethertek costs +15 with the Servants of the Warmaster Legacy');
   ok(pts('Aethertek', '') - free === 0, 'Aethertek costs nothing (not bought) without the Legacy');
 

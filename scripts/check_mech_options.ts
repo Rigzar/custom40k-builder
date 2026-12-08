@@ -26,7 +26,7 @@ const ok = (c: boolean, m: string) => { console.log((c ? 'PASS ' : 'FAIL ') + m)
 
   // Paragon of Metal
   const g0 = groupOf('Domitar Battle-Automata', /Paragon of Metal/);
-  ok(g0 >= 0 && d.units['Domitar Battle-Automata'].option_groups[g0].choices[0]?.points === 25, 'Domitar: Paragon of Metal is a priced choice (25 pts)');
+  ok(g0 >= 0 && d.units['Domitar Battle-Automata'].option_groups[g0].choices[0]?.points === 15, 'Domitar: Paragon of Metal is a priced choice (15 pts)');
   ok(!errsOnly([paragon('Domitar Battle-Automata')]).some(e => /Paragon of Metal/.test(e)), 'one Paragon of Metal in the army is legal');
   ok(errsOnly([paragon('Domitar Battle-Automata'), paragon('Arlatax Battle-Automata')]).some(e => /Paragon of Metal/.test(e)), 'a second Paragon of Metal on ANOTHER datasheet is an error (Unique)');
 

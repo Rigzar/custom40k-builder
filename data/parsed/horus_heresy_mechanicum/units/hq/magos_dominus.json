@@ -40,7 +40,7 @@
             "points": 90
         }
     ],
-    "equipped_with": "A Magos is equipped with: Bionics; Las pistol, Cortex Controller",
+    "equipped_with": "A Magos is equipped with: Bionics; Las pistol; Cortex Controller",
     "weapons": [
         {
             "name": "Archaeotech pistol",
@@ -49,7 +49,7 @@
             "s": "6",
             "ap": "-2",
             "d": "2",
-            "abilities": "Armor pierching(3+), Master-crafted"
+            "abilities": "Pierching(3+), Master-crafted"
         },
         {
             "name": "Bolt pistol",
@@ -112,7 +112,7 @@
             "s": "+1",
             "ap": "-3",
             "d": "1",
-            "abilities": "Armourbane(1), Shred, Extra Attack(2)"
+            "abilities": "Armourbane(1), Shred, Extra Attack(2), Limit(2)"
         },
         {
             "name": "Machinator Array - Flamer",
@@ -335,7 +335,7 @@
             "choices": [
                 {
                     "name": "Servo-arm",
-                    "points": 5
+                    "points": 13
                 },
                 {
                     "name": "Conversion beamer",
@@ -420,13 +420,15 @@
         }
     ],
     "abilities": [
-        "Cybertheurgist, Choir Master, Unyielding, Ward(5+), Battlesmith(5+)(Magos Dominus only), Battlesmith(4+)(Archmagos Dominus only)",
+        "Cybertheurgist, Unyielding, Ward(5+), Battlesmith(5+)(Magos Dominus only), Battlesmith(4+)(Archmagos Dominus only)",
         "Archmagos Dominus: May perform two Cybertheurgy powers each activation. The army may only contain one Archmagos Reductor, Archmagos Dominus or Archmagos Prime.",
-        "Machinator Array: A model with a Machinator Array gains +2 to Battlesmith rolls."
+        "Patris Cybernetica: May join <Cybernetica> Monstrous Infantry or <Cybernetica> Monstrous Creature units.",
+        "Machinator Array: A model with a Machinator Array gains +1 to Battlesmith rolls."
     ],
     "unit_type": "Character model, Infantry",
     "keywords": [
-        "Magos, Archmagos (Archmagos Dominus only)"
+        "Magos",
+        "Archmagos (Archmagos Dominus only)"
     ],
     "is_vehicle": false,
     "is_character": true,

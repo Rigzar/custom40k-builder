@@ -73,7 +73,7 @@
             "range": "18\"",
             "type": "Assault 4",
             "s": "5",
-            "ap": "-4",
+            "ap": "-3",
             "d": "1",
             "abilities": "Auto Hit, Poison(2+), Rad, Sunder(1)"
         },
@@ -90,7 +90,7 @@
             "name": "Conversion beamer - Mid range",
             "range": "24\" - 48\"",
             "type": "Heavy 1",
-            "s": "8",
+            "s": "7",
             "ap": "-2",
             "d": "2",
             "abilities": "AT(1), Blast(4)"
@@ -99,10 +99,10 @@
             "name": "Conversion beamer - Long range",
             "range": "48\" - 72\"",
             "type": "Heavy 1",
-            "s": "10",
+            "s": "8",
             "ap": "-3",
             "d": "3",
-            "abilities": "AT(2), Blast(4)"
+            "abilities": "AT(2), Blast(6)"
         },
         {
             "name": "Volkite culverin",
@@ -169,7 +169,9 @@
         "Refractor field: The model gains a 5+ ward save."
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Myrmidon"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

@@ -1,88 +1,87 @@
 {
-    "name": "Vulturax Stratos-Automata",
-    "models": [
+  "name": "Vulturax Stratos-Automata",
+  "models": [
+    {
+      "stats": {
+        "M": "8\"",
+        "WS": "-",
+        "BS": "2+",
+        "S": "4",
+        "T": "6",
+        "W": "4",
+        "I": "3",
+        "A": "2",
+        "LD": "7",
+        "SV": "3+"
+      },
+      "name": "Vulturax Stratos-Automata",
+      "min": 1,
+      "max": 3,
+      "points": 199
+    }
+  ],
+  "variant_models": [],
+  "equipped_with": "Every model is equipped with: Arc blaster; 2 Havoc launchers",
+  "weapons": [
+    {
+      "name": "Arc blaster",
+      "range": "24\"",
+      "type": "Heavy 4",
+      "s": "6",
+      "ap": "-2",
+      "d": "1",
+      "abilities": "AT(1), Shred, Haywire"
+    },
+    {
+      "name": "Havoc launcher",
+      "range": "48\"",
+      "type": "Heavy 1",
+      "s": "5",
+      "ap": "-1",
+      "d": "1",
+      "abilities": "Anti-Air, Blast(4)"
+    }
+  ],
+  "option_groups": [
+    {
+      "header": "If this unit is one model, the Vultarax Stratos-Automata may take Paragon of Metal for 15pts.",
+      "constraint": {
+        "type": "one"
+      },
+      "choices": [
         {
-            "stats": {
-                "M": "8\"",
-                "WS": "-",
-                "BS": "2+",
-                "S": "4",
-                "T": "6",
-                "W": "4",
-                "I": "3",
-                "A": "2",
-                "LD": "7",
-                "SV": "3+"
-            },
-            "name": "Vulturax Stratos-Automata",
-            "min": 1,
-            "max": 3,
-            "points": 199
+          "name": "Paragon of Metal",
+          "points": 15,
+          "unique_per_army": true,
+          "unique_across_units": true
         }
-    ],
-    "variant_models": [],
-    "equipped_with": "Every model is equipped with: Arc blaster; 2 Havoc launchers",
-    "weapons": [
-        {
-            "name": "Arc blaster",
-            "range": "24\"",
-            "type": "Heavy 4",
-            "s": "6",
-            "ap": "-2",
-            "d": "1",
-            "abilities": "AT(1), Shred, Haywire"
-        },
-        {
-            "name": "Havoc launcher",
-            "range": "48\"",
-            "type": "Heavy 1",
-            "s": "5",
-            "ap": "-1",
-            "d": "1",
-            "abilities": "Anti-Air, Blast(4)"
-        }
-    ],
-    "option_groups": [
-        {
-            "header": "If this unit is one model, the Vultarax Stratos-Automata may take Paragon of Metal for 15pts.",
-            "constraint": {
-                "type": "one"
-            },
-            "choices": [
-                {
-                    "name": "Paragon of Metal",
-                    "points": 15,
-                    "unique_per_army": true,
-                    "unique_across_units": true
-                }
-            ],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false
-        }
-    ],
-    "abilities": [
-        "Cybernetica, Massive(1), Squadron, Anti-Grav, Deep Strike",
-        "Djinn Sight: Ranged weapons of this unit ignore the -1 penalty to ranged hit rolls against models in cover.",
-        "Atomantic Deflector: This model gains Ward(5+).",
-        "Paragon of Metal: The model loses the \"Cybernetica\" rule and gains \"Fearless\". Unique."
-    ],
-    "unit_type": "Monstrous Creature",
-    "keywords": [
-        "Cybernetica"
-    ],
-    "is_vehicle": false,
-    "is_character": false,
-    "is_monster": true,
-    "is_psyker": false,
-    "has_armory_access": false,
-    "champion_has_armory": false,
-    "has_veteran_abilities": false,
-    "veteran_required": false,
-    "veteran_max": null,
-    "locked_mark": null,
-    "advisor": false,
-    "slot": "Fast Attack",
-    "default_size": 1,
-    "min_cost": 199
+      ],
+      "inline_pts": null,
+      "variant_link": null,
+      "is_unique_per_army": false
+    }
+  ],
+  "abilities": [
+    "Cybernetica, Massive(1), Squadron, Anti-Grav, Deep Strike",
+    "Djinn Sight: Ranged weapons of this unit ignore the -1 penalty to ranged hit rolls against models in cover.",
+    "Atomantic Deflector: This model gains Ward(5+)."
+  ],
+  "unit_type": "Monstrous Creature",
+  "keywords": [
+    "Cybernetica"
+  ],
+  "is_vehicle": false,
+  "is_character": false,
+  "is_monster": true,
+  "is_psyker": false,
+  "has_armory_access": false,
+  "champion_has_armory": false,
+  "has_veteran_abilities": false,
+  "veteran_required": false,
+  "veteran_max": null,
+  "locked_mark": null,
+  "advisor": false,
+  "slot": "Fast Attack",
+  "default_size": 1,
+  "min_cost": 199
 }

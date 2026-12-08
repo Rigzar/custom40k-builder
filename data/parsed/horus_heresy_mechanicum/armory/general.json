@@ -21,7 +21,7 @@
       "s": "6",
       "ap": "-2",
       "d": "2",
-      "abilities": "Armor pierching(3+), Master-crafted",
+      "abilities": "Pierching(3+), Master-crafted",
       "p_unit": 5,
       "p_char": 10
     },
@@ -58,7 +58,19 @@
       ]
     },
     {
-      "name": "Frag grenade",
+      "name": "Krak grenades",
+      "term_compat": false,
+      "range": "6\"",
+      "type": "Grenade 1",
+      "s": "6",
+      "ap": "-2",
+      "d": "1",
+      "abilities": "-",
+      "p_unit": 1,
+      "p_char": 1
+    },
+    {
+      "name": "Frag grenades",
       "term_compat": false,
       "range": "6\"",
       "type": "Grenade 1",
@@ -68,6 +80,30 @@
       "abilities": "Blast(4)",
       "p_unit": 1,
       "p_char": 1
+    },
+    {
+      "name": "Haywire grenade",
+      "term_compat": false,
+      "range": "6\"",
+      "type": "Grenade 1",
+      "s": "4",
+      "ap": "0",
+      "d": "1",
+      "abilities": "Haywire",
+      "p_unit": 2,
+      "p_char": 2
+    },
+    {
+      "name": "Rad grenade",
+      "term_compat": false,
+      "range": "6\"",
+      "type": "Grenade 1",
+      "s": "4",
+      "ap": "0",
+      "d": "1",
+      "abilities": "Rad",
+      "p_unit": 2,
+      "p_char": 2
     },
     {
       "name": "Corposant stave",
@@ -152,18 +188,6 @@
       "abilities": "Deadly(5+)",
       "p_unit": 1,
       "p_char": 1
-    },
-    {
-      "name": "Ordinator Bombardment",
-      "term_compat": false,
-      "range": "Unlimited",
-      "type": "Heavy D3",
-      "s": "8",
-      "ap": "-3",
-      "d": "2",
-      "abilities": "Ammo(1), AT(2), Blast(6), Suppression(6), Tank Hunter",
-      "p_unit": null,
-      "p_char": null
     }
   ],
   "equipment": [
@@ -213,13 +237,13 @@
       "name": "Enhanced data-tether",
       "term_compat": false,
       "desc": "The model and its attached unit gains a +1 Leadership.",
-      "p_unit": null,
+      "p_unit": 5,
       "p_char": null
     },
     {
       "name": "Incunabulan Jet pack",
       "term_compat": false,
-      "desc": "The model gains +6\" movement and the \"Jump pack\" rule. Only for infantry.",
+      "desc": "The model gains +6\" movement and the \"Jump Pack\" unit type. Only for infantry.",
       "p_unit": 9,
       "p_char": 19
     },
@@ -243,13 +267,6 @@
       "desc": "Ranged weapons of the model and its attached unit gain -1 AP against units in cover.",
       "p_unit": 10,
       "p_char": 10
-    },
-    {
-      "name": "Rad Furnaceᵐ",
-      "term_compat": false,
-      "desc": "All melee attacks by this model gain the Rad special rule. This model is also immune to the effects of the \"Rad\" special rule.",
-      "p_unit": null,
-      "p_char": 30
     },
     {
       "name": "Refractor field",
@@ -282,15 +299,15 @@
     {
       "name": "Auxilary drive",
       "term_compat": false,
-      "desc": "The model ignores the first \"Crew Shaken\" vehicle damage each round.",
-      "p_unit": null,
+      "desc": "The model ignores the first \"Engine Damaged\" vehicle damage it suffers in the game.",
+      "p_unit": 5,
       "p_char": null,
       "category": "vehicle"
     },
     {
       "name": "Armored ceramite",
       "term_compat": false,
-      "desc": "Enemy attacks reduce their AT and AP value by -1, to a minimum of 0 each.",
+      "desc": "Enemy attacks reduce their AT value by -1, to a minimum of 0 each.",
       "p_unit": 15,
       "p_char": null,
       "category": "vehicle"

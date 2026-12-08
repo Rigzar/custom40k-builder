@@ -57,7 +57,7 @@
             "s": "7",
             "ap": "-1",
             "d": "1",
-            "abilities": "Piercing(5+), Shred"
+            "abilities": "AT(1), Piercing(5+), Shred"
         },
         {
             "name": "Melta bomb",
@@ -216,6 +216,7 @@
         "Acute Senses, Massive(1), Unyielding",
         "Djinn Sight: Ranged weapons of this unit ignore the -1 penalty to ranged hit rolls against models in cover.",
         "Lorica Thallax: May not pursue fleeing units during combat resolution.",
+        "Upgrades:",
         "Destructor: The model gains the \"Tank hunter\" ability.",
         "Empyrite: Enemy ranged attacks against this model reduce their AP value by 1.",
         "Icarian: When resolving a Stand & Shoot Order, the model gains the \"Anti-Air\" ability for all ranged attacks.",

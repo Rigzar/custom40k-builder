@@ -35,7 +35,17 @@
             "name": "Ordinator-Pilgrym",
             "min": 1,
             "max": 1,
-            "points": 27
+            "points": 27,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
         }
     ],
     "variant_models": [],
@@ -47,7 +57,8 @@
             "type": "Melee",
             "s": "+1",
             "ap": "-1",
-            "d": "1"
+            "d": "1",
+            "abilities": "-"
         },
         {
             "name": "Voltlock arquebus - Ranged",
@@ -154,13 +165,15 @@
         "Haste(2\")"
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Skitarii"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,
     "is_psyker": false,
     "has_armory_access": false,
-    "champion_has_armory": false,
+    "champion_has_armory": true,
     "has_veteran_abilities": false,
     "veteran_required": false,
     "veteran_max": null,

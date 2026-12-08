@@ -46,7 +46,7 @@
             "range": "36\"",
             "type": "Assault 1",
             "s": "7",
-            "ap": "-3",
+            "ap": "-2",
             "d": "1",
             "abilities": "Blast(4), Piercing(5+), Shred"
         },
@@ -57,7 +57,7 @@
             "s": "6",
             "ap": "-2",
             "d": "1",
-            "abilities": "Blast(8), Piercing(2+), Shred, Rad, Indirect, Suppression(3)"
+            "abilities": "Poison(2+), Shred, Rad, Indirect, Suppression(3)"
         }
     ],
     "option_groups": [
