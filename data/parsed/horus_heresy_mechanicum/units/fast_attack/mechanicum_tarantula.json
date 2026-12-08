@@ -118,11 +118,11 @@
                 },
                 {
                     "name": "Twin heavy flamer",
-                    "points": -26
+                    "points": -10
                 },
                 {
                     "name": "2 Twin rotor cannon",
-                    "points": -21,
+                    "points": 1,
                     "effect": {
                         "grants_weapons": [
                             "Twin rotor cannon"
@@ -132,6 +132,10 @@
                 {
                     "name": "Twin Mauler bolt cannon",
                     "points": 0
+                },
+                {
+                    "name": "Twin volkite culverin",
+                    "points": 11
                 },
                 {
                     "name": "Twin photon thruster",
@@ -198,10 +202,10 @@
         "Forward Deployment: The unit gains Vanguard.",
         "Concealment: The unit has the Stealth ability until the end of its first activation.",
         "Drop Capsule: The unit gains Deep Strike.",
-        "Hyperios command platform: This model gains Acute Senses and other models in this unit equipped with a Hyperios air defense missile launcher that have not activated this battle round may activate to shoot as part of this model's Acute Senses meta order as though the models lacked the Squadron ability and triggered the meta-order together as a single unit. Range requirements and line of sight requirements still apply.",
+        "Hyperios command platform: This model gains Acute Senses and all Hyperios air defense missile launcher that have not activated this battle round may activate to shoot as part of this model's Acute Senses meta order as though the models lacked the Squadron ability and triggered the meta-order as a unit. Range and line of sight requirements still apply.",
         "Automated Artillery: This unit cannot perform melee attacks."
     ],
-    "unit_type": "Monstrous Infantry",
+    "unit_type": "Infantry",
     "keywords": [],
     "is_vehicle": false,
     "is_character": false,

@@ -5,7 +5,7 @@
       "type": "Augmentation",
       "range": "Cybernetica range",
       "target": "Friendly <Cybernetica> unit.",
-      "cast_value": "Ld 0",
+      "cast_value": "5",
       "effect": "The target gains +2 Initiative until the end of their next Activation.",
       "duration": "Instant",
       "complexity": "Normal"
@@ -15,7 +15,7 @@
       "type": "Augmentation",
       "range": "Cybernetica range",
       "target": "Friendly <Cybernetica> model",
-      "cast_value": "Ld 0",
+      "cast_value": "5",
       "effect": "The chosen model immediately regains 1 Wound.",
       "duration": "Instant",
       "complexity": "Normal"
@@ -25,7 +25,7 @@
       "type": "Augmentation",
       "range": "Cybernetica range",
       "target": "Friendly <Cybernetica> unit.",
-      "cast_value": "Ld -1",
+      "cast_value": "6",
       "effect": "The target gains +2 Attacks until the end of their next Activation.",
       "duration": "Until the caster's next activation",
       "complexity": "Basic"
@@ -35,7 +35,7 @@
       "type": "Augmentation",
       "range": "Cybernetica range",
       "target": "Friendly <Cybernetica> unit.",
-      "cast_value": "Ld -1",
+      "cast_value": "6",
       "effect": "The target's ranged weapons gain \"Deflagrate(5+)\".",
       "duration": "Until the caster's next activation",
       "complexity": "Basic"
@@ -45,7 +45,7 @@
       "type": "Augmentation",
       "range": "Cybernetica range",
       "target": "Friendly <Cybernetica> unit.",
-      "cast_value": "Ld -3",
+      "cast_value": "8",
       "effect": "The target is destroyed and explodes like a vehicle with a 6\" radius with a Strength equal to its Toughness and AP equal to 6 minus the Armour Save number (eg. 2+ being AP:-4; 3+ being AP:-3; 4+ becoming -2, etc).",
       "duration": "Until the caster's next activation",
       "complexity": "Basic"
@@ -57,7 +57,7 @@
       "type": "Augmentation",
       "range": "12\"",
       "target": "Friendly unit (vehicle)",
-      "cast_value": "Ld 0",
+      "cast_value": "6",
       "effect": "Roll a D6. On a 4+, one \"Weapon destroyed\" or \"Engine damage\" result is removed from the vehicle, or 1 hull point is restored. Alternatively, a vehicle within 6\" can reroll a hit roll and a wound or armor penetration roll.",
       "duration": "Instant",
       "complexity": "Normal"
@@ -67,7 +67,7 @@
       "type": "Witchfire",
       "range": "12\"",
       "target": "One enemy <Cybernetica> unit, or one enemy vehicle.",
-      "cast_value": "Ld 0",
+      "cast_value": "7",
       "effect": "The target suffers D6 automatic hits with Strength: 1 AP: -5 D: 1; Haywire",
       "duration": "Instant",
       "complexity": "Normal"
@@ -79,7 +79,7 @@
       "type": "Augmentation",
       "range": "Cybernetica range",
       "target": "Friendly <Cybernetica> unit.",
-      "cast_value": "Ld 0",
+      "cast_value": "6",
       "effect": "The target gains one of the following: Frenzy(6\"); +1 BS; Acute Senses",
       "duration": "Instant",
       "complexity": "Normal"
@@ -89,7 +89,7 @@
       "type": "Witchfire",
       "range": "12\"",
       "target": "One enemy <Cybernetica> unit, or one enemy vehicle.",
-      "cast_value": "Ld 0",
+      "cast_value": "7",
       "effect": "The target suffers one automatic hit with Strength: 10 AP-5 D:3 AT(1)",
       "duration": "Instant",
       "complexity": "Normal"
@@ -101,7 +101,7 @@
       "type": "Augmentation",
       "range": "Cybernetica range",
       "target": "Friendly <Cybernetica> unit or friendly Vehicle.",
-      "cast_value": "Ld 0",
+      "cast_value": "8",
       "effect": "The target immediately performs a ranged attack with one ranged weapon against an enemy unit within line of sight of both the Cybertheurgist and Cybertheurgy power target. This attack follows the normal rules for ranged combat as though the target unit was performing a \"Stand and shoot\" order. This ranged attack does not affect the performance of the target unit during its own activation though rules such as Ammo still apply.",
       "duration": "Instant",
       "complexity": "Normal"
@@ -111,7 +111,7 @@
       "type": "Witchfire",
       "range": "24\"",
       "target": "One enemy <Cybernetica> unit, or one enemy vehicle.",
-      "cast_value": "Ld 0",
+      "cast_value": "7",
       "effect": "The target may perform melee attacks using the following profile: Strength: U AP-3 D:1 Poison(2+), Rad",
       "duration": "Instant",
       "complexity": "Normal"
@@ -123,7 +123,7 @@
       "type": "Augmentation",
       "range": "Cybernetica range",
       "target": "Friendly unit with \"Cybernetica\" special rule or Vehicle unit type.",
-      "cast_value": "Ld 0",
+      "cast_value": "5",
       "effect": "The target unit increases its Movement by twice its Initiative, and gains the Furious Charge ability until end of its next activation.",
       "duration": "Instant",
       "complexity": "Normal"
@@ -133,7 +133,7 @@
       "type": "Witchfire",
       "range": "-",
       "target": "Self",
-      "cast_value": "Ld 0",
+      "cast_value": "7",
       "effect": "The target suffers 6 automatic hits with Strength: 3 AP: -0 D: 1; Blind.",
       "duration": "Instant",
       "complexity": "Normal"
@@ -145,7 +145,7 @@
       "type": "Malediction",
       "range": "12\"",
       "target": "One enemy unit embarked within a fortification, terrain zone, or transport.",
-      "cast_value": "Ld 0",
+      "cast_value": "7",
       "effect": "The target must immediately disembark and perform a test as though from Suppressive Fire.",
       "duration": "Instant",
       "complexity": "Normal"
@@ -155,7 +155,7 @@
       "type": "Augmentation",
       "range": "-",
       "target": "Self",
-      "cast_value": "Ld 0",
+      "cast_value": "7",
       "effect": "The target may perform one melee attack until end of next activation at Initiative 1 with Strength: 10 AP-5 D:2 AT(2), Tank Hunter\n\nMay only be performed against fortifications, vehicles, or <Cybernetica> units.",
       "duration": "Instant",
       "complexity": "Normal"
@@ -167,7 +167,7 @@
       "type": "Malediction",
       "range": "6\"",
       "target": "One enemy unit*",
-      "cast_value": "Ld 0",
+      "cast_value": "6",
       "effect": "When targeting a non-vehicle unit, roll a D6 for every model in the target unit. Every unmodified roll over the model's armour save deals 1 automatic wound against which saves can be made as normal. When targeting a vehicle unit, roll a D6 and on an unmodified roll of 6, suffers the effects of Crew Shaken.\n\n* May be overchanneled. If the test is successful, this power affects every enemy unit within 6\" instead.",
       "duration": "Instant",
       "complexity": "Normal"
@@ -177,7 +177,7 @@
       "type": "Witchfire",
       "range": "18\"",
       "target": "One enemy <Cybernetica> unit, or one enemy vehicle.",
-      "cast_value": "Ld 0",
+      "cast_value": "7",
       "effect": "Roll 3d6, for every 3+, the target suffers an automatic hit with Strength: 6, AP:-3, D1, Piercing(5+).",
       "duration": "Instant",
       "complexity": "Normal"
@@ -189,7 +189,7 @@
       "type": "Augmentation",
       "range": "6\"",
       "target": "Friendly <Cybernetica> unit.",
-      "cast_value": "Ld 0",
+      "cast_value": "7",
       "effect": "Roll 3 D6. For every 4+ rolled the target unit suffers 1 mortal wound. For each mortal wound caused, this model regains 1 lost wound.\n\n* May be overchanneled. If the test is successful, any of the 3 D6 may be re-rolled.",
       "duration": "Instant",
       "complexity": "Normal"
@@ -199,7 +199,7 @@
       "type": "Augmentation",
       "range": "-",
       "target": "Self",
-      "cast_value": "Ld 0",
+      "cast_value": "7",
       "effect": "The model's melee attacks become AP:-2 (unless the AP of any weapons is better) and gains the \"Haywire\" ability until the end of the model's activation.",
       "duration": "Instant",
       "complexity": "Normal"
@@ -211,7 +211,7 @@
       "type": "Augmentation",
       "range": "Cybernetica range",
       "target": "Friendly Venomcrawler, Defiler, Decimator, Blood Slaughterer, Forgefiend, Maulerfiend, or Heldrake",
-      "cast_value": "Ld 0",
+      "cast_value": "6",
       "effect": "The target unit may apply one of the following:\n- Immediately move a number of inches equal to its Initiative (if the unit contains mixed initiative values, use the highest). May not move within 2\" of an enemy unit. \n- Gains the \"Warded\" ability until the end of the battle round.\n- Gains a +1 bonus to its WS (3+ becomes 2+, etc) and Initiative until the end of its next activation.",
       "duration": "Instant",
       "complexity": "Normal"
@@ -221,7 +221,7 @@
       "type": "Witchfire",
       "range": "18\"",
       "target": "One enemy unit",
-      "cast_value": "Ld 0",
+      "cast_value": "6",
       "effect": "Roll 3d6. For every 3+, the target suffers a hit. For every 5+, the target suffers two hits instead. These hits are resolved with Strength: 5, AP:-3, D1, Blind.",
       "duration": "Instant",
       "complexity": "Normal"

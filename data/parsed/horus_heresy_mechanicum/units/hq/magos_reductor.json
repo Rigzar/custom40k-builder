@@ -49,7 +49,7 @@
             "s": "6",
             "ap": "-2",
             "d": "2",
-            "abilities": "Armor pierching(3+), Master-crafted"
+            "abilities": "Pierching(3+), Master-crafted"
         },
         {
             "name": "Chain fist",
@@ -121,7 +121,7 @@
             "s": "2",
             "ap": "-1",
             "d": "1",
-            "abilities": " Poison(2+), Rad"
+            "abilities": "Poison(2+), Rad"
         },
         {
             "name": "Machinator Array - Melee",
@@ -130,7 +130,7 @@
             "s": "+1",
             "ap": "-3",
             "d": "1",
-            "abilities": "Armourbane(1), Shred, Extra Attack(2)"
+            "abilities": "Armourbane(1), Shred, Extra Attack(2), Limit(2)"
         },
         {
             "name": "Machinator Array - Flamer",
@@ -467,7 +467,7 @@
     "abilities": [
         "Unyielding, Ward(5+), Battlesmith(5+)(Magos Reductor only), Battlesmith(4+)(Archmagos Reductor only)",
         "Archmagos Reductor: The army may only contain one Archmagos Reductor, Archmagos Dominus or Archmagos Prime.",
-        "Machinator Array: A model with a Machinator Array gains +2 to Battlesmith rolls.",
+        "Machinator Array: A model with a Machinator Array gains +1 to Battlesmith rolls.",
         "Rad Furnace: All melee attacks by this model gain the Rad special rule. This model is also immune to the effects of the \"Rad\" special rule.",
         "Master of Destruction: The model's ranged and melee weapons all have Sunder(1) and Tank Hunter. Instead of firing any ranged weapons, this model can confer the \"Master of Destruction\" ability to all Heavy ranged weapons of a friendly vehicle or unit within 6\" until this model's next activation.",
         "Retinue: Attached Scyllax or Tech-Priest Auxilia units gain the \"Bodyguard\" special rule.",
@@ -475,7 +475,9 @@
     ],
     "unit_type": "Character model, Infantry",
     "keywords": [
-        "Magos, Archmagos (Archmagos Reductor only), Ordo Reductor"
+        "Magos",
+        "Archmagos (Archmagos Reductor only)",
+        "Ordo Reductor"
     ],
     "is_vehicle": false,
     "is_character": true,

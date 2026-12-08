@@ -24,7 +24,7 @@
     "equipped_with": "An Arcuitor Magisterium is equipped with: Archaeotech pistol, Corposant stave, Cortex Controller",
     "weapons": [
         {
-            "name": "Archaeotech pistol",
+            "name": "Pierching(3+), Master-crafted",
             "range": "12\"",
             "type": "Pistol 1",
             "s": "6",
@@ -48,7 +48,7 @@
             "s": "+1",
             "ap": "-3",
             "d": "1",
-            "abilities": "Armourbane(1), Shred, Extra Attack(2)"
+            "abilities": "Armourbane(1), Shred, Extra Attack(2), Limit(2)"
         },
         {
             "name": "Machinator Array - Flamer",
@@ -123,11 +123,11 @@
             "choices": [
                 {
                     "name": "Photon gauntlet",
-                    "points": 17
+                    "points": 30
                 },
                 {
                     "name": "Plasma fusil",
-                    "points": 21
+                    "points": 55
                 }
             ],
             "inline_pts": null,
@@ -176,7 +176,8 @@
     "abilities": [
         "Ward(5+)",
         "Assassin of the Magisterium: Only one unit of Arcuitor Magisterium may be taken per army.",
-        "Hunter Killer: May be joined by either a single Arlatax or Vorax model as part of this unit's AOP slot. These models may not detach. The joined models lose the Cybernetica ability and gains the Bodyguard ability. The joined model may receive any upgrade they would otherwise have access to, except the Paragon of Metal upgrade."
+        "Hunter Killer: May be joined by either a single Arlatax or Vorax model as part of this unit's AOP slot. These models may not detach. The joined model loses the \"Cybernetica\" ability and <Cybernetica> keyword, and gains the Bodyguard ability. The joined model may receive any upgrade they would otherwise have access to, except the Paragon of Metal upgrade.",
+        "Machinator Array: A model with a Machinator Array gains +1 to Battlesmith rolls."
     ],
     "unit_type": "Character model, Infantry",
     "keywords": [],
@@ -184,7 +185,7 @@
     "is_character": true,
     "is_monster": false,
     "is_psyker": false,
-    "has_armory_access": false,
+    "has_armory_access": true,
     "champion_has_armory": false,
     "has_veteran_abilities": false,
     "veteran_required": false,
@@ -193,5 +194,15 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 1,
-    "min_cost": 64
+    "min_cost": 64,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
 }

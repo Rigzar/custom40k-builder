@@ -219,7 +219,7 @@
                 },
                 {
                     "name": "Rotor cannon",
-                    "points": 5
+                    "points": 17
                 },
                 {
                     "name": "Heavy bolter",
@@ -265,15 +265,15 @@
             "choices": [
                 {
                     "name": "Enginseer",
-                    "points": 0
+                    "points": 5
                 },
                 {
                     "name": "Lachrimallus",
-                    "points": 0
+                    "points": 5
                 },
                 {
                     "name": "Reductor",
-                    "points": 0
+                    "points": 5
                 }
             ],
             "inline_pts": null,

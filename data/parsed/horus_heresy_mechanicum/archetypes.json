@@ -2,7 +2,7 @@
   "archetypes": [
     {
       "name": "Dark Mechanicum (HH)",
-      "desc": "- Venomcrawlers, Defilers, Decimators, Blood Slaughterers, Forgefiends, Maulerfiends, and Heldrakes may be taken from the \"Chaos Space Marine\" codex. These gain the <Corrupted Engine> keyword.\n- Models with access to the Armory can also access the Chaos Space Marine Armory.\n- Unique equipment, or equipment with the same description or effect, cannot be selected twice.\n- May only select the Servants of the Warmaster Legacy."
+      "desc": "- Venomcrawlers, Defilers, Decimators, Blood Slaughterers, Forgefiends, Maulerfiends, and Heldrakes may be taken from the \"Chaos Space Marine\" codex. These gain the <Corrupted Engine> keyword.\n- Models with access to the Armory can also access the Chaos Space Marine Armory.\n- Unique equipment, or equipment with the same description or effect, cannot be selected twice.\n- May only select the Servants of the Warmaster Legacy.\n- May not take <Ordo Reductor> units."
     },
     {
       "name": "Ordo Reductor War Covenant",
@@ -10,11 +10,15 @@
     },
     {
       "name": "Legio Cybernetica Battle Cohort",
-      "desc": "- Must include a Magos Dominus/Archmagos Dominus. \n- The majority of units per slot must be <Cybernetica> units. \n- Cybernetica range is increased to 24\".\n- May not use <Ordo Reductor> units."
+      "desc": "- Must include a Magos Dominus/Archmagos Dominus.\n- Must include at least one <Cybernetica> unit as Troops, and each Elite, Fast Attack or Heavy Support role if the role is not empty. \n- Cybernetica range is increased to 24\".\n- May not use <Ordo Reductor> units."
     },
     {
       "name": "Magii of the Autokratoris",
-      "desc": "- Must include a Magos Prime or Archmagos Prime with the Ordinator upgrade.\n- Must have more Skitarii Battle-Pilgrym Corpus, Secutarii Hoplites or Secutarii Peltasts (combine the total number of units) than other Troops.\n- Friendly Troops units gain Vanguard.\n- May not take <Cybernetica> units."
+      "desc": "- Must include a Magos Prime or Archmagos Prime with the Ordinator upgrade.\n- Must have more <Skitarii> or <Secutarii> units (combine the total) than other Troops.\n- Friendly <Skitarii> or <Secutarii> Troops units gain Vanguard.\n- May not take <Cybernetica> units."
+    },
+    {
+      "name": "Magii of the Macrotek",
+      "desc": "- Must include a Magos Prime or Archmagos Prime with the Macrotek upgrade.\n- Tech-Priest Auxilia become Troops choices.\n- May not take <Cybernetica> units."
     },
     {
       "name": "Stataraga",
@@ -49,7 +53,7 @@
       "enables_second_legacy": false
     },
     {
-      "name": "Legion of Steel",
+      "name": "Enhanced Cyber-Control",
       "desc": "<Cybernetica> units gain +1 Initiative when within Cybernetica range.",
       "pts_unit": "2",
       "pts_char": "0",
@@ -59,7 +63,7 @@
     },
     {
       "name": "Blessed Autosimulacra",
-      "desc": "Vehicles repair either one Engine Damage or Weapon Damage on themselves during each Rally phase. (This cannot restore weapons with Ammo(X))",
+      "desc": "Vehicles repair either one Engine Damage or Weapon Damage on themselves during each Rally phase. (This cannot restore weapons with the \"Ammo\" ability).",
       "pts_unit": "0",
       "pts_char": "0",
       "pts_monster": "5*",
@@ -104,7 +108,7 @@
     },
     {
       "name": "Entrenchment Protocols",
-      "desc": "Non-vehicle unit gain \"Use Cover\" when performing Stand and Shoot orders until end of their first activation.",
+      "desc": "Infantry units gain \"Use Cover\" when performing Stand and Shoot orders.",
       "pts_unit": "5",
       "pts_char": "5",
       "pts_monster": "0",
@@ -116,14 +120,14 @@
       "desc": "Units with the \"Cybernetica\" special rule in this army may swap their \"Cybernetica\" special rule for the \"Ruinous Cybernetica\" special rule instead.",
       "pts_unit": "5",
       "pts_char": "0",
-      "pts_monster": "10",
-      "pts_veh": "10",
+      "pts_monster": "5",
+      "pts_veh": "5",
       "enables_second_legacy": false,
       "requires_legacy": "Servants of the Warmaster"
     },
     {
       "name": "Work of the Nekrotekᵂ",
-      "desc": "All friendly <Cybernetica> models gain the \"Regeneration(1)\" special rule.",
+      "desc": "All friendly <Cybernetica> units gain the \"Regeneration(1)\" special rule.",
       "pts_unit": "5",
       "pts_char": "0",
       "pts_monster": "5",

@@ -131,7 +131,7 @@
                 },
                 {
                     "name": "Rad cleanser",
-                    "points": 21
+                    "points": 13
                 },
                 {
                     "name": "Plasma fusil",
@@ -148,7 +148,9 @@
         "Refractor field: The model gains a 5+ ward save."
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Myrmidon"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

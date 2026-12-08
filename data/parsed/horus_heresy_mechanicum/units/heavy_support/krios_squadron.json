@@ -37,7 +37,7 @@
             "range": "18\"",
             "type": "Heavy 1",
             "s": "7",
-            "ap": "-3",
+            "ap": "-2",
             "d": "1",
             "abilities": "AT(1), Poison(2+), Rad, Beam"
         },
@@ -66,7 +66,7 @@
             "s": "9",
             "ap": "-4",
             "d": "2",
-            "abilities": "AT(2), Suppression(3)"
+            "abilities": "AT(2)"
         },
         {
             "name": "Volkite caliver",
@@ -134,7 +134,7 @@
     "is_character": false,
     "is_monster": false,
     "is_psyker": false,
-    "has_armory_access": true,
+    "has_armory_access": false,
     "champion_has_armory": false,
     "has_veteran_abilities": false,
     "veteran_required": false,
@@ -143,14 +143,5 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 1,
-    "min_cost": 255,
-    "armory": [
-        {
-            "name": "-",
-            "categories": [
-                "vehicle equipment"
-            ],
-            "conditions": ""
-        }
-    ]
+    "min_cost": 255
 }

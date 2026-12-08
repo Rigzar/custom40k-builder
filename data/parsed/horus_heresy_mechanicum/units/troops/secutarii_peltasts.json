@@ -61,7 +61,7 @@
             "abilities": "Haywire"
         },
         {
-            "name": "Galvanic Caster - Fletchette",
+            "name": "Galvanic caster - Fletchette",
             "range": "24\"",
             "type": "Rapid Fire 1",
             "s": "3",
@@ -70,7 +70,7 @@
             "abilities": "Shred"
         },
         {
-            "name": "Galvanic Caster - Ignis",
+            "name": "Galvanic caster - Ignis",
             "range": "18\"",
             "type": "Assault 2",
             "s": "2",
@@ -79,7 +79,7 @@
             "abilities": "Blind, Sunder(1)"
         },
         {
-            "name": "Galvanic Caster - Hammershot",
+            "name": "Galvanic caster - Hammershot",
             "range": "30\"",
             "type": "Assault 1",
             "s": "4",
@@ -138,9 +138,9 @@
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
-                "Galvanic Caster - Fletchette",
-                "Galvanic Caster - Ignis",
-                "Galvanic Caster - Hammershot"
+                "Galvanic caster - Fletchette",
+                "Galvanic caster - Ignis",
+                "Galvanic caster - Hammershot"
             ]
         },
         {
@@ -165,10 +165,12 @@
     ],
     "abilities": [
         "Ward(5+)",
-        "Blind Barrage: Once per game, if the unit contains 5 Peltast or Peltast Alpha models, confer Stealth to a friendly unit within 18\" until end of battle round. Line of Sight is not required."
+        "Blind Barrage: Once per game, if the unit contains at least 5 models with Galvanic casters, confer Stealth to a friendly unit within 18\" until end of battle round. Line of Sight is not required."
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Secutarii"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

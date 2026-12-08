@@ -114,10 +114,27 @@
             "replaces": [
                 "Plasma mortar"
             ]
+        },
+        {
+            "header": "May take Paragon of Metal for 15pts.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Paragon of Metal",
+                    "points": 15,
+                    "unique_per_army": true,
+                    "unique_across_units": true
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
         }
     ],
     "abilities": [
-        "Ward(5+)",
+        "Cybernetica, Ward(5+)",
         "Grav Wave: If a model with a Graviton Ram is the target of a \"Charge\" Order, it always benefits from the \"Hold Your Ground\" effect, regardless of its activation status."
     ],
     "unit_type": "Vehicle, Walker",
