@@ -63,14 +63,19 @@
     ],
     "option_groups": [
         {
-            "header": "One Librarian per army May be upgraded to a Chief Librarian for +15 points.",
+            "header": "One Librarian per army may be upgraded to a Chief Librarian for +15 points.",
             "constraint": {
                 "type": "unique_upgrade"
             },
             "choices": [],
             "inline_pts": 15,
             "variant_link": "Chief Librarian",
-            "is_unique_per_army": true
+            "is_unique_per_army": true,
+            "effect": {
+                "grants_abilities": [
+                    "Chief Librarian: The model may cast and deny 1 additional power per battle round."
+                ]
+            }
         }
     ],
     "abilities": [

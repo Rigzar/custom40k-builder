@@ -87,12 +87,6 @@ def process_faction(faction, UNITS = []):
             # Skip duplicated section names (HH Loyal/Traitor)
             if unit_name == category:
                 continue
-
-            # TODO - REMOVE THIS WHEN DATA IN SHEET IS FIXED
-            # Typo in the Mechanicum index sheets
-            if unit_name == "Triarios Armored Conveyor":
-                unit = "Triaros Armored Conveyor"
-                unit_name = "Triaros Armored Conveyor"
                 
             # Skip any units
             if UNITS and not unit_name in UNITS:
@@ -122,15 +116,6 @@ def process_faction(faction, UNITS = []):
                 # Process all models in the unit sheet until we reach the weapons section.
                 while("equipped with" not in "".join(str(unit_sheet[0]))):
                     # print(f"raw data: {unit_sheet[0]}")
-
-                    # TODO - REMOVE THIS WHEN DATA IN SHEET IS FIXED
-                    # Field is a date field in Tech-thralls
-                    if (unit_name == "Tech-thralls" and len(str(unit_sheet[0][0])) > 5):
-                        unit_sheet[0][0] = "10-30"
-                    # Missing points field for Tech-Priest Auxilia, add a expected value of 50 points
-                    elif (unit_name == "Tech-Priest Auxilia" and "+" in str(unit_sheet[0][-1])):
-                        unit_sheet[0].append("50")
-
                     model = process_model(unit_sheet[0], model_format)
                     if "*" in str(unit_sheet[0][0]):
                         if "variant_models" not in app_unit_json:

@@ -77,7 +77,7 @@ export const slot_to_units: Record<string, string[]> = {
   ],
   "Dedicated Transport": [
     "Macrocarid Explorator",
-    "Termite Assault Drill",
+    "Termite",
     "Triaros Armored Conveyor"
   ],
   "HQ": [
@@ -115,7 +115,7 @@ export const units: Record<string, Unit> = {
   "Ordo Reductor Artillery Battery": heavy_support_ordo_reductor_artillery_battery as unknown as Unit,
   "Thanatar Siege-Automata": heavy_support_thanatar_siege_automata as unknown as Unit,
   "Macrocarid Explorator": dedicated_transport_macrocarid_explorator as unknown as Unit,
-  "Termite Assault Drill": dedicated_transport_termite as unknown as Unit,
+  "Termite": dedicated_transport_termite as unknown as Unit,
   "Triaros Armored Conveyor": dedicated_transport_triaros_armored_conveyor as unknown as Unit,
   "Magos Dominus": hq_magos_dominus as unknown as Unit,
   "Magos Prime": hq_magos_prime as unknown as Unit,

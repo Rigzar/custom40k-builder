@@ -72,14 +72,19 @@
     ],
     "option_groups": [
         {
-            "header": "One Chaplain per army May be upgraded to a High Chaplain for +15 points.",
+            "header": "One Chaplain per army may be upgraded to a High Chaplain for +15 points.",
             "constraint": {
                 "type": "unique_upgrade"
             },
             "choices": [],
             "inline_pts": 15,
             "variant_link": "High Chaplain",
-            "is_unique_per_army": true
+            "is_unique_per_army": true,
+            "effect": {
+                "grants_abilities": [
+                    "High Chaplain: A High Chaplain may recite 1 additional prayer per battle round."
+                ]
+            }
         }
     ],
     "abilities": [
