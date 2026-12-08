@@ -40,7 +40,7 @@
             "points": 90
         }
     ],
-    "equipped_with": "A Magos is equipped with: Bionics; Las pistol; Cortex Controller",
+    "equipped_with": "A Magos Dominus is equipped with: Bionics; Las pistol; Cortex Controller",
     "weapons": [
         {
             "name": "Archaeotech pistol",
@@ -261,12 +261,12 @@
     ],
     "option_groups": [
         {
-            "header": "One Magos Dominus per army can be upgraded to an Archmagos Dominus for +15 points.",
+            "header": "One Magos Dominus per army can be upgraded to an Archmagos Dominus for +30 points.",
             "constraint": {
                 "type": "unique_upgrade"
             },
             "choices": [],
-            "inline_pts": 15,
+            "inline_pts": 30,
             "variant_link": "Archmagos Dominus",
             "is_unique_per_army": true
         },
