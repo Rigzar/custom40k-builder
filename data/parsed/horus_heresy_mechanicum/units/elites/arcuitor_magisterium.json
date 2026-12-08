@@ -24,13 +24,13 @@
     "equipped_with": "An Arcuitor Magisterium is equipped with: Archaeotech pistol, Corposant stave, Cortex Controller",
     "weapons": [
         {
-            "name": "Pierching(3+), Master-crafted",
+            "name": "Archaeotech pistol",
             "range": "12\"",
             "type": "Pistol 1",
             "s": "6",
             "ap": "-2",
             "d": "2",
-            "abilities": "Armor pierching(3+), Master-crafted"
+            "abilities": "Armor piercing(3+), Master-crafted"
         },
         {
             "name": "Corposant stave",
