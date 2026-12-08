@@ -359,7 +359,12 @@
                 },
                 {
                     "name": "Ordinator",
-                    "points": 10
+                    "points": 10,
+                    "effect": {
+                        "grants_weapons": [
+                            "Ordinator Bombardment"
+                        ]
+                    }
                 },
                 {
                     "name": "Reductor",
