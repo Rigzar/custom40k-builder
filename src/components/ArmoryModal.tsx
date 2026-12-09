@@ -1071,7 +1071,14 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
     };
     addPool(`${data.faction} — General`, data.armory_general);
     for (const [k, v] of Object.entries(data.armory_legions ?? {})) addPool(`${data.faction} — ${k}`, v);
-    for (const [k, v] of Object.entries(data.borrowable_armories ?? {})) addPool(k, v);
+    // The Reaver Lord's sheet text limits the pool to Space Marine and Chaos Space Marine armouries.
+    // `borrowable_armories` is a shared parking spot (the Blood Ravens I.O.U parks EVERY codex
+    // there), so a stale or foreign pool must never widen it. I.O.U keeps the full pool.
+    const reaverOnly = reaverSel.itemName === 'Reaver Lord';
+    for (const [k, v] of Object.entries(data.borrowable_armories ?? {})) {
+      if (reaverOnly && !/^(Chaos )?Space Marines — /.test(k)) continue;
+      addPool(k, v);
+    }
     return {
       pools,
       chosen: borrowedSel
@@ -1096,8 +1103,11 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
       // purchase goes through — plus the army-wide unique check. Deliberately NOT the full
       // isAddBlocked: its mark test belongs to this codex's own armouries and would wrongly
       // reject a Space Marine item for having no Chaos mark.
+      // The Blood Ravens I.O.U is the exception: "If the chosen item has a rule that states that it
+      // is 'only for xy', this rule may be ignored", so its pool skips the requirement gate.
       isTakenElsewhere: (arm: ArmoryItem) =>
-        uniqueArmyBlocked(arm, 'equipment') || isItemRequirementsBlocked(arm, _effectiveKws),
+        uniqueArmyBlocked(arm, 'equipment')
+        || (reaverOnly && isItemRequirementsBlocked(arm, _effectiveKws)),
     };
   })();
 
@@ -2141,6 +2151,7 @@ function EquipmentGroups({
                 {/* Reaver Lord — the cross-armoury pick, inline under the item once it is bought. */}
                 {reaverLord && BORROW_GATEWAYS.includes(arm.name) && getSelId?.(arm.name) && (
                   <ReaverLordPicker
+                    gateway={arm.name}
                     pools={reaverLord.pools}
                     chosen={reaverLord.chosen}
                     onChoose={reaverLord.onChoose}
@@ -2289,8 +2300,10 @@ function EquipmentGroups({
  * (p_unit is "-" on the sheet), so anything it fetches is being taken by a character model.
  */
 function ReaverLordPicker({
-  pools, chosen, onChoose, onClear, isTakenElsewhere,
+  gateway, pools, chosen, onChoose, onClear, isTakenElsewhere,
 }: {
+  /** Which item opened the picker: 'Reaver Lord' or 'I.O.U' — each has its own sheet wording. */
+  gateway: string;
   /** Armoury label → its items, already filtered to what a character may take. */
   pools: Record<string, ArmoryItem[]>;
   chosen: { id: string; itemName: string; source: string; points: number } | null;
@@ -2308,7 +2321,7 @@ function ReaverLordPicker({
       <div className="px-3 pb-2 pt-1.5 bg-zinc-800/40 border-l border-r border-b border-zinc-700">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <div className="text-[10px] text-amber-600 uppercase tracking-widest">{t('reaverLordChosenLabel')}</div>
+            <div className="text-[10px] text-amber-600 uppercase tracking-widest">{t(gateway === 'I.O.U' ? 'iouChosenLabel' : 'reaverLordChosenLabel')}</div>
             <div className="text-sm text-zinc-200 truncate">{nm(chosen.itemName)}</div>
             <div className="text-[10px] text-zinc-500">{chosen.source}</div>
           </div>
@@ -2329,7 +2342,7 @@ function ReaverLordPicker({
   const labels = Object.keys(pools);
   return (
     <div className="px-3 pb-2 pt-1.5 bg-zinc-800/40 border-l border-r border-b border-zinc-700 space-y-1.5">
-      <div className="text-[10px] text-amber-600 uppercase tracking-widest">{t('reaverLordPickLabel')}</div>
+      <div className="text-[10px] text-amber-600 uppercase tracking-widest">{t(gateway === 'I.O.U' ? 'iouPickLabel' : 'reaverLordPickLabel')}</div>
       <input
         value={filter}
         onChange={e => setFilter(e.target.value)}
