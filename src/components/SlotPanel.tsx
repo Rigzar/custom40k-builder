@@ -10,17 +10,114 @@ import { getArchetypeRule, getEffectiveSlot, isUnitAllowed, getEffectiveHqLimits
 import { lowMoveEmbarkBlockReason } from '../engine/transportGate';
 import { computeFreeSlotAdjustments, computeAlliedFreeSlotAdjustments, freeSlotsFor, ctanShardCapBlockReason, pointCapBlockReason, engagementGateBlockReason, countInfantrySelections, dedicatedTransportCap, getSlotUsage, getAopState } from '../engine/validators';
 import { isArmyItemGateBlocked, getAssassinAccessAlignment, assassinAccessGroupLabel, inquisitionLegacyOrdoUnlocks, chamberMilitantOrdo } from '../engine/keywords';
-import type { FactionData } from '../types/data';
+import type { FactionData, Unit } from '../types/data';
 import { SLOT_ICONS } from '../assets/slotIcons';
 import { useT, type TranslationKey } from '../i18n';
 import { csmLegacySlotBonus } from '../engine/codex_csm/legacies';
 import { nm } from '../utils/localName';
+import { ANY_MARK, EMPTY_CATALOGUE_FILTER, catalogueFilterActive, collectFilterOptions, unitMatchesFilter, type CatalogueFilter, type CatalogueFilterOptions } from '../engine/catalogueFilter';
 
 const SLOT_LABEL_KEY: Record<string, TranslationKey> = {
   'HQ': 'hq', 'Troops': 'troops', 'Elites': 'elites', 'Fast Attack': 'fastAttack',
   'Heavy Support': 'heavySupport', 'Dedicated Transport': 'transport',
   'Fortifications': 'fortifications', 'Flyers': 'flyers', 'Lords of War': 'lordsOfWar',
 };
+
+/** Where a catalogue entry's datasheet lives: the army's own units, or an injected / allied faction's slice. */
+type UnitSource = { units: Record<string, Unit>; allied?: Record<string, { units: Record<string, Unit> } | undefined> };
+
+/**
+ * Narrows the per-slot unit lists to the catalogue filter, in place. Returns what the filter's dropdowns can offer (taken from the
+ * units that are listed BEFORE the filter, so every choice returns something), how many units the filter left out and how many remain.
+ */
+function applyCatalogueFilter(bySlot: Record<string, SlotEntry[]>, src: UnitSource, f: CatalogueFilter): { options: CatalogueFilterOptions; hidden: number; shown: number } {
+  const unitOf = (e: SlotEntry): Unit | undefined => e.factionSource ? src.allied?.[e.factionSource]?.units[e.name] : src.units[e.name];
+  const all: Unit[] = [];
+  for (const slot of SLOT_ORDER) for (const e of bySlot[slot] ?? []) { const u = unitOf(e); if (u) all.push(u); }
+  const options = collectFilterOptions(all);
+  let hidden = 0;
+  if (catalogueFilterActive(f)) {
+    for (const slot of SLOT_ORDER) {
+      bySlot[slot] = (bySlot[slot] ?? []).filter(e => {
+        const u = unitOf(e);
+        if (!u || unitMatchesFilter(u, f)) return true;
+        hidden++;
+        return false;
+      });
+    }
+  }
+  return { options, hidden, shown: SLOT_ORDER.reduce((n, slot) => n + (bySlot[slot]?.length ?? 0), 0) };
+}
+
+/** Search box plus keyword / ability / weapon ability / Mark selectors above the Unit Catalogue (Unwise, Discord 2026-12-09). */
+function CatalogueFilterBar({ filter, onChange, options, hidden, shown }: {
+  filter: CatalogueFilter; onChange: (f: CatalogueFilter) => void; options: CatalogueFilterOptions; hidden: number; shown: number;
+}) {
+  const t = useT();
+  const [more, setMore] = useState(false);
+  const active = catalogueFilterActive(filter);
+  const set = (patch: Partial<CatalogueFilter>) => onChange({ ...filter, ...patch });
+  const showMore = more || !!(filter.keyword || filter.ability || filter.weaponAbility || filter.mark);
+  const sel = 'w-full min-w-0 bg-zinc-900 border border-zinc-700 text-zinc-300 text-[11px] px-1.5 py-1 focus:outline-none focus:border-amber-600';
+  return (
+    <div className="px-3 py-2 space-y-1.5 bg-zinc-900/40">
+      <div className="flex items-center gap-1.5">
+        <input
+          value={filter.text}
+          onChange={e => set({ text: e.target.value })}
+          placeholder={t('catFilterSearch')}
+          className="flex-1 min-w-0 bg-zinc-900 border border-zinc-700 text-zinc-200 text-[11px] px-2 py-1 focus:outline-none focus:border-amber-600"
+        />
+        <button
+          onClick={() => setMore(m => !m)}
+          title={t('catFilterMore')}
+          className={`shrink-0 text-[10px] px-1.5 py-1 border ${showMore ? 'border-amber-700 text-amber-500' : 'border-zinc-700 text-zinc-500 hover:text-zinc-300'}`}
+        >{showMore ? '▲' : '▼'}</button>
+        {active && (
+          <button
+            onClick={() => onChange(EMPTY_CATALOGUE_FILTER)}
+            title={t('catFilterClear')}
+            className="shrink-0 text-[11px] px-1.5 py-1 text-red-500 hover:text-red-300"
+          >✕</button>
+        )}
+      </div>
+      {showMore && (
+        <div className="grid grid-cols-2 gap-1.5">
+          {options.keywords.length > 0 && (
+            <select value={filter.keyword} onChange={e => set({ keyword: e.target.value })} className={sel}>
+              <option value="">{t('catFilterKeyword')}</option>
+              {options.keywords.map(k => <option key={k} value={k}>{k}</option>)}
+            </select>
+          )}
+          {options.abilities.length > 0 && (
+            <select value={filter.ability} onChange={e => set({ ability: e.target.value })} className={sel}>
+              <option value="">{t('catFilterAbility')}</option>
+              {options.abilities.map(a => <option key={a} value={a}>{a}</option>)}
+            </select>
+          )}
+          {options.weaponAbilities.length > 0 && (
+            <select value={filter.weaponAbility} onChange={e => set({ weaponAbility: e.target.value })} className={sel}>
+              <option value="">{t('catFilterWeaponAbility')}</option>
+              {options.weaponAbilities.map(a => <option key={a} value={a}>{a}</option>)}
+            </select>
+          )}
+          {(options.anyMarkable || options.marks.length > 0) && (
+            <select value={filter.mark} onChange={e => set({ mark: e.target.value })} className={sel}>
+              <option value="">{t('catFilterMark')}</option>
+              {options.anyMarkable && <option value={ANY_MARK}>{t('catFilterCanTakeMark')}</option>}
+              {options.marks.map(m => <option key={m} value={m}>{t('catFilterMarkOf').replace('{m}', m)}</option>)}
+            </select>
+          )}
+        </div>
+      )}
+      {active && (
+        <div className="text-[10px] italic text-zinc-600">
+          {shown === 0 ? t('catFilterNone') : hidden > 0 ? t('catFilterHidden').replace('{n}', String(hidden)) : ''}
+        </div>
+      )}
+    </div>
+  );
+}
 
 interface SlotEntry {
   name: string;
@@ -66,7 +163,11 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
   const store: ArmyStore = useArmyStore();
   const isAllied = scope === 'allied';
   const { army, engagement, hqMark, addUnit, alliedFaction, legacy, legacy2, alliedLegacy } = store;
-  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [openState, setOpen] = useState<Record<string, boolean>>({});
+  const [catFilter, setCatFilter] = useState<CatalogueFilter>(EMPTY_CATALOGUE_FILTER);
+  const filterActive = catalogueFilterActive(catFilter);
+  // While a filter is on, every slot that still has a matching unit shows open: the point of filtering is to see the matches.
+  const open: Record<string, boolean> = filterActive ? Object.fromEntries(SLOT_ORDER.map(sl => [sl, true])) : openState;
   const t = useT();
 
   const data = isAllied ? store.data?.allied?.[alliedFactionKey!] : store.data;
@@ -178,6 +279,7 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
         });
       }
     }
+    const catalogueFilter = applyCatalogueFilter(effectiveSlotUnits, data as unknown as UnitSource, catFilter);
     const allyFree = computeAlliedFreeSlotAdjustments(army, (store.alliedData ?? data) as FactionData, alliedFactionKey, store);
     const usedAllied = (slot: string) =>
       Math.max(0, getSlotUsage(army, store.data!, slot, rule, alliedFactionKey ?? undefined, true, engagement) - freeSlotsFor(allyFree, slot));
@@ -186,6 +288,7 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
     const allyExtrasUsed = ['Elites', 'Fast Attack', 'Heavy Support'].reduce((n, sl) => n + usedAllied(sl), 0);
     return (
       <div className="divide-y divide-zinc-800/50">
+        <CatalogueFilterBar filter={catFilter} onChange={setCatFilter} options={catalogueFilter.options} hidden={catalogueFilter.hidden} shown={catalogueFilter.shown} />
         {SLOT_ORDER.map(slot => {
           const skirmishAlly = engagement === 'skirmish';
           // Imperial Navy, Warrant of Trade: the army doubles its available slots for allied detachments.
@@ -198,6 +301,7 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
           const max = max0 * aFactor;
           const units = effectiveSlotUnits[slot] ?? [];
           if (max === 0 && units.length === 0) return null;
+          if (filterActive && units.length === 0) return null;
 
           const used = usedAllied(slot);
           // Core Rules L1831: Allied Detachment AOP is "0-ᵀ Transports" — always dynamic.
@@ -472,8 +576,11 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
     }
   }
 
+  const catalogueFilter = applyCatalogueFilter(effectiveSlotUnits, primaryData as unknown as UnitSource, catFilter);
+
   return (
     <div className="divide-y divide-zinc-800/50">
+      <CatalogueFilterBar filter={catFilter} onChange={setCatFilter} options={catalogueFilter.options} hidden={catalogueFilter.hidden} shown={catalogueFilter.shown} />
       {SLOT_ORDER.map(slot => {
         const [engMin, engMax] = eng.aop[slot];
         const [min, rawMax] = slot === 'HQ'
@@ -496,6 +603,7 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
         const units = effectiveSlotUnits[slot] ?? [];
         if (rule?.bannedSlots.includes(slot)) return null;
         if (rawMax === 0 && units.length === 0) return null;
+        if (filterActive && units.length === 0) return null;
         // Lords of War (Escalation): only in Epic Battle, and only if the faction has any
         if (slot === 'Lords of War' && (engagement !== 'epic' || units.length === 0)) return null;
         const isLordsOfWar = slot === 'Lords of War';
