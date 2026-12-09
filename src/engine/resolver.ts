@@ -12,7 +12,7 @@ import { variantIsHq, hasAllMarksVariant } from './slotOverrides';
 import { parseEquipMods, isWeaponTrait, extractWeaponGains, isGrantWeapon, extractGrantedWeaponName, weaponCopiesPerModel, requiresWeaponTarget, isEnumerableWeaponChoice, CHOSEN_WEAPON_GRANT_ITEMS, parseEnhancementDelta, CRUSADE_WEAPON_EFFECTS, EXARCH_POWER_EFFECTS } from './equipMods';
 import type { ChosenWeaponEffect } from './equipMods';
 import { mergeWeaponAbilities } from './abilityMerge';
-import { weaponBaseName } from '../utils/weaponName';
+import { weaponBaseName, traitsFor } from '../utils/weaponName';
 import { getTraitEffects } from './traitEffects';
 import { effectiveSubfactions, traitRequiredSubfaction } from './codex_dark_eldar/subfaction';
 import { getCombatDrug } from './codex_dark_eldar/combatDrugs';
@@ -1996,7 +1996,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
  * abilities for it — used to compare whether two model-groups' copies of a weapon are
  * actually identical or have diverged (e.g. a Character-only daemon weapon trait). */
 function renderedAbilities(w: Weapon, traitMap: Map<string, string[]>): string {
-  const extra = traitMap.get(w.name) ?? [];
+  const extra = traitsFor(traitMap, w.name);
   if (extra.length === 0) return (w.abilities && w.abilities !== '-') ? w.abilities : '-';
   const base = (w.abilities && w.abilities !== '-') ? w.abilities : '';
   return mergeWeaponAbilities(base, extra).merged;

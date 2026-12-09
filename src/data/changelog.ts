@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = 'g';
+export const REVISION = 'h';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -60,6 +60,8 @@ export const CHANGELOG: ChangelogEntry[] = [
       "SIMPLE PRINT SHOWS THE TYPE OF RANGED WEAPONS (Sophtym). The Simple view listed range, S, AP and D but not the weapon type, so there was no way to read how many shots a weapon makes. Ranged weapons now have a Type column (Assault 2, Rapid Fire 1, Heavy 2, Pistol 1...), as the card view already showed in brackets.",
       "NECRONS: A C'TAN SHARD IN AN ALLIED YNGIR DETACHMENT IS AN HQ WITH FIVE UPGRADES (Sophtym, GH#332). The Yngir upgrade (HQ slot, five upgrades, +30 points) was only given to the primary army's shard, so an allied Necron detachment that is itself Yngir kept the shard in the Elite slot with three upgrades and no surcharge. It now gets all three, and loses them again if the ally leaves Yngir.",
       "SKIRMISH: HIDE THE UNITS THAT ARE NOT LEGAL (TeCrisis). Battle Setup has a new switch when the battle type is Skirmish, \"Hide units that are not legal in Skirmish\", off by default. With it on, the unit catalogue leaves out the units the Missions bar before anything is bought: a 2+ armour save on the datasheet, a ward save of 4+ or better from its own abilities, Toughness above 8, or a combined armour value above 34. A unit exactly on 34 or Toughness 8 stays, because one is allowed. The catalogue shows how many it hid. It uses the same check as the validator (one shared function, and a script runs every unit of every faction through both), so the two cannot disagree; a Henchman Warband is not hidden for its optional 2+ Crusaders.",
+      "DAEMON WEAPON ABILITIES NOW SHOW ON EVERY PROFILE OF A MULTI-PROFILE WEAPON (Unwise). Sinful on the Slaanesh Power lance did not add Precision(4+) to it: the ability was stored under the name of the weapon (\"Power lance\") but the card, the print view, the battle view and the TTS export look a weapon up by the name of each profile (\"Power lance - Charge\", \"Power lance - Melee\"), so the lookup missed both. A new helper, traitsFor() in weaponName.ts, tries the exact profile name first and then the weapon's base name, so an ability aimed at the weapon lands on all its profiles while one aimed at a single profile stays on that one.",
+      "TECH-THRALLS: A WHOLE-UNIT UPGRADE PRICED PER MODEL CHARGED THE HEADCOUNT TWICE (TeCrisis, DemonGyro). \"All tech-thralls may take...\" is an every-model toggle that stores the unit size as its quantity, and the choice's per-model price multiplied by the unit size again: Revenant Alchemistry (+3) cost 300 points on ten models instead of 30. Under an every constraint the quantity already is the number of models, so the extra multiplication is skipped; the Warbuggy and Fighta-Bommer groups (fixed_max, quantity capped at 1) keep it. Tech-thralls is the only every + per_model choice group in the data.",
     ],
   },
   {

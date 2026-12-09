@@ -26,6 +26,18 @@ export function weaponBaseName(name: string): string {
   return name.split(' - ')[0].replace(/\s*\([^)]*\)\s*$/, '').trim();
 }
 
+/**
+ * The extra abilities a trait map holds for one weapon row. The map is keyed by whatever the buyer pointed the item at
+ * ("Power lance"), but a multi-profile weapon is stored one row per mode ("Power lance - Charge", "Power lance - Melee"),
+ * so an exact-name lookup missed every mode and the ability never reached the card (Sinful daemon weapon on the Slaanesh
+ * Power lance, Discord 2026-12-08). Exact row name first, then the weapon's base name, so a trait aimed at the weapon
+ * lands on all of its profiles while one aimed at a single mode ("Plasma pistol - Overcharged") stays on that mode.
+ */
+export function traitsFor(traitMap: Map<string, string[]> | undefined, name: string): string[] {
+  if (!traitMap) return [];
+  return traitMap.get(name) ?? traitMap.get(weaponBaseName(name)) ?? [];
+}
+
 /** The firing mode alone, or null for a single-profile weapon. */
 export function weaponMode(name: string | null): string | null {
   if (!name) return null;

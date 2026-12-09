@@ -425,7 +425,11 @@ export function computeUnitPoints(item: RosterEntry, unit: Unit, archetype: stri
       // Armory's own footnote says ("Point costs are paid per model") and what the author's worked
       // example gives: Infrasonic Roar at 1 point on a 30-model Gargoyle Brood is 30, bought once.
       // It is NOT a per-model adoption count - see the cap of 1 in UnitCard/validators.
-      if (choice) total += choice.points * qty * (g.per_model || choice.per_model ? item.size : 1);
+      // Under an "every" constraint the stored quantity IS the number of models taking the choice (the "All X may
+      // take..." toggle stores the whole unit size, the stepper stores how many), so the headcount is already in
+      // `qty`: multiplying by item.size again charged a 10-model Tech-thralls unit 3 x 10 x 10 = 300 for a 3-point
+      // upgrade (TeCrisis / DemonGyro, Discord 2026-12-09).
+      if (choice) total += choice.points * qty * ((g.per_model || choice.per_model) && g.constraint?.type !== 'every' ? item.size : 1);
     }
   }
 

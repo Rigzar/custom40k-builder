@@ -11,6 +11,7 @@
  */
 import type { FactionData, Model, Unit, Weapon } from '../types/data';
 import type { RosterEntry } from '../types/army';
+import { traitsFor } from '../utils/weaponName';
 
 /** The subset of `resolveUnitProfile`'s result this module needs. */
 export interface BattleProfileInput {
@@ -149,7 +150,7 @@ export function battleWeapons(rp: BattleProfileInput): BattleWeaponGroup[] {
     const traits = g.traitMap ?? rp.weaponTraitMap;
     const countOf = (w: Weapon) => g.countOverrides?.get(w.name) ?? g.count;
     const merge = (w: Weapon): Weapon => {
-      const extra = traits.get(w.name) ?? [];
+      const extra = traitsFor(traits, w.name);
       const n = countOf(w);
       const name = n != null ? `${n}x ${w.name}` : w.name;
       if (!extra.length) return { ...w, name };
