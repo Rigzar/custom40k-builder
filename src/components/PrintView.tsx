@@ -31,7 +31,7 @@ import { resolveUnitProfile, removedAbilityNames, dropRemovedAbilities } from '.
 import { selectedAbilities, equipTargetsModel } from '../lib/battleProfile';
 import { markStatMods } from '../lib/markMods';
 import { getArmySymbolUrl } from '../utils/getArmySymbolUrl';
-import { weaponBaseName, weaponMode, isModeRow } from '../utils/weaponName';
+import { weaponBaseName, weaponMode, isModeRow, traitsFor } from '../utils/weaponName';
 import { paginate } from '../utils/printPagination';
 import { nm, rl, eqText } from '../utils/localName';
 import { hhDisciplineLabel } from '../utils/hhDisciplineLabel';
@@ -447,7 +447,7 @@ function UnitPrintCard({ item, data, armoryData }: { item: RosterEntry; data: Fa
   const armEquip:  { name: string; desc: string }[] = [];
 
   function mergeTraits(w: Weapon, traitMap: Map<string, string[]> = weaponTraitMap): Weapon {
-    const extra = traitMap.get(w.name) ?? [];
+    const extra = traitsFor(traitMap, w.name);
     if (extra.length === 0) return w;
     const base = (w.abilities && w.abilities !== '-') ? w.abilities : '';
     return { ...w, abilities: [base, ...extra].filter(Boolean).join(', ') };
@@ -899,7 +899,7 @@ function SimpleUnitCard({ item, data, armoryData }: { item: RosterEntry; data: F
   // Armory-bought weapons are already folded into rp.weaponGroups by resolver.ts's
   // pushGrantedWeapon — do not re-derive them here too (GH#19 duplicate-weapons bug).
   function mergeTraits(w: Weapon, traitMap: Map<string, string[]> = weaponTraitMap): Weapon {
-    const extra = traitMap.get(w.name) ?? [];
+    const extra = traitsFor(traitMap, w.name);
     if (extra.length === 0) return w;
     const base = (w.abilities && w.abilities !== '-') ? w.abilities : '';
     return { ...w, abilities: [base, ...extra].filter(Boolean).join(', ') };

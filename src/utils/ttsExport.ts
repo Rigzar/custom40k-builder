@@ -1,6 +1,7 @@
 import type { ArmyState } from '../types/army';
 import type { FactionData, Power, Unit, Weapon } from '../types/data';
 import type { RosterEntry } from '../types/army';
+import { traitsFor } from './weaponName';
 import { resolveUnit } from '../engine/points';
 import { resolveUnitProfile, findArmoryItem, type WeaponGroup, type ResolvedProfile } from '../engine/resolver';
 import { applyEquipDeltas, applyStatMods } from './statMods';
@@ -264,7 +265,7 @@ export function buildTtsExport(state: ArmyState, data: FactionData): TtsExport {
     const idOf = new Map<string, string>();
     const taken = new Set<string>();
     const weaponId = (w: Weapon, traits: Map<string, string[]>): string => {
-      const extra = traits.get(w.name) ?? [];
+      const extra = traitsFor(traits, w.name);
       const base = (w.abilities && w.abilities !== '-') ? w.abilities : '';
       const abil = [base, ...extra].filter(Boolean).join(', ') || '-';
       const key = [w.name, w.range, w.type, w.s, w.ap, w.d, abil].join('\u0001');

@@ -2,6 +2,18 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-daemon-weapon-trait-multiprofile-weapon-01",
+    status: "fixed",
+    title: "CHAOS SPACE MARINES — Greater Daemon weapon, Sinful did not add Precision(4+) to the Power lance (Unwise)",
+    description: "Reported by Unwise (Discord 2026-12-09, screenshot of a Lord Discordant with Mark of Slaanesh). A Daemon weapon ability aimed at a weapon is stored under the weapon's name (\"Power lance\"), but a multi-profile weapon is listed one row per profile (\"Power lance - Charge\", \"Power lance - Melee\"), and the unit card, the print view, the battle view and the TTS export looked the ability up by the exact row name, so it never reached either profile. Abilities that are applied row by row (Daemonic venom's Poison(4+), a Master-crafted weapon) were not affected, which is why only the aimed ones went missing. Fixed with traitsFor() in weaponName.ts: exact row name first, then the weapon's base name.",
+  },
+  {
+    id: "ki-every-per-model-choice-double-count-01",
+    status: "fixed",
+    title: "HORUS HERESY MECHANICUM — Tech-thralls: a 3-point per-model upgrade cost 300 points on ten models (TeCrisis, DemonGyro)",
+    description: "Reported by TeCrisis and traced by DemonGyro (Discord 2026-12-09). The \"All tech-thralls may take (all models in the unit must be equipped the same)\" group is an every-model toggle that stores the unit size as its quantity, and a choice marked per_model was then multiplied by the unit size a second time in points.ts (3 x 10 x 10). Under an every constraint the quantity already counts the models, so the second multiplication is skipped (+30 for ten, +15 for five). Not limited to the constraint \"one\" as first suggested: the Orks Warbuggy and Fighta-Bommer groups (fixed_max, quantity capped at 1) need the multiplier. The only every + per_model choice group in the data is this one; the sheet did not have to change.",
+  },
+  {
     id: "ki-skirmish-hide-switch-covers-datasheet-caps-only-01",
     status: "known",
     title: "SKIRMISH — the \"hide units that are not legal\" switch hides only what the datasheet bars, not the point caps or Squadrons",

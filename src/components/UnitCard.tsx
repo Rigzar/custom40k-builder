@@ -14,7 +14,7 @@ import { armoryItemsLostByDeselecting, dropLegacyArmory, markArmoryLost } from '
 import { OPT_IN_TRAITS, optInTraitApplies } from '../store/army';
 import { usesReputations, factionSymbolFile } from '../utils/factionLabel';
 import { powerMetaByName, powerEffectByName } from '../utils/psychicFormat';
-import { weaponBaseName, weaponMode, isModeRow, resolveChoiceWeapons } from '../utils/weaponName';
+import { weaponBaseName, weaponMode, isModeRow, resolveChoiceWeapons, traitsFor } from '../utils/weaponName';
 import { getArchetypeRule, promotionFragment } from '../engine/archetypes';
 import { isSupportSystemGroup, supportSystemCap, supportSystemsOwned, enforcerWeaponBonus } from '../lib/supportSystems';
 import { markAccess } from '../lib/markAccess';
@@ -2850,7 +2850,7 @@ function WeaponTable({ weapons, traitMap, count, countOverrides }: { weapons: We
             const startsModeGroup = modeRow && !(i > 0 && weaponBaseName(weapons[i - 1].name) === base);
             const rowCount = modeRow ? null : rowCountRaw;
             const displayName = modeRow ? `— ${nm(weaponMode(w.name))}` : nm(w.name);
-            const extraTraits = traitMap?.get(w.name) ?? [];
+            const extraTraits = traitsFor(traitMap, w.name);
             const baseAbilities = (w.abilities && w.abilities !== '-') ? w.abilities : '';
             // Merge: keeps best value per ability type. Returns improved (replaced) + added (new).
             // Both get ◆ marker so the player knows the source.
