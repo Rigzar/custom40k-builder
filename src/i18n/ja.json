@@ -260,6 +260,8 @@
  "reaverLordPickLabel": "リーヴァー・ロード — スペースマリーンまたはケイオス・スペースマリーンの武器庫からアイテムを1つ選択",
  "reaverLordChosenLabel": "リーヴァー・ロード — 取得アイテム",
  "reaverLordSearch": "武器庫を検索…",
+ "iouPickLabel": "I.O.U — 他の任意の軍の（レガシー）武器庫から武器または装備を1つ選択",
+ "iouChosenLabel": "I.O.U — 取得アイテム",
  "skirmishDropsAllyConfirm": "スカーミッシュでは同盟軍を使えないため、切り替えると同盟分遣隊とその全部隊が削除されます。他の交戦規模に戻しても復元されません。続けますか？",
  "transportCapacityLabel": "輸送",
  "armoryLostOnDowngradeConfirm": "武器庫を使えるのは強化後のモデルだけなので、強化を外すとそのために購入した {count} 個のアイテムも削除されます：{items}。続けますか？",

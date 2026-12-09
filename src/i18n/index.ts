@@ -80,7 +80,7 @@ export type TranslationKey =
   | 'armoryWeaponTip'
   | 'valMarkArmoryStale'
   | 'transportCapacityLabel'
-  | 'reaverLordPickLabel' | 'reaverLordChosenLabel' | 'reaverLordSearch'
+  | 'reaverLordPickLabel' | 'reaverLordChosenLabel' | 'reaverLordSearch' | 'iouPickLabel' | 'iouChosenLabel'
   | 'noCustomisationOptions' | 'battleSetup' | 'armyDoctrine' | 'notAvailableInSkirmish' | 'onlyForArmiesWithMarkOf' | 'alliedNoObjectiveSecured' | 'deploymentUpgradeLabel' | 'deploymentUpgradeFull' | 'takenLabel'
   | 'legaciesNotAvailableWithArchetype' | 'secondLegacyNone' | 'secondLegacyUnlockedByTrait'
   | 'chooseUpToTraitsPrefix' | 'chooseUpToTraitsSuffix' | 'csmTraitsKeywordNote' | 'traitSlotPrefix' | 'traitSlotSuffix'
@@ -864,6 +864,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     reaverLordPickLabel: 'Reaver Lord — choose one item from any Space Marine or Chaos Space Marine Armory',
     reaverLordChosenLabel: 'Reaver Lord — item taken',
     reaverLordSearch: 'Search the armouries…',
+    iouPickLabel: 'I.O.U — choose one weapon or equipment item from the (Legacy) Armory of any other army',
+    iouChosenLabel: 'I.O.U — item taken',
     skirmishDropsAllyConfirm: 'Skirmish allows no allies, so switching to it REMOVES your Allied Detachment and every unit in it. Going back to another engagement will not bring them back. Continue?',
     transportCapacityLabel: 'Transport',
     armoryLostOnDowngradeConfirm: 'Only the upgraded model has access to the Armory, so removing the upgrade also REMOVES the {count} item(s) bought for it: {items}. Continue?',
@@ -2114,6 +2116,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     reaverLordPickLabel: 'Reaver Lord — einen Gegenstand aus einer beliebigen Space-Marine- oder Chaos-Space-Marine-Armory wählen',
     reaverLordChosenLabel: 'Reaver Lord — gewählter Gegenstand',
     reaverLordSearch: 'Armories durchsuchen…',
+    iouPickLabel: 'I.O.U — eine Waffe oder einen Ausrüstungsgegenstand aus der (Legacy-)Armory einer beliebigen anderen Armee wählen',
+    iouChosenLabel: 'I.O.U — gewählter Gegenstand',
     skirmishDropsAllyConfirm: 'Skirmish erlaubt keine Verbündeten. Der Wechsel dorthin ENTFERNT dein verbündetes Detachment und alle seine Einheiten. Ein Wechsel zurück bringt sie nicht wieder. Fortfahren?',
     transportCapacityLabel: 'Transport',
     armoryLostOnDowngradeConfirm: 'Nur das verbesserte Modell hat Zugriff auf die Armory. Wird die Verbesserung entfernt, verschwinden auch die {count} dafür gekauften Gegenstände: {items}. Fortfahren?',
@@ -3362,6 +3366,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     reaverLordPickLabel: 'Reaver Lord — elige un objeto de cualquier armería de Space Marines o Chaos Space Marines',
     reaverLordChosenLabel: 'Reaver Lord — objeto tomado',
     reaverLordSearch: 'Buscar en las armerías…',
+    iouPickLabel: 'I.O.U — elige un arma o un objeto de equipo de la armería (de Legado) de cualquier otro ejército',
+    iouChosenLabel: 'I.O.U — objeto tomado',
     skirmishDropsAllyConfirm: 'Skirmish no permite aliados, así que cambiar a él ELIMINA tu Destacamento Aliado y todas sus unidades. Volver a otro tipo de batalla no los recupera. ¿Continuar?',
     transportCapacityLabel: 'Transporte',
     armoryLostOnDowngradeConfirm: 'Solo el modelo mejorado tiene acceso a la armería, así que quitar la mejora ELIMINA también los {count} objeto(s) comprados para él: {items}. ¿Continuar?',
