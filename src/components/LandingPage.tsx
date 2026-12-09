@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v195_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v195a_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -93,6 +93,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Bugs", rows: [
         ["Battle-Pilgrym swap (TeCrisis)", "The Horus Heresy Skitarii Battle-Pilgrym Corpus option to swap the Voltlock arquebus added eight of each weapon and kept the arquebus; it now takes one away and adds one Power sword and one Voltlock handgun."],
         ["Escalation", "The Fellblade, Spartan and their Chaos versions: the Laser destroyer reads Armorbane(1), as the sheet and Core Rules say, not Lance(1)."],
+        ["Blood Ravens I.O.U", "The I.O.U picker showed the Reaver Lord's heading. It now shows the sheet's text, and no longer applies \"only for xy\" requirements to the item it fetches."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
@@ -135,6 +136,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Fehler", rows: [
         ["Battle-Pilgrym-Tausch (TeCrisis)", "Die Option der Horus-Heresy-Skitarii Battle-Pilgrym Corpus, die Voltlock arquebus zu tauschen, fügte acht von jeder Waffe hinzu und behielt die arquebus; jetzt nimmt sie eine weg und fügt ein Power sword und eine Voltlock handgun hinzu."],
         ["Escalation", "Fellblade, Spartan und ihre Chaos-Versionen: Der Laser destroyer lautet Armorbane(1), wie im Datenblatt und in den Core Rules, nicht Lance(1)."],
+        ["Blood Ravens I.O.U", "Die I.O.U-Auswahl zeigte die Überschrift des Reaver Lord. Sie zeigt jetzt den Text der Tabelle und wendet \"only for xy\"-Voraussetzungen auf den geholten Gegenstand nicht mehr an."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
@@ -177,6 +179,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Errores", rows: [
         ["Cambio del Battle-Pilgrym (TeCrisis)", "La opción del Battle-Pilgrym Corpus de los Skitarii de Horus Heresy para cambiar la Voltlock arquebus añadía ocho de cada arma y se quedaba con la arquebus; ahora quita una y añade una Power sword y una Voltlock handgun."],
         ["Escalation", "Fellblade, Spartan y sus versiones Chaos: el Laser destroyer pone Armorbane(1), como dicen la hoja y las Core Rules, no Lance(1)."],
+        ["Blood Ravens I.O.U", "El selector del I.O.U mostraba el título del Reaver Lord. Ahora muestra el texto de la hoja y ya no aplica los requisitos \"only for xy\" al objeto que coge."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
@@ -219,6 +222,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Ошибки", rows: [
         ["Обмен у Battle-Pilgrym (TeCrisis)", "Опция Skitarii Battle-Pilgrym Corpus из Horus Heresy заменить Voltlock arquebus добавляла по восемь единиц каждого оружия и оставляла arquebus; теперь она убирает одну и добавляет один Power sword и один Voltlock handgun."],
         ["Escalation", "Fellblade, Spartan и их версии Chaos: Laser destroyer теперь Armorbane(1), как в листе и Core Rules, а не Lance(1)."],
+        ["Blood Ravens I.O.U", "Выбор I.O.U показывал заголовок Reaver Lord. Теперь показан текст из таблицы, а требования \"only for xy\" к выбранному предмету больше не применяются."],
       ] },
     ],
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
@@ -261,6 +265,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "不具合", rows: [
         ["Battle-Pilgrymの交換 (TeCrisis)", "Horus HeresyのSkitarii Battle-Pilgrym CorpusでVoltlock arquebusを交換するオプションは、各武器を8つずつ追加してarquebusを残していました。今はarquebusを1つ外し、Power swordとVoltlock handgunを1つずつ追加します。"],
         ["Escalation", "Fellblade、Spartanとそのカオス版:Laser destroyerはLance(1)ではなく、シートとCore Rulesどおり Armorbane(1) です。"],
+        ["Blood Ravens I.O.U", "I.O.U の選択画面に Reaver Lord の見出しが出ていました。シートの文言を表示し、取得したアイテムに「only for xy」の条件を適用しないようにしました。"],
       ] },
     ],
     contrib: "👁️ 間違いを見つけましたか？アプリ内の不具合報告フォームをご利用ください — 部隊、交戦規模、アーキタイプ、画像を添えられます。",
