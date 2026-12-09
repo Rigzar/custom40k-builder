@@ -841,6 +841,9 @@ export const useArmyStore = create<ArmyStore>()(
             if ((newModelSizes[m.name] ?? 0) > cap) newModelSizes[m.name] = Math.max(0, cap);
           }
           const newTotal = Object.values(newModelSizes).reduce((acc, n) => acc + n, 0);
+          if (!!unit?.max_unit_size && newTotal > unit.max_unit_size) {
+            return e
+          }
           return { ...e, modelSizes: newModelSizes, size: newTotal };
         }),
       })),
