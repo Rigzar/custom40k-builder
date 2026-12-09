@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v194i_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v194j_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -61,6 +61,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Unit Catalogue filter", "The Units step has a filter bar above the catalogue: search by name, keyword or ability text and, under the arrow, pick a keyword, an ability (\"Daemon\"), a weapon ability (AT, Auto Hit...) or a Mark (\"Can take a Mark\", \"Mark of Khorne\") (Unwise)."],
         ["Skirmish: hide illegal units", "Battle Setup has a new switch in Skirmish that hides the units the datasheet already bars (2+ save, 4+ ward, Toughness above 8, combined armour above 34), with a count of how many are hidden (TeCrisis)."],
         ["Armory weapons are tagged", "A weapon bought from the Armory carries a small Armory tag on the unit card, the print view and the battle view. Hover for the rule: a model fires all its datasheet weapons or one Armory weapon, and only one Armory weapon gives extra attacks (Sophtym)."],
         ["Sheets updated", "Custodes 1.9, Orks 1.9 and Space Marines 1.18 are applied."],
@@ -113,6 +114,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "Allgemein", rows: [
+        ["Einheitenkatalog-Filter", "Der Einheiten-Schritt hat über dem Katalog eine Filterleiste: Suche nach Name, Schlüsselwort oder Fähigkeitstext und, unter dem Pfeil, die Auswahl eines Schlüsselworts, einer Fähigkeit (\"Daemon\"), einer Waffenfähigkeit (AT, Auto Hit...) oder eines Mals (\"Kann ein Mal erhalten\", \"Mal von Khorne\") (Unwise)."],
         ["Skirmish: nicht erlaubte Einheiten ausblenden", "Battle Setup hat im Skirmish einen neuen Schalter, der Einheiten ausblendet, die das Datenblatt schon ausschließt (2+ Rettungswurf, 4+ Ward, Widerstand über 8, kombinierte Panzerung über 34), mit der Anzahl der ausgeblendeten (TeCrisis)."],
         ["Armory-Waffen sind markiert", "Eine Waffe aus der Armory trägt auf Einheitenkarte, Druckansicht und Kampfansicht ein kleines Armory-Kennzeichen. Hover zeigt die Regel: Ein Modell schießt mit allen Waffen seines Datenblatts oder mit einer Armory-Waffe, und nur eine Armory-Waffe gibt Extra Attacks (Sophtym)."],
         ["Datenblätter aktualisiert", "Custodes 1.9, Orks 1.9 und Space Marines 1.18 sind eingearbeitet."],
@@ -165,6 +167,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Filtro del catálogo de unidades", "El paso de Unidades tiene una barra de filtros sobre el catálogo: busca por nombre, keyword o texto de habilidad y, bajo la flecha, elige una keyword, una habilidad (\"Daemon\"), una habilidad de arma (AT, Auto Hit...) o una Marca (\"Puede tomar una Marca\", \"Marca de Khorne\") (Unwise)."],
         ["Skirmish: ocultar unidades no legales", "Battle Setup tiene un interruptor nuevo en Skirmish que oculta las unidades que la hoja ya prohíbe (salvación 2+, ward 4+, Resistencia mayor que 8, armadura combinada mayor que 34), con el número de ocultas (TeCrisis)."],
         ["Las armas de armería están marcadas", "Un arma comprada en la armería lleva una etiqueta Armería en la ficha, la impresión y la vista de batalla. Pasa el ratón para ver la regla: un modelo dispara con todas las armas de su hoja o con una arma de armería, y solo una arma de armería da ataques extra (Sophtym)."],
         ["Hojas actualizadas", "Custodes 1.9, Orks 1.9 y Space Marines 1.18 aplicadas."],
@@ -217,6 +220,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "Общее", rows: [
+        ["Фильтр каталога отрядов", "На шаге «Отряды» над каталогом есть панель фильтров: поиск по названию, ключевому слову или тексту способности, а под стрелкой — выбор ключевого слова, способности (\"Daemon\"), способности оружия (AT, Auto Hit...) или Метки (\"Может взять Метку\", \"Метка Khorne\") (Unwise)."],
         ["Skirmish: скрыть недопустимые отряды", "В Battle Setup для Skirmish появился переключатель, скрывающий отряды, которые уже запрещены по листу данных (сейв 2+, ward 4+, Стойкость выше 8, суммарная броня выше 34), с числом скрытых (TeCrisis)."],
         ["Оружие из арсенала помечено", "Оружие, купленное в арсенале, получает метку «Арсенал» в карточке отряда, в печатной версии и в боевом виде. Наведите курсор, чтобы увидеть правило: модель стреляет всем оружием из своей карточки или одним оружием из арсенала, и только одно оружие из арсенала даёт дополнительные атаки (Sophtym)."],
         ["Листы обновлены", "Применены Custodes 1.9, Orks 1.9 и Space Marines 1.18."],
@@ -269,6 +273,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "全般", rows: [
+        ["ユニットカタログのフィルター", "ユニットの手順で、カタログの上にフィルターバーが追加されました。名前、キーワード、能力テキストで検索でき、矢印の下でキーワード、能力（\"Daemon\"）、武器能力（AT、Auto Hitなど）、マーク（\"マークを持てる\"、\"Khorneのマーク\"）を選べます (Unwise)。"],
         ["Skirmish: 使えないユニットを隠す", "Battle Setup のSkirmishに、データシートで既に禁止されているユニット(2+セーブ、4+ウォード、耐久8超、合計装甲34超)を隠すスイッチが加わり、隠した数も表示されます (TeCrisis)。"],
         ["武器庫の武器にタグ", "武器庫で購入した武器には、ユニットカード、印刷ビュー、バトルビューで小さな「武器庫」タグが付きます。ホバーでルールを表示：モデルはデータシートの全ての武器、または武器庫の武器1つで射撃し、追加攻撃を与えられる武器庫の武器は1つだけです (Sophtym)。"],
         ["シート更新", "Custodes 1.9、Orks 1.9、Space Marines 1.18 を反映しました。"],
