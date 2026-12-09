@@ -98,6 +98,16 @@
     ],
     "option_groups": [
         {
+            "header": "For every Dracon (HQ) selection, the army may include one Kabalite Trueborn unit.",
+            "constraint": {
+                "type":"one"
+            },
+            "choices": [],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
             "header": "For each 5 models, two Trueborn may swap their Splinter rifle",
             "constraint": {
                 "type": "per_n",

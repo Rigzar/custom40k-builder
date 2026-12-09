@@ -122,14 +122,25 @@
             "abilities": "Poison(3+)"
         }
     ],
-    "option_groups": [],
+    "option_groups": [
+        {
+            "header": "The unit consists of 3 to 11 models in any combination.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        
+        }
+    ],
     "abilities": [
-        "Berserk(5+) (Clawed Fiend only), Deep Strike (Khymerae only), Power through Pain, Swarm (Razorwing Flock only), Terrifying(-1) (Khymerae only), Ward(5+) (Khymerae only)",
-        "Swords for hire: Add the <Kabal>, <Coven> or <Cult> KEYWORD to the unit."
+        "Berserk(5+) (Clawed Fiend only), Deep Strike (Khymerae only), Power through Pain, Swarm (Razorwing Flock only), Terrifying(-1) (Khymerae only), Ward(5+) (Khymerae only)"
     ],
     "unit_type": "Bike (Khymaerae only), Jump pack Infantry (Beastmaster and Razorwing Flock only), Monstrous Infantry (Clawed Fiend only)",
     "keywords": [
-        "-"
+        "Cult"
     ],
     "is_vehicle": false,
     "is_character": false,
@@ -144,6 +155,8 @@
     "advisor": false,
     "slot": "Fast Attack",
     "default_size": 1,
+    "min_unit_size": 3,
+    "max_unit_size": 11,
     "min_cost": 26,
     "variant_models": []
 }
