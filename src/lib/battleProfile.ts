@@ -12,7 +12,7 @@
 import type { FactionData, Model, Unit, Weapon } from '../types/data';
 import type { RosterEntry } from '../types/army';
 import { traitsFor } from '../utils/weaponName';
-import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
+import { championHasArmoryAccess, hasDirectArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 
 /** The subset of `resolveUnitProfile`'s result this module needs. */
 export interface BattleProfileInput {
@@ -169,16 +169,18 @@ export function battleWeapons(rp: BattleProfileInput): BattleWeaponGroup[] {
 }
 
 /**
- * An attendant of a lone character: the Company Hero's Animal Companion, the Engineseer's Servitors, an
- * Iron-master's E-COGs, a Grimnyr's CORVs. The datasheet gives the Armory to the character ("The Company
- * Hero has access to weapons and gear from the Armory"), so Plate armor or Swordsman honours change the
- * character's row alone, never the animal's (GH#219: the companion read WS 2+ / SV 4+ as well).
- * Shape: a character whose first model is fixed at 1 and every other model is optional (min 0).
+ * An attendant of a lone model: the Company Hero's Animal Companion, the Engineseer's Servitors, an
+ * Iron-master's E-COGs, a Grimnyr's CORVs. The datasheet gives the Armory to the leader, so 
+ * Plate armor or Swordsman honours change the character's row alone, never the animal's 
+ * (GH#219: the companion read WS 2+ / SV 4+ as well).
+ * The lone model does not have to be a character (i.e. Enginseers)
+ * Shape: a unit whose first model is fixed at 1 and every other model is optional (min 0).
  */
 export function isAttendantModel(u: Unit, m: Model): boolean {
   const ms = u.models;
-  if (!u.is_character || ms.length < 2 || !(ms[0].min === 1 && ms[0].max === 1)) return false;
-  if (!ms.slice(1).every(x => x.min === 0)) return false;
+  if (u.default_size !== 1) return false;
+  if (ms.length < 2 || !(ms[0].min === 1 && ms[0].max === 1)) return false;
+  if (!ms.slice(1).every(x => x.min === 0 && !hasDirectArmoryAccess(x))) return false;
   return m !== ms[0];
 }
 
