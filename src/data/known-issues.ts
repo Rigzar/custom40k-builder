@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-sm-legion-supplement-units-no-traits-01",
+    status: "fixed",
+    title: "SPACE MARINES — Legion archetype: Horus Heresy Legiones Astartes units received none of the army's Traits (R'shar, Dominic)",
+    description: "Reported by R'shar (Discord 2026-12-08): neither Stalwart nor The Flesh is Weak showed on the Legiones Astartes units. DemonGyro read it as intended (the army \"has access to everything from the supplement\" and \"all main-faction units receive the selected traits\"), and Dominic ruled on 2026-12-09 that Legion Astartes should get Traits and that the wording is what misleads. applyArmyTraits (store/army.ts) and traitsApply (resolver.ts) only let through the army's own units, allies and, for Chaos Space Marines, supplement units holding the Chaos Space Marine keyword. A supplement unit of a Space Marines army is now let through by isSmLegionSupplementEntry() in keywords.ts: it receives and pays for the selected Traits and their effects reach the profile. A Trait's own condition still applies (The Flesh is Weak skips a unit that already has a ward save). Checked on a Space Marines army with the Legion SM archetype: Tactical Squad Stalwart +5 and The Flesh is Weak +2; Legion Tactical Squad Stalwart +5 only, because its sheet already gives it a ward save. Still open for Dominic: the Trait picker line \"All main-faction units receive the selected traits\" does not mention the supplement's units.",
+  },
+  {
     id: "ki-daemon-weapon-trait-multiprofile-weapon-01",
     status: "fixed",
     title: "CHAOS SPACE MARINES — Greater Daemon weapon, Sinful did not add Precision(4+) to the Power lance (Unwise)",
