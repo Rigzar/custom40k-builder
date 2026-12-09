@@ -315,7 +315,13 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
     // codex's own "Point costs are paid per unit/model" is about price, never quantity) — never
     // scale the cap by item.size the way an ordinary has_armory_access squad's gear would.
     if (isBiomorph(arm.desc)) return 1;
-    const accessorCount = isVehicle ? item.size : (!unitHasArmoryAccess(unit) && unit.armory_model_types?.length) ? armoryTypeHolders(unit, item.modelSizes) : (unitHasArmoryAccess(unit) || (unit.option_groups ?? []).some(g => isSupportSystemGroup(g))) ? armoryAccessorCount(unit, item.size) : championArmoryBuyers(unit, item.modelSizes);
+    const accessorCount = isVehicle ? 
+        item.size : 
+        (!unitHasArmoryAccess(unit) && unit.armory_model_types?.length) ? 
+            armoryTypeHolders(unit, item.modelSizes) : 
+            (unitHasArmoryAccess(unit) || (unit.option_groups ?? []).some(g => isSupportSystemGroup(g))) ? 
+                armoryAccessorCount(unit, item.size) : 
+                championArmoryBuyers(unit, item.modelSizes);
     const cap = (isOrkKustomJob(arm.name) && effectiveTraitPool?.includes('Waaagh! Coast Kustoms'))
       ? accessorCount + 1
       // "Must be purchased separately for each weapon" (Master-crafted weapon, Forgewrought
