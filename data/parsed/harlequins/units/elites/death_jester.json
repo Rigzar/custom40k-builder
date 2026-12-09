@@ -116,11 +116,13 @@
         }
     ],
     "abilities": [
-        "Anti-grav, Command squad, Deflect, Parry, Squadron, Terrifying(-1), <Harlequins>, Ward(4+)",
+        "Anti-grav, Command squad, Deflect, Parry, Squadron, Terrifying(-1), Ward(4+)",
         "Bio-explosion: If a model is killed by the Shrieker cannon, it explodes! The remaining unit suffers 4 automatic hits with Strength: 6, AP: -1, Damage: 1; Seeking."
     ],
     "unit_type": "Character model, Infantry",
-    "keywords": [],
+    "keywords": [
+        "Harlequin"
+    ],
     "is_vehicle": false,
     "is_character": true,
     "is_monster": false,

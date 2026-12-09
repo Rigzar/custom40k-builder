@@ -35,12 +35,14 @@
     ],
     "option_groups": [],
     "abilities": [
-        "Anti-Grav, Fast, Open, <Harlequins>, Ward(4+)",
+        "Anti-Grav, Fast, Open, Ward(4+)",
         "Mirage launcher: Instead of shooting a weapon, the unit may gain the benefit of light cover.",
         "Transport: This model has a transport capacity of 6 infantry models."
     ],
     "unit_type": "Vehicle",
-    "keywords": [],
+    "keywords": [
+        "Harlequin"
+    ],
     "is_vehicle": true,
     "is_character": false,
     "is_monster": false,

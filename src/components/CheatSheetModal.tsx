@@ -1464,7 +1464,7 @@ const META_ORDERS: Record<Language, OrderEntry[]> = {
   en: [
     {
       name: 'Acute Senses',
-      prerequisite: 'The unit has the Acute Senses ability, has not yet activated this turn, and an enemy unit is deployed from reserves within 12" of it.',
+      prerequisite: 'The unit has the Acute Senses ability and an enemy unit is deployed from reserves within 12" of it.',
       effect: [
         'It may immediately fire at the enemy unit as if it had received a Stand & Shoot order.',
         'The attack resolves after the enemy unit has been deployed and before it takes another action.',
@@ -1507,7 +1507,7 @@ const META_ORDERS: Record<Language, OrderEntry[]> = {
   de: [
     {
       name: 'Acute Senses',
-      prerequisite: 'Die Einheit hat die Fähigkeit Acute Senses, wurde in dieser Runde noch nicht aktiviert, und eine gegnerische Einheit wird aus der Reserve innerhalb von 12" aufgestellt.',
+      prerequisite: 'Die Einheit hat die Fähigkeit Acute Senses und eine gegnerische Einheit wird aus der Reserve innerhalb von 12" aufgestellt.',
       effect: [
         'Sie darf sofort auf die gegnerische Einheit schießen, als hätte sie den Befehl Stand & Shoot erhalten.',
         'Der Angriff wird nach der Aufstellung der gegnerischen Einheit und vor ihrer nächsten Aktion abgehandelt.',
@@ -1550,7 +1550,7 @@ const META_ORDERS: Record<Language, OrderEntry[]> = {
   es: [
     {
       name: 'Acute Senses',
-      prerequisite: 'La unidad tiene la habilidad Acute Senses, aún no se ha activado este turno y una unidad enemiga se despliega desde la reserva a 12" o menos.',
+      prerequisite: 'La unidad tiene la habilidad Acute Senses y una unidad enemiga se despliega desde la reserva a 12" o menos.',
       effect: [
         'Puede disparar de inmediato a la unidad enemiga como si hubiera recibido la orden Stand & Shoot.',
         'El ataque se resuelve después de desplegar a la unidad enemiga y antes de que realice otra acción.',
@@ -1593,7 +1593,7 @@ const META_ORDERS: Record<Language, OrderEntry[]> = {
   ru: [
     {
       name: 'Acute Senses',
-      prerequisite: 'У отряда есть способность Acute Senses, он ещё не активировался в этом ходу, и вражеский отряд выходит из резерва в пределах 12".',
+      prerequisite: 'У отряда есть способность Acute Senses, и вражеский отряд выходит из резерва в пределах 12".',
       effect: [
         'Он может немедленно стрелять по вражескому отряду, как если бы получил приказ Stand & Shoot.',
         'Атака разрешается после выхода вражеского отряда и до его следующего действия.',
@@ -1636,7 +1636,7 @@ const META_ORDERS: Record<Language, OrderEntry[]> = {
   ja: [
     {
       name: 'Acute Senses',
-      prerequisite: 'その部隊はAcute Senses能力を持ち、このターンまだ起動しておらず、敵部隊が12インチ以内にリザーブから配置された。',
+      prerequisite: 'その部隊はAcute Senses能力を持ち、敵部隊が12インチ以内にリザーブから配置された。',
       effect: [
         'Stand & Shoot命令を受けたかのように、その敵部隊へ即座に射撃できる。',
         '攻撃は敵部隊の配置後、その部隊が次の行動を行う前に解決される。',

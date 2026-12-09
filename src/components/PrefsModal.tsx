@@ -71,6 +71,17 @@ export function PrefsModal({ prefs, loggedIn, onSave, onClose }: Props) {
             <p className="text-zinc-500 text-[10px] mt-1.5">{t('themeHint')}</p>
           </section>
 
+          {/* Experimental rules — off by default; for everyone, like the theme. */}
+          <section>
+            <div className="text-[11px] uppercase tracking-widest text-amber-600 mb-2">{t('prefsExperimentalTitle')}</div>
+            <label className="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" checked={prefs.experimentalRules}
+                     onChange={e => onSave({ experimentalRules: e.target.checked })}
+                     className="mt-0.5 accent-amber-600" />
+              <span className="text-zinc-300 text-xs leading-snug">{t('prefsExperimentalDesc')}</span>
+            </label>
+          </section>
+
           {/* Autosave interval — only for logged-in users */}
           {loggedIn && (
             <section>

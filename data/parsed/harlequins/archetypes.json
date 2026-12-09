@@ -1,0 +1,46 @@
+{
+  "archetypes": [
+    {
+      "name": "Faolchú’s Blade",
+      "desc": "- Skyweavers and Voidweavers can be taken as Troops.\n- All units with less than 12\" Movement must start the game as passengers inside a transport.\n- Units that have no transport option and less than 12\" Movement cannot be taken at all."
+    },
+    {
+      "name": "The Heroes Path",
+      "desc": "- The army gains an additional HQ slot (3 in total) and must use them to field at least 1 of each: Shadowseer, Death Jester, Solitaire.\n- These characters may not join any units.\n- Each HQ selection gains the \"Infiltrate\", \"Hunter\", \"Stealth\" and \"Use Cover\" abilities.\n- Great Harlequin becomes Elite Choice."
+    },
+    {
+      "name": "Visitors from the webway",
+      "desc": "-  Adeptus Custodes retain all benefits from their \"Shield Host\" rule as allies."
+    }
+  ],
+  "legacies": [],
+  "traits": [
+    {
+      "name": "Dark",
+      "desc": "The unit gains +1 to hit and +1 to wound in melee against units with at least one Battleshock token or if the enemy unit is outnumbered.",
+      "pts_unit": "5",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
+      "enables_second_legacy": false
+    },
+    {
+      "name": "Light",
+      "desc": "The unit automatically regroups during the Rally phase or when it reaches the edge of the board.",
+      "pts_unit": "5",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
+      "enables_second_legacy": false
+    },
+    {
+      "name": "Twilight",
+      "desc": "The unit gains the ability \"Counter-attack\".",
+      "pts_unit": "5",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
+      "enables_second_legacy": false
+    }
+  ]
+}

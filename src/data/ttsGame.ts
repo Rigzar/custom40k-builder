@@ -39,7 +39,7 @@ export const TTS_GAME = {
     { key: 'command', name: 'Command', summary: 'Both players assign orders to all units by placing them face down.', steps: [
       'Orders are cards or tokens placed face-down next to each unit, simultaneously. If players cannot agree who places first, roll a die.',
       'A unit does not need to perform every aspect of an order (Doing Nothing).',
-      'If one player has more orders than the other, the player with fewer receives one Skip token for every two orders of difference (rounded up): a difference of 1-2 gives 1 token, 3-4 gives 2, 5-6 gives 3. Unused Skip tokens expire at the end of the battle round.',
+      'If one player has more orders than the other, the player with fewer receives one Skip token for every two orders of difference (rounded up): a difference of 1-2 gives 1 token, 3-4 gives 2, 5-6 gives 3. You may use a Skip token instead of activating a unit during your turn, but not two turns in a row. Unused Skip tokens are discarded at the end of the battle round.',
     ] },
     { key: 'initiative', name: 'Initiative', summary: 'Determine which player activates the first unit this round.', steps: [
       'Both players roll 2D6; the higher result gains the initiative and activates the first unit in the Action Phase.',
@@ -56,7 +56,7 @@ export const TTS_GAME = {
     levels: [
       { tokens: 1, name: 'Pinned', effects: [
         'The unit suffers a -1 penalty to all hit rolls (ranged and melee).',
-        'Its movement value is halved.',
+        'Its movement statistic is halved (but not other movements, such as advance or charge).',
         'It may only perform a Disorderly Charge with a Charge order.',
         'It may still receive orders during the next Command Phase.',
       ] },
@@ -123,7 +123,7 @@ export const TTS_GAME = {
   terms: [
     { name: 'Disorderly Charge', text: 'Some rules refer to a unit only being able to perform a "Disorderly Charge" (Pinned units, a target of the Blind ability, a unit arriving by Deep Strike). The unit may only select a single target for its Charge order and does not gain any Charge bonus or other benefit for charging.' },
     { name: 'Doing Nothing', text: 'A unit does not need to perform every aspect of an order. For example, a unit with Move & Shoot may skip either moving or shooting.' },
-    { name: 'Skip Marker', text: 'If one player has more Orders than the other, the player with fewer Orders receives Skip tokens: one for every two Orders of difference, rounded up (a difference of 1, 3, 5... gives 1, 2, 3... tokens).' },
+    { name: 'Skip Marker', text: 'If one player has more Orders than the other, the player with fewer Orders receives Skip tokens: one for every two Orders of difference, rounded up (a difference of 1, 3, 5... gives 1, 2, 3... tokens). A Skip token may be used instead of activating a unit during your turn, but not two turns in a row; unused tokens are discarded at the end of the battle round.' },
   ],
   metaNote: 'Defensive Reactions need an order-less unit that has not been activated this round, can never be used while engaged in melee, and remove the unit\'s order afterwards.',
   /** Which weapon type may be used with which order (Core Rules, "Weapon types"). */

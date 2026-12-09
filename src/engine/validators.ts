@@ -30,6 +30,7 @@ import { CSM_LEGACY_ITEM_RESTRICTIONS, csmLegacySlotBonus, legacySlotBonusOnly }
 import { getAssassinAccessAlignment, entryHasKeyword } from './keywords';
 import { FACTION_NAMES } from '../utils/factionLabel';
 import { archetypeAllowedInSkirmish, skirmishPrintedStats, SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX } from './skirmishRules';
+import { typeCanEmbark } from './transportGate';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
 import { SM_LEGACY_DISC_MAP } from './codex_space_marines/legacies';
 import {
@@ -368,13 +369,37 @@ function countInfantrySelections(state: ArmyState, data: FactionData, countAllie
 }
 
 /**
- * The Dedicated Transport cap of Pitched and Epic: one per Infantry-type selection (Missions), except under the drop-pod archetypes, whose rule is
+ * Selections that can start the game inside a transport. Core Rules 1.50 (December 2026) replaced the
+ * "one Dedicated Transport per Infantry-type selection" cap with "You may include any number of Dedicated Transport units in your army,
+ * provided that each Dedicated Transport starts the game with at least one eligible unit embarked within it" - a unit sits in one
+ * transport, so the number of units that CAN embark is the most the army can carry. Eligible = the physical test of transportGate
+ * (Infantry, not Jump Pack, not Monstrous), on the selection's effective type, so a Character Model, Infantry now counts; the old strict
+ * "exactly Infantry" test stays for the Commissar exemption (countInfantrySelections), which is a different rule.
+ */
+function isEmbarkableSelection(item: RosterEntry, data: FactionData, state: ArmyState): boolean {
+  const u = resolveUnit(item, data);
+  if (!u || u.is_vehicle) return false;
+  const rp = resolveUnitProfile(item, u, state, data);
+  return typeCanEmbark([rp.optionSetUnitType ?? u.unit_type, ...rp.optionAddedUnitTypes].join(', '));
+}
+
+export function countEmbarkableSelections(state: ArmyState, data: FactionData, countAllied: boolean): number {
+  return state.army.filter(i => {
+    const isAllied = !!(i.factionSource && isAlliedEntry(i, state.alliedFaction));
+    if (isAllied !== countAllied) return false;
+    return isEmbarkableSelection(i, data, state);
+  }).length;
+}
+
+/**
+ * The Dedicated Transport cap of Pitched and Epic: as many as there are units able to ride in them (Core Rules 1.50; see
+ * isEmbarkableSelection), except under the drop-pod archetypes, whose rule is
  * "All units must start the game as passengers inside a Drop Pod": every unit of the army needs its pod, so every selection counts - a Captain
  * Dreadnought or a Character has no Infantry type and used to be left without one. The transports themselves, Fortifications and Flyers do not
  * ride a pod. See ArchetypeRule.everyUnitEmbarks.
  */
 export function dedicatedTransportCap(state: ArmyState, data: FactionData, rule: Rule | undefined, countAllied: boolean): number {
-  if (!rule?.everyUnitEmbarks || countAllied) return countInfantrySelections(state, data, countAllied);
+  if (!rule?.everyUnitEmbarks || countAllied) return countEmbarkableSelections(state, data, countAllied);
   const NOT_PASSENGERS = new Set(['Dedicated Transport', 'Fortification', 'Fortifications', 'Flyer', 'Flyers']);
   return state.army.filter(i => !(i.factionSource && isAlliedEntry(i, state.alliedFaction)) && !NOT_PASSENGERS.has(i.slot)).length;
 }
@@ -3673,7 +3698,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
     // Dedicated Transport's Pitched/Epic cap is dynamic ("1 per Infantry-type selection"), not
     // the flat eng.aop value (Skirmish's flat "0-1" is correct as-is and untouched).
     const rawEffMax = (slot === 'Dedicated Transport' && (state.engagement === 'pitched' || state.engagement === 'epic'))
-      ? dedicatedTransportCap(state, data, rule, false) + (isIntegratedSuppl ? countInfantrySelections(state, data, true) : 0)   // an integrated supplement's Infantry earn transports too (Legion of the Damned Rhino)
+      ? dedicatedTransportCap(state, data, rule, false) + (isIntegratedSuppl ? countEmbarkableSelections(state, data, true) : 0)   // an integrated supplement's Infantry earn transports too (Legion of the Damned Rhino)
       : (slot === 'HQ' && rule?.hqOverride)
         ? engMax
         : (eng.multiAop ? engMax * aopState.unlocked : engMax);
@@ -3762,7 +3787,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
           items.push({ type: 'error', text: T('valAlliedNeedAtLeast', { min, slot, used }) });
         }
         if (slot === 'Dedicated Transport') {
-          const alliedMax = countInfantrySelections(state, data, true);
+          const alliedMax = countEmbarkableSelections(state, data, true);
           if (used > alliedMax) {
             items.push({ type: 'error', text: T('valAlliedTransportOverMax', { used, max: alliedMax }) });
           }

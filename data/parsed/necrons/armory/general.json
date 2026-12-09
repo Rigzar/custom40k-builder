@@ -33,7 +33,7 @@
       "s": "U",
       "ap": "-1",
       "d": "1",
-      "abilities": "-",
+      "abilities": "Gauss",
       "p_unit": 3,
       "p_char": 4
     },
@@ -81,7 +81,7 @@
       "s": "+2",
       "ap": "-3",
       "d": "2",
-      "abilities": "AT(1), Quick(+1), Extra Attack(1)",
+      "abilities": "AT(1), Extra Attack(1), Quick(+1)",
       "p_unit": null,
       "p_char": 17
     },
@@ -124,7 +124,7 @@
     {
       "name": "Searing beam",
       "term_compat": false,
-      "range": "2D6\"",
+      "range": "7\"",
       "type": "Assault 1",
       "s": "6",
       "ap": "-5",
@@ -266,7 +266,7 @@
     {
       "name": "Chronometron",
       "term_compat": false,
-      "desc": "The model may re-roll any one die per activation. Unique.",
+      "desc": "The model may re-roll any one die per Battle round. Unique.",
       "p_unit": 5,
       "p_char": 5
     },
@@ -378,14 +378,14 @@
     {
       "name": "Phase adjuster",
       "term_compat": false,
-      "desc": "The model gains a 5+ ward save.",
+      "desc": "The model gains Ward(5+)",
       "p_unit": 8,
       "p_char": 20
     },
     {
       "name": "Phase shifter",
       "term_compat": false,
-      "desc": "The model gains a 4+ ward save.",
+      "desc": "The model gains a Ward(4+)",
       "p_unit": null,
       "p_char": 35
     },

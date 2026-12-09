@@ -145,7 +145,7 @@ export function FactionStep({
                   <div className="flex items-center gap-2 min-w-0">
                     <FactionSymbol factionKey={save.factionKey} size={28} />
                     <div className="min-w-0">
-                      <div className="text-sm font-semibold text-zinc-100 truncate">{save.name}</div>
+                      <div className="text-sm font-semibold text-zinc-100 truncate">{save.name}{save.state?.experimental && <span className="ml-2 align-middle text-[9px] px-1.5 py-0.5 border border-amber-700 text-amber-400 bg-zinc-900/60 uppercase tracking-wide">{t('experimentalBadge')}</span>}</div>
                       <div className="text-[10px] text-amber-700 uppercase tracking-wide mt-0.5">{save.factionLabel}</div>
                     </div>
                   </div>

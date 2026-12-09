@@ -282,6 +282,8 @@ export interface ArmyStore extends ArmyState {
   /** Battle Setup, Skirmish only: leave out of the catalogue the units that are out before anything is bought (see skirmishBarredAtStart). A view setting, not part of the saved list. */
   hideSkirmishInvalid: boolean;
   setHideSkirmishInvalid: (v: boolean) => void;
+  /** Marks the army as using the codexes' experimental rules (see data/experimentalRules.ts). */
+  setExperimental: (v: boolean) => void;
   setHqMark: (m: Mark) => void;
   setArchetype: (a: string) => void;
   setLegacy: (l: string) => void;
@@ -402,6 +404,7 @@ const defaultState: ArmyState = {
   alliedArchetype: '',
   alliedLegacy: '',
   alliedTraitPool: [],
+  experimental: false,
 };
 
 type S = ArmyStore;
@@ -505,6 +508,7 @@ export const useArmyStore = create<ArmyStore>()(
       }),
       setPointLimit: (n: number) => set({ pointLimit: n }),
       setHideSkirmishInvalid: (v: boolean) => set({ hideSkirmishInvalid: v }),
+      setExperimental: (v: boolean) => set({ experimental: v }),
       setHqMark: (m: Mark) => set({ hqMark: m }),
 
       setArchetype: (a: string) => set((s: S) => {
@@ -1187,6 +1191,7 @@ export const useArmyStore = create<ArmyStore>()(
         // on every page reload even though alliedFaction itself survived.
         alliedFaction: s.alliedFaction, alliedArchetype: s.alliedArchetype,
         alliedLegacy: s.alliedLegacy, alliedTraitPool: s.alliedTraitPool, alliedHqMark: s.alliedHqMark,
+        experimental: s.experimental,
       }),
     }
   )
@@ -1240,7 +1245,7 @@ export function getSerializableState(s: {
   legacy: string; legacy2: string; legacy3?: string; traitPool: string[]; traitSubChoices?: Record<string, string>; campaignTraitBonus?: number;
   campaignId?: number | null; campaignFaction?: string | null; army: RosterEntry[];
   alliedFaction?: string | null; alliedArchetype?: string;
-  alliedLegacy?: string; alliedTraitPool?: string[]; alliedHqMark?: Mark;
+  alliedLegacy?: string; alliedTraitPool?: string[]; alliedHqMark?: Mark; experimental?: boolean;
 }): ArmyState {
   return {
     armyName: s.armyName, faction: s.faction, engagement: s.engagement,
@@ -1251,5 +1256,6 @@ export function getSerializableState(s: {
     alliedFaction: s.alliedFaction ?? undefined, alliedArchetype: s.alliedArchetype ?? '',
     alliedLegacy: s.alliedLegacy ?? '', alliedTraitPool: s.alliedTraitPool ?? [],
     alliedHqMark: s.alliedHqMark ?? ('' as Mark),
+    ...(s.experimental ? { experimental: true } : {}),
   };
 }

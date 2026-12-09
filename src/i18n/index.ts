@@ -478,6 +478,7 @@ export type TranslationKey =
   | 'themeToDark'
   | 'themeToLight'
   | 'themeHint'
+  | 'prefsExperimentalTitle' | 'prefsExperimentalDesc' | 'experimentalBadge' | 'experimentalArmyToggle' | 'experimentalArmyNote' | 'experimentalRulesHeading'
   | 'evErrCreateNotAllowed'
   | 'gfNavBrowse'
   | 'gfNavCreate'
@@ -1702,6 +1703,12 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     themeToDark: 'Switch to dark',
     themeToLight: 'Switch to light',
     themeHint: 'Remembered on this device.',
+    prefsExperimentalTitle: 'Experimental rules',
+    prefsExperimentalDesc: 'Turn on the rules the codexes mark as experimental: they are still being playtested and are optional. An army built with them on is labelled Experimental.',
+    experimentalBadge: 'Experimental',
+    experimentalArmyToggle: 'Use the experimental rules of this codex',
+    experimentalArmyNote: 'This army uses experimental rules, still being playtested.',
+    experimentalRulesHeading: 'Experimental rules',
     evErrCreateNotAllowed: 'Only the organisers can create an event for now.',
     gfNavBrowse: 'Browse',
     gfNavCreate: 'Create post',
@@ -2944,6 +2951,12 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     themeToDark: 'Auf dunkel umschalten',
     themeToLight: 'Auf hell umschalten',
     themeHint: 'Wird auf diesem Gerät gespeichert.',
+    prefsExperimentalTitle: 'Experimentelle Regeln',
+    prefsExperimentalDesc: 'Aktiviert die Regeln, die die Codizes als experimentell kennzeichnen: Sie werden noch getestet und sind optional. Eine damit erstellte Armee wird als Experimentell gekennzeichnet.',
+    experimentalBadge: 'Experimentell',
+    experimentalArmyToggle: 'Die experimentellen Regeln dieses Codex verwenden',
+    experimentalArmyNote: 'Diese Armee verwendet experimentelle Regeln, die noch getestet werden.',
+    experimentalRulesHeading: 'Experimentelle Regeln',
     evErrCreateNotAllowed: 'Vorerst können nur die Organisatoren ein Event erstellen.',
     gfNavBrowse: 'Durchsuchen',
     gfNavCreate: 'Beitrag erstellen',
@@ -4186,6 +4199,12 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     themeToDark: 'Cambiar a oscuro',
     themeToLight: 'Cambiar a claro',
     themeHint: 'Se recuerda en este dispositivo.',
+    prefsExperimentalTitle: 'Reglas experimentales',
+    prefsExperimentalDesc: 'Activa las reglas que los códices marcan como experimentales: aún están en pruebas y son opcionales. Un ejército creado con ellas activadas se etiqueta como Experimental.',
+    experimentalBadge: 'Experimental',
+    experimentalArmyToggle: 'Usar las reglas experimentales de este códice',
+    experimentalArmyNote: 'Este ejército usa reglas experimentales, aún en pruebas.',
+    experimentalRulesHeading: 'Reglas experimentales',
     evErrCreateNotAllowed: 'Por ahora solo los organizadores pueden crear un evento.',
     gfNavBrowse: 'Explorar',
     gfNavCreate: 'Crear anuncio',

@@ -7,6 +7,8 @@ export interface Prefs {
   autosaveInterval: AutosaveInterval;
   defaultEngagement: EngagementType | '';
   defaultPoints: number | '';
+  /** Turn on the rules the codexes mark as experimental (data/experimentalRules.ts). Off by default. */
+  experimentalRules: boolean;
 }
 
 const STORAGE_KEY = 'custom40k-prefs';
@@ -15,6 +17,7 @@ const DEFAULTS: Prefs = {
   autosaveInterval: '30s',
   defaultEngagement: '',
   defaultPoints: '',
+  experimentalRules: false,
 };
 
 function load(): Prefs {

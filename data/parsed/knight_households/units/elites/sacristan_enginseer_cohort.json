@@ -14,7 +14,7 @@
                 "LD": "7",
                 "SV": "3+"
             },
-            "name": "Engineseer",
+            "name": "Enginseer",
             "min": 1,
             "max": 1,
             "points": 55
@@ -39,7 +39,7 @@
         }
     ],
     "variant_models": [],
-    "equipped_with": "An Engineseer is equipped with: Omnissiah power axe; Servo arm. Every Servitor is equipped with: -",
+    "equipped_with": "An Enginseer is equipped with: Omnissiah power axe; Servo arm. Every Servitor is equipped with: -",
     "weapons": [
         {
             "name": "Conversion beamer - Short range",
@@ -159,7 +159,7 @@
         "Advisor, Command Squad",
         "Blessing of the Omnissiah: At the end of its move, the model may attempt to repair a vehicle within 6\". On a 4+, one \"Weapon destroyed\" or \"Engine damage\" result is removed from the vehicle, or 1 hull point is restored. Alternatively, a vehicle within 6\" can re-roll a hit roll and a wound or armor penetration roll.",
         "Companions: Servitors do not prevent an Enginseer from joining another unit.",
-        "Servitor: As long as the Engineseer is alive, Servitors get +1 to hit rolls."
+        "Servitor: As long as the Enginseer is alive, Servitors get +1 to hit rolls."
     ],
     "unit_type": "Infantry",
     "keywords": [

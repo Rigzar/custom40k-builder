@@ -90,11 +90,13 @@
         }
     ],
     "abilities": [
-        "Anti-Grav, Fast, Open, Squadron, <Harlequins>, Ward(4+)",
+        "Anti-Grav, Fast, Open, Squadron, Ward(4+)",
         "Mirage launcher: Instead of shooting a weapon, the unit may gain the benefit of light cover."
     ],
     "unit_type": "Vehicle",
-    "keywords": [],
+    "keywords": [
+        "Harlequin"
+    ],
     "is_vehicle": true,
     "is_character": false,
     "is_monster": false,

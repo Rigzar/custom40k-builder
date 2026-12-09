@@ -1305,5 +1305,11 @@
  "modeKnowsAll": "このユニットはこれらのパワーをすべて知っています。選ぶ必要はありません。",
  "bookAll": "すべて",
  "bannerShow": "変更点を表示",
- "bannerHide": "折りたたむ"
+ "bannerHide": "折りたたむ",
+ "prefsExperimentalTitle": "実験的ルール",
+ "prefsExperimentalDesc": "コデックスが実験的と示すルールを有効にします。まだテスト中で任意です。有効な状態で作成した軍には「実験的」と表示されます。",
+ "experimentalBadge": "実験的",
+ "experimentalArmyToggle": "このコデックスの実験的ルールを使用する",
+ "experimentalArmyNote": "この軍はテスト中の実験的ルールを使用しています。",
+ "experimentalRulesHeading": "実験的ルール"
 }

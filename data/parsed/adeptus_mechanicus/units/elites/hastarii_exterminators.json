@@ -1,0 +1,132 @@
+{
+    "name": "Hastarii Exterminators",
+    "models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "4+",
+                "BS": "3+",
+                "S": "4",
+                "T": "4",
+                "W": "2",
+                "I": "3",
+                "A": "2",
+                "LD": "7",
+                "SV": "4+"
+            },
+            "name": "Hastarii Exterminator",
+            "min": 4,
+            "max": 4,
+            "points": 46
+        },
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "4+",
+                "BS": "3+",
+                "S": "4",
+                "T": "4",
+                "W": "2",
+                "I": "3",
+                "A": "2",
+                "LD": "7",
+                "SV": "4+"
+            },
+            "name": "Hastarii Alpha",
+            "min": 1,
+            "max": 1,
+            "points": 51,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "Every model is equipped with: Arc blaster; Enhanced Bionics; Eradication caster.",
+    "weapons": [
+        {
+            "name": "Arc blaster",
+            "range": "18\"",
+            "type": "Assault 1",
+            "s": "6",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Haywire"
+        },
+        {
+            "name": "Eradication caster - Dissipated",
+            "range": "30\"",
+            "type": "Assault 2",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Poison(3+)"
+        },
+        {
+            "name": "Eradication caster - Focused",
+            "range": "15\"",
+            "type": "Assault 2",
+            "s": "5",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Poison(3+)"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "One Exterminator may be equipped with",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Enhanced data-tether",
+                    "points": 10
+                },
+                {
+                    "name": "Omnispex",
+                    "points": 10
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "The unit may select one Doctrina Imperative.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
+    "abilities": [
+        "Canticles of the Omnissiah"
+    ],
+    "unit_type": "Infantry",
+    "keywords": [],
+    "is_vehicle": false,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": true,
+    "has_veteran_abilities": true,
+    "veteran_required": false,
+    "veteran_max": 1,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Elites",
+    "default_size": 5,
+    "min_cost": 235
+}

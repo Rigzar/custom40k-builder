@@ -17,8 +17,8 @@
       "name": "Hand flamer",
       "term_compat": false,
       "range": "6\"",
-      "type": "Pistol 4",
-      "s": "4",
+      "type": "Pistol 2",
+      "s": "3",
       "ap": "0",
       "d": "1",
       "abilities": "Auto Hit, Sunder(1)",
@@ -184,7 +184,7 @@
     {
       "name": "Starmist Raiment",
       "term_compat": false,
-      "desc": "The model may activate its Starmist Raiment to gain a 3+ ward save until the start of its next activation. Ammunition(1), Unique.",
+      "desc": "The model may activate its Starmist Raiment to gain a 3+ ward save until the start of its next activation. Ammo(1), Unique.",
       "p_unit": null,
       "p_char": 25
     },

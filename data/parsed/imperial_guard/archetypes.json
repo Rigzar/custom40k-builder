@@ -166,7 +166,7 @@
     {
       "name": "Fanatism",
       "desc": "The unit gains the \"Blind Rage\" ability.",
-      "pts_unit": "0",
+      "pts_unit": "5",
       "pts_char": "0",
       "pts_monster": "-",
       "pts_veh": null,

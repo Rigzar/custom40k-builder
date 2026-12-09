@@ -13,6 +13,7 @@ import { IG_TRAIT_EFFECTS } from './codex_imperial_guard/traits';
 import { TAU_TRAIT_EFFECTS } from './codex_tau_empire/traits';
 import { NECRONS_TRAIT_EFFECTS } from './codex_necrons/traits';
 import { DARK_ELDAR_TRAIT_EFFECTS } from './codex_dark_eldar/traits';
+import { HARLEQUIN_TRAIT_EFFECTS } from './codex_harlequins/traits';
 
 export type AppliesTo = 'all' | 'creature' | 'vehicle' | 'character' | 'infantry' | 'monster' | 'psyker';
 
@@ -162,6 +163,7 @@ export const TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   ...TAU_TRAIT_EFFECTS,
   ...NECRONS_TRAIT_EFFECTS,
   ...DARK_ELDAR_TRAIT_EFFECTS,
+  ...HARLEQUIN_TRAIT_EFFECTS,
 
   // ── Adeptus Mechanicus ───────────────────────────────────────────────────────
   // (see ./traits/adeptus_mechanicus.ts — spread above)

@@ -325,12 +325,13 @@ async function loadFaction(key: string): Promise<FactionData> {
     }
 
     case 'harlequins': {
-      const [u, g, discs] = await Promise.all([
+      const [u, g, arch, discs] = await Promise.all([
         import('../../data/parsed/harlequins/units/index').then(m => ({ default: { faction: m.faction, slot_to_units: m.slot_to_units, units: m.units } })),
         import('../../data/parsed/harlequins/armory/general.json'),
+        import('../../data/parsed/harlequins/archetypes.json'),
         import('../../data/parsed/harlequins/psychic/disciplines.json'),
       ]);
-      return asm(u, g, noArch, noRules, {}, {}, { disciplines: discs });
+      return asm(u, g, arch, noRules, {}, {}, { disciplines: discs });
     }
 
     case 'leagues_of_votann': {

@@ -17,20 +17,29 @@
             "name": "Doomstalker",
             "min": 1,
             "max": 2,
-            "points": 224
+            "points": 241
         }
     ],
     "variant_models": [],
     "equipped_with": "A Doomstalker is a single model and equipped with: Doomsday blaster; Twin gauss flayer.",
     "weapons": [
         {
-            "name": "Doomsday blaster",
-            "range": "36\"",
+            "name": "Doomsday blaster - Low energy",
+            "range": "24\"",
             "type": "Rapid Fire 2",
             "s": "8",
             "ap": "-2",
             "d": "1",
             "abilities": "AT(2), Blast(4)"
+        },
+        {
+            "name": "Doomsday blaster - High energy",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "10",
+            "ap": "-5",
+            "d": "3",
+            "abilities": "AT(3), Blast(2)"
         },
         {
             "name": "Twin gauss flayer",
@@ -44,11 +53,11 @@
     ],
     "option_groups": [],
     "abilities": [
-        "Ward(5+) ",
+        "Squadron, Ward(5+) ",
         "Living metal: The model repairs one vehicle damage at the start of each Reinforcement phase in any order.",
-        "Sentinel construct: If a friendly unit is charged within 12\", the Doomstalker can also use Defensive Fire against the attacker."
+        "Sentinel construct: If a friendly unit is charged within 12\", the Doomstalker can also use Defensive Fire against the attacker. Additionally, the \"High energy\" profile may only be used with a \"Stand & Shoot\" order."
     ],
-    "unit_type": "Squadron, Walker",
+    "unit_type": "Walker",
     "keywords": [
         "Canoptek"
     ],
@@ -66,7 +75,7 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 1,
-    "min_cost": 224,
+    "min_cost": 241,
     "armory": [
         {
             "name": "-",

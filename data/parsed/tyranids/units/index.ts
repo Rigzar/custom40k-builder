@@ -31,7 +31,6 @@ import elites_maleceptor from './elites/maleceptor.json';
 import elites_toxicrene from './elites/toxicrene.json';
 import elites_venomthrope_brood from './elites/venomthrope_brood.json';
 import elites_zoanthrope_brood from './elites/zoanthrope_brood.json';
-import elites_von_ryans_leaper_brood from './elites/von_ryans_leaper_brood.json';
 import fast_attack_gargoyle_brood from './fast_attack/gargoyle_brood.json';
 import fast_attack_mawloc from './fast_attack/mawloc.json';
 import fast_attack_mucolid_spore_cluster from './fast_attack/mucolid_spore_cluster.json';
@@ -41,6 +40,7 @@ import fast_attack_pyrovore_brood from './fast_attack/pyrovore_brood.json';
 import fast_attack_ravener_alpha from './fast_attack/ravener_alpha.json';
 import fast_attack_ravener_brood from './fast_attack/ravener_brood.json';
 import fast_attack_spore_mine_cluster from './fast_attack/spore_mine_cluster.json';
+import fast_attack_von_ryans_leaper_brood from './fast_attack/von_ryans_leaper_brood.json';
 import heavy_support_biovore_brood from './heavy_support/biovore_brood.json';
 import heavy_support_carnifex_brood from './heavy_support/carnifex_brood.json';
 import heavy_support_dactylis from './heavy_support/dactylis.json';
@@ -81,7 +81,6 @@ export const slot_to_units: Record<string, string[]> = {
     "Maleceptor",
     "Toxicrene",
     "Venomthrope Brood",
-    "Von Ryan's Leaper Brood",
     "Zoanthrope Brood"
   ],
   "Fast Attack": [
@@ -93,7 +92,8 @@ export const slot_to_units: Record<string, string[]> = {
     "Pyrovore Brood",
     "Ravener Alpha",
     "Ravener Brood",
-    "Spore Mine Cluster"
+    "Spore Mine Cluster",
+    "Von Ryan's Leaper Brood"
   ],
   "Heavy Support": [
     "Biovore Brood",
@@ -139,7 +139,7 @@ export const units: Record<string, Unit> = {
   "Toxicrene": elites_toxicrene as Unit,
   "Venomthrope Brood": elites_venomthrope_brood as Unit,
   "Zoanthrope Brood": elites_zoanthrope_brood as Unit,
-  "Von Ryan's Leaper Brood": elites_von_ryans_leaper_brood as Unit,
+  "Von Ryan's Leaper Brood": fast_attack_von_ryans_leaper_brood as Unit,
   "Gargoyle Brood": fast_attack_gargoyle_brood as Unit,
   "Mawloc": fast_attack_mawloc as Unit,
   "Mucolid Spore Cluster": fast_attack_mucolid_spore_cluster as Unit,

@@ -167,6 +167,9 @@
           "d": "1",
           "abilities": "Parry, Quick(+1)"
         }
+      ],
+      "requires_keywords": [
+        "Lieutenant"
       ]
     }
   ],

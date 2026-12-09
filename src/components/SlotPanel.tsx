@@ -8,7 +8,7 @@ import { retinueFactionKeys, retinueEligible, RETINUE_MAX_MODELS } from '../engi
 import { ironLordGuardKeys, ironLordGuardEligible } from '../engine/ironLordGuard';
 import { getArchetypeRule, getEffectiveSlot, isUnitAllowed, getEffectiveHqLimits, archetypeSlotBonus, unlockingLegacies } from '../engine/archetypes';
 import { lowMoveEmbarkBlockReason } from '../engine/transportGate';
-import { computeFreeSlotAdjustments, computeAlliedFreeSlotAdjustments, freeSlotsFor, ctanShardCapBlockReason, pointCapBlockReason, engagementGateBlockReason, countInfantrySelections, dedicatedTransportCap, getSlotUsage, getAopState } from '../engine/validators';
+import { computeFreeSlotAdjustments, computeAlliedFreeSlotAdjustments, freeSlotsFor, ctanShardCapBlockReason, pointCapBlockReason, engagementGateBlockReason, countEmbarkableSelections, dedicatedTransportCap, getSlotUsage, getAopState } from '../engine/validators';
 import { isArmyItemGateBlocked, getAssassinAccessAlignment, assassinAccessGroupLabel, inquisitionLegacyOrdoUnlocks, chamberMilitantOrdo } from '../engine/keywords';
 import type { FactionData, Unit } from '../types/data';
 import { SLOT_ICONS } from '../assets/slotIcons';
@@ -312,7 +312,7 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
           const effectiveMax = skirmishAlly
             ? (SKIRMISH_ALLY_EXTRA_SLOTS.includes(slot) ? used + Math.max(0, SKIRMISH_ALLY_EXTRA_MAX * aFactor - skirmishExtrasUsed) : max)
             : slot === 'Dedicated Transport'
-            ? countInfantrySelections(store, store.data as FactionData, true)
+            ? countEmbarkableSelections(store, store.data as FactionData, true)
             : (slot === 'Elites' || slot === 'Fast Attack' || slot === 'Heavy Support')
             // Rules author 2026-11-06: ONE shared allowance equal to the Troop count, at most 1 per role.
             ? Math.min(max, used + Math.max(0, allyTroopCount * aFactor - allyExtrasUsed))
