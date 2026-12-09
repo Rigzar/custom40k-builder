@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v194h_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v194i_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -68,6 +68,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Simple print shows weapon types", "Ranged weapons in the Simple print now have a Type column (Assault 2, Rapid Fire 1, Heavy 2...), so the number of shots can be read (Sophtym)."],
       ] },
       { label: "Bugs", rows: [
+        ["Legion units get the army's Traits", "In a Space Marines army with the Legion archetype, the Horus Heresy Legiones Astartes units now receive and pay for the Traits the army selected; The Flesh is Weak still skips a unit that already has a ward save (R'shar, Dominic)."],
         ["Daemon weapon abilities on multi-profile weapons", "Sinful (and the other Daemon weapon abilities aimed at a weapon) now show on every profile of a weapon that has several: the Slaanesh Power lance's Charge and Melee both read Precision(4+) (Unwise)."],
         ["Tech-thralls upgrades", "A whole-unit upgrade priced per model (Revenant Alchemistry, +3) cost 300 points on ten models instead of 30; it is now charged once per model (TeCrisis, DemonGyro)."],
         ["A Mark's Armoury goes with the Mark", "Changing or removing a Mark asks first and removes what was bought from the Mark armouries the unit no longer carries (a Chaos Lord made Nurgle kept Khorne and Slaanesh gear). A saved list that still has such items shows an error (DemonGyro)."],
@@ -119,6 +120,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Simple-Druck zeigt Waffentypen", "Fernkampfwaffen im Simple-Druck haben jetzt eine Typ-Spalte (Assault 2, Rapid Fire 1, Heavy 2...), sodass die Zahl der Schüsse lesbar ist (Sophtym)."],
       ] },
       { label: "Fehler", rows: [
+        ["Legionseinheiten erhalten die Armee-Traits", "In einer Space-Marines-Armee mit dem Legion-Archetyp erhalten die Einheiten der Horus Heresy Legiones Astartes jetzt die gewählten Traits der Armee und bezahlen sie; The Flesh is Weak überspringt weiterhin eine Einheit, die schon einen Ward-Save hat (R'shar, Dominic)."],
         ["Dämonenwaffen-Fähigkeiten bei Waffen mit mehreren Profilen", "Sinful (und die anderen Dämonenwaffen-Fähigkeiten, die auf eine Waffe zielen) erscheint jetzt auf jedem Profil einer Waffe mit mehreren: Charge und Melee der Slaanesh-Power-Lance zeigen beide Precision(4+) (Unwise)."],
         ["Tech-thralls-Aufwertungen", "Eine Aufwertung für die ganze Einheit mit Preis pro Modell (Revenant Alchemistry, +3) kostete bei zehn Modellen 300 statt 30 Punkte; jetzt wird sie einmal pro Modell berechnet (TeCrisis, DemonGyro)."],
         ["Die Rüstkammer eines Mals geht mit dem Mal", "Beim Ändern oder Entfernen eines Mals wird zuerst gefragt, dann entfällt, was aus den Mal-Rüstkammern gekauft wurde, die die Einheit nicht mehr trägt (ein Chaos Lord, der zu Nurgle wurde, behielt Khorne- und Slaanesh-Ausrüstung). Eine gespeicherte Liste mit solchen Gegenständen zeigt einen Fehler (DemonGyro)."],
@@ -170,6 +172,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["La impresión Simple muestra el tipo de arma", "Las armas a distancia de la impresión Simple tienen ahora una columna Tipo (Assault 2, Rapid Fire 1, Heavy 2...), así se leen los disparos (Sophtym)."],
       ] },
       { label: "Errores", rows: [
+        ["Las unidades de Legión reciben los Traits del ejército", "En un ejército de Space Marines con el arquetipo Legion, las unidades de las Legiones Astartes de Horus Heresy ahora reciben y pagan los Traits que eligió el ejército; The Flesh is Weak sigue omitiendo a una unidad que ya tiene un ward save (R'shar, Dominic)."],
         ["Habilidades de arma demoníaca en armas con varios perfiles", "Sinful (y las demás habilidades de arma demoníaca dirigidas a un arma) ahora aparecen en todos los perfiles de un arma con varios: Charge y Melee de la Power lance de Slaanesh muestran Precision(4+) (Unwise)."],
         ["Mejoras de los Tech-thralls", "Una mejora para toda la unidad con precio por modelo (Revenant Alchemistry, +3) costaba 300 puntos con diez modelos en vez de 30; ahora se cobra una vez por modelo (TeCrisis, DemonGyro)."],
         ["La armería de una Marca se va con la Marca", "Cambiar o quitar una Marca pregunta antes y quita lo comprado en las armerías de Marca que la unidad ya no lleva (un Chaos Lord pasado a Nurgle conservaba equipo de Khorne y Slaanesh). Una lista guardada que aún tenga esos objetos muestra un error (DemonGyro)."],
@@ -221,6 +224,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Простая печать показывает тип оружия", "У дальнобойного оружия в Простой печати теперь есть колонка «Тип» (Assault 2, Rapid Fire 1, Heavy 2...), поэтому число выстрелов можно прочитать (Sophtym)."],
       ] },
       { label: "Ошибки", rows: [
+        ["Подразделения Легиона получают черты армии", "В армии Space Marines с архетипом Legion подразделения Horus Heresy Legiones Astartes теперь получают выбранные армией черты и оплачивают их; The Flesh is Weak по-прежнему пропускает отряд, у которого уже есть ward save (R'shar, Dominic)."],
         ["Способности демонического оружия у оружия с несколькими профилями", "Sinful (и другие способности демонического оружия, нацеленные на оружие) теперь отображаются на каждом профиле оружия с несколькими: у силового копья Слаанеш и Charge, и Melee показывают Precision(4+) (Unwise)."],
         ["Улучшения Tech-thralls", "Улучшение для всего отряда с ценой за модель (Revenant Alchemistry, +3) стоило 300 очков за десять моделей вместо 30; теперь оно оплачивается один раз за модель (TeCrisis, DemonGyro)."],
         ["Арсенал Метки уходит вместе с Меткой", "Смена или снятие Метки сначала спрашивает, затем убирает купленное в арсеналах Метки, которой у отряда больше нет (Chaos Lord, ставший Nurgle, сохранял снаряжение Khorne и Slaanesh). Сохранённый список с такими предметами показывает ошибку (DemonGyro)."],
@@ -272,6 +276,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["シンプル印刷に武器の種別を表示", "シンプル印刷の遠距離武器に種別の列（Assault 2、Rapid Fire 1、Heavy 2…）が付き、射撃回数が読めるようになりました（Sophtym）。"],
       ] },
       { label: "不具合", rows: [
+        ["軍団ユニットが軍のトレイトを受け取る", "Legionアーキタイプを持つスペースマリーン軍では、Horus Heresy Legiones Astartesのユニットが、軍が選んだトレイトを受け取り、そのポイントも支払うようになりました。The Flesh is Weakは、データシートにすでにWardセーブがあるユニットには引き続き適用されません (R'shar、Dominic)。"],
         ["複数プロファイルを持つ武器のデーモン武器能力", "Sinful(および武器を対象とする他のデーモン武器能力)が、複数プロファイルを持つ武器のすべてのプロファイルに表示されるようになりました。スラーネッシュのパワーランスのChargeとMeleeの両方がPrecision(4+)と表示されます (Unwise)。"],
         ["Tech-thrallsのアップグレード", "モデルごとの価格が付いた部隊全体向けアップグレード(Revenant Alchemistry、+3)は、10体で30ではなく300ポイントになっていました。現在はモデルごとに1回だけ計上されます (TeCrisis、DemonGyro)。"],
         ["印の武器庫は印と共に消える", "印を変更または外すときは先に確認し、部隊がもう持たない印の武器庫で購入したものを外します（Nurgleにした Chaos Lord が Khorne と Slaanesh の装備を持ち続けていました）。そのようなアイテムが残る保存済みリストにはエラーが表示されます (DemonGyro)。"],

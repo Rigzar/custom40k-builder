@@ -211,6 +211,17 @@ function _getArchetypeKeywords(
 }
 
 /** Does this unit, as this roster entry, carry the keyword (datasheet keywords plus grantsKeyword)? */
+/**
+ * A Horus Heresy Legiones Astartes supplement unit sitting in a SPACE MARINES army (the "Legion" archetype gives the army "access to
+ * everything from the Horus Heresy Legiones Astartes supplement"). Space Marines Traits have no keyword gate, so these units are
+ * part of the army and receive the Traits it selected and pay for them (R'shar, Discord 2026-12-08: "units from the Legion Astartes
+ * don't get any army traits"; Dominic 2026-12-09: "Legion Astartes should get traits"). Chaos Space Marines keep their own keyword
+ * rule above: the supplement's units get the Traits there once a Mark gives them the Chaos Space Marine keyword.
+ */
+export function isSmLegionSupplementEntry(armyFaction: string | undefined, entry: { factionSource?: string | null }): boolean {
+  return armyFaction === 'Space Marines' && entry.factionSource === 'horus_heresy';
+}
+
 export function entryHasKeyword(unit: Unit, entry: ShortRosterEntry, keyword: string, rule: ArchetypeRule | null): boolean {
   return effectiveKeywords(unit, entry, rule).some(k => keyword.toLowerCase() === k.toLowerCase());
 }

@@ -1,5 +1,5 @@
 import { isAlliedEntry } from '../types/army';
-import { effectiveKeywords, entryHasKeyword } from './keywords';
+import { effectiveKeywords, entryHasKeyword, isSmLegionSupplementEntry } from './keywords';
 import type { Unit, Model, Weapon, ArmoryItem, FactionData, OptionCondition, OptionEffect, DroneType } from '../types/data';
 import type { RosterEntry, ArmyState, Mark, ArmorySelection } from '../types/army';
 import type { EquipMods } from './equipMods';
@@ -1120,7 +1120,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   const isMainFaction = !item.factionSource && item.unitName in data.units;
   // A supplement unit of the army itself (not the allied detachment) that gained the keyword the codex asks for (grantsKeyword).
   const hasCSMKeyword = entryHasKeyword(unit, item, 'Chaos Space Marine', rule);
-  const isGrantedSupplementItem = !!item.factionSource && !isAlliedScopeItem && hasCSMKeyword;
+  const isGrantedSupplementItem = !!item.factionSource && !isAlliedScopeItem && (hasCSMKeyword || isSmLegionSupplementEntry(data.faction, item));
   const itemFactionForTraits = isAlliedScopeItem
     ? (FACTION_SLUG_TO_NAME[item.factionSource!] ?? '')
     : data.faction;

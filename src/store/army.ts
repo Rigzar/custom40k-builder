@@ -1,5 +1,5 @@
 import { isAlliedEntry } from '../types/army';
-import { entryHasKeyword } from '../engine/keywords';
+import { entryHasKeyword, isSmLegionSupplementEntry } from '../engine/keywords';
 import { create } from 'zustand';
 import { secondTraitGate, applySecondTraitGate } from '../lib/legacyGatedChoices';
 import { persist, createJSONStorage } from 'zustand/middleware';
@@ -247,6 +247,12 @@ function applyArmyTraits(
       if (unit && entryHasKeyword(unit, item, 'Chaos Space Marine', mainRule)) {
         return { ...item, traits: computeTraitSelections(unit, item, unitTraitNames, data.traits, data, freeTraitName) };
       }
+    }
+
+    // A Horus Heresy Legiones Astartes unit of a Space Marines army (Legion archetype) is part of the army: it gets the army's Traits.
+    if (isSmLegionSupplementEntry(data.faction, item) && unitTraitNames.length) {
+      const unit = resolveUnit(item, data);
+      if (unit) return { ...item, traits: computeTraitSelections(unit, item, unitTraitNames, data.traits, data, freeTraitName) };
     }
 
     return { ...item, traits: [] };
