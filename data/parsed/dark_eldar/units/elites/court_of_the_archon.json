@@ -123,7 +123,18 @@
             "abilities": "Poison(2+)"
         }
     ],
-    "option_groups": [],
+    "option_groups": [
+        {
+            "header": "For every Archon selection, the army may include one Court of the Archon unit. The unit consists of 3 to 10 models in any combination.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
     "abilities": [
         "Bodyguard (Sslyth only), Berserk(5+) (Sslyth and Ur-Ghul only), Furious Charge (Ur-Ghul only), Massive(1) (Sslyth only), Power through Pain",
         "Mistress of Poisons: While a Lhaemaean is alive in the unit, all weapons gain the \"Poison(2+)\" ability."
@@ -145,6 +156,8 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 0,
+    "min_unit_size": 3,
+    "max_unit_size": 10,
     "min_cost": 1,
     "variant_models": []
 }

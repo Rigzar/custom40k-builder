@@ -450,6 +450,8 @@ export interface Unit {
    * per HQ unit" per its own ability text; every other advisor-flagged unit checked is 1:1. */
   advisorRatio?: number;
   default_size: number;
+  min_unit_size?: number;
+  max_unit_size?: number;
   min_cost: number;
   /**
    * Army-wide gate (mirrors `ArmoryItem.requires_army_item`): the unit is only selectable if

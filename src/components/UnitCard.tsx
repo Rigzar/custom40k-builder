@@ -1251,10 +1251,10 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                   <span className="font-cinzel text-[11px] text-zinc-100 uppercase tracking-wider flex-1">{headerText}</span>
                   <span className="font-cinzel text-[9px] uppercase tracking-widest px-1.5 py-0.5 border border-emerald-700/60 bg-emerald-900/20 text-emerald-400 shrink-0">{t('addOnBadge')}</span>
                   <div className="flex items-center shrink-0" onClick={e => e.stopPropagation()}>
-                    <button onClick={() => updateModelSize(item.id, m.name, Math.max(m.min, count - 1))} disabled={count <= m.min}
+                    <button onClick={() => updateModelSize(item.id, m.name, Math.max(m.min, count - 1))} disabled={count <= m.min || (!!u.min_unit_size && item.size <= u.min_unit_size)}
                       className="w-5 h-5 flex items-center justify-center bg-zinc-800 border border-zinc-700 text-zinc-300 hover:bg-zinc-700 hover:text-amber-400 disabled:opacity-30 disabled:cursor-not-allowed text-sm leading-none">−</button>
                     <span className="w-6 text-center text-zinc-100 font-mono text-[11px]">{count}</span>
-                    <button onClick={() => updateModelSize(item.id, m.name, Math.min(max, count + 1))} disabled={count >= max}
+                    <button onClick={() => updateModelSize(item.id, m.name, Math.min(max, count + 1))} disabled={count >= max || (!!u.max_unit_size && item.size >= u.max_unit_size)}
                       className="w-5 h-5 flex items-center justify-center bg-zinc-800 border border-zinc-700 text-zinc-300 hover:bg-zinc-700 hover:text-amber-400 disabled:opacity-30 disabled:cursor-not-allowed text-sm leading-none">+</button>
                   </div>
                   <span className="text-zinc-500 normal-case text-[10px]">/{max}</span>
