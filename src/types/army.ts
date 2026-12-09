@@ -261,6 +261,8 @@ export interface ArmyState {
    * against its OWN army mark, not the primary's.
    */
   alliedHqMark?: Mark;
+  /** The army was built with the player's "Experimental rules" preference on, and its codex has some: it is labelled Experimental. */
+  experimental?: boolean;
 }
 
 /** Is this roster entry part of the allied detachment? The ONE test for it: same faction as the ally and not added to the main army. */

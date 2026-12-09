@@ -46,13 +46,15 @@
         }
     ],
     "abilities": [
-        "Anti-grav, Deep strike, Deflect, Fearless, Parry, Terrifying(-1), <Harlequins>, Ward(4+)",
+        "Anti-grav, Deep strike, Deflect, Fearless, Parry, Terrifying(-1), Ward(4+)",
         "Blitz: Once per battle you can make a Blitz move. Add 1D6\" to the Charge and Attack characteristics until the end of this turn.",
         "Impossible Form: The model can't be targeted by anything outside of 18\".",
         "Path of Damnation: The model can never be joined by other units."
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Harlequin"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-dec-sheets-questions-for-author-01",
+    status: "known",
+    title: "Questions on the December sheets (Dominic, Unwise)",
+    description: "Open after the December 2026 refresh (2026-12-09). For Dominic: the Missions document still says the Dedicated Transport cap is \"one per Infantry selection\" while Core Rules 1.50 counts every unit that can embark (the app follows 1.50), and it is not stated whether Skirmish keeps the flat 0-1. For Unwise: the Hastarii Fusiliers option header reads \"One Exterminator\" and the Necron Doomstalker's \"Doomsday blaster\" header has no asterisk, so its modes may not group. Experimental rules in the sheets (Custodes, Necrons Gauss and Tesla) are opt-in: the Preferences switch labels the army Experimental and prints the rules, but does not change the unit profiles.",
+  },
+  {
     id: "ki-sm-legion-supplement-units-no-traits-01",
     status: "fixed",
     title: "SPACE MARINES — Legion archetype: Horus Heresy Legiones Astartes units received none of the army's Traits (R'shar, Dominic)",

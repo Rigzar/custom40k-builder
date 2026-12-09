@@ -2647,6 +2647,19 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
           if (pair) {
             const k = baseName(pair.name);
             grantedQty.set(k, (grantedQty.get(k) ?? 0) + Number(ch['__inline']) * copiesIn(pair.name));
+          } else if (g.replaces?.length && /\b(?:swap|replace)\b/i.test(header)) {
+            // "The Ordinator-Pilgrym may swap their Voltlock arquebus with a Power sword and Voltlock handgun for +10 points." (TeCrisis): a tick-box
+            // swap for SEVERAL weapons. It added eight of each weapon and kept the arquebus, because a swap was only counted from a choice. The
+            // weapons after "with" that the model does not already carry are granted, and what `replaces` names is taken away, one per tick.
+            const n = Number(ch['__inline']);
+            const clause = header.match(/\b(?:swap|replace)\b[\s\S]*?\bwith\b\s+([\s\S]+?)(?:\s+for\s+(?:\+|free)|\.|$)/i)?.[1] ?? '';
+            const wanted = new Set(grp.weapons
+              .map(w => baseName(w.name).replace(/\s*\([^)]*\)\s*$/, '').trim())
+              .filter(wb => clause.toLowerCase().includes(wb.toLowerCase()) && !carries(wb)));
+            if (wanted.size > 0) {
+              for (const k of wanted) grantedQty.set(k, (grantedQty.get(k) ?? 0) + n);
+              for (const r of g.replaces) replacedQty.set(r, (replacedQty.get(r) ?? 0) + n);
+            }
           }
         }
       }

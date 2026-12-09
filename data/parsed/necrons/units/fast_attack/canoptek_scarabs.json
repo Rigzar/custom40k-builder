@@ -17,7 +17,7 @@
             "name": "Scarab swarm",
             "min": 3,
             "max": 6,
-            "points": 17
+            "points": 21
         }
     ],
     "variant_models": [],
@@ -36,8 +36,8 @@
             "name": "Scarab explosion",
             "range": "-",
             "type": "-",
-            "s": "5",
-            "ap": "-2",
+            "s": "4",
+            "ap": "-1",
             "d": "1",
             "abilities": "Seeking"
         }
@@ -109,5 +109,5 @@
     "advisor": false,
     "slot": "Fast Attack",
     "default_size": 3,
-    "min_cost": 51
+    "min_cost": 63
 }

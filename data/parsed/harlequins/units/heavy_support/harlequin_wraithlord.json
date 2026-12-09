@@ -176,11 +176,13 @@
         }
     ],
     "abilities": [
-        "Squadron, Terrifying(-1), <Harlequins>, <Wraith>, Ward(4+)",
+        "Squadron, Terrifying(-1), Ward(4+)",
         "Wraithbone: Reduces AP of enemy attacks by -1 (to a minimum of 0)."
     ],
     "unit_type": "Monstrous Creature",
-    "keywords": [],
+    "keywords": [
+        "Harlequin, Wraith"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": true,

@@ -13,6 +13,7 @@ import { useT } from '../i18n';
 import { FACTION_NAMES } from '../utils/factionLabel';
 import { TraitPickerModal, traitCostParts } from './TraitPickerModal';
 import { traitSubOptions } from '../engine/traitEffects';
+import { armyHasExperimentalRules } from '../data/experimentalRules';
 
 import type { EngagementType, Mark } from '../types/army';
 
@@ -181,6 +182,15 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
 
   return (
     <div className="space-y-4">
+
+      {/* The army was labelled Experimental because the player's preference is on (App.tsx): this box turns it off for this army alone. */}
+      {!isAllied && store.experimental && armyHasExperimentalRules(store.faction, store.alliedFaction) && (
+        <label className="flex items-start gap-2 cursor-pointer border border-amber-700 bg-zinc-900/60 px-3 py-2">
+          <input type="checkbox" checked={!!store.experimental} onChange={e => store.setExperimental(e.target.checked)}
+                 className="mt-0.5 accent-amber-600" />
+          <span className="text-[11px] text-amber-400 leading-snug">{t('experimentalArmyToggle')}</span>
+        </label>
+      )}
 
       {/* ── BATTLE SETUP (primary only — the ally shares engagement/points) ── */}
       {!isAllied && showBattleSetup && (

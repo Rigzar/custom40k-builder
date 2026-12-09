@@ -1,13 +1,13 @@
 {
-    "name": "Von Ryan\u00b4s Leaper Brood",
+    "name": "Von Ryan´s Leaper Brood",
     "models": [
         {
             "stats": {
                 "M": "6\"",
                 "WS": "3+",
                 "BS": "3+",
-                "S": "4",
-                "T": "4",
+                "S": "5",
+                "T": "5",
                 "W": "2",
                 "I": "5",
                 "A": "3",
@@ -17,7 +17,7 @@
             "name": "Von Ryan's Leaper",
             "min": 3,
             "max": 6,
-            "points": 36
+            "points": 37
         }
     ],
     "variant_models": [],
@@ -106,9 +106,9 @@
     "veteran_max": null,
     "locked_mark": null,
     "advisor": false,
-    "slot": "Elites",
+    "slot": "Fast Attack",
     "default_size": 3,
-    "min_cost": 108,
+    "min_cost": 111,
     "is_monster": false,
     "armory": [
         {

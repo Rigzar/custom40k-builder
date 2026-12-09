@@ -16,6 +16,7 @@ import troops_skitarii_rangers from './troops/skitarii_rangers.json';
 import troops_skitarii_vanguard from './troops/skitarii_vanguard.json';
 import elites_corpuscarii_electro_priests from './elites/corpuscarii_electro-priests.json';
 import elites_fulgurite_electro_priests from './elites/fulgurite_electro-priests.json';
+import elites_hastarii_exterminators from './elites/hastarii_exterminators.json';
 import elites_kataphron_breachers from './elites/kataphron_breachers.json';
 import elites_kataphron_destroyers from './elites/kataphron_destroyers.json';
 import elites_servitors from './elites/servitors.json';
@@ -28,6 +29,7 @@ import fast_attack_pteraxii_sterylizors from './fast_attack/pteraxii_sterylizors
 import fast_attack_serberys_raiders from './fast_attack/serberys_raiders.json';
 import fast_attack_serberys_sulphurhounds from './fast_attack/serberys_sulphurhounds.json';
 import fast_attack_sydonian_dragoons from './fast_attack/sydonian_dragoons.json';
+import heavy_support_hastarii_fusiliers from './heavy_support/hastarii_fusiliers.json';
 import heavy_support_ironstrider_ballistarii from './heavy_support/ironstrider_ballistarii.json';
 import heavy_support_kastelan_robots from './heavy_support/kastelan_robots.json';
 import heavy_support_onager_dunecrawler from './heavy_support/onager_dunecrawler.json';
@@ -50,6 +52,7 @@ export const slot_to_units: Record<string, string[]> = {
   "Elites": [
     "Corpuscarii Electro-Priests",
     "Fulgurite Electro-Priests",
+    "Hastarii Exterminators",
     "Kataphron Breachers",
     "Kataphron Destroyers",
     "Servitors",
@@ -66,6 +69,7 @@ export const slot_to_units: Record<string, string[]> = {
     "Sydonian Dragoons"
   ],
   "Heavy Support": [
+    "Hastarii Fusiliers",
     "Ironstrider Ballistarii",
     "Kastelan Robots",
     "Onager Dunecrawler",
@@ -89,6 +93,8 @@ export const units: Record<string, Unit> = {
   "Skitarii Vanguard": troops_skitarii_vanguard as Unit,
   "Corpuscarii Electro-Priests": elites_corpuscarii_electro_priests as Unit,
   "Fulgurite Electro-Priests": elites_fulgurite_electro_priests as Unit,
+  "Hastarii Exterminators": elites_hastarii_exterminators as Unit,
+  "Hastarii Fusiliers": heavy_support_hastarii_fusiliers as Unit,
   "Kataphron Breachers": elites_kataphron_breachers as Unit,
   "Kataphron Destroyers": elites_kataphron_destroyers as Unit,
   "Servitors": elites_servitors as Unit,

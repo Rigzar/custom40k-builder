@@ -21,6 +21,7 @@ import { downloadTtsExport } from '../utils/ttsExport';
 import { SLOT_ICONS } from '../assets/slotIcons';
 import { lookupRuleGeneric, lookupWeaponType, localiseAbility } from '../data/coreRules';
 import { FACTION_INDEX_RULES } from '../data/factionIndexRules';
+import { experimentalRulesFor } from '../data/experimentalRules';
 import { lookupUnitType } from '../data/unitTypeRules';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
 import { IG_INFANTRY_ORDERS, IG_VEHICLE_ORDERS, IG_LEGACY_ORDERS, type OfficerOrderEntry } from '../engine/codex_imperial_guard/special-abilities';
@@ -1659,7 +1660,7 @@ function CompactList({ army, data, color }: { army: RosterEntry[]; data: Faction
 // ── Print View root ───────────────────────────────────────────────────────────
 export function PrintView({ onClose }: { onClose: () => void }) {
   const { data, army, archetype, legacy, legacy2, pointLimit, engagement, hqMark, armyName,
-          alliedFaction, alliedData, supplementData, traitPool } = useArmyStore();
+          alliedFaction, alliedData, supplementData, traitPool, experimental } = useArmyStore();
   const { language: rootLang } = useLanguage();
   const [mode, setMode] = useState<'cards' | 'simple' | 'list'>('cards');
   const [paperSize, setPaperSize] = usePaperSize();
@@ -2065,6 +2066,23 @@ export function PrintView({ onClose }: { onClose: () => void }) {
             <div style={{ padding: '6px 14px', background: PARCHMENT, columnCount: 2, columnGap: 20 }}>
               {(FACTION_INDEX_RULES[data.faction] ?? []).map(r => (
                 <div key={r.name} style={{ breakInside: 'avoid', fontSize: '.77em', lineHeight: 1.3, color: '#222', marginBottom: 7, paddingLeft: 6, borderLeft: `2px solid ${primaryColor}55` }}>
+                  <div style={{ fontWeight: 700 }}>{nm(r.name)}</div>
+                  <div style={{ color: '#555' }}>{localiseAbility(r.text)}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* The codex's experimental rules, only for an army labelled Experimental (the player's preference was on). They are optional and still being playtested. */}
+        {experimental && experimentalRulesFor(data.faction).length > 0 && (
+          <div style={{ marginBottom: 20, pageBreakInside: 'avoid', breakInside: 'avoid', border: '1px dashed #a21caf', overflow: 'hidden' }}>
+            <div style={{ background: '#701a75', color: '#fff', padding: '6px 14px', fontFamily: CONDUIT, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.08em', fontSize: '.85em' }}>
+              {tFn(rootLang, 'experimentalRulesHeading')}
+            </div>
+            <div style={{ padding: '6px 14px', background: PARCHMENT }}>
+              {experimentalRulesFor(data.faction).map(r => (
+                <div key={r.name} style={{ fontSize: '.77em', lineHeight: 1.3, color: '#222', marginBottom: 7 }}>
                   <div style={{ fontWeight: 700 }}>{nm(r.name)}</div>
                   <div style={{ color: '#555' }}>{localiseAbility(r.text)}</div>
                 </div>

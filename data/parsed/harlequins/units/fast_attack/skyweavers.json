@@ -122,11 +122,13 @@
         }
     ],
     "abilities": [
-        "Deflect, Parry, Terrifying(-1), <Harlequins>, Ward(4+)",
+        "Deflect, Parry, Terrifying(-1), Ward(4+)",
         "Mirage launcher: Instead of shooting a weapon, the unit may gain the benefit of light cover."
     ],
     "unit_type": "Jetbike",
-    "keywords": [],
+    "keywords": [
+        "Harlequin"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

@@ -99,8 +99,7 @@
         }
     ],
     "abilities": [
-        "Move through cover",
-        "Charge: The unit has a 12\" Charge move."
+        "Move through cover, Frenzy(6\")"
     ],
     "unit_type": "Walker",
     "keywords": [

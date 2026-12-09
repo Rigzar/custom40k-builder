@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = 'j';
+export const REVISION = '';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -36,6 +36,21 @@ export interface KnownIssue {
 // KNOWN_ISSUES lives in known-issues.ts — import from there.
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '1.95',
+    date: '2026-12-09',
+    title: "December sheets: Core Rules 1.50, Hastarii, Harlequin Army Customisation, transports for every Infantry-type unit",
+    changes: [
+      "CORE RULES 1.50. Strength D no longer penetrates AV 10 or less automatically (an armor penetration roll of 2+ always penetrates), the skip token is used instead of activating, cannot be used two turns in a row and is discarded at the end of the round, Pinned halves only the movement statistic, and Acute Senses lost its \"has not yet activated\" prerequisite. The Cheat Sheet, rules text and the Tabletop Simulator export follow in all five languages.",
+      "DEDICATED TRANSPORTS: ONE PER UNIT THAT CAN EMBARK. Under Core Rules 1.50 the cap counts every unit able to board (any Infantry-type unit that is not Jump Pack, Monstrous or Gargantuan), not only plain Infantry; the catalogue, the validator and allied detachments use the same count. Skirmish stays at 0-1.",
+      "ADEPTUS MECHANICUS (sheet 1.8): NEW HASTARII EXTERMINATORS (Elites, 235 pts) AND HASTARII FUSILIERS (Heavy Support, 340 pts).",
+      "HARLEQUINS (sheet 1.6): ARMY CUSTOMISATION. New archetypes Faolchu's Blade (Skyweavers and Voidweavers as Troops, slow units must embark), The Heroes Path (third HQ slot for Shadowseer, Death Jester and Solitaire, Great Harlequin becomes an Elite) and Visitors from the webway, plus the Dark, Light and Twilight traits (5 pts per unit). Units now carry the Harlequin keyword instead of the <Harlequins> tag, the Skyweavers option swaps the Twin shuriken cannon, the Hand flamer is Pistol 2, S3, and Starmist Raiment reads Ammo(1).",
+      "EXPERIMENTAL RULES SWITCH (Rigzar). The Custodes (Shield Host: incoming Strength reduced by 1) and Necrons (Gauss gains -1 AP on wounds of 5+, Tesla gains Sunder(2)) sheets now print an \"Experimental Rules\" block, optional and still being playtested. Preferences has a new \"Experimental rules\" box, off by default; with it on, an army of a codex that has them is labelled Experimental (badge in My Armies and the faction screen, banner in Review, the rules listed on the printed army), and the Configuration step lets you turn it off for that one army. The rules are shown and flagged, not applied to the unit profiles.",
+      "ESCALATION: LASER DESTROYER IS ARMORBANE(1). The Fellblade, Spartan and their Chaos versions still read Lance(1) on the Laser destroyer; the sheet and Core Rules say Armorbane(1).",
+      "TICK-BOX SWAPS FOR SEVERAL WEAPONS COUNT (TeCrisis). The Horus Heresy Skitarii Battle-Pilgrym Corpus option \"The Ordinator-Pilgrym may swap their Voltlock arquebus with a Power sword and Voltlock handgun\" added eight of each weapon and kept the arquebus. It now takes one arquebus away (7 left) and adds one Power sword and one Voltlock handgun. The swap's `replaces` entry read \"Voltlock arquebu\" (the last letter cut off), which matched nothing.",
+      "SHEET REFRESH (Custodes 1.10, Eldar 1.15, Dark Eldar 1.11, Necrons 1.16, Imperial Guard, Space Marines, Tyranids, Chaos Space Marines, Knight Households, T'au). Vertus Praetors minimum 2; Von Ryan's Leaper Brood moved to Fast Attack; Doomstalker Doomsday blaster profiles and the Sentinel construct text; Razorwing Jetfighter missiles grouped under one weapon; Assault Squad Flamer abilities; Maulerfiend Frenzy(6\"); Death Watch Watch spear for Lieutenants only; Fanatism costs 5 points; Ethereal and Sub-Commander type line; \"Enginseer\" spelling in the Sacristan cohort.",
+    ],
+  },
   {
     version: '1.94',
     date: '2026-12-04',

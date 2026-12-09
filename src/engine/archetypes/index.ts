@@ -184,6 +184,33 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
   },
 
 
+  // ── Harlequins (Army Customisation, codex 1.6, December 2026) ────────────
+  // "Skyweavers and Voidweavers can be taken as Troops. All units with less than 12" Movement must start the game as passengers
+  //  inside a transport. Units that have no transport option and less than 12" Movement cannot be taken at all."
+  'Faolchú’s Blade': fastArchetype(['Skyweavers', 'Voidweaver']),
+
+  // "The army gains an additional HQ slot (3 in total) and must use them to field at least 1 of each: Shadowseer, Death Jester,
+  //  Solitaire. These characters may not join any units. Each HQ selection gains the Infiltrate, Hunter, Stealth and Use Cover
+  //  abilities. Great Harlequin becomes Elite Choice." The three named characters are Elites on their datasheets and fill the HQ
+  //  slots here (hqRemap), so the Great Harlequin goes the other way (elitesRemap). The one-of-each requirement and the granted
+  //  abilities are shown as notes; the engine does not check or apply them.
+  'The Heroes Path': { ...BASE,
+    hqOverride: [3, 3],
+    hqRemap: ['Shadowseer', 'Death Jester', 'Solitaire'],
+    elitesRemap: ['Great Harlequin'],
+    notes: [
+      'The army gets a third HQ slot and must field at least one Shadowseer, one Death Jester and one Solitaire in them.',
+      'These characters may not join any units.',
+      'Each HQ selection gains the "Infiltrate", "Hunter", "Stealth" and "Use Cover" abilities.',
+      'Great Harlequin becomes an Elite choice.',
+    ],
+  },
+
+  // "Adeptus Custodes retain all benefits from their "Shield Host" rule as allies."
+  'Visitors from the webway': { ...BASE,
+    notes: ['Adeptus Custodes retain all benefits from their "Shield Host" rule as allies.'],
+  },
+
   // ── Eldar ─────────────────────────────────────────────────────────────────
   'Aspect Focus': { ...BASE,
     // Eldar 1.01: Dark Reapers are exempted from Aspect Focus and no longer count as Troops ("With the

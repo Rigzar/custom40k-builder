@@ -162,7 +162,7 @@
         "Serene unifier: The model can invoke 1 invocation per turn. An invocation is successfully invoked on a roll of 3+. It knows all the powers from the list of Invocations of the Ethereals. Each Ethereal can only use each power once per battle round.",
         "Revered Ethereal: The model can invoke 1 additional invocation per turn."
     ],
-    "unit_type": "Character model, Infantry",
+    "unit_type": "Character, Infantry",
     "keywords": [],
     "is_vehicle": false,
     "is_character": true,

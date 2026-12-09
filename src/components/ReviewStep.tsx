@@ -57,6 +57,12 @@ export function ReviewStep({ onPlay, onPrint, onSave, onImported, savedMsg, onBa
   return (
     <div className="max-w-screen-lg mx-auto px-4 py-6 space-y-6 w-full">
 
+      {state.experimental && (
+        <div className="border border-amber-700 bg-zinc-900/60 text-amber-400 text-[11px] px-3 py-2">
+          <span className="uppercase tracking-wide font-semibold mr-2">{t('experimentalBadge')}</span>{t('experimentalArmyNote')}
+        </div>
+      )}
+
       {/* ── Verdict ── */}
       <div className={`flex items-center gap-3 border-l-4 bg-zinc-900 border border-zinc-800 px-4 py-3 ${headline.cls}`}>
         <span className="text-xl leading-none">{headline.icon}</span>

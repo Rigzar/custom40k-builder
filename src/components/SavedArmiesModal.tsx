@@ -40,7 +40,7 @@ export function SavedArmiesModal({ onLoad, onClose }: Props) {
                   className="bg-zinc-800 border border-zinc-700 border-l-4 border-l-amber-800 p-3 flex items-center gap-3"
                 >
                   <div className="flex-1 min-w-0">
-                    <div className="text-sm font-semibold text-zinc-100 truncate">{save.name}</div>
+                    <div className="text-sm font-semibold text-zinc-100 truncate">{save.name}{save.state?.experimental && <span className="ml-2 align-middle text-[9px] px-1.5 py-0.5 border border-amber-700 text-amber-400 bg-zinc-900/60 uppercase tracking-wide">{t('experimentalBadge')}</span>}</div>
                     <div className="text-[10px] text-amber-700 uppercase tracking-wide mt-0.5">{save.factionLabel}</div>
                     <div className="text-[11px] text-zinc-500 mt-1">
                       {save.unitCount} units · {save.totalPts} pts · {formatDate(save.savedAt)}

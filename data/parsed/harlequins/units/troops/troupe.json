@@ -133,11 +133,13 @@
         }
     ],
     "abilities": [
-        "Anti-grav, Deflect, Parry, Terrifying(-1), <Harlequins>, Ward(4+)",
+        "Anti-grav, Deflect, Parry, Terrifying(-1), Ward(4+)",
         "Neuro disruptor: Roll 3D6 after a successful hit and compare it with the Leadership value of the unit. If your roll is higher, the target suffers one Mortal Wound."
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Harlequin"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

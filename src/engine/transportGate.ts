@@ -24,10 +24,15 @@ export function unitMovementInches(unit: Unit): number | null {
  * strict-Infantry check (which requires exact "Infantry" for the AOP cap) — here we care about
  * physical embark capability. */
 export function unitHasTransportOption(unit: Unit): boolean {
-  const t = unit.unit_type;
-  if (/jump[\s-]*pack/i.test(t)) return false;
-  if (/monstrous|gargantuan/i.test(t)) return false;
-  return t.toLowerCase().includes('infantry');
+  return typeCanEmbark(unit.unit_type);
+}
+
+/** The same test on a bare unit-type string, so a selection's EFFECTIVE type (an option that sets or
+ * adds a type) can be judged without a datasheet. */
+export function typeCanEmbark(unitType: string): boolean {
+  if (/jump[\s-]*pack/i.test(unitType)) return false;
+  if (/monstrous|gargantuan/i.test(unitType)) return false;
+  return unitType.toLowerCase().includes('infantry');
 }
 
 /** Returns a disabled-tooltip reason when `rule.lowMoveMustEmbark` blocks this unit from being

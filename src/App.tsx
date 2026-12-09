@@ -61,6 +61,7 @@ type Detachment = 'primary' | 'allied';
 // Lives in utils/factionLabel.ts now, and is re-exported here because half the app already
 // imports it from App. See that file for why a raw loader key must never reach the screen.
 import { FACTION_NAMES } from './utils/factionLabel';
+import { armyHasExperimentalRules } from './data/experimentalRules';
 export { FACTION_NAMES };
 
 // ── Inline army name editor ─────────────────────────────────────────────────
@@ -295,6 +296,16 @@ export default function App() {
   // Ref so the beforeunload handler sees current prefs without stale closure.
   const prefsRef = useRef(prefs);
   useEffect(() => { prefsRef.current = prefs; }, [prefs]);
+
+  // "Experimental rules" preference: an army whose codex has experimental rules is labelled Experimental while the preference is on. Keyed on the
+  // preference and the factions only, so unticking the box for one army (setup step) sticks until the factions change.
+  const armyFaction = useArmyStore(s => s.faction);
+  const armyAlly = useArmyStore(s => s.alliedFaction);
+  useEffect(() => {
+    if (prefs.experimentalRules && armyHasExperimentalRules(armyFaction, armyAlly) && !useArmyStore.getState().experimental) {
+      useArmyStore.getState().setExperimental(true);
+    }
+  }, [prefs.experimentalRules, armyFaction, armyAlly]);
 
   // A new screen starts at the top. The browser keeps the scroll offset of the page you left, so on
   // a phone — where the whole thing is one long column — picking a faction or pressing "Add Troops"
@@ -726,7 +737,7 @@ export default function App() {
       savedAt: Date.now(),
       totalPts: total,
       unitCount: army.length,
-      state: getSerializableState({ armyName: name, faction: savedFaction, engagement, pointLimit, hqMark, archetype, legacy, legacy2, legacy3: store.legacy3, traitSubChoices: store.traitSubChoices, traitPool, army, campaignTraitBonus: store.campaignTraitBonus, campaignId: store.campaignId, campaignFaction: store.campaignFaction, alliedFaction, alliedArchetype, alliedLegacy, alliedTraitPool, alliedHqMark }),
+      state: getSerializableState({ armyName: name, faction: savedFaction, engagement, pointLimit, hqMark, archetype, legacy, legacy2, legacy3: store.legacy3, traitSubChoices: store.traitSubChoices, traitPool, army, campaignTraitBonus: store.campaignTraitBonus, campaignId: store.campaignId, campaignFaction: store.campaignFaction, alliedFaction, alliedArchetype, alliedLegacy, alliedTraitPool, alliedHqMark, experimental: store.experimental }),
     };
 
     saveArmy(entry);

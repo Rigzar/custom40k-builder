@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v194j_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v195_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,266 +56,211 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: Tyranid Advanced Biomorphs priced by bioform, sheets of Custodes, Orks and Space Marines applied",
-    intro: "Advanced Biomorphs now cost what the unit's bioform says, units that can't be a mandatory selection stop filling the minimum, and the new Custodes, Orks and Space Marines sheets are in, on top of the Armory tags and the Mark Armoury change.",
+    title: "{v}: Core Rules 1.50, Hastarii, Harlequin Army Customisation and an Experimental rules switch",
+    intro: "The December sheets are in: Core Rules 1.50 (Strength D, skip token, any number of Dedicated Transports), the new Hastarii for Mechanicus, army customisation for Harlequins and a Preferences switch for the experimental rules of Custodes and Necrons.",
     install: "",
     sections: [
       { label: "General", rows: [
-        ["Unit Catalogue filter", "The Units step has a filter bar above the catalogue: search by name, keyword or ability text and, under the arrow, pick a keyword, an ability (\"Daemon\"), a weapon ability (AT, Auto Hit...) or a Mark (\"Can take a Mark\", \"Mark of Khorne\") (Unwise)."],
-        ["Skirmish: hide illegal units", "Battle Setup has a new switch in Skirmish that hides the units the datasheet already bars (2+ save, 4+ ward, Toughness above 8, combined armour above 34), with a count of how many are hidden (TeCrisis)."],
-        ["Armory weapons are tagged", "A weapon bought from the Armory carries a small Armory tag on the unit card, the print view and the battle view. Hover for the rule: a model fires all its datasheet weapons or one Armory weapon, and only one Armory weapon gives extra attacks (Sophtym)."],
-        ["Sheets updated", "Custodes 1.9, Orks 1.9 and Space Marines 1.18 are applied."],
-        ["Version badges", "The faction list shows the sheet in use: Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.18, Custodes 1.9, Grey Knights 1.5."],
-        ["Simple print shows weapon types", "Ranged weapons in the Simple print now have a Type column (Assault 2, Rapid Fire 1, Heavy 2...), so the number of shots can be read (Sophtym)."],
+        ["Core Rules 1.50", "Strength D no longer penetrates AV 10 or less automatically (an armor penetration roll of 2+ always penetrates), the skip token is used instead of activating and cannot be used two turns in a row, and Pinned halves only the movement statistic."],
+        ["Dedicated Transports", "Any number may be taken, as long as an eligible unit starts the game inside them: the cap now counts every unit that can embark, not only plain Infantry. Skirmish stays at 0-1."],
+        ["Experimental rules switch", "Preferences has a new \"Experimental rules\" box, off by default. With it on, an army whose faction has experimental rules (Custodes: incoming Strength -1; Necrons: Gauss -1 AP, Tesla Sunder) is saved and shown with an \"Experimental\" tag, and the print gets the rules block (Rigzar)."],
+        ["Sheets updated", "Custodes 1.10, Eldar 1.15, Dark Eldar 1.11, Necrons 1.16, Mechanicus 1.8, Harlequins 1.6, Imperial Guard, Space Marines, Tyranids, Chaos Space Marines, Knight Households and T'au."],
       ] },
-      { label: "Bugs", rows: [
-        ["Legion units get the army's Traits", "In a Space Marines army with the Legion archetype, the Horus Heresy Legiones Astartes units now receive and pay for the Traits the army selected; The Flesh is Weak still skips a unit that already has a ward save (R'shar, Dominic)."],
-        ["Daemon weapon abilities on multi-profile weapons", "Sinful (and the other Daemon weapon abilities aimed at a weapon) now show on every profile of a weapon that has several: the Slaanesh Power lance's Charge and Melee both read Precision(4+) (Unwise)."],
-        ["Tech-thralls upgrades", "A whole-unit upgrade priced per model (Revenant Alchemistry, +3) cost 300 points on ten models instead of 30; it is now charged once per model (TeCrisis, DemonGyro)."],
-        ["A Mark's Armoury goes with the Mark", "Changing or removing a Mark asks first and removes what was bought from the Mark armouries the unit no longer carries (a Chaos Lord made Nurgle kept Khorne and Slaanesh gear). A saved list that still has such items shows an error (DemonGyro)."],
-        ["Warded", "Warded now improves a ward save that comes from other gear: an Honor Guard with the Bladeguard upgrade and a Refractor field reads 4+, not 5+ (Unwise)."],
-        ["Can't be a mandatory selection", "The Eldar Avatar of Khaine and Yncarne, the Corsair Voidreavers and the T'au Support Turrets no longer count toward the HQ or Troops minimum, as their datasheets say."],
-        ["Ward saves written Ward(X+)", "The sheets now write ward saves as Ward(4+); the Bionics exemption, the Skirmish note and the Iron Within, Iron Without exemption still see them."],
+      { label: "Adeptus Mechanicus", rows: [
+        ["Hastarii", "Hastarii Exterminators (Elites, 235 pts) and Hastarii Fusiliers (Heavy Support, 340 pts) are in."],
       ] },
-      { label: "Tyranids", rows: [
-        ["Armory access", "41 units whose sheet says \"may select any number of Basic and Advanced Biomorphs\" now have the Armory for the whole unit, not only a promoted champion (DemonGyro, #329)."],
-        ["Advanced Biomorphs", "Acid Blood and the other Advanced Biomorphs cost the Advanced Bioform price on Trygons and the like (+5, not +1), Tusked and the four other Advanced-only ones can be taken, and Acid Blood and Infrasonic Roar give the right Retribution and Suppression (tick)."],
+      { label: "Harlequins", rows: [
+        ["Army customisation", "New archetypes Faolchu's Blade (Skyweavers and Voidweavers as Troops), The Heroes Path (third HQ slot, Great Harlequin becomes an Elite) and Visitors from the webway, plus the Dark, Light and Twilight traits."],
       ] },
-      { label: "Dark Eldar", rows: [
-        ["Reavers", "The Bladevanes weapon row is on the unit card, the print and the wiki (Dave, Ed)."],
+      { label: "Adeptus Custodes", rows: [
+        ["Vertus Praetors", "Minimum unit size is now 2."],
       ] },
-      { label: "Space Marines", rows: [
-        ["Death Watch", "Digital weapons is a real melee weapon on the unit card; the Hand flamer and Pyre pistol are Pistol 2, S3; bikes gain Devastating assault."],
-        ["Techmarine and Thunderfire Cannon", "The Techmarine may take a Flamer and a Plasma cutter for +13; the Thunderfire Cannon now has the Armory and one Veteran ability (Dominic)."],
-        ["Salamanders Armory", "Forgefather (15) and Miraculous constitution (12) are in. Same sheet pass: Nurgle's Revoltingly Resilient is 12 / 15 and the Votann Skimmer bike 83 pts, without Vanguard."],
-        ["Relic of the Chapter", "Offers its four enhancements again and can be taken several times (the sheet now says \"May be taken\"); Psychic training too (R'shar, DemonGyro)."],
-        ["Vehicle upgrades", "Vehicles can buy the vehicle upgrades of their Legacy armoury (Blessed hull, Overcharged engine, Teleport homing beacon, Auspex array, Blizzard shield)."],
-        ["The Flesh is Weak", "Now reaches vehicles; six other broken text checks work again, so the \"All models may...\" options follow the squad size."],
-      ] },
-      { label: "Orks", rows: [
-        ["Kill Rig", "The Kill Rig and the Battle Fortress list their Kustom jobs, like the Hunta Rig."],
-        ["Kommandos", "No longer print \"Can get one Kustom job\" with nothing to pick: the sheet dropped the line (DemonGyro)."],
+      { label: "Eldar", rows: [
+        ["Hemlock Wraithfighter", "Half the shots."],
       ] },
       { label: "Imperial Guard", rows: [
-        ["Penal Legion Squad", "Its two per-model upgrades are named as the sheet names them: Close combat weapon and Las pistol (+1), Lasgun (+2)."],
-      ] },
-      { label: "Inquisition", rows: [
-        ["Henchman Warband", "In a mixed warband each weapon now counts only the models that carry it (Arco flail 1, Las pistol 4, Paired shock chargers 2...), not the whole unit; a bought or swapped weapon takes the Shock chargers off by the same number (DemonGyro)."],
+        ["Fanatism", "Costs 5 points."],
       ] },
       { label: "Necrons", rows: [
-        ["Yngir C'tan Shard", "A C'tan Shard in an allied Yngir detachment is now an HQ with five upgrades and the +30 points, like the one in your own army (Sophtym, GH#332)."],
+        ["Canoptek", "Scarabs' explosion is Strength 4, AP -1; the Doomstalker has a second firing profile for the Doomsday blaster."],
+      ] },
+      { label: "Space Marines", rows: [
+        ["Watch spear", "Only for Lieutenants. Two more items in the Salamanders armory."],
+      ] },
+      { label: "Tyranids", rows: [
+        ["Prime and Von Ryan's", "The Tyranid Prime gains 1 Attack; Von Ryan's Leaper Brood gains +1 Strength and +1 Toughness and moves to Fast Attack."],
+      ] },
+      { label: "Bugs", rows: [
+        ["Battle-Pilgrym swap (TeCrisis)", "The Horus Heresy Skitarii Battle-Pilgrym Corpus option to swap the Voltlock arquebus added eight of each weapon and kept the arquebus; it now takes one away and adds one Power sword and one Voltlock handgun."],
+        ["Escalation", "The Fellblade, Spartan and their Chaos versions: the Laser destroyer reads Armorbane(1), as the sheet and Core Rules say, not Lance(1)."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Tyranid Advanced Biomorphs nach Bioform bepreist, Datenblätter von Custodes, Orks und Space Marines eingearbeitet",
-    intro: "Advanced Biomorphs kosten jetzt, was die Bioform der Einheit vorgibt, Einheiten, die keine verpflichtende Auswahl sein dürfen, füllen das Minimum nicht mehr, und die neuen Datenblätter von Custodes, Orks und Space Marines sind drin, zusätzlich zu den Armory-Kennzeichen und der Mal-Rüstkammer-Änderung.",
+    title: "{v}: Core Rules 1.50, Hastarii, Armeeanpassung der Harlequins und ein Schalter für experimentelle Regeln",
+    intro: "Die Dezember-Datenblätter sind eingearbeitet: Core Rules 1.50 (Stärke D, Skip-Marker, beliebig viele Dedicated Transports), die neuen Hastarii für Mechanicus, Armeeanpassung für Harlequins und ein Schalter in den Einstellungen für die experimentellen Regeln von Custodes und Necrons.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
-        ["Einheitenkatalog-Filter", "Der Einheiten-Schritt hat über dem Katalog eine Filterleiste: Suche nach Name, Schlüsselwort oder Fähigkeitstext und, unter dem Pfeil, die Auswahl eines Schlüsselworts, einer Fähigkeit (\"Daemon\"), einer Waffenfähigkeit (AT, Auto Hit...) oder eines Mals (\"Kann ein Mal erhalten\", \"Mal von Khorne\") (Unwise)."],
-        ["Skirmish: nicht erlaubte Einheiten ausblenden", "Battle Setup hat im Skirmish einen neuen Schalter, der Einheiten ausblendet, die das Datenblatt schon ausschließt (2+ Rettungswurf, 4+ Ward, Widerstand über 8, kombinierte Panzerung über 34), mit der Anzahl der ausgeblendeten (TeCrisis)."],
-        ["Armory-Waffen sind markiert", "Eine Waffe aus der Armory trägt auf Einheitenkarte, Druckansicht und Kampfansicht ein kleines Armory-Kennzeichen. Hover zeigt die Regel: Ein Modell schießt mit allen Waffen seines Datenblatts oder mit einer Armory-Waffe, und nur eine Armory-Waffe gibt Extra Attacks (Sophtym)."],
-        ["Datenblätter aktualisiert", "Custodes 1.9, Orks 1.9 und Space Marines 1.18 sind eingearbeitet."],
-        ["Versionsanzeige", "Die Fraktionsliste zeigt das verwendete Datenblatt: Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.18, Custodes 1.9, Grey Knights 1.5."],
-        ["Simple-Druck zeigt Waffentypen", "Fernkampfwaffen im Simple-Druck haben jetzt eine Typ-Spalte (Assault 2, Rapid Fire 1, Heavy 2...), sodass die Zahl der Schüsse lesbar ist (Sophtym)."],
+        ["Core Rules 1.50", "Stärke D durchschlägt Panzerung 10 oder weniger nicht mehr automatisch (ein Panzerungsdurchschlagswurf von 2+ durchschlägt immer), der Skip-Marker ersetzt das Aktivieren und kann nicht in zwei Runden hintereinander genutzt werden, und Pinned halbiert nur den Bewegungswert."],
+        ["Dedicated Transports", "Beliebig viele sind erlaubt, solange eine berechtigte Einheit das Spiel darin beginnt: Die Grenze zählt jetzt jede Einheit, die einsteigen kann, nicht nur normale Infanterie. Skirmish bleibt bei 0-1."],
+        ["Schalter für experimentelle Regeln", "Die Einstellungen haben ein neues Feld \"Experimentelle Regeln\", standardmäßig aus. Ist es an, wird eine Armee, deren Fraktion experimentelle Regeln hat (Custodes: eingehende Stärke -1; Necrons: Gauss -1 AP, Tesla Sunder), mit dem Kennzeichen \"Experimentell\" gespeichert und angezeigt, und der Druck enthält den Regelblock (Rigzar)."],
+        ["Datenblätter aktualisiert", "Custodes 1.10, Eldar 1.15, Dark Eldar 1.11, Necrons 1.16, Mechanicus 1.8, Harlequins 1.6, Imperial Guard, Space Marines, Tyranids, Chaos Space Marines, Knight Households und T'au."],
       ] },
-      { label: "Fehler", rows: [
-        ["Legionseinheiten erhalten die Armee-Traits", "In einer Space-Marines-Armee mit dem Legion-Archetyp erhalten die Einheiten der Horus Heresy Legiones Astartes jetzt die gewählten Traits der Armee und bezahlen sie; The Flesh is Weak überspringt weiterhin eine Einheit, die schon einen Ward-Save hat (R'shar, Dominic)."],
-        ["Dämonenwaffen-Fähigkeiten bei Waffen mit mehreren Profilen", "Sinful (und die anderen Dämonenwaffen-Fähigkeiten, die auf eine Waffe zielen) erscheint jetzt auf jedem Profil einer Waffe mit mehreren: Charge und Melee der Slaanesh-Power-Lance zeigen beide Precision(4+) (Unwise)."],
-        ["Tech-thralls-Aufwertungen", "Eine Aufwertung für die ganze Einheit mit Preis pro Modell (Revenant Alchemistry, +3) kostete bei zehn Modellen 300 statt 30 Punkte; jetzt wird sie einmal pro Modell berechnet (TeCrisis, DemonGyro)."],
-        ["Die Rüstkammer eines Mals geht mit dem Mal", "Beim Ändern oder Entfernen eines Mals wird zuerst gefragt, dann entfällt, was aus den Mal-Rüstkammern gekauft wurde, die die Einheit nicht mehr trägt (ein Chaos Lord, der zu Nurgle wurde, behielt Khorne- und Slaanesh-Ausrüstung). Eine gespeicherte Liste mit solchen Gegenständen zeigt einen Fehler (DemonGyro)."],
-        ["Warded", "Warded verbessert jetzt einen Ward-Rettungswurf, der von anderer Ausrüstung kommt: Eine Honor Guard mit dem Bladeguard-Upgrade und einem Refractor field steht auf 4+, nicht 5+ (Unwise)."],
-        ["Keine verpflichtende Auswahl", "Avatar of Khaine und Yncarne der Eldar, Corsair Voidreavers und Support Turrets der T'au zählen nicht mehr für das HQ- bzw. Truppen-Minimum, wie es ihre Datenblätter sagen."],
-        ["Ward-Rettungswürfe als Ward(X+)", "Die Datenblätter schreiben Ward-Rettungswürfe jetzt als Ward(4+); die Bionics-Ausnahme, der Skirmish-Hinweis und die Ausnahme von Iron Within, Iron Without erkennen sie weiterhin."],
+      { label: "Adeptus Mechanicus", rows: [
+        ["Hastarii", "Hastarii Exterminators (Elite, 235 Pkt.) und Hastarii Fusiliers (Schwere Unterstützung, 340 Pkt.) sind dabei."],
       ] },
-      { label: "Tyranids", rows: [
-        ["Rüstkammerzugang", "41 Einheiten, deren Datenblatt „beliebig viele Basic und Advanced Biomorphs“ erlaubt, haben die Rüstkammer jetzt für die ganze Einheit, nicht nur für einen beförderten Anführer (DemonGyro, #329)."],
-        ["Advanced Biomorphs", "Acid Blood und die anderen Advanced Biomorphs kosten bei Trygons und Co. den Advanced-Bioform-Preis (+5 statt +1), Tusked und die vier weiteren nur für Advanced Bioforms sind wählbar, und Acid Blood und Infrasonic Roar geben das richtige Retribution und Suppression (tick)."],
+      { label: "Harlequins", rows: [
+        ["Armeeanpassung", "Neue Archetypen Faolchu's Blade (Skyweavers und Voidweavers als Truppen), The Heroes Path (dritter HQ-Platz, Great Harlequin wird Elite) und Visitors from the webway, dazu die Merkmale Dark, Light und Twilight."],
       ] },
-      { label: "Dark Eldar", rows: [
-        ["Reavers", "Die Waffenzeile der Bladevanes steht auf Einheitenkarte, Druck und Wiki (Dave, Ed)."],
+      { label: "Adeptus Custodes", rows: [
+        ["Vertus Praetors", "Die Mindestgröße der Einheit ist jetzt 2."],
       ] },
-      { label: "Space Marines", rows: [
-        ["Death Watch", "Digital weapons ist eine echte Nahkampfwaffe auf der Einheitenkarte; Hand flamer und Pyre pistol sind Pistol 2, S3; Bikes erhalten Devastating assault."],
-        ["Techmarine und Thunderfire Cannon", "Der Techmarine kann für +13 einen Flamer und einen Plasma cutter nehmen; die Thunderfire Cannon hat jetzt die Rüstkammer und eine Veteranenfähigkeit (Dominic)."],
-        ["Salamanders-Rüstkammer", "Forgefather (15) und Miraculous constitution (12) sind dabei. Gleicher Datenblatt-Durchgang: Nurgles Revoltingly Resilient kostet 12 / 15 und das Votann-Skimmer bike 83 Pkt., ohne Vanguard."],
-        ["Relic of the Chapter", "Bietet wieder ihre vier Verbesserungen und kann mehrfach genommen werden (das Datenblatt sagt jetzt \"May be taken\"); Psychic training ebenso (R'shar, DemonGyro)."],
-        ["Fahrzeug-Upgrades", "Fahrzeuge können die Fahrzeug-Upgrades ihrer Legacy-Rüstkammer kaufen (Blessed hull, Overcharged engine, Teleport homing beacon, Auspex array, Blizzard shield)."],
-        ["The Flesh is Weak", "Erreicht jetzt Fahrzeuge; sechs weitere defekte Textprüfungen funktionieren wieder, daher folgen die \"All models may...\"-Optionen der Trupp-Größe."],
-      ] },
-      { label: "Orks", rows: [
-        ["Kill Rig", "Kill Rig und Battle Fortress listen ihre Kustom jobs, wie der Hunta Rig."],
-        ["Kommandos", "Zeigen nicht mehr \"Can get one Kustom job\" ohne etwas zum Wählen: das Datenblatt hat die Zeile gestrichen (DemonGyro)."],
+      { label: "Eldar", rows: [
+        ["Hemlock Wraithfighter", "Halbe Schusszahl."],
       ] },
       { label: "Imperial Guard", rows: [
-        ["Penal Legion Squad", "Die zwei Upgrades pro Modell heißen wie im Datenblatt: Close combat weapon and Las pistol (+1), Lasgun (+2)."],
-      ] },
-      { label: "Inquisition", rows: [
-        ["Henchman Warband", "In einer gemischten Warband z\u00e4hlt jede Waffe jetzt nur die Modelle, die sie tragen (Arco flail 1, Las pistol 4, Paired shock chargers 2...), nicht die ganze Einheit; eine gekaufte oder getauschte Waffe nimmt die Shock chargers um dieselbe Zahl weg (DemonGyro)."],
+        ["Fanatism", "Kostet 5 Punkte."],
       ] },
       { label: "Necrons", rows: [
-        ["Yngir C'tan Shard", "Ein C'tan Shard in einem verbündeten Yngir-Kontingent ist jetzt ein HQ mit fünf Aufwertungen und den +30 Punkten, wie der in der eigenen Armee (Sophtym, GH#332)."],
+        ["Canoptek", "Die Explosion der Scarabs ist Stärke 4, AP -1; der Doomstalker hat ein zweites Feuerprofil für den Doomsday blaster."],
+      ] },
+      { label: "Space Marines", rows: [
+        ["Watch spear", "Nur für Lieutenants. Zwei weitere Gegenstände in der Salamanders-Armory."],
+      ] },
+      { label: "Tyranids", rows: [
+        ["Prime und Von Ryan's", "Der Tyranid Prime erhält 1 Attacke; Von Ryan's Leaper Brood erhält +1 Stärke und +1 Widerstand und wechselt zu Fast Attack."],
+      ] },
+      { label: "Fehler", rows: [
+        ["Battle-Pilgrym-Tausch (TeCrisis)", "Die Option der Horus-Heresy-Skitarii Battle-Pilgrym Corpus, die Voltlock arquebus zu tauschen, fügte acht von jeder Waffe hinzu und behielt die arquebus; jetzt nimmt sie eine weg und fügt ein Power sword und eine Voltlock handgun hinzu."],
+        ["Escalation", "Fellblade, Spartan und ihre Chaos-Versionen: Der Laser destroyer lautet Armorbane(1), wie im Datenblatt und in den Core Rules, nicht Lance(1)."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: biomorfos Advanced de Tyranids por bioforma, hojas de Custodes, Orks y Space Marines aplicadas",
-    intro: "Los biomorfos Advanced cuestan ahora lo que dice la bioforma de la unidad, las unidades que no pueden ser selección obligatoria dejan de llenar el mínimo, y las hojas nuevas de Custodes, Orks y Space Marines están aplicadas, además de las etiquetas de armería y el cambio de la armería de Marca.",
+    title: "{v}: Core Rules 1.50, Hastarii, personalización de ejército de Harlequins e interruptor de reglas experimentales",
+    intro: "Las hojas de diciembre están dentro: Core Rules 1.50 (Fuerza D, ficha de salto, cualquier número de Transportes Dedicados), los nuevos Hastarii de Mechanicus, personalización de ejército para Harlequins y un interruptor en Preferencias para las reglas experimentales de Custodes y Necrons.",
     install: "",
     sections: [
       { label: "General", rows: [
-        ["Filtro del catálogo de unidades", "El paso de Unidades tiene una barra de filtros sobre el catálogo: busca por nombre, keyword o texto de habilidad y, bajo la flecha, elige una keyword, una habilidad (\"Daemon\"), una habilidad de arma (AT, Auto Hit...) o una Marca (\"Puede tomar una Marca\", \"Marca de Khorne\") (Unwise)."],
-        ["Skirmish: ocultar unidades no legales", "Battle Setup tiene un interruptor nuevo en Skirmish que oculta las unidades que la hoja ya prohíbe (salvación 2+, ward 4+, Resistencia mayor que 8, armadura combinada mayor que 34), con el número de ocultas (TeCrisis)."],
-        ["Las armas de armería están marcadas", "Un arma comprada en la armería lleva una etiqueta Armería en la ficha, la impresión y la vista de batalla. Pasa el ratón para ver la regla: un modelo dispara con todas las armas de su hoja o con una arma de armería, y solo una arma de armería da ataques extra (Sophtym)."],
-        ["Hojas actualizadas", "Custodes 1.9, Orks 1.9 y Space Marines 1.18 aplicadas."],
-        ["Etiquetas de versión", "La lista de facciones muestra la hoja en uso: Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.18, Custodes 1.9, Grey Knights 1.5."],
-        ["La impresión Simple muestra el tipo de arma", "Las armas a distancia de la impresión Simple tienen ahora una columna Tipo (Assault 2, Rapid Fire 1, Heavy 2...), así se leen los disparos (Sophtym)."],
+        ["Core Rules 1.50", "La Fuerza D ya no penetra automáticamente el blindaje 10 o menos (una tirada de penetración de 2+ siempre penetra), la ficha de salto se usa en lugar de activar y no puede usarse dos turnos seguidos, y Pinned reduce a la mitad solo el movimiento."],
+        ["Transportes Dedicados", "Se puede llevar cualquier número, siempre que una unidad elegible empiece la partida dentro: el tope cuenta ahora cada unidad que puede embarcar, no solo la Infantería normal. Skirmish sigue en 0-1."],
+        ["Interruptor de reglas experimentales", "Preferencias tiene una casilla nueva \"Reglas experimentales\", apagada por defecto. Con ella activa, un ejército cuya facción tiene reglas experimentales (Custodes: Fuerza entrante -1; Necrons: Gauss -1 AP, Tesla Sunder) se guarda y se muestra con la etiqueta \"Experimental\", y la impresión incluye el bloque de reglas (Rigzar)."],
+        ["Hojas actualizadas", "Custodes 1.10, Eldar 1.15, Dark Eldar 1.11, Necrons 1.16, Mechanicus 1.8, Harlequins 1.6, Imperial Guard, Space Marines, Tyranids, Chaos Space Marines, Knight Households y T'au."],
       ] },
-      { label: "Errores", rows: [
-        ["Las unidades de Legión reciben los Traits del ejército", "En un ejército de Space Marines con el arquetipo Legion, las unidades de las Legiones Astartes de Horus Heresy ahora reciben y pagan los Traits que eligió el ejército; The Flesh is Weak sigue omitiendo a una unidad que ya tiene un ward save (R'shar, Dominic)."],
-        ["Habilidades de arma demoníaca en armas con varios perfiles", "Sinful (y las demás habilidades de arma demoníaca dirigidas a un arma) ahora aparecen en todos los perfiles de un arma con varios: Charge y Melee de la Power lance de Slaanesh muestran Precision(4+) (Unwise)."],
-        ["Mejoras de los Tech-thralls", "Una mejora para toda la unidad con precio por modelo (Revenant Alchemistry, +3) costaba 300 puntos con diez modelos en vez de 30; ahora se cobra una vez por modelo (TeCrisis, DemonGyro)."],
-        ["La armería de una Marca se va con la Marca", "Cambiar o quitar una Marca pregunta antes y quita lo comprado en las armerías de Marca que la unidad ya no lleva (un Chaos Lord pasado a Nurgle conservaba equipo de Khorne y Slaanesh). Una lista guardada que aún tenga esos objetos muestra un error (DemonGyro)."],
-        ["Warded", "Warded ahora mejora una salvación de ward que viene de otro equipo: una Honor Guard con la mejora Bladeguard y un Refractor field queda en 4+, no en 5+ (Unwise)."],
-        ["Selección obligatoria", "El Avatar of Khaine y el Yncarne de Eldar, los Corsair Voidreavers y las Support Turrets de T'au ya no cuentan para el mínimo de HQ o Tropas, como dicen sus hojas."],
-        ["Salvaciones ward escritas Ward(X+)", "Las hojas ahora escriben las salvaciones ward como Ward(4+); la exención de Bionics, la nota de Skirmish y la exención de Iron Within, Iron Without las siguen reconociendo."],
+      { label: "Adeptus Mechanicus", rows: [
+        ["Hastarii", "Hastarii Exterminators (Elites, 235 pts) y Hastarii Fusiliers (Apoyo pesado, 340 pts) ya están."],
       ] },
-      { label: "Tyranids", rows: [
-        ["Acceso a la armería", "41 unidades cuya hoja dice \"cualquier número de biomorfos Basic y Advanced\" tienen ahora la armería para toda la unidad, no solo para un campeón promovido (DemonGyro, #329)."],
-        ["Biomorfos Advanced", "Acid Blood y los demás biomorfos Advanced cuestan el precio de Advanced Bioform en Trygons y similares (+5, no +1), Tusked y los otros cuatro solo para Advanced Bioform se pueden coger, y Acid Blood e Infrasonic Roar dan la Retribution y la Suppression correctas (tick)."],
+      { label: "Harlequins", rows: [
+        ["Personalización de ejército", "Arquetipos nuevos Faolchu's Blade (Skyweavers y Voidweavers como Tropas), The Heroes Path (tercer hueco de HQ, el Great Harlequin pasa a Élite) y Visitors from the webway, más los rasgos Dark, Light y Twilight."],
       ] },
-      { label: "Dark Eldar", rows: [
-        ["Reavers", "La fila del arma Bladevanes está en la ficha, la impresión y el wiki (Dave, Ed)."],
+      { label: "Adeptus Custodes", rows: [
+        ["Vertus Praetors", "El tamaño mínimo de la unidad es ahora 2."],
       ] },
-      { label: "Space Marines", rows: [
-        ["Death Watch", "Digital weapons es un arma cuerpo a cuerpo real en la ficha; el Hand flamer y la Pyre pistol son Pistol 2, S3; las motos ganan Devastating assault."],
-        ["Techmarine y Thunderfire Cannon", "El Techmarine puede llevar un Flamer y un Plasma cutter por +13; la Thunderfire Cannon ahora tiene Armería y una habilidad de veterano (Dominic)."],
-        ["Armería de Salamanders", "Entran Forgefather (15) y Miraculous constitution (12). En la misma pasada: Revoltingly Resilient de Nurgle cuesta 12 / 15 y la Skimmer bike de Votann 83 pts, sin Vanguard."],
-        ["Relic of the Chapter", "Vuelve a ofrecer sus cuatro mejoras y se puede coger varias veces (la hoja ahora dice \"May be taken\"); Psychic training también (R'shar, DemonGyro)."],
-        ["Mejoras de vehículo", "Los vehículos pueden comprar las mejoras de vehículo de su armería de Legado (Blessed hull, Overcharged engine, Teleport homing beacon, Auspex array, Blizzard shield)."],
-        ["The Flesh is Weak", "Ahora llega a los vehículos; otras seis comprobaciones de texto rotas funcionan de nuevo, así que las opciones \"All models may...\" siguen el tamaño del escuadrón."],
-      ] },
-      { label: "Orks", rows: [
-        ["Kill Rig", "El Kill Rig y el Battle Fortress listan sus Kustom jobs, como el Hunta Rig."],
-        ["Kommandos", "Ya no muestran \"Can get one Kustom job\" sin nada que elegir: la hoja quitó esa línea (DemonGyro)."],
+      { label: "Eldar", rows: [
+        ["Hemlock Wraithfighter", "La mitad de los disparos."],
       ] },
       { label: "Imperial Guard", rows: [
-        ["Penal Legion Squad", "Sus dos mejoras por modelo se llaman como en la hoja: Close combat weapon and Las pistol (+1), Lasgun (+2)."],
-      ] },
-      { label: "Inquisition", rows: [
-        ["Henchman Warband", "En una banda mixta cada arma cuenta ahora solo los modelos que la llevan (Arco flail 1, Las pistol 4, Paired shock chargers 2...), no toda la unidad; un arma comprada o cambiada quita los Shock chargers en la misma cantidad (DemonGyro)."],
+        ["Fanatism", "Cuesta 5 puntos."],
       ] },
       { label: "Necrons", rows: [
-        ["C'tan Shard de Yngir", "Un C'tan Shard en un destacamento aliado Yngir es ahora un HQ con cinco mejoras y los +30 puntos, igual que el del ejército propio (Sophtym, GH#332)."],
+        ["Canoptek", "La explosión de los Scarabs es Fuerza 4, AP -1; el Doomstalker tiene un segundo perfil de disparo para el Doomsday blaster."],
+      ] },
+      { label: "Space Marines", rows: [
+        ["Watch spear", "Solo para Lieutenants. Dos objetos más en la armería de Salamanders."],
+      ] },
+      { label: "Tyranids", rows: [
+        ["Prime y Von Ryan's", "El Tyranid Prime gana 1 Ataque; Von Ryan's Leaper Brood gana +1 Fuerza y +1 Resistencia y pasa a Ataque rápido."],
+      ] },
+      { label: "Errores", rows: [
+        ["Cambio del Battle-Pilgrym (TeCrisis)", "La opción del Battle-Pilgrym Corpus de los Skitarii de Horus Heresy para cambiar la Voltlock arquebus añadía ocho de cada arma y se quedaba con la arquebus; ahora quita una y añade una Power sword y una Voltlock handgun."],
+        ["Escalation", "Fellblade, Spartan y sus versiones Chaos: el Laser destroyer pone Armorbane(1), como dicen la hoja y las Core Rules, no Lance(1)."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: Advanced Biomorphs тиранидов по цене Bioform, листы Custodes, Orks и Space Marines применены",
-    intro: "Advanced Biomorphs теперь стоят столько, сколько указывает Bioform отряда, отряды, которые не могут быть обязательным выбором, больше не закрывают минимум, а новые листы Custodes, Orks и Space Marines применены — в дополнение к меткам арсенала и изменению арсенала Метки.",
+    title: "{v}: Core Rules 1.50, Hastarii, настройка армии Harlequins и переключатель экспериментальных правил",
+    intro: "Декабрьские листы применены: Core Rules 1.50 (Сила D, жетон пропуска, любое число Dedicated Transports), новые Hastarii для Mechanicus, настройка армии для Harlequins и переключатель в настройках для экспериментальных правил Custodes и Necrons.",
     install: "",
     sections: [
       { label: "Общее", rows: [
-        ["Фильтр каталога отрядов", "На шаге «Отряды» над каталогом есть панель фильтров: поиск по названию, ключевому слову или тексту способности, а под стрелкой — выбор ключевого слова, способности (\"Daemon\"), способности оружия (AT, Auto Hit...) или Метки (\"Может взять Метку\", \"Метка Khorne\") (Unwise)."],
-        ["Skirmish: скрыть недопустимые отряды", "В Battle Setup для Skirmish появился переключатель, скрывающий отряды, которые уже запрещены по листу данных (сейв 2+, ward 4+, Стойкость выше 8, суммарная броня выше 34), с числом скрытых (TeCrisis)."],
-        ["Оружие из арсенала помечено", "Оружие, купленное в арсенале, получает метку «Арсенал» в карточке отряда, в печатной версии и в боевом виде. Наведите курсор, чтобы увидеть правило: модель стреляет всем оружием из своей карточки или одним оружием из арсенала, и только одно оружие из арсенала даёт дополнительные атаки (Sophtym)."],
-        ["Листы обновлены", "Применены Custodes 1.9, Orks 1.9 и Space Marines 1.18."],
-        ["Метки версий", "Список фракций показывает используемый лист: Chaos Space Marines 1.13, Chaos Daemons 1.4, Space Marines 1.18, Custodes 1.9, Grey Knights 1.5."],
-        ["Простая печать показывает тип оружия", "У дальнобойного оружия в Простой печати теперь есть колонка «Тип» (Assault 2, Rapid Fire 1, Heavy 2...), поэтому число выстрелов можно прочитать (Sophtym)."],
+        ["Core Rules 1.50", "Сила D больше не пробивает броню 10 и ниже автоматически (бросок на пробитие 2+ пробивает всегда), жетон пропуска используется вместо активации и не может применяться два хода подряд, а Pinned уменьшает вдвое только движение."],
+        ["Dedicated Transports", "Можно брать любое число, если подходящий отряд начинает игру внутри: предел теперь считает каждый отряд, который может сесть, а не только обычную пехоту. В Skirmish по-прежнему 0-1."],
+        ["Переключатель экспериментальных правил", "В настройках появилась галочка «Экспериментальные правила», по умолчанию выключена. Когда она включена, армия, у фракции которой есть экспериментальные правила (Custodes: входящая Сила -1; Necrons: Gauss -1 AP, Tesla Sunder), сохраняется и показывается с меткой «Экспериментально», а в печать добавляется блок правил (Rigzar)."],
+        ["Листы обновлены", "Custodes 1.10, Eldar 1.15, Dark Eldar 1.11, Necrons 1.16, Mechanicus 1.8, Harlequins 1.6, Imperial Guard, Space Marines, Tyranids, Chaos Space Marines, Knight Households и T'au."],
       ] },
-      { label: "Ошибки", rows: [
-        ["Подразделения Легиона получают черты армии", "В армии Space Marines с архетипом Legion подразделения Horus Heresy Legiones Astartes теперь получают выбранные армией черты и оплачивают их; The Flesh is Weak по-прежнему пропускает отряд, у которого уже есть ward save (R'shar, Dominic)."],
-        ["Способности демонического оружия у оружия с несколькими профилями", "Sinful (и другие способности демонического оружия, нацеленные на оружие) теперь отображаются на каждом профиле оружия с несколькими: у силового копья Слаанеш и Charge, и Melee показывают Precision(4+) (Unwise)."],
-        ["Улучшения Tech-thralls", "Улучшение для всего отряда с ценой за модель (Revenant Alchemistry, +3) стоило 300 очков за десять моделей вместо 30; теперь оно оплачивается один раз за модель (TeCrisis, DemonGyro)."],
-        ["Арсенал Метки уходит вместе с Меткой", "Смена или снятие Метки сначала спрашивает, затем убирает купленное в арсеналах Метки, которой у отряда больше нет (Chaos Lord, ставший Nurgle, сохранял снаряжение Khorne и Slaanesh). Сохранённый список с такими предметами показывает ошибку (DemonGyro)."],
-        ["Warded", "Warded теперь улучшает ward, полученный от другого снаряжения: Honor Guard с улучшением Bladeguard и Refractor field имеет 4+, а не 5+ (Unwise)."],
-        ["Обязательный выбор", "Avatar of Khaine и Yncarne у Eldar, Corsair Voidreavers и Support Turrets у T'au больше не считаются в минимум HQ или Troops, как сказано в их карточках."],
-        ["Ward записан как Ward(X+)", "В листах ward теперь записан как Ward(4+); исключение Bionics, пометка Skirmish и исключение Iron Within, Iron Without по-прежнему его распознают."],
+      { label: "Adeptus Mechanicus", rows: [
+        ["Hastarii", "Добавлены Hastarii Exterminators (Элита, 235 очк.) и Hastarii Fusiliers (Тяжёлая поддержка, 340 очк.)."],
       ] },
-      { label: "Tyranids", rows: [
-        ["Доступ к арсеналу", "41 отряд, в карточке которого сказано «любое число биоморфов Basic и Advanced», теперь имеет арсенал для всего отряда, а не только для повышенного лидера (DemonGyro, #329)."],
-        ["Advanced Biomorphs", "Acid Blood и остальные Advanced Biomorphs у Trygon и подобных стоят по цене Advanced Bioform (+5, а не +1), Tusked и ещё четыре только для Advanced Bioform можно брать, а Acid Blood и Infrasonic Roar дают верные Retribution и Suppression (tick)."],
+      { label: "Harlequins", rows: [
+        ["Настройка армии", "Новые архетипы Faolchu's Blade (Skyweavers и Voidweavers как Основа), The Heroes Path (третий слот HQ, Great Harlequin становится Элитой) и Visitors from the webway, а также черты Dark, Light и Twilight."],
       ] },
-      { label: "Dark Eldar", rows: [
-        ["Reavers", "Строка оружия Bladevanes есть в карточке отряда, в печати и в вики (Dave, Ed)."],
+      { label: "Adeptus Custodes", rows: [
+        ["Vertus Praetors", "Минимальный размер отряда теперь 2."],
       ] },
-      { label: "Space Marines", rows: [
-        ["Death Watch", "Digital weapons — настоящее оружие ближнего боя в карточке; Hand flamer и Pyre pistol — Pistol 2, S3; байки получают Devastating assault."],
-        ["Techmarine и Thunderfire Cannon", "Techmarine может взять Flamer и Plasma cutter за +13; у Thunderfire Cannon теперь есть Оружейная и одна способность ветерана (Dominic)."],
-        ["Оружейная Salamanders", "Добавлены Forgefather (15) и Miraculous constitution (12). Там же: Revoltingly Resilient у Nurgle стоит 12 / 15, а Skimmer bike у Votann — 83 очка и без Vanguard."],
-        ["Relic of the Chapter", "Снова предлагает четыре улучшения и берётся несколько раз (лист теперь пишет \"May be taken\"); Psychic training тоже (R'shar, DemonGyro)."],
-        ["Улучшения техники", "Техника может покупать улучшения техники из своей Legacy-оружейной (Blessed hull, Overcharged engine, Teleport homing beacon, Auspex array, Blizzard shield)."],
-        ["The Flesh is Weak", "Теперь действует на технику; ещё шесть сломанных текстовых проверок снова работают, поэтому опции \"All models may...\" следуют размеру отряда."],
-      ] },
-      { label: "Orks", rows: [
-        ["Kill Rig", "Kill Rig и Battle Fortress показывают свои Kustom job, как Hunta Rig."],
-        ["Kommandos", "Больше не показывают \"Can get one Kustom job\", когда выбирать нечего: лист убрал эту строку (DemonGyro)."],
+      { label: "Eldar", rows: [
+        ["Hemlock Wraithfighter", "Вдвое меньше выстрелов."],
       ] },
       { label: "Imperial Guard", rows: [
-        ["Penal Legion Squad", "Два улучшения на модель называются как в листе: Close combat weapon and Las pistol (+1), Lasgun (+2)."],
-      ] },
-      { label: "Inquisition", rows: [
-        ["Henchman Warband", "В смешанном отряде каждое оружие теперь считает только моделей, которые его несут (Arco flail 1, Las pistol 4, Paired shock chargers 2...), а не весь отряд; купленное или замененное оружие убирает Shock chargers на то же число (DemonGyro)."],
+        ["Fanatism", "Стоит 5 очков."],
       ] },
       { label: "Necrons", rows: [
-        ["C'tan Shard Yngir", "C'tan Shard в союзном отряде Yngir теперь HQ с пятью улучшениями и +30 очками, как в собственной армии (Sophtym, GH#332)."],
+        ["Canoptek", "Взрыв Scarabs: Сила 4, AP -1; у Doomstalker появился второй профиль стрельбы для Doomsday blaster."],
+      ] },
+      { label: "Space Marines", rows: [
+        ["Watch spear", "Только для Lieutenants. Ещё два предмета в арсенале Salamanders."],
+      ] },
+      { label: "Tyranids", rows: [
+        ["Prime и Von Ryan's", "Tyranid Prime получает 1 Атаку; Von Ryan's Leaper Brood получает +1 Силу и +1 Стойкость и переходит в Fast Attack."],
+      ] },
+      { label: "Ошибки", rows: [
+        ["Обмен у Battle-Pilgrym (TeCrisis)", "Опция Skitarii Battle-Pilgrym Corpus из Horus Heresy заменить Voltlock arquebus добавляла по восемь единиц каждого оружия и оставляла arquebus; теперь она убирает одну и добавляет один Power sword и один Voltlock handgun."],
+        ["Escalation", "Fellblade, Spartan и их версии Chaos: Laser destroyer теперь Armorbane(1), как в листе и Core Rules, а не Lance(1)."],
       ] },
     ],
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: Tyranid の Advanced Biomorphs をバイオフォーム別価格に、Custodes・Orks・Space Marines のシートを反映",
-    intro: "Advanced Biomorphs は部隊のバイオフォームどおりの価格になり、必須の選択になれないユニットは最低数を満たさなくなり、新しい Custodes・Orks・Space Marines のシートを反映しました。武器庫タグと印の武器庫の変更に加えての更新です。",
+    title: "{v}: Core Rules 1.50、Hastarii、Harlequinの軍隊カスタマイズ、実験的ルールのスイッチ",
+    intro: "12月のシートを反映しました。Core Rules 1.50(強さD、スキップトークン、Dedicated Transportsの数制限なし)、Mechanicusの新しいHastarii、Harlequinの軍隊カスタマイズ、CustodesとNecronsの実験的ルールを切り替える設定スイッチです。",
     install: "",
     sections: [
       { label: "全般", rows: [
-        ["ユニットカタログのフィルター", "ユニットの手順で、カタログの上にフィルターバーが追加されました。名前、キーワード、能力テキストで検索でき、矢印の下でキーワード、能力（\"Daemon\"）、武器能力（AT、Auto Hitなど）、マーク（\"マークを持てる\"、\"Khorneのマーク\"）を選べます (Unwise)。"],
-        ["Skirmish: 使えないユニットを隠す", "Battle Setup のSkirmishに、データシートで既に禁止されているユニット(2+セーブ、4+ウォード、耐久8超、合計装甲34超)を隠すスイッチが加わり、隠した数も表示されます (TeCrisis)。"],
-        ["武器庫の武器にタグ", "武器庫で購入した武器には、ユニットカード、印刷ビュー、バトルビューで小さな「武器庫」タグが付きます。ホバーでルールを表示：モデルはデータシートの全ての武器、または武器庫の武器1つで射撃し、追加攻撃を与えられる武器庫の武器は1つだけです (Sophtym)。"],
-        ["シート更新", "Custodes 1.9、Orks 1.9、Space Marines 1.18 を反映しました。"],
-        ["バージョン表示", "勢力リストに使用中のシートを表示します：Chaos Space Marines 1.13、Chaos Daemons 1.4、Space Marines 1.18、Custodes 1.9、Grey Knights 1.5。"],
-        ["シンプル印刷に武器の種別を表示", "シンプル印刷の遠距離武器に種別の列（Assault 2、Rapid Fire 1、Heavy 2…）が付き、射撃回数が読めるようになりました（Sophtym）。"],
+        ["Core Rules 1.50", "強さDは装甲10以下を自動では貫通しなくなりました(貫通ロール2+は常に貫通)。スキップトークンは起動の代わりに使い、2ターン連続では使えません。Pinnedは移動値だけを半分にします。"],
+        ["Dedicated Transports", "対象のユニットが中でゲームを始める限り、何台でも選べます。上限は通常の歩兵だけでなく、搭乗できるすべてのユニットを数えます。Skirmishは0-1のままです。"],
+        ["実験的ルールのスイッチ", "設定に「実験的ルール」のチェックボックスが加わりました(初期値はオフ)。オンにすると、実験的ルールを持つ勢力(Custodes:受ける強さ-1、Necrons:Gauss -1 AP、Tesla Sunder)の軍隊に「実験的」タグが付いて保存・表示され、印刷にルール欄が入ります(Rigzar)。"],
+        ["シート更新", "Custodes 1.10、Eldar 1.15、Dark Eldar 1.11、Necrons 1.16、Mechanicus 1.8、Harlequins 1.6、Imperial Guard、Space Marines、Tyranids、Chaos Space Marines、Knight Households、T'auを反映しました。"],
       ] },
-      { label: "不具合", rows: [
-        ["軍団ユニットが軍のトレイトを受け取る", "Legionアーキタイプを持つスペースマリーン軍では、Horus Heresy Legiones Astartesのユニットが、軍が選んだトレイトを受け取り、そのポイントも支払うようになりました。The Flesh is Weakは、データシートにすでにWardセーブがあるユニットには引き続き適用されません (R'shar、Dominic)。"],
-        ["複数プロファイルを持つ武器のデーモン武器能力", "Sinful(および武器を対象とする他のデーモン武器能力)が、複数プロファイルを持つ武器のすべてのプロファイルに表示されるようになりました。スラーネッシュのパワーランスのChargeとMeleeの両方がPrecision(4+)と表示されます (Unwise)。"],
-        ["Tech-thrallsのアップグレード", "モデルごとの価格が付いた部隊全体向けアップグレード(Revenant Alchemistry、+3)は、10体で30ではなく300ポイントになっていました。現在はモデルごとに1回だけ計上されます (TeCrisis、DemonGyro)。"],
-        ["印の武器庫は印と共に消える", "印を変更または外すときは先に確認し、部隊がもう持たない印の武器庫で購入したものを外します（Nurgleにした Chaos Lord が Khorne と Slaanesh の装備を持ち続けていました）。そのようなアイテムが残る保存済みリストにはエラーが表示されます (DemonGyro)。"],
-        ["Warded", "Wardedは他の装備によるウォードセーブも改善するようになりました：Bladeguard 強化と Refractor field を持つ Honor Guard は 5+ ではなく 4+ になります (Unwise)。"],
-        ["必須枠にならない", "Eldar の Avatar of Khaine と Yncarne、Corsair Voidreavers、T'au の Support Turrets は、データシートどおり HQ や Troops の最低数に数えなくなりました。"],
-        ["Ward を Ward(X+) と表記", "シートがウォードセーブを Ward(4+) と書くようになりました。Bionics の例外、Skirmish の注記、Iron Within, Iron Without の例外は引き続きこれを認識します。"],
+      { label: "Adeptus Mechanicus", rows: [
+        ["Hastarii", "Hastarii Exterminators(エリート、235点)とHastarii Fusiliers(ヘビーサポート、340点)を追加しました。"],
       ] },
-      { label: "Tyranids", rows: [
-        ["武器庫の利用", "データシートに「Basic と Advanced のバイオモーフを任意の数」とある41ユニットは、昇格したチャンピオンだけでなく部隊全体が武器庫を使えます (DemonGyro, #329)。"],
-        ["Advanced Biomorphs", "Trygon などでは Acid Blood など Advanced Biomorphs が Advanced Bioform の価格（+1 ではなく +5）になり、Tusked と他の4つの Advanced 専用も選べます。Acid Blood と Infrasonic Roar は正しい Retribution と Suppression を与えます (tick)。"],
+      { label: "Harlequins", rows: [
+        ["軍隊カスタマイズ", "新しいアーキタイプ Faolchu's Blade(SkyweaversとVoidweaversがトループ)、The Heroes Path(HQ枠が3つ目、Great Harlequinはエリートに)、Visitors from the webway、そして特性 Dark、Light、Twilight。"],
       ] },
-      { label: "Dark Eldar", rows: [
-        ["Reavers", "Bladevanes の武器行がユニットカード、印刷、Wiki に載りました (Dave, Ed)。"],
+      { label: "Adeptus Custodes", rows: [
+        ["Vertus Praetors", "最小ユニットサイズが2になりました。"],
       ] },
-      { label: "Space Marines", rows: [
-        ["Death Watch", "Digital weapons はユニットカード上の本物の近接武器になりました。Hand flamer と Pyre pistol は Pistol 2、S3。バイクは Devastating assault を得ます。"],
-        ["Techmarine と Thunderfire Cannon", "Techmarine は +13 で Flamer と Plasma cutter を装備できます。Thunderfire Cannon はアーモリーとベテラン能力1つを使えるようになりました (Dominic)。"],
-        ["Salamanders アーモリー", "Forgefather (15) と Miraculous constitution (12) を追加。同じシート更新で、Nurgle の Revoltingly Resilient は 12 / 15、Votann の Skimmer bike は 83 pt で Vanguard なしになりました。"],
-        ["Relic of the Chapter", "4つの強化が再び選べ、複数回取得できます（シートは \"May be taken\" 表記に変更）。Psychic training も同様です (R'shar, DemonGyro)。"],
-        ["車両アップグレード", "車両は Legacy アーモリーの車両アップグレードを購入できます (Blessed hull、Overcharged engine、Teleport homing beacon、Auspex array、Blizzard shield)。"],
-        ["The Flesh is Weak", "車両にも適用されます。壊れていた他の6つのテキスト判定も直り、\"All models may...\" オプションが部隊サイズに従います。"],
-      ] },
-      { label: "Orks", rows: [
-        ["Kill Rig", "Kill Rig と Battle Fortress は Hunta Rig と同じく Kustom job の一覧を表示します。"],
-        ["Kommandos", "選べるものがないのに \"Can get one Kustom job\" と表示されることはなくなりました。シートがその行を削除しました (DemonGyro)。"],
+      { label: "Eldar", rows: [
+        ["Hemlock Wraithfighter", "射撃回数が半分になりました。"],
       ] },
       { label: "Imperial Guard", rows: [
-        ["Penal Legion Squad", "モデルごとの2つのアップグレードはシートどおりの名前になりました：Close combat weapon and Las pistol (+1)、Lasgun (+2)。"],
-      ] },
-      { label: "Inquisition", rows: [
-        ["Henchman Warband", "混成の部隊では、各武器は部隊全体ではなくそれを持つモデルだけを数えるようになりました（Arco flail 1、Las pistol 4、Paired shock chargers 2…）。購入または交換した武器は同じ数だけ Shock chargers を減らします（DemonGyro）。"],
+        ["Fanatism", "コストは5点です。"],
       ] },
       { label: "Necrons", rows: [
-        ["Yngir の C'tan Shard", "同盟の Yngir 部隊にいる C'tan Shard が、自軍のものと同じく HQ・強化5つ・+30ポイントになりました（Sophtym、GH#332）。"],
+        ["Canoptek", "Scarabsの爆発は強さ4、AP -1。Doomstalkerに、Doomsday blasterの2つ目の射撃プロファイルが加わりました。"],
+      ] },
+      { label: "Space Marines", rows: [
+        ["Watch spear", "Lieutenant専用になりました。Salamanders武器庫にアイテムが2つ加わりました。"],
+      ] },
+      { label: "Tyranids", rows: [
+        ["PrimeとVon Ryan's", "Tyranid Primeは攻撃回数+1。Von Ryan's Leaper Broodは強さ+1、耐久+1でFast Attackに移動しました。"],
+      ] },
+      { label: "不具合", rows: [
+        ["Battle-Pilgrymの交換 (TeCrisis)", "Horus HeresyのSkitarii Battle-Pilgrym CorpusでVoltlock arquebusを交換するオプションは、各武器を8つずつ追加してarquebusを残していました。今はarquebusを1つ外し、Power swordとVoltlock handgunを1つずつ追加します。"],
+        ["Escalation", "Fellblade、Spartanとそのカオス版:Laser destroyerはLance(1)ではなく、シートとCore Rulesどおり Armorbane(1) です。"],
       ] },
     ],
     contrib: "👁️ 間違いを見つけましたか？アプリ内の不具合報告フォームをご利用ください — 部隊、交戦規模、アーキタイプ、画像を添えられます。",

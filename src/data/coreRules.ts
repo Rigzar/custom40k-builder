@@ -710,7 +710,7 @@ export const ESCALATION_RULES: Record<string, RuleEntry> = {
   // ── Escalation supplement (Gargantuan Creatures & Super-heavy Vehicles) ──────
   'strength d': {
     name: 'Strength "D"',
-    description: 'Instead of the regular tables for wounding creatures and vehicles: a to wound roll of 2+ is always successful; vehicles with AV 10 or less are automatically penetrated; against all other vehicles an armor penetration roll of 2+ is always a penetrating hit. If the armor penetration roll was high enough to actually cause a penetrating hit (treat Strength: D as Strength: 10), you cause an automatic Critical Hit in addition to your actual rolls.',
+    description: 'Instead of the regular tables for wounding creatures and vehicles: a to wound roll of 2+ is always successful; an armor penetration roll of 2+ is always a penetrating hit (Core Rules 1.50: Strength D no longer automatically penetrates vehicles with AV 10 or less). If the armor penetration roll was high enough to actually cause a penetrating hit (treat Strength: D as Strength: 10), you cause an automatic Critical Hit in addition to your actual rolls.',
   },
   'gargantuan creature': {
     name: 'Gargantuan Creature',
@@ -849,7 +849,7 @@ export const COMMAND_ORDERS: OrderEntry[] = [
 export const META_ORDERS: OrderEntry[] = [
   {
     name: 'Acute Senses',
-    prerequisite: 'The unit has the Acute Senses ability, has not yet activated this turn, and an enemy unit is deployed from reserves within 12" of it.',
+    prerequisite: 'The unit has the Acute Senses ability and an enemy unit is deployed from reserves within 12" of it.',
     effect: [
       'It may immediately fire at the enemy unit as if it had received a Stand & Shoot order.',
       'The attack resolves after the enemy unit has been deployed and before it takes another action.',

@@ -15,7 +15,7 @@
                 "SV": "2+"
             },
             "name": "Vertus Praetor",
-            "min": 3,
+            "min": 2,
             "max": 6,
             "points": 154
         }
@@ -154,6 +154,6 @@
     "locked_mark": null,
     "advisor": false,
     "slot": "Fast Attack",
-    "default_size": 3,
-    "min_cost": 462
+    "default_size": 2,
+    "min_cost": 308
 }
