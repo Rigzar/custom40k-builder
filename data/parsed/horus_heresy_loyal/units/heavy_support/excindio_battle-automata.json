@@ -27,7 +27,7 @@
             "name": "Athanax phosphex canister launcher",
             "range": "24\"",
             "type": "Heavy 1",
-            "s": "6",
+            "s": "5",
             "ap": "-2",
             "d": "1",
             "abilities": "Blast(4), Indirect, Poison(2+), Rad, Suppression(3)"

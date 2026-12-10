@@ -17,7 +17,7 @@
             "name": "Javelin Land Speeder",
             "min": 1,
             "max": 2,
-            "points": 195
+            "points": 90
         }
     ],
     "variant_models": [],
@@ -75,7 +75,7 @@
             "s": "9",
             "ap": "-4",
             "d": "3",
-            "abilities": "AT(3)"
+            "abilities": "AT(2)"
         },
         {
             "name": "Cyclone missile launcher - Frag missile",
@@ -107,18 +107,18 @@
     ],
     "option_groups": [
         {
-            "header": "Every model may swap their Heavy Bolter",
+            "header": "May swap their Heavy Bolter",
             "constraint": {
                 "type": "every"
             },
             "choices": [
                 {
                     "name": "Heavy flamer",
-                    "points": -5
+                    "points": 13
                 },
                 {
                     "name": "Multi-melta",
-                    "points": 19
+                    "points": 24
                 }
             ],
             "inline_pts": null,
@@ -129,14 +129,14 @@
             ]
         },
         {
-            "header": "Every model may swap their Cyclone missile launcher",
+            "header": "May swap their Cyclone missile launcher",
             "constraint": {
                 "type": "every"
             },
             "choices": [
                 {
-                    "name": "2 Heavy Bolter",
-                    "points": -45,
+                    "name": "2 Heavy bolter",
+                    "points": 0,
                     "effect": {
                         "grants_weapons": [
                             "Heavy bolter"
@@ -145,7 +145,7 @@
                 },
                 {
                     "name": "2 Legion volkite culverin",
-                    "points": -13,
+                    "points": 25,
                     "effect": {
                         "grants_weapons": [
                             "Legion volkite culverin"
@@ -154,7 +154,7 @@
                 },
                 {
                     "name": "Twin lascannon",
-                    "points": 57
+                    "points": 105
                 }
             ],
             "inline_pts": null,
@@ -176,7 +176,7 @@
     "is_character": false,
     "is_monster": false,
     "is_psyker": false,
-    "has_armory_access": true,
+    "has_armory_access": false,
     "champion_has_armory": false,
     "has_veteran_abilities": false,
     "veteran_required": false,
@@ -185,7 +185,7 @@
     "advisor": false,
     "slot": "Fast Attack",
     "default_size": 1,
-    "min_cost": 195,
+    "min_cost": 90,
     "armory": [
         {
             "name": "-",

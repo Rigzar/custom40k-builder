@@ -17,12 +17,57 @@
             "name": "Deredeo Dreadnought",
             "min": 1,
             "max": 1,
-            "points": 150
+            "points": 230
         }
     ],
     "variant_models": [],
-    "equipped_with": "A Deredeo Dreadnought is equipped with: -.",
+    "equipped_with": "A Deredeo Dreadnought is equipped with: Anvillus Autocannon Battery, 2 Heavy Bolters",
     "weapons": [
+        {
+            "name": "Anvillus Autocannon Battery",
+            "range": "48\"",
+            "type": "Heavy 4",
+            "s": "7",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "AT(1), Rending(5+), Tank Hunter"
+        },
+        {
+            "name": "Hellfire Plasma Cannonade - Sustained Fire",
+            "range": "36\"",
+            "type": "Heavy 6",
+            "s": "7",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "AT(1), Piercing(4+)"
+        },
+        {
+            "name": "Hellfire Plasma Cannonade - Maximal Fire",
+            "range": "36\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "AT(3), Blast(6), Overheating"
+        },
+        {
+            "name": "Arachnus Heavy Lascannon Battery",
+            "range": "48\"",
+            "type": "Heavy 2",
+            "s": "10",
+            "ap": "-6",
+            "d": "4",
+            "abilities": "AT(4), Tank hunter"
+        },
+        {
+            "name": "Volkite Falconet",
+            "range": "48\"",
+            "type": "Heavy 8",
+            "s": "",
+            "ap": "",
+            "d": "",
+            "abilities": "-"
+        },
         {
             "name": "Heavy flamer",
             "range": "9\"",
@@ -33,90 +78,36 @@
             "abilities": "Auto Hit, Sunder(1)"
         },
         {
-            "name": "Heavy onslaught gatling cannon",
-            "range": "30\"",
-            "type": "Heavy 6",
-            "s": "6",
-            "ap": "-2",
-            "d": "1",
-            "abilities": "Piercing(5+)"
-        },
-        {
-            "name": "Icarus rocket pod",
-            "range": "24\"",
-            "type": "Heavy 2",
-            "s": "7",
-            "ap": "-2",
-            "d": "2",
-            "abilities": "AT(1), Anti-air"
-        },
-        {
-            "name": "Macro plasma incinerator - Overheating",
+            "name": "Heavy bolter",
             "range": "36\"",
-            "type": "Heavy 1",
-            "s": "9",
-            "ap": "-5",
-            "d": "3",
-            "abilities": "AT(3), Blast(4), Overheating"
-        },
-        {
-            "name": "Macro plasma incinerator - Standard",
-            "range": "36\"",
-            "type": "Heavy 1",
-            "s": "8",
-            "ap": "-4",
-            "d": "2",
-            "abilities": "AT(2), Blast(4)"
-        },
-        {
-            "name": "Missile launcher - Frag missile",
-            "range": "48\"",
-            "type": "Heavy 1",
-            "s": "4",
-            "ap": "0",
-            "d": "1",
-            "abilities": "Blast(4)"
-        },
-        {
-            "name": "Missile launcher - Krak missile",
-            "range": "48\"",
-            "type": "Heavy 1",
-            "s": "8",
-            "ap": "-3",
-            "d": "2",
-            "abilities": "AT(2), Anti-air"
-        },
-        {
-            "name": "Onslaught gatling cannon",
-            "range": "24\"",
-            "type": "Heavy 5",
+            "type": "Rapid Fire 2",
             "s": "5",
             "ap": "-2",
             "d": "1",
-            "abilities": "Piercing(5+)"
+            "abilities": "-"
         },
         {
-            "name": "Redemptor claw",
-            "range": "-",
-            "type": "Melee",
-            "s": "+2",
+            "name": "Boreas Air Defense Missile",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "8",
             "ap": "-3",
             "d": "2",
-            "abilities": "AT(2), Extra Attack(2)"
+            "abilities": "AT(2), Anti-Air, Ammo(1)"
         },
         {
-            "name": "Redemptor fist",
-            "range": "-",
-            "type": "Melee",
-            "s": "x2",
+            "name": "Aiolos Missile Launcher",
+            "range": "60\"",
+            "type": "Heavy 3",
+            "s": "6",
             "ap": "-3",
-            "d": "3",
-            "abilities": "AT(2)"
+            "d": "1",
+            "abilities": "Anti-Air, Suppression(4)"
         },
         {
-            "name": "Storm bolter",
+            "name": "Twin storm bolter",
             "range": "24\"",
-            "type": "Rapid Fire 2",
+            "type": "Rapid Fire 4",
             "s": "4",
             "ap": "-1",
             "d": "1",
@@ -130,130 +121,34 @@
             "ap": "-2",
             "d": "1",
             "abilities": "-"
-        },
-        {
-            "name": "Twin ironhail skytalon array",
-            "range": "36\"",
-            "type": "Heavy 8",
-            "s": "5",
-            "ap": "-1",
-            "d": "1",
-            "abilities": "Anti-air"
-        },
-        {
-            "name": "Twin lascannon",
-            "range": "48\"",
-            "type": "Heavy 2",
-            "s": "9",
-            "ap": "-4",
-            "d": "3",
-            "abilities": "AT(3)"
-        },
-        {
-            "name": "Twin multi-melta",
-            "range": "24\"",
-            "type": "Heavy 2",
-            "s": "8",
-            "ap": "-5",
-            "d": "2",
-            "abilities": "AT(2), Melta"
-        },
-        {
-            "name": "Twin storm bolter",
-            "range": "24\"",
-            "type": "Rapid Fire 4",
-            "s": "4",
-            "ap": "-1",
-            "d": "1",
-            "abilities": "-"
         }
     ],
     "option_groups": [
         {
-            "header": "Must pick one weapon from this list",
+            "header": "May replace the Anvillus Autocannon Battery with one weapon from this list",
             "constraint": {
                 "type": "one"
             },
             "choices": [
                 {
-                    "name": "Redemptor claw",
+                    "name": "Volkite Falconet",
                     "points": 19
                 },
                 {
-                    "name": "Redemptor fist with Storm bolter",
-                    "points": 27,
-                    "effect": {
-                        "grants_weapons": [
-                            "Redemptor fist",
-                            "Storm bolter"
-                        ]
-                    }
+                    "name": "Arachnus Heavy Lascannon Battery",
+                    "points": 60
                 },
                 {
-                    "name": "Redemptor fist with Heavy flamer",
-                    "points": 29,
-                    "effect": {
-                        "grants_weapons": [
-                            "Redemptor fist",
-                            "Heavy flamer"
-                        ]
-                    }
-                },
-                {
-                    "name": "Missile launcher",
-                    "points": 41
-                },
-                {
-                    "name": "Redemptor fist with Onslaught gatling cannon",
-                    "points": 53,
-                    "effect": {
-                        "grants_weapons": [
-                            "Redemptor fist",
-                            "Onslaught gatling cannon"
-                        ]
-                    }
+                    "name": "Hellfire Plasma Cannonade",
+                    "points": 100
                 }
             ],
             "inline_pts": null,
             "variant_link": null,
-            "is_unique_per_army": false
-        },
-        {
-            "header": "Must pick one weapon from this list",
-            "constraint": {
-                "type": "one"
-            },
-            "choices": [
-                {
-                    "name": "Redemptor claw",
-                    "points": 19
-                },
-                {
-                    "name": "Redemptor fist with Storm bolter",
-                    "points": 27,
-                    "effect": {
-                        "grants_weapons": [
-                            "Redemptor fist",
-                            "Storm bolter"
-                        ]
-                    }
-                },
-                {
-                    "name": "Heavy onslaught gatling cannon",
-                    "points": 52
-                },
-                {
-                    "name": "Twin lascannon",
-                    "points": 138
-                },
-                {
-                    "name": "Macro plasma incinerator",
-                    "points": 203
-                }
-            ],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false
+            "is_unique_per_army": false,
+            "replaces": [
+                "Anvillus Autocannon Battery"
+            ]
         },
         {
             "header": "Must pick one weapon from this list",
@@ -268,10 +163,6 @@
                 {
                     "name": "Twin heavy bolter",
                     "points": 36
-                },
-                {
-                    "name": "Twin multi-melta",
-                    "points": 73
                 }
             ],
             "inline_pts": null,
@@ -279,17 +170,22 @@
             "is_unique_per_army": false
         },
         {
-            "header": "Must pick one weapon from this list",
+            "header": "May pick one weapon from this list",
             "constraint": {
                 "type": "one"
             },
             "choices": [
                 {
-                    "name": "Icarus rocket pod",
-                    "points": 35
+                    "name": "4 Boreas Air Defense Missiles",
+                    "points": 35,
+                    "effect": {
+                        "grants_weapons": [
+                            "Boreas Air Defense Missile"
+                        ]
+                    }
                 },
                 {
-                    "name": "Twin ironhail skytalon array",
+                    "name": "Aiolos Missile Launcher",
                     "points": 61
                 }
             ],
@@ -299,8 +195,9 @@
         }
     ],
     "abilities": [
-        "-",
-        "Furioso: If the model has two identical melee weapons, it gains +2 attacks."
+        "Acute Senses, Unyielding",
+        "Atomantic Shielding: The model has a 5+ ward save.",
+        "Air Defense: Boreas Air Defense Missiles may only target units with the Flyer unit type."
     ],
     "unit_type": "Vehicle, Walker",
     "keywords": [],
@@ -317,5 +214,5 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 1,
-    "min_cost": 150
+    "min_cost": 230
 }

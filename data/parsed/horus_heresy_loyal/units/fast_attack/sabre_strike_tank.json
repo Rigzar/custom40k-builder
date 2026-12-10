@@ -4,7 +4,7 @@
         {
             "stats": {
                 "M": "14\"",
-                "WS": "6+",
+                "WS": "-",
                 "BS": "3+",
                 "S": "5",
                 "FRONT": "12",
@@ -21,10 +21,10 @@
         }
     ],
     "variant_models": [],
-    "equipped_with": "Each Sabre Strike Tank is equipped with: Anvillus Snub Autocannon Battery",
+    "equipped_with": "Each Sabre Strike Tank is equipped with: Anvillus snub autocannon battery",
     "weapons": [
         {
-            "name": "Anvillus Snub Autocannon Battery",
+            "name": "Anvillus snub autocannon battery",
             "range": "24\"",
             "type": "Heavy 2",
             "s": "7",
@@ -76,6 +76,15 @@
             "ap": "-5",
             "d": "2",
             "abilities": "AT(2), Melta"
+        },
+        {
+            "name": "Sabre missile",
+            "range": "36\"",
+            "type": "Heavy 1",
+            "s": "7",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Ammo(1), AT(1), Rending(6+)"
         }
     ],
     "option_groups": [
@@ -87,15 +96,15 @@
             "choices": [
                 {
                     "name": "Heavy bolter",
-                    "points": 18
+                    "points": 11
                 },
                 {
                     "name": "Legion volkite culverin",
-                    "points": 34
+                    "points": 19
                 },
                 {
                     "name": "Multi-melta",
-                    "points": 37
+                    "points": 31
                 }
             ],
             "inline_pts": null,
@@ -103,26 +112,38 @@
             "is_unique_per_army": false
         },
         {
-            "header": "May swap their Anvillus Snub Autocannon Battery",
+            "header": "May swap their Anvillus snub autocannon battery",
             "constraint": {
                 "type": "every"
             },
             "choices": [
                 {
                     "name": "Legion volkite saker",
-                    "points": 7
+                    "points": 10
                 },
                 {
                     "name": "Neutron blaster",
-                    "points": 55
+                    "points": 40
                 }
             ],
             "inline_pts": null,
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
-                "Anvillus Snub Autocannon Battery"
+                "Anvillus snub autocannon battery"
             ]
+        },
+        {
+            "header": "May take up to four Sabre missiles for +5 points each.",
+            "constraint": {
+                "type": "per_n",
+                "per_n": 1,
+                "count_per_n": 4
+            },
+            "choices": [],
+            "inline_pts": 5,
+            "variant_link": null,
+            "is_unique_per_army": false
         }
     ],
     "abilities": [
@@ -134,7 +155,7 @@
     "is_character": false,
     "is_monster": false,
     "is_psyker": false,
-    "has_armory_access": false,
+    "has_armory_access": true,
     "champion_has_armory": false,
     "has_veteran_abilities": false,
     "veteran_required": false,

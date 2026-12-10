@@ -97,7 +97,7 @@
             "abilities": "-"
         },
         {
-            "name": "Melta",
+            "name": "Meltagun",
             "range": "12\"",
             "type": "Assault 1",
             "s": "8",
@@ -133,7 +133,7 @@
             "abilities": "Suppression(3)"
         },
         {
-            "name": "Legion volkite culverin",
+            "name": "Legion volkite caliver",
             "range": "30\"",
             "type": "Heavy 3",
             "s": "6",
@@ -163,11 +163,11 @@
                     "points": 5
                 },
                 {
-                    "name": "Melta",
+                    "name": "Meltagun",
                     "points": 12
                 },
                 {
-                    "name": "Legion volkite culverin",
+                    "name": "Legion volkite caliver",
                     "points": 17
                 },
                 {

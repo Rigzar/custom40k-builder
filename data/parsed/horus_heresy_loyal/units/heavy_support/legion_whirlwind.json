@@ -4,7 +4,7 @@
         {
             "stats": {
                 "M": "12\"",
-                "WS": "6+",
+                "WS": "-",
                 "BS": "3+",
                 "S": "5",
                 "FRONT": "11",
@@ -49,6 +49,15 @@
             "ap": "-2",
             "d": "1",
             "abilities": "Blast(4), Indirect, Suppression(3)"
+        },
+        {
+            "name": "Whirlwind missile launcher - Hyperios warhead",
+            "range": "48\"",
+            "type": "Heavy 2",
+            "s": "8",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "AT(1), Anti-Air"
         }
     ],
     "option_groups": [
@@ -69,7 +78,8 @@
         }
     ],
     "abilities": [
-        "Squadron"
+        "Squadron",
+        "Air Defense - Hyperios warhead ammunition may only target units with the Flyer unit type."
     ],
     "unit_type": "Vehicle",
     "keywords": [],

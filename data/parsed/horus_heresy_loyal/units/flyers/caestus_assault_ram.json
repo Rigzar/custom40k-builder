@@ -3,16 +3,16 @@
     "models": [
         {
             "stats": {
-                "M": "12\"",
+                "M": "14\"",
                 "WS": "-",
                 "BS": "3+",
                 "S": "6",
-                "FRONT": "12",
-                "SIDE": "12",
-                "REAR": "10",
+                "FRONT": "13",
+                "SIDE": "13",
+                "REAR": "11",
                 "I": "4",
                 "A": "1",
-                "HP": "3"
+                "HP": "4"
             },
             "name": "Caestus Assault Ram",
             "min": 1,
@@ -21,79 +21,25 @@
         }
     ],
     "variant_models": [],
-    "equipped_with": "A Caestus Assault Ram is a single model and is equipped with: 2 Stormstrike missile launchers; Twin heavy bolters; Twin assault cannon.",
+    "equipped_with": "A Caestus Assault Ram is a single model and is equipped with: 1 Magna-melta cannon; 2 Havoc launcher.",
     "weapons": [
         {
-            "name": "Hurricane Bolter",
-            "range": "24\"",
-            "type": "Rapid Fire 6",
-            "s": "4",
+            "name": "Magna-melta cannon",
+            "range": "36\"",
+            "type": "Heavy 1",
+            "s": "9",
+            "ap": "-6",
+            "d": "3",
+            "abilities": "AT(3), Blast(4), Melta"
+        },
+        {
+            "name": "Havoc launcher",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "5",
             "ap": "-1",
             "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Stormstrike missile launcher",
-            "range": "72\"",
-            "type": "Heavy 1",
-            "s": "8",
-            "ap": "-3",
-            "d": "3",
-            "abilities": "Anti-air, AT(2)"
-        },
-        {
-            "name": "Twin assault cannon",
-            "range": "24\"",
-            "type": "Heavy 8",
-            "s": "6",
-            "ap": "-2",
-            "d": "1",
-            "abilities": "Piercing(5+)"
-        },
-        {
-            "name": "Twin heavy bolter",
-            "range": "36\"",
-            "type": "Rapid Fire 4",
-            "s": "5",
-            "ap": "-2",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Twin lascannon",
-            "range": "48\"",
-            "type": "Heavy 2",
-            "s": "9",
-            "ap": "-4",
-            "d": "3",
-            "abilities": "AT(3)"
-        },
-        {
-            "name": "Twin multi-melta",
-            "range": "24\"",
-            "type": "Heavy 2",
-            "s": "8",
-            "ap": "-5",
-            "d": "2",
-            "abilities": "AT(2), Melta"
-        },
-        {
-            "name": "Twin plasma cannon - Standard",
-            "range": "36\"",
-            "type": "Heavy 2",
-            "s": "7",
-            "ap": "-3",
-            "d": "1",
-            "abilities": "AT(1), Blast(4)"
-        },
-        {
-            "name": "Twin plasma cannon - Overcharged",
-            "range": "36\"",
-            "type": "Heavy 2",
-            "s": "8",
-            "ap": "-4",
-            "d": "2",
-            "abilities": "AT(2), Blast(4), Overheating"
+            "abilities": "Anti-Air, Blast(4)"
         },
         {
             "name": "Typhoon missile launcher - Frag missile",
@@ -116,37 +62,11 @@
     ],
     "option_groups": [
         {
-            "header": "May replace the Twin assault cannon",
+            "header": "May replace the 2 Havoc launchers",
             "constraint": {
                 "type": "one"
             },
             "choices": [
-                {
-                    "name": "Twin lascannon",
-                    "points": 74
-                },
-                {
-                    "name": "Twin plasma cannon",
-                    "points": 132
-                }
-            ],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false,
-            "replaces": [
-                "Twin assault cannon"
-            ]
-        },
-        {
-            "header": "May replace the Twin heavy bolter",
-            "constraint": {
-                "type": "one"
-            },
-            "choices": [
-                {
-                    "name": "Twin multi-melta",
-                    "points": 37
-                },
                 {
                     "name": "Typhoon missile launcher",
                     "points": 45
@@ -156,31 +76,17 @@
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
-                "Twin heavy bolter"
+                "Havoc launcher"
             ]
-        },
-        {
-            "header": "May be equipped with 2 Hurricane bolters for +64 points.",
-            "constraint": {
-                "type": "one"
-            },
-            "choices": [
-                {
-                    "name": "Hurricane Bolter",
-                    "points": 64
-                }
-            ],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false
         }
     ],
     "abilities": [
         "Hover Mode",
+        "Flare Shield: Ranged attacks against the front armor of this vehicle have -1 Strength.",
         "Assault ramp: Passengers may still make a 6\" charge move after the vehicle moves and they exit.",
         "Transport: This model has a transport capacity of 16 infantry models."
     ],
-    "unit_type": "Flyer",
+    "unit_type": "Flyer, Vehicle",
     "keywords": [],
     "is_vehicle": true,
     "is_character": false,

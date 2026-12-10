@@ -51,11 +51,11 @@
             "choices": [
                 {
                     "name": "Storm bolter",
-                    "points": 11
+                    "points": 8
                 },
                 {
                     "name": "Deathwind missile launcher",
-                    "points": 29
+                    "points": 22
                 }
             ],
             "inline_pts": null,

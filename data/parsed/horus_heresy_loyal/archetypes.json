@@ -78,58 +78,58 @@
     },
     {
       "name": "Shattered Legions",
-      "desc": "- The army has three Legacies (any three Legions of this book), all chosen in Army Customisation, and each unit and character chooses which of the three it belongs to.\n- A unit has everything of the Legacy it belongs to: its Legion benefits, its Armory, the special units, the Troops and the options of that Legion.\n- Survivors of several Legions fighting under one banner: a unit is of one Legion, never of two.\n- Legions marked red against each other in the Legion alliances tab may be chosen together: that is part of what this archetype does.\n- The army has access to one Trait only, instead of the usual two."
+      "desc": "- The army has three Legacies (any three Legions of this book), all chosen in Army Customisation, and each unit and character chooses which of the three it belongs to.\n- A unit has everything of the Legacy it belongs to: its Legion benefits, its Armory, the special units, the Troops and the options of that Legion.\n- Survivors of several Legions fighting under one banner: a unit is of one Legion, never of two.\n- Legions marked red against each other in the Legion alliances tab may be chosen together: that is part of what this archetype does.\n- The army has access to one non-Legion Trait only, instead of the usual two."
     }
   ],
   "legacies": [
     {
       "name": "Legacy of the Lion",
-      "desc": "The army has access to the Dark Angels Armory.\n- The army has the mark of the Dark Angels Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Dark Angels Armory.\n- The army has the Dark Angels Legion Army Trait.",
       "armory_key": "Dark Angels"
     },
     {
       "name": "Legacy of the Great Khan",
-      "desc": "The army has access to the White Scars Armory and the Stormcalling psychic discipline.\n- The army has the mark of the White Scars Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the White Scars Armory and the Stormcalling psychic discipline.\n- The army has the White Scars Legion Army Trait.",
       "armory_key": "White Scars"
     },
     {
       "name": "Legacy of the Wolf King",
-      "desc": "The army has access to the Space Wolves Armory and the Runecasting psychic discipline.\n- The army has the mark of the Space Wolves Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Space Wolves Armory and the Runecasting psychic discipline.\n- The army has the Space Wolves Legion Army Trait.",
       "armory_key": "Space Wolves"
     },
     {
       "name": "Legacy of the Praetorian of Terra",
-      "desc": "The army has access to the Imperial Fists Armory.\n- The army has the mark of the Imperial Fists Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Imperial Fists Armory.\n- The army has the Imperial Fists Legion Army Trait.",
       "armory_key": "Imperial Fists"
     },
     {
       "name": "Legacy of the Angel",
-      "desc": "The army has access to the Blood Angels Armory.\n- The army has the mark of the Blood Angels Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Blood Angels Armory.\n- The army has the Blood Angels Legion Army Trait.",
       "armory_key": "Blood Angels"
     },
     {
       "name": "Legacy of the Gorgon",
-      "desc": "The army has access to the Iron Hands Armory.\n- The army has the mark of the Iron Hands Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Iron Hands Armory.\n- The army has the Iron Hands Legion Army Trait.",
       "armory_key": "Iron Hands"
     },
     {
       "name": "Legacy of the Avenging Son",
-      "desc": "The army has access to the Ultramarines Armory.\n- The army has the mark of the Ultramarines Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Ultramarines Armory.\n- The army has the Ultramarines Legion Army Trait.",
       "armory_key": "Ultramarines"
     },
     {
       "name": "Legacy of the Lord of Drakes",
-      "desc": "The army has access to the Salamanders Armory and the Fury of the Salamander psychic discipline.\n- The army has the mark of the Salamanders Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Salamanders Armory and the Fury of the Salamander psychic discipline.\n- The army has the Salamanders Legion Army Trait.",
       "armory_key": "Salamanders"
     },
     {
       "name": "Legacy of the Liberator",
-      "desc": "The army has access to the Raven Guard Armory.\n- The army has the mark of the Raven Guard Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Raven Guard Armory.\n- The army has the Raven Guard Legion Army Trait.",
       "armory_key": "Raven Guard"
     },
     {
       "name": "Legacy of the Sundered",
-      "desc": "The army has access to the Armory of one Legion of this book, chosen when the army is built (not its Legion Archetypes), and the Malignant psychic discipline.\n- The army has the mark of the Blackshields Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Armory of one Legion of this book, chosen when the army is built (not its Legion Archetypes), and the Malignant psychic discipline.\n- The army has the Blackshields Legion Army Trait.",
       "armory_key": null,
       "legion": "Blackshields",
       "requires_archetype": "Blackshields"
@@ -139,200 +139,200 @@
     {
       "name": "Grim Resolve",
       "desc": "The unit does not suffer the to hit penalty from Defensive Fire.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "10",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Scions of the Hexagrammaton",
       "desc": "The unit's melee attacks with swords re-roll to hit rolls of 1.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "10",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Swift Action",
       "desc": "The unit may fire weapons with an Advance or Charge order, it may fire them without a to hit penalty.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Eye of the Storm",
       "desc": "The unit gains the \"Vanguard\" ability.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Bestial Savagery",
       "desc": "The unit gains the \"Counter-Attack\" ability.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Unleashed Hunters",
       "desc": "If the unit uses a Charge order or gets charged by an enemy unit, it gains +1 to melee hit rolls until the end of the current battle round. Only for creature models and Walkers.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Bolter Drill",
       "desc": "The unit gains the \"Deflagrate(5+)\" ability with Bolt weapons. Legion Tactical Squads gain \"Deflagrate(4+)\" with Bolt weapons.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Unshakable Defence",
       "desc": "The unit gains +1 Leadership and cannot be Pinned while it is in cover.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Encarmine Fury",
       "desc": "If the unit uses a Charge order or gets charged by an enemy unit, it gains +1 Strength until the end of the current battle round. Only for creature models and Walkers.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Without Remorse, Without Relent",
       "desc": "The unit gains the \"Frenzy(1\")\" ability. Only for creature models and Walkers.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "The Medusa's Scales",
       "desc": "The unit reduces the strength of all shooting attacks against it by -1. Only for creature models.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Inviolate Armor",
       "desc": "The unit may reroll one armor save per battle round. Only for creature models. Additionally, vehicles repair either one Engine Damage or Weapon Damage on themselves during each Rally phase.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Interlocking Tactics",
       "desc": "Whenever the unit makes a shooting attack against a target which has already been successfully hit in the same Shooting phase by another Ultramarines unit, it may re-roll To Wound and Armor Penetration rolls of 1.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Certainty and Resolve",
       "desc": "The unit is immune to the effects of the \"Terrifying\" ability, and a pinned or fleeing unit automatically regroups at the start of the turn or when it reaches the edge of the board.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Promethean Blood",
       "desc": "The unit reduces the strength of all Flamer, Melta, Plasma and Volkite ranged attacks against it by -1. Additionally, vehicles repair either one Engine Damage or Weapon Damage on themselves during each Rally phase.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "10",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Strength of Will",
       "desc": "The unit ignores negative leadership modifiers. Only for creature units.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "10",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "By Wing and Talon",
       "desc": "Infantry units which do not have the \"Unyielding\" ability gain the \"Infiltrator\" ability, while Jump Pack Infantry, Bike, Jet Bike and Walker units gain the \"Furious Charge\" ability.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Shadow and Fury",
       "desc": "The unit gains the \"Deflect\" ability against ranged attacks from enemy units which are more than 12\" away.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Death Seekers",
       "desc": "Blackshields only. The unit gains the \"Warded\" and \"Blind Rage\" abilities.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false,
       "requires_archetype": "Blackshields"
     },
     {
       "name": "Precise Killers",
       "desc": "The unit gains the \"Rending(5+)\" ability with all melee weapons.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Suppressing Volley",
       "desc": "The unit gains the \"Suppression(3)\" ability with Bolt weapons.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false
     },
     {
       "name": "Venomous Rounds",
       "desc": "The unit gains the \"Poison(4+)\" ability with Bolt weapons.",
-      "pts_unit": null,
-      "pts_char": "10",
-      "pts_monster": "0",
-      "pts_veh": "0",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
       "enables_second_legacy": false
     }
   ],

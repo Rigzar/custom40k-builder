@@ -124,7 +124,7 @@
             "abilities": "Armorbane(3), AT(2)"
         },
         {
-            "name": "Melta",
+            "name": "Meltagun",
             "range": "12\"",
             "type": "Assault 1",
             "s": "8",
@@ -160,7 +160,7 @@
                     "points": 5
                 },
                 {
-                    "name": "Melta",
+                    "name": "Meltagun",
                     "points": 12
                 },
                 {

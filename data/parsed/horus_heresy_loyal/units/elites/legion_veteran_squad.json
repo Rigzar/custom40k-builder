@@ -39,8 +39,152 @@
         }
     ],
     "variant_models": [],
-    "equipped_with": "Every model is equipped with: Frag grenades; Krak grenades.",
+    "equipped_with": "Every model is equipped with: Boltgun, Bolt pistol, Frag grenades; Krak grenades.",
     "weapons": [
+        {
+            "name": "Astartes chainsword",
+            "range": "-",
+            "type": "Melee",
+            "s": "U",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Astartes shotgun",
+            "range": "18\"",
+            "type": "Assault 2",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Bayonet",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Unwieldy"
+        },
+        {
+            "name": "Bolt pistol",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Boltgun",
+            "range": "24\"",
+            "type": "Rapid Fire 1",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Chain bayonet",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Unwieldy"
+        },
+        {
+            "name": "Charnabal sabre",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Combi-flamer - Boltgun",
+            "range": "24\"",
+            "type": "Rapid Fire 1",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Combi"
+        },
+        {
+            "name": "Combi-flamer - Flamer",
+            "range": "9\"",
+            "type": "Assault 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Auto Hit, Combi, Sunder(1)"
+        },
+        {
+            "name": "Combi-melta - Boltgun",
+            "range": "24\"",
+            "type": "Rapid Fire 1",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Combi"
+        },
+        {
+            "name": "Combi-melta - Melta",
+            "range": "12\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "1",
+            "abilities": "AT(1), Combi, Melta"
+        },
+        {
+            "name": "Combi-plasma - Boltgun",
+            "range": "24\"",
+            "type": "Rapid Fire 1",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Combi"
+        },
+        {
+            "name": "Combi-plasma - Plasma (Standard)",
+            "range": "24\"",
+            "type": "Rapid Fire 1",
+            "s": "7",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "AT(1), Combi"
+        },
+        {
+            "name": "Combi-plasma - Plasma (Overcharged)",
+            "range": "24\"",
+            "type": "Rapid Fire 1",
+            "s": "8",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "AT(2), Combi, Overheating"
+        },
+        {
+            "name": "Combi-volkite - Bolter",
+            "range": "24\"",
+            "type": "Rapid Fire 2",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Combi"
+        },
+        {
+            "name": "Combi-volkite - Legion volkite charger",
+            "range": "15\"",
+            "type": "Assault 2",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Deadly(5+), Combi"
+        },
         {
             "name": "Frag grenades",
             "range": "6\"",
@@ -49,6 +193,24 @@
             "ap": "0",
             "d": "1",
             "abilities": "Blast(4)"
+        },
+        {
+            "name": "Graviton gun",
+            "range": "18\"",
+            "type": "Heavy 1",
+            "s": "5",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "Blast(4), Graviton, Sunder(2)"
+        },
+        {
+            "name": "Hand flamer",
+            "range": "6\"",
+            "type": "Pistol 4",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1)"
         },
         {
             "name": "Heavy bolter",
@@ -78,92 +240,248 @@
             "abilities": "-"
         },
         {
-            "name": "Missile launcher - Frag missile",
-            "range": "48\"",
-            "type": "Heavy 1",
-            "s": "4",
-            "ap": "0",
-            "d": "1",
-            "abilities": "Blast(4)"
-        },
-        {
-            "name": "Missile launcher - Krak missile",
-            "range": "48\"",
-            "type": "Heavy 1",
-            "s": "8",
-            "ap": "-3",
-            "d": "2",
-            "abilities": "AT(2), Anti-air"
-        },
-        {
-            "name": "Frag cannon - Frag round",
-            "range": "9\"",
-            "type": "Assault 1",
-            "s": "6",
-            "ap": "0",
-            "d": "1",
-            "abilities": "Blast(4), Piercing(5+)"
-        },
-        {
-            "name": "Frag cannon - Solid round",
-            "range": "24\"",
-            "type": "Assault 2",
-            "s": "7",
-            "ap": "-2",
-            "d": "2",
-            "abilities": "AT(1), Piercing(5+)"
-        },
-        {
-            "name": "Infernus heavy bolter - Heavy bolter",
-            "range": "24\"",
-            "type": "Assault 3",
-            "s": "5",
-            "ap": "-2",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Infernus heavy bolter - Heavy flamer",
-            "range": "9\"",
-            "type": "Assault 4",
+            "name": "Legion volkite serpenta",
+            "range": "10\"",
+            "type": "Pistol 1",
             "s": "5",
             "ap": "-1",
             "d": "1",
+            "abilities": "Deadly(5+)"
+        },
+        {
+            "name": "Melta bombs",
+            "range": "3\"",
+            "type": "Grenade 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "2",
+            "abilities": "AT(3), Armorbane(3)"
+        },
+        {
+            "name": "Multi-melta",
+            "range": "24\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "2",
+            "abilities": "AT(2), Melta"
+        },
+        {
+            "name": "Nemesis-Bolter",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "5",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "Piercing(5+), Precision(5+), Sniper, Suppression(6)"
+        },
+        {
+            "name": "Pair of lightning claws",
+            "range": "-",
+            "type": "Melee",
+            "s": "U",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Extra Attack(2), Shred, Unwieldy"
+        },
+        {
+            "name": "Flamer",
+            "range": "9\"",
+            "type": "Assault 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
             "abilities": "Auto Hit, Sunder(1)"
+        },
+        {
+            "name": "Meltagun",
+            "range": "12\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "1",
+            "abilities": "AT(1), Melta"
+        },
+        {
+            "name": "Plasma gun - Standard",
+            "range": "24\"",
+            "type": "Rapid Fire 1",
+            "s": "7",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "AT(1)"
+        },
+        {
+            "name": "Plasma gun - Overheating",
+            "range": "24\"",
+            "type": "Rapid Fire 1",
+            "s": "8",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "AT(2), Overheating"
         }
     ],
     "option_groups": [
         {
-            "header": "Up to four Veterans may select a weapon",
+            "header": "Any model in the unit may exchange its Bolt pistol for one of the following",
             "constraint": {
-                "type": "fixed_max",
-                "max": 4
+                "type": "every"
             },
             "choices": [
                 {
-                    "name": "Heavy flamer",
-                    "points": 13
+                    "name": "Legion volkite serpenta",
+                    "points": 5
                 },
                 {
-                    "name": "Heavy bolter",
-                    "points": 18
-                },
-                {
-                    "name": "Infernus heavy bolter",
-                    "points": 22
-                },
-                {
-                    "name": "Frag cannon",
-                    "points": 35
-                },
-                {
-                    "name": "Missile launcher",
-                    "points": 41
+                    "name": "Hand flamer",
+                    "points": 1
                 }
             ],
             "inline_pts": null,
             "variant_link": null,
             "is_unique_per_army": false
+        },
+        {
+            "header": "Any model in the unit may exchange its Boltgun for one of the following",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Astartes shotgun",
+                    "points": 1
+                },
+                {
+                    "name": "Nemesis-Bolter",
+                    "points": 17
+                },
+                {
+                    "name": "Combi-flamer",
+                    "points": 5
+                },
+                {
+                    "name": "Combi-melta",
+                    "points": 10
+                },
+                {
+                    "name": "Combi-plasma",
+                    "points": 10
+                },
+                {
+                    "name": "Combi-volkite",
+                    "points": 5
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "Any model armed with a Boltgun may be equipped with one of the following",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Bayonet",
+                    "points": 1
+                },
+                {
+                    "name": "Chain bayonet",
+                    "points": 3
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "Any models in the unit may be equipped with",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Astartes chainsword",
+                    "points": 3
+                },
+                {
+                    "name": "Charnabal sabre",
+                    "points": 5
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "Any model may replace their Boltgun and Bolt pistol for a Pair of lightning claws for +10 points per model.",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [],
+            "inline_pts": 10,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Boltgun"
+            ],
+            "per_model": true
+        },
+        {
+            "header": "For every 5 models, one Veteran may swap their Boltgun",
+            "constraint": {
+                "type": "per_n",
+                "per_n": 5,
+                "count_per_n": 1
+            },
+            "choices": [
+                {
+                    "name": "Flamer",
+                    "points": 0
+                },
+                {
+                    "name": "Meltagun",
+                    "points": 12
+                },
+                {
+                    "name": "Plasma gun",
+                    "points": 17
+                },
+                {
+                    "name": "Multi-melta",
+                    "points": 31
+                },
+                {
+                    "name": "Graviton gun",
+                    "points": 20
+                },
+                {
+                    "name": "Heavy flamer",
+                    "points": 8
+                },
+                {
+                    "name": "Heavy bolter",
+                    "points": 13
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Boltgun"
+            ]
+        },
+        {
+            "header": "The whole squad may be equipped with Melta bombs for +5 points per model.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 5,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "per_model": true
         }
     ],
     "abilities": [

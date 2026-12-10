@@ -200,7 +200,7 @@
     ],
     "abilities": [
         "They Shall Know No Fear",
-        "Wrath of the Legion: All weapons in the unit have the \"Deflagrate(5+)\" ability."
+        "Wrath of the Legion: All melee weapons in the unit have the \"Deflagrate(5+)\" ability."
     ],
     "unit_type": "Infantry",
     "keywords": [],

@@ -4,7 +4,7 @@
         {
             "stats": {
                 "M": "12\"",
-                "WS": "6+",
+                "WS": "-",
                 "BS": "3+",
                 "S": "6",
                 "FRONT": "13",
@@ -49,15 +49,6 @@
             "ap": "-2",
             "d": "1",
             "abilities": "Auto Hit, Sunder(1)"
-        },
-        {
-            "name": "Grav cannon",
-            "range": "30\"",
-            "type": "Assault 1",
-            "s": "5",
-            "ap": "-3",
-            "d": "1",
-            "abilities": "Blast(4), Grav"
         },
         {
             "name": "Graviton cannon",
@@ -120,7 +111,7 @@
             "s": "9",
             "ap": "-4",
             "d": "4",
-            "abilities": "AT(3), Blast(6)"
+            "abilities": "AT(2)"
         },
         {
             "name": "Heavy flamer",
@@ -293,10 +284,6 @@
                 {
                     "name": "Flamestorm cannon",
                     "points": -34
-                },
-                {
-                    "name": "Grav cannon",
-                    "points": -38
                 },
                 {
                     "name": "Executioner plasma cannon",
