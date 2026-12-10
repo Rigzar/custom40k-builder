@@ -44,7 +44,7 @@
         {
             "name": "Twin missile launcher - Frag missile",
             "range": "48\"",
-            "type": "Heavy 1",
+            "type": "Heavy 2",
             "s": "4",
             "ap": "0",
             "d": "1",
@@ -53,7 +53,7 @@
         {
             "name": "Twin missile launcher - Krak missile",
             "range": "48\"",
-            "type": "Heavy 1",
+            "type": "Heavy 2",
             "s": "8",
             "ap": "-3",
             "d": "2",
@@ -84,7 +84,7 @@
             "s": "5",
             "ap": "-4",
             "d": "3",
-            "abilities": "Ammo(1), Blast(6), Bomb, Poison(2+), Rad, Suppression(3), Ammo(1)"
+            "abilities": "Ammo(1), Blast(6), Bomb, Poison(2+), Rad, Suppression(3)"
         },
         {
             "name": "Electromagnetic storm charge",
@@ -162,9 +162,8 @@
         }
     ],
     "abilities": [
-        "Fast",
         "Interceptor: All ranged attacks of the model gain the \"Anti-Air\" ability.",
-        "Phosphex bomb cluster: If this weapon suffers a Weapon Damage result, this model immediately suffers an additional Critical Damage result from the attack."
+        "Phosphex bomb cluster: If this weapon suffers a Weapon Damage result, this model immediately suffers an additional Critical Damage result from the same source as the Weapon Damage result."
     ],
     "unit_type": "Flyer, Vehicle",
     "keywords": [
