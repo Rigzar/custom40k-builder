@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v195b_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v195c_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -65,6 +65,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Dedicated Transports", "Any number may be taken, as long as an eligible unit starts the game inside them: the cap now counts every unit that can embark, not only plain Infantry. Skirmish stays at 0-1."],
         ["Experimental rules switch", "Preferences has a new \"Experimental rules\" box, off by default. With it on, an army whose faction has experimental rules (Custodes: incoming Strength -1; Necrons: Gauss -1 AP, Tesla Sunder) is saved and shown with an \"Experimental\" tag, and the print gets the rules block (Rigzar)."],
         ["Sheets updated", "Custodes 1.10, Eldar 1.15, Dark Eldar 1.11, Necrons 1.16, Mechanicus 1.8, Harlequins 1.6, Imperial Guard, Space Marines, Tyranids, Chaos Space Marines, Knight Households and T'au."],
+        ["Translations", "About 220 datasheet ability sentences that were still in English now have German, Spanish, Russian and Japanese text (machine-assisted, not yet checked by native speakers)."],
       ] },
       { label: "Adeptus Mechanicus", rows: [
         ["Hastarii", "Hastarii Exterminators (Elites, 235 pts) and Hastarii Fusiliers (Heavy Support, 340 pts) are in."],
@@ -112,6 +113,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Dedicated Transports", "Beliebig viele sind erlaubt, solange eine berechtigte Einheit das Spiel darin beginnt: Die Grenze zählt jetzt jede Einheit, die einsteigen kann, nicht nur normale Infanterie. Skirmish bleibt bei 0-1."],
         ["Schalter für experimentelle Regeln", "Die Einstellungen haben ein neues Feld \"Experimentelle Regeln\", standardmäßig aus. Ist es an, wird eine Armee, deren Fraktion experimentelle Regeln hat (Custodes: eingehende Stärke -1; Necrons: Gauss -1 AP, Tesla Sunder), mit dem Kennzeichen \"Experimentell\" gespeichert und angezeigt, und der Druck enthält den Regelblock (Rigzar)."],
         ["Datenblätter aktualisiert", "Custodes 1.10, Eldar 1.15, Dark Eldar 1.11, Necrons 1.16, Mechanicus 1.8, Harlequins 1.6, Imperial Guard, Space Marines, Tyranids, Chaos Space Marines, Knight Households und T'au."],
+        ["Übersetzungen", "Rund 220 Fähigkeitssätze auf Datenblättern, die noch englisch waren, gibt es jetzt auf Deutsch, Spanisch, Russisch und Japanisch (maschinell unterstützt, noch nicht von Muttersprachlern geprüft)."],
       ] },
       { label: "Adeptus Mechanicus", rows: [
         ["Hastarii", "Hastarii Exterminators (Elite, 235 Pkt.) und Hastarii Fusiliers (Schwere Unterstützung, 340 Pkt.) sind dabei."],
@@ -159,6 +161,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Transportes Dedicados", "Se puede llevar cualquier número, siempre que una unidad elegible empiece la partida dentro: el tope cuenta ahora cada unidad que puede embarcar, no solo la Infantería normal. Skirmish sigue en 0-1."],
         ["Interruptor de reglas experimentales", "Preferencias tiene una casilla nueva \"Reglas experimentales\", apagada por defecto. Con ella activa, un ejército cuya facción tiene reglas experimentales (Custodes: Fuerza entrante -1; Necrons: Gauss -1 AP, Tesla Sunder) se guarda y se muestra con la etiqueta \"Experimental\", y la impresión incluye el bloque de reglas (Rigzar)."],
         ["Hojas actualizadas", "Custodes 1.10, Eldar 1.15, Dark Eldar 1.11, Necrons 1.16, Mechanicus 1.8, Harlequins 1.6, Imperial Guard, Space Marines, Tyranids, Chaos Space Marines, Knight Households y T'au."],
+        ["Traducciones", "Unas 220 frases de habilidades de ficha que seguían en inglés ya tienen texto en alemán, español, ruso y japonés (con ayuda de traducción automática, aún sin revisar por nativos)."],
       ] },
       { label: "Adeptus Mechanicus", rows: [
         ["Hastarii", "Hastarii Exterminators (Elites, 235 pts) y Hastarii Fusiliers (Apoyo pesado, 340 pts) ya están."],
@@ -206,6 +209,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Dedicated Transports", "Можно брать любое число, если подходящий отряд начинает игру внутри: предел теперь считает каждый отряд, который может сесть, а не только обычную пехоту. В Skirmish по-прежнему 0-1."],
         ["Переключатель экспериментальных правил", "В настройках появилась галочка «Экспериментальные правила», по умолчанию выключена. Когда она включена, армия, у фракции которой есть экспериментальные правила (Custodes: входящая Сила -1; Necrons: Gauss -1 AP, Tesla Sunder), сохраняется и показывается с меткой «Экспериментально», а в печать добавляется блок правил (Rigzar)."],
         ["Листы обновлены", "Custodes 1.10, Eldar 1.15, Dark Eldar 1.11, Necrons 1.16, Mechanicus 1.8, Harlequins 1.6, Imperial Guard, Space Marines, Tyranids, Chaos Space Marines, Knight Households и T'au."],
+        ["Переводы", "Около 220 предложений способностей в карточках, остававшихся на английском, теперь есть на немецком, испанском, русском и японском (с машинной помощью, пока без проверки носителями языка)."],
       ] },
       { label: "Adeptus Mechanicus", rows: [
         ["Hastarii", "Добавлены Hastarii Exterminators (Элита, 235 очк.) и Hastarii Fusiliers (Тяжёлая поддержка, 340 очк.)."],
@@ -253,6 +257,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Dedicated Transports", "対象のユニットが中でゲームを始める限り、何台でも選べます。上限は通常の歩兵だけでなく、搭乗できるすべてのユニットを数えます。Skirmishは0-1のままです。"],
         ["実験的ルールのスイッチ", "設定に「実験的ルール」のチェックボックスが加わりました(初期値はオフ)。オンにすると、実験的ルールを持つ勢力(Custodes:受ける強さ-1、Necrons:Gauss -1 AP、Tesla Sunder)の軍隊に「実験的」タグが付いて保存・表示され、印刷にルール欄が入ります(Rigzar)。"],
         ["シート更新", "Custodes 1.10、Eldar 1.15、Dark Eldar 1.11、Necrons 1.16、Mechanicus 1.8、Harlequins 1.6、Imperial Guard、Space Marines、Tyranids、Chaos Space Marines、Knight Households、T'auを反映しました。"],
+        ["翻訳", "英語のままだったデータシートのアビリティ文およそ220件に、ドイツ語・スペイン語・ロシア語・日本語の文が付きました（機械翻訳を併用、ネイティブによる確認はまだです）。"],
       ] },
       { label: "Adeptus Mechanicus", rows: [
         ["Hastarii", "Hastarii Exterminators(エリート、235点)とHastarii Fusiliers(ヘビーサポート、340点)を追加しました。"],
