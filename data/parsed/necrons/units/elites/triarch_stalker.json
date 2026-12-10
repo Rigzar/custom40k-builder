@@ -57,7 +57,7 @@
             "s": "+2",
             "ap": "-3",
             "d": "2",
-            "abilities": "AT(1)"
+            "abilities": "AT(1), Extra Attack(2)"
         },
         {
             "name": "Twin heavy gauss cannon",
@@ -127,7 +127,7 @@
         "Living metal: The model repairs one vehicle damage at the start of each Reinforcement phase in any order.",
         "Quantum shielding: The model increases its armor values by +2 on each side, up to a maximum of 14. If it suffers a penetrating hit, it loses this bonus until the next Reinforcement phase.",
         "Targeting relay: After scoring a hit on an enemy unit, the next friendly unit firing on the same target can re-roll one failed to hit and wound roll.",
-        "Reinforced forelimbs: The model gains WS 3+ and +2 A."
+        "Reinforced forelimbs: The model gains WS 3+."
     ],
     "unit_type": "Walker",
     "keywords": [],
