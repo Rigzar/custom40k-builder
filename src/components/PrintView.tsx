@@ -436,7 +436,7 @@ function UnitPrintCard({ item, data, armoryData }: { item: RosterEntry; data: Fa
 
   // Same rule as the unit card: an option that gives a vehicle a WS ("Reinforced forelimbs") adds the column.
   const statKeys: readonly string[] = u.is_vehicle
-    ? (optionStatSets?.WS ? ['M','WS','BS','S','FRONT','SIDE','REAR','I','A','HP'] : STAT_KEYS_VEH)
+    ? (optionStatSets?.WS || rp.modelsToShow.some(m => m.stats?.WS && m.stats.WS !== '-') ? ['M','WS','BS','S','FRONT','SIDE','REAR','I','A','HP'] : STAT_KEYS_VEH)
     : STAT_KEYS_INF;
   // One list, not a choice between two: the codex says a character or Monstrous Creature gains
   // its bonus ADDITIONALLY, so both apply (GH#128).
@@ -895,8 +895,11 @@ function SimpleUnitCard({ item, data, armoryData }: { item: RosterEntry; data: F
   const rp = resolveUnitProfile(item, u, storeState, data);
   const { pts, variant, weaponTraitMap, injectedAbilities, hiddenUpgradeAbilityLabels, hiddenUpgradeAbilityLines, optionAbilities, equipMods, traitEquipMods,
           effectivePsyker, psykerGroupIdx, attachedDrones, keywords } = rp;
-  const statKeys = u.is_vehicle ? STAT_KEYS_VEH : STAT_KEYS_INF;
   const modelsToShow = rp.modelsToShow;
+  // Same rule as the unit card: a vehicle that has a printed WS (Greater Blight Drone, Soul Grinder) shows the column.
+  const statKeys = u.is_vehicle
+    ? (modelsToShow.some(m => m.stats?.WS && m.stats.WS !== '-') ? ['M','WS','BS','S','FRONT','SIDE','REAR','I','A','HP'] : STAT_KEYS_VEH)
+    : STAT_KEYS_INF;
   // Armory-bought weapons are already folded into rp.weaponGroups by resolver.ts's
   // pushGrantedWeapon — do not re-derive them here too (GH#19 duplicate-weapons bug).
   function mergeTraits(w: Weapon, traitMap: Map<string, string[]> = weaponTraitMap): Weapon {
