@@ -1064,7 +1064,10 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
     if (!reaverSel) return undefined;
     const pools: Record<string, ArmoryItem[]> = {};
     const usable = (list?: ArmoryItem[]) =>
-      (list ?? []).filter(a => !BORROW_GATEWAYS.includes(a.name) && parsePrice(a.p_char) != null);
+      (list ?? []).filter(a => !BORROW_GATEWAYS.includes(a.name) && parsePrice(a.p_char) != null
+        // "one WEAPON OR EQUIPMENT item": Tyranid Basic/Special/Advanced Biomorphs are a category
+        // of their own (their sheet text says so), the same way Vehicle Equipment is — not offered.
+        && !/^\s*(basic|special|advanced) biomorph\b/i.test(a.desc ?? ''));
     const addPool = (label: string, arm?: { weapons?: ArmoryItem[]; equipment?: ArmoryItem[] }) => {
       const items = [...usable(arm?.weapons as ArmoryItem[]), ...usable(arm?.equipment as ArmoryItem[])];
       if (items.length) pools[label] = items;
