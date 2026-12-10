@@ -2,7 +2,7 @@
 import type { ArmoryItem } from '../vendor/src/types/data';
 import { parseAbility, normaliseKey } from '../lib/glossary';
 import { wt } from '../lib/i18n';
-import { wn, wr, wp } from '../lib/loc';
+import { wn, wr, wp, wd } from '../lib/loc';
 
 interface Props {
   items: ArmoryItem[];
@@ -50,6 +50,7 @@ const rows: Row[] = items.flatMap(item => {
     </thead>
     <tbody>
       {rows.map((r, i) => {
+        const plainAbility = (n: string) => { const t = wd(n); return t !== n ? t : wr(n); };
         const parts = r.abilities && r.abilities !== '-' ? parseAbility(r.abilities) : [];
         return (
           <tr class={i % 2 === 1 ? 'alt' : ''}>
@@ -68,8 +69,8 @@ const rows: Row[] = items.flatMap(item => {
                   <>
                     {pi > 0 && <span class="ability-sep">, </span>}
                     {hasGlossaryEntry
-                      ? <a class="ability-link" href={`/glossary/${encodeURIComponent(key)}`}>{wr(part.displayName)}</a>
-                      : <span class="ability-plain">{wr(part.displayName)}</span>
+                      ? <a class="ability-link" href={`/glossary/${encodeURIComponent(key)}`}>{part.displayName.length > 40 ? plainAbility(part.displayName) : wr(part.displayName)}</a>
+                      : <span class="ability-plain">{plainAbility(part.displayName)}</span>
                     }
                   </>
                 );

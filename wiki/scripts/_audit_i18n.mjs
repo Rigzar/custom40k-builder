@@ -15,7 +15,7 @@ const stripTags = html => {
 // One pass over the entities, so "&amp;#38;" can never be decoded twice.
 const ENT = { '#38': '&', amp: '&', quot: '"', '#39': "'" };
 const strip = h => stripTags(h).replace(/&(#38|amp|quot|#39);/g, (m, k) => ENT[k]).split('\n').map(s=>s.trim()).filter(s=>s.length>25 && /[a-z]{4}/i.test(s));
-const pages = ['', 'rules', 'missions', 'glossary', 'factions', 'factions/space_marines', 'factions/space_marines/archetypes', 'factions/space_marines/armory', 'factions/space_marines/psychic', 'factions/space_marines/hq/captain', 'factions/orks', 'glossary/ward', 'factions/tyranids/units'];
+const pages = ['', 'rules', 'missions', 'glossary', 'factions', 'factions/space_marines', 'factions/space_marines/archetypes', 'factions/space_marines/armory', 'factions/space_marines/psychic', 'factions/space_marines/hq', 'factions/orks', 'glossary/ward', 'factions/tyranids/units'];
 for (const l of ['de','es','ru','ja']) {
   for (const p of pages) {
     const en = 'dist/' + p + (p?'/':'') + 'index.html', tr = 'dist/' + l + '/' + p + (p?'/':'') + 'index.html';
