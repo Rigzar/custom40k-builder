@@ -3329,5 +3329,7 @@
  "ab.1wlr2fb": "モデルのすべてのボルト兵器は、起動ごとに次のいずれかの恩恵を得られます：\n- Poison(3+)\n- Sunder(2)\n- +6″射程と-1 AP\nCombi兵器は、プロファイルの「Bolt」部分でこの弾薬を使えます。",
  "ab.1mo6tp6": "モデルは4+のward saveを得ます。さらに、ゲームにつき1回、モデルは次の起動開始まで3+のward saveを得られます。ユニーク。",
  "ab.1cicum": "モデルが最後のWoundを失った場合、所有プレイヤーの（現在のバトルラウンドにおける）最後の起動の後にのみ取り除かれ、それまで有効なすべての行動を行えます。この間、モデルは「Fearless」アビリティを得ます。ユニーク。Chaplainsのみ。",
- "ab.188eqfy": "モデルは4+のward saveと「Aegis(4+)」アビリティを得ます。"
+ "ab.188eqfy": "モデルは4+のward saveと「Aegis(4+)」アビリティを得ます。",
+ "ab.1ehi7uu": "- 軍は、他のtraitに関わらず、次のユニットのみ利用できます：\n- Captains、Lord Commissars、Commissars、Stormtroopers、Stormtrooper Command Squads、Taurox、Valkyries。\n- StormtroopersはTroops選択として選べます。\n- すべてのユニットは「Objective secured!」アビリティを得ます。",
+ "ab.5bfkd7": "Reinforced forelimbs: モデルは WS 3+ を得る。"
 }

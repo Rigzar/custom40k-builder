@@ -3328,5 +3328,7 @@
  "ab.1wlr2fb": "Todas las armas Bolt del modelo pueden recibir uno de los siguientes beneficios en cada activación:\n- Poison(3+)\n- Sunder(2)\n- +6″ de alcance y -1 AP\nLas armas Combi pueden usar esta munición con la parte «Bolt» de su perfil.",
  "ab.1mo6tp6": "El modelo obtiene una salvación ward de 4+. Además, una vez por partida, el modelo puede obtener una salvación ward de 3+ hasta el inicio de su siguiente activación. Único.",
  "ab.1cicum": "Si el modelo pierde su última Wound, solo se retira después de la última activación posible del jugador propietario (en la ronda de batalla actual) y puede realizar todas las acciones válidas hasta entonces. Durante este tiempo, el modelo obtiene la habilidad «Fearless». Único. Solo para Chaplains.",
- "ab.188eqfy": "El modelo obtiene una salvación ward de 4+ y la habilidad «Aegis(4+)»."
+ "ab.188eqfy": "El modelo obtiene una salvación ward de 4+ y la habilidad «Aegis(4+)».",
+ "ab.1ehi7uu": "- El ejército solo tiene acceso a las siguientes unidades, independientemente de otros traits:\n- Captains, Lord Commissars, Commissars, Stormtroopers, Stormtrooper Command Squads, Taurox y Valkyries.\n- Los Stormtroopers pueden tomarse como selecciones de Troops.\n- Todas las unidades reciben la habilidad «Objective secured!».",
+ "ab.5bfkd7": "Reinforced forelimbs: El modelo gana WS 3+."
 }
