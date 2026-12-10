@@ -236,7 +236,7 @@
                     "points": 5
                 },
                 {
-                    "name": "Exploratory Augury Web",
+                    "name": "Explorator Augury Web",
                     "points": 15
                 }
             ],
@@ -250,7 +250,7 @@
         "Anbaric claw: The model causes double hits when performing a Tank Shock",
         "Flare Shield: Ranged attacks against the front armor of this vehicle have -1 Strength.",
         "Explorator Augury Web: At the beginning of this model's activation, choose to either gain the benefits of \"Augury scanner\" or \"Nuncio-vox\". The model's transport capacity is reduced to 8.",
-        "Transport: This model has a transport capacity of 13 infantry models. Models ignore Massive(1) for calculating carry capacity.. Models with Massive(2) or higher count their value as being 1 lower (eg. Massive(2) is treated as Massive(1), etc)."
+        "Transport: This model has a transport capacity of 16 infantry models."
     ],
     "unit_type": "Vehicle",
     "keywords": [],

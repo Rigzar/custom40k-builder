@@ -109,7 +109,7 @@
   "abilities": [
     "Cybernetica, Massive(2), Squadron",
     "Atomantic Deflector: This model gains Ward(5+).",
-    "Weapon Pairs: If a model has 2 Power blade array with light autocannon it gains +1 Attack."
+    "Weapon Pairs: If a model has 2 Power blade array with light autocannon, or 2 Arc Scourge it gains +1 Attack."
   ],
   "unit_type": "Jump Pack Monstrous Infantry",
   "keywords": [

@@ -1,0 +1,196 @@
+{
+    "name": "Primaris-Lightning Strike Fighter",
+    "models": [
+        {
+            "stats": {
+                "M": "12\"",
+                "WS": "-",
+                "BS": "3+",
+                "S": "5",
+                "FRONT": "11",
+                "SIDE": "11",
+                "REAR": "10",
+                "I": "3",
+                "A": "1",
+                "HP": "2"
+            },
+            "name": "Primaris-Lightning Strike Fighter",
+            "min": 1,
+            "max": 1,
+            "points": 258
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "A Lightning is equipped with: Twin lascannon.",
+    "weapons": [
+        {
+            "name": "Twin autocannon",
+            "range": "48\"",
+            "type": "Heavy 4",
+            "s": "7",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Anti-Air, AT(1)"
+        },
+        {
+            "name": "Twin multilaser",
+            "range": "36\"",
+            "type": "Heavy 6",
+            "s": "6",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Suppression(3)"
+        },
+        {
+            "name": "Twin missile launcher - Frag missile",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Blast(4)"
+        },
+        {
+            "name": "Twin missile launcher - Krak missile",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(2), Anti-air"
+        },
+        {
+            "name": "Sunfury heavy missile",
+            "range": "36\"",
+            "type": "Heavy 1",
+            "s": "6",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "Ammo(1), Blind, Blast(4), Overheating"
+        },
+        {
+            "name": "Kraken penetrator heavy missile",
+            "range": "36\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "2",
+            "abilities": "Ammo(1), AT(2), Tank Hunter"
+        },
+        {
+            "name": "Phosphex bomb cluster",
+            "range": "12\"",
+            "type": "Heavy 1",
+            "s": "5",
+            "ap": "-4",
+            "d": "3",
+            "abilities": "Ammo(1), Blast(6), Bomb, Poison(2+), Rad, Suppression(3), Ammo(1)"
+        },
+        {
+            "name": "Electromagnetic storm charge",
+            "range": "12\"",
+            "type": "Heavy 1",
+            "s": "3",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Ammo(1), Blast(6), Bomb, Haywire"
+        },
+        {
+            "name": "Twin lascannon",
+            "range": "48\"",
+            "type": "Heavy 2",
+            "s": "9",
+            "ap": "-4",
+            "d": "3",
+            "abilities": "AT(2)"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "May be equipped with one of the following",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "2 Electromagnetic storm charge",
+                    "points": 25,
+                    "effect": {
+                        "grants_weapons": [
+                            "Electromagnetic storm charge"
+                        ]
+                    }
+                },
+                {
+                    "name": "Twin multilaser",
+                    "points": 38
+                },
+                {
+                    "name": "Twin autocannon",
+                    "points": 53
+                },
+                {
+                    "name": "Twin missile launcher",
+                    "points": 81
+                },
+                {
+                    "name": "2 Kraken penetrator heavy missile",
+                    "points": 82,
+                    "effect": {
+                        "grants_weapons": [
+                            "Kraken penetrator heavy missile"
+                        ]
+                    }
+                },
+                {
+                    "name": "Phosphex bomb cluster",
+                    "points": 107
+                },
+                {
+                    "name": "2 Sunfury heavy missile",
+                    "points": 120,
+                    "effect": {
+                        "grants_weapons": [
+                            "Sunfury heavy missile"
+                        ]
+                    }
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
+    "abilities": [
+        "Fast",
+        "Interceptor: All ranged attacks of the model gain the \"Anti-Air\" ability.",
+        "Phosphex bomb cluster: If this weapon suffers a Weapon Damage result, this model immediately suffers an additional Critical Damage result from the attack."
+    ],
+    "unit_type": "Flyer, Vehicle",
+    "keywords": [
+        "Crew"
+    ],
+    "is_vehicle": true,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": true,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Flyers",
+    "default_size": 1,
+    "min_cost": 258,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
+}

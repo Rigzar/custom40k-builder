@@ -45,11 +45,14 @@ export const HH_ARCHETYPES: Record<string, ArchetypeRule> = {
   // The Mechanicum book (alpha): what the rule table can carry; the ratio lines (more Cybernetica than not, more Castellax/Vorax than other Troops) stay as the sheet's text.
   // "Dark Mechanicum (HH)" carries the suffix because the Adeptus Mechanicus archetype of the same name already exists.
   'Dark Mechanicum (HH)': r({}),   // the four W Orders are no longer Armory items (the sheet moved them to the Magos Prime): they are gated by the Servants of the Warmaster Legacy, see build_mech_options.cjs
-  'Ordo Reductor War Covenant': r({ requiresHqUnit: 'Magos Reductor' }),
+  // Sheet (TeCrisis draft, 2026-12-10): "Ursarax Cohort units become Troops choices. Only Thallax Cohort and Ursarax Cohort units count towards the 25% Troops limitation."
+  'Ordo Reductor War Covenant': r({ requiresHqUnit: 'Magos Reductor', troopsRemap: ['Ursarax Cohort', 'Thallax Cohort'], troopsCount: 'remap' }),
   'Legio Cybernetica Battle Cohort': r({ requiresHqUnit: 'Magos Dominus' }),
   'Mandate of the Archmandrite': r({}),
-  'Magii of the Autokratoris': r({}),
-  'Stataraga': r({ troopsRemap: ['Vorax Battle-Automata'] }),
+  // "Only <Skitarii> or <Secutarii> units count towards the 25% Troops limitation": the three Troops units with those keywords.
+  'Magii of the Autokratoris': r({ troopsRemap: ['Secutarii Hoplites', 'Secutarii Peltasts', 'Skitarii Battle-Pilgrym Corpus'], troopsCount: 'remap' }),
+  // "Vorax Battle-Automata may be taken as Troops ... May take only one Heavy Support." (the Castellax/Vorax majority stays the sheet's text)
+  'Stataraga': r({ troopsRemap: ['Vorax Battle-Automata'], slotCaps: [{ slot: 'Heavy Support', max: 1 }] }),
   // Shattered Legions: three Legacies and ONE Trait ("The army has access to one Trait only, instead of the usual two"); Blackshields: the Legacy of the Sundered plus the Armory of one Legion (second Legacy, only its Armory)
   'Shattered Legions': r({ twoLegacies: true, threeLegacies: true, archetypeTraitBonus: -1 }),
   'Blackshields': r({ twoLegacies: true, legacy2ArmoryOnly: true, archetypeTraitBonus: -1, troopsRemap: ['Legion Veteran Squad'], troopsCount: 'remap' }),

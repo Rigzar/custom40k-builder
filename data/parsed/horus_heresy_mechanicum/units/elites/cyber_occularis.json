@@ -53,10 +53,10 @@
     "abilities": [
         "Advisor, Unyielding, Stealth, Squadron",
         "Slave-Automata: Automatically passes any Leadership test. May not capture or contest objectives. May not perform Meta-Orders.",
-        "Warning Relay: Once per activation, a friendly unit within 3\" may be given the \"Acute Senses\" ability until the end of it's activation so long as this model remains within 3\" and is not destroyed.",
-        "Augur Sweep: Once per activation, an enemy unit in cover within 12\" reduces the penalty to incoming ranged hit rolls by -1 until the end of the battle round (eg. Friendly units targetting an affected enemy suffers no To-Hit penalty for the enemy unit being in Light Cover)"
+        "Warning Relay: Once per activation, a friendly unit within 3\" may be given the \"Acute Senses\" ability until the end of the friendly unit's activation so long as this model remains within 3\" and is not destroyed.",
+        "Augur Sweep: Once per activation, an enemy unit in cover within 12\" reduces the total penalty to incoming ranged hit rolls by -1 until the end of the battle round."
     ],
-    "unit_type": "Jet Pack Infantry",
+    "unit_type": "Jump Pack Infantry",
     "keywords": [],
     "is_vehicle": false,
     "is_character": false,

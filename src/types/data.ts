@@ -133,6 +133,11 @@ export interface OptionEffect {
   /** Stat deltas applied to the unit's models while active, e.g. M +6 (Daemon Prince + wings). */
   stat_mod?: { stat: keyof StatBlock; delta: number }[];
   /**
+   * Only on a tick-box group that can be bought several times ("up to two Construct Shields for +43 points each"): the stat_mod deltas are
+   * multiplied by the copies each model carries (copies bought / unit size). Without it the effect applies once however many are bought.
+   */
+  per_copy?: boolean;
+  /**
    * ABSOLUTE stat values the option sets, for the datasheet verb "gains WS 3+" rather than
    * "+1 WS". A delta cannot express it: the Triarch Stalker's printed WS is "-", and its
    * Reinforced forelimbs give it a Weapon Skill it did not have (GH#151). Applied only when

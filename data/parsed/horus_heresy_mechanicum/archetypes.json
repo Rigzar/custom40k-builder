@@ -6,15 +6,15 @@
     },
     {
       "name": "Ordo Reductor War Covenant",
-      "desc": "- Must include a Magos Reductor/Archmagos Reductor. \n- Must include Thallax Cohort as Troops.\n- Cannot have more <Cybernetica> units than total units without."
+      "desc": "- Must include a Magos Reductor/Archmagos Reductor. \n- Ursarax Cohort units become Troops choices.\n- Only Thallax Cohort and Ursarax Cohort units count towards the 25% Troops limitation.\n- Cannot have more <Cybernetica> units than total units without."
     },
     {
       "name": "Legio Cybernetica Battle Cohort",
-      "desc": "- Must include a Magos Dominus/Archmagos Dominus.\n- Must include at least one <Cybernetica> unit as Troops, and each Elite, Fast Attack or Heavy Support role if the role is not empty. \n- Cybernetica range is increased to 24\".\n- May not use <Ordo Reductor> units."
+      "desc": "- Must include a Magos Dominus/Archmagos Dominus.\n- Must include at least one <Cybernetica> unit as Troops, and each Elite, Fast Attack or Heavy Support role if the role is not empty. \n- Cybernetica range is increased to 24\".\n- May not take <Ordo Reductor> units."
     },
     {
       "name": "Magii of the Autokratoris",
-      "desc": "- Must include a Magos Prime or Archmagos Prime with the Ordinator upgrade.\n- Must have more <Skitarii> or <Secutarii> units (combine the total) than other Troops.\n- Friendly <Skitarii> or <Secutarii> Troops units gain Vanguard.\n- May not take <Cybernetica> units."
+      "desc": "- Must include a Magos Prime or Archmagos Prime with the Ordinator upgrade.\n- Only <Skitarii> or <Secutarii> units count towards the 25% Troops limitation.\n- Friendly <Skitarii> or <Secutarii> Troops units gain Vanguard.\n- May not take <Cybernetica> units."
     },
     {
       "name": "Magii of the Macrotek",
@@ -22,7 +22,7 @@
     },
     {
       "name": "Stataraga",
-      "desc": "- Vorax Battle-Automata may be taken as Troops.\n- Must have more Castellax Battle-Automata and Vorax Battle-Automata (combine the total number of units) than other Troops.\n- May take only one vehicle. \n- May not take <Ordo Reductor> units."
+      "desc": "- Vorax Battle-Automata may be taken as Troops.\n- Must have more Castellax Battle-Automata and Vorax Battle-Automata (combine the total number of units) than other Troops.\n- May take only one Heavy Support. \n- May not take <Ordo Reductor> units."
     }
   ],
   "legacies": [
@@ -108,7 +108,7 @@
     },
     {
       "name": "Entrenchment Protocols",
-      "desc": "Infantry units gain \"Use Cover\" when performing Stand and Shoot orders.",
+      "desc": "Infantry units gain \"Use Cover\" when performing Stand and Shoot orders until the end of the battle round.",
       "pts_unit": "5",
       "pts_char": "5",
       "pts_monster": "0",

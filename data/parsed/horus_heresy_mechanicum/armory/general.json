@@ -21,7 +21,7 @@
       "s": "6",
       "ap": "-2",
       "d": "2",
-      "abilities": "Pierching(3+), Master-crafted",
+      "abilities": "Piercing(3+), Master-crafted",
       "p_unit": 5,
       "p_char": 10
     },
@@ -245,7 +245,7 @@
       "term_compat": false,
       "desc": "The model gains +6\" movement and the \"Jump Pack\" unit type. Only for infantry.",
       "p_unit": 9,
-      "p_char": 19
+      "p_char": 24
     },
     {
       "name": "Mag-inverter shield",
@@ -285,9 +285,9 @@
     {
       "name": "Utan Jump Booster",
       "term_compat": false,
-      "desc": "The model's movement is 12\". It may not perform Advance moves. It gains Anti-grav.",
+      "desc": "The model's movement is 12\". It gains Anti-grav.",
       "p_unit": 12,
-      "p_char": 24
+      "p_char": 19
     },
     {
       "name": "ᵐ Only available to <Magos> units.",
@@ -301,14 +301,6 @@
       "term_compat": false,
       "desc": "The model ignores the first \"Engine Damaged\" vehicle damage it suffers in the game.",
       "p_unit": 5,
-      "p_char": null,
-      "category": "vehicle"
-    },
-    {
-      "name": "Armored ceramite",
-      "term_compat": false,
-      "desc": "Enemy attacks reduce their AT value by -1, to a minimum of 0 each.",
-      "p_unit": 15,
       "p_char": null,
       "category": "vehicle"
     },

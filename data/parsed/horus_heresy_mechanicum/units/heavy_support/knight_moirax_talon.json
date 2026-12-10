@@ -126,13 +126,53 @@
       "replaces": [
         "Siege claw with Rad cleanser"
       ]
+    },
+    {
+      "header": "May take up to two Construct Shields for +43 points each.",
+      "constraint": {
+        "type": "per_n",
+        "per_n": 1,
+        "count_per_n": 2
+      },
+      "choices": [],
+      "inline_pts": 43,
+      "variant_link": null,
+      "is_unique_per_army": false,
+      "effect": {
+        "stat_mod": [
+          {
+            "stat": "HP",
+            "delta": 1
+          }
+        ],
+        "per_copy": true,
+        "grants_abilities": [
+          "Construct Shield: Increase this model's HP by 1."
+        ]
+      }
+    },
+    {
+      "header": "May take a Flare Shield for +30 points.",
+      "constraint": {
+        "type": "one"
+      },
+      "choices": [],
+      "inline_pts": 30,
+      "variant_link": null,
+      "is_unique_per_army": false,
+      "effect": {
+        "grants_abilities": [
+          "Flare Shield: Ranged attacks against the front armor of this vehicle have -1 Strength."
+        ]
+      }
     }
   ],
   "abilities": [
     "Squadron, Ward(5+)",
     "Furioso: If the model has two melee weapons, it gains +2 attacks.",
     "Ionic deflector: The model's ward save functions only against ranged attacks. This model explodes when it is destroyed.",
-    "May not be used in Skirmish battles."
+    "Flare Shield: Ranged attacks against the front armor of this vehicle have -1 Strength.",
+    "Construct Shield: Increase this model's HP by 1."
   ],
   "unit_type": "Vehicle, Walker",
   "keywords": [

@@ -1665,9 +1665,9 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   const _norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
   const _baseTypeNorm = _norm(unit.unit_type);
   const _baseAbilNorm = (unit.abilities ?? []).flatMap(a => a.split(/[,;]/)).map(p => _norm(p.split(':')[0]));
-  const applyEffect = (eff: OptionEffect | undefined) => {
+  const applyEffect = (eff: OptionEffect | undefined, copies = 1) => {
     if (!eff) return;
-    for (const sm of eff.stat_mod ?? []) optionStatMods.push({ stat: sm.stat, delta: sm.delta });
+    for (const sm of eff.stat_mod ?? []) optionStatMods.push({ stat: sm.stat, delta: sm.delta * copies });
     for (const ss of eff.stat_set ?? []) optionStatSets[ss.stat] = ss.value;
     for (const se of eff.stat_exact ?? []) optionStatExact[se.stat] = se.value;
     for (const t of eff.adds_unit_types ?? [])
@@ -1698,7 +1698,9 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     if (!g) continue;
     const hasAnySelection = Object.entries(ch).some(([ci, qty]) => (ci === '__inline' || !!qty) && !!qty);
     // Group-level effect applies whenever the group has a selection (covers inline toggles).
-    if (hasAnySelection) { applyEffect(g.effect); grantChoiceWeapons(g.effect); }
+    // per_copy: a tick-box bought several times (Knight "up to two Construct Shields") adds its stat change once per copy a model carries.
+    const copiesPerModel = g.effect?.per_copy ? Math.max(1, Math.round(Number(ch['__inline'] ?? 0) / Math.max(1, item.size || 1))) : 1;
+    if (hasAnySelection) { applyEffect(g.effect, copiesPerModel); grantChoiceWeapons(g.effect); }
     for (const [ci, qty] of Object.entries(ch)) {
       if (ci === '__inline' || !qty) continue;
       const choice = g.choices[parseInt(ci)];

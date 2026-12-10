@@ -174,7 +174,7 @@
         "Skitarii Martial Doctrine",
         "Acquisitor: This model and its attached unit gain Warded when within 6\" of an Objective Marker.",
         "Expurgator: This model and its attached unit gain Vanguard. If this model and its attached unit already have Vanguard, increase its Vanguard move from 6\" to 9\".",
-        "Vindictor: All Voltlock weapons on this model and its attached unit improve their Deflagrate by 1. (Eg. from Deflagrate(5+) to Deflagrate(4+) ).",
+        "Vindictor: All Voltlock weapons on this model and its attached unit gain Deflagrate(4+).",
         "Scourger: This model and its attached unit gain Frenzy(2\")."
     ],
     "unit_type": "Infantry",

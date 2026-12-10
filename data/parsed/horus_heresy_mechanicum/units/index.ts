@@ -19,6 +19,7 @@ import fast_attack_ursarax_cohort from './fast_attack/ursarax_cohort.json';
 import fast_attack_vorax_battle_automata from './fast_attack/vorax_battle-automata.json';
 import fast_attack_vulturax_stratos_automata from './fast_attack/vulturax_stratos-automata.json';
 import flyers_avenger_strike_fighter from './flyers/avenger_strike_fighter.json';
+import flyers_primaris_lightning_strike_fighter from './flyers/primaris-lightning_strike_fighter.json';
 import heavy_support_karacnos_assault_tank from './heavy_support/karacnos_assault_tank.json';
 import heavy_support_knight_moirax_talon from './heavy_support/knight_moirax_talon.json';
 import heavy_support_krios_squadron from './heavy_support/krios_squadron.json';
@@ -56,7 +57,8 @@ export const slot_to_units: Record<string, string[]> = {
     "Vulturax Stratos-Automata"
   ],
   "Flyers": [
-    "Avenger Strike Fighter"
+    "Avenger Strike Fighter",
+    "Primaris-Lightning Strike Fighter"
   ],
   "Troops": [
     "Castellax Battle-Automata",
@@ -101,6 +103,7 @@ export const units: Record<string, Unit> = {
   "Vorax Battle-Automata": fast_attack_vorax_battle_automata as unknown as Unit,
   "Vulturax Stratos-Automata": fast_attack_vulturax_stratos_automata as unknown as Unit,
   "Avenger Strike Fighter": flyers_avenger_strike_fighter as unknown as Unit,
+  "Primaris-Lightning Strike Fighter": flyers_primaris_lightning_strike_fighter as unknown as Unit,
   "Castellax Battle-Automata": troops_castellax_battle_automata as unknown as Unit,
   "Scyllax Guardian-Automata": troops_scyllax_guardian_automata as unknown as Unit,
   "Secutarii Hoplites": troops_secutarii_hoplites as unknown as Unit,
