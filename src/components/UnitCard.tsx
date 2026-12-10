@@ -299,8 +299,11 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   // A built-in champion/leader model (e.g. Plague Champion: min===1, max===1 in models[1]) with
   // its own Armory access gets a dedicated profile+Armory block (see squad-size section below)
   // instead of the generic bottom Armory button.
-  const championArmoryInOwnBlock = squadLeaderHasArmoryAccess(u);
   const builtInChampion = u.models.length > 1 && u.models[1].min === 1 && u.models[1].max === 1 ? u.models[1] : null;
+  // The own block is drawn from `builtInChampion` (models[1]) only, so it needs that model to exist: a
+  // squad whose leader sits further down (Indomitus Crusader Squad's Sword Brother, the Bike Squads'
+  // Sergeant) has no block and must keep the generic Armory button below.
+  const championArmoryInOwnBlock = !!builtInChampion && squadLeaderHasArmoryAccess(u);
   // Armory access gated behind a variant promotion (e.g. Traitor Sergeant, Aspiring Champion —
   // header says "...gains access to [weapons and gear from] the Armory") is shown inside that
   // variant's own collapsible block, not in the global action row.
@@ -338,7 +341,8 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   // Armory access that belongs to a model TYPE of a mixed unit (the Sslyth of a Court of the Archon): the button shows
   // while at least one model of that type is in the unit.
   const hasArmoryTypeHolder = armoryTypeHolders(u, item.modelSizes) > 0;
-  const showArmory = (entireUnitHasArmory || hasArmoryTypeHolder || hasSupportSystemGroup) && (!u.is_vehicle || u.is_character || vehicleHasGeneralItems);
+  const showArmory = (entireUnitHasArmory || hasArmoryTypeHolder || hasSupportSystemGroup
+    || (championHasArmoryAccess(u) && !armoryGatedByVariant && !championArmoryInOwnBlock)) && (!u.is_vehicle || u.is_character || vehicleHasGeneralItems);
   // When Armory access is gated to a single champion/promoted-variant model (not the whole unit),
   // the live profile's equipment stat-mods (T/Sv/etc. from `item.armory`) must only land on THAT
   // model's row — applying them to every row would bleed e.g. a Nob's Mega armor onto the base

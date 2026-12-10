@@ -4,7 +4,7 @@ import type { ArmoryAccess, Unit } from "../types/data";
 export function unitHasArmoryAccess(unit: Unit): boolean {
     return hasDirectArmoryAccess(unit) || 
         (hasDirectArmoryAccess(unit.models[0]) && /\bCharacter\b/.test(unit.unit_type)) || 
-        (unit.models.reduce((accessCount, model) => accessCount + (hasDirectArmoryAccess(model) ? 1 : 0), 0) > 1)
+        (unit.models.filter(model => hasDirectArmoryAccess(model)).length > 1 && unit.models.some(model => hasDirectArmoryAccess(model) && model.max > 1))
 }
 
 // Determines if an armory contains a specific category, or if no category is specified, whether it has any categories at all
