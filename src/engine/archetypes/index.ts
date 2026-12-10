@@ -347,9 +347,9 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
 
   'Tempestus Scions': { ...BASE,
     troopsRemap: ['Stormtroopers'],
-    allowedUnitsOnly: ['Lord Commissar', 'Commissar', 'Stormtrooper Command Squad', 'Stormtroopers', 'Taurox', 'Valkyrie'],
+    allowedUnitsOnly: ['Captain', 'Lord Commissar', 'Commissar', 'Stormtrooper Command Squad', 'Stormtroopers', 'Taurox', 'Valkyrie'],
     notes: [
-      'Only: Lord Commissars, Commissars, Stormtroopers, Stormtrooper Command Squads, Taurox and Valkyries may be selected.',
+      'Only: Captains, Lord Commissars, Commissars, Stormtroopers, Stormtrooper Command Squads, Taurox and Valkyries may be selected.',
       'Stormtroopers count as Troops.',
       'All units receive the "Objective secured!" ability.',
     ],
