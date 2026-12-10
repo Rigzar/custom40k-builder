@@ -248,7 +248,15 @@
   "Until the Ethereal's next activation.": "Bis zur nächsten Aktivierung des Ethereal.",
   "The target receives Ward(4+).": "Das Ziel erhält Ward(4+).",
   "- Creature units with the \"Black Rage\" equipment (see Blood Angels Armory).": "- Kreatureneinheiten mit der Ausrüstung „Black Rage“ (siehe Blood Angels Armory).",
-  "- Death Company units May be taken as Troops and are not limited to one per army anymore.": "- Death-Company-Einheiten dürfen als Troops gewählt werden und sind nicht mehr auf eine pro Armee beschränkt."
+  "- Death Company units May be taken as Troops and are not limited to one per army anymore.": "- Death-Company-Einheiten dürfen als Troops gewählt werden und sind nicht mehr auf eine pro Armee beschränkt.",
+  "Apothecary and Chaplain only": "Nur Apothecary und Chaplain",
+  "If the model is under the effect of \"Crew shaken\", it may use one weapon without any modifiers.": "Steht das Modell unter dem Effekt „Crew shaken“, darf es eine Waffe ohne Modifikatoren einsetzen.",
+  "Hits automatically wound the target": "Treffer verwunden das Ziel automatisch",
+  "Roll 1D6 during activation if an enemy vehicle is within 6\":": "Würfle bei der Aktivierung 1W6, wenn sich ein feindliches Fahrzeug innerhalb von 6\" befindet:",
+  "2 to 4 - The vehicle suffers a glancing hit.": "2 bis 4 - Das Fahrzeug erleidet einen Streifschuss (Glancing Hit).",
+  "5 to 6 - The vehicle suffers a penetrating hit.": "5 bis 6 - Das Fahrzeug erleidet einen Durchschlag (Penetrating Hit).",
+  "A friendly unit arriving within 3\" of the bearer via Deep Strike does not scatter. The Teleport homer must be present on the table at the beginning of the battle round in order to be used.": "Eine befreundete Einheit, die per Deep Strike innerhalb von 3\" um den Träger ankommt, weicht nicht ab (scatter). Der Teleport homer muss zu Beginn der Kampfrunde auf dem Tisch sein, um verwendet werden zu können.",
+  "The unit gains +3\" for its Consolidation moves.": "Die Einheit erhält +3\" auf ihre Consolidation-Bewegungen."
  },
  "es": {
   "- Dark Mechanicum are treated like \"Chaos Space Marines\" in the Ally matrix.": "- Los Dark Mechanicum se tratan como «Chaos Space Marines» en la matriz de aliados.",
@@ -499,7 +507,15 @@
   "Until the Ethereal's next activation.": "Hasta la siguiente activación del Ethereal.",
   "The target receives Ward(4+).": "El objetivo recibe Ward(4+).",
   "- Creature units with the \"Black Rage\" equipment (see Blood Angels Armory).": "- Unidades criatura con el equipo «Black Rage» (ver Blood Angels Armory).",
-  "- Death Company units May be taken as Troops and are not limited to one per army anymore.": "- Las unidades de Death Company pueden tomarse como Troops y ya no están limitadas a una por ejército."
+  "- Death Company units May be taken as Troops and are not limited to one per army anymore.": "- Las unidades de Death Company pueden tomarse como Troops y ya no están limitadas a una por ejército.",
+  "Apothecary and Chaplain only": "Solo Apothecary y Chaplain",
+  "If the model is under the effect of \"Crew shaken\", it may use one weapon without any modifiers.": "Si el modelo está bajo el efecto «Crew shaken», puede usar un arma sin ningún modificador.",
+  "Hits automatically wound the target": "Los impactos hieren automáticamente al objetivo",
+  "Roll 1D6 during activation if an enemy vehicle is within 6\":": "Tira 1D6 durante la activación si hay un vehículo enemigo a 6\" o menos:",
+  "2 to 4 - The vehicle suffers a glancing hit.": "2 a 4 - El vehículo sufre un impacto de refilón (Glancing Hit).",
+  "5 to 6 - The vehicle suffers a penetrating hit.": "5 a 6 - El vehículo sufre un impacto penetrante (Penetrating Hit).",
+  "A friendly unit arriving within 3\" of the bearer via Deep Strike does not scatter. The Teleport homer must be present on the table at the beginning of the battle round in order to be used.": "Una unidad amiga que llegue por Deep Strike a 3\" o menos del portador no se desvía (scatter). El Teleport homer debe estar presente en la mesa al inicio de la ronda de batalla para poder usarse.",
+  "The unit gains +3\" for its Consolidation moves.": "La unidad obtiene +3\" en sus movimientos de Consolidation."
  },
  "ru": {
   "- Dark Mechanicum are treated like \"Chaos Space Marines\" in the Ally matrix.": "- Dark Mechanicum считаются «Chaos Space Marines» в матрице союзников.",
@@ -750,7 +766,15 @@
   "Until the Ethereal's next activation.": "До следующей активации Ethereal.",
   "The target receives Ward(4+).": "Цель получает Ward(4+).",
   "- Creature units with the \"Black Rage\" equipment (see Blood Angels Armory).": "- Отряды-существа со снаряжением «Black Rage» (см. Blood Angels Armory).",
-  "- Death Company units May be taken as Troops and are not limited to one per army anymore.": "- Отряды Death Company можно брать как Troops, и они больше не ограничены одним на армию."
+  "- Death Company units May be taken as Troops and are not limited to one per army anymore.": "- Отряды Death Company можно брать как Troops, и они больше не ограничены одним на армию.",
+  "Apothecary and Chaplain only": "Только Apothecary и Chaplain",
+  "If the model is under the effect of \"Crew shaken\", it may use one weapon without any modifiers.": "Если модель находится под эффектом «Crew shaken», она может использовать одно оружие без каких-либо модификаторов.",
+  "Hits automatically wound the target": "Попадания автоматически ранят цель",
+  "Roll 1D6 during activation if an enemy vehicle is within 6\":": "Бросьте 1D6 при активации, если вражеское транспортное средство находится в пределах 6\":",
+  "2 to 4 - The vehicle suffers a glancing hit.": "2–4 - Транспортное средство получает скользящее попадание (Glancing Hit).",
+  "5 to 6 - The vehicle suffers a penetrating hit.": "5–6 - Транспортное средство получает пробивающее попадание (Penetrating Hit).",
+  "A friendly unit arriving within 3\" of the bearer via Deep Strike does not scatter. The Teleport homer must be present on the table at the beginning of the battle round in order to be used.": "Дружественный отряд, прибывающий через Deep Strike в пределах 3\" от носителя, не отклоняется (scatter). Teleport homer должен находиться на столе в начале раунда боя, чтобы его можно было использовать.",
+  "The unit gains +3\" for its Consolidation moves.": "Отряд получает +3\" к своим движениям Consolidation."
  },
  "ja": {
   "- Dark Mechanicum are treated like \"Chaos Space Marines\" in the Ally matrix.": "- Dark Mechanicum は同盟マトリクス上で「Chaos Space Marines」として扱われます。",
@@ -1001,6 +1025,14 @@
   "Until the Ethereal's next activation.": "Ethereal の次の行動まで。",
   "The target receives Ward(4+).": "目標は Ward(4+) を得ます。",
   "- Creature units with the \"Black Rage\" equipment (see Blood Angels Armory).": "- 装備「Black Rage」を持つクリーチャーユニット（Blood Angels の Armory を参照）。",
-  "- Death Company units May be taken as Troops and are not limited to one per army anymore.": "- Death Company ユニットは Troops として選べ、軍に1つという制限がなくなります。"
+  "- Death Company units May be taken as Troops and are not limited to one per army anymore.": "- Death Company ユニットは Troops として選べ、軍に1つという制限がなくなります。",
+  "Apothecary and Chaplain only": "ApothecaryとChaplainのみ",
+  "If the model is under the effect of \"Crew shaken\", it may use one weapon without any modifiers.": "モデルが「Crew shaken」の効果を受けている場合、修正なしで武器を1つ使用できる。",
+  "Hits automatically wound the target": "命中は目標に自動的にウーンドを与える",
+  "Roll 1D6 during activation if an enemy vehicle is within 6\":": "活性化中、6\"以内に敵の車両がいる場合、1D6を振る：",
+  "2 to 4 - The vehicle suffers a glancing hit.": "2～4 - 車両はグレイシングヒットを受ける。",
+  "5 to 6 - The vehicle suffers a penetrating hit.": "5～6 - 車両はペネトレイティングヒットを受ける。",
+  "A friendly unit arriving within 3\" of the bearer via Deep Strike does not scatter. The Teleport homer must be present on the table at the beginning of the battle round in order to be used.": "装備者から3\"以内にDeep Strikeで到着する味方ユニットは、スキャッターしない。Teleport homerを使うには、バトルラウンド開始時にテーブル上にいなければならない。",
+  "The unit gains +3\" for its Consolidation moves.": "ユニットはConsolidation移動に +3\" を得る。"
  }
 }

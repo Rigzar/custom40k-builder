@@ -30,13 +30,17 @@ const H1 = { rules: 'Core Rules', missions: 'Missions' };
 
 export function translatePage(html, lang, page) {
   html = html.replace(new RegExp(`(<h1[^>]*>)${H1[page]}(</h1>)`), `$1${TITLES[lang]?.[page] ?? H1[page]}$2`);
-  const tr = table(lang)[page];
-  if (!tr) return html;
+  const raw = table(lang)[page];
+  if (!raw) return html;
+  // Astro collapses the line breaks of the source (a break after a closing tag disappears), so match with whitespace around tags and line breaks ignored
+  const loose = s => norm(s).replace(/\s+/g, ' ').replace(/>\s+/g, '>').replace(/\s+</g, '<');
+  const tr = {};
+  for (const k of Object.keys(raw)) tr[loose(k)] = raw[k];
   const withCid = (s, cid) => (cid ? s.replace(/<([a-zA-Z][a-zA-Z0-9]*)(?=[\s>\/])/g, `<$1 ${cid}`) : s);
   const blocks = leafBlocks(html).sort((a, b) => b.start - a.start);
   let out = html;
   for (const b of blocks) {
-    const t = tr[norm(b.inner)];
+    const t = tr[loose(b.inner)];
     if (!t) continue;
     const lead = b.inner.match(/^\s*/)[0], trail = b.inner.match(/\s*$/)[0];
     // Astro's scoped-style id is the page component's own (not the layout's): read it off the block itself
