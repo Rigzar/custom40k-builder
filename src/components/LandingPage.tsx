@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v195a_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v195b_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -79,9 +79,11 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Hemlock Wraithfighter", "Half the shots."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Tempestus Scions", "Captains can now be taken, as the sheet says."],
         ["Fanatism", "Costs 5 points."],
       ] },
       { label: "Necrons", rows: [
+        ["Triarch Stalker", "The Reinforced forelimbs weapon is AT(1), Extra Attack(2), and the upgrade only gives WS 3+ (no longer +2 Attacks)."],
         ["Canoptek", "Scarabs' explosion is Strength 4, AP -1; the Doomstalker has a second firing profile for the Doomsday blaster."],
       ] },
       { label: "Space Marines", rows: [
@@ -94,6 +96,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Battle-Pilgrym swap (TeCrisis)", "The Horus Heresy Skitarii Battle-Pilgrym Corpus option to swap the Voltlock arquebus added eight of each weapon and kept the arquebus; it now takes one away and adds one Power sword and one Voltlock handgun."],
         ["Escalation", "The Fellblade, Spartan and their Chaos versions: the Laser destroyer reads Armorbane(1), as the sheet and Core Rules say, not Lance(1)."],
         ["Blood Ravens I.O.U", "The I.O.U picker showed the Reaver Lord's heading. It now shows the sheet's text, and no longer applies \"only for xy\" requirements to the item it fetches."],
+        ["Blood Ravens I.O.U", "Tyranid Biomorphs are no longer offered: they are not weapon or equipment items."],
+        ["Armory access", "The Armory is now read from each model's own entry instead of two unit flags. Legion of the Damned (Sergeant and Ancient only) and the Indomitus Crusader and Bike Squad buttons are unchanged; Enginseers no longer pass the Armory to their Servitors; Henchman Warband added."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
@@ -122,9 +126,11 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Hemlock Wraithfighter", "Halbe Schusszahl."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Tempestus Scions", "Captains können jetzt gewählt werden, wie in der Tabelle."],
         ["Fanatism", "Kostet 5 Punkte."],
       ] },
       { label: "Necrons", rows: [
+        ["Triarch Stalker", "Die Waffe Reinforced forelimbs ist AT(1), Extra Attack(2), und das Upgrade gibt nur noch WS 3+ (nicht mehr +2 Attacken)."],
         ["Canoptek", "Die Explosion der Scarabs ist Stärke 4, AP -1; der Doomstalker hat ein zweites Feuerprofil für den Doomsday blaster."],
       ] },
       { label: "Space Marines", rows: [
@@ -137,6 +143,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Battle-Pilgrym-Tausch (TeCrisis)", "Die Option der Horus-Heresy-Skitarii Battle-Pilgrym Corpus, die Voltlock arquebus zu tauschen, fügte acht von jeder Waffe hinzu und behielt die arquebus; jetzt nimmt sie eine weg und fügt ein Power sword und eine Voltlock handgun hinzu."],
         ["Escalation", "Fellblade, Spartan und ihre Chaos-Versionen: Der Laser destroyer lautet Armorbane(1), wie im Datenblatt und in den Core Rules, nicht Lance(1)."],
         ["Blood Ravens I.O.U", "Die I.O.U-Auswahl zeigte die Überschrift des Reaver Lord. Sie zeigt jetzt den Text der Tabelle und wendet \"only for xy\"-Voraussetzungen auf den geholten Gegenstand nicht mehr an."],
+        ["Blood Ravens I.O.U", "Tyranid-Biomorphe werden nicht mehr angeboten: Sie sind keine Waffen- oder Ausrüstungsgegenstände."],
+        ["Armory-Zugang", "Der Armory-Zugang wird jetzt aus dem Eintrag jedes Modells gelesen statt aus zwei Einheiten-Flags. Legion of the Damned (nur Sergeant und Ancient) sowie die Buttons von Indomitus Crusader und Bike Squad bleiben unverändert; Enginseers geben die Armory nicht mehr an ihre Servitors weiter; Henchman Warband ergänzt."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
@@ -165,9 +173,11 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Hemlock Wraithfighter", "La mitad de los disparos."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Tempestus Scions", "Ya se pueden coger Captains, como dice la hoja."],
         ["Fanatism", "Cuesta 5 puntos."],
       ] },
       { label: "Necrons", rows: [
+        ["Triarch Stalker", "El arma Reinforced forelimbs es AT(1), Extra Attack(2) y la mejora solo da WS 3+ (ya no +2 Ataques)."],
         ["Canoptek", "La explosión de los Scarabs es Fuerza 4, AP -1; el Doomstalker tiene un segundo perfil de disparo para el Doomsday blaster."],
       ] },
       { label: "Space Marines", rows: [
@@ -180,6 +190,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Cambio del Battle-Pilgrym (TeCrisis)", "La opción del Battle-Pilgrym Corpus de los Skitarii de Horus Heresy para cambiar la Voltlock arquebus añadía ocho de cada arma y se quedaba con la arquebus; ahora quita una y añade una Power sword y una Voltlock handgun."],
         ["Escalation", "Fellblade, Spartan y sus versiones Chaos: el Laser destroyer pone Armorbane(1), como dicen la hoja y las Core Rules, no Lance(1)."],
         ["Blood Ravens I.O.U", "El selector del I.O.U mostraba el título del Reaver Lord. Ahora muestra el texto de la hoja y ya no aplica los requisitos \"only for xy\" al objeto que coge."],
+        ["Blood Ravens I.O.U", "Los biomorfos de Tyranids ya no se ofrecen: no son armas ni equipo."],
+        ["Acceso a la Armería", "La Armería se lee ahora de la entrada de cada modelo en lugar de dos banderas de unidad. Legion of the Damned (solo Sergeant y Ancient) y los botones de Indomitus Crusader y Bike Squad no cambian; los Enginseers ya no pasan la Armería a sus Servitors; Henchman Warband añadida."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
@@ -208,9 +220,11 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Hemlock Wraithfighter", "Вдвое меньше выстрелов."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Tempestus Scions", "Теперь можно брать Captains, как в таблице."],
         ["Fanatism", "Стоит 5 очков."],
       ] },
       { label: "Necrons", rows: [
+        ["Triarch Stalker", "Оружие Reinforced forelimbs — AT(1), Extra Attack(2), а улучшение даёт только WS 3+ (больше не +2 атаки)."],
         ["Canoptek", "Взрыв Scarabs: Сила 4, AP -1; у Doomstalker появился второй профиль стрельбы для Doomsday blaster."],
       ] },
       { label: "Space Marines", rows: [
@@ -223,6 +237,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Обмен у Battle-Pilgrym (TeCrisis)", "Опция Skitarii Battle-Pilgrym Corpus из Horus Heresy заменить Voltlock arquebus добавляла по восемь единиц каждого оружия и оставляла arquebus; теперь она убирает одну и добавляет один Power sword и один Voltlock handgun."],
         ["Escalation", "Fellblade, Spartan и их версии Chaos: Laser destroyer теперь Armorbane(1), как в листе и Core Rules, а не Lance(1)."],
         ["Blood Ravens I.O.U", "Выбор I.O.U показывал заголовок Reaver Lord. Теперь показан текст из таблицы, а требования \"only for xy\" к выбранному предмету больше не применяются."],
+        ["Blood Ravens I.O.U", "Биоморфы тиранидов больше не предлагаются: это не оружие и не снаряжение."],
+        ["Доступ к арсеналу", "Доступ к арсеналу теперь читается из записи каждой модели, а не из двух флагов юнита. Legion of the Damned (только Sergeant и Ancient) и кнопки Indomitus Crusader и Bike Squad не изменились; Enginseer больше не передаёт арсенал своим Servitor; добавлен Henchman Warband."],
       ] },
     ],
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
@@ -251,9 +267,11 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Hemlock Wraithfighter", "射撃回数が半分になりました。"],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Tempestus Scions", "シートどおり Captain を選べるようになりました。"],
         ["Fanatism", "コストは5点です。"],
       ] },
       { label: "Necrons", rows: [
+        ["Triarch Stalker", "Reinforced forelimbs は AT(1), Extra Attack(2) になり、アップグレードは WS 3+ のみ（+2 アタックは廃止）。"],
         ["Canoptek", "Scarabsの爆発は強さ4、AP -1。Doomstalkerに、Doomsday blasterの2つ目の射撃プロファイルが加わりました。"],
       ] },
       { label: "Space Marines", rows: [
@@ -266,6 +284,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Battle-Pilgrymの交換 (TeCrisis)", "Horus HeresyのSkitarii Battle-Pilgrym CorpusでVoltlock arquebusを交換するオプションは、各武器を8つずつ追加してarquebusを残していました。今はarquebusを1つ外し、Power swordとVoltlock handgunを1つずつ追加します。"],
         ["Escalation", "Fellblade、Spartanとそのカオス版:Laser destroyerはLance(1)ではなく、シートとCore Rulesどおり Armorbane(1) です。"],
         ["Blood Ravens I.O.U", "I.O.U の選択画面に Reaver Lord の見出しが出ていました。シートの文言を表示し、取得したアイテムに「only for xy」の条件を適用しないようにしました。"],
+        ["Blood Ravens I.O.U", "ティラニッドのバイオモーフは対象外になりました（武器・装備ではないため）。"],
+        ["アーモリーの利用権", "アーモリーの利用権は、2つのユニットフラグではなく各モデルの項目から読み取るようになりました。Legion of the Damned（Sergeant と Ancient のみ）、Indomitus Crusader と Bike Squad のボタンは変わりません。Enginseer は Servitor にアーモリーを引き継がなくなり、Henchman Warband を追加。"],
       ] },
     ],
     contrib: "👁️ 間違いを見つけましたか？アプリ内の不具合報告フォームをご利用ください — 部隊、交戦規模、アーキタイプ、画像を添えられます。",
