@@ -44,6 +44,8 @@ import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade, deploymentUpgradeCo
 import { nm, eqText } from '../utils/localName';
 import { AbilityTokens, WeaponTypeTip, RuleText, UnitTypeTip, KeywordTip } from './AbilityTokens';
 import { knowsEveryPower } from '../engine/knownPowers';
+import { championHasArmoryAccess, squadLeaderHasArmoryAccess, variantHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
+import { ArmoryButton, VehicleEquipmentButton, VeteranButton } from './ActionButton';
 
 // NOTE: marks shown per unit come from the unit's mark option_group choices[], not this array.
 // This array is kept only for the Black Crusade champion display which needs all 4 god marks.
@@ -294,20 +296,22 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   // Space Marines or Imperial Guard host `data.animosity` is empty, so no allied CSM unit could ever take a Mark (Stu, Discord 2026-10-22).
   const markData = (alliedFaction && isAlliedEntry(item, alliedFaction) && alliedData) ? alliedData : data;
   const markPick = markAccess(u, markData, getArchetypeRule(itemArchetype), effectiveSlot, markIsForced, hasMarkGroup);
+  // A built-in champion/leader model (e.g. Plague Champion: min===1, max===1 in models[1]) with
+  // its own Armory access gets a dedicated profile+Armory block (see squad-size section below)
+  // instead of the generic bottom Armory button.
+  const championArmoryInOwnBlock = squadLeaderHasArmoryAccess(u);
+  const builtInChampion = u.models.length > 1 && u.models[1].min === 1 && u.models[1].max === 1 ? u.models[1] : null;
   // Armory access gated behind a variant promotion (e.g. Traitor Sergeant, Aspiring Champion —
   // header says "...gains access to [weapons and gear from] the Armory") is shown inside that
   // variant's own collapsible block, not in the global action row.
   // Armory in a variant block is surfaced inside that block — the global action-row button
   // must not also appear. Detect: any variant_link group when champion_has_armory is true,
   // OR a variant_link whose header explicitly mentions "armory".
-  const armoryGatedByVariant = u.option_groups.some(g =>
-    g.variant_link && (/armory/i.test(g.header) || u.champion_has_armory)
-  );
-  // A built-in champion/leader model (e.g. Plague Champion: min===1, max===1 in models[1]) with
-  // its own Armory access gets a dedicated profile+Armory block (see squad-size section below)
-  // instead of the generic bottom Armory button.
-  const builtInChampion = u.models.length > 1 && u.models[1].min === 1 && u.models[1].max === 1 ? u.models[1] : null;
-  const championArmoryInOwnBlock = !!builtInChampion && u.champion_has_armory && !armoryGatedByVariant;
+  const entireUnitHasArmory = unitHasArmoryAccess(u);
+  const armoryGatedByVariant = variantHasArmoryAccess(u) && !championArmoryInOwnBlock && !entireUnitHasArmory;
+  // "Any model may pick up to two SUPPORT SYSTEMS from the armory" (the Remora Stealth Drones): the group is there to be bought from the Armory, so the button is too,
+  // even though the datasheet carries no general access flag (Sedroc 2026-11-05: "Remoras can't take any upgrades. There is no button for that.").
+  const hasSupportSystemGroup = (u.option_groups ?? []).some(g => isSupportSystemGroup(g));
   // NOTE: a bare `variantActive` fallback (any promoted variant model gets Armory access,
   // regardless of has_armory_access/champion_has_armory) used to live here. Audited 2026-06-21
   // against every faction's variant_models units: zero genuinely need it — Eldar Exarchs/Klaivex
@@ -331,19 +335,15 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
       .some(src => [...(src.weapons as ArmoryItem[]), ...(src.equipment as ArmoryItem[])]
         .some(a => !a.category && isOrkKustomJob(a.name)))
   );
-  // "Any model may pick up to two SUPPORT SYSTEMS from the armory" (the Remora Stealth Drones): the group is there to be bought from the Armory, so the button is too,
-  // even though the datasheet carries no general access flag (Sedroc 2026-11-05: "Remoras can't take any upgrades. There is no button for that.").
-  const hasSupportSystemGroup = (u.option_groups ?? []).some(g => isSupportSystemGroup(g));
   // Armory access that belongs to a model TYPE of a mixed unit (the Sslyth of a Court of the Archon): the button shows
   // while at least one model of that type is in the unit.
-  const hasArmoryTypeHolder = !u.has_armory_access && armoryTypeHolders(u, item.modelSizes) > 0;
-  const showArmory = (u.has_armory_access || hasArmoryTypeHolder || hasSupportSystemGroup || (u.champion_has_armory && !armoryGatedByVariant && !championArmoryInOwnBlock))
-    && (!u.is_vehicle || u.is_character || vehicleHasGeneralItems);
+  const hasArmoryTypeHolder = armoryTypeHolders(u, item.modelSizes) > 0;
+  const showArmory = (entireUnitHasArmory || hasArmoryTypeHolder || hasSupportSystemGroup) && (!u.is_vehicle || u.is_character || vehicleHasGeneralItems);
   // When Armory access is gated to a single champion/promoted-variant model (not the whole unit),
   // the live profile's equipment stat-mods (T/Sv/etc. from `item.armory`) must only land on THAT
   // model's row — applying them to every row would bleed e.g. a Nob's Mega armor onto the base
   // squad's stats too (GH#6 bug report).
-  const equipModsScopedToChampion = !u.has_armory_access && (championArmoryInOwnBlock || armoryGatedByVariant);
+  const equipModsScopedToChampion = !entireUnitHasArmory && (championArmoryInOwnBlock || armoryGatedByVariant);
 
   // Legacy of the Alien Hunters: "Each model can receive the 'Special ammunition' equipment,
   // regardless of whether it has access to the armory." — universal toggle bypassing showArmory.
@@ -406,8 +406,10 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   const hasFactionVehicleItems = u.is_vehicle &&
     allArmories.some(src => (src.equipment as ArmoryItem[]).some(a => a.category === 'vehicle'));
 
-  const vetItemsCount = item.armory.filter(a => findArmoryItemData(effectiveArmData, a)?.category === 'veteran').length;
-  const vehItemsCount = item.armory.filter(a => findArmoryItemData(effectiveArmData, a)?.category === 'vehicle').length;
+  const armoryItemData = item.armory.map(a => findArmoryItemData(effectiveArmData, a));
+  const vetItemsCount = armoryItemData.filter(d => d?.category === 'veteran').length;
+  const vehItemsCount = armoryItemData.filter(d => d?.category === 'vehicle').length;
+  const armoryCount = armoryItemData.filter(d => !['veteran','vehicle'].includes(d?.category??'')).length;
 
   const isMainFaction = item.unitName in data.units;
   const showTraits = isMainFaction && item.traits.length > 0;
@@ -978,7 +980,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                   // The model row actually entitled to the Armory's stat-mod effects (see
                   // equipModsScopedToChampion above) — every row when access is unit-wide,
                   // otherwise only the promoted variant / built-in champion row.
-                  const isEquipTarget = !isAttendantModel(u, m) && (u.armory_model_types?.length && !u.has_armory_access
+                  const isEquipTarget = !isAttendantModel(u, m) && (u.armory_model_types?.length && !entireUnitHasArmory
                     ? u.armory_model_types.includes(m.name)
                     : (!equipModsScopedToChampion || isVar || m === builtInChampion));
                   // Row count: variant-split count (modelCounts) takes priority, then per-group
@@ -1215,12 +1217,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
               <summary className="cursor-pointer px-2 py-1 select-none text-zinc-300">▲ {nm(builtInChampion.name)}</summary>
               <div className="px-2 pb-2 text-[11px] text-zinc-400 flex items-center gap-2 flex-wrap">
                 <span>{t('theWord')} {nm(builtInChampion.name)} {t('armoryAccessSuffix')}</span>
-                <button
-                  onClick={() => { setArmoryOpen(true); }}
-                  className="text-[11px] px-2 py-1 bg-zinc-900 border border-zinc-600 text-amber-500 hover:bg-zinc-700 uppercase tracking-wide"
-                >
-                  {t('armory')} ({item.armory.length})
-                </button>
+                <ArmoryButton onClick={() => setArmoryOpen(true)} num={armoryCount} />
               </div>
             </details>
           )}
@@ -1550,7 +1547,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                     {uniqueTakenElsewhere && (
                       <span className="font-cinzel text-[9px] uppercase tracking-widest px-1.5 py-0.5 border border-zinc-700 bg-zinc-900/60 text-zinc-500 shrink-0">{t('uniqueTakenBadge')}</span>
                     )}
-                    {(u.champion_has_armory || /armory|champion|sergeant|leader/i.test(g.header)) && (
+                    {(championHasArmoryAccess(u) || /armory|champion|sergeant|leader/i.test(g.header)) && (
                       <span className="font-cinzel text-[9px] uppercase tracking-widest px-1.5 py-0.5 border border-amber-700/60 bg-amber-900/20 text-amber-400 shrink-0">{t('championBadge')}</span>
                     )}
                     {g.inline_pts != null && !headerHasPts(g.inline_pts) && (
@@ -1564,16 +1561,11 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                       <ModelProfileRow m={variantModel} statKeys={STAT_KEYS_INF}
                         resolve={sideStat(isFavored && !!variant && variantModel === variant, !equipModsScopedToChampion || (!!variant && variantModel === variant))} />
                       {/* A unit with unit-wide Armory access (Necron Lord, Lootas) already has the global button; repeating it here behind the promotion read as if the Overlord title unlocked the Armory. */}
-                      {(u.champion_has_armory || /armory/i.test(g.header)) && (
+                      {(championHasArmoryAccess(u) || /armory/i.test(g.header)) && (
                         <div className="text-[11px] text-zinc-400 flex items-center gap-2 flex-wrap">
                           <span>{t('theWord')} {nm(variantModel.name)} {t('armoryAccessSuffix')}</span>
                           {active ? (
-                            <button
-                              onClick={() => { setArmoryOpen(true); }}
-                              className="text-[11px] px-2 py-1 bg-zinc-900 border border-zinc-600 text-amber-500 hover:bg-zinc-700 uppercase tracking-wide"
-                            >
-                              {t('armory')} ({item.armory.length})
-                            </button>
+                            <ArmoryButton onClick={() => setArmoryOpen(true)} num={armoryCount} />
                           ) : (
                             <span className="text-zinc-600 italic">{t('selectToEnableArmory')}</span>
                           )}
@@ -2068,22 +2060,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
 
           {/* Action buttons */}
           <div className="flex flex-wrap gap-1.5 pt-2 border-t-2 border-zinc-800/80 mt-1">
-            {showArmory && (
-              <button onClick={() => { setArmoryOpen(true); }}
-                className={`inline-flex items-center gap-1.5 font-cinzel text-[10px] uppercase tracking-widest px-2.5 py-1.5 border transition-colors
-                  ${item.armory.filter(a => !['veteran','vehicle'].includes(findArmoryItemData(effectiveArmData,a)?.category??'')).length > 0
-                    ? 'border-amber-700 bg-amber-900/20 text-amber-300 hover:bg-amber-900/40'
-                    : 'border-zinc-700 bg-zinc-900 text-amber-500/80 hover:border-amber-700 hover:text-amber-400'}`}
-              >
-                <span className="text-[11px] opacity-70">⚔</span>
-                {t('armory')}
-                {item.armory.filter(a => !['veteran','vehicle'].includes(findArmoryItemData(effectiveArmData,a)?.category??'')).length > 0 && (
-                  <span className="text-[9px] bg-amber-800/60 text-amber-200 px-1 py-px rounded-sm">
-                    {item.armory.filter(a => !['veteran','vehicle'].includes(findArmoryItemData(effectiveArmData,a)?.category??'')).length}
-                  </span>
-                )}
-              </button>
-            )}
+            {showArmory && (<ArmoryButton onClick={() => {setArmoryOpen(true)}} num={armoryCount} />)}
             {specialAmmunition && !showArmory && (() => {
               const ammoPts = (u.is_character ? (specialAmmunition.p_char ?? specialAmmunition.p_unit) : specialAmmunition.p_unit) ?? 0;
               // "Each model may receive the 'Special ammunition' equipment" — this toggle covers
@@ -2116,33 +2093,8 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                 </button>
               );
             })()}
-            {hasFactionVeteranItems && (
-              <button onClick={() => setVetOpen(true)}
-                className={`inline-flex items-center gap-1.5 font-cinzel text-[10px] uppercase tracking-widest px-2.5 py-1.5 border transition-colors
-                  ${vetItemsCount > 0
-                    ? 'border-yellow-700 bg-yellow-900/20 text-yellow-300 hover:bg-yellow-900/30'
-                    : 'border-zinc-700 bg-zinc-900 text-zinc-400 hover:border-yellow-800 hover:text-yellow-400'}`}
-              >
-                <span className="text-[11px] opacity-70">★</span>
-                {t('veteranLabel')}
-                <span className="flex gap-0.5 ml-0.5">
-                  {Array.from({ length: vetMax }).map((_, i) => (
-                    <span key={i} className={`inline-block w-1.5 h-1.5 rounded-full ${i < vetItemsCount ? 'bg-yellow-400' : 'bg-zinc-700'}`} />
-                  ))}
-                </span>
-              </button>
-            )}
-            {hasFactionVehicleItems && (
-              <button onClick={() => setVehOpen(true)}
-                className={`inline-flex items-center gap-1.5 font-cinzel text-[10px] uppercase tracking-widest px-2.5 py-1.5 border transition-colors
-                  ${vehItemsCount > 0
-                    ? 'border-blue-700 bg-blue-900/20 text-blue-300 hover:bg-blue-900/30'
-                    : 'border-zinc-700 bg-zinc-900 text-zinc-400 hover:border-blue-800 hover:text-blue-400'}`}
-              >
-                <span className="text-[11px] opacity-70">⚙</span>
-                {t('vehicleEquipmentLabel')} {vehItemsCount > 0 && <span className="text-[9px] bg-blue-800/60 text-blue-200 px-1 py-px rounded-sm">{vehItemsCount}</span>}
-              </button>
-            )}
+            {hasFactionVeteranItems && (<VeteranButton onClick={() => setVetOpen(true)} num={vetItemsCount} max={vetMax} />)}
+            {hasFactionVehicleItems && (<VehicleEquipmentButton onClick={() => setVehOpen(true)} num={vehItemsCount} />)}
             {hasTraitConflict && (
               <button onClick={() => setTraitsOpen(true)}
                 className="inline-flex items-center gap-1.5 font-cinzel text-[10px] uppercase tracking-widest px-2.5 py-1.5 border border-red-800 bg-red-900/20 text-red-400 hover:bg-red-900/30 transition-colors"

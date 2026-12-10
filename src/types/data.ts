@@ -28,6 +28,13 @@ export interface Model {
    */
   ratio_per_n?: number;
   ratio_of?: string;
+  armory?: ArmoryAccess[];
+}
+
+export interface ArmoryAccess {
+  name?: string;
+  categories: string[]
+  conditions?: string;
 }
 
 export interface Weapon {
@@ -416,13 +423,11 @@ export interface Unit {
   is_cult_initiate?: boolean;
   uses_pacts?: boolean;
   is_squadron?: boolean;
-  has_armory_access: boolean;
   /** Unit's own text grants armory access "like a Character model" despite is_character being
    *  false (e.g. a Monstrous Infantry HQ) — gives it Character-tier pricing/items in the Armory
    *  modal without flipping the "Character" keyword or character-only mechanics (joining, sniper
    *  targeting) elsewhere. */
   armory_as_character?: boolean;
-  champion_has_armory: boolean;
   /** Armory access that belongs to one or more MODEL TYPES of a mixed unit ("Sslyth have access to weapons and gear
    *  from the Armory", Dark Eldar Court of the Archon): those models can buy, the rest of the unit cannot. Not a
    *  champion (the type can have several models) and not unit-wide. Set by the loader from a table, because the sheet
@@ -442,7 +447,7 @@ export interface Unit {
   has_veteran_abilities: boolean;
   veteran_required: boolean;
   /** Max veteran abilities this unit may have (default 2 if unspecified) */
-  veteran_max?: number;
+  veteran_max?: number | null;
   locked_mark: string | null;
   advisor: boolean;
   /** "For every HQ selection, up to N <this unit> may be selected without taking a slot" —
@@ -485,6 +490,9 @@ export interface Unit {
    * this one engagement", which is what forced the wrong answer.
    */
   requires_engagement?: Array<'skirmish' | 'pitched' | 'epic'> | 'skirmish' | 'pitched' | 'epic' | null;
+  armory?: ArmoryAccess[];
+  has_armory_access: boolean;
+  champion_has_armory: boolean;
 }
 
 export interface WeaponProfile {
