@@ -17,6 +17,7 @@ import { parseInvSaveFromAbilities, wardSaveIn } from '../engine/equipMods';
 import { effectiveSubfactions, traitRequiredSubfaction } from '../engine/codex_dark_eldar/subfaction';
 import { armoryItemsLostByDeselecting, repairOrphanedArmory, dropLegacyArmory, dropMarkArmory } from '../utils/armoryGuard';
 import { enforcerWeaponBonus } from '../lib/supportSystems';
+import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 // TRAIT_EFFECTS import removed — vehicle trait cost now uses canonical pts_veh/pts_monster directly
 
 // Collision-proof unique id. A plain incrementing counter resets to 1 on every page load while the
@@ -83,7 +84,7 @@ export const OPT_IN_TRAITS = new Set(['Purity above All', 'Sons of Mars', 'Abhum
  */
 export function optInTraitApplies(name: string, unit: Unit): boolean {
   if (name === 'Abhuman Auxiliaries') return !unit.is_vehicle && !/ogryn|bullgryn|ratling|halfling/i.test(unit.name);
-  return !unit.is_character && !unit.is_vehicle && !unit.is_monster && !!(unit.has_armory_access || unit.champion_has_armory);
+  return !unit.is_character && !unit.is_vehicle && !unit.is_monster && !!(unitHasArmoryAccess(unit) || championHasArmoryAccess(unit));
 }
 
 function computeTraitSelections(

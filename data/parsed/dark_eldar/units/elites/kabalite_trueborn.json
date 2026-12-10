@@ -100,7 +100,7 @@
         {
             "header": "For every Dracon (HQ) selection, the army may include one Kabalite Trueborn unit.",
             "constraint": {
-                "type":"one"
+                "type": "one"
             },
             "choices": [],
             "inline_pts": null,

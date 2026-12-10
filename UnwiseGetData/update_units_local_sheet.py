@@ -10,7 +10,7 @@ if __name__ == "__main__":
     LOCAL_FILES = {
         # "Horus Heresy Loyal": "raw/Horus Heresy Loyal Legions 3.0 draft.xlsx",
         # "Horus Heresy Traitor": "raw/Horus Heresy Traitor Legions 3.0 draft.xlsx",
-        # "Horus Heresy Mechanicum": "raw/Horus Heresy Mechanicum TeCrisis draft.xlsx"
+        "Horus Heresy Mechanicum": "raw/Horus Heresy Mechanicum TeCrisis draft.xlsx"
     }
 
     for k,v in LOCAL_FILES.items():
