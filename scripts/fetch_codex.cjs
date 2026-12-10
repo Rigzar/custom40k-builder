@@ -17,6 +17,9 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
+// Sheets that must not be named in the public repo (hidden alpha books): their ids live in scripts/_secret_sheets.json, which is not tracked.
+const SECRET_FILE = path.join(__dirname, '_secret_sheets.json');
+
 /** key → [google sheet id, local filename in Codex/ (null = we hold no copy)] */
 const SHEETS = {
   psychic:            ['1s4SvAC1hoqm1X3DHtQspMHzkvaGVvTKBYGTDDovXFqc', 'General psychic disciplines.ods'],
@@ -52,6 +55,8 @@ const SHEETS = {
   tyranids_test:      ['1-oox_d8xDqNM7hlMKLey1779tDGhUPpPJ3KeHRusGqA', null],
   escalation:         ['1i9o9KowRslsN4e1UXjzqME5OzcH5A9nR78LjvTVwXRY', 'Escalation1.0.ods'],
 };
+try { Object.assign(SHEETS, JSON.parse(fs.readFileSync(SECRET_FILE, 'utf8'))); } catch { /* the hidden sheets are optional */ }
+
 
 const CACHE = '.codex-live';
 const args = process.argv.slice(2);
@@ -117,7 +122,11 @@ for (const key of keys) {
   }
   if (!local) { console.log(`🆕 ${key} — downloaded, no local counterpart`); continue; }
   const localPath = path.join('Codex', local);
-  if (!fs.existsSync(localPath)) { console.log(`🆕 ${key} — no local copy at ${local}`); continue; }
+  if (!fs.existsSync(localPath)) {
+    if (apply) { fs.copyFileSync(dest, localPath); console.log(`🆕 ${key} — first copy saved as Codex/${local}`); }
+    else console.log(`🆕 ${key} — no local copy at ${local} (run with --apply to save it)`);
+    continue;
+  }
 
   // Version label first — a bump here is a real codex release even when no cell moved.
   const title = liveTitle(id);
