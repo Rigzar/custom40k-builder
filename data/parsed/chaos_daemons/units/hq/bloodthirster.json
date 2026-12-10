@@ -33,10 +33,7 @@
             "abilities": "AT(3), Deadly(5+), Decimate"
         },
         {
-            "name": "Whip of Khorne"
-        },
-        {
-            "name": "- Ranged",
+            "name": "Whip of Khorne - Ranged",
             "range": "8\"",
             "type": "Pistol 3",
             "s": "U",
@@ -45,7 +42,7 @@
             "abilities": "AT(2)"
         },
         {
-            "name": "- Melee",
+            "name": "Whip of Khorne - Melee",
             "range": "-",
             "type": "Melee",
             "s": "U",

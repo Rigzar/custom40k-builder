@@ -78,6 +78,7 @@ The unit may select one Doctrina Imperative. >> Secutarii Peltasts
 One Vanguard may be equipped with: >> Skitarii Vanguard
 For every 10 models, up to two Vanguards may swap their Radium carbine: >> Skitarii Vanguard
 - >> Firesight Marksman
+One Exterminator may be equipped with: >> Hastarii Exterminators
 Any model may swap their Arc claw: >> Kataphron Breachers
 - Hydraulic claw +9 points >> Kataphron Breachers
 Any model may swap their Heavy arc rifle: >> Kataphron Breachers
@@ -111,6 +112,7 @@ May swap the Taser lance: >> Sydonian Dragoons
 - Radium jezzail +32 points >> Sydonian Dragoons
 May be equipped with: >> Drop Pod
 - Phosphor serpenta +5 points >> Sydonian Dragoons
+One Hastarii may be equipped with: >> Hastarii Fusiliers
 May swap the Twin cognis autocannon: >> Ironstrider Ballistarii
 - Twin cognis lascannon +85 points >> Ironstrider Ballistarii
 Any model may swap their two Power fists: >> Kastelan Robots
@@ -1996,7 +1998,7 @@ May select one Special Biomorph: >> Hive Crone
 - Hardened Carapace +47 points >> Maleceptor
 - Regeneration +15 points >> Malanthrope
 - Hardened Carapace +31 points >> Malanthrope
-- Feeder Tendrils +5 points >> Von Ryan´s Leaper Brood
+- Feeder Tendrils +5 points >> Von Ryan's Leaper Brood
 - Regeneration +25 points >> Hive Crone
 - Hardened Carapace +35 points >> Neurotyrant
 May swap its Monstrous scything talons: >> Tervigon
@@ -2062,9 +2064,9 @@ Any model can swap its Shock cannon: >> Hive Guard Brood
 Each Lictor may be upgraded to one of the following specialisation: >> Lictor Brood
 - Neurolictor +15pts >> Lictor Brood
 - Resonator +7 points >> Biovore Brood
-- Scuttlers +5 points >> Ravener Brood
-- Resonator +3 points >> Von Ryan´s Leaper Brood
-- Hardened Carapace +8 points >> Von Ryan´s Leaper Brood
+- Scuttlers +5 points >> Von Ryan's Leaper Brood
+- Resonator +3 points >> Von Ryan's Leaper Brood
+- Hardened Carapace +8 points >> Von Ryan's Leaper Brood
 - Endless +7 points >> Gargoyle Brood
 Each model may be equipped with one of the following: >> Tyrannofex
 - Prehensile pincer +16 points >> Trygon
