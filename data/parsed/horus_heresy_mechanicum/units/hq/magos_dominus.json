@@ -335,7 +335,7 @@
             "choices": [
                 {
                     "name": "Servo-arm",
-                    "points": 13
+                    "points": 27
                 },
                 {
                     "name": "Conversion beamer",
@@ -378,7 +378,7 @@
                 },
                 {
                     "name": "Plasma Fusil",
-                    "points": 55
+                    "points": 44
                 }
             ],
             "inline_pts": null,

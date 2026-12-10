@@ -94,18 +94,6 @@
       "p_char": 2
     },
     {
-      "name": "Rad grenade",
-      "term_compat": false,
-      "range": "6\"",
-      "type": "Grenade 1",
-      "s": "4",
-      "ap": "0",
-      "d": "1",
-      "abilities": "Rad",
-      "p_unit": 2,
-      "p_char": 2
-    },
-    {
       "name": "Corposant stave",
       "term_compat": false,
       "range": "-",

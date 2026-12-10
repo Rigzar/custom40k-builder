@@ -123,7 +123,7 @@
     ],
     "abilities": [
         "Ward(5+)",
-        "Explorator: Only the Land Raider Explorator. The model gains the \"Infiltrator\" ability. Explorator Augury Web: at the beginning of this model's activation, choose to either gain the benefits of \"Auspex scanner\" or \"Nuncio-vox\".",
+        "Explorator Augury Web: At the beginning of the Reinforcement phase, choose to either gain the benefits of \"Augury scanner\" or \"Nuncio-vox\" until end of the battle-round. The model's transport capacity is reduced to 8.",
         "Assault ramp: Passengers may still make a 6\" charge move after the vehicle moves and they exit.",
         "Transport: This model has a transport capacity of 12 infantry models."
     ],

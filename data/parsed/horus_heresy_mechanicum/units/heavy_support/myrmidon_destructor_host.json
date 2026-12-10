@@ -17,7 +17,7 @@
             "name": "Myrmidon Destructor",
             "min": 2,
             "max": 9,
-            "points": 63
+            "points": 95
         },
         {
             "stats": {
@@ -35,7 +35,7 @@
             "name": "Destructor Lord",
             "min": 1,
             "max": 1,
-            "points": 78
+            "points": 110
         }
     ],
     "variant_models": [],

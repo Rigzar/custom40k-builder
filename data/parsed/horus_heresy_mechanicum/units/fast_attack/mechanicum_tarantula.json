@@ -35,7 +35,7 @@
         {
             "name": "Twin heavy flamer",
             "range": "9\"",
-            "type": "Assault 4",
+            "type": "Assault 8",
             "s": "5",
             "ap": "-1",
             "d": "1",
@@ -71,7 +71,7 @@
         {
             "name": "Twin volkite culverin",
             "range": "45\"",
-            "type": "Heavy 3",
+            "type": "Heavy 6",
             "s": "6",
             "ap": "-1",
             "d": "1",
