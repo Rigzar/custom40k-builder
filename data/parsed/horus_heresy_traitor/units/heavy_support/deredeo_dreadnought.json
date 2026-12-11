@@ -69,24 +69,6 @@
             "abilities": "Deadly(5+)"
         },
         {
-            "name": "Heavy flamer",
-            "range": "9\"",
-            "type": "Assault 4",
-            "s": "5",
-            "ap": "-1",
-            "d": "1",
-            "abilities": "Auto Hit, Sunder(1)"
-        },
-        {
-            "name": "Heavy bolter",
-            "range": "36\"",
-            "type": "Rapid Fire 2",
-            "s": "5",
-            "ap": "-2",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
             "name": "Twin heavy flamer",
             "range": "9\"",
             "type": "Assault 8",
@@ -212,7 +194,7 @@
     "veteran_max": null,
     "locked_mark": null,
     "advisor": false,
-    "slot": "Elites",
+    "slot": "Heavy Support",
     "default_size": 1,
     "min_cost": 230
 }

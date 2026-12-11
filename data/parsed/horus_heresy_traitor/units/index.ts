@@ -15,13 +15,11 @@ import dedicated_transport_spartan from './dedicated_transport/spartan.json';
 import elites_apothecary from './elites/apothecary.json';
 import elites_castra_ferrum_dreadnought from './elites/castra_ferrum_dreadnought.json';
 import elites_deathshroud_terminator_squad from './elites/deathshroud_terminator_squad.json';
-import elites_deredeo_dreadnought from './elites/deredeo_dreadnought.json';
 import elites_gal_vorbak from './elites/gal_vorbak.json';
 import elites_iron_circle_maniple from './elites/iron_circle_maniple.json';
 import elites_legion_champion from './elites/legion_champion.json';
 import elites_legion_contemptor_dreadnought from './elites/legion_contemptor_dreadnought.json';
 import elites_legion_destroyer_squad from './elites/legion_destroyer_squad.json';
-import elites_legion_saturnine_dreadnought from './elites/legion_saturnine_dreadnought.json';
 import elites_legion_tartaros_terminator_squad from './elites/legion_tartaros_terminator_squad.json';
 import elites_legion_terminator_cataphractii_squad from './elites/legion_terminator_cataphractii_squad.json';
 import elites_legion_veteran_squad from './elites/legion_veteran_squad.json';
@@ -46,6 +44,7 @@ import flyers_fire_raptor_gunship from './flyers/fire_raptor_gunship.json';
 import flyers_storm_eagle from './flyers/storm_eagle.json';
 import flyers_xiphon_interceptor from './flyers/xiphon_interceptor.json';
 import heavy_support_castellax_achea_automata from './heavy_support/castellax-achea_automata.json';
+import heavy_support_deredeo_dreadnought from './heavy_support/deredeo_dreadnought.json';
 import heavy_support_kakophoni_squad from './heavy_support/kakophoni_squad.json';
 import heavy_support_kharybdis_assault_claw from './heavy_support/kharybdis_assault_claw.json';
 import heavy_support_legion_arquitor from './heavy_support/legion_arquitor.json';
@@ -57,6 +56,7 @@ import heavy_support_legion_leviathan_dreadnought from './heavy_support/legion_l
 import heavy_support_legion_malcador from './heavy_support/legion_malcador.json';
 import heavy_support_legion_medusa from './heavy_support/legion_medusa.json';
 import heavy_support_legion_predator from './heavy_support/legion_predator.json';
+import heavy_support_legion_saturnine_dreadnought from './heavy_support/legion_saturnine_dreadnought.json';
 import heavy_support_legion_scorpius from './heavy_support/legion_scorpius.json';
 import heavy_support_legion_sicaran from './heavy_support/legion_sicaran.json';
 import heavy_support_legion_whirlwind from './heavy_support/legion_whirlwind.json';
@@ -82,13 +82,11 @@ export const slot_to_units: Record<string, string[]> = {
     "Apothecary",
     "Castra Ferrum Dreadnought",
     "Deathshroud Terminator Squad",
-    "Deredeo Dreadnought",
     "Gal Vorbak",
     "Iron Circle Maniple",
     "Legion Champion",
     "Legion Contemptor Dreadnought",
     "Legion Destroyer Squad",
-    "Legion Saturnine Dreadnought",
     "Legion Tartaros Terminator Squad",
     "Legion Terminator Cataphractii Squad",
     "Legion Veteran Squad",
@@ -109,6 +107,7 @@ export const slot_to_units: Record<string, string[]> = {
   ],
   "Heavy Support": [
     "Castellax-Achea Automata",
+    "Deredeo Dreadnought",
     "Kakophoni Squad",
     "Kharybdis Assault Claw",
     "Legion Arquitor",
@@ -120,6 +119,7 @@ export const slot_to_units: Record<string, string[]> = {
     "Legion Malcador",
     "Legion Medusa",
     "Legion Predator",
+    "Legion Saturnine Dreadnought",
     "Legion Scorpius",
     "Legion Sicaran",
     "Legion Whirlwind",
@@ -167,13 +167,11 @@ export const units: Record<string, Unit> = {
   "Apothecary": elites_apothecary as unknown as Unit,
   "Castra Ferrum Dreadnought": elites_castra_ferrum_dreadnought as unknown as Unit,
   "Deathshroud Terminator Squad": elites_deathshroud_terminator_squad as unknown as Unit,
-  "Deredeo Dreadnought": elites_deredeo_dreadnought as unknown as Unit,
   "Gal Vorbak": elites_gal_vorbak as unknown as Unit,
   "Iron Circle Maniple": elites_iron_circle_maniple as unknown as Unit,
   "Legion Champion": elites_legion_champion as unknown as Unit,
   "Legion Contemptor Dreadnought": elites_legion_contemptor_dreadnought as unknown as Unit,
   "Legion Destroyer Squad": elites_legion_destroyer_squad as unknown as Unit,
-  "Legion Saturnine Dreadnought": elites_legion_saturnine_dreadnought as unknown as Unit,
   "Legion Tartaros Terminator Squad": elites_legion_tartaros_terminator_squad as unknown as Unit,
   "Legion Terminator Cataphractii Squad": elites_legion_terminator_cataphractii_squad as unknown as Unit,
   "Legion Veteran Squad": elites_legion_veteran_squad as unknown as Unit,
@@ -190,6 +188,7 @@ export const units: Record<string, Unit> = {
   "Storm Eagle": flyers_storm_eagle as unknown as Unit,
   "Xiphon Interceptor": flyers_xiphon_interceptor as unknown as Unit,
   "Castellax-Achea Automata": heavy_support_castellax_achea_automata as unknown as Unit,
+  "Deredeo Dreadnought": heavy_support_deredeo_dreadnought as unknown as Unit,
   "Kakophoni Squad": heavy_support_kakophoni_squad as unknown as Unit,
   "Kharybdis Assault Claw": heavy_support_kharybdis_assault_claw as unknown as Unit,
   "Legion Arquitor": heavy_support_legion_arquitor as unknown as Unit,
@@ -201,6 +200,7 @@ export const units: Record<string, Unit> = {
   "Legion Malcador": heavy_support_legion_malcador as unknown as Unit,
   "Legion Medusa": heavy_support_legion_medusa as unknown as Unit,
   "Legion Predator": heavy_support_legion_predator as unknown as Unit,
+  "Legion Saturnine Dreadnought": heavy_support_legion_saturnine_dreadnought as unknown as Unit,
   "Legion Scorpius": heavy_support_legion_scorpius as unknown as Unit,
   "Legion Sicaran": heavy_support_legion_sicaran as unknown as Unit,
   "Legion Whirlwind": heavy_support_legion_whirlwind as unknown as Unit,
