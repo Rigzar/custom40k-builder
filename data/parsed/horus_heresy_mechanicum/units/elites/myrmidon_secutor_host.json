@@ -116,7 +116,7 @@
     ],
     "option_groups": [
         {
-            "header": "Any model may exchange one or both Maxima boltguns with",
+            "header": "Any model may swap each Maxima boltgun with",
             "constraint": {
                 "type": "every"
             },
@@ -140,7 +140,10 @@
             ],
             "inline_pts": null,
             "variant_link": null,
-            "is_unique_per_army": false
+            "is_unique_per_army": false,
+            "replaces": [
+                "Maxima boltgun"
+            ]
         }
     ],
     "abilities": [
@@ -164,5 +167,5 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 3,
-    "min_cost": 204
+    "min_cost": 255
 }

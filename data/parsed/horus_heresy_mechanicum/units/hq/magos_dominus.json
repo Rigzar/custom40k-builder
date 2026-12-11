@@ -338,12 +338,12 @@
                     "points": 27
                 },
                 {
-                    "name": "Conversion beamer",
-                    "points": 71
-                },
-                {
                     "name": "Machinator Array",
                     "points": 41
+                },
+                {
+                    "name": "Conversion beamer",
+                    "points": 71
                 }
             ],
             "inline_pts": null,
@@ -374,7 +374,7 @@
                 },
                 {
                     "name": "Photon thruster",
-                    "points": 53
+                    "points": 43
                 },
                 {
                     "name": "Plasma Fusil",

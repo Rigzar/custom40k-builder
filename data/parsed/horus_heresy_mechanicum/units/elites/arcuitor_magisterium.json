@@ -135,25 +135,6 @@
             "is_unique_per_army": false
         },
         {
-            "header": "May swap its Corposant Stave for a Paragon Blade for +15 points.",
-            "constraint": {
-                "type": "one"
-            },
-            "choices": [
-                {
-                    "name": "Paragon blade",
-                    "points": 15
-                }
-            ],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false,
-            "replaces": [
-                "Corposant stave"
-            ],
-            "per_model": false
-        },
-        {
             "header": "May be equipped with one of the following",
             "constraint": {
                 "type": "one"

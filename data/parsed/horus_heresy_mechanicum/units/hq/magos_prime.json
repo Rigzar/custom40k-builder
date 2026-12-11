@@ -307,7 +307,7 @@
             "is_unique_per_army": true
         },
         {
-            "header": "An Archmagos Prime must be equipped with one of the following Orders of High Techno-Arcana",
+            "header": "Must be equipped with one of the following Orders of High Techno-Arcana",
             "constraint": {
                 "type": "one",
                 "required": true
@@ -319,7 +319,7 @@
                     "requires_legacy": "Servants of the Warmaster"
                 },
                 {
-                    "name": "Archmandrite",
+                    "name": "Archmandrite (Archmagos Prime only)",
                     "points": 10
                 },
                 {

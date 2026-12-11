@@ -1,195 +1,178 @@
 {
-  "name": "Knight Moirax Talon",
-  "models": [
-    {
-      "stats": {
-        "M": "6\"",
-        "WS": "3+",
-        "BS": "3+",
-        "S": "7",
-        "FRONT": "12",
-        "SIDE": "11",
-        "REAR": "10",
-        "I": "4",
-        "A": "3",
-        "HP": "3"
-      },
-      "name": "Moirax",
-      "min": 1,
-      "max": 4,
-      "points": 222
-    }
-  ],
-  "variant_models": [],
-  "equipped_with": "A Moirax is equipped with: 2 Siege claw with Rad cleanser; Rad furnace",
-  "weapons": [
-    {
-      "name": "Conversion beamer - Short range",
-      "range": "0\" - 24\"",
-      "type": "Heavy 1",
-      "s": "6",
-      "ap": "-1",
-      "d": "1",
-      "abilities": "-"
-    },
-    {
-      "name": "Conversion beamer - Mid range",
-      "range": "24\" - 48\"",
-      "type": "Heavy 1",
-      "s": "7",
-      "ap": "-2",
-      "d": "2",
-      "abilities": "AT(1), Blast(4)"
-    },
-    {
-      "name": "Conversion beamer - Long range",
-      "range": "48\" - 72\"",
-      "type": "Heavy 1",
-      "s": "8",
-      "ap": "-3",
-      "d": "3",
-      "abilities": "AT(2), Blast(6)"
-    },
-    {
-      "name": "Graviton pulsar",
-      "range": "24\"",
-      "type": "Heavy 2",
-      "s": "5",
-      "ap": "-3",
-      "d": "1",
-      "abilities": "Blast(4), Grav, Graviton, Haywire"
-    },
-    {
-      "name": "Lightning lock",
-      "range": "36\"",
-      "type": "Assault 1",
-      "s": "7",
-      "ap": "-2",
-      "d": "1",
-      "abilities": "Blast(4), Piercing(5+), Shred"
-    },
-    {
-      "name": "Siege claw with Rad cleanser - Siege claw (Melee)",
-      "range": "-",
-      "type": "Melee",
-      "s": "x2",
-      "ap": "-3",
-      "d": "2",
-      "abilities": "AT(2)"
-    },
-    {
-      "name": "Siege claw with Rad cleanser - Rad cleanser (Ranged)",
-      "range": "9\"",
-      "type": "Assault 4",
-      "s": "2",
-      "ap": "-1",
-      "d": "1",
-      "abilities": "Auto Hit, Poison(2+), Rad, Sunder(1)"
-    },
-    {
-      "name": "Volkite Veuglaire",
-      "range": "30\"",
-      "type": "Heavy 5",
-      "s": "6",
-      "ap": "-2",
-      "d": "1",
-      "abilities": "Deadly(5+)"
-    }
-  ],
-  "option_groups": [
-    {
-      "header": "May replace each Siege claw with Rad cleanser",
-      "constraint": {
-        "type": "every"
-      },
-      "choices": [
+    "name": "Knight Moirax Talon",
+    "models": [
         {
-          "name": "Volkite Veuglaire",
-          "points": 48
-        },
-        {
-          "name": "Lightning lock",
-          "points": 42
-        },
-        {
-          "name": "Conversion beamer",
-          "points": 70
-        },
-        {
-          "name": "Graviton pulsar",
-          "points": 90
+            "stats": {
+                "M": "6\"",
+                "WS": "3+",
+                "BS": "3+",
+                "S": "7",
+                "FRONT": "12",
+                "SIDE": "11",
+                "REAR": "10",
+                "I": "4",
+                "A": "3",
+                "HP": "3"
+            },
+            "name": "Moirax",
+            "min": 1,
+            "max": 4,
+            "points": 222
         }
-      ],
-      "inline_pts": null,
-      "variant_link": null,
-      "is_unique_per_army": false,
-      "replaces": [
-        "Siege claw with Rad cleanser"
-      ]
-    },
-    {
-      "header": "May take up to two Construct Shields for +43 points each.",
-      "constraint": {
-        "type": "per_n",
-        "per_n": 1,
-        "count_per_n": 2
-      },
-      "choices": [],
-      "inline_pts": 43,
-      "variant_link": null,
-      "is_unique_per_army": false,
-      "effect": {
-        "stat_mod": [
-          {
-            "stat": "HP",
-            "delta": 1
-          }
-        ],
-        "per_copy": true,
-        "grants_abilities": [
-          "Construct Shield: Increase this model's HP by 1."
-        ]
-      }
-    },
-    {
-      "header": "May take a Flare Shield for +30 points.",
-      "constraint": {
-        "type": "one"
-      },
-      "choices": [],
-      "inline_pts": 30,
-      "variant_link": null,
-      "is_unique_per_army": false,
-      "effect": {
-        "grants_abilities": [
-          "Flare Shield: Ranged attacks against the front armor of this vehicle have -1 Strength."
-        ]
-      }
-    }
-  ],
-  "abilities": [
-    "Squadron, Ward(5+)",
-    "Furioso: If the model has two melee weapons, it gains +2 attacks.",
-    "Ionic deflector: The model's ward save functions only against ranged attacks. This model explodes when it is destroyed.",
-    "Flare Shield: Ranged attacks against the front armor of this vehicle have -1 Strength.",
-    "Construct Shield: Increase this model's HP by 1."
-  ],
-  "unit_type": "Vehicle, Walker",
-  "keywords": [
-    "Armiger"
-  ],
-  "is_vehicle": true,
-  "is_character": false,
-  "is_monster": false,
-  "is_psyker": false,
-  "has_armory_access": false,
-  "champion_has_armory": false,
-  "has_veteran_abilities": false,
-  "veteran_required": false,
-  "veteran_max": null,
-  "locked_mark": null,
-  "advisor": false,
-  "slot": "Heavy Support",
-  "default_size": 1,
-  "min_cost": 222
+    ],
+    "variant_models": [],
+    "equipped_with": "A Moirax is equipped with: 2 Siege claw with Rad cleanser; Rad furnace",
+    "weapons": [
+        {
+            "name": "Conversion beamer - Short range",
+            "range": "0\" - 24\"",
+            "type": "Heavy 1",
+            "s": "6",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Conversion beamer - Mid range",
+            "range": "24\" - 48\"",
+            "type": "Heavy 1",
+            "s": "7",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "AT(1), Blast(4)"
+        },
+        {
+            "name": "Conversion beamer - Long range",
+            "range": "48\" - 72\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-3",
+            "d": "3",
+            "abilities": "AT(2), Blast(6)"
+        },
+        {
+            "name": "Graviton pulsar",
+            "range": "24\"",
+            "type": "Heavy 2",
+            "s": "5",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Blast(4), Grav, Graviton, Haywire"
+        },
+        {
+            "name": "Lightning lock",
+            "range": "36\"",
+            "type": "Assault 1",
+            "s": "7",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Blast(4), Piercing(5+), Shred"
+        },
+        {
+            "name": "Siege claw with Rad cleanser - Siege claw (Melee)",
+            "range": "-",
+            "type": "Melee",
+            "s": "x2",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(2)"
+        },
+        {
+            "name": "Siege claw with Rad cleanser - Rad cleanser (Ranged)",
+            "range": "9\"",
+            "type": "Assault 4",
+            "s": "2",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Auto Hit, Poison(2+), Rad, Sunder(1)"
+        },
+        {
+            "name": "Volkite Veuglaire",
+            "range": "30\"",
+            "type": "Heavy 5",
+            "s": "6",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Deadly(5+)"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "May replace each Siege claw with Rad cleanser",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Volkite Veuglaire",
+                    "points": 48
+                },
+                {
+                    "name": "Lightning lock",
+                    "points": 42
+                },
+                {
+                    "name": "Conversion beamer",
+                    "points": 70
+                },
+                {
+                    "name": "Graviton pulsar",
+                    "points": 90
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Siege claw with Rad cleanser"
+            ]
+        },
+        {
+            "header": "May take up to two Construct Shields for +43 points each.",
+            "constraint": {
+                "type": "per_n",
+                "per_n": 1,
+                "count_per_n": 2
+            },
+            "choices": [],
+            "inline_pts": 43,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "May take a Flare Shield for +30 points.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 30,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
+    "abilities": [
+        "Squadron, Ward(5+)",
+        "Furioso: If the model has two melee weapons, it gains +2 attacks.",
+        "Ionic deflector: The model's ward save functions only against ranged attacks. This model explodes when it is destroyed.",
+        "Flare Shield: Ranged attacks against the front armor of this vehicle have -1 Strength.",
+        "Construct Shield: Increase this model's HP by 1."
+    ],
+    "unit_type": "Vehicle, Walker",
+    "keywords": [
+        "Armiger"
+    ],
+    "is_vehicle": true,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Heavy Support",
+    "default_size": 1,
+    "min_cost": 222
 }

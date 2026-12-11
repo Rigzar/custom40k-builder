@@ -185,5 +185,5 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 3,
-    "min_cost": 204
+    "min_cost": 300
 }

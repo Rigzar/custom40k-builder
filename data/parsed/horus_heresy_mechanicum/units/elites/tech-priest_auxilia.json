@@ -190,12 +190,17 @@
             "is_unique_per_army": false
         },
         {
-            "header": "Any Tech-Priest or Magos Auxilia may take a Cortex Controller for +15 points.",
+            "header": "Each Tech-Priest/Magos Auxilia  may take",
             "constraint": {
                 "type": "every"
             },
-            "choices": [],
-            "inline_pts": 15,
+            "choices": [
+                {
+                    "name": "Cortex Controller",
+                    "points": 15
+                }
+            ],
+            "inline_pts": null,
             "variant_link": null,
             "is_unique_per_army": false
         },

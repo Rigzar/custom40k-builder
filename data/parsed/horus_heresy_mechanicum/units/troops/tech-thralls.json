@@ -79,18 +79,15 @@
             "choices": [
                 {
                     "name": "Carapace armour",
-                    "points": 2,
-                    "per_model": true
+                    "points": 2
                 },
                 {
                     "name": "Inductor Chargers",
-                    "points": 2,
-                    "per_model": true
+                    "points": 2
                 },
                 {
                     "name": "Revenant Alchemistry",
-                    "points": 3,
-                    "per_model": true
+                    "points": 3
                 }
             ],
             "inline_pts": null,

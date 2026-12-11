@@ -161,12 +161,17 @@
             "is_unique_per_army": false
         },
         {
-            "header": "May take Battle Servitor Control for +15 points.",
+            "header": "May take",
             "constraint": {
                 "type": "one"
             },
-            "choices": [],
-            "inline_pts": 15,
+            "choices": [
+                {
+                    "name": "Battle Servitor Control",
+                    "points": 15
+                }
+            ],
+            "inline_pts": null,
             "variant_link": null,
             "is_unique_per_army": false
         }
@@ -182,7 +187,7 @@
     "is_character": false,
     "is_monster": false,
     "is_psyker": false,
-    "has_armory_access": true,
+    "has_armory_access": false,
     "champion_has_armory": false,
     "has_veteran_abilities": false,
     "veteran_required": false,
@@ -191,14 +196,5 @@
     "advisor": false,
     "slot": "Flyers",
     "default_size": 1,
-    "min_cost": 305,
-    "armory": [
-        {
-            "name": "-",
-            "categories": [
-                "vehicle equipment"
-            ],
-            "conditions": ""
-        }
-    ]
+    "min_cost": 305
 }

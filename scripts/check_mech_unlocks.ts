@@ -20,7 +20,8 @@ const LEG = 'Servants of the Warmaster';
   const og = prime.option_groups.findIndex((g: Any) => /Orders of High Techno-Arcana/.test(g.header) && g.choices.length > 3);
   const ag = prime.option_groups.findIndex((g: Any) => /upgraded to an Archmagos/.test(g.header));
   const choices: Any[] = prime.option_groups[og].choices;
-  const idx = (n: string) => choices.findIndex(c => c.name.replace(/\u1D42$/, '') === n);
+  // the sheet now writes "Archmandrite (Archmagos Prime only)": the trailing note is not part of the Order's name
+  const idx = (n: string) => choices.findIndex(c => c.name.replace(/\u1D42$/, '').replace(/\s*\([^)]*\)$/, '') === n);
 
   ok(NAMES.every(n => choices[idx(n)]?.requires_legacy === LEG), 'the four W Orders require the Servants of the Warmaster Legacy');
   ok(['Archmandrite', 'Cybernetica', 'Makrotek', 'Ordinator', 'Reductor'].every(n => idx(n) >= 0 && !choices[idx(n)].requires_legacy), 'the other Orders carry no Legacy requirement');
