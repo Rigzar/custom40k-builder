@@ -17,7 +17,7 @@
             "name": "Scout",
             "min": 4,
             "max": 9,
-            "points": 15
+            "points": 16
         },
         {
             "stats": {
@@ -261,5 +261,5 @@
     "advisor": false,
     "slot": "Troops",
     "default_size": 5,
-    "min_cost": 95
+    "min_cost": 99
 }

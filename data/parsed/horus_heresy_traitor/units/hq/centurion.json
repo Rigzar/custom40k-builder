@@ -71,23 +71,12 @@
             "inline_pts": 15,
             "variant_link": "Praetor",
             "is_unique_per_army": true
-        },
-        {
-            "header": "May take a Cortex Controller for +15 points.",
-            "constraint": {
-                "type": "one"
-            },
-            "choices": [],
-            "inline_pts": 15,
-            "variant_link": null,
-            "is_unique_per_army": false
         }
     ],
     "abilities": [
         "They Shall Know No Fear",
         "Combat Tactics: The Centurion may assign a free Veteran ability to himself and a friendly unit at the start of the deployment. Both units must be able to gain the Veteran ability and it must be the same ability. It does not count against the limit on how many Veteran abilities a unit may have.",
-        "Praetor: A Praetor may use Combat Tactics a second time.",
-        "Cortex Controller: Friendly <Cybernetica> models within 12\" of this model count as within Cybernetica range."
+        "Praetor: A Praetor may use Combat Tactics a second time."
     ],
     "unit_type": "Character model, Infantry",
     "keywords": [],

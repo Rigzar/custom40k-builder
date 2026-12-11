@@ -749,6 +749,13 @@
             "p_char": 61
         },
         {
+            "name": "Cortex Controller",
+            "term_compat": false,
+            "desc": "Friendly <Cybernetica> models within 12\" of this model count as within Cybernetica range.",
+            "p_unit": null,
+            "p_char": 10
+        },
+        {
             "name": "Grenade harness",
             "term_compat": true,
             "desc": "The model may always throw a Grenade in addition to its ranged weapons, or throw two Grenades instead of one.",

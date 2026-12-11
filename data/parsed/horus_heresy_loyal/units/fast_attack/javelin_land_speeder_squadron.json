@@ -17,7 +17,7 @@
             "name": "Javelin Land Speeder",
             "min": 1,
             "max": 2,
-            "points": 90
+            "points": 184
         }
     ],
     "variant_models": [],
@@ -136,7 +136,7 @@
             "choices": [
                 {
                     "name": "2 Heavy bolter",
-                    "points": 0,
+                    "points": -45,
                     "effect": {
                         "grants_weapons": [
                             "Heavy bolter"
@@ -145,7 +145,7 @@
                 },
                 {
                     "name": "2 Legion volkite culverin",
-                    "points": 25,
+                    "points": -13,
                     "effect": {
                         "grants_weapons": [
                             "Legion volkite culverin"
@@ -154,7 +154,7 @@
                 },
                 {
                     "name": "Twin lascannon",
-                    "points": 105
+                    "points": 57
                 }
             ],
             "inline_pts": null,
@@ -185,7 +185,7 @@
     "advisor": false,
     "slot": "Fast Attack",
     "default_size": 1,
-    "min_cost": 90,
+    "min_cost": 184,
     "armory": [
         {
             "name": "-",

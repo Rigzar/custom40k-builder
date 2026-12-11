@@ -50,7 +50,7 @@
             },
             "choices": [
                 {
-                    "name": "1-3 Troops units of the Imperial Guard",
+                    "name": "1-3 Troops units of the Imperial Guard Codex",
                     "points": 0
                 }
             ],
@@ -61,7 +61,7 @@
     ],
     "abilities": [
         "They Shall Know No Fear",
-        "Master of the Auxilia: The Overseer leads the auxiliary troops of the army. The Imperial Guard units chosen for him (they stand in for the Solar Auxilia) are selected through him, like the units of a Platoon Command Squad. During deployment they may be combined with the Overseer and act as a single unit for the rest of the game."
+        "Master of the Auxilia: The Imperial Guard unit chosen per Overseer are selected through him, like the units of a Platoon Command Squad. During deployment the Overseer must attach to a unit selected from its Options. This model and the attached unit acts as a single unit for the rest of the game."
     ],
     "unit_type": "Character model, Infantry",
     "keywords": [],

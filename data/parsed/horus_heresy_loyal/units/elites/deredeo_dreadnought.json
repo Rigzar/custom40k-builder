@@ -24,7 +24,7 @@
     "equipped_with": "A Deredeo Dreadnought is equipped with: Anvillus Autocannon Battery, 2 Heavy Bolters",
     "weapons": [
         {
-            "name": "Anvillus Autocannon Battery",
+            "name": "Anvillus autocannon battery",
             "range": "48\"",
             "type": "Heavy 4",
             "s": "7",
@@ -33,7 +33,7 @@
             "abilities": "AT(1), Rending(5+), Tank Hunter"
         },
         {
-            "name": "Hellfire Plasma Cannonade - Sustained Fire",
+            "name": "Hellfire plasma cannonade - Sustained Fire",
             "range": "36\"",
             "type": "Heavy 6",
             "s": "7",
@@ -42,7 +42,7 @@
             "abilities": "AT(1), Piercing(4+)"
         },
         {
-            "name": "Hellfire Plasma Cannonade - Maximal Fire",
+            "name": "Hellfire plasma cannonade - Maximal Fire",
             "range": "36\"",
             "type": "Heavy 1",
             "s": "8",
@@ -51,7 +51,7 @@
             "abilities": "AT(3), Blast(6), Overheating"
         },
         {
-            "name": "Arachnus Heavy Lascannon Battery",
+            "name": "Arachnus heavy lascannon battery",
             "range": "48\"",
             "type": "Heavy 2",
             "s": "10",
@@ -60,13 +60,13 @@
             "abilities": "AT(4), Tank hunter"
         },
         {
-            "name": "Volkite Falconet",
+            "name": "Volkite falconet",
             "range": "48\"",
             "type": "Heavy 8",
-            "s": "",
-            "ap": "",
-            "d": "",
-            "abilities": "-"
+            "s": "7",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Deadly(5+)"
         },
         {
             "name": "Heavy flamer",
@@ -87,31 +87,13 @@
             "abilities": "-"
         },
         {
-            "name": "Boreas Air Defense Missile",
-            "range": "48\"",
-            "type": "Heavy 1",
-            "s": "8",
-            "ap": "-3",
-            "d": "2",
-            "abilities": "AT(2), Anti-Air, Ammo(1)"
-        },
-        {
-            "name": "Aiolos Missile Launcher",
-            "range": "60\"",
-            "type": "Heavy 3",
-            "s": "6",
-            "ap": "-3",
-            "d": "1",
-            "abilities": "Anti-Air, Suppression(4)"
-        },
-        {
-            "name": "Twin storm bolter",
-            "range": "24\"",
-            "type": "Rapid Fire 4",
-            "s": "4",
+            "name": "Twin heavy flamer",
+            "range": "9\"",
+            "type": "Assault 8",
+            "s": "5",
             "ap": "-1",
             "d": "1",
-            "abilities": "-"
+            "abilities": "Auto Hit, Sunder(1)"
         },
         {
             "name": "Twin heavy bolter",
@@ -121,6 +103,24 @@
             "ap": "-2",
             "d": "1",
             "abilities": "-"
+        },
+        {
+            "name": "Boreas air defense missile",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(2), Anti-Air, Ammo(1)"
+        },
+        {
+            "name": "Aiolos missile launcher",
+            "range": "60\"",
+            "type": "Heavy 3",
+            "s": "6",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Anti-Air, Suppression(4)"
         }
     ],
     "option_groups": [
@@ -131,23 +131,23 @@
             },
             "choices": [
                 {
-                    "name": "Volkite Falconet",
-                    "points": 19
+                    "name": "Volkite falconet",
+                    "points": 0
                 },
                 {
-                    "name": "Arachnus Heavy Lascannon Battery",
-                    "points": 60
+                    "name": "Arachnus heavy lascannon battery",
+                    "points": 0
                 },
                 {
-                    "name": "Hellfire Plasma Cannonade",
-                    "points": 100
+                    "name": "Hellfire plasma cannonade",
+                    "points": 0
                 }
             ],
             "inline_pts": null,
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
-                "Anvillus Autocannon Battery"
+                "Anvillus autocannon battery"
             ]
         },
         {
@@ -157,12 +157,12 @@
             },
             "choices": [
                 {
-                    "name": "Twin storm bolter",
-                    "points": 21
+                    "name": "Twin heavy flamer",
+                    "points": 0
                 },
                 {
                     "name": "Twin heavy bolter",
-                    "points": 36
+                    "points": 0
                 }
             ],
             "inline_pts": null,
@@ -176,17 +176,17 @@
             },
             "choices": [
                 {
-                    "name": "4 Boreas Air Defense Missiles",
-                    "points": 35,
+                    "name": "4 Boreas air defense missile",
+                    "points": 0,
                     "effect": {
                         "grants_weapons": [
-                            "Boreas Air Defense Missile"
+                            "Boreas air defense missile"
                         ]
                     }
                 },
                 {
-                    "name": "Aiolos Missile Launcher",
-                    "points": 61
+                    "name": "Aiolos missile launcher",
+                    "points": 0
                 }
             ],
             "inline_pts": null,
@@ -197,7 +197,7 @@
     "abilities": [
         "Acute Senses, Unyielding",
         "Atomantic Shielding: The model has a 5+ ward save.",
-        "Air Defense: Boreas Air Defense Missiles may only target units with the Flyer unit type."
+        "Boreas Air Defense Missile: May only target units with the Flyer unit type."
     ],
     "unit_type": "Vehicle, Walker",
     "keywords": [],
