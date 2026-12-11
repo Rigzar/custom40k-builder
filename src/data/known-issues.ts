@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-intercessor-bolt-rifle-count-not-reduced-01",
+    status: "fixed",
+    title: "Intercessor Squad: the Bolt rifle kept the whole squad's count after buying a heavy weapon",
+    description: "Reported by mattrubin (2026-12-11). The squad's Bolt rifle rows are written \"Bolt rifle - Bolt ammo\" while the swap names them \"Bolt rifle (Bolt ammo)\", so the count code did not see that they had been swapped. The heavy weapon read 1x and the Bolt rifle kept every model. The weapon rows are now also looked up by their parenthesis spelling. Not a bug: the Assault Squad and Assault Intercessor Sergeants keep their stock weapons when they buy from the Armory, because the Core Rules let a model use all its datasheet weapons OR one Armory weapon, so both stay on the card.",
+  },
+  {
     id: "ki-dec-sheets-questions-for-author-01",
     status: "known",
     title: "Questions on the December sheets (Dominic, Unwise)",

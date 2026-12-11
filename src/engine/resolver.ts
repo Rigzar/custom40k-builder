@@ -2721,10 +2721,14 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
       // however many it traded away. Each profile row keeps its own quantity, which is why these
       // are not collapsed into one key (that would double them). Verified: every profile-named
       // `replaces` in the game matches a real weapon row, so this can never key on a phantom.
+      // The reverse mismatch too: the row is written "Bolt rifle - Bolt ammo" but `replaces` names it "Bolt rifle (Bolt ammo)" (Intercessor Squad,
+      // mattrubin 2026-12-11): the swapped-in Heavy bolter counted 1x while the Bolt rifle kept the whole squad. That one row is looked up by its
+      // parenthesis spelling as well, still per profile, so nothing is collapsed.
+      const parenName = w.name.replace(/^(.*?) - (.+)$/, '$1 ($2)');
       const rKey = replacedQty.has(w.name) ? w.name
-        : (replacedQty.has(bn) ? bn : (replacedQty.has(bareN) ? bareN : bn));
+        : (replacedQty.has(parenName) ? parenName : (replacedQty.has(bn) ? bn : (replacedQty.has(bareN) ? bareN : bn)));
       const gKey = grantedQty.has(w.name) ? w.name
-        : (grantedQty.has(bn) ? bn : (grantedQty.has(bareN) ? bareN : bn));
+        : (grantedQty.has(parenName) ? parenName : (grantedQty.has(bn) ? bn : (grantedQty.has(bareN) ? bareN : bn)));
       if (!replacedQty.has(rKey) && !grantedQty.has(gKey)) {
         // Multi-copy base loadout: the datasheet says "…is equipped with: 2 Power scourges" but
         // nothing has swapped them, so no override was ever set and the profile printed a single
