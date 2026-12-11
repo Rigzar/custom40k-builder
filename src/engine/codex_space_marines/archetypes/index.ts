@@ -34,6 +34,7 @@ export const SM_ARCHETYPES: Record<string, ArchetypeRule> = {
   // not separately computed (it's the default Troops rule; 1st Company grants it army-wide).
   '1st Company': { ...BASE,
     troopsRemap: ['Honor Guard', 'Terminator Squad'],
+    notAdvisors: ['Honor Guard'],
     notes: [
       'Restricted to: 1x Captain Dreadnought or Lieutenant, 1x Chaplain (or Dreadnought), 1x Emperor\'s Champion, 1x Librarian (or Dreadnought), 1x Ancient, 1x Apothecary, 1x Company Champion, Deathwing Knights, Dreadnoughts, Honor Guard, 1x Judicar, 1x Techmarine, Terminator Squads, Land Raiders, Repulsors, Drop Pods.',
       'Honor Guard and Terminator Squads count as Troops.',

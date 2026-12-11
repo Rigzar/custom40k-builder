@@ -236,6 +236,7 @@ export function advisorExemptIds(
     const u = resolveUnit(i, data);
     if (!u?.advisor) continue;
     if (variantIsHq(i, u, getEffectiveSlotFor(i, rule))) continue;   // an HQ now, so no free Advisor slot
+    if (rule?.notAdvisors?.includes(i.unitName)) continue;           // the archetype makes it an ordinary selection (1st Company Honor Guard)
     // Advisor is optional: the player can make this one occupy its slot (Unwise, Discord 2026-11-16).
     if (i.declineFreeSlot) continue;
     const isAllied = !!(i.factionSource && isAlliedEntry(i, alliedFaction));

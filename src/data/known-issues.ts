@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-sm-1st-company-honor-guard-troops-01",
+    status: "fixed",
+    title: "1st Company: Honor Guard taken as Troops did not count towards the Troops minimum",
+    description: "Reported by R'shar (Discord). Space Marines, Army Customisation, 1st Company: \"Deathwing Knights, Honor Guard and Terminators may be taken as Troops. Honor Guard units are not limited to 1x per HQ selection anymore.\" The Honor Guard datasheet is an Advisor (one per HQ selection, takes no slot), and that exemption stayed on under the archetype: the first Honor Guard per HQ was listed under Troops but did not fill it, so an army of Lieutenant + Honor Guard + Terminators reported \"Need at least 2 Troops\" with the points already counted for the 25%. New archetype field notAdvisors; 1st Company names Honor Guard there, so it is an ordinary Troops selection in that army and still a free Advisor everywhere else. Checked with scripts/check_1st_company_honor_guard.ts."
+  },
+  {
     id: "ki-intercessor-bolt-rifle-count-not-reduced-01",
     status: "fixed",
     title: "Intercessor Squad: the Bolt rifle kept the whole squad's count after buying a heavy weapon",

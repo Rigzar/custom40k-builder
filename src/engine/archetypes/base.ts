@@ -22,6 +22,13 @@ export interface ArchetypeRule {
    * would have demoted six gaunt broods the sheet never mentions.
    */
   elitesRemap?: string[];
+  /**
+   * NAMED Advisor units that stop being free selections under this archetype: they take their slot like any other unit and
+   * count towards its minimum. Space Marines 1st Company: Honor Guard "can be taken as Troops" and "is not limited to 1x per HQ
+   * selection anymore" — with the Advisor exemption kept, the first Honor Guard per HQ sat in Troops without filling it, so a
+   * 1st Company army of Honor Guard + Terminators was told it was short of Troops (R'shar, Discord).
+   */
+  notAdvisors?: string[];
   hqRemap?: string[];
   forcedMark: string | null;
   requireForcedMarkOnly: boolean;
