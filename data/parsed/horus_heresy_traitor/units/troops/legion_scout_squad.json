@@ -17,7 +17,7 @@
             "name": "Scout",
             "min": 4,
             "max": 9,
-            "points": 16
+            "points": 15
         },
         {
             "stats": {
@@ -160,19 +160,19 @@
             "choices": [
                 {
                     "name": "Astartes shotgun",
-                    "points": 4
+                    "points": 2
                 },
                 {
                     "name": "Boltgun",
-                    "points": 4
+                    "points": 2
                 },
                 {
                     "name": "Nemesis-Bolter",
-                    "points": 23
+                    "points": 17
                 },
                 {
                     "name": "Sniper rifle",
-                    "points": 21
+                    "points": 16
                 }
             ],
             "inline_pts": null,
@@ -190,11 +190,11 @@
             "choices": [
                 {
                     "name": "Heavy bolter",
-                    "points": 16
+                    "points": 11
                 },
                 {
                     "name": "Missile launcher",
-                    "points": 38
+                    "points": 28
                 }
             ],
             "inline_pts": null,
@@ -261,5 +261,5 @@
     "advisor": false,
     "slot": "Troops",
     "default_size": 5,
-    "min_cost": 99
+    "min_cost": 95
 }

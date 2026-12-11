@@ -407,11 +407,7 @@
             "requires_legacy": "Legacy of the Death Lord"
         }
     ],
-    "abilities": [
-        "They Shall Know No Fear",
-        "Deep strike, Massive(1), Unyielding",
-        "Cataphractii Terminator armor: The model gains a 4+ ward save."
-    ],
+    "abilities": [],
     "unit_type": "Infantry",
     "keywords": [],
     "is_vehicle": false,

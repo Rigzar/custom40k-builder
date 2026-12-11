@@ -78,58 +78,58 @@
     },
     {
       "name": "Shattered Legions",
-      "desc": "- The army has three Legacies (any three Legions of this book), all chosen in Army Customisation, and each unit and character chooses which of the three it belongs to.\n- A unit has everything of the Legacy it belongs to: its Legion benefits, its Armory, the special units, the Troops and the options of that Legion.\n- Survivors of several Legions fighting under one banner: a unit is of one Legion, never of two.\n- Legions marked red against each other in the Legion alliances tab may be chosen together: that is part of what this archetype does.\n- The army has access to one Trait only, instead of the usual two."
+      "desc": "- The army has three Legacies (any three Legions of this book), all chosen in Army Customisation, and each unit and character chooses which of the three it belongs to.\n- A unit has everything of the Legacy it belongs to: its Legion benefits, its Armory, the special units, the Troops and the options of that Legion.\n- Survivors of several Legions fighting under one banner: a unit is of one Legion, never of two.\n- Legions marked red against each other in the Legion alliances tab may be chosen together: that is part of what this archetype does.\n- The army has access to one non-Legion Trait only, instead of the usual two."
     }
   ],
   "legacies": [
     {
       "name": "Legacy of the Phoenician",
-      "desc": "The army has access to the Emperor's Children Armory.\n- The army has the mark of the Emperor's Children Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Emperor's Children Armory.\n- The army has the Emperor's Children Legion Army Trait.",
       "armory_key": "Emperor's Children"
     },
     {
       "name": "Legacy of the Lord of Iron",
-      "desc": "The army has access to the Iron Warriors Armory.\n- The army has the mark of the Iron Warriors Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Iron Warriors Armory.\n- The army has the Iron Warriors Legion Army Trait.",
       "armory_key": "Iron Warriors"
     },
     {
       "name": "Legacy of the Night Haunter",
-      "desc": "The army has access to the Night Lords Armory.\n- The army has the mark of the Night Lords Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Night Lords Armory.\n- The army has the Night Lords Legion Army Trait.",
       "armory_key": "Night Lords"
     },
     {
       "name": "Legacy of the Lord of Red Sands",
-      "desc": "The army has access to the World Eaters Armory.\n- The army has the mark of the World Eaters Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the World Eaters Armory.\n- The army has the World Eaters Legion Army Trait.",
       "armory_key": "World Eaters"
     },
     {
       "name": "Legacy of the Death Lord",
-      "desc": "The army has access to the Death Guard Armory and the Witchblood psychic discipline.\n- The army has the mark of the Death Guard Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Death Guard Armory and the Witchblood psychic discipline.\n- The army has the Death Guard Legion Army Trait.",
       "armory_key": "Death Guard"
     },
     {
       "name": "Legacy of the Crimson King",
-      "desc": "The army has access to the Thousand Sons Armory and the Prosperine Arcana psychic discipline.\n- The army has the mark of the Thousand Sons Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Thousand Sons Armory and the Prosperine Arcana psychic discipline.\n- The army has the Thousand Sons Legion Army Trait.",
       "armory_key": "Thousand Sons"
     },
     {
       "name": "Legacy of the Warmaster",
-      "desc": "The army has access to the Sons of Horus Armory.\n- The army has the mark of the Sons of Horus Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Sons of Horus Armory.\n- The army has the Sons of Horus Legion Army Trait.",
       "armory_key": "Sons of Horus"
     },
     {
       "name": "Legacy of the Archtraitor",
-      "desc": "The army has access to the Word Bearers Armory and the Diabolism psychic discipline.\n- The army has the mark of the Word Bearers Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Word Bearers Armory and the Diabolism psychic discipline.\n- The army has the Word Bearers Legion Army Trait.",
       "armory_key": "Word Bearers"
     },
     {
       "name": "Legacy of the Hydra",
-      "desc": "The army has access to the Alpha Legion Armory.\n- The army has the mark of the Alpha Legion Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Alpha Legion Armory.\n- The army has the Alpha Legion Legion Army Trait.",
       "armory_key": "Alpha Legion"
     },
     {
       "name": "Legacy of the Sundered",
-      "desc": "The army has access to the Armory of one Legion of this book, chosen when the army is built (not its Legion Archetypes), and the Malignant psychic discipline.\n- The army has the mark of the Blackshields Legion (see the Special rules in the Index).",
+      "desc": "The army has access to the Armory of one Legion of this book, chosen when the army is built (not its Legion Archetypes), and the Malignant psychic discipline.\n- The army has the Blackshields Legion Army Trait.",
       "armory_key": null,
       "legion": "Blackshields",
       "requires_archetype": "Blackshields"

@@ -4,7 +4,7 @@
         {
             "stats": {
                 "M": "10\"",
-                "WS": "6+",
+                "WS": "-",
                 "BS": "3+",
                 "S": "7",
                 "FRONT": "14",
@@ -17,11 +17,11 @@
             "name": "Spartan",
             "min": 1,
             "max": 1,
-            "points": 763
+            "points": 773
         }
     ],
     "variant_models": [],
-    "equipped_with": "A Spartan is a single model and is equipped with: 2 Twin lascannon; Twin heavy bolter.",
+    "equipped_with": "A Spartan is a single model and is equipped with: 2 Quad lascannon; Twin heavy bolter.",
     "weapons": [
         {
             "name": "Gravis heavy bolter batteries",
@@ -60,6 +60,15 @@
             "abilities": "Auto Hit, Sunder(1)"
         },
         {
+            "name": "Quad lascannon",
+            "range": "48\"",
+            "type": "Heavy 4",
+            "s": "9",
+            "ap": "-4",
+            "d": "3",
+            "abilities": "AT(2)"
+        },
+        {
             "name": "Twin lascannon",
             "range": "48\"",
             "type": "Heavy 2",
@@ -71,7 +80,7 @@
     ],
     "option_groups": [
         {
-            "header": "May replace both Twin lascannon with",
+            "header": "May replace both Quad lascannon with",
             "constraint": {
                 "type": "one"
             },
@@ -89,7 +98,7 @@
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
-                "Twin lascannon"
+                "Quad lascannon"
             ]
         },
         {
@@ -135,5 +144,5 @@
     "advisor": false,
     "slot": "Dedicated Transport",
     "default_size": 1,
-    "min_cost": 763
+    "min_cost": 773
 }

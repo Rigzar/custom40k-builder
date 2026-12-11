@@ -53,14 +53,25 @@
         {
             "name": "Legion volkite serpenta",
             "range": "10\"",
-            "type": "Pistol 2",
+            "type": "Pistol 1",
             "s": "5",
             "ap": "-1",
             "d": "1",
             "abilities": "Deadly(5+)"
         }
     ],
-    "option_groups": [],
+    "option_groups": [
+        {
+            "header": "An army may only contain 1 Legion Champion.",
+            "constraint": {
+                "type": "unique_upgrade"
+            },
+            "choices": [],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": true
+        }
+    ],
     "abilities": [
         "Advisor, Command squad, They Shall Know No Fear",
         "Honor or Death: At the start of the activation, if an enemy HQ or Character model is within 10\", the placed Order is converted to \"Charge\". The Legion Champion and an attached unit must use the Order to engage in close combat with the enemy HQ or character model.",

@@ -4,7 +4,7 @@
         {
             "stats": {
                 "M": "8\"",
-                "WS": "6+",
+                "WS": "-",
                 "BS": "3+",
                 "S": "5",
                 "FRONT": "12",
@@ -39,7 +39,7 @@
             "s": "7",
             "ap": "-2",
             "d": "1",
-            "abilities": "AT(1), Blast(6), Indirect, Suppression(3)"
+            "abilities": "AT(1), Blast(6), Indirect, Piercing(6+)"
         },
         {
             "name": "Morbus bombard",

@@ -14,10 +14,10 @@
                 "LD": "7",
                 "SV": "3+"
             },
-            "name": "Invader-Quad",
+            "name": "Attack Bike",
             "min": 0,
             "max": 1,
-            "points": 143
+            "points": 137
         },
         {
             "stats": {
@@ -32,10 +32,10 @@
                 "LD": "7",
                 "SV": "3+"
             },
-            "name": "Outrider Marine",
+            "name": "Legion Biker",
             "min": 2,
             "max": 5,
-            "points": 69
+            "points": 65
         },
         {
             "stats": {
@@ -50,10 +50,10 @@
                 "LD": "7",
                 "SV": "3+"
             },
-            "name": "Outrider Sergeant",
+            "name": "Biker Sergeant",
             "min": 1,
             "max": 1,
-            "points": 69
+            "points": 65
         }
     ],
     "variant_models": [
@@ -70,10 +70,10 @@
                 "LD": "8",
                 "SV": "3+"
             },
-            "name": "Veteran Outrider Sergeant",
+            "name": "Veteran Biker Sergeant",
             "min": 0,
             "max": 1,
-            "points": 79,
+            "points": 75,
             "armory": [
                 {
                     "name": "-",
@@ -86,7 +86,7 @@
             ]
         }
     ],
-    "equipped_with": "Every Invader-Quad is equipped with: Onslaught gatling cannon, Twin bolt rifle. Every Outrider is equipped with: Astartes chainsword; Twin bolt rifle; Heavy bolt pistol; Frag grenades; Krak grenades. The Outrider Sergeant is equipped with: Astartes chainsword; Twin bolt rifle; Heavy bolt pistol; Frag grenades; Krak grenades. The Veteran Outrider Sergeant is equipped with: Astartes chainsword; Twin bolt rifle; Heavy bolt pistol; Frag grenades; Krak grenades.",
+    "equipped_with": "Every Attack Bike is equipped with: Heavy bolter; Bolt pistol; Frag grenades; Krak grenades; Twin boltgun. Every other model is equipped with: Astartes chainsword; Bolt pistol; Frag grenades; Krak grenades; Twin boltgun.",
     "weapons": [
         {
             "name": "Astartes chainsword",
@@ -98,6 +98,24 @@
             "abilities": "-"
         },
         {
+            "name": "Bolt pistol",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Flamer",
+            "range": "9\"",
+            "type": "Assault 4",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1)"
+        },
+        {
             "name": "Frag grenades",
             "range": "6\"",
             "type": "Grenade 1",
@@ -107,10 +125,19 @@
             "abilities": "Blast(4)"
         },
         {
-            "name": "Heavy bolt pistol",
-            "range": "12\"",
-            "type": "Pistol 1",
-            "s": "4",
+            "name": "Grav gun",
+            "range": "24\"",
+            "type": "Rapid Fire 1",
+            "s": "5",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Grav"
+        },
+        {
+            "name": "Heavy bolter",
+            "range": "36\"",
+            "type": "Rapid Fire 2",
+            "s": "5",
             "ap": "-2",
             "d": "1",
             "abilities": "-"
@@ -125,6 +152,15 @@
             "abilities": "-"
         },
         {
+            "name": "Melta",
+            "range": "12\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "1",
+            "abilities": "AT(1), Melta"
+        },
+        {
             "name": "Multi-melta",
             "range": "24\"",
             "type": "Assault 1",
@@ -134,117 +170,93 @@
             "abilities": "AT(2), Melta"
         },
         {
-            "name": "Onslaught gatling cannon",
+            "name": "Plasma gun - Standard",
             "range": "24\"",
-            "type": "Heavy 5",
-            "s": "5",
-            "ap": "-2",
+            "type": "Rapid Fire 1",
+            "s": "7",
+            "ap": "-3",
             "d": "1",
-            "abilities": "Piercing(5+)"
+            "abilities": "AT(1)"
         },
         {
-            "name": "Power fist",
-            "range": "-",
-            "type": "Melee",
-            "s": "x2",
-            "ap": "-3",
+            "name": "Plasma gun - Overheating",
+            "range": "24\"",
+            "type": "Rapid Fire 1",
+            "s": "8",
+            "ap": "-4",
             "d": "2",
-            "abilities": "AT(2), Slow(-2)"
+            "abilities": "AT(2), Overheating"
         },
         {
-            "name": "Power sword",
-            "range": "-",
-            "type": "Melee",
-            "s": "+1",
-            "ap": "-3",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Twin bolt rifle - Bolt ammo",
-            "range": "30\"",
+            "name": "Twin boltgun",
+            "range": "24\"",
             "type": "Rapid Fire 2",
             "s": "4",
             "ap": "-1",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Twin bolt rifle - Stalker ammo",
-            "range": "36\"",
-            "type": "Heavy 2",
-            "s": "4",
-            "ap": "-2",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Twin bolt rifle - Assault ammo",
-            "range": "24\"",
-            "type": "Assault 4",
-            "s": "4",
-            "ap": "0",
             "d": "1",
             "abilities": "-"
         }
     ],
     "option_groups": [
         {
-            "header": "For every three models, one Outrider Marine may swap their Astartes chainsword",
-            "constraint": {
-                "type": "per_n",
-                "per_n": 3,
-                "count_per_n": 1
-            },
-            "choices": [
-                {
-                    "name": "Power sword",
-                    "points": 2
-                },
-                {
-                    "name": "Power fist",
-                    "points": 11
-                }
-            ],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false,
-            "replaces": [
-                "Astartes chainsword"
-            ]
-        },
-        {
-            "header": "Every Invader-Quad may swap their Onslaught gatling cannon",
+            "header": "Every Attack Bike may swap their Heavy bolter",
             "constraint": {
                 "type": "every"
             },
             "choices": [
                 {
                     "name": "Multi-melta",
-                    "points": 0
+                    "points": 19
                 }
             ],
             "inline_pts": null,
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
-                "Onslaught gatling cannon"
+                "Heavy bolter"
             ]
         },
         {
-            "header": "The Outrider Sergeant may be upgraded to a Veteran Outrider Sergeant for +10 points and gains access to weapons and gear from the Armory.",
+            "header": "Two Bikers may be equipped with one each",
+            "constraint": {
+                "type": "fixed_max",
+                "max": 2
+            },
+            "choices": [
+                {
+                    "name": "Flamer",
+                    "points": 5
+                },
+                {
+                    "name": "Grav gun",
+                    "points": 9
+                },
+                {
+                    "name": "Melta",
+                    "points": 17
+                },
+                {
+                    "name": "Plasma gun",
+                    "points": 22
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "The Biker Sergeant may be upgraded to a Veteran Biker Sergeant for +10 points and gains access to weapons and gear from the Armory.",
             "constraint": {
                 "type": "one"
             },
             "choices": [],
             "inline_pts": 10,
-            "variant_link": "Veteran Outrider Sergeant",
+            "variant_link": "Veteran Biker Sergeant",
             "is_unique_per_army": false
         }
     ],
     "abilities": [
-        "They Shall Know No Fear",
-        "Devastating assault: When the unit executes a Charge order, every model receives a -1 AP bonus in close combat for the remainder of the combat round."
+        "Combat squads, They Shall Know No Fear"
     ],
     "unit_type": "Bike",
     "keywords": [],
@@ -261,5 +273,5 @@
     "advisor": false,
     "slot": "Fast Attack",
     "default_size": 3,
-    "min_cost": 207
+    "min_cost": 195
 }

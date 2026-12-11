@@ -117,7 +117,7 @@
     ],
     "option_groups": [
         {
-            "header": "Any model armed with a Bolt gun may be equipped with one of the following",
+            "header": "Any model armed with a Boltgun may be equipped with one of the following",
             "constraint": {
                 "type": "every"
             },

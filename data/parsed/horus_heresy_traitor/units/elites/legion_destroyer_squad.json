@@ -106,7 +106,7 @@
             "abilities": "Rad"
         },
         {
-            "name": "Missile Launcher with Suspensor Web - Rad missile",
+            "name": "Missile launcher with Suspensor Web - Rad missile",
             "range": "24\"",
             "type": "Assault 1",
             "s": "4",
@@ -115,7 +115,7 @@
             "abilities": "Blast(4), Poison(2+), Rad, Suppression(3)"
         },
         {
-            "name": "Missile Launcher with Suspensor Web - Psyk-Out missile",
+            "name": "Missile launcher with Suspensor Web - Psyk-Out missile",
             "range": "24\"",
             "type": "Assault 1",
             "s": "2",
@@ -124,7 +124,7 @@
             "abilities": "Blast(4), Psi-Shock, Suppression(3)"
         },
         {
-            "name": "Toxiferran Flamer",
+            "name": "Toxiferran flamer",
             "range": "9\"",
             "type": "Assault 4",
             "s": "4",
@@ -135,12 +135,12 @@
     ],
     "option_groups": [
         {
-            "header": "All Legionary models may be equipped with Jump Packs (see Armory) for +9 points per model.",
+            "header": "All Legionary models may be equipped with Jump Packs (see Armory) for +2 points per model.",
             "constraint": {
                 "type": "one"
             },
             "choices": [],
-            "inline_pts": 9,
+            "inline_pts": 2,
             "variant_link": null,
             "is_unique_per_army": false,
             "per_model": true
@@ -154,15 +154,15 @@
             },
             "choices": [
                 {
-                    "name": "Toxiferran Flamer",
-                    "points": 7
+                    "name": "Toxiferran flamer",
+                    "points": 5
                 },
                 {
-                    "name": "Missile Launcher with Suspensor Web (with Rad missile ammunition)",
+                    "name": "Missile launcher with Suspensor Web (with Rad missile ammunition)",
                     "points": 25,
                     "effect": {
                         "grants_weapons": [
-                            "Missile Launcher with Suspensor Web - Rad missile"
+                            "Missile launcher with Suspensor Web - Rad missile"
                         ]
                     }
                 }
@@ -182,10 +182,10 @@
             "choices": [
                 {
                     "name": "Psyk-Out missile",
-                    "points": 0,
+                    "points": 5,
                     "effect": {
                         "grants_weapons": [
-                            "Missile Launcher with Suspensor Web - Psyk-Out missile"
+                            "Missile launcher with Suspensor Web - Psyk-Out missile"
                         ]
                     }
                 }
@@ -194,32 +194,19 @@
             "variant_link": null,
             "is_unique_per_army": false,
             "requires_choice": [
-                "Missile Launcher with Suspensor Web (with Rad missile ammunition)"
+                "Missile launcher with Suspensor Web (with Rad missile ammunition)"
             ]
         },
         {
-            "header": "All other Legionary models may replace 2 Bolt pistols for 2 Legion volkite serpenta for +5 points per model.",
+            "header": "All other models may replace 2 Bolt pistols for 2 Hand flamer for +2 points per model.",
             "constraint": {
                 "type": "every"
             },
             "choices": [],
-            "inline_pts": 5,
+            "inline_pts": 2,
             "variant_link": null,
             "is_unique_per_army": false,
             "per_model": true,
-            "replaces": [
-                "Bolt pistol"
-            ]
-        },
-        {
-            "header": "All other Legionary models may replace 2 Bolt pistols for 2 Hand Flamer for free.",
-            "constraint": {
-                "type": "every"
-            },
-            "choices": [],
-            "inline_pts": 0,
-            "variant_link": null,
-            "is_unique_per_army": false,
             "replaces": [
                 "Bolt pistol"
             ]

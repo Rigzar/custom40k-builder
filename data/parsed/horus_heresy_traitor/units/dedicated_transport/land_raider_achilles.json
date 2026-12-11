@@ -4,7 +4,7 @@
         {
             "stats": {
                 "M": "12\"",
-                "WS": "6+",
+                "WS": "-",
                 "BS": "3+",
                 "S": "7",
                 "FRONT": "14",
@@ -17,7 +17,7 @@
             "name": "Land Raider Achilles",
             "min": 1,
             "max": 1,
-            "points": 443
+            "points": 429
         }
     ],
     "variant_models": [],
@@ -69,11 +69,11 @@
             "choices": [
                 {
                     "name": "Multi-melta",
-                    "points": 37
+                    "points": 28
                 },
                 {
                     "name": "Twin legion volkite culverin",
-                    "points": 68
+                    "points": 51
                 }
             ],
             "inline_pts": null,
@@ -100,7 +100,7 @@
     "advisor": false,
     "slot": "Dedicated Transport",
     "default_size": 1,
-    "min_cost": 443,
+    "min_cost": 429,
     "armory": [
         {
             "name": "-",

@@ -4,15 +4,15 @@
         {
             "stats": {
                 "M": "10\"",
-                "WS": "6+",
+                "WS": "-",
                 "BS": "3+",
-                "S": "5",
+                "S": "6",
                 "FRONT": "13",
                 "SIDE": "12",
                 "REAR": "10",
                 "I": "4",
                 "A": "1",
-                "HP": "4"
+                "HP": "3"
             },
             "name": "Legion Medusa",
             "min": 1,
@@ -21,7 +21,7 @@
         }
     ],
     "variant_models": [],
-    "equipped_with": "A Legion Medusa is a single model and is equipped with: Heavy bolter; Medusa siege cannon.",
+    "equipped_with": "A Legion Medusa is a single model and is equipped with: Heavy bolter; Medusa siege cannon (with HE shells)",
     "weapons": [
         {
             "name": "Medusa siege cannon - HE shells",
@@ -42,6 +42,15 @@
             "abilities": "AT(4), Blast(4), Tank hunter"
         },
         {
+            "name": "Medusa siege cannon - Phosphex shells",
+            "range": "24\"",
+            "type": "Heavy 1",
+            "s": "5",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "Blast(4), Poison(3+)"
+        },
+        {
             "name": "Heavy bolter",
             "range": "36\"",
             "type": "Rapid Fire 2",
@@ -51,7 +60,38 @@
             "abilities": "-"
         }
     ],
-    "option_groups": [],
+    "option_groups": [
+        {
+            "header": "May be equipped with additional ammunition",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Bastion-breacher shells",
+                    "points": 10,
+                    "effect": {
+                        "grants_weapons": [
+                            "Medusa siege cannon - Bastion-breacher shells"
+                        ]
+                    }
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "May exchange all other ammunition for Phosphex shells for free.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 0,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
     "abilities": [
         "Squadron"
     ],

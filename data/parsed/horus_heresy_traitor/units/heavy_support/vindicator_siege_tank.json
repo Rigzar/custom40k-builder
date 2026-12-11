@@ -4,7 +4,7 @@
         {
             "stats": {
                 "M": "12\"",
-                "WS": "6+",
+                "WS": "-",
                 "BS": "3+",
                 "S": "6",
                 "FRONT": "13",
@@ -62,7 +62,7 @@
     ],
     "option_groups": [
         {
-            "header": "May be equipped with an additional Storm bolter for +11 points.",
+            "header": "May be equipped with",
             "constraint": {
                 "type": "one"
             },
