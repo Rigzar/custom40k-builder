@@ -121,6 +121,15 @@
                     "points": -10
                 },
                 {
+                    "name": "2 Twin rotor cannon",
+                    "points": 1,
+                    "effect": {
+                        "grants_weapons": [
+                            "Twin rotor cannon"
+                        ]
+                    }
+                },
+                {
                     "name": "Twin Mauler bolt cannon",
                     "points": 0
                 },

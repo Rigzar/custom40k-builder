@@ -14,14 +14,14 @@
                 "A": "3",
                 "HP": "3"
             },
-            "name": "Siege-Automata",
+            "name": "Thanatar Siege-Automata",
             "min": 1,
             "max": 1,
             "points": 379
         }
     ],
     "variant_models": [],
-    "equipped_with": "A Siege-Automata is equipped with: Plasma mortar; 2 Shock charger.",
+    "equipped_with": "A Thanatar Siege-Automata is equipped with: Plasma mortar; 2 Shock charger; Twin mauler bolt cannon",
     "weapons": [
         {
             "name": "Graviton ram - Melee",
