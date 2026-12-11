@@ -26,6 +26,18 @@
       "p_char": null
     },
     {
+      "name": "Astartes shotgun",
+      "term_compat": false,
+      "range": "18\"",
+      "type": "Assault 2",
+      "s": "4",
+      "ap": "0",
+      "d": "1",
+      "abilities": "-",
+      "p_unit": 7,
+      "p_char": null
+    },
+    {
       "name": "Bolt pistol",
       "term_compat": false,
       "range": "12\"",
@@ -844,6 +856,13 @@
       "armour_compat": [
         "Terminator"
       ]
+    },
+    {
+      "name": "Strategic comms",
+      "term_compat": false,
+      "desc": "Once per battle round, when a friendly unit is called to take a Leadership test, it may use this model's Leadership characteristic to do so.",
+      "p_unit": null,
+      "p_char": 15
     },
     {
       "name": "Teleport homing beacon",
