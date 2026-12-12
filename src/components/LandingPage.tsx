@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v195h_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v195i_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -81,6 +81,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Hemlock Wraithfighter", "Half the shots."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Penal Legion Squad", "The squad's one upgrade per model (Lasgun, or Close combat weapon and Las pistol) now counts every model: a squad of 10 reads 9x and 1x, not 1x and 2x (GH#336)."],
         ["Tempestus Scions", "Captains can now be taken, as the sheet says."],
         ["Fanatism", "Costs 5 points."],
       ] },
@@ -132,6 +133,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Hemlock Wraithfighter", "Halbe Schusszahl."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Penal Legion Squad", "Die eine Aufwertung pro Modell der Einheit (Lasgun oder Close combat weapon und Las pistol) zählt jetzt jedes Modell: eine Einheit mit 10 Modellen zeigt 9x und 1x, nicht 1x und 2x (GH#336)."],
         ["Tempestus Scions", "Captains können jetzt gewählt werden, wie in der Tabelle."],
         ["Fanatism", "Kostet 5 Punkte."],
       ] },
@@ -183,6 +185,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Hemlock Wraithfighter", "La mitad de los disparos."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Penal Legion Squad", "La mejora única por modelo de la escuadra (Lasgun, o Close combat weapon y Las pistol) ahora cuenta a cada modelo: una escuadra de 10 muestra 9x y 1x, no 1x y 2x (GH#336)."],
         ["Tempestus Scions", "Ya se pueden coger Captains, como dice la hoja."],
         ["Fanatism", "Cuesta 5 puntos."],
       ] },
@@ -234,6 +237,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Hemlock Wraithfighter", "Вдвое меньше выстрелов."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Penal Legion Squad", "Единственное улучшение на модель (Lasgun или Close combat weapon и Las pistol) теперь учитывается для каждой модели: отряд из 10 показывает 9x и 1x, а не 1x и 2x (GH#336)."],
         ["Tempestus Scions", "Теперь можно брать Captains, как в таблице."],
         ["Fanatism", "Стоит 5 очков."],
       ] },
@@ -285,6 +289,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Hemlock Wraithfighter", "射撃回数が半分になりました。"],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Penal Legion Squad", "分隊の「1モデルにつき1つ」のアップグレード（LasgunまたはClose combat weaponとLas pistol）が全モデルに数えられるようになりました。10人の分隊は1xと2xではなく9xと1xと表示されます (GH#336)。"],
         ["Tempestus Scions", "シートどおり Captain を選べるようになりました。"],
         ["Fanatism", "コストは5点です。"],
       ] },
