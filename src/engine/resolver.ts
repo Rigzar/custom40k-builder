@@ -2069,6 +2069,17 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
   const promotedModelName = activeVariantForPromotion ? getPromotedModel(unit, activeVariantForPromotion).name : null;
 
   const grantedSet = new Set(profile.armoryGrantedWeapons);
+  // "The entire squad may receive one of the following upgrades PER MODEL" (Penal Legion Squad, GH#336): a single pick that every model of
+  // the unit carries. It is not an Armory purchase and not one copy: the squad's row printed "1x" and the champion's "2x" (his own copy
+  // plus the "bought" one). The weapons such a pick grants are on every model, once each.
+  const squadWideGrants = new Set<string>();
+  for (const [gi, g] of unit.option_groups.entries()) {
+    if (!g.per_model || g.constraint?.type !== 'one' || g.replaces?.length || g.applies_to_model) continue;
+    for (const [ci, qty] of Object.entries(item.optionQty?.[gi] ?? {})) {
+      if (ci === '__inline' || !qty) continue;
+      for (const gw of [...(g.effect?.grants_weapons ?? []), ...(g.choices[parseInt(ci)]?.effect?.grants_weapons ?? [])]) squadWideGrants.add(weaponBaseName(gw).toLowerCase());
+    }
+  }
   // Only weapons the Armory purchase actually ADDED belong exclusively to the Champion. When the
   // bought weapon is also on the unit's own datasheet (Plague Marines' Plasma gun is both a squad
   // swap option and a Nurgle armoury item), the row is shared: moving it into the Champion's block
@@ -2427,7 +2438,7 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
   // The Champion's own copy of a default weapon plus the ones he bought: "2x Heavy bolt pistol" on his row, the squad's row untouched.
   if (builtInChampion) {
     const cg = groups.find(g => g.label === builtInChampion.name);
-    if (cg) for (const w of championBought.filter(x => inDefaultLoadout(x.name))) {
+    if (cg) for (const w of championBought.filter(x => inDefaultLoadout(x.name) && !squadWideGrants.has(weaponBaseName(x.name).toLowerCase()))) {
       const bought = profile.armoryGrantedWeapons.filter(n => n === w.name).length || 1;
       if (!cg.countOverrides) cg.countOverrides = new Map();
       cg.countOverrides.set(w.name, weaponCopiesPerModel(unit.equipped_with ?? '', weaponBaseName(w.name)) + bought);
@@ -2848,7 +2859,7 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
         const alreadyHas = inOwnDefault && !promotedHasOwnRow && grp.label === null && tradesSomethingReal
           ? groupModels * weaponCopiesPerModel(unit.equipped_with, bn)
           : 0;
-        overrides.set(w.name, alreadyHas + grantedQty.get(gKey)!);
+        overrides.set(w.name, alreadyHas + (squadWideGrants.has(bareN.toLowerCase()) ? groupModels : grantedQty.get(gKey)!));
       }
     }
     // One weapon, one quantity. A multi-profile weapon is stored as one entry per firing

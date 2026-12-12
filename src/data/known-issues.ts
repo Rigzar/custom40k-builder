@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-ig-penal-legion-per-model-weapons-01",
+    status: "fixed",
+    title: "Imperial Guard, Penal Legion Squad: the per-model upgrade printed one weapon for the squad and two for the Penal Custodian",
+    description: "Reported from the in-app form (GH#336). The Penal Legion Squad datasheet lets the entire squad take ONE upgrade per model (Close combat weapon and Las pistol, or Lasgun), so every model carries it once. The weapon table printed 1x on the Penal Legionnaires and 2x on the Penal Custodian: a single tick-box pick was counted as one copy for the squad, and the Custodian was given his own copy plus a second one as if bought from the Armory. Now the Legionnaires show every model of the squad and the Custodian one (a squad of 10 reads 9x and 1x). Only this datasheet has the shape (per-model, pick one, grants a weapon, replaces nothing); checked across every faction with a before/after snapshot of 5,356 weapon rows, only these four changed.",
+  },
+  {
     id: "ki-sm-1st-company-honor-guard-troops-01",
     status: "fixed",
     title: "1st Company: Honor Guard taken as Troops did not count towards the Troops minimum",
