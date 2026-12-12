@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v195g_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v195h_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -89,6 +89,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Canoptek", "Scarabs' explosion is Strength 4, AP -1; the Doomstalker has a second firing profile for the Doomsday blaster."],
       ] },
       { label: "Space Marines", rows: [
+        ["1st Company", "Honor Guard taken as Troops now counts towards the Troops minimum, so the requirement no longer asks for more Troops (R'shar)."],
         ["Intercessor Squad", "A heavy weapon bought for an Intercessor now takes a Bolt rifle off the count: five Intercessors with one Heavy bolter read 4 Bolt rifles, not 5 (mattrubin)."],
         ["Watch spear", "Only for Lieutenants. Two more items in the Salamanders armory."],
       ] },
@@ -139,6 +140,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Canoptek", "Die Explosion der Scarabs ist Stärke 4, AP -1; der Doomstalker hat ein zweites Feuerprofil für den Doomsday blaster."],
       ] },
       { label: "Space Marines", rows: [
+        ["1st Company", "Ein als Troops genommener Honor Guard zählt jetzt zum Troops-Minimum, die Anforderung verlangt also nicht mehr zusätzliche Troops (R'shar)."],
         ["Intercessor Squad", "Eine für einen Intercessor gekaufte schwere Waffe nimmt jetzt ein Bolt rifle von der Zahl: fünf Intercessors mit einem Heavy bolter zeigen 4 Bolt rifles, nicht 5 (mattrubin)."],
         ["Watch spear", "Nur für Lieutenants. Zwei weitere Gegenstände in der Salamanders-Armory."],
       ] },
@@ -189,6 +191,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Canoptek", "La explosión de los Scarabs es Fuerza 4, AP -1; el Doomstalker tiene un segundo perfil de disparo para el Doomsday blaster."],
       ] },
       { label: "Space Marines", rows: [
+        ["1st Company", "El Honor Guard tomado como Troops ahora cuenta para el mínimo de Troops, así que el requisito ya no pide más Troops (R'shar)."],
         ["Intercessor Squad", "Un arma pesada comprada para un Intercessor ahora quita un Bolt rifle del recuento: cinco Intercessors con un Heavy bolter muestran 4 Bolt rifles, no 5 (mattrubin)."],
         ["Watch spear", "Solo para Lieutenants. Dos objetos más en la armería de Salamanders."],
       ] },
@@ -239,6 +242,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Canoptek", "Взрыв Scarabs: Сила 4, AP -1; у Doomstalker появился второй профиль стрельбы для Doomsday blaster."],
       ] },
       { label: "Space Marines", rows: [
+        ["1st Company", "Honor Guard, взятая как Troops, теперь учитывается в минимуме Troops, и требование больше не просит дополнительных Troops (R'shar)."],
         ["Intercessor Squad", "Купленное тяжёлое оружие для Intercessor теперь убирает один Bolt rifle из счёта: пять Intercessors с одним Heavy bolter показывают 4 Bolt rifle, а не 5 (mattrubin)."],
         ["Watch spear", "Только для Lieutenants. Ещё два предмета в арсенале Salamanders."],
       ] },
@@ -289,6 +293,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Canoptek", "Scarabsの爆発は強さ4、AP -1。Doomstalkerに、Doomsday blasterの2つ目の射撃プロファイルが加わりました。"],
       ] },
       { label: "Space Marines", rows: [
+        ["1st Company", "TroopsとしてHonor Guardを選ぶと、Troopsの最低数に数えられるようになり、追加のTroopsを求められなくなりました (R'shar)。"],
         ["Intercessor Squad", "Intercessorに重火器を買うと、Bolt rifleの数が1つ減るようになりました。Heavy bolterを1つ買った5人のIntercessorsはBolt rifle 4丁と表示されます (mattrubin)。"],
         ["Watch spear", "Lieutenant専用になりました。Salamanders武器庫にアイテムが2つ加わりました。"],
       ] },
