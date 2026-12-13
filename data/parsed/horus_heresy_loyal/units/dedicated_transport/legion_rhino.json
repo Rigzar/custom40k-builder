@@ -77,7 +77,7 @@
     "abilities": [
         "Fire hatches(2)",
         "Transport: This model has a transport capacity of 12 infantry models, excluding \"Massive(x)\" models.",
-        "Command vehicle: This model counts as a HQ selection and fills up a slot respectively. It's transport capacity is reduced to 6. It loses the Fire Hatches(2) ability.",
+        "Command vehicle: This model counts as a HQ selection and fills up a slot respectively (however it cannot fill mandatory slots). It's transport capacity is reduced to 6. It loses the Fire hatches(2) ability.",
         "Command vox relay: At the start of each battle round, this model counts as having either a vox disruptor array, or teleport homing beacon. Additionally, this model counts as having a Nuncio-vox for as long as there is an embarked model equipped with a Nuncio-vox.",
         "Geo-locator beacon: During the reinforcements phase, reserve rolls for friendly units may be re-rolled."
     ],

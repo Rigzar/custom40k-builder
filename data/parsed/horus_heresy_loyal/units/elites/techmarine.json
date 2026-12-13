@@ -126,7 +126,7 @@
     ],
     "option_groups": [
         {
-            "header": "One Techmarine per army May be upgraded to a Forge Lord for +15 points. (Unit size must be One).",
+            "header": "One Techmarine per army may be upgraded to a Forge Lord for +15 points. (Unit size must be One).",
             "constraint": {
                 "type": "unique_upgrade"
             },
@@ -136,7 +136,7 @@
             "is_unique_per_army": true
         },
         {
-            "header": "One Techmarine per army May be upgraded to a Mortifactor for +15 points. (Unit size must be One).",
+            "header": "One Techmarine per army may be upgraded to a Mortifactor for +15 points. (Unit size must be One).",
             "constraint": {
                 "type": "unique_upgrade"
             },

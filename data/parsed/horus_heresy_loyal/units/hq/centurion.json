@@ -63,7 +63,7 @@
     ],
     "option_groups": [
         {
-            "header": "One Centurion per army May be upgraded to a Praetor for +15 points.",
+            "header": "One Centurion per army may be upgraded to a Praetor for +15 points.",
             "constraint": {
                 "type": "unique_upgrade"
             },
