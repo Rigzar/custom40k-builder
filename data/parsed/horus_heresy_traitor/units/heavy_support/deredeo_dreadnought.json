@@ -114,15 +114,15 @@
             "choices": [
                 {
                     "name": "Volkite falconet",
-                    "points": 0
+                    "points": -11
                 },
                 {
                     "name": "Arachnus heavy lascannon battery",
-                    "points": 0
+                    "points": 109
                 },
                 {
                     "name": "Hellfire plasma cannonade",
-                    "points": 0
+                    "points": -38
                 }
             ],
             "inline_pts": null,
@@ -140,11 +140,11 @@
             "choices": [
                 {
                     "name": "Twin heavy flamer",
-                    "points": 0
+                    "points": 26
                 },
                 {
                     "name": "Twin heavy bolter",
-                    "points": 0
+                    "points": 36
                 }
             ],
             "inline_pts": null,
@@ -159,7 +159,7 @@
             "choices": [
                 {
                     "name": "4 Boreas air defense missile",
-                    "points": 0,
+                    "points": 20,
                     "effect": {
                         "grants_weapons": [
                             "Boreas air defense missile"
@@ -168,7 +168,7 @@
                 },
                 {
                     "name": "Aiolos missile launcher",
-                    "points": 0
+                    "points": 54
                 }
             ],
             "inline_pts": null,

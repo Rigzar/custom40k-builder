@@ -497,7 +497,7 @@
       ]
     },
     {
-      "name": "Phosphex Bombs",
+      "name": "Phosphex bomb",
       "term_compat": true,
       "range": "6\"",
       "type": "Grenade 1",
@@ -734,7 +734,7 @@
     {
       "name": "Auspex scanner",
       "term_compat": true,
-      "desc": "The model and its attached unit gain the \"Acute Senses\" ability.",
+      "desc": "The model and its attached unit gain the \"Acute Senses\" ability. During deployment, enemy units deploying with the Infiltrators rule may not deploy within 18\" of this model if it has line of sight.",
       "p_unit": 10,
       "p_char": 10,
       "armour_compat": [
@@ -845,7 +845,7 @@
       "p_char": 96
     },
     {
-      "name": "Signum",
+      "name": "Cognis-signum",
       "term_compat": true,
       "desc": "Instead of using their own ranged weapons, the model may grant a friendly creature model within 6\" range +1 to hit rolls this round.",
       "p_unit": 5,
@@ -863,13 +863,6 @@
       "armour_compat": [
         "Terminator"
       ]
-    },
-    {
-      "name": "Strategic comms",
-      "term_compat": false,
-      "desc": "Once per battle round, when a friendly unit is called to take a Leadership test, it may use this model's Leadership characteristic to do so.",
-      "p_unit": null,
-      "p_char": 15
     },
     {
       "name": "Teleport homing beacon",

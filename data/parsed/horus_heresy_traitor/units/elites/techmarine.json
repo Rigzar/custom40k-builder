@@ -38,10 +38,37 @@
             "min": 0,
             "max": 1,
             "points": 155
+        },
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "3+",
+                "BS": "2+",
+                "S": "4",
+                "T": "4",
+                "W": "4",
+                "I": "5",
+                "A": "3",
+                "LD": "9",
+                "SV": "2+"
+            },
+            "name": "Mortifactor",
+            "min": 0,
+            "max": 1,
+            "points": 155
         }
     ],
-    "equipped_with": "A Techmarine is equipped with: Grav pistol; Omnissiah Power axe; Forge bolter; Servo arm; Frag grenades; Krak grenades.",
+    "equipped_with": "A Techmarine is equipped with: Grav pistol; Omnissiah Power axe; Forge bolter; Servo arm; Frag grenades; Krak grenades. A Mortifactor is equipped with: Corposant stave; Servo arm; Frag grenades; Krak grenades.",
     "weapons": [
+        {
+            "name": "Corposant stave",
+            "range": "-",
+            "type": "Melee",
+            "s": "+2",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "Haywire"
+        },
         {
             "name": "Forge bolter",
             "range": "24\"",
@@ -107,12 +134,23 @@
             "inline_pts": 15,
             "variant_link": "Forge Lord",
             "is_unique_per_army": true
+        },
+        {
+            "header": "One Techmarine per army May be upgraded to a Mortifactor for +15 points. (Unit size must be One).",
+            "constraint": {
+                "type": "unique_upgrade"
+            },
+            "choices": [],
+            "inline_pts": 15,
+            "variant_link": "Mortifactor",
+            "is_unique_per_army": true
         }
     ],
     "abilities": [
         "Advisor, Command squad, They Shall Know No Fear",
         "Blessing of the Omnissiah: At the end of its move, the model may attempt to repair a vehicle within 6\". On a 4+, one \"Weapon destroyed\" or \"Engine damage\" result is removed from the vehicle, or 1 hull point is restored. Alternatively, a vehicle within 6\" may reroll a hit roll and a wound or armor penetration roll.",
-        "Forge Lord: A Forge Lord may use \"Blessing of the Omnissiah\" two times per battle round. Additionally, he counts as a HQ selections and fills up a slot, respectively."
+        "Forge Lord: A Forge Lord may use \"Blessing of the Omnissiah\" two times per battle round. Additionally, he counts as a HQ selections and fills up a slot, respectively.",
+        "Mortifactor: A Mortifactor counts as a HQ selection and fills up a slot respectively. A Mortifactor may begin the game attached to a Legion Contemptor Dreadnought (Unit size must be One). This attached unit shares its AOP slot and gains regenerate(1). A Mortifactor may not attach or be attached to by any other unit."
     ],
     "unit_type": "Character model, Infantry",
     "keywords": [],
