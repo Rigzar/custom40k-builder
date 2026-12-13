@@ -1,7 +1,7 @@
 import { isAlliedEntry } from '../types/army';
 import { effectiveKeywords, entryHasKeyword, isSmLegionSupplementEntry } from './keywords';
 import type { Unit, Model, Weapon, ArmoryItem, FactionData, OptionCondition, OptionEffect, DroneType } from '../types/data';
-import type { RosterEntry, ArmyState, Mark, ArmorySelection } from '../types/army';
+import type { RosterEntry, ArmyState, ArmorySelection } from '../types/army';
 import type { EquipMods } from './equipMods';
 import { computeUnitPoints, getActiveVariant, getPromotedModel, effectiveArchetypeFor, effectiveLegacyFor, factionForEntry, vetPoolIsDoctrina } from './points';
 import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade } from './deploymentUpgrades';
@@ -26,6 +26,7 @@ import { markStatMods } from '../lib/markMods';
 import { hiddenUpgradeLines } from '../lib/upgradeGroups';
 import { expandAllRemaining } from './allRemaining';
 import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
+import { CHAOS_MARKS_GOD_STUBS, type ChaosMark } from '../types/keywords';
 
 // ── Output type ───────────────────────────────────────────────────────────────
 
@@ -61,10 +62,10 @@ export interface ResolvedProfile {
   effectiveSlot: string;
 
   // Mark
-  effectiveMark: Mark | null;
+  effectiveMark: ChaosMark | null;
   markIsForced: boolean;
   markIsLocked: boolean;
-  statModMark: Mark | null;
+  statModMark: ChaosMark | null;
   markUsesVetSlot: boolean;
   vetMax: number;
 
@@ -337,7 +338,7 @@ export function isOptionAvailable(
   let has: boolean;
   if (cond.scope === 'unit') {
     // A Black Crusade champion (and an Ascended Daemon Prince) has the Mark of EVERY god, so "(Nurgle only)" is open to him (Birdy, Discord 2026-11-21).
-    has = (allMarks && ['khorne', 'nurgle', 'slaanesh', 'tzeentch'].includes(cond.keyword.toLowerCase())) || unitHasKeyword(cond.keyword, mark, keywords);
+    has = (allMarks && CHAOS_MARKS_GOD_STUBS.includes(cond.keyword.toLowerCase())) || unitHasKeyword(cond.keyword, mark, keywords);
   } else if (cond.scope === 'archetype') {
     has = (archetype ?? '').toLowerCase() === cond.keyword.toLowerCase();
   } else {
@@ -950,12 +951,12 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
 
   // Mark resolution
   const allMarks = hasAllMarksVariant(item, unit);
-  const effectiveMark = (unit.locked_mark ?? (rule?.forcedMark as Mark | null) ?? (allMarks ? null : item.mark)) as Mark | null;
+  const effectiveMark = (unit.locked_mark ?? (rule?.forcedMark as ChaosMark | null) ?? (allMarks ? null : item.mark)) as ChaosMark | null;
   const markIsForced = !unit.locked_mark && !!rule?.forcedMark;
   const markIsLocked = !!unit.locked_mark;
   const statModMark = unit.locked_mark
     ? null
-    : ((allMarks ? null : item.mark) ?? (markIsForced ? ((rule!.forcedMark as Mark) ?? null) : null)) as Mark | null;
+    : ((allMarks ? null : item.mark) ?? (markIsForced ? ((rule!.forcedMark as ChaosMark) ?? null) : null)) as ChaosMark | null;
   const hasMarkGroup = unit.option_groups.some(g => g.constraint.type === 'mark') || !!rule?.grantsMarkPurchase;
   // The four god marks count as a veteran ability. Mark of Chaos Undivided does NOT (rule omits the clause).
   // Locked-mark units (e.g. Plague Marines) use veteran_max:1 in their data instead.

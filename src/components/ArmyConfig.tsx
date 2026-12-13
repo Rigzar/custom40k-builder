@@ -15,7 +15,8 @@ import { TraitPickerModal, traitCostParts } from './TraitPickerModal';
 import { traitSubOptions } from '../engine/traitEffects';
 import { armyHasExperimentalRules } from '../data/experimentalRules';
 
-import type { EngagementType, Mark } from '../types/army';
+import type { EngagementType } from '../types/army';
+import { CHAOS_MARKS_GOD, MARK_GLYPHS, type ChaosMark } from '../types/keywords';
 
 // The tint lives in `.symbol-tint` (index.css) so it can follow the theme; white art on a white
 // page is invisible. Only the weight stays here.
@@ -152,9 +153,7 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
   const visibleTraitSlots = traitGate && !(traitPool[0] && traitGate.includes(traitPool[0])) ? Math.min(1, traitSlotCount) : traitSlotCount;
   const traitSlots = Array.from({ length: visibleTraitSlots }, (_, i) => i);
 
-  const ARCHETYPE_MARK: Record<string, string> = {
-    'ˢ': 'Slaanesh', 'ᴷ': 'Khorne', 'ᵀ': 'Tzeentch', 'ᴺ': 'Nurgle',
-  };
+  const ARCHETYPE_MARK: Record<string, ChaosMark> = {...MARK_GLYPHS, 'ᵀ': 'Tzeentch'}
   function getArchetypeMark(name: string): string | null {
     return ARCHETYPE_MARK[name.slice(-1)] ?? null;
   }
@@ -171,7 +170,7 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
     setArchetype(a);
     if (!isAllied) {
       const r = getArchetypeRule(a);
-      if (r?.forcedMark) setHqMark(r.forcedMark as Mark);
+      if (r?.forcedMark) setHqMark(r.forcedMark as ChaosMark);
     }
   }
 
@@ -544,7 +543,7 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                                   {t('championLabel')} <span className="font-semibold">{champion.unitName}</span>
                                 </div>
                                 <div className="flex gap-1 flex-wrap">
-                                  {(['Khorne','Nurgle','Slaanesh','Tzeentch'] as const).map(god => (
+                                  {CHAOS_MARKS_GOD.map(god => (
                                     <span key={god} className="text-[10px] px-1.5 py-0.5 bg-amber-900/30 border border-amber-700/50 text-amber-300 uppercase tracking-wide">
                                       {god}
                                     </span>

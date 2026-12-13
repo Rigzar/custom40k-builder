@@ -3,7 +3,7 @@ import { entryHasKeyword, isSmLegionSupplementEntry } from '../engine/keywords';
 import { create } from 'zustand';
 import { secondTraitGate, applySecondTraitGate } from '../lib/legacyGatedChoices';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { ArmyState, RosterEntry, Mark, EngagementType, ArmorySelection, TraitSelection } from '../types/army';
+import type { ArmyState, RosterEntry, EngagementType, ArmorySelection, TraitSelection } from '../types/army';
 import type { FactionData, Trait, Unit, Armory } from '../types/data';
 import { ENGAGEMENTS, maxArmyTraits } from '../engine/engagements';
 import { resolveUnit, perOwnedWeaponCap, inlinePerModelCap } from '../engine/points';
@@ -18,6 +18,7 @@ import { effectiveSubfactions, traitRequiredSubfaction } from '../engine/codex_d
 import { armoryItemsLostByDeselecting, repairOrphanedArmory, dropLegacyArmory, dropMarkArmory } from '../utils/armoryGuard';
 import { enforcerWeaponBonus } from '../lib/supportSystems';
 import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
+import type { ChaosMark } from '../types/keywords';
 // TRAIT_EFFECTS import removed — vehicle trait cost now uses canonical pts_veh/pts_monster directly
 
 // Collision-proof unique id. A plain incrementing counter resets to 1 on every page load while the
@@ -285,7 +286,7 @@ export interface ArmyStore extends ArmyState {
   setHideSkirmishInvalid: (v: boolean) => void;
   /** Marks the army as using the codexes' experimental rules (see data/experimentalRules.ts). */
   setExperimental: (v: boolean) => void;
-  setHqMark: (m: Mark) => void;
+  setHqMark: (m: ChaosMark) => void;
   setArchetype: (a: string) => void;
   setLegacy: (l: string) => void;
   setLegacy2: (l: string) => void;
@@ -440,7 +441,7 @@ export const useArmyStore = create<ArmyStore>()(
             legacy3: '',
             traitPool: [],
             traitSubChoices: {},
-            hqMark: 'Undivided' as Mark,
+            hqMark: 'Undivided' as ChaosMark,
             alliedFaction: undefined,
             alliedData: null,
             supplementData: {},
@@ -468,7 +469,7 @@ export const useArmyStore = create<ArmyStore>()(
         // an Archetype/Legacy/Trait name from the old ally faction won't exist on the new one.
         return {
           alliedFaction: key ?? undefined, alliedData: null, army,
-          alliedArchetype: '', alliedLegacy: '', alliedTraitPool: [], alliedHqMark: 'Undivided' as Mark,
+          alliedArchetype: '', alliedLegacy: '', alliedTraitPool: [], alliedHqMark: 'Undivided' as ChaosMark,
         };
       }),
 
@@ -510,7 +511,7 @@ export const useArmyStore = create<ArmyStore>()(
       setPointLimit: (n: number) => set({ pointLimit: n }),
       setHideSkirmishInvalid: (v: boolean) => set({ hideSkirmishInvalid: v }),
       setExperimental: (v: boolean) => set({ experimental: v }),
-      setHqMark: (m: Mark) => set({ hqMark: m }),
+      setHqMark: (m: ChaosMark) => set({ hqMark: m }),
 
       setArchetype: (a: string) => set((s: S) => {
         const newRule = getArchetypeRule(a);
@@ -523,7 +524,7 @@ export const useArmyStore = create<ArmyStore>()(
         const baseArmy = newRule?.forcedMark
           ? s.army.map((e: RosterEntry) => {
               const u = s.data ? resolveUnit(e, s.data) : null;
-              if (!u?.locked_mark) return { ...e, mark: newRule.forcedMark as Mark };
+              if (!u?.locked_mark) return { ...e, mark: newRule.forcedMark as ChaosMark };
               return e;
             })
           : s.army;
@@ -629,7 +630,7 @@ export const useArmyStore = create<ArmyStore>()(
         // If Black Crusade was just added, auto-set army HQ mark to Undivided
         const extra: Partial<ArmyState> = {};
         if (!hadBC && hasBC) {
-          extra.hqMark = 'Undivided' as Mark;
+          extra.hqMark = 'Undivided' as ChaosMark;
         }
 
         return { traitPool: newPool, army, ...extra };
@@ -721,7 +722,7 @@ export const useArmyStore = create<ArmyStore>()(
         const isAlliedScopeUnit = !ownArmy && !!(factionSource && factionSource === s.alliedFaction);
         const archetypeRule = getArchetypeRule(isAlliedScopeUnit ? (s.alliedArchetype ?? '') : s.archetype);
         const autoMark = (archetypeRule?.forcedMark && !u.locked_mark)
-          ? archetypeRule.forcedMark as Mark
+          ? archetypeRule.forcedMark as ChaosMark
           : null;
         const entry: RosterEntry = {
           id: newId(),
@@ -1090,7 +1091,7 @@ export const useArmyStore = create<ArmyStore>()(
           const migratedArmy = importedRule?.forcedMark
             ? newState.army.map((e: RosterEntry) => {
                 const u = s.data ? resolveUnit(e, s.data) : null;
-                if (!u?.locked_mark) return { ...e, mark: importedRule.forcedMark as Mark };
+                if (!u?.locked_mark) return { ...e, mark: importedRule.forcedMark as ChaosMark };
                 return e;
               })
             : newState.army;
@@ -1242,11 +1243,11 @@ function clampOptionsToSize(e: RosterEntry, data: FactionData): RosterEntry {
  * Keep the field list in sync with the `partialize` option above — update both together. */
 export function getSerializableState(s: {
   armyName: string; faction: string; engagement: EngagementType;
-  pointLimit: number; hqMark: Mark; archetype: string;
+  pointLimit: number; hqMark: ChaosMark; archetype: string;
   legacy: string; legacy2: string; legacy3?: string; traitPool: string[]; traitSubChoices?: Record<string, string>; campaignTraitBonus?: number;
   campaignId?: number | null; campaignFaction?: string | null; army: RosterEntry[];
   alliedFaction?: string | null; alliedArchetype?: string;
-  alliedLegacy?: string; alliedTraitPool?: string[]; alliedHqMark?: Mark; experimental?: boolean;
+  alliedLegacy?: string; alliedTraitPool?: string[]; alliedHqMark?: ChaosMark; experimental?: boolean;
 }): ArmyState {
   return {
     armyName: s.armyName, faction: s.faction, engagement: s.engagement,
@@ -1256,7 +1257,7 @@ export function getSerializableState(s: {
     savedFormat: 5,
     alliedFaction: s.alliedFaction ?? undefined, alliedArchetype: s.alliedArchetype ?? '',
     alliedLegacy: s.alliedLegacy ?? '', alliedTraitPool: s.alliedTraitPool ?? [],
-    alliedHqMark: s.alliedHqMark ?? ('' as Mark),
+    alliedHqMark: s.alliedHqMark ?? ('' as ChaosMark),
     ...(s.experimental ? { experimental: true } : {}),
   };
 }

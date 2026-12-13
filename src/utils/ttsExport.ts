@@ -11,6 +11,7 @@ import { wardSave, ownWardAbilities, markWardedCount } from '../lib/wardSave';
 import { isAttendantModel } from '../lib/battleProfile';
 import { lookupRule, getRuleLanguage } from '../data/coreRules';
 import { TTS_GAME } from '../data/ttsGame';
+import { CHAOS_MARKS_GOD } from '../types/keywords';
 
 /**
  * Export the army as a SELF-CONTAINED, fully resolved document for Tabletop Simulator.
@@ -298,7 +299,7 @@ export function buildTtsExport(state: ArmyState, data: FactionData): TtsExport {
     const rows = rp.modelsToShow.map(m => {
       let stats: Record<string, string> = { ...(m.stats as unknown as Record<string, string>) };
       // The Mark the player chose (a Black Crusade champion carries all four): +1 Toughness for Nurgle and so on, as the card shows it.
-      const marks = rp.blackCrusadeChampion ? ['Khorne', 'Nurgle', 'Slaanesh', 'Tzeentch'] : rp.statModMark ? [rp.statModMark] : [];
+      const marks = rp.blackCrusadeChampion ? CHAOS_MARKS_GOD : rp.statModMark ? [rp.statModMark] : [];
       stats = applyStatMods(stats, marks.flatMap(mk => markStatMods(mk, unit)));
       stats = applyEquipDeltas(stats, rp.equipMods, unit.is_vehicle);
       stats = applyStatMods(stats, [...rp.optionStatMods, ...rp.traitStatMods]);

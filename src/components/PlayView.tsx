@@ -34,6 +34,7 @@ import type { FactionData, Weapon } from '../types/data';
 import { nm } from '../utils/localName';
 import { hhDisciplineLabel } from '../utils/hhDisciplineLabel';
 import { AbilityTokens, WeaponTypeTip, UnitTypeTip } from './AbilityTokens';
+import { CHAOS_MARKS_GOD } from '../types/keywords';
 
 const STAT_INF = ['M', 'WS', 'BS', 'S', 'T', 'W', 'I', 'A', 'LD', 'SV'];
 const STAT_VEH = ['M', 'WS', 'BS', 'S', 'FRONT', 'SIDE', 'REAR', 'I', 'A', 'HP'];
@@ -108,7 +109,7 @@ function PlayCard({ item, data, armoryData, defaultOpen }: {
   // unit card runs — Marks, traits, wargear and options — not just the Marks. Reported the day
   // this view shipped: Toxin Sacs raised Strength on the unit card and not here.
   const marks: string[] = rp.blackCrusadeChampion
-    ? ['Khorne', 'Nurgle', 'Slaanesh', 'Tzeentch']
+    ? CHAOS_MARKS_GOD
     : rp.statModMark ? [rp.statModMark] : [];
   const statOf = (m: any, i: number, k: string) => resolveStatValue(m.stats?.[k] ?? '-', k, {
     unit: u,

@@ -36,6 +36,7 @@ import { SM_LEGACY_DISC_MAP } from './codex_space_marines/legacies';
 import {
   PLATOON_ANCHOR_UNIT, PLATOON_MEMBER_LIMITS, applyPlatoonSlotOverride, countsTowardOwnSlot,
 } from './codex_imperial_guard/platoon';
+import { CHAOS_MARKS_GOD, CHAOS_MARKS_GOD_STUBS } from '../types/keywords';
 
 export interface ValidationItem {
   /**
@@ -50,10 +51,9 @@ export interface ValidationItem {
 type Rule = ReturnType<typeof getArchetypeRule>;
 
 // ── F1 helpers: mirrors PsychicModal's discipline-filtering logic ─────────────
-const _MARK_NAMES = ['khorne', 'tzeentch', 'nurgle', 'slaanesh'] as const;
 function _psyDiscIsMarkOnly(name: string): boolean {
   const lc = name.toLowerCase();
-  return _MARK_NAMES.some(m => lc.includes(m) && lc.includes('only'));
+  return CHAOS_MARKS_GOD_STUBS.some(m => lc.includes(m) && lc.includes('only'));
 }
 function _psyDiscIsCultOnly(name: string): boolean {
   const lc = name.toLowerCase();
@@ -91,7 +91,7 @@ function _getAllowedDiscKeys(
     if (_psyDiscIsMarkOnly(name)) {
       if (!effectiveMark || effectiveMark === 'Undivided') return false;
       const lc = name.toLowerCase();
-      return _MARK_NAMES.some(m => lc.includes(m) && effectiveMark.toLowerCase() === m);
+      return CHAOS_MARKS_GOD_STUBS.some(m => lc.includes(m) && effectiveMark.toLowerCase() === m);
     }
     if (_psyDiscIsLegacy(name)) {
       if (isSMFaction) {
@@ -2384,7 +2384,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
   const MARK_RESTRICTED_LEGACIES = new Set(['Legacy of the Hydra', 'Legacy of the Iron Lord', 'Legacy of the Night Haunter', 'Legacy of the Tyrant']);
   const activeMarkRestrictedLegacy = [state.legacy, state.legacy2].find(l => l && MARK_RESTRICTED_LEGACIES.has(l));
   if (activeMarkRestrictedLegacy) {
-    const FORBIDDEN_MARKS = new Set(['Khorne', 'Nurgle', 'Slaanesh', 'Tzeentch']);
+    const FORBIDDEN_MARKS: Set<string> = new Set(CHAOS_MARKS_GOD);
     for (const item of state.army) {
       if (item.factionSource) continue;
       const u = resolveUnit(item, data);

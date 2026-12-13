@@ -3,6 +3,7 @@ import type { RosterEntry, ArmorySelection } from '../types/army';
 import { findArmoryItem } from '../engine/resolver';
 import { hasAllMarksVariant } from '../engine/slotOverrides';
 import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
+import { CHAOS_MARKS_GOD } from '../types/keywords';
 
 /**
  * Gate for switching OFF an upgrade that is the only thing granting a unit Armory access.
@@ -104,10 +105,9 @@ export function repairOrphanedArmory(entry: RosterEntry, unit: Unit, data?: Fact
  * Ascended Daemon Prince.
  */
 const MARK_ARMOURY_SOURCE = /^(Khorne|Nurgle|Slaanesh|Tzeentch) Armoury$/;
-const GOD_MARKS = ['Khorne', 'Nurgle', 'Slaanesh', 'Tzeentch'];
 
 function marksHeld(entry: Pick<RosterEntry, 'mark' | 'blackCrusadeHQ' | 'optionQty'>, unit: Unit | undefined): Set<string> {
-  if (entry.blackCrusadeHQ || (unit && hasAllMarksVariant(entry as RosterEntry, unit))) return new Set(GOD_MARKS);
+  if (entry.blackCrusadeHQ || (unit && hasAllMarksVariant(entry as RosterEntry, unit))) return new Set(CHAOS_MARKS_GOD);
   const m = unit?.locked_mark ?? entry.mark;
   return new Set(m ? [m] : []);
 }

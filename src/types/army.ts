@@ -1,5 +1,6 @@
+import type { ChaosMark } from "./keywords";
+
 export type EngagementType = 'skirmish' | 'pitched' | 'epic';
-export type Mark = 'Undivided' | 'Khorne' | 'Nurgle' | 'Slaanesh' | 'Tzeentch';
 
 export interface ArmorySelection {
   id: string;          // unique per selection
@@ -79,7 +80,7 @@ export interface RosterEntry {
    */
   nestedFaction?: string;
   size: number;
-  mark: Mark | null;
+  mark: ChaosMark | null;
   optionQty: OptionQty;
   armory: ArmorySelection[];
   /**
@@ -217,7 +218,7 @@ export interface ArmyState {
   faction: string;
   engagement: EngagementType;
   pointLimit: number;
-  hqMark: Mark;
+  hqMark: ChaosMark;
   archetype: string;
   legacy: string;
   legacy2: string;
@@ -260,7 +261,7 @@ export interface ArmyState {
    * allied HQ's mark changes. Needed so a CSM/CD Allied Detachment's Animosity check validates
    * against its OWN army mark, not the primary's.
    */
-  alliedHqMark?: Mark;
+  alliedHqMark?: ChaosMark;
   /** The army was built with the player's "Experimental rules" preference on, and its codex has some: it is labelled Experimental. */
   experimental?: boolean;
 }

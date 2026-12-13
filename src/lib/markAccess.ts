@@ -1,12 +1,6 @@
 import type { FactionData, Unit } from '../types/data';
 import type { ArchetypeRule } from '../engine/archetypes/base';
-
-export type MarkName = 'Undivided' | 'Khorne' | 'Nurgle' | 'Slaanesh' | 'Tzeentch';
-
-/** The four gods a "Mark of Chaos" purchase covers. Undivided is not one of them — it is the
- *  absence of a god, which a unit with no native mark group expresses by having no mark at all. */
-const GODS: MarkName[] = ['Khorne', 'Nurgle', 'Slaanesh', 'Tzeentch'];
-const ALL: MarkName[] = ['Undivided', ...GODS];
+import { CHAOS_MARKS, CHAOS_MARKS_GOD, type ChaosMark } from '../types/keywords';
 
 /**
  * Whether a unit may be given a Mark of Chaos, and which ones.
@@ -30,7 +24,7 @@ export function markAccess(
   slot: string,
   markIsForced: boolean,
   hasMarkGroup: boolean,
-): { show: boolean; marks: MarkName[] } {
+): { show: boolean; marks: ChaosMark[] } {
   // A locked mark is part of the datasheet and a forced one comes from the archetype; neither is
   // the player's to change.
   if (unit.locked_mark || markIsForced) return { show: false, marks: [] };
@@ -50,6 +44,6 @@ export function markAccess(
   if (!show) return { show: false, marks: [] };
 
   const group = unit.option_groups.find(g => g.constraint.type === 'mark');
-  if (group) return { show: true, marks: group.choices.map(c => c.name as MarkName) };
-  return { show: true, marks: granted ? GODS : ALL };
+  if (group) return { show: true, marks: group.choices.map(c => c.name as ChaosMark) };
+  return { show: true, marks: granted ? CHAOS_MARKS_GOD : CHAOS_MARKS };
 }

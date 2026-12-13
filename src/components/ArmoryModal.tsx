@@ -28,6 +28,7 @@ import { AbilityTokens, WeaponTypeTip, RuleText } from './AbilityTokens';
 import { armoryAccessorCount, championArmoryBuyers, armoryTypeHolders } from '../lib/battleProfile';
 import { supportSystemCap, supportSystemsOwned, isSupportSystemGroup } from '../lib/supportSystems';
 import { unitHasArmoryAccess } from '../data/armoryAccess';
+import { CHAOS_MARKS_GOD } from '../types/keywords';
 
 // "Authority of the Inquisition" (Inquisition Index special rule, ki-inquisition-authority-
 // unenforced-01): every model with Armory access may select a single item from any Imperial
@@ -692,7 +693,6 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
   }
 
   // Faction capability flags — use activeData (allied faction's armory for allied units)
-  const BC_MARKS = ['Khorne', 'Nurgle', 'Slaanesh', 'Tzeentch'] as const;
   const hasMark = Object.keys(markArmories).length > 0;
   const hasLegionData = Object.keys(activeData.armory_legions).length > 0;
   // Label for the legacy/legion/clan tab — use the first armory_legions key as the name
@@ -708,7 +708,7 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
     const sources = [
       ...ownArmoryGenerals,
       ...(ascendedDaemonPrince
-        ? BC_MARKS.flatMap(m => (markArmories[m] ? [markArmories[m]] : []))
+        ? CHAOS_MARKS_GOD.flatMap(m => (markArmories[m] ? [markArmories[m]] : []))
         : effectiveMark && markArmories[effectiveMark] ? [markArmories[effectiveMark]] : []),
     ];
     const pool = sources.flatMap(src => src.daemon_weapons as ArmoryItem[]);
@@ -1183,7 +1183,7 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
     if (tab === 'general') list = filterArmoryList(activeData.armory_general[sec] as ArmoryItem[]);
     else if (tab === 'mark') {
       list = isBlackCrusadeChampion
-        ? BC_MARKS.flatMap(m => filterArmoryList(markArmories[m]?.[sec] as ArmoryItem[]))
+        ? CHAOS_MARKS_GOD.flatMap(m => filterArmoryList(markArmories[m]?.[sec] as ArmoryItem[]))
         : effectiveMark ? filterArmoryList(markArmories[effectiveMark]?.[sec] as ArmoryItem[]) : [];
     }
     else if (tab === 'legion') list = legionSources.flatMap(s => filterArmoryList((s[sec] as ArmoryItem[])?.filter(allowedByLegacy)));
@@ -1227,7 +1227,7 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
   // reason the foreign items are.
   const markVehicleEquip: ArmoryItem[] = (isVehicle
     ? (isBlackCrusadeChampion
-        ? BC_MARKS.flatMap(m => (markArmories[m]?.equipment ?? []) as ArmoryItem[])
+        ? CHAOS_MARKS_GOD.flatMap(m => (markArmories[m]?.equipment ?? []) as ArmoryItem[])
         : effectiveMark ? ((markArmories[effectiveMark]?.equipment ?? []) as ArmoryItem[]) : [])
       .filter(a => a.category === 'vehicle')
     : []
@@ -1459,7 +1459,7 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
               <div className="px-2 py-1.5 bg-amber-900/20 border border-amber-800 text-[10px] text-amber-400 uppercase tracking-wide">
                 {ascendedDaemonPrince ? t('ascendedAllMarksBanner') : t('bcChampionBanner')}
               </div>
-              {BC_MARKS.map(markName => {
+              {CHAOS_MARKS_GOD.map(markName => {
                 const markArm = markArmories[markName];
                 if (!markArm) return null;
                 const markItems = filterByUnitType(filterGlyphArmourCompat(filterGravisCompat(filterTermCompat(markArm[effectiveSection] as ArmoryItem[]))));
