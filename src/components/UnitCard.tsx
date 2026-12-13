@@ -2,7 +2,7 @@ import { isAlliedEntry } from '../types/army';
 import { useState, useEffect, useRef, Fragment } from 'react';
 import { mergeWeaponAbilities } from '../engine/abilityMerge';
 import { armoryDataFor } from '../engine/armorySource';
-import type { RosterEntry, Mark, ArmorySelection, TraitSelection } from '../types/army';
+import type { RosterEntry, ArmorySelection, TraitSelection } from '../types/army';
 import type { Unit, Weapon, Choice, ArmoryItem, FactionData, Model } from '../types/data';
 import { useArmyStore, type ArmyStore } from '../store/army';
 import { resolveUnit, liveArmoryPoints, effectiveArchetypeFor, effectiveLegacyFor, groupConstraint, unitMatchesKeyword, variantPromotionCap, perOwnedWeaponCap, inlinePerModelCap, swarmControllersBonus as swarmControllersBonusFor } from '../engine/points';
@@ -46,18 +46,19 @@ import { AbilityTokens, WeaponTypeTip, RuleText, UnitTypeTip, KeywordTip } from 
 import { knowsEveryPower } from '../engine/knownPowers';
 import { championHasArmoryAccess, squadLeaderHasArmoryAccess, variantHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 import { ArmoryButton, VehicleEquipmentButton, VeteranButton } from './ActionButton';
+import { CHAOS_MARKS_GOD, type ChaosMark } from '../types/keywords';
 
 // NOTE: marks shown per unit come from the unit's mark option_group choices[], not this array.
 // This array is kept only for the Black Crusade champion display which needs all 4 god marks.
 
-const MARK_ICON: Record<string, string> = {
+const MARK_ICON: Record<ChaosMark, string> = {
   Khorne:    '/mark-icons/khorne.svg',
   Nurgle:    '/mark-icons/nurgle.svg',
   Slaanesh:  '/mark-icons/slaanesh.svg',
   Tzeentch:  '/mark-icons/tzeentch.svg',
   Undivided: '/mark-icons/undivided.svg',
 };
-const MARK_STYLE: Record<string, { idle: string; active: string; filter: string }> = {
+const MARK_STYLE: Record<ChaosMark, { idle: string; active: string; filter: string }> = {
   Khorne:    { idle: 'border-red-900    text-red-400/70',    active: 'border-red-600    bg-red-900/50    text-red-300',    filter: 'brightness(0) invert(1) sepia(1) saturate(8) hue-rotate(300deg)' },
   Nurgle:    { idle: 'border-green-900  text-green-400/70',  active: 'border-green-700  bg-green-900/50  text-green-300',  filter: 'brightness(0) invert(1) sepia(1) saturate(4) hue-rotate(80deg)' },
   Slaanesh:  { idle: 'border-purple-900 text-purple-400/70', active: 'border-purple-700 bg-purple-900/50 text-purple-300', filter: 'brightness(0) invert(1) sepia(1) saturate(4) hue-rotate(220deg)' },
@@ -100,7 +101,7 @@ const TYPE_ICON_FILTER  = 'var(--icon-tint)';
 // getFactionCat / HDR_BG / HDR_BORDER moved to lib/factionTheme.ts so the battle view wears the
 // same colours instead of a third copy of these hex values.
 
-const MARK_BONUSES: Record<string, { inf: string; char: string; veh: string }> = {
+const MARK_BONUSES: Record<ChaosMark, { inf: string; char: string; veh: string }> = {
   Khorne:    { inf: '+1 Attack',       char: '+1 Strength (character)',          veh: 'Tank Shock: double hit' },
   Nurgle:    { inf: '+1 Toughness',    char: '+1 Wound (character)',             veh: 'Recover damage in Reinforce (2D6, 7+)' },
   Slaanesh:  { inf: '+1 Initiative',   char: '+2" Move (character)',             veh: '-1/-2 enemy Leadership (18"/9")' },
@@ -256,7 +257,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   // Attack, while the Profile table did (GH#309, DemonGyro). Same pipeline, same inputs.
   const sideStat = (leader: boolean, equip: boolean) => (raw: string, k: string) => resolveStatValue(raw, k, {
     unit: u,
-    marks: blackCrusadeChampion ? ['Khorne', 'Nurgle', 'Slaanesh', 'Tzeentch'] : statModMark ? [statModMark] : [],
+    marks: blackCrusadeChampion ? CHAOS_MARKS_GOD : statModMark ? [statModMark] : [],
     favouredLeader: leader,
     traitStatMods, optionStatMods, optionStatSets, optionStatExact,
     equipMods, traitEquipMods,
@@ -522,7 +523,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
             </span>
             {blackCrusadeChampion ? (
               <span className="inline-flex items-center gap-0.5 ml-1">
-                {(['Khorne','Nurgle','Slaanesh','Tzeentch'] as const).map(m => (
+                {CHAOS_MARKS_GOD.map(m => (
                   <MarkBadge key={m} mark={m} />
                 ))}
                 <span className="text-[10px] text-amber-400 ml-0.5">⚜</span>
@@ -1014,7 +1015,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                         const _sv = resolveStatValue(raw, k, {
                           unit: u,
                           marks: blackCrusadeChampion
-                            ? ['Khorne', 'Nurgle', 'Slaanesh', 'Tzeentch']
+                            ? CHAOS_MARKS_GOD
                             : statModMark ? [statModMark] : [],
                           favouredLeader: isFavored && i === squadLeaderIdx,
                           traitStatMods, optionStatMods, optionStatSets, optionStatExact,
@@ -1346,7 +1347,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                   SOURCE: each unit's datasheet lists exactly which marks it can take.
                   e.g. Chaos Sorcerer has Undivided/Slaanesh/Nurgle/Tzeentch but NOT Khorne. */}
               {!item.blackCrusadeHQ && (() => {
-                const availableMarks = markPick.marks as Mark[];
+                const availableMarks = markPick.marks as ChaosMark[];
                 return (
                   <div>
                     <div className="text-[10px] text-amber-700/80 uppercase tracking-widest mb-1.5 font-cinzel">{t('chaosMarkLabel')}</div>

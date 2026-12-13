@@ -9,6 +9,7 @@ import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade, deploymentUpgradeCo
 import { expandAllRemaining } from './allRemaining';
 import { effectiveKeywords } from './keywords';
 import { weaponCopiesPerModel } from './equipMods';
+import { CHAOS_MARKS_GOD } from '../types/keywords';
 
 /**
  * Live-recompute an armory selection's cost from the unit's CURRENT size/wounds, instead of
@@ -352,8 +353,7 @@ export function computeUnitPoints(item: RosterEntry, unit: Unit, archetype: stri
     // Black Crusade champion pays the combined cost of all four god marks
     const mg = unit.option_groups.find(isMarkGroup);
     if (mg) {
-      const CHAOS_MARKS_ALL = ['Khorne', 'Nurgle', 'Slaanesh', 'Tzeentch'];
-      for (const markName of CHAOS_MARKS_ALL) {
+      for (const markName of CHAOS_MARKS_GOD) {
         const c = mg.choices.find(ch => ch.name === markName);
         if (c) total += c.points * item.size;
       }

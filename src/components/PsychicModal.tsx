@@ -16,16 +16,15 @@ import { powerMetaLine, complexityLabel, effectivePowerRange } from '../utils/ps
 import { useT } from '../i18n';
 import { hhDisciplineLabel } from '../utils/hhDisciplineLabel';
 import { effectiveKeywords } from '../engine/keywords';
+import { CHAOS_MARKS_GOD_STUBS } from '../types/keywords';
 
 interface Props { item: RosterEntry; unit: Unit; onClose: () => void; }
 
 type ModalTab = 'powers' | 'prayers' | 'pacts';
 
-const MARK_NAMES = ['khorne', 'tzeentch', 'nurgle', 'slaanesh'] as const;
-
 function isMarkOnlyDisc(name: string): boolean {
   const lc = name.toLowerCase();
-  return MARK_NAMES.some(m => lc.includes(m) && lc.includes('only'));
+  return CHAOS_MARKS_GOD_STUBS.some(m => lc.includes(m) && lc.includes('only'));
 }
 
 function isCultOnlyDisc(name: string): boolean {
@@ -138,7 +137,7 @@ export function PsychicModal({ item, unit, onClose }: Props) {
       if (hasAllMarksVariant(item, unit)) return true;
       if (!effectiveMark || effectiveMark === 'Undivided') return false;
       const lc = name.toLowerCase();
-      return MARK_NAMES.some(m => lc.includes(m) && effectiveMark.toLowerCase() === m);
+      return CHAOS_MARKS_GOD_STUBS.some(m => lc.includes(m) && effectiveMark.toLowerCase() === m);
     }
     if (isLegacyDisc(name)) {
       if (isSMFaction) {

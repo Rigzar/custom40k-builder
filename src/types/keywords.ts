@@ -11,12 +11,14 @@
 
 /** The four Chaos god marks + Undivided. */
 export type ChaosMark = 'Khorne' | 'Nurgle' | 'Slaanesh' | 'Tzeentch' | 'Undivided';
-export const CHAOS_MARKS: ChaosMark[] = ['Khorne', 'Nurgle', 'Slaanesh', 'Tzeentch', 'Undivided'];
+export const CHAOS_MARKS_GOD: ChaosMark[] = ['Khorne', 'Nurgle', 'Slaanesh', 'Tzeentch'] as const;
+export const CHAOS_MARKS: ChaosMark[] = [...CHAOS_MARKS_GOD, 'Undivided'] as const;
+export const CHAOS_MARKS_GOD_STUBS: string[] = [...CHAOS_MARKS_GOD.map(x => x.toLowerCase())] as const;
 
 /** Sacred numbers for the Favored rule. */
 export const SACRED_NUMBERS: Record<Exclude<ChaosMark, 'Undivided'>, number> = {
   Khorne: 8, Nurgle: 7, Slaanesh: 6, Tzeentch: 9,
-};
+} as const;
 
 /** Armour keyword values (carried on Unit.armourKeyword and ArmoryItem.armourKeyword). */
 export type ArmourKeyword = 'Terminator' | 'Cataphractii' | 'Tartaros' | 'Gravis' | 'Phobos' | 'Master-crafted';
@@ -31,7 +33,7 @@ export const MARK_GLYPHS: Record<string, ChaosMark> = {
   'ᴷ': 'Khorne',
   'ᴺ': 'Nurgle',
   'ᶻ': 'Tzeentch',
-};
+} as const;
 
 /** All mark glyph characters as a set — for fast trailing-char lookup. */
 export const MARK_GLYPH_SET = new Set(Object.keys(MARK_GLYPHS));

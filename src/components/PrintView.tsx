@@ -2,7 +2,7 @@ import { isAlliedEntry } from '../types/army';
 import { useState, useRef, useLayoutEffect, Fragment } from 'react';
 import { createPortal } from 'react-dom';
 import type { ReactElement } from 'react';
-import type { RosterEntry, Mark } from '../types/army';
+import type { RosterEntry } from '../types/army';
 import type { Unit, Weapon, ArmoryItem, FactionData } from '../types/data';
 import { getActiveVariant, getPromotedModel } from '../engine/points';
 import { useLanguage, t as tFn } from '../i18n';
@@ -36,6 +36,7 @@ import { weaponBaseName, weaponMode, isModeRow, traitsFor } from '../utils/weapo
 import { paginate } from '../utils/printPagination';
 import { nm, rl, eqText } from '../utils/localName';
 import { hhDisciplineLabel } from '../utils/hhDisciplineLabel';
+import type { ChaosMark } from '../types/keywords';
 
 
 /**
@@ -115,7 +116,7 @@ const FACTION_COLOR: Record<string, string> = {
   'Leagues of Votann':           '#8a5a1f',
   'Escalation':                  '#4a4a4a',
 };
-function getThemeColor(faction: string, mark: Mark | null): string {
+function getThemeColor(faction: string, mark: ChaosMark | null): string {
   if (mark) return MARK_COLOR[mark] ?? DEFAULT_COLOR;
   return FACTION_COLOR[faction] ?? DEFAULT_COLOR;
 }
@@ -1694,7 +1695,7 @@ export function PrintView({ onClose }: { onClose: () => void }) {
   const alliedFactionName = alliedData?.faction ?? alliedFaction ?? 'Allied Detachment';
 
   const rule         = getArchetypeRule(archetype);
-  const forcedMark   = rule?.forcedMark ? rule.forcedMark as Mark : null;
+  const forcedMark   = rule?.forcedMark ? rule.forcedMark as ChaosMark : null;
   const dominantMark = forcedMark ?? (hqMark !== 'Undivided' ? hqMark : null);
   const primaryColor = getThemeColor(data.faction, dominantMark);
   const symbolUrl    = getCardSymbol(data.faction, archetype, legacy, legacy2);
