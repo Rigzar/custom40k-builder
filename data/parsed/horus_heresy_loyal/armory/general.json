@@ -344,7 +344,7 @@
       "d": "1",
       "abilities": "Force weapon",
       "p_unit": 6,
-      "p_char": null,
+      "p_char": 6,
       "armour_compat": [
         "Terminator"
       ]
@@ -359,7 +359,7 @@
       "d": "1",
       "abilities": "AT(1), Force weapon",
       "p_unit": 6,
-      "p_char": null,
+      "p_char": 6,
       "armour_compat": [
         "Terminator"
       ]
@@ -374,7 +374,7 @@
       "d": "1",
       "abilities": "Force weapon",
       "p_unit": 6,
-      "p_char": null,
+      "p_char": 6,
       "armour_compat": [
         "Terminator"
       ]
@@ -890,6 +890,13 @@
       "armour_compat": [
         "Terminator"
       ]
+    },
+    {
+      "name": "Vox disruptor array",
+      "term_compat": false,
+      "desc": "Equipment such as Icons or Teleport homing beacons do not function within 12\" of the model. Additionally, units arriving via Deep Strike that land within 12\" roll an additional 2D6 for scattering.",
+      "p_unit": 5,
+      "p_char": 5
     },
     {
       "name": "Counter-attack",

@@ -51,7 +51,7 @@ type Any = any;
   ok(/Monstrous creature/i.test(abil(card('Hunters of Beasts'))), 'Hunters of Beasts: the re-roll text is on the card');
 
   // Crusade weapon: Rigzar took it out of both books (2026-11-14, sheets), so it must not be in the data any more
-  for (const k of ['horus_heresy_loyal', 'horus_heresy_traitor']) {
+  for (const k of ['horus_heresy_loyal']) {
     const dd: Any = await (FACTION_LOADERS as Any)[k]();
     ok(!flat(dd.armory_general ?? dd.armory ?? {}).some((x: Any) => /^Crusade weapon/i.test(x.name)), `${k}: no Crusade weapon in the general Armory`);
   }

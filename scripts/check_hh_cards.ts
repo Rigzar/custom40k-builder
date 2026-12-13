@@ -5,7 +5,7 @@ import { resolveUnitProfile } from '../src/engine/resolver';
 import { factionSymbolFile } from '../src/utils/factionLabel';
 (async () => {
   const fails: string[] = [];
-  for (const k of ['horus_heresy_loyal', 'horus_heresy_traitor']) {
+  for (const k of ['horus_heresy_loyal']) {
     const d: any = await (FACTION_LOADERS as any)[k]();
     if (!existsSync('public' + factionSymbolFile(d.faction))) fails.push(`${k}: emblem file ${factionSymbolFile(d.faction)} does not exist`);
     for (const [name, u] of Object.entries<any>(d.units)) {

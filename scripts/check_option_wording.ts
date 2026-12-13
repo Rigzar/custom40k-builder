@@ -87,7 +87,7 @@ const n = (s: string) => (/^\d+$/.test(s) ? Number(s) : W[s.toLowerCase()]);
   //    promises is checked here: a list under "Every/All/Any/Each X may" is `every`, "Every model may gain ... for +P" is `every`, and
   //    "up to N X for +P points each" is a counted tick-box. Qualified ("Any model WITH ...") and two-price headers are left alone.
   let hh = 0;
-  for (const fk of ['horus_heresy_loyal', 'horus_heresy_traitor']) {
+  for (const fk of ['horus_heresy_loyal']) {
     const d: Any = await (FACTION_LOADERS as Any)[fk]();
     for (const [un, u] of Object.entries<Any>(d.units ?? {})) {
       (u.option_groups ?? []).forEach((g: Any, gi: number) => {

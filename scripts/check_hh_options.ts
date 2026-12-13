@@ -12,7 +12,7 @@ const key = (s: string) => base(s).replace(/[^a-z0-9]+/g, ' ').trim();
 (async () => {
   const problems: string[] = [];
   let choicesChecked = 0; let unitsChecked = 0;
-  for (const k of ['horus_heresy_loyal', 'horus_heresy_traitor']) {
+  for (const k of ['horus_heresy_loyal']) {
     const d: any = await (FACTION_LOADERS as any)[k]();
     for (const [name, u] of Object.entries<any>(d.units)) {
       unitsChecked++;

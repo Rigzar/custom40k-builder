@@ -2,7 +2,7 @@ import { FACTION_LOADERS } from '../src/data/loaders';
 import { archetypeRequiredLegacy, legionTraitAllowed } from '../src/lib/legacyGatedChoices';
 (async () => {
   let bad = 0;
-  for (const k of ['horus_heresy_loyal', 'horus_heresy_traitor']) {
+  for (const k of ['horus_heresy_loyal']) {
     const d: any = await (FACTION_LOADERS as any)[k]();
     const names = new Set(d.legacies.map((l: any) => l.name));
     for (const a of d.archetypes) { const n = archetypeRequiredLegacy(a, d.faction); if (n && !names.has(n)) { console.log('UNKNOWN LEGACY', a.name, n); bad++; } }

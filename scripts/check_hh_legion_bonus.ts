@@ -14,7 +14,7 @@ import { resolveUnitProfile } from '../src/engine/resolver';
 type Any = any;
 (async () => {
   const bad: string[] = [];
-  for (const [k, book] of [['horus_heresy_loyal', 'loyal'], ['horus_heresy_traitor', 'traitor']] as const) {
+  for (const [k, book] of [['horus_heresy_loyal', 'loyal']] as const) {
     const d: Any = await (FACTION_LOADERS as Any)[k]();
     const idx: any[][] = JSON.parse(fs.readFileSync(`scratch_cx/hh_codex/_books/${book}/Index.json`, 'utf8'));
     const cost: Record<string, number[]> = {};

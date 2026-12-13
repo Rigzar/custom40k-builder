@@ -12,7 +12,7 @@ const eq = (l: string, a: unknown, b: unknown) => { if (JSON.stringify(a) !== JS
 
 (async () => {
   const L: Any = FACTION_LOADERS;
-  for (const key of ['horus_heresy_loyal', 'horus_heresy_traitor']) {
+  for (const key of ['horus_heresy_loyal']) {
     const data: Any = await L[key]();
     const mk = (n: string, i: number): Any => ({ id: n + i, unitName: n, slot: data.units[n].slot, size: data.units[n].default_size ?? 1, optionQty: {}, armory: [], traits: [], powers: [], prayers: [], pacts: [] });
     const tss = 'Legion Tactical Support Squad', tac = 'Legion Tactical Squad';

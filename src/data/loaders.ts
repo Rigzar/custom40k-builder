@@ -388,7 +388,7 @@ async function loadFaction(key: string): Promise<FactionData> {
     // Alpha faction (admins and Servitors only, see factionCatalog.alpha): the loyal book of the Horus Heresy project, built from the Google book
     // by scratch_cx/hh_codex/build_*.cjs. Self-contained: its own units, general Armory, one Armory per Legion (opened by the Legacy) and its Archetypes / Legacies / Legion traits.
     case 'horus_heresy_loyal': {
-      const [u, g, arch, discs, prayers, l0, l1, l2, l3, l4, l5, l6, l7, l8] = await Promise.all([
+      const [u, g, arch, discs, prayers, l0, l1, l2, l3, l4, l5, l6, l7, l8, l9, l10, l11, l12, l13, l14, l15, l16, l17] = await Promise.all([
         import('../../data/parsed/horus_heresy_loyal/units/index').then(m => ({ default: { faction: m.faction, slot_to_units: m.slot_to_units, units: m.units } })),
         import('../../data/parsed/horus_heresy_loyal/armory/general.json'),
         import('../../data/parsed/horus_heresy_loyal/archetypes.json'),
@@ -403,32 +403,17 @@ async function loadFaction(key: string): Promise<FactionData> {
         import('../../data/parsed/horus_heresy_loyal/armory/legion_ultramarines.json'),
         import('../../data/parsed/horus_heresy_loyal/armory/legion_salamanders.json'),
         import('../../data/parsed/horus_heresy_loyal/armory/legion_raven_guard.json'),
+        import('../../data/parsed/horus_heresy_loyal/armory/legion_emperors_children.json'),
+        import('../../data/parsed/horus_heresy_loyal/armory/legion_iron_warriors.json'),
+        import('../../data/parsed/horus_heresy_loyal/armory/legion_night_lords.json'),
+        import('../../data/parsed/horus_heresy_loyal/armory/legion_world_eaters.json'),
+        import('../../data/parsed/horus_heresy_loyal/armory/legion_death_guard.json'),
+        import('../../data/parsed/horus_heresy_loyal/armory/legion_thousand_sons.json'),
+        import('../../data/parsed/horus_heresy_loyal/armory/legion_sons_of_horus.json'),
+        import('../../data/parsed/horus_heresy_loyal/armory/legion_word_bearers.json'),
+        import('../../data/parsed/horus_heresy_loyal/armory/legion_alpha_legion.json'),
       ]);
-      const hh = await asm(u, g, arch, noRules, {}, { "Dark Angels": l0, "White Scars": l1, "Space Wolves": l2, "Imperial Fists": l3, "Blood Angels": l4, "Iron Hands": l5, "Ultramarines": l6, "Salamanders": l7, "Raven Guard": l8 }, { disciplines: discs, prayers });
-      registerHhMarks(hh.faction, hh.legacies, (hh as any).legion_marks);
-      return hh;
-    }
-
-    // Alpha faction (admins and Servitors only, see factionCatalog.alpha): the traitor book of the Horus Heresy project, built from the Google book
-    // by scratch_cx/hh_codex/build_*.cjs. Self-contained: its own units, general Armory, one Armory per Legion (opened by the Legacy) and its Archetypes / Legacies / Legion traits.
-    case 'horus_heresy_traitor': {
-      const [u, g, arch, discs, prayers, l0, l1, l2, l3, l4, l5, l6, l7, l8] = await Promise.all([
-        import('../../data/parsed/horus_heresy_traitor/units/index').then(m => ({ default: { faction: m.faction, slot_to_units: m.slot_to_units, units: m.units } })),
-        import('../../data/parsed/horus_heresy_traitor/armory/general.json'),
-        import('../../data/parsed/horus_heresy_traitor/archetypes.json'),
-        import('../../data/parsed/horus_heresy_traitor/disciplines.json'),
-        import('../../data/parsed/horus_heresy_traitor/psychic/prayers.json'),
-        import('../../data/parsed/horus_heresy_traitor/armory/legion_alpha_legion.json'),
-        import('../../data/parsed/horus_heresy_traitor/armory/legion_iron_warriors.json'),
-        import('../../data/parsed/horus_heresy_traitor/armory/legion_night_lords.json'),
-        import('../../data/parsed/horus_heresy_traitor/armory/legion_word_bearers.json'),
-        import('../../data/parsed/horus_heresy_traitor/armory/legion_sons_of_horus.json'),
-        import('../../data/parsed/horus_heresy_traitor/armory/legion_world_eaters.json'),
-        import('../../data/parsed/horus_heresy_traitor/armory/legion_death_guard.json'),
-        import('../../data/parsed/horus_heresy_traitor/armory/legion_emperors_children.json'),
-        import('../../data/parsed/horus_heresy_traitor/armory/legion_thousand_sons.json'),
-      ]);
-      const hh = await asm(u, g, arch, noRules, {}, { "Alpha Legion": l0, "Iron Warriors": l1, "Night Lords": l2, "Word Bearers": l3, "Sons of Horus": l4, "World Eaters": l5, "Death Guard": l6, "Emperor's Children": l7, "Thousand Sons": l8 }, { disciplines: discs, prayers });
+      const hh = await asm(u, g, arch, noRules, {}, { "Dark Angels": l0, "White Scars": l1, "Space Wolves": l2, "Imperial Fists": l3, "Blood Angels": l4, "Iron Hands": l5, "Ultramarines": l6, "Salamanders": l7, "Raven Guard": l8, "Emperor's Children": l9, "Iron Warriors": l10, "Night Lords": l11, "World Eaters": l12, "Death Guard": l13, "Thousand Sons": l14, "Sons of Horus": l15, "Word Bearers": l16, "Alpha Legion": l17 }, { disciplines: discs, prayers });
       registerHhMarks(hh.faction, hh.legacies, (hh as any).legion_marks);
       return hh;
     }
@@ -640,7 +625,7 @@ export const FACTION_LOADERS: Record<string, () => Promise<FactionData>> = Objec
   ['chaos_space_marines', 'chaos_daemons', 'space_marines', 'imperial_guard', 'adeptus_mechanicus',
    'adeptus_custodes', 'adeptus_sororitas', 'grey_knights', 'inquisition', 'imperial_navy', 'assassins', 'tau_empire',
    'necrons', 'orks', 'eldar', 'dark_eldar', 'genestealer_cults', 'harlequins', 'leagues_of_votann',
-   'tyranids', 'horus_heresy', 'legio_titanicus', 'legion_of_the_damned', 'horus_heresy_loyal', 'horus_heresy_traitor', 'horus_heresy_mechanicum', 'knight_households'].map(k => [k, async () => {
+   'tyranids', 'horus_heresy', 'legio_titanicus', 'legion_of_the_damned', 'horus_heresy_loyal', 'horus_heresy_mechanicum', 'knight_households'].map(k => [k, async () => {
      const data = await loadFaction(k);
      aliasRenamedUnits(data, k);
      normaliseMonsterFlag(data);
@@ -654,7 +639,7 @@ export const FACTION_LOADERS: Record<string, () => Promise<FactionData>> = Objec
      applyIntrinsicAllies(data, k);
      if (k === 'knight_households') applyKnightHouseholdRules(data);
      // The supplements are not regenerated from a sheet by the unit update, so their corrections still apply.
-     applyDataOverrides(data, (await getDataOverrides())[k], !['horus_heresy', 'legio_titanicus', 'legion_of_the_damned', 'escalation', 'horus_heresy_loyal', 'horus_heresy_traitor', 'horus_heresy_mechanicum', 'knight_households'].includes(k));
+     applyDataOverrides(data, (await getDataOverrides())[k], !['horus_heresy', 'legio_titanicus', 'legion_of_the_damned', 'escalation', 'horus_heresy_loyal', 'horus_heresy_mechanicum', 'knight_households'].includes(k));
      return data;
    }])
 );

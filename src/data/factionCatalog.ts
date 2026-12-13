@@ -100,8 +100,7 @@ export const CATEGORIES: FactionCategory[] = [
     icon: '/category-icons/imperium.svg',
     pillFg: '#c8b56a', pillFgLight: '#6b5a17', dividerColor: '#3a3520',
     factions: [
-      { key: 'horus_heresy_loyal',   name: 'Horus Heresy: Loyal Legions',   available: true, status: 'unreviewed', version: '2.0 draft', alpha: true },
-      { key: 'horus_heresy_traitor', name: 'Horus Heresy: Traitor Legions', available: true, status: 'unreviewed', version: '2.0 draft', alpha: true },
+      { key: 'horus_heresy_loyal',   name: 'Horus Heresy: Legiones Astartes', available: true, status: 'unreviewed', version: '2.0 draft', alpha: true },
       { key: 'horus_heresy_mechanicum', name: 'Horus Heresy: Mechanicum (draft)', available: true, status: 'unreviewed', version: 'draft', alpha: true },
     ],
   },
