@@ -153,8 +153,9 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
   const visibleTraitSlots = traitGate && !(traitPool[0] && traitGate.includes(traitPool[0])) ? Math.min(1, traitSlotCount) : traitSlotCount;
   const traitSlots = Array.from({ length: visibleTraitSlots }, (_, i) => i);
 
+  const ARCHETYPE_MARK: Record<string, ChaosMark> = {...MARK_GLYPHS, 'ᵀ': 'Tzeentch'}
   function getArchetypeMark(name: string): string | null {
-    return MARK_GLYPHS[name.slice(-1)] ?? null;
+    return ARCHETYPE_MARK[name.slice(-1)] ?? null;
   }
 
   // An archetype that names its Legacy ("Can only be selected with the Legacy of X") sets it and locks the choice: the Legacy is only free again when the

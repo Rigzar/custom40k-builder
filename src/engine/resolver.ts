@@ -26,7 +26,7 @@ import { markStatMods } from '../lib/markMods';
 import { hiddenUpgradeLines } from '../lib/upgradeGroups';
 import { expandAllRemaining } from './allRemaining';
 import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
-import { CHAOS_MARKS_GOD, type ChaosMark } from '../types/keywords';
+import { CHAOS_MARKS_GOD_STUBS, type ChaosMark } from '../types/keywords';
 
 // ── Output type ───────────────────────────────────────────────────────────────
 
@@ -338,7 +338,7 @@ export function isOptionAvailable(
   let has: boolean;
   if (cond.scope === 'unit') {
     // A Black Crusade champion (and an Ascended Daemon Prince) has the Mark of EVERY god, so "(Nurgle only)" is open to him (Birdy, Discord 2026-11-21).
-    has = (allMarks && CHAOS_MARKS_GOD.map(x => x.toLowerCase()).includes(cond.keyword.toLowerCase())) || unitHasKeyword(cond.keyword, mark, keywords);
+    has = (allMarks && CHAOS_MARKS_GOD_STUBS.includes(cond.keyword.toLowerCase())) || unitHasKeyword(cond.keyword, mark, keywords);
   } else if (cond.scope === 'archetype') {
     has = (archetype ?? '').toLowerCase() === cond.keyword.toLowerCase();
   } else {
