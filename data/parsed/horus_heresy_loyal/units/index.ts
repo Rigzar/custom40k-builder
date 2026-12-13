@@ -27,6 +27,7 @@ import elites_legion_terminator_cataphractii_squad from './elites/legion_termina
 import elites_legion_veteran_squad from './elites/legion_veteran_squad.json';
 import elites_overseer from './elites/overseer.json';
 import elites_palatine_blade_squad from './elites/palatine_blade_squad.json';
+import elites_praevian from './elites/praevian.json';
 import elites_pyroclast_squad from './elites/pyroclast_squad.json';
 import elites_rapier_battery from './elites/rapier_battery.json';
 import elites_red_butcher_terminators from './elites/red_butcher_terminators.json';
@@ -110,6 +111,7 @@ export const slot_to_units: Record<string, string[]> = {
     "Legion Veteran Squad",
     "Overseer",
     "Palatine Blade Squad",
+    "Praevian",
     "Pyroclast Squad",
     "Rapier Battery",
     "Red Butcher Terminators",
@@ -211,6 +213,7 @@ export const units: Record<string, Unit> = {
   "Legion Veteran Squad": elites_legion_veteran_squad as unknown as Unit,
   "Overseer": elites_overseer as unknown as Unit,
   "Palatine Blade Squad": elites_palatine_blade_squad as unknown as Unit,
+  "Praevian": elites_praevian as unknown as Unit,
   "Pyroclast Squad": elites_pyroclast_squad as unknown as Unit,
   "Rapier Battery": elites_rapier_battery as unknown as Unit,
   "Red Butcher Terminators": elites_red_butcher_terminators as unknown as Unit,

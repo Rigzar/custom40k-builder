@@ -1,0 +1,107 @@
+{
+    "name": "Praevian",
+    "models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "2+",
+                "BS": "2+",
+                "S": "4",
+                "T": "4",
+                "W": "4",
+                "I": "5",
+                "A": "2",
+                "LD": "8",
+                "SV": "3+"
+            },
+            "name": "Praevian",
+            "min": 1,
+            "max": 1,
+            "points": 77
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "A Praevian is a single character and is equipped with: Frag grenades; Krak grenades; Cortex Controller",
+    "weapons": [
+        {
+            "name": "Frag grenades",
+            "range": "6\"",
+            "type": "Grenade 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Blast(4)"
+        },
+        {
+            "name": "Krak grenades",
+            "range": "6\"",
+            "type": "Grenade 1",
+            "s": "6",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "-"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "The following units must be selected for each Praevian. All selections including the Praevian occupy a single Elites slot",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "1 unit of Castellax Battle-Automata",
+                    "points": 0
+                },
+                {
+                    "name": "1 unit of Vorax Battle-Automata",
+                    "points": 0
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "May take a Cyber-Familiar for +10 points.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 10,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
+    "abilities": [
+        "They Shall Know No Fear",
+        "Legiones Cybernetica: The Castellax or Vorax Battle-Automata benefit from this army's Army Traits.",
+        "Cyber-Familiar: The model may re-roll one ward save per battle round."
+    ],
+    "unit_type": "Character model, Infantry",
+    "keywords": [],
+    "is_vehicle": false,
+    "is_character": true,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": true,
+    "champion_has_armory": false,
+    "has_veteran_abilities": true,
+    "veteran_required": false,
+    "veteran_max": 1,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Elites",
+    "default_size": 1,
+    "min_cost": 77,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "weapons",
+                "gear"
+            ],
+            "conditions": ""
+        }
+    ]
+}

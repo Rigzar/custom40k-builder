@@ -60,6 +60,15 @@
             "abilities": "Auto Hit, Sunder(1)"
         },
         {
+            "name": "Twin lascannon",
+            "range": "48\"",
+            "type": "Heavy 2",
+            "s": "9",
+            "ap": "-4",
+            "d": "3",
+            "abilities": "AT(2)"
+        },
+        {
             "name": "Quad lascannon",
             "range": "48\"",
             "type": "Heavy 4",
@@ -67,15 +76,6 @@
             "ap": "-4",
             "d": "3",
             "abilities": "AT(2)"
-        },
-        {
-            "name": "Twin lascannon",
-            "range": "48\"",
-            "type": "Heavy 2",
-            "s": "9",
-            "ap": "-4",
-            "d": "3",
-            "abilities": "AT(3)"
         }
     ],
     "option_groups": [

@@ -20,8 +20,27 @@
             "points": 158
         }
     ],
-    "variant_models": [],
-    "equipped_with": "A Legion Rhino is a single model and is equipped with: Storm bolter.",
+    "variant_models": [
+        {
+            "stats": {
+                "M": "12\"",
+                "WS": "-",
+                "BS": "3+",
+                "S": "5",
+                "FRONT": "11",
+                "SIDE": "11",
+                "REAR": "10",
+                "I": "4",
+                "A": "1",
+                "HP": "2"
+            },
+            "name": "Damocles Command Rhino",
+            "min": 0,
+            "max": 1,
+            "points": 188
+        }
+    ],
+    "equipped_with": "A Legion Rhino is equipped with: Storm bolter. A Damocles Command Rhino is equipped with: Storm bolter; Geo-locator beacon; Command vox relay;",
     "weapons": [
         {
             "name": "Storm bolter",
@@ -43,11 +62,24 @@
             "inline_pts": 11,
             "variant_link": null,
             "is_unique_per_army": false
+        },
+        {
+            "header": "A Legion Rhino may be upgraded to a Damocles Command Rhino for +30 points.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 30,
+            "variant_link": "Damocles Command Rhino",
+            "is_unique_per_army": false
         }
     ],
     "abilities": [
-        "Fire hatches(2), Ward(4+)",
-        "Transport: This model has a transport capacity of 12 infantry models, excluding \"Massive(x)\" models."
+        "Fire hatches(2)",
+        "Transport: This model has a transport capacity of 12 infantry models, excluding \"Massive(x)\" models.",
+        "Command vehicle: This model counts as a HQ selection and fills up a slot respectively. It's transport capacity is reduced to 6. It loses the Fire Hatches(2) ability.",
+        "Command vox relay: At the start of each battle round, this model counts as having either a vox disruptor array, or teleport homing beacon. Additionally, this model counts as having a Nuncio-vox for as long as there is an embarked model equipped with a Nuncio-vox.",
+        "Geo-locator beacon: During the reinforcements phase, reserve rolls for friendly units may be re-rolled."
     ],
     "unit_type": "Vehicle",
     "keywords": [],
@@ -55,7 +87,7 @@
     "is_character": false,
     "is_monster": false,
     "is_psyker": false,
-    "has_armory_access": false,
+    "has_armory_access": true,
     "champion_has_armory": false,
     "has_veteran_abilities": false,
     "veteran_required": false,
@@ -64,5 +96,14 @@
     "advisor": false,
     "slot": "Dedicated Transport",
     "default_size": 1,
-    "min_cost": 158
+    "min_cost": 158,
+    "armory": [
+        {
+            "name": "-",
+            "categories": [
+                "vehicle equipment"
+            ],
+            "conditions": ""
+        }
+    ]
 }

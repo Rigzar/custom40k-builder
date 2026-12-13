@@ -174,14 +174,5 @@
     "advisor": false,
     "slot": "Fast Attack",
     "default_size": 1,
-    "min_cost": 92,
-    "armory": [
-        {
-            "name": "-",
-            "categories": [
-                "vehicle equipment"
-            ],
-            "conditions": ""
-        }
-    ]
+    "min_cost": 92
 }

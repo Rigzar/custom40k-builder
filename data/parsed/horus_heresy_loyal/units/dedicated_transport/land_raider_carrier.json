@@ -40,7 +40,7 @@
             "points": 648
         }
     ],
-    "equipped_with": "A Land Raider Carrier is a single model and is equipped with: 2 Twin lascannons; Twin heavy bolter.",
+    "equipped_with": "A Land Raider Carrier is a single model and is equipped with: 2 Twin lascannons; Twin heavy bolter. A Land Raider Explorator is a single model and is equipped with: 2 Twin lascannons; Twin heavy bolter; Explorator Augury Web",
     "weapons": [
         {
             "name": "Multi-melta",
