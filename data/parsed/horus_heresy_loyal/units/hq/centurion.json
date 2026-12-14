@@ -38,9 +38,27 @@
             "min": 0,
             "max": 1,
             "points": 92
+        },
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "2+",
+                "BS": "2+",
+                "S": "4",
+                "T": "4",
+                "W": "4",
+                "I": "5",
+                "A": "2",
+                "LD": "8",
+                "SV": "4+"
+            },
+            "name": "Pathfinder",
+            "min": 0,
+            "max": 1,
+            "points": 85
         }
     ],
-    "equipped_with": "A Centurion is equipped with: Frag grenades; Krak grenades.",
+    "equipped_with": "A Centurion is equipped with: Frag grenades; Krak grenades. A Master of Signals is equipped with: Cognis-signum; Vox disruptor array; Auspex scanner; Nuncio-vox; Frag grenades; Krak grenades. A Delegatus is equipped with: Frag grenades; Krak grenades. A Vigilator is equipped with: Master-crafted Nemesis-Bolter; Frag grenades; Krak grenades; Melta bombs. A Pathfinder is equipped with: Frag grenades; Krak grenades. A Legion Herald is equipped with: Legion Standard; Frag grenades; Krak grenades. A Siege Breaker is equipped with: Nuncio vox; 3 Phosphex bomb; Frag grenades; Krak grenades. A Moritat is equipped with: 2 Bolt pistol; Frag grenades; Krak grenades; Rad grenades An Armistos is equipped with: Master-crafted heavy bolter; Frag grenades; Krak grenades.",
     "weapons": [
         {
             "name": "Frag grenades",
@@ -59,24 +77,420 @@
             "ap": "-2",
             "d": "1",
             "abilities": "-"
+        },
+        {
+            "name": "Master-crafted heavy bolter",
+            "range": "36\"",
+            "type": "Rapid Fire 2",
+            "s": "5",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Master-crafted"
+        },
+        {
+            "name": "Master-crafted volkite culverin",
+            "range": "30\"",
+            "type": "Heavy 3",
+            "s": "6",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Deadly(5+), Master-crafted"
+        },
+        {
+            "name": "Master-crafted lascannon",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "9",
+            "ap": "-4",
+            "d": "3",
+            "abilities": "AT(2), Master-crafted"
+        },
+        {
+            "name": "Master-crafted plasma cannon - Standard",
+            "range": "36\"",
+            "type": "Heavy 1",
+            "s": "7",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "AT(1), Blast(4), Master-crafted"
+        },
+        {
+            "name": "Master-crafted plasma cannon - Overheating",
+            "range": "36\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "AT(2), Blast(4), Overheating, Master-crafted"
+        },
+        {
+            "name": "Master-crafted multi-melta",
+            "range": "24\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "2",
+            "abilities": "AT(2), Melta, Master-crafted"
+        },
+        {
+            "name": "Master-crafted autocannon",
+            "range": "48\"",
+            "type": "Heavy 2",
+            "s": "7",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "AT(1), Master-crafted"
+        },
+        {
+            "name": "Master-crafted Heavy flamer",
+            "range": "9\"",
+            "type": "Assault 4",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1), Master-crafted"
+        },
+        {
+            "name": "Master-crafted missile launcher - Frag missile",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Blast(4), Master-crafted"
+        },
+        {
+            "name": "Master-crafted missile launcher - Krak missile",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(2), Anti-air, Master-crafted"
+        },
+        {
+            "name": "Melta bombs",
+            "range": "3\"",
+            "type": "Grenade 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "2",
+            "abilities": "AT(3), Armorbane(3)"
+        },
+        {
+            "name": "Phosphex bomb",
+            "range": "6\"",
+            "type": "Grenade 1",
+            "s": "5",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "Blast(4), Poison(2+), Rad, Suppression(3), Ammo(1)"
+        },
+        {
+            "name": "Master-crafted Nemesis-Bolter",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "5",
+            "ap": "-2",
+            "d": "2",
+            "abilities": "Piercing(5+), Precision(5+), Sniper, Suppression(6), Master-crafted"
+        },
+        {
+            "name": "Rad grenades",
+            "range": "6\"",
+            "type": "Grenade 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Rad"
+        },
+        {
+            "name": "Disintegrator pistol",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "5",
+            "ap": "-4",
+            "d": "3",
+            "abilities": "Overheating"
+        },
+        {
+            "name": "Bolt pistol",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Hand flamer",
+            "range": "6\"",
+            "type": "Pistol 4",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1)"
+        },
+        {
+            "name": "Legion volkite serpenta",
+            "range": "10\"",
+            "type": "Pistol 2",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Deadly(5+)"
+        },
+        {
+            "name": "Plasma pistol - Standard",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "7",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "AT(1)"
+        },
+        {
+            "name": "Plasma pistol - Overcharged",
+            "range": "12\"",
+            "type": "Pistol 1",
+            "s": "8",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "AT(2), Overheating"
         }
     ],
     "option_groups": [
         {
-            "header": "One Centurion per army may be upgraded to a Praetor for +15 points.",
+            "header": "May be upgraded to one of the following",
             "constraint": {
-                "type": "unique_upgrade"
+                "type": "one"
             },
-            "choices": [],
-            "inline_pts": 15,
-            "variant_link": "Praetor",
-            "is_unique_per_army": true
+            "choices": [
+                {
+                    "name": "Praetor",
+                    "points": 15,
+                    "effect": {
+                        "grants_abilities": [
+                            "Praetor: A Praetor may use Combat Tactics a second time."
+                        ]
+                    },
+                    "variant_link": "Praetor",
+                    "unique_per_army": true
+                },
+                {
+                    "name": "Master of Signals",
+                    "points": 38,
+                    "effect": {
+                        "grants_abilities": [
+                            "Strategic Comms: Once per battle round, when a friendly unit is called to take a Leadership test, it may use this model's Leadership characteristic to do so. This may be used even if this model is embarked, if the transport it is embarked upon is on the battlefield.",
+                            "Wargear: Cognis-signum; Vox disruptor array; Auspex scanner; Nuncio-vox."
+                        ]
+                    }
+                },
+                {
+                    "name": "Delegatus",
+                    "points": 5,
+                    "effect": {
+                        "grants_abilities": [
+                            "Rally the Legion: Once per battle, during the Rally phase every friendly unit in this model's detachment with at least one Battle-shock token may re-roll it's leadership test.",
+                            "Authority of High Command: An army which contains a Delegatus may select an Archetype not valid for Skirmish."
+                        ]
+                    },
+                    "unique_per_army": true
+                },
+                {
+                    "name": "Vigilator",
+                    "points": 42,
+                    "effect": {
+                        "grants_abilities": [
+                            "Master Sniper: When performing a \"Stand & Shoot\" order, this model's Master-crafted Nemesis-Bolter has Piercing(4+) and Suppression(12)."
+                        ],
+                        "grants_weapons": [
+                            "Master-crafted Nemesis-Bolter",
+                            "Melta bombs"
+                        ]
+                    }
+                },
+                {
+                    "name": "Pathfinder",
+                    "points": 8,
+                    "effect": {
+                        "grants_abilities": [
+                            "Pathfinder: This model gains Infiltrate, Move through Cover and Use Cover."
+                        ]
+                    },
+                    "variant_link": "Pathfinder"
+                },
+                {
+                    "name": "Legion Herald",
+                    "points": 9,
+                    "effect": {
+                        "grants_abilities": [
+                            "Herald: This model gains Fearless and Terrifying(1).",
+                            "Legion standard: Friendly units within 12\" gain +1 Leadership.",
+                            "Wargear: Legion Standard."
+                        ]
+                    }
+                },
+                {
+                    "name": "Siege Breaker",
+                    "points": 70,
+                    "effect": {
+                        "grants_abilities": [
+                            "Art of Destruction: Once per battle-round, a friendly unit within 6\" of a Siege Breaker gains the Tank Hunter ability.",
+                            "Wargear: Nuncio vox; 3 Phosphex bomb."
+                        ],
+                        "grants_weapons": [
+                            "Phosphex bomb"
+                        ]
+                    }
+                },
+                {
+                    "name": "Moritat",
+                    "points": 0,
+                    "effect": {
+                        "grants_abilities": [
+                            "Chain Fire: When given a Stand & Shoot order, the model may fire 2 Pistol weapons 3 times each. Roll the To-Hit rolls for each weapon individually one-at-a-time. If an unmodified 1 is rolled, the respective weapon stops shooting as part of this ability for this activation (Re-rolls may still allow the hit to resolve if its re-roll result is not another 1, but the weapon still counts as rolling a 1 for the purpose of htis ability and cannot fire subsequent hits as part of this ability during this activation)",
+                            "Wargear: 2 Bolt pistol."
+                        ],
+                        "grants_weapons": [
+                            "Bolt pistol",
+                            "Rad grenades"
+                        ]
+                    }
+                },
+                {
+                    "name": "Armistos",
+                    "points": 25,
+                    "effect": {
+                        "grants_abilities": [
+                            "Armistos: This model gains the Unyielding ability."
+                        ],
+                        "grants_weapons": [
+                            "Master-crafted heavy bolter"
+                        ]
+                    }
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "An Armistos may swap their Master-crafted heavy bolter for",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Master-crafted volkite culverin",
+                    "points": 20
+                },
+                {
+                    "name": "Master-crafted lascannon",
+                    "points": 64
+                },
+                {
+                    "name": "Master-crafted plasma cannon",
+                    "points": 100
+                },
+                {
+                    "name": "Master-crafted multi-melta",
+                    "points": 23
+                },
+                {
+                    "name": "Master-crafted autocannon",
+                    "points": 11
+                },
+                {
+                    "name": "Master-crafted Heavy flamer",
+                    "points": -14
+                },
+                {
+                    "name": "Master-crafted missile launcher",
+                    "points": 28
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Master-crafted heavy bolter"
+            ],
+            "requires_choice": [
+                "Armistos"
+            ]
+        },
+        {
+            "header": "A Moritat may replace 2 Bolt pistols for",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "2 Hand flamer",
+                    "points": 2,
+                    "effect": {
+                        "grants_weapons": [
+                            "Hand flamer"
+                        ],
+                        "removes_weapons": [
+                            "Bolt pistol"
+                        ]
+                    }
+                },
+                {
+                    "name": "2 Legion volkite serpenta",
+                    "points": 11,
+                    "effect": {
+                        "grants_weapons": [
+                            "Legion volkite serpenta"
+                        ],
+                        "removes_weapons": [
+                            "Bolt pistol"
+                        ]
+                    }
+                },
+                {
+                    "name": "2 Plasma pistol",
+                    "points": 40,
+                    "effect": {
+                        "grants_weapons": [
+                            "Plasma pistol"
+                        ],
+                        "removes_weapons": [
+                            "Bolt pistol"
+                        ]
+                    }
+                },
+                {
+                    "name": "2 Disintegrator pistol",
+                    "points": 46,
+                    "effect": {
+                        "grants_weapons": [
+                            "Disintegrator pistol"
+                        ],
+                        "removes_weapons": [
+                            "Bolt pistol"
+                        ]
+                    }
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Bolt pistol"
+            ],
+            "requires_choice": [
+                "Moritat"
+            ]
         }
     ],
     "abilities": [
         "They Shall Know No Fear",
         "Combat Tactics: The Centurion may assign a free Veteran ability to himself and a friendly unit at the start of the deployment. Both units must be able to gain the Veteran ability and it must be the same ability. It does not count against the limit on how many Veteran abilities a unit may have.",
-        "Praetor: A Praetor may use Combat Tactics a second time."
+        "Restriction: Only one Praetor or Delegatus per army."
     ],
     "unit_type": "Character model, Infantry",
     "keywords": [],
