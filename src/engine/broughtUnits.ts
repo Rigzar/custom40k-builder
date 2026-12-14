@@ -45,9 +45,15 @@ export function bringers(army: RosterEntry[], units: Record<string, Unit>): { en
   return out;
 }
 
-/** The first bringing unit that can still take one more unit of `faction`, or undefined when every copy is full / none exists. */
-export function bringerWithRoom(army: RosterEntry[], units: Record<string, Unit>, faction: string): RosterEntry | undefined {
-  return bringers(army, units).find(b => b.rule.faction === faction && broughtCount(army, b.entry.id) < b.rule.max)?.entry;
+/** The first copy of the bringing unit `bringerName` that can still take one more unit, or undefined when every copy is full / none exists. */
+export function bringerWithRoom(army: RosterEntry[], units: Record<string, Unit>, bringerName: string): RosterEntry | undefined {
+  return bringers(army, units).find(b => b.entry.unitName === bringerName && broughtCount(army, b.entry.id) < b.rule.max)?.entry;
+}
+
+/** The unit names of `fd` (the codex a unit brings units from) that this rule lets it bring, in the codex's own slot order. */
+export function broughtEligibleNames(fd: Pick<FactionData, 'slot_to_units'>, rule: BringsUnits): string[] {
+  const fromSlot = rule.from_slot ? (fd.slot_to_units[rule.from_slot] ?? []) : Object.values(fd.slot_to_units).flat();
+  return rule.only ? fromSlot.filter(n => rule.only!.includes(n)) : fromSlot;
 }
 
 export interface BroughtProblem {

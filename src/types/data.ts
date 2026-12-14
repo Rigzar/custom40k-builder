@@ -384,8 +384,10 @@ export interface OptionGroup {
 export interface BringsUnits {
   /** Codex key the units come from (`imperial_guard`). */
   faction: string;
-  /** The slot those units sit in inside their own codex (`Troops`). */
-  from_slot: string;
+  /** The slot those units sit in inside their own codex (`Troops`). Optional when `only` names them. */
+  from_slot?: string;
+  /** Exactly these units (the Horus Heresy Praevian: Castellax or Vorax Battle-Automata, which sit in different slots). With `from_slot`, only those of the slot. */
+  only?: string[];
   /** How many a single copy of the bringing unit takes. */
   min: number;
   max: number;

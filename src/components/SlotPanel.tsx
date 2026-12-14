@@ -5,7 +5,7 @@ import { SLOT_ORDER, ALLIED_AOP, engagementFor } from '../engine/engagements';
 import { SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX, skirmishBarredAtStart } from '../engine/skirmishRules';
 import { alliedSlotFactor } from '../engine/navyRules';
 import { retinueFactionKeys, retinueEligible, RETINUE_MAX_MODELS } from '../engine/legendaryRetinue';
-import { bringers, bringerWithRoom } from '../engine/broughtUnits';
+import { bringers, bringerWithRoom, broughtEligibleNames } from '../engine/broughtUnits';
 import { ironLordGuardKeys, ironLordGuardEligible } from '../engine/ironLordGuard';
 import { getArchetypeRule, getEffectiveSlot, isUnitAllowed, getEffectiveHqLimits, archetypeSlotBonus, unlockingLegacies } from '../engine/archetypes';
 import { lowMoveEmbarkBlockReason } from '../engine/transportGate';
@@ -544,19 +544,18 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
   // under the slot of the unit that brings them, greyed out until one with room is in the army, and added linked to it so they share its slot.
   {
     const seen = new Set<string>();
-    for (const { rule } of bringers(army, primaryData.units)) {
-      const key = rule.faction + '|' + rule.from_slot;
-      if (seen.has(key)) continue;
-      seen.add(key);
+    for (const { entry: bringerEntry, rule } of bringers(army, primaryData.units)) {
+      if (seen.has(bringerEntry.unitName)) continue;
+      seen.add(bringerEntry.unitName);
       const fd = primaryData.allied?.[rule.faction];
       if (!fd) continue;
-      const bringer = bringerWithRoom(army, primaryData.units, rule.faction);
-      const bringerName = bringers(army, primaryData.units).find(b => b.rule.faction === rule.faction)?.entry.unitName ?? '';
+      const bringer = bringerWithRoom(army, primaryData.units, bringerEntry.unitName);
+      const bringerName = bringerEntry.unitName;
       const disabledReason = bringer ? undefined : t('broughtFull');
-      for (const name of fd.slot_to_units[rule.from_slot] ?? []) {
+      for (const name of broughtEligibleNames(fd, rule)) {
         const u = fd.units[name];
         if (!u) continue;
-        const slotOfBringer = bringer?.slot ?? army.find(e => !e.factionSource && primaryData.units[e.unitName]?.brings_units?.faction === rule.faction)?.slot;
+        const slotOfBringer = bringer?.slot ?? bringerEntry.slot;
         if (!slotOfBringer || !effectiveSlotUnits[slotOfBringer]) continue;
         effectiveSlotUnits[slotOfBringer].push({ name, factionSource: rule.faction, injected: true, broughtBy: bringer?.id, groupLabel: (rule.label ?? rule.faction) + ' (' + (bringer?.unitName ?? bringerName) + ')', minCost: u.min_cost, disabledReason });
       }
