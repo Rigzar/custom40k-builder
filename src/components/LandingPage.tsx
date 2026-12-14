@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v195i_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v195j_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -77,6 +77,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Adeptus Custodes", rows: [
         ["Vertus Praetors", "Minimum unit size is now 2."],
       ] },
+      { label: "Chaos Daemons", rows: [
+        ["Bloodletters and Bloodcrushers", "Brass armor now gives the 3+ save. It was priced but never changed the save."],
+      ] },
       { label: "Eldar", rows: [
         ["Hemlock Wraithfighter", "Half the shots."],
       ] },
@@ -128,6 +131,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Adeptus Custodes", rows: [
         ["Vertus Praetors", "Die Mindestgröße der Einheit ist jetzt 2."],
+      ] },
+      { label: "Chaos Daemons", rows: [
+        ["Bloodletters und Bloodcrushers", "Brass armor gibt jetzt den 3+-Rettungswurf. Sie wurde berechnet, änderte aber nie den Rettungswurf."],
       ] },
       { label: "Eldar", rows: [
         ["Hemlock Wraithfighter", "Halbe Schusszahl."],
@@ -181,6 +187,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Adeptus Custodes", rows: [
         ["Vertus Praetors", "El tamaño mínimo de la unidad es ahora 2."],
       ] },
+      { label: "Chaos Daemons", rows: [
+        ["Bloodletters y Bloodcrushers", "Brass armor ahora da la salvación 3+. Tenía precio pero nunca cambiaba la salvación."],
+      ] },
       { label: "Eldar", rows: [
         ["Hemlock Wraithfighter", "La mitad de los disparos."],
       ] },
@@ -233,6 +242,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Adeptus Custodes", rows: [
         ["Vertus Praetors", "Минимальный размер отряда теперь 2."],
       ] },
+      { label: "Chaos Daemons", rows: [
+        ["Bloodletters и Bloodcrushers", "Brass armor теперь даёт спасбросок 3+. Она стоила очки, но спасбросок не менялся."],
+      ] },
       { label: "Eldar", rows: [
         ["Hemlock Wraithfighter", "Вдвое меньше выстрелов."],
       ] },
@@ -284,6 +296,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Adeptus Custodes", rows: [
         ["Vertus Praetors", "最小ユニットサイズが2になりました。"],
+      ] },
+      { label: "Chaos Daemons", rows: [
+        ["BloodlettersとBloodcrushers", "Brass armorが3+セーヴを与えるようになりました。ポイントは加算されていましたが、セーヴは変わっていませんでした。"],
       ] },
       { label: "Eldar", rows: [
         ["Hemlock Wraithfighter", "射撃回数が半分になりました。"],
