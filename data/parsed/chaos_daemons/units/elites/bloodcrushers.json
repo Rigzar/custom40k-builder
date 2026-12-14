@@ -90,6 +90,14 @@
             "choices": [],
             "inline_pts": 41,
             "per_model": true,
+            "effect": {
+                "stat_set": [
+                    {
+                        "stat": "SV",
+                        "value": "3+"
+                    }
+                ]
+            },
             "variant_link": null,
             "is_unique_per_army": false
         }
