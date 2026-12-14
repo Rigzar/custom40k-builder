@@ -198,7 +198,7 @@ export type TranslationKey =
   | 'valMixedWarbandMultiLegacy'
   | 'valChamberMilitantNoLegacy'
   | 'valOrdoMinorisExcess'
-  | 'valHenchmanWarbandCap' | 'valHenchmanWarbandCapLord' | 'valNavyWarbandPerTrader' | 'valSectorProtectorWarbandMin'
+  | 'valHenchmanWarbandCap' | 'valHenchmanWarbandCapLord' | 'valHenchmanWarbandCapMajoris' | 'valNavyWarbandPerTrader' | 'valSectorProtectorWarbandMin'
   | 'valCsmLegacyKhorne' | 'valCsmLegacyUnitRestrict'
   | 'valSm1stCompanyHonorGuardMin' | 'valSm1stCompanyHonorGuardSquadron' | 'valSm1stCompanyForbidden' | 'valSmForlornBrothers' | 'valSmExpandedArmory'
   | 'valSmOneCaptain' | 'valSmOneMasterOfSanctity' | 'valSmOneChiefLibrarian'
@@ -1396,6 +1396,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     moveUnitUp: 'Move up',
     moveUnitDown: 'Move down',
     valHenchmanWarbandCapLord: 'Henchman Warband: up to {cap} specialist models (Inquisitor Lord / Rogue Trader Majoris) (have {count}).',
+
+    valHenchmanWarbandCapMajoris: 'Henchman Warband: up to {cap} specialist models (Rogue Trader Majoris) (have {count}).',
     valNavyWarbandPerTrader: 'Henchman Warband: each Rogue Trader may select a single Warband ({warbands} Warbands, {traders} Rogue Traders).',
     valCsmLegacyKhorne: '{armory} armory — "{item}": only for models with the Mark of Khorne ({unit} has Mark of {mark}).',
     valCsmLegacyUnitRestrict: '{armory} armory — "{item}": {restriction} (cannot be equipped on {unit}).',
@@ -2646,6 +2648,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     moveUnitUp: 'Nach oben',
     moveUnitDown: 'Nach unten',
     valHenchmanWarbandCapLord: 'Gefolgsleute-Warband: bis zu {cap} Spezialistenmodelle (Inquisitor Lord / Rogue Trader Majoris) (hat {count}).',
+
+    valHenchmanWarbandCapMajoris: 'Gefolgsleute-Warband: bis zu {cap} Spezialistenmodelle (Rogue Trader Majoris) (hat {count}).',
     valNavyWarbandPerTrader: 'Gefolgsleute-Warband: Jeder Rogue Trader darf nur eine Warband wählen ({warbands} Warbands, {traders} Rogue Trader).',
     valCsmLegacyKhorne: '{armory}-Rüstkammer — „{item}": nur für Modelle mit der Mark des Khorne ({unit} hat Mark des {mark}).',
     valCsmLegacyUnitRestrict: '{armory}-Rüstkammer — „{item}": {restriction} (nicht ausrüstbar für {unit}).',
@@ -3896,6 +3900,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     moveUnitUp: 'Subir',
     moveUnitDown: 'Bajar',
     valHenchmanWarbandCapLord: 'Séquito: hasta {cap} modelos especialistas (Inquisitor Lord / Rogue Trader Majoris) (tiene {count}).',
+
+    valHenchmanWarbandCapMajoris: 'Séquito: hasta {cap} modelos especialistas (Rogue Trader Majoris) (tiene {count}).',
     valNavyWarbandPerTrader: 'Séquito: cada Rogue Trader puede elegir una sola banda ({warbands} bandas, {traders} Rogue Traders).',
     valCsmLegacyKhorne: 'Armería {armory} — "{item}": solo para modelos con la Marca de Khorne ({unit} tiene Marca de {mark}).',
     valCsmLegacyUnitRestrict: 'Armería {armory} — "{item}": {restriction} (no se puede equipar en {unit}).',

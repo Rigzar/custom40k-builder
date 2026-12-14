@@ -2550,7 +2550,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
       if (item.size > cap) {
         items.push({
           type: 'error',
-          text: T(hasInquisitorLord || hasMajoris ? 'valHenchmanWarbandCapLord' : 'valHenchmanWarbandCap', { cap, count: item.size }),
+          text: T(data.faction === 'Imperial Navy' && hasMajoris ? 'valHenchmanWarbandCapMajoris' : hasInquisitorLord || hasMajoris ? 'valHenchmanWarbandCapLord' : 'valHenchmanWarbandCap', { cap, count: item.size }),
         });
       }
     }

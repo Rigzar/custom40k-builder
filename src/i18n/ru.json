@@ -769,6 +769,7 @@
  "moveUnitUp": "Выше",
  "moveUnitDown": "Ниже",
  "valHenchmanWarbandCapLord": "Банда приспешников: до {cap} специалистов (Лорд-Инквизитор / Rogue Trader Majoris) (сейчас {count}).",
+ "valHenchmanWarbandCapMajoris": "Банда приспешников: до {cap} специалистов (Rogue Trader Majoris) (сейчас {count}).",
  "valNavyWarbandPerTrader": "Банда приспешников: каждый Rogue Trader может выбрать только одну банду ({warbands} банд, {traders} Rogue Trader).",
  "valCsmLegacyKhorne": "Арсенал {armory} — «{item}»: только для моделей с Меткой Кхорна (у {unit} Метка {mark}).",
  "valCsmLegacyUnitRestrict": "Арсенал {armory} — «{item}»: {restriction} (нельзя взять для {unit}).",

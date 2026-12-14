@@ -769,6 +769,7 @@
  "moveUnitUp": "上へ",
  "moveUnitDown": "下へ",
  "valHenchmanWarbandCapLord": "ヘンチマン・ウォーバンド：専門モデルは最大 {cap} 体（インクイジター・ロード / Rogue Trader Majoris）（現在 {count}）。",
+ "valHenchmanWarbandCapMajoris": "ヘンチマン・ウォーバンド：専門モデルは最大 {cap} 体（Rogue Trader Majoris）（現在 {count}）。",
  "valNavyWarbandPerTrader": "ヘンチマン・ウォーバンド：ローグ・トレーダー1人につきウォーバンドは1つまで（ウォーバンド {warbands}、ローグ・トレーダー {traders}）。",
  "valCsmLegacyKhorne": "{armory} 武器庫 —「{item}」：コーンの印を持つモデル専用です（{unit} は {mark} の印）。",
  "valCsmLegacyUnitRestrict": "{armory} 武器庫 —「{item}」：{restriction}（{unit} には装備できません）。",

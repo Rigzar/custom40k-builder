@@ -631,7 +631,7 @@
     ],
     "option_groups": [
         {
-            "header": "A Henchman Warband may consist of up to 6 specialist models (12 if attached to an Inquisitor Lord). Each specialist unit may only be added once. Each army can only contain a single Henchman Warband.",
+            "header": "A Henchman Warband may consist of up to 6 specialist models (12 if its Rogue Trader is a Rogue Trader Majoris). Each specialist unit may only be added once. Each army can only contain a single Henchman Warband.",
             "constraint": {
                 "type": "one"
             },
