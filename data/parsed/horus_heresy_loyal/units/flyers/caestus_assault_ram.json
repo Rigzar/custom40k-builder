@@ -42,18 +42,18 @@
             "abilities": "Anti-Air, Blast(4)"
         },
         {
-            "name": "Typhoon missile launcher - Frag missile",
+            "name": "Missile launcher - Frag missile",
             "range": "48\"",
-            "type": "Heavy 2",
+            "type": "Heavy 1",
             "s": "4",
             "ap": "0",
             "d": "1",
             "abilities": "Blast(4)"
         },
         {
-            "name": "Typhoon missile launcher - Krak missile",
+            "name": "Missile launcher - Krak missile",
             "range": "48\"",
-            "type": "Heavy 2",
+            "type": "Heavy 1",
             "s": "8",
             "ap": "-3",
             "d": "2",
@@ -68,8 +68,13 @@
             },
             "choices": [
                 {
-                    "name": "Typhoon missile launcher",
-                    "points": 45
+                    "name": "2 Missile launcher",
+                    "points": 45,
+                    "effect": {
+                        "grants_weapons": [
+                            "Missile launcher"
+                        ]
+                    }
                 }
             ],
             "inline_pts": null,

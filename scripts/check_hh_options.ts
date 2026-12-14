@@ -21,6 +21,9 @@ const key = (s: string) => base(s).replace(/[^a-z0-9]+/g, ' ').trim();
       const size = Math.max(u.default_size ?? 1, 10);
       const shown = (optionQty: any) => computeWeaponsToShow(u.weapons, u as any, { unitName: name, size, optionQty, armory: [], traits: [] } as any).map((w: any) => key(w.name));
       const bare = shown({});
+      // an option named like an ability line of the datasheet ("Vox disruptor array", "Combat shield") is the item that ability belongs to: the resolver hides the line until it is bought
+      const lab = (x: string) => String(x).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
+      const abilityLabels = new Set<string>((u.abilities ?? []).filter((a: string) => a.includes(':')).map((a: string) => lab(a.split(':')[0])));
       (u.option_groups ?? []).forEach((g: any, gi: number) => {
         (g.choices ?? []).forEach((c: any, ci: number) => {
           choicesChecked++;
@@ -35,7 +38,7 @@ const key = (s: string) => base(s).replace(/[^a-z0-9]+/g, ' ').trim();
           try { out = shown({ [gi]: { [ci]: 1 } }); } catch (e: any) { problems.push(`${label}: resolver threw ${String(e.message).slice(0, 80)}`); return; }
           if (!want.size) {
             // an upgrade without a weapon: it must be an effect, an inline ability or at least priced text the card prints
-            if (!hasEffect && !/\b(ability|abilities|armor|armour|save|\+\d|ward|upgrade|vexilla|banner|mark|legion|veteran)\b/i.test(c.name + ' ' + g.header) && !/grenade harness|troops units of the imperial guard|unit of (?:castellax|vorax) battle-automata|tempest|dark shroud|nemesis|khorne|slaanesh|nurgle|tzeentch|haywire mine|omni scrambler/i.test(c.name)) problems.push(`${label}: names no weapon of the datasheet and has no effect`);
+            if (!hasEffect && !abilityLabels.has(lab(c.name)) && !/\b(ability|abilities|armor|armour|save|\+\d|ward|upgrade|vexilla|banner|mark|legion|veteran)\b/i.test(c.name + ' ' + g.header) && !/grenade harness|troops units of the imperial guard|unit of (?:castellax|vorax) battle-automata|tempest|dark shroud|nemesis|khorne|slaanesh|nurgle|tzeentch|haywire mine|omni scrambler/i.test(c.name)) problems.push(`${label}: names no weapon of the datasheet and has no effect`);
             return;
           }
           for (const w of want) {

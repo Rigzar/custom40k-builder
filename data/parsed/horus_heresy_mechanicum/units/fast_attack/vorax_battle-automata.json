@@ -107,7 +107,7 @@
       "is_unique_per_army": false
     },
     {
-      "header": "If this unit is one model, the Vorax Battle-Automata may take Paragon of Metal for 15pts.",
+      "header": "One Vorax Battle-Automata may take Paragon of Metal for 15pts.  (Unit size must be One).",
       "constraint": {
         "type": "one"
       },

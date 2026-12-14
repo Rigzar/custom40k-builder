@@ -76,7 +76,8 @@
     "abilities": [
         "They Shall Know No Fear",
         "Legiones Cybernetica: The Castellax or Vorax Battle-Automata benefit from this army's Army Traits.",
-        "Cyber-Familiar: The model may re-roll one ward save per battle round."
+        "Cyber-Familiar: The model may re-roll one ward save per battle round.",
+        "Cortex Controller: <Cybernetica> models within 12\" of this model count as within Cybernetica range."
     ],
     "unit_type": "Character model, Infantry",
     "keywords": [],

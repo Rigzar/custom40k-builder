@@ -17,7 +17,7 @@
             "name": "Scout",
             "min": 4,
             "max": 9,
-            "points": 16
+            "points": 20
         },
         {
             "stats": {
@@ -35,7 +35,7 @@
             "name": "Scout Sergeant",
             "min": 1,
             "max": 1,
-            "points": 35,
+            "points": 40,
             "armory": [
                 {
                     "name": "-",
@@ -49,14 +49,14 @@
         }
     ],
     "variant_models": [],
-    "equipped_with": "Every model is equipped with: Bolt pistol; Combat knife; Frag grenades; Krak grenades.",
+    "equipped_with": "Every model is equipped with: Boltgun; Bolt pistol; Frag grenades; Krak grenades; Shroud bombs",
     "weapons": [
         {
-            "name": "Combat knife",
+            "name": "Astartes chainsword",
             "range": "-",
             "type": "Melee",
             "s": "U",
-            "ap": "0",
+            "ap": "-1",
             "d": "1",
             "abilities": "-"
         },
@@ -97,15 +97,6 @@
             "abilities": "Blast(4)"
         },
         {
-            "name": "Heavy bolter",
-            "range": "36\"",
-            "type": "Rapid Fire 2",
-            "s": "5",
-            "ap": "-2",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
             "name": "Krak grenades",
             "range": "6\"",
             "type": "Grenade 1",
@@ -115,24 +106,6 @@
             "abilities": "-"
         },
         {
-            "name": "Missile launcher - Frag missile",
-            "range": "48\"",
-            "type": "Heavy 1",
-            "s": "4",
-            "ap": "0",
-            "d": "1",
-            "abilities": "Blast(4)"
-        },
-        {
-            "name": "Missile launcher - Krak missile",
-            "range": "48\"",
-            "type": "Heavy 1",
-            "s": "8",
-            "ap": "-3",
-            "d": "2",
-            "abilities": "AT(2), Anti-air"
-        },
-        {
             "name": "Nemesis-Bolter",
             "range": "48\"",
             "type": "Heavy 1",
@@ -140,68 +113,33 @@
             "ap": "-2",
             "d": "2",
             "abilities": "Piercing(5+), Precision(5+), Sniper, Suppression(6)"
-        },
-        {
-            "name": "Sniper rifle",
-            "range": "36\"",
-            "type": "Heavy 1",
-            "s": "5",
-            "ap": "-2",
-            "d": "2",
-            "abilities": "Piercing(5+), Sniper, Suppression(6)"
         }
     ],
     "option_groups": [
         {
-            "header": "Every Scout may swap their Combat knife",
+            "header": "Every Scout may swap their Boltgun",
             "constraint": {
                 "type": "every"
             },
             "choices": [
                 {
-                    "name": "Astartes shotgun",
-                    "points": 2
+                    "name": "Astartes chainsword",
+                    "points": -2
                 },
                 {
-                    "name": "Boltgun",
-                    "points": 2
+                    "name": "Astartes shotgun",
+                    "points": 0
                 },
                 {
                     "name": "Nemesis-Bolter",
                     "points": 17
-                },
-                {
-                    "name": "Sniper rifle",
-                    "points": 16
                 }
             ],
             "inline_pts": null,
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
-                "Combat knife"
-            ]
-        },
-        {
-            "header": "One Scout may swap their Combat knife",
-            "constraint": {
-                "type": "one"
-            },
-            "choices": [
-                {
-                    "name": "Heavy bolter",
-                    "points": 11
-                },
-                {
-                    "name": "Missile launcher",
-                    "points": 28
-                }
-            ],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false,
-            "replaces": [
-                "Combat knife"
+                "Boltgun"
             ]
         },
         {
@@ -243,8 +181,9 @@
         }
     ],
     "abilities": [
-        "Combat squads, Infiltrator, They Shall Know No Fear",
-        "Camo cloak: The model gains the \"Stealth\" ability."
+        "Combat squads, Infiltrator, They Shall Know No Fear, Move through Cover",
+        "Camo cloak: The model gains the \"Stealth\" ability.",
+        "Shroud bombs: When targeted by ranged weapons, this unit is considered 6\" further away than it is."
     ],
     "unit_type": "Infantry",
     "keywords": [],
@@ -261,5 +200,5 @@
     "advisor": false,
     "slot": "Troops",
     "default_size": 5,
-    "min_cost": 99
+    "min_cost": 120
 }

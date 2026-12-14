@@ -40,8 +40,17 @@
             "points": 648
         }
     ],
-    "equipped_with": "A Land Raider Carrier is a single model and is equipped with: 2 Twin lascannons; Twin heavy bolter. A Land Raider Explorator is a single model and is equipped with: 2 Twin lascannons; Twin heavy bolter; Explorator Augury Web",
+    "equipped_with": "A Land Raider Carrier is a single model and is equipped with: 2 Twin lascannons; Twin heavy bolter. A Land Raider Explorator is a single model and is equipped with: 2 Twin lascannons; Explorator augury web",
     "weapons": [
+        {
+            "name": "Havoc launcher",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Anti-Air, Blast(4)"
+        },
         {
             "name": "Multi-melta",
             "range": "24\"",
@@ -59,6 +68,24 @@
             "ap": "-1",
             "d": "1",
             "abilities": "-"
+        },
+        {
+            "name": "Heavy bolter",
+            "range": "36\"",
+            "type": "Rapid Fire 2",
+            "s": "5",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Twin heavy flamer",
+            "range": "9\"",
+            "type": "Assault 8",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1)"
         },
         {
             "name": "Twin heavy bolter",
@@ -81,11 +108,29 @@
     ],
     "option_groups": [
         {
+            "header": "The Land Raider Carrier may be upgraded to a Land Raider Explorator for +15 points.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 15,
+            "variant_link": "Land Raider Explorator",
+            "is_unique_per_army": false
+        },
+        {
             "header": "May be equipped with",
             "constraint": {
                 "type": "one"
             },
             "choices": [
+                {
+                    "name": "Heavy bolter",
+                    "points": 18
+                },
+                {
+                    "name": "Havoc launcher",
+                    "points": 0
+                },
                 {
                     "name": "Multi-melta",
                     "points": 35
@@ -96,7 +141,67 @@
             "is_unique_per_army": false
         },
         {
-            "header": "May be equipped with an additional Storm bolter for +11 points.",
+            "header": "The Land Raider Carrier may swap their Twin heavy bolter",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Twin heavy flamer",
+                    "points": 0
+                },
+                {
+                    "name": "Twin lascannon",
+                    "points": 102
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Twin heavy bolter"
+            ]
+        },
+        {
+            "header": "The Land Raider Explorator may take",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Twin heavy bolter",
+                    "points": 36
+                },
+                {
+                    "name": "Twin heavy flamer",
+                    "points": 36
+                },
+                {
+                    "name": "Twin lascannon",
+                    "points": 138
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "The Land Raider Explorator may take",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Vox disruptor array",
+                    "points": 15
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "May be equipped with",
             "constraint": {
                 "type": "one"
             },
@@ -109,23 +214,14 @@
             "inline_pts": null,
             "variant_link": null,
             "is_unique_per_army": false
-        },
-        {
-            "header": "The Land Raider Carrier may be upgraded to a Land Raider Explorator for +15 points.",
-            "constraint": {
-                "type": "one"
-            },
-            "choices": [],
-            "inline_pts": 15,
-            "variant_link": "Land Raider Explorator",
-            "is_unique_per_army": false
         }
     ],
     "abilities": [
-        "Ward(5+)",
-        "Explorator Augury Web: At the beginning of the Reinforcement phase, choose to either gain the benefits of \"Augury scanner\" or \"Nuncio-vox\" until end of the battle-round. The model's transport capacity is reduced to 8.",
         "Assault ramp: Passengers may still make a 6\" charge move after the vehicle moves and they exit.",
-        "Transport: This model has a transport capacity of 12 infantry models."
+        "Transport: This model has a transport capacity of 12 infantry models.",
+        "Explorator augury web: At the beginning of the Reinforcement phase, choose to either gain the benefits of \"Augury scanner\" or \"Nuncio-vox\" until end of the battle-round. The model's transport capacity is reduced to 8.",
+        "Transport: This model has a transport capacity of 8 infantry models.",
+        "Vox disruptor array: Equipment such as Icons or Teleport homing beacons do not function within 12\" of the model. Additionally, enemy units arriving via Deep Strike that land within 12\" roll an additional 2D6 for scattering."
     ],
     "unit_type": "Vehicle",
     "keywords": [],

@@ -79,7 +79,7 @@
     ],
     "abilities": [
         "Squadron",
-        "Air Defense - Hyperios warhead ammunition may only target units with the Flyer unit type."
+        "Hyperios warhead: This ammunition may only target units with the Flyer unit type."
     ],
     "unit_type": "Vehicle",
     "keywords": [],

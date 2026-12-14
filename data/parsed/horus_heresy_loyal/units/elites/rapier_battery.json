@@ -51,13 +51,49 @@
             "abilities": "AT(4), Tank hunter"
         },
         {
-            "name": "Heavy quad launcher",
-            "range": "36\"",
-            "type": "Heavy 4",
+            "name": "Heavy quad launcher - Frag",
+            "range": "60\"",
+            "type": "Heavy 1",
             "s": "5",
             "ap": "-1",
             "d": "1",
             "abilities": "Blast(4), Indirect, Suppression(3)"
+        },
+        {
+            "name": "Heavy quad launcher - Shatter",
+            "range": "36\"",
+            "type": "Heavy 4",
+            "s": "8",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "AT(1), Tank Hunter"
+        },
+        {
+            "name": "Heavy quad launcher - Incendiary",
+            "range": "60\"",
+            "type": "Heavy 1",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Blast(4), Indirect, Sunder(1), Suppression(3)"
+        },
+        {
+            "name": "Heavy quad launcher - Splinter",
+            "range": "36\"",
+            "type": "Heavy 1",
+            "s": "2",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Blast(4), Indirect, Suppression(6)"
+        },
+        {
+            "name": "Heavy quad launcher - Phosphex canister shot",
+            "range": "24\"",
+            "type": "Heavy 1",
+            "s": "4",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Blast(4), Indirect, Poison(2+), Rad, Suppression(3)"
         }
     ],
     "option_groups": [
@@ -76,8 +112,13 @@
                     "points": -46
                 },
                 {
-                    "name": "Heavy quad launcher",
-                    "points": 12
+                    "name": "Heavy quad launcher (Frag)",
+                    "points": 12,
+                    "effect": {
+                        "grants_weapons": [
+                            "Heavy quad launcher - Frag"
+                        ]
+                    }
                 }
             ],
             "inline_pts": null,
@@ -86,6 +127,53 @@
             "replaces": [
                 "Quad heavy bolter"
             ]
+        },
+        {
+            "header": "Every model with a Heavy quad launcher may take",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Shatter",
+                    "points": 24,
+                    "effect": {
+                        "grants_weapons": [
+                            "Heavy quad launcher - Shatter"
+                        ]
+                    }
+                },
+                {
+                    "name": "Incendiary",
+                    "points": 0,
+                    "effect": {
+                        "grants_weapons": [
+                            "Heavy quad launcher - Incendiary"
+                        ]
+                    }
+                },
+                {
+                    "name": "Splinter",
+                    "points": 0,
+                    "effect": {
+                        "grants_weapons": [
+                            "Heavy quad launcher - Splinter"
+                        ]
+                    }
+                },
+                {
+                    "name": "Phosphex canister shot (Army must have Siege Breaker)",
+                    "points": 5,
+                    "effect": {
+                        "grants_weapons": [
+                            "Heavy quad launcher - Phosphex canister shot"
+                        ]
+                    }
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
         }
     ],
     "abilities": [

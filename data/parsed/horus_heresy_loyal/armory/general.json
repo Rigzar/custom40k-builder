@@ -749,6 +749,13 @@
       "p_char": 61
     },
     {
+      "name": "Combat shield",
+      "term_compat": false,
+      "desc": "The model gains \"Parry\". Only for Infantry and Jump pack units.",
+      "p_unit": 5,
+      "p_char": 5
+    },
+    {
       "name": "Cortex Controller",
       "term_compat": false,
       "desc": "Friendly <Cybernetica> models within 12\" of this model count as within Cybernetica range.",
@@ -894,7 +901,7 @@
     {
       "name": "Vox disruptor array",
       "term_compat": false,
-      "desc": "Equipment such as Icons or Teleport homing beacons do not function within 12\" of the model. Additionally, units arriving via Deep Strike that land within 12\" roll an additional 2D6 for scattering.",
+      "desc": "Equipment such as Icons or Teleport homing beacons do not function within 12\" of the model. Additionally, enemy units arriving via Deep Strike that land within 12\" roll an additional 2D6 for scattering.",
       "p_unit": 5,
       "p_char": 5
     },

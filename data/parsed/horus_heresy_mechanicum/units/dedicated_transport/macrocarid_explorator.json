@@ -17,11 +17,11 @@
             "name": "Macrocarid Explorator",
             "min": 1,
             "max": 1,
-            "points": 281
+            "points": 419
         }
     ],
     "variant_models": [],
-    "equipped_with": "A Macrocarid Explorator is equipped with: Mauler bolt cannon.",
+    "equipped_with": "A Macrocarid Explorator is equipped with: Mauler bolt cannon; 2 Lascannon; Augury Scanner",
     "weapons": [
         {
             "name": "Conversion beamer - Short range",
@@ -203,27 +203,45 @@
             ]
         },
         {
-            "header": "May be equipped with one of the following",
+            "header": "May swap 2 Lascannons for",
             "constraint": {
                 "type": "one"
             },
             "choices": [
                 {
-                    "name": "Twin mauler bolt cannon",
-                    "points": 32
+                    "name": "2 Twin mauler bolt cannon",
+                    "points": -34,
+                    "effect": {
+                        "grants_weapons": [
+                            "Twin mauler bolt cannon"
+                        ]
+                    }
                 },
                 {
-                    "name": "Irradiation engine",
-                    "points": 46
+                    "name": "2 Irradiation engine",
+                    "points": -72,
+                    "effect": {
+                        "grants_weapons": [
+                            "Irradiation engine"
+                        ]
+                    }
                 },
                 {
-                    "name": "Twin lascannons",
-                    "points": 138
+                    "name": "2 Twin lascannons",
+                    "points": 138,
+                    "effect": {
+                        "grants_weapons": [
+                            "Twin lascannon"
+                        ]
+                    }
                 }
             ],
             "inline_pts": null,
             "variant_link": null,
-            "is_unique_per_army": false
+            "is_unique_per_army": false,
+            "replaces": [
+                "Lascannon"
+            ]
         },
         {
             "header": "May be equipped with",
@@ -267,7 +285,7 @@
     "advisor": false,
     "slot": "Dedicated Transport",
     "default_size": 1,
-    "min_cost": 281,
+    "min_cost": 419,
     "armory": [
         {
             "name": "-",

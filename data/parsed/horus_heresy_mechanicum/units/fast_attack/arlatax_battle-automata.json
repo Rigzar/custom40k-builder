@@ -89,7 +89,7 @@
       ]
     },
     {
-      "header": "If this unit is one model, the Arlatax Battle-Automata may take Paragon of Metal for 15pts.",
+      "header": "One Arlatax Battle-Automata may take Paragon of Metal for 15pts. (Unit size must be One).",
       "constraint": {
         "type": "one"
       },

@@ -161,7 +161,7 @@
       ]
     },
     {
-      "header": "If the unit is one model, the Castellax Battle-Automata may take Paragon of Metal for 15pts.",
+      "header": "One Castellax Battle-Automata may take Paragon of Metal for 15pts. (Unit size must be One).",
       "constraint": {
         "type": "one"
       },

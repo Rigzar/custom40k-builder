@@ -179,7 +179,7 @@
     "abilities": [
         "Acute Senses, Unyielding",
         "Atomantic Shielding: The model has a 5+ ward save.",
-        "Boreas Air Defense Missile: May only target units with the Flyer unit type."
+        "Boreas air defense missile: May only target units with the Flyer unit type."
     ],
     "unit_type": "Vehicle, Walker",
     "keywords": [],

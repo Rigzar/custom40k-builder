@@ -40,7 +40,7 @@
             "points": 188
         }
     ],
-    "equipped_with": "A Legion Rhino is equipped with: Storm bolter. A Damocles Command Rhino is equipped with: Storm bolter; Geo-locator beacon; Command vox relay;",
+    "equipped_with": "A Legion Rhino is equipped with: Storm bolter. A Damocles Command Rhino is equipped with: Storm bolter; Geo-locator beacon; Command vox relay; Vox disruptor array; Teleport homing beacon.",
     "weapons": [
         {
             "name": "Storm bolter",
@@ -77,9 +77,10 @@
     "abilities": [
         "Fire hatches(2)",
         "Transport: This model has a transport capacity of 12 infantry models, excluding \"Massive(x)\" models.",
-        "Command vehicle: This model counts as a HQ selection and fills up a slot respectively (however it cannot fill mandatory slots). It's transport capacity is reduced to 6. It loses the Fire hatches(2) ability.",
-        "Command vox relay: At the start of each battle round, this model counts as having either a vox disruptor array, or teleport homing beacon. Additionally, this model counts as having a Nuncio-vox for as long as there is an embarked model equipped with a Nuncio-vox.",
-        "Geo-locator beacon: During the reinforcements phase, reserve rolls for friendly units may be re-rolled."
+        "Command vehicle: This model counts as a HQ selection and fills up a slot respectively (however it cannot fill mandatory slots). It loses the Fire hatches(2) ability.",
+        "Command vox relay: At the start of each battle round, this model must choose to use their Vox disruptor array, or Teleport homing beacon until the end of the battle-round. Additionally, this model counts as having a Nuncio-vox for as long as there is an embarked model equipped with a Nuncio-vox.",
+        "Geo-locator beacon: During the reinforcements phase, reserve rolls for friendly units may be re-rolled.",
+        "Transport: This model has a transport capacity of 6 infantry models, excluding \"Massive(x)\" models."
     ],
     "unit_type": "Vehicle",
     "keywords": [],
