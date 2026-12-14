@@ -591,7 +591,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
            Squad linked to a live Platoon Command Squad fold into that PCS's single Troops
            slot instead of each costing their own. */}
       {(item.factionSource ? item.factionSource === 'imperial_guard' : data?.faction === 'Imperial Guard')
-        && isPlatoonMemberUnit(item.unitName) && (() => {
+        && isPlatoonMemberUnit(item.unitName) && !item.broughtBy && (() => {
         // The entry's OWN detachment, not the army's primary faction: an allied Guard detachment
         // builds its platoon the same way, folded into one of its own 1-2 Troops slots.
         const anchors = listPlatoonAnchors(army, item.factionSource);
@@ -620,6 +620,16 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
             </select>
           </div>
         );
+      })()}
+
+      {/* ── Brought by another unit (Horus Heresy Overseer, engine/broughtUnits.ts): shares that unit's slot, so no Platoon picker. ── */}
+      {item.broughtBy && (() => {
+        const bringer = army.find(e => e.id === item.broughtBy);
+        return bringer ? (
+          <div className="px-3 py-1.5 bg-zinc-900 border-b border-zinc-700 text-[10px] text-zinc-500 uppercase tracking-widest">
+            {t('broughtByLabel')} <span className="text-amber-500/80 normal-case tracking-normal text-[11px]">{bringer.customName || bringer.unitName}</span>
+          </div>
+        ) : null;
       })()}
 
       {/* ── Traitor Guard Mark of Chaos (IG units have no native mark group of their own) ──

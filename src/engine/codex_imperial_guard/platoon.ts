@@ -15,6 +15,7 @@
  */
 
 import type { RosterEntry } from '../../types/army';
+import { broughtAnchor } from '../broughtUnits';
 
 export const PLATOON_ANCHOR_UNIT = 'Platoon Command Squad';
 
@@ -40,6 +41,9 @@ export function isLinkedToExistingPlatoon(item: RosterEntry, army: RosterEntry[]
 /** Slot override for platoon members linked to a live PCS — Troops instead of their printed
  * slot. Returns `baseSlot` unchanged for the PCS itself, unlinked members, or non-members. */
 export function applyPlatoonSlotOverride(item: RosterEntry, army: RosterEntry[], baseSlot: string): string {
+  // A unit brought by another one (engine/broughtUnits.ts, the Horus Heresy Overseer) sits in the slot of the unit that brought it.
+  const bringer = broughtAnchor(item, army);
+  if (bringer) return bringer.slot;
   if (!isPlatoonMemberUnit(item.unitName)) return baseSlot;
   return isLinkedToExistingPlatoon(item, army) ? 'Troops' : baseSlot;
 }
@@ -48,6 +52,7 @@ export function applyPlatoonSlotOverride(item: RosterEntry, army: RosterEntry[],
  * it's folded into its anchor's single slot instead of costing its own. The PCS itself and
  * unlinked members are unaffected (count normally, same as any other roster entry). */
 export function countsTowardOwnSlot(item: RosterEntry, army: RosterEntry[]): boolean {
+  if (broughtAnchor(item, army)) return false;   // brought by another unit: it shares that unit's slot
   if (!isPlatoonMemberUnit(item.unitName)) return true;
   return !isLinkedToExistingPlatoon(item, army);
 }

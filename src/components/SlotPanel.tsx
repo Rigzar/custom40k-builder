@@ -5,6 +5,7 @@ import { SLOT_ORDER, ALLIED_AOP, engagementFor } from '../engine/engagements';
 import { SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX, skirmishBarredAtStart } from '../engine/skirmishRules';
 import { alliedSlotFactor } from '../engine/navyRules';
 import { retinueFactionKeys, retinueEligible, RETINUE_MAX_MODELS } from '../engine/legendaryRetinue';
+import { bringers, bringerWithRoom } from '../engine/broughtUnits';
 import { ironLordGuardKeys, ironLordGuardEligible } from '../engine/ironLordGuard';
 import { getArchetypeRule, getEffectiveSlot, isUnitAllowed, getEffectiveHqLimits, archetypeSlotBonus, unlockingLegacies } from '../engine/archetypes';
 import { lowMoveEmbarkBlockReason } from '../engine/transportGate';
@@ -126,6 +127,8 @@ interface SlotEntry {
   retinue?: boolean;
   /** The Imperial Guard vehicle Heavy Support choice of Legacy of the Iron Lord (CSM 1.11). */
   ironLordGuard?: boolean;
+  /** Id of the unit that brings this one (engine/broughtUnits.ts). */
+  broughtBy?: string;
   /**
    * True when the unit is injected by the active archetype (e.g. Horus Heresy via Legion,
    * daemons via Daemonkin/Plaguehost/cult archetypes). These are OWN units of the army, not
@@ -537,6 +540,29 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
     }
   }
 
+  // Units a unit of this army brings with it (`Unit.brings_units`, the Horus Heresy Overseer: 1-3 Imperial Guard Troops). They are listed
+  // under the slot of the unit that brings them, greyed out until one with room is in the army, and added linked to it so they share its slot.
+  {
+    const seen = new Set<string>();
+    for (const { rule } of bringers(army, primaryData.units)) {
+      const key = rule.faction + '|' + rule.from_slot;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const fd = primaryData.allied?.[rule.faction];
+      if (!fd) continue;
+      const bringer = bringerWithRoom(army, primaryData.units, rule.faction);
+      const bringerName = bringers(army, primaryData.units).find(b => b.rule.faction === rule.faction)?.entry.unitName ?? '';
+      const disabledReason = bringer ? undefined : t('broughtFull');
+      for (const name of fd.slot_to_units[rule.from_slot] ?? []) {
+        const u = fd.units[name];
+        if (!u) continue;
+        const slotOfBringer = bringer?.slot ?? army.find(e => !e.factionSource && primaryData.units[e.unitName]?.brings_units?.faction === rule.faction)?.slot;
+        if (!slotOfBringer || !effectiveSlotUnits[slotOfBringer]) continue;
+        effectiveSlotUnits[slotOfBringer].push({ name, factionSource: rule.faction, injected: true, broughtBy: bringer?.id, groupLabel: (rule.label ?? rule.faction) + ' (' + (bringer?.unitName ?? bringerName) + ')', minCost: u.min_cost, disabledReason });
+      }
+    }
+  }
+
   // One shared computation with validators.ts, so the catalogue can never grey out a "+" for a
   // unit the validator would accept. The two used to keep separate hand-written lists and this
   // one had fallen three mechanics behind (Necron Royal Court, Cryptothralls, Hexmark Destroyer).
@@ -660,7 +686,7 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
                           </div>
                         )}
                         <button
-                          onClick={() => { if (!entry.disabledReason) { addUnit(entry.name, originalSlot, entry.factionSource, undefined, entry.retinue, entry.ironLordGuard, true); } }}
+                          onClick={() => { if (!entry.disabledReason) { addUnit(entry.name, originalSlot, entry.factionSource, undefined, entry.retinue, entry.ironLordGuard, true, entry.broughtBy); } }}
                           disabled={!!entry.disabledReason}
                           title={entry.disabledReason}
                           className={`w-full flex items-center gap-2 px-3 py-1.5 border-b border-zinc-800/40 last:border-b-0 transition-colors text-left ${

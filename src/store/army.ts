@@ -319,7 +319,7 @@ export interface ArmyStore extends ArmyState {
    */
   setLegacyArmoryLock: (id: string, key: string | null) => void;
 
-  addUnit: (unitName: string, slot: string, factionSource?: string, nestedFaction?: string, retinue?: boolean, ironLordGuard?: boolean, ownArmy?: boolean) => void;
+  addUnit: (unitName: string, slot: string, factionSource?: string, nestedFaction?: string, retinue?: boolean, ironLordGuard?: boolean, ownArmy?: boolean, broughtBy?: string) => void;
   removeUnit: (id: string) => void;
   /** Swap two roster entries in the army array (list / print order). */
   swapUnits: (idA: string, idB: string) => void;
@@ -700,7 +700,7 @@ export const useArmyStore = create<ArmyStore>()(
         }),
       })),
 
-      addUnit: (unitName: string, slot: string, factionSource?: string, nestedFaction?: string, retinue?: boolean, ironLordGuard?: boolean, ownArmy?: boolean) => {
+      addUnit: (unitName: string, slot: string, factionSource?: string, nestedFaction?: string, retinue?: boolean, ironLordGuard?: boolean, ownArmy?: boolean, broughtBy?: string) => {
         const s = get();
         if (!s.data) return;
         const u = nestedFaction
@@ -732,6 +732,7 @@ export const useArmyStore = create<ArmyStore>()(
           ...(nestedFaction ? { nestedFaction } : {}),
           ...(retinue ? { retinue: true } : {}),
           ...(ironLordGuard ? { ironLordGuard: true } : {}),
+          ...(broughtBy ? { broughtBy } : {}),
           ...(ownArmy && factionSource ? { ownArmy: true } : {}),
           size: computedSize,
           mark: autoMark,
@@ -766,7 +767,8 @@ export const useArmyStore = create<ArmyStore>()(
         set({ army });
       },
 
-      removeUnit: (id: string) => set((s: S) => ({ army: s.army.filter((e: RosterEntry) => e.id !== id) })),
+      // A unit that brought others (the Horus Heresy Overseer, engine/broughtUnits.ts) takes them with it when it goes: they exist only because of it.
+      removeUnit: (id: string) => set((s: S) => ({ army: s.army.filter((e: RosterEntry) => e.id !== id && e.broughtBy !== id) })),
       swapUnits: (idA: string, idB: string) => set((s: S) => {
         const a = s.army.findIndex((e: RosterEntry) => e.id === idA), b = s.army.findIndex((e: RosterEntry) => e.id === idB);
         if (a < 0 || b < 0 || a === b) return {};
@@ -798,6 +800,7 @@ export const useArmyStore = create<ArmyStore>()(
           ...(entry.modelSizes ? { modelSizes: { ...entry.modelSizes } } : {}),
           joinedToUnit: null,
           platoonId: null,
+          broughtBy: null,
           blackCrusadeHQ: false,
         };
         const newArmy = [...s.army, copy];

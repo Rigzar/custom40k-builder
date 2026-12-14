@@ -381,6 +381,18 @@ export interface OptionGroup {
   shares_cap_with?: number[];
 }
 
+export interface BringsUnits {
+  /** Codex key the units come from (`imperial_guard`). */
+  faction: string;
+  /** The slot those units sit in inside their own codex (`Troops`). */
+  from_slot: string;
+  /** How many a single copy of the bringing unit takes. */
+  min: number;
+  max: number;
+  /** Label of the catalogue group and of the validator messages (`Imperial Guard Troops`). */
+  label?: string;
+}
+
 export interface Unit {
   name: string;
   slot: string;
@@ -394,6 +406,13 @@ export interface Unit {
   requires_archetype?: string;
   /** The Index's army rule "One <unit> may be taken for each full N points of game size" (HH Praetor: 1000). */
   max_per_points?: number;
+  /**
+   * "The following units must be selected for each X. All selections including X occupy a single <slot> slot": this unit brings
+   * units of ANOTHER codex with it (the Horus Heresy Overseer: 1-3 Imperial Guard Troops). Each one is an ordinary roster entry of its
+   * own codex (`factionSource`, linked through `RosterEntry.broughtBy`) that prices, resolves and shops like any native ally, and costs no
+   * slot of its own. See engine/broughtUnits.ts.
+   */
+  brings_units?: BringsUnits;
   models: Model[];
   variant_models: Model[];
   equipped_with: string;

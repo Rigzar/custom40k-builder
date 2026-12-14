@@ -72,6 +72,11 @@ export interface RosterEntry {
    */
   ironLordGuard?: boolean;
   /**
+   * Unit of another codex that a unit with `brings_units` (the Horus Heresy Overseer) took with it: the id of that unit. It shares the
+   * bringing unit's slot instead of costing its own. See engine/broughtUnits.ts.
+   */
+  broughtBy?: string | null;
+  /**
    * Second-level nested ally, e.g. when factionSource = 'chaos_space_marines' (the player's
    * Allied Detachment) and that detachment's OWN archetype (e.g. Plaguehost) intrinsically
    * grants it Chaos Daemons units — nestedFaction = 'chaos_daemons'. factionSource still names

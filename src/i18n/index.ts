@@ -198,7 +198,7 @@ export type TranslationKey =
   | 'valMixedWarbandMultiLegacy'
   | 'valChamberMilitantNoLegacy'
   | 'valOrdoMinorisExcess'
-  | 'valHenchmanWarbandCap' | 'valHenchmanWarbandCapLord' | 'valHenchmanWarbandCapMajoris' | 'valNavyWarbandPerTrader' | 'valSectorProtectorWarbandMin'
+  | 'valHenchmanWarbandCap' | 'valHenchmanWarbandCapLord' | 'valHenchmanWarbandCapMajoris' | 'valBroughtMin' | 'valBroughtMax' | 'valBroughtOrphan' | 'broughtNeedsBringer' | 'broughtFull' | 'broughtByLabel' | 'valNavyWarbandPerTrader' | 'valSectorProtectorWarbandMin'
   | 'valCsmLegacyKhorne' | 'valCsmLegacyUnitRestrict'
   | 'valSm1stCompanyHonorGuardMin' | 'valSm1stCompanyHonorGuardSquadron' | 'valSm1stCompanyForbidden' | 'valSmForlornBrothers' | 'valSmExpandedArmory'
   | 'valSmOneCaptain' | 'valSmOneMasterOfSanctity' | 'valSmOneChiefLibrarian'
@@ -1398,6 +1398,12 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valHenchmanWarbandCapLord: 'Henchman Warband: up to {cap} specialist models (Inquisitor Lord / Rogue Trader Majoris) (have {count}).',
 
     valHenchmanWarbandCapMajoris: 'Henchman Warband: up to {cap} specialist models (Rogue Trader Majoris) (have {count}).',
+    valBroughtMin: '{unit}: needs at least {min} {label} (have {count}).',
+    valBroughtMax: '{unit}: up to {max} {label} (have {count}).',
+    valBroughtOrphan: '{unit} was brought by a unit that is no longer in the army.',
+    broughtNeedsBringer: 'Only through a unit that brings it (for example the Overseer).',
+    broughtFull: 'Every unit that brings these already has its maximum.',
+    broughtByLabel: '↳ Brought by',
     valNavyWarbandPerTrader: 'Henchman Warband: each Rogue Trader may select a single Warband ({warbands} Warbands, {traders} Rogue Traders).',
     valCsmLegacyKhorne: '{armory} armory — "{item}": only for models with the Mark of Khorne ({unit} has Mark of {mark}).',
     valCsmLegacyUnitRestrict: '{armory} armory — "{item}": {restriction} (cannot be equipped on {unit}).',
@@ -2650,6 +2656,12 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valHenchmanWarbandCapLord: 'Gefolgsleute-Warband: bis zu {cap} Spezialistenmodelle (Inquisitor Lord / Rogue Trader Majoris) (hat {count}).',
 
     valHenchmanWarbandCapMajoris: 'Gefolgsleute-Warband: bis zu {cap} Spezialistenmodelle (Rogue Trader Majoris) (hat {count}).',
+    valBroughtMin: '{unit}: braucht mindestens {min} {label} (hat {count}).',
+    valBroughtMax: '{unit}: bis zu {max} {label} (hat {count}).',
+    valBroughtOrphan: '{unit} wurde von einer Einheit mitgebracht, die nicht mehr in der Armee ist.',
+    broughtNeedsBringer: 'Nur über eine Einheit, die sie mitbringt (zum Beispiel der Overseer).',
+    broughtFull: 'Jede Einheit, die diese mitbringt, hat schon ihr Maximum.',
+    broughtByLabel: '↳ Mitgebracht von',
     valNavyWarbandPerTrader: 'Gefolgsleute-Warband: Jeder Rogue Trader darf nur eine Warband wählen ({warbands} Warbands, {traders} Rogue Trader).',
     valCsmLegacyKhorne: '{armory}-Rüstkammer — „{item}": nur für Modelle mit der Mark des Khorne ({unit} hat Mark des {mark}).',
     valCsmLegacyUnitRestrict: '{armory}-Rüstkammer — „{item}": {restriction} (nicht ausrüstbar für {unit}).',
@@ -3902,6 +3914,12 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valHenchmanWarbandCapLord: 'Séquito: hasta {cap} modelos especialistas (Inquisitor Lord / Rogue Trader Majoris) (tiene {count}).',
 
     valHenchmanWarbandCapMajoris: 'Séquito: hasta {cap} modelos especialistas (Rogue Trader Majoris) (tiene {count}).',
+    valBroughtMin: '{unit}: necesita al menos {min} {label} (tiene {count}).',
+    valBroughtMax: '{unit}: hasta {max} {label} (tiene {count}).',
+    valBroughtOrphan: '{unit} la trajo una unidad que ya no está en el ejército.',
+    broughtNeedsBringer: 'Solo a través de una unidad que la trae (por ejemplo el Overseer).',
+    broughtFull: 'Todas las unidades que traen estas ya tienen su máximo.',
+    broughtByLabel: '↳ Traída por',
     valNavyWarbandPerTrader: 'Séquito: cada Rogue Trader puede elegir una sola banda ({warbands} bandas, {traders} Rogue Traders).',
     valCsmLegacyKhorne: 'Armería {armory} — "{item}": solo para modelos con la Marca de Khorne ({unit} tiene Marca de {mark}).',
     valCsmLegacyUnitRestrict: 'Armería {armory} — "{item}": {restriction} (no se puede equipar en {unit}).',

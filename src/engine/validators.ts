@@ -4,6 +4,7 @@ import type { FactionData, Unit } from '../types/data';
 import { slotLabel } from '../utils/slotLabel';
 import { alliedSlotFactor } from './navyRules';
 import { ironLordGuardKeys, ironLordGuardEligible } from './ironLordGuard';
+import { broughtProblems } from './broughtUnits';
 import { retinueFactionKeys, retinueEligible, isUniqueEquipment, computeRetinueFreeSlots, RETINUE_MAX_MODELS } from './legendaryRetinue';
 import { factionLabel } from '../utils/factionLabel';
 import { jaName } from '../utils/localName';
@@ -1146,23 +1147,6 @@ export function computePossessedLordFreeSlots(
 }
 
 /**
- * Horus Heresy Overseer: "The following units can be selected for each Overseer. They take up no slot and
- * are part of the army: 0-3 Solar Auxilia Lasrifle Sections." (Overseer sheet.) Three Troops-slot-free
- * Lasrifle Sections per Overseer; more than that is an error (see validateArmy).
- */
-export function computeOverseerAuxiliaFreeSlots(
-  army: RosterEntry[],
-): { troops: number; notes: string[] } {
-  const sections = army.filter(i => i.unitName === 'Solar Auxilia Lasrifle Section').length;
-  if (sections === 0) return { troops: 0, notes: [] };
-  const overseers = army.filter(i => i.unitName === 'Overseer').length;
-  if (overseers === 0) return { troops: 0, notes: [] };
-  const credited = Math.min(sections, overseers * 3);
-  const notes = [`Overseer: ${credited} of ${sections} Lasrifle Section${sections === 1 ? '' : 's'} exempted from Troops slot (up to 3 per Overseer, have ${overseers}).`];
-  return { troops: credited, notes };
-}
-
-/**
  * Necrons Hexmark Destroyer: "Royal Assassin — For each Lord or Skorpekh Lord, a Hexmark
  * Destroyer can be chosen that does not occupy an Elite slot." Ratio-against-sibling pattern,
  * same as computeKrootShaperFreeSlots. Source: Hexmark Destroyer ability text (datasheet).
@@ -1395,7 +1379,7 @@ export function computeFreeSlotAdjustments(
 ): FreeSlotAdjustments {
   const pts = state.pointLimit;
   // In an allied detachment the Daemons' Entourage / Herald are already counted by getSlotUsage (alliedCdFreeHeraldIds), by id,
-  // and the Legendary Retinue and the HH Overseer's Auxilia are primary-army mechanisms: leaving them out stops them being subtracted twice.
+  // and the Legendary Retinue is a primary-army mechanism: leaving it out stops it being subtracted twice.
   const cd              = alliedScope ? { hq: 0, fa: 0, notes: [] as string[] } : computeCdFreeSlots(army, data, rule);
   const assassin        = computeAssassinFreeSlots(army, data);
   const warlock         = computeEldarWarlockFreeSlots(army, data, pts);
@@ -1422,7 +1406,6 @@ export function computeFreeSlotAdjustments(
   const navy            = computeNavyFreeSlots(army, data);
   const retinue         = alliedScope ? { hq: 0, notes: [] as string[] } : computeRetinueFreeSlots(army, data);
   const ringleader      = computeRingleaderFreeSlots(army, data);
-  const overseerAuxilia = alliedScope ? { troops: 0, notes: [] as string[] } : computeOverseerAuxiliaFreeSlots(army);
   const barge           = computeCatacombBargeFreeSlots(army, data);
   const dakkarig        = computeBigMekDakkarigFreeSlots(army, data);
 
@@ -1434,14 +1417,14 @@ export function computeFreeSlotAdjustments(
       + krootShaper.elites + plasmacyte.elites + cryptothralls.elites + hexmark.elites + navy.elites + possessedLord.elites,
     fa: cd.fa + krootEscort.fa,
     hs: krootEscort.hs,
-    troops: overseerAuxilia.troops,
+    troops: 0,
     notes: [
       ...cd.notes, ...assassin.notes, ...warlock.notes, ...geminaeSuperia.notes,
       ...archetypeHq.notes, ...crusaders.notes, ...servitor.notes, ...gscElite.notes,
       ...einhyrChampion.notes, ...tyrantGuard.notes, ...cultistFirebrand.notes, ...commissar.notes,
       ...subCommander.notes, ...etherealGuard.notes, ...krootEscort.notes, ...krootShaper.notes,
       ...plasmacyte.notes, ...cryptothralls.notes, ...possessedLord.notes, ...hexmark.notes, ...spiritseer.notes,
-      ...royalCourt.notes, ...hqShared.notes, ...navy.notes, ...retinue.notes, ...ringleader.notes, ...overseerAuxilia.notes, ...barge.notes, ...dakkarig.notes,
+      ...royalCourt.notes, ...hqShared.notes, ...navy.notes, ...retinue.notes, ...ringleader.notes, ...barge.notes, ...dakkarig.notes,
     ],
   };
 }
@@ -1506,13 +1489,12 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
     return s + (u ? computeUnitPoints(i, u, effectiveArchetypeFor(i, state), factionForEntry(i, data), state.pointLimit, effectiveLegacyFor(i, state)) : 0);
   }, 0);
 
-  // Horus Heresy: the Solar Auxilia Lasrifle Section "can't be selected without an Overseer" (up to 3 per Overseer).
-  {
-    const sections = state.army.filter(i => i.unitName === 'Solar Auxilia Lasrifle Section').length;
-    const overseers = state.army.filter(i => i.unitName === 'Overseer').length;
-    if (sections > overseers * 3) {
-      items.push({ type: 'error', text: `Solar Auxilia Lasrifle Section: ${sections} selected, but each Overseer allows up to 3 (have ${overseers} Overseer${overseers === 1 ? '' : 's'}).` });
-    }
+  // Units that bring units of another codex (Horus Heresy Overseer, engine/broughtUnits.ts): "must be selected for each X" is a minimum and a
+  // maximum per copy, and a brought unit whose bringer is gone has nothing to sit under.
+  for (const p of broughtProblems(state.army, data.units)) {
+    items.push({ type: 'error', text: p.kind === 'orphan' ? T('valBroughtOrphan', { unit: p.unit })
+      : p.kind === 'min' ? T('valBroughtMin', { unit: p.unit, label: p.label, min: p.min, count: p.have })
+      : T('valBroughtMax', { unit: p.unit, label: p.label, max: p.max, count: p.have }) });
   }
 
   // ── Entries whose datasheet no longer exists ─────────────────────────────────
