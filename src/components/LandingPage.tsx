@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v195j_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v195k_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -88,6 +88,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Tempestus Scions", "Captains can now be taken, as the sheet says."],
         ["Fanatism", "Costs 5 points."],
       ] },
+      { label: "Imperial Navy", rows: [
+        ["Henchman Warband", "The Navy's Henchman Warband now talks about the Rogue Trader and the Rogue Trader Majoris (6 or 12 specialist models), not the Inquisitor Lord."],
+      ] },
       { label: "Necrons", rows: [
         ["Triarch Stalker", "The Reinforced forelimbs weapon is AT(1), Extra Attack(2), and the upgrade only gives WS 3+ (no longer +2 Attacks)."],
         ["Canoptek", "Scarabs' explosion is Strength 4, AP -1; the Doomstalker has a second firing profile for the Doomsday blaster."],
@@ -142,6 +145,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Penal Legion Squad", "Die eine Aufwertung pro Modell der Einheit (Lasgun oder Close combat weapon und Las pistol) zählt jetzt jedes Modell: eine Einheit mit 10 Modellen zeigt 9x und 1x, nicht 1x und 2x (GH#336)."],
         ["Tempestus Scions", "Captains können jetzt gewählt werden, wie in der Tabelle."],
         ["Fanatism", "Kostet 5 Punkte."],
+      ] },
+      { label: "Imperial Navy", rows: [
+        ["Henchman Warband", "Die Henchman Warband der Navy nennt jetzt den Rogue Trader und den Rogue Trader Majoris (6 oder 12 Spezialistenmodelle), nicht den Inquisitor Lord."],
       ] },
       { label: "Necrons", rows: [
         ["Triarch Stalker", "Die Waffe Reinforced forelimbs ist AT(1), Extra Attack(2), und das Upgrade gibt nur noch WS 3+ (nicht mehr +2 Attacken)."],
@@ -198,6 +204,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Tempestus Scions", "Ya se pueden coger Captains, como dice la hoja."],
         ["Fanatism", "Cuesta 5 puntos."],
       ] },
+      { label: "Imperial Navy", rows: [
+        ["Henchman Warband", "El Henchman Warband de la Navy ahora habla del Rogue Trader y del Rogue Trader Majoris (6 o 12 modelos especialistas), no del Inquisitor Lord."],
+      ] },
       { label: "Necrons", rows: [
         ["Triarch Stalker", "El arma Reinforced forelimbs es AT(1), Extra Attack(2) y la mejora solo da WS 3+ (ya no +2 Ataques)."],
         ["Canoptek", "La explosión de los Scarabs es Fuerza 4, AP -1; el Doomstalker tiene un segundo perfil de disparo para el Doomsday blaster."],
@@ -253,6 +262,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Tempestus Scions", "Теперь можно брать Captains, как в таблице."],
         ["Fanatism", "Стоит 5 очков."],
       ] },
+      { label: "Imperial Navy", rows: [
+        ["Henchman Warband", "Henchman Warband флота теперь говорит о Rogue Trader и Rogue Trader Majoris (6 или 12 специалистов), а не об Inquisitor Lord."],
+      ] },
       { label: "Necrons", rows: [
         ["Triarch Stalker", "Оружие Reinforced forelimbs — AT(1), Extra Attack(2), а улучшение даёт только WS 3+ (больше не +2 атаки)."],
         ["Canoptek", "Взрыв Scarabs: Сила 4, AP -1; у Doomstalker появился второй профиль стрельбы для Doomsday blaster."],
@@ -307,6 +319,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Penal Legion Squad", "分隊の「1モデルにつき1つ」のアップグレード（LasgunまたはClose combat weaponとLas pistol）が全モデルに数えられるようになりました。10人の分隊は1xと2xではなく9xと1xと表示されます (GH#336)。"],
         ["Tempestus Scions", "シートどおり Captain を選べるようになりました。"],
         ["Fanatism", "コストは5点です。"],
+      ] },
+      { label: "Imperial Navy", rows: [
+        ["Henchman Warband", "海軍のHenchman Warbandの記述が、Inquisitor LordではなくRogue TraderとRogue Trader Majoris（専門モデル6体または12体）になりました。"],
       ] },
       { label: "Necrons", rows: [
         ["Triarch Stalker", "Reinforced forelimbs は AT(1), Extra Attack(2) になり、アップグレードは WS 3+ のみ（+2 アタックは廃止）。"],
