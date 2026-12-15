@@ -39,7 +39,7 @@
         "Advisor, Command Squad",
         "Da Red Banna: At the beginning of the Command phase, remove one Battleshock token from a unit containing a Banna Wava and from one Grot unit within 12\"."
     ],
-    "unit_type": "Character model, Infantry",
+    "unit_type": "Character, Infantry",
     "is_monster": false,
     "keywords": [
         "Grot"

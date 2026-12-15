@@ -49,7 +49,7 @@
         "Advisor, Dakka Dakka Dakka, Command squad, Mob, Furious charge, Squadron, Waaagh!",
         "Narthecium: Once per battle round, the damage of a wound against the model or attached unit can be reduced by 1. The ability must be declared after armor and ward saves. Does not work against weapons with a strength of 8 or above."
     ],
-    "unit_type": "Character model, Infantry",
+    "unit_type": "Character, Infantry",
     "keywords": [],
     "is_vehicle": false,
     "is_character": true,

@@ -76,7 +76,7 @@
         "Cowardly: You can't select more Snotling units than Boyz units.",
         "Good for nothing: Snotlings can't contest or hold mission objectives. Likewise they do not count for any VP when destroyed.",
         "Squig hound: The unit may automatically pass a Leadership test in the Rally phase if it suffers 1D3 Mortal Wounds. The Squig hound is consumed in the process.",
-        "Unorky: Character models can't join Snotlings."
+        "Unorky: Characters can't join Snotlings."
     ],
     "unit_type": "Infantry",
     "keywords": [],

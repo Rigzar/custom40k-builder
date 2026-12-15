@@ -162,7 +162,7 @@
       "term_compat": false,
       "range": "Unlimited",
       "type": "Assault 1",
-      "s": "10",
+      "s": "D",
       "ap": "-5",
       "d": "3",
       "abilities": "Ammo(1), AT(5), Beam",

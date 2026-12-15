@@ -85,7 +85,7 @@
         "Waaagh! energy: The model gains a +1 bonus to manifest and deny psychic powers from the \"Waaagh!\" discipline as long as there are 20 or more models with the \"Mob\" rule within 12\" of it.",
         "Warphead: The model can cast and deny 1 additional power per battle roand."
     ],
-    "unit_type": "Character model, Infantry",
+    "unit_type": "Character, Infantry",
     "keywords": [],
     "is_vehicle": false,
     "is_character": true,

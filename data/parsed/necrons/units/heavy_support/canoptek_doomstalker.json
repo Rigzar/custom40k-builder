@@ -17,7 +17,7 @@
             "name": "Doomstalker",
             "min": 1,
             "max": 2,
-            "points": 241
+            "points": 242
         }
     ],
     "variant_models": [],
@@ -53,7 +53,7 @@
     ],
     "option_groups": [],
     "abilities": [
-        "Squadron, Ward(5+) ",
+        "Move through cover, Squadron, Ward(5+)",
         "Living metal: The model repairs one vehicle damage at the start of each Reinforcement phase in any order.",
         "Sentinel construct: If a friendly unit is charged within 12\", the Doomstalker can also use Defensive Fire against the attacker. Additionally, the \"High energy\" profile may only be used with a \"Stand & Shoot\" order."
     ],
@@ -75,7 +75,7 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 1,
-    "min_cost": 241,
+    "min_cost": 242,
     "armory": [
         {
             "name": "-",

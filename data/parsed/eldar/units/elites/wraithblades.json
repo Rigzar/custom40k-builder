@@ -25,7 +25,7 @@
     "weapons": [
         {
             "name": "Ghostaxe",
-            "range": "6\"",
+            "range": "-",
             "type": "Melee",
             "s": "+2",
             "ap": "-2",
@@ -34,7 +34,7 @@
         },
         {
             "name": "Ghostswords",
-            "range": "6\"",
+            "range": "-",
             "type": "Melee",
             "s": "+1",
             "ap": "-3",

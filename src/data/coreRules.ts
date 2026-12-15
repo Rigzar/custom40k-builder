@@ -779,7 +779,6 @@ export const COMMAND_ORDERS: OrderEntry[] = [
     effect: [
       'It may move up to its Movement value.',
       'It may make a further, up to 1D6" Advance move.',
-      'It must stay at least 1" from enemy models.',
       'It may declare any number of enemy units it can see as targets for ranged attacks.',
       'Ranged targets may make use of the "Take Cover" meta order.',
       'It may fire Assault, Pistol, or Grenade weapons with a –1 to hit penalty after moving.',

@@ -78,7 +78,7 @@
         "Dakka Dakka Dakka, Furious charge, Mob, Waaagh!",
         "Orks is never beaten: If the Warboss loses its last Wound, it is only removed after the last possible activation of the owning player (for the current battle round) and can perform all valid actions until then. During this time, the model gains the \"Fearless\" ability."
     ],
-    "unit_type": "Character model, Infantry",
+    "unit_type": "Character, Infantry",
     "keywords": [],
     "is_vehicle": false,
     "is_character": true,

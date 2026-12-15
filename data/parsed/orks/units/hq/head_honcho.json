@@ -58,7 +58,7 @@
         "Da Big Boss!: All Grot infantry in an army with a Head Honcho or Red Gobbo may re-roll failed Leadership checks.",
         "What a Grot!: All Grot infantry in an army with a Red Gobbo gain the \"Waaagh!\" ability."
     ],
-    "unit_type": "Character model, Infantry",
+    "unit_type": "Character, Infantry",
     "is_monster": false,
     "keywords": [
         "Grot"

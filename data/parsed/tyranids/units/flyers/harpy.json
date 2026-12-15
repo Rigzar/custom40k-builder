@@ -51,15 +51,6 @@
             "abilities": "Blast(6), Bomb, Indirect, Suppression(3)"
         },
         {
-            "name": "Spore Mine cysts",
-            "range": "6\"",
-            "type": "Heavy 2",
-            "s": "6",
-            "ap": "-2",
-            "d": "1",
-            "abilities": "Bomb, Blast(4), Indirect, Suppression(3)"
-        },
-        {
             "name": "Stinger salvo",
             "range": "24\"",
             "type": "Assault 2",

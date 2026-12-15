@@ -514,11 +514,11 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
       'Ancient Destructor Lord', "C'tan Shard",
       'Canoptek Doomstalker', 'Canoptek Reanimator', 'Canoptek Scarabs',
       'Canoptek Spyders', 'Canoptek Wraiths', 'Cryptek', 'Flayed Ones',
-      'Lokhust Destroyers', 'Lord', 'Ophydian Destroyers', 'Plasmacyte',
+      'Hexmark Destroyer', 'Lokhust Destroyers', 'Lord', 'Ophydian Destroyers', 'Plasmacyte',
       'Skorpekh Destroyers', 'Skorpekh Lord',
     ],
     notes: [
-      'Restricted unit list — only: Crypteks/Lords with Destroyer bodies, Skorpekh Lords, Flayed Ones, Canoptek units, C\'tan Shards, Plasmacytes, Skorpekh Destroyers, Lokhust Destroyers, Ophydian Destroyers.',
+      'Restricted unit list — only: Crypteks/Lords with Destroyer bodies, Skorpekh Lords, Flayed Ones, Canoptek units, C\'tan Shards, Hexmark Destroyer, Plasmacytes, Skorpekh Destroyers, Lokhust Destroyers, Ophydian Destroyers.',
       'Skorpekh Destroyers count as Troops.',
     ],
   },

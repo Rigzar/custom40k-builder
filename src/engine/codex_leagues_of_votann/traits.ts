@@ -32,13 +32,13 @@ export const VOTANN_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   ],
 
   // SOURCE — Frontier Momentum:
-  // "The unit is able to use the 'Advance' command."
+  // "The unit is no longer restricted from using 'Advance' orders from its 'Steady Advance' ability."
   // COST: 5 | 0 | - | -
   'Frontier Momentum': [
     {
       type: 'unit_ability',
       name: 'Frontier Momentum',
-      desc: 'The unit is able to use the "Advance" command.',
+      desc: 'The unit is no longer restricted from using "Advance" orders from its "Steady Advance" ability.',
       applies_to: 'all',
     },
   ],
