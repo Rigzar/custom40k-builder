@@ -5,7 +5,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     id: "ki-sm-indomitus-crusader-chainsword-marker-01",
     status: "known",
     title: "Indomitus Crusader Squad: the Neophytes keep their Astartes chainsword after swapping it (sheet)",
-    description: "Found checking every option of every unit (2026-12-15). On the Space Marines sheet 1.19 the weapon row is written \"Astartes chainswordᴳ\", a marker that belongs to the Armory item, while the equipped-with line and the swap options say \"Astartes chainsword\". The app cannot tell they are the same weapon, so after \"All Neophytes may swap their Astartes chainsword\" it keeps listing the chainsword next to the Bolt carbine. For the sheet authors (Unwise, Dominic): name the row \"Astartes chainsword\" on the datasheet.",
+    description: "Found checking every option of every unit (2026-12-15). On the Space Marines sheet 1.19 the weapon row is written \"Astartes chainswordᴳ\", the Gravis marker of the Armory rows (\"Models wearing Gravis armor may only receive equipment with ᴳ\"), copied onto the unit by mistake: its Bolt pistol and Heavy bolt pistol rows do not carry it, while the equipped-with line and the swap options say \"Astartes chainsword\". The app cannot tell they are the same weapon, so after \"All Neophytes may swap their Astartes chainsword\" it keeps listing the chainsword next to the Bolt carbine. For the sheet authors (Unwise, Dominic): name the row \"Astartes chainsword\" on the datasheet.",
   },
   {
     id: "ki-harlequins-skyweavers-weapon-name-spaces-01",
