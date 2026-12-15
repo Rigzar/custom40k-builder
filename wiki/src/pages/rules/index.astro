@@ -194,7 +194,7 @@ const ruleText = (k: string) => wtContent('glossary', k, RULES[k].description).r
         <div class="rule-card">
           <div class="rule-name">Enemy models</div>
           <p>Models must keep a minimum distance of <strong>1&Prime;</strong> from all enemy models.
-             Creatures may move through friendly models; vehicles must be bypassed.</p>
+             Creatures may move through friendly models; vehicles (friendly or enemy) must be bypassed.</p>
         </div>
         <div class="rule-card">
           <div class="rule-name">Mixed movement profiles</div>
@@ -421,7 +421,7 @@ const ruleText = (k: string) => wtContent('glossary', k, RULES[k].description).r
 
     <div class="rule-section reveal">
       <div class="section-divider"><span>Suppressive Fire</span></div>
-      <p>A unit scoring 6+ ranged hits in its activation forces the target to take a Ld test. For every additional 6 hits: cumulative −1 penalty. Fail → 1 Battleshock token (if they had none). If the target would also have to test for dropping below half Starting Strength at the same time, it rolls only for Suppressive Fire — and a failure gives 2 tokens even if it already had one.</p>
+      <p>A unit scoring 6+ ranged hits in its activation forces the target to take a Ld test after all its ranged attacks are resolved. For every additional 6 hits: cumulative −1 penalty. Fail → 1 Battleshock token (if they had none). If the target would also have to test for dropping below half Starting Strength at the same time, it rolls only for Suppressive Fire — and a failure gives 2 tokens even if it already had one.</p>
     </div>
 
   </div><!-- /tab-combat -->
