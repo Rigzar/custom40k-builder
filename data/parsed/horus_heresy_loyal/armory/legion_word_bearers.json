@@ -1,5 +1,5 @@
 {
-  "name": "Word Bearers Armory",
+  "name": "Word Bearers Legion Armory",
   "weapons": [
     {
       "name": "Cursed Crozius",
@@ -60,6 +60,42 @@
       "armour_compat": [
         "Terminator"
       ]
+    },
+    {
+      "name": "Warpfire pistol",
+      "term_compat": false,
+      "range": "12\"",
+      "type": "Pistol 1",
+      "s": "5",
+      "ap": "-2",
+      "d": "1",
+      "abilities": "Rending(4+), Suppression(3)",
+      "p_unit": null,
+      "p_char": 8
+    },
+    {
+      "name": "Warpfire blaster",
+      "term_compat": false,
+      "range": "24\"",
+      "type": "Assault 2",
+      "s": "5",
+      "ap": "-2",
+      "d": "1",
+      "abilities": "Rending(4+), Suppression(3)",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Warpfire cannon",
+      "term_compat": false,
+      "range": "36\"",
+      "type": "Heavy 1",
+      "s": "5",
+      "ap": "-2",
+      "d": "1",
+      "abilities": "Blast(4), Rending(4+), Suppression(3)",
+      "p_unit": null,
+      "p_char": null
     }
   ],
   "equipment": [

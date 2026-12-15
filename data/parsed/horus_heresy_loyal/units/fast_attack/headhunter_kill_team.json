@@ -142,11 +142,13 @@
         }
     ],
     "abilities": [
-        "Alpha Legion Legion, Combat squads, Infiltrator, Move through cover, They Shall Know No Fear",
+        "Combat squads, Infiltrator, Move through cover, They Shall Know No Fear",
         "Smoke grenades: The unit may use its Smoke grenades once per game (as the Seeker Squad)."
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Alpha Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

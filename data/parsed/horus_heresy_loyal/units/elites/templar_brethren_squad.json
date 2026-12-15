@@ -127,10 +127,12 @@
         }
     ],
     "abilities": [
-        "Imperial Fists Legion, They Shall Know No Fear"
+        "They Shall Know No Fear"
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Imperial Fists Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

@@ -90,10 +90,13 @@
     ],
     "option_groups": [],
     "abilities": [
-        "They Shall Know No Fear, Emperor's Children Legion"
+        "They Shall Know No Fear"
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Traitor",
+        "Emperor's Children Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

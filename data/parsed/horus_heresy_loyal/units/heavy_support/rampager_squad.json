@@ -163,10 +163,12 @@
         }
     ],
     "abilities": [
-        "Furious charge, They Shall Know No Fear, World Eaters Legion"
+        "Furious charge, They Shall Know No Fear"
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "World Eaters Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

@@ -146,10 +146,12 @@
         }
     ],
     "abilities": [
-        "Blind Rage, Deep strike, Massive(1), Unyielding, Ward(4+), World Eaters Legion"
+        "Blind Rage, Deep strike, Massive(1), Unyielding, Ward(4+)"
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "World Eaters Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

@@ -224,10 +224,12 @@
         }
     ],
     "abilities": [
-        "Combat squads, Space Wolves Legion, They Shall Know No Fear"
+        "Combat squads, They Shall Know No Fear"
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Space Wolves Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

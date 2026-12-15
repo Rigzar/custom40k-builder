@@ -198,7 +198,7 @@
             ]
         },
         {
-            "header": "All other models may replace 2 Bolt pistols for 2 Hand flamer for +2 points per model.",
+            "header": "All other models may replace both Bolt pistols for 2 Hand flamer for +2 points per model.",
             "constraint": {
                 "type": "every"
             },

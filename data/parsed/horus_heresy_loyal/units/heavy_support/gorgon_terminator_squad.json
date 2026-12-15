@@ -339,11 +339,13 @@
         }
     ],
     "abilities": [
-        "Deep strike, Iron Hands Legion, Massive(1), They Shall Know No Fear, Unyielding, Vanguard",
+        "Deep strike, Massive(1), They Shall Know No Fear, Unyielding, Vanguard",
         "Gorgon Terminator armor: The model gains a 5+ ward save and the \"Warded\" ability."
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Iron Hands Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

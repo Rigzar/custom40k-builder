@@ -6,12 +6,9 @@
 import type { Unit } from '../../../../src/types/data';
 
 import dedicated_transport_dreadclaw_drop_pod from './dedicated_transport/dreadclaw_drop_pod.json';
-import dedicated_transport_land_raider_achilles from './dedicated_transport/land_raider_achilles.json';
-import dedicated_transport_land_raider_carrier from './dedicated_transport/land_raider_carrier.json';
 import dedicated_transport_legion_drop_pod from './dedicated_transport/legion_drop_pod.json';
 import dedicated_transport_legion_rhino from './dedicated_transport/legion_rhino.json';
 import dedicated_transport_legion_termite from './dedicated_transport/legion_termite.json';
-import dedicated_transport_spartan from './dedicated_transport/spartan.json';
 import elites_apothecary from './elites/apothecary.json';
 import elites_castra_ferrum_dreadnought from './elites/castra_ferrum_dreadnought.json';
 import elites_crimson_paladins_squad from './elites/crimson_paladins_squad.json';
@@ -60,6 +57,8 @@ import heavy_support_excindio_battle_automata from './heavy_support/excindio_bat
 import heavy_support_gorgon_terminator_squad from './heavy_support/gorgon_terminator_squad.json';
 import heavy_support_kakophoni_squad from './heavy_support/kakophoni_squad.json';
 import heavy_support_kharybdis_assault_claw from './heavy_support/kharybdis_assault_claw.json';
+import heavy_support_land_raider_achilles from './heavy_support/land_raider_achilles.json';
+import heavy_support_land_raider_carrier from './heavy_support/land_raider_carrier.json';
 import heavy_support_legion_arquitor from './heavy_support/legion_arquitor.json';
 import heavy_support_legion_basilisk from './heavy_support/legion_basilisk.json';
 import heavy_support_legion_deathstorm_drop_pod from './heavy_support/legion_deathstorm_drop_pod.json';
@@ -75,6 +74,7 @@ import heavy_support_legion_sicaran from './heavy_support/legion_sicaran.json';
 import heavy_support_legion_whirlwind from './heavy_support/legion_whirlwind.json';
 import heavy_support_phalanx_warder_squad from './heavy_support/phalanx_warder_squad.json';
 import heavy_support_rampager_squad from './heavy_support/rampager_squad.json';
+import heavy_support_spartan from './heavy_support/spartan.json';
 import heavy_support_thunderfire_cannon from './heavy_support/thunderfire_cannon.json';
 import heavy_support_vindicator_siege_tank from './heavy_support/vindicator_siege_tank.json';
 import hq_centurion from './hq/centurion.json';
@@ -141,6 +141,8 @@ export const slot_to_units: Record<string, string[]> = {
     "Gorgon Terminator Squad",
     "Kakophoni Squad",
     "Kharybdis Assault Claw",
+    "Land Raider Achilles",
+    "Land Raider Carrier",
     "Legion Arquitor",
     "Legion Basilisk",
     "Legion Deathstorm Drop Pod",
@@ -156,6 +158,7 @@ export const slot_to_units: Record<string, string[]> = {
     "Legion Whirlwind",
     "Phalanx Warder Squad",
     "Rampager Squad",
+    "Spartan",
     "Thunderfire Cannon",
     "Vindicator Siege Tank"
   ],
@@ -175,12 +178,9 @@ export const slot_to_units: Record<string, string[]> = {
   ],
   "Dedicated Transport": [
     "Dreadclaw Drop Pod",
-    "Land Raider Achilles",
-    "Land Raider Carrier",
     "Legion Drop Pod",
     "Legion Rhino",
-    "Legion Termite",
-    "Spartan"
+    "Legion Termite"
   ],
   "Troops": [
     "Grey Slayer Pack",
@@ -237,6 +237,8 @@ export const units: Record<string, Unit> = {
   "Gorgon Terminator Squad": heavy_support_gorgon_terminator_squad as unknown as Unit,
   "Kakophoni Squad": heavy_support_kakophoni_squad as unknown as Unit,
   "Kharybdis Assault Claw": heavy_support_kharybdis_assault_claw as unknown as Unit,
+  "Land Raider Achilles": heavy_support_land_raider_achilles as unknown as Unit,
+  "Land Raider Carrier": heavy_support_land_raider_carrier as unknown as Unit,
   "Legion Arquitor": heavy_support_legion_arquitor as unknown as Unit,
   "Legion Basilisk": heavy_support_legion_basilisk as unknown as Unit,
   "Legion Deathstorm Drop Pod": heavy_support_legion_deathstorm_drop_pod as unknown as Unit,
@@ -252,6 +254,7 @@ export const units: Record<string, Unit> = {
   "Legion Whirlwind": heavy_support_legion_whirlwind as unknown as Unit,
   "Phalanx Warder Squad": heavy_support_phalanx_warder_squad as unknown as Unit,
   "Rampager Squad": heavy_support_rampager_squad as unknown as Unit,
+  "Spartan": heavy_support_spartan as unknown as Unit,
   "Thunderfire Cannon": heavy_support_thunderfire_cannon as unknown as Unit,
   "Vindicator Siege Tank": heavy_support_vindicator_siege_tank as unknown as Unit,
   "Dark Fury Squad": fast_attack_dark_fury_squad as unknown as Unit,
@@ -267,12 +270,9 @@ export const units: Record<string, Unit> = {
   "Sabre Strike Tank": fast_attack_sabre_strike_tank as unknown as Unit,
   "Seeker Squad": fast_attack_seeker_squad as unknown as Unit,
   "Dreadclaw Drop Pod": dedicated_transport_dreadclaw_drop_pod as unknown as Unit,
-  "Land Raider Achilles": dedicated_transport_land_raider_achilles as unknown as Unit,
-  "Land Raider Carrier": dedicated_transport_land_raider_carrier as unknown as Unit,
   "Legion Drop Pod": dedicated_transport_legion_drop_pod as unknown as Unit,
   "Legion Rhino": dedicated_transport_legion_rhino as unknown as Unit,
   "Legion Termite": dedicated_transport_legion_termite as unknown as Unit,
-  "Spartan": dedicated_transport_spartan as unknown as Unit,
   "Grey Slayer Pack": troops_grey_slayer_pack as unknown as Unit,
   "Legion Assault Squad": troops_legion_assault_squad as unknown as Unit,
   "Legion Breacher Squad": troops_legion_breacher_squad as unknown as Unit,

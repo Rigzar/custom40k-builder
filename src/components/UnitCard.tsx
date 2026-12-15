@@ -910,10 +910,10 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                 className="flex-1 bg-zinc-800 border border-zinc-600 text-zinc-300 text-[11px] px-1.5 py-0.5 focus:outline-none focus:border-amber-700"
               >
                 {[store.legacy, store.legacy2, getArchetypeRule(archetype ?? '')?.threeLegacies ? store.legacy3 : ''].filter(Boolean).map(l => {
-                  // the unit takes the Legion of this Legacy and pays its mark (the Legion benefits of the Index)
+                  // the unit takes the Legion of this Legacy and pays its Legion Army Trait (once per unit)
                   const lm = hhMarkFor(l, data.faction, u); const lt = lm?.legionTerm;
-                  const cost = !lt ? '' : u.is_vehicle ? lt.vehicleFlat : u.is_character ? lt.perCharacter : lt.perModel;
-                  return <option key={l} value={l}>{lm ? lm.legion : l}{cost ? ` (+${cost} ${u.is_vehicle || u.is_character ? 'pts' : 'pts/model'})` : ''}</option>;
+                  const cost = !lt ? '' : (u.is_vehicle || (u.is_monster && !u.is_character)) ? lt.vehicleFlat : u.is_character ? lt.perCharacter : lt.perModel;
+                  return <option key={l} value={l}>{lm ? lm.legion : l}{cost ? ` (+${cost} pts)` : ''}</option>;
                 })}
               </select>
             </div>

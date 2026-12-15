@@ -120,10 +120,12 @@
         }
     ],
     "abilities": [
-        "Combat squads, They Shall Know No Fear, Ultramarines Legion, Ward(5+)"
+        "Combat squads, They Shall Know No Fear, Ward(5+)"
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Ultramarines Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

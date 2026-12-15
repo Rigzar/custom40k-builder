@@ -129,10 +129,13 @@
         }
     ],
     "abilities": [
-        "Daemon, They Shall Know No Fear, Word Bearers Legion"
+        "Daemon, They Shall Know No Fear"
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Traitor",
+        "Word Bearers Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

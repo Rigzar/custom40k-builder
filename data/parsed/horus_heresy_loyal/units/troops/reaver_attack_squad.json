@@ -128,10 +128,12 @@
         }
     ],
     "abilities": [
-        "Combat squads, Sons of Horus Legion, They Shall Know No Fear, Vanguard"
+        "Combat squads, They Shall Know No Fear, Vanguard"
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Sons of Horus Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

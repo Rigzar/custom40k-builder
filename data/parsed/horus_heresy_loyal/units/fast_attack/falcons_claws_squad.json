@@ -124,11 +124,13 @@
         }
     ],
     "abilities": [
-        "Outflank, They Shall Know No Fear, White Scars Legion",
+        "Outflank, They Shall Know No Fear",
         "Smoke grenades: The unit may use its Smoke grenades once per game (as the Seeker Squad)."
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "White Scars Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

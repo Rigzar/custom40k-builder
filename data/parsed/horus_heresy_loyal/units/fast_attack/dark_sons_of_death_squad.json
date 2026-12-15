@@ -240,10 +240,12 @@
         }
     ],
     "abilities": [
-        "Combat squads, Deep strike, They Shall Know No Fear, White Scars Legion"
+        "Combat squads, Deep strike, They Shall Know No Fear"
     ],
     "unit_type": "Jump pack infantry",
-    "keywords": [],
+    "keywords": [
+        "White Scars Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

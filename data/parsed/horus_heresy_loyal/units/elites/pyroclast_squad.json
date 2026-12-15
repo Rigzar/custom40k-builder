@@ -150,11 +150,13 @@
         }
     ],
     "abilities": [
-        "Combat squads, Salamanders Legion, They Shall Know No Fear, Unyielding, Ward(6+)",
+        "Combat squads, They Shall Know No Fear, Unyielding, Ward(6+)",
         "Drakenscale: All to wound rolls against the model suffer a -1 penalty."
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Salamanders Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

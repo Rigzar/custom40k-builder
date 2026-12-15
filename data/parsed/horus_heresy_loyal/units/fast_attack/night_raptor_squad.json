@@ -257,10 +257,12 @@
         }
     ],
     "abilities": [
-        "Combat squads, Deep strike, Night Lords Legion, They Shall Know No Fear, Vanguard"
+        "Combat squads, Deep strike, They Shall Know No Fear, Vanguard"
     ],
     "unit_type": "Jump pack infantry",
-    "keywords": [],
+    "keywords": [
+        "Night Lords Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

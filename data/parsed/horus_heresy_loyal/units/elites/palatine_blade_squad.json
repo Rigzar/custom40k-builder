@@ -81,12 +81,14 @@
     ],
     "option_groups": [],
     "abilities": [
-        "They Shall Know No Fear, Emperor's Children Legion",
+        "They Shall Know No Fear",
         "Skill Unmatched: The unit may re-roll 1 to hit and 1 to wound roll each activation per model.",
         "Armory melee weapons: Every model got access to melee weapons from the Armory. May not select weapons with the \"Slow\" or \"Unwieldy\" rule."
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Emperor's Children Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

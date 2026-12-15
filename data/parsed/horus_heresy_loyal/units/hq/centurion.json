@@ -58,8 +58,17 @@
             "points": 85
         }
     ],
-    "equipped_with": "A Centurion is equipped with: Frag grenades; Krak grenades. A Master of Signals is equipped with: Cognis-signum; Vox disruptor array; Auspex scanner; Nuncio-vox; Frag grenades; Krak grenades. A Delegatus is equipped with: Frag grenades; Krak grenades. A Vigilator is equipped with: Master-crafted Nemesis-Bolter; Frag grenades; Krak grenades; Melta bombs. A Pathfinder is equipped with: Frag grenades; Krak grenades. A Legion Herald is equipped with: Legion Standard; Frag grenades; Krak grenades. A Siege Breaker is equipped with: Nuncio vox; 3 Phosphex bomb; Frag grenades; Krak grenades. A Moritat is equipped with: 2 Bolt pistol; Frag grenades; Krak grenades; Rad grenades An Armistos is equipped with: Master-crafted heavy bolter; Frag grenades; Krak grenades.",
+    "equipped_with": "A Centurion is equipped with: Frag grenades; Krak grenades. A Master of Signals is equipped with: Cognis-signum; Vox disruptor array; Auspex scanner; Nuncio-vox; Frag grenades; Krak grenades. A Delegatus is equipped with: Frag grenades; Krak grenades. A Vigilator is equipped with: Master-crafted Nemesis-Bolter; Frag grenades; Krak grenades; Melta bombs. A Pathfinder is equipped with: Frag grenades; Krak grenades. A Legion Herald is equipped with: Legion Standard; Frag grenades; Krak grenades. A Siege Breaker is equipped with: Nuncio vox; 3 Phosphex bomb; Frag grenades; Krak grenades. A Moritat is equipped with: 2 Bolt pistol; Frag grenades; Krak grenades; Rad grenades An Armistos is equipped with: Master-crafted heavy bolter; Frag grenades; Krak grenades. A Nullifactor Primus is equipped with: Cataphractii Terminator armour; Aether-shock maul; Frag grenades; Krak grenades. A Warmonger is equipped with: Frag grenades; Krak grenades.",
     "weapons": [
+        {
+            "name": "Aether-shock maul",
+            "range": "-",
+            "type": "Melee",
+            "s": "+2",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Psi-shock"
+        },
         {
             "name": "Frag grenades",
             "range": "6\"",
@@ -338,6 +347,7 @@
                     "effect": {
                         "grants_abilities": [
                             "Art of Destruction: Once per battle-round, a friendly unit within 6\" of a Siege Breaker gains the Tank Hunter ability.",
+                            "Phosphex armaments: Any Legion Rapier battery may purchase the \"Phosphex Canister shot\" ammunition.",
                             "Wargear: Nuncio vox; 3 Phosphex bomb."
                         ],
                         "grants_weapons": [
@@ -364,10 +374,24 @@
                     "points": 25,
                     "effect": {
                         "grants_abilities": [
-                            "Armistos: This model gains the Unyielding ability."
+                            "Armistos: This model gains the Unyielding ability. Any attached unit's ranged Heavy weapons gain the \"Master-crafted\" ability."
                         ],
                         "grants_weapons": [
                             "Master-crafted heavy bolter"
+                        ]
+                    }
+                },
+                {
+                    "name": "Nullifactor Primus",
+                    "points": 0,
+                    "effect": {
+                        "grants_abilities": [
+                            "Credo Annihilato: When joined by a Legion Cataphractii Terminator Squad at the start of the game, the attached unit also gains the Hexagrammatic wards ability for the rest of the game.",
+                            "Hexagrammatic wards: All attacks made by this model that targets a model with the \"Daemon\" or \"Greater Daemon\" ability gain the Soul burn(5+) ability.",
+                            "Wargear: Cataphractii Terminator armour."
+                        ],
+                        "grants_weapons": [
+                            "Aether-shock maul"
                         ]
                     }
                 }
@@ -422,7 +446,7 @@
             ]
         },
         {
-            "header": "A Moritat may replace 2 Bolt pistols for",
+            "header": "A Moritat may replace both Bolt pistols for",
             "constraint": {
                 "type": "one"
             },
@@ -507,15 +531,5 @@
     "advisor": false,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 77,
-    "armory": [
-        {
-            "name": "-",
-            "categories": [
-                "weapons",
-                "gear"
-            ],
-            "conditions": ""
-        }
-    ]
+    "min_cost": 77
 }

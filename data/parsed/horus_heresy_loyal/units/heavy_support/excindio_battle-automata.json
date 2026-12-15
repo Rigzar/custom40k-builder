@@ -206,11 +206,13 @@
         }
     ],
     "abilities": [
-        "Dark Angels Legion, Massive(5), Ward(5+)",
+        "Massive(5), Ward(5+)",
         "Favoured enemy"
     ],
     "unit_type": "Monstrous Infantry",
-    "keywords": [],
+    "keywords": [
+        "Dark Angels Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

@@ -141,13 +141,15 @@
         }
     ],
     "abilities": [
-        "Deep strike, Thousand Sons Legion, Massive(1), Unyielding, Ward(5+)",
+        "Deep strike, Massive(1), Unyielding, Ward(5+)",
         "Psyker: A Scarab Occult Sorcerer may cast and/or deny 1 psychic power. He knows smite as well as one psychic power of a chosen discipline.",
         "Note: If the unit consists of 9 models, another Scarab Occult Terminator's Inferno Combi-bolter may be replaced.",
         "Note: If the unit consists of 9 models, an additional Scarab Occult Terminator may receive a Hellfyre missile rack."
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Thousand Sons Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,

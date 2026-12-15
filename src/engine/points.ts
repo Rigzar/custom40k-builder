@@ -386,13 +386,15 @@ export function computeUnitPoints(item: RosterEntry, unit: Unit, archetype: stri
     }
   }
 
-  // Horus Heresy: the mark of the Legion is on EVERY unit of the army (the Legion of its Legacy, or of the special unit itself) and has its price per model,
-  // for a character model, or flat for a vehicle (the Index of the sheet) - like a Mark of Chaos in the Chaos Space Marines.
+  // Horus Heresy: the mark of the Legion is the Legion Army Trait of the sheet, on EVERY unit of the army (the Legion of its Legacy, or of the special unit itself). Like every Army Trait it is paid per unit
+  // (not per model): one price for a normal unit, one for a character model, one shared by Monstrous Creatures and vehicles (Army Customisation > LEGION TRAITS).
   if (!item.factionSource) {
     const lt = hhMarkFor(legacy, faction, unit)?.legionTerm;
     if (lt) {
-      if (unit.is_vehicle) total += (lt.vehicleFlat ?? 0) * item.size;
-      else total += ((unit.is_character || unit.is_monster) ? (lt.perCharacter ?? 0) : (lt.perModel ?? 0)) * item.size;
+      if (unit.is_vehicle) total += lt.vehicleFlat ?? 0;
+      else if (unit.is_character) total += lt.perCharacter ?? 0;
+      else if (unit.is_monster) total += lt.vehicleFlat ?? 0;
+      else total += lt.perModel ?? 0;
     }
   }
 
