@@ -858,7 +858,11 @@ const optionalWeapons = new Map<string, Set<string>>();
           const groupCopies = perCopySwap
             ? Math.max(...(g.replaces ?? []).map(n => weaponCopiesPerModel(unit.equipped_with, n, g.requires_choice)))
             : copies;
-          if (groupCopies > 1 && ((replaceGroupCountByName.get(name) ?? 0) >= groupCopies || singleCopySwap || perCopySwap)) {
+          // "swap BOTH <weapon>" takes every copy off the model in one action, so the swap is not one-copy-at-a-time even when
+          // two groups (a per-N one and an "all remaining models" one, Mounted Pistoleers) replace the same weapon: the weapon is gone
+          // once every model took a swap, and the default item.size threshold says exactly that.
+          const swapsBoth = /\bboth\b/i.test(g.header ?? '');
+          if (groupCopies > 1 && !swapsBoth && ((replaceGroupCountByName.get(name) ?? 0) >= groupCopies || singleCopySwap || perCopySwap)) {
             replacedWeaponThreshold.set(name, item.size * groupCopies);
           }
         }
