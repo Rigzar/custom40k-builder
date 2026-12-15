@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v195l_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v196_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,311 +56,196 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: Core Rules 1.50, Hastarii, Harlequin Army Customisation and an Experimental rules switch",
-    intro: "The December sheets are in: Core Rules 1.50 (Strength D, skip token, any number of Dedicated Transports), the new Hastarii for Mechanicus, army customisation for Harlequins and a Preferences switch for the experimental rules of Custodes and Necrons.",
+    title: "{v}: Eldar, Imperial Guard, Necrons and Space Marines sheets, and Core Rules 1.50 text changes",
+    intro: "The new sheets are in (Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, plus Orks, Tyranids and Leagues of Votann), the Core Rules 1.50 text changed in three places, and the Mounted Pistoleers swap is fixed.",
     install: "",
     sections: [
       { label: "General", rows: [
-        ["Skirmish weapon Damage", "A weapon with Damage 3 or better on a unit's datasheet, or bought from its own options (Conversion beamer, Mining laser, Demolisher cannon), is now an error in Skirmish, and the \"hide units not legal in Skirmish\" switch hides the 37 units that start with one."],
-        ["Core Rules 1.50", "Strength D no longer penetrates AV 10 or less automatically (an armor penetration roll of 2+ always penetrates), the skip token is used instead of activating and cannot be used two turns in a row, and Pinned halves only the movement statistic."],
-        ["Dedicated Transports", "Any number may be taken, as long as an eligible unit starts the game inside them: the cap now counts every unit that can embark, not only plain Infantry. Skirmish stays at 0-1."],
-        ["Experimental rules switch", "Preferences has a new \"Experimental rules\" box, off by default. With it on, an army whose faction has experimental rules (Custodes: incoming Strength -1; Necrons: Gauss -1 AP, Tesla Sunder) is saved and shown with an \"Experimental\" tag, and the print gets the rules block (Rigzar)."],
-        ["Sheets updated", "Custodes 1.10, Eldar 1.15, Dark Eldar 1.11, Necrons 1.16, Mechanicus 1.8, Harlequins 1.6, Imperial Guard, Space Marines, Tyranids, Chaos Space Marines, Knight Households and T'au."],
-        ["Translations", "About 220 datasheet ability sentences that were still in English now have German, Spanish, Russian and Japanese text (machine-assisted, not yet checked by native speakers)."],
-        ["Wiki translations", "The Core Rules formation cards, the Orks army rules and a few Space Marines Armory notes were still in English in German, Spanish, Russian and Japanese; they are translated now."],
-      ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Hastarii", "Hastarii Exterminators (Elites, 235 pts) and Hastarii Fusiliers (Heavy Support, 340 pts) are in."],
-      ] },
-      { label: "Harlequins", rows: [
-        ["Army customisation", "New archetypes Faolchu's Blade (Skyweavers and Voidweavers as Troops), The Heroes Path (third HQ slot, Great Harlequin becomes an Elite) and Visitors from the webway, plus the Dark, Light and Twilight traits."],
-      ] },
-      { label: "Adeptus Custodes", rows: [
-        ["Vertus Praetors", "Minimum unit size is now 2."],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Bloodletters and Bloodcrushers", "Brass armor now gives the 3+ save. It was priced but never changed the save."],
+        ["Core Rules 1.50", "Advance no longer repeats the 1\" distance from enemy models, vehicles (friendly or enemy) must be bypassed when moving, and the Leadership test of Suppressive Fire is taken after all of the unit's ranged attacks are resolved."],
+        ["Sheets updated", "Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, Orks, Tyranids and Leagues of Votann."],
       ] },
       { label: "Eldar", rows: [
-        ["Warp Spider Exarch", "The Exarch's Powerblades went to the whole squad (5x). They are now 1x."],
-        ["Distortion", "The rule tooltip now matches the ability text: -1 to armor penetration and wound rolls."],
-        ["Hemlock Wraithfighter", "Half the shots."],
+        ["Wraithblades and Wraithlord", "The Wraithblades' Ghostaxe and Ghostswords have no range, and the Wraithlord's Bright lance is Armorbane(2)."],
       ] },
       { label: "Imperial Guard", rows: [
-        ["Command Squads", "The Platoon and Company Command Squads let you swap up to four Lasguns for Special weapons one by one, as the sheet says, instead of an all-or-nothing choice that gave plasma guns to every model."],
-        ["Penal Legion Squad", "The squad's one upgrade per model (Lasgun, or Close combat weapon and Las pistol) now counts every model: a squad of 10 reads 9x and 1x, not 1x and 2x (GH#336)."],
-        ["Tempestus Scions", "Captains can now be taken, as the sheet says."],
-        ["Fanatism", "Costs 5 points."],
+        ["Tempestus Scions", "Can be taken in Skirmish."],
       ] },
-      { label: "Imperial Navy", rows: [
-        ["Henchman Warband", "The Navy's Henchman Warband now talks about the Rogue Trader and the Rogue Trader Majoris (6 or 12 specialist models), not the Inquisitor Lord."],
+      { label: "Knight Households", rows: [
+        ["Mounted Pistoleers", "When every model swaps both Hot-shot las pistols, the pistol no longer stays on the datasheet."],
+      ] },
+      { label: "Leagues of Votann", rows: [
+        ["Frontier Momentum", "Wording updated to match the sheet."],
       ] },
       { label: "Necrons", rows: [
-        ["Triarch Stalker", "The Reinforced forelimbs weapon is AT(1), Extra Attack(2), and the upgrade only gives WS 3+ (no longer +2 Attacks)."],
-        ["Canoptek", "Scarabs' explosion is Strength 4, AP -1; the Doomstalker has a second firing profile for the Doomsday blaster."],
+        ["Destroyer Cult", "Can take the Hexmark Destroyer."],
+        ["Canoptek", "The Reanimator and the Doomstalker gain Move through cover, and the Doomstalker costs 242 points."],
+        ["Triarch Stalker", "Its Twin heavy gauss cannon is AT(3) and Gauss."],
+        ["Tachyon arrow", "Strength D instead of 10."],
+      ] },
+      { label: "Orks", rows: [
+        ["Character units", "The unit type of the Boss, Big Mek, Dok, Head Honcho, Weirdboy, Mekboyz, Painboyz and Banna Wava reads \"Character, Infantry\"; the Gretchins' and Snotlings' text says Characters cannot join them."],
       ] },
       { label: "Space Marines", rows: [
-        ["1st Company", "Honor Guard taken as Troops now counts towards the Troops minimum, so the requirement no longer asks for more Troops (R'shar)."],
-        ["Intercessor Squad", "A heavy weapon bought for an Intercessor now takes a Bolt rifle off the count: five Intercessors with one Heavy bolter read 4 Bolt rifles, not 5 (mattrubin)."],
-        ["Watch spear", "Only for Lieutenants. Two more items in the Salamanders armory."],
+        ["Reiver Marines", "Gain Hunter and lose Precision insertion."],
       ] },
       { label: "Tyranids", rows: [
-        ["Prime and Von Ryan's", "The Tyranid Prime gains 1 Attack; Von Ryan's Leaper Brood gains +1 Strength and +1 Toughness and moves to Fast Attack."],
-      ] },
-      { label: "Bugs", rows: [
-        ["Battle-Pilgrym swap (TeCrisis)", "The Horus Heresy Skitarii Battle-Pilgrym Corpus option to swap the Voltlock arquebus added eight of each weapon and kept the arquebus; it now takes one away and adds one Power sword and one Voltlock handgun."],
-        ["Escalation", "The Fellblade, Spartan and their Chaos versions: the Laser destroyer reads Armorbane(1), as the sheet and Core Rules say, not Lance(1)."],
-        ["Blood Ravens I.O.U", "The I.O.U picker showed the Reaver Lord's heading. It now shows the sheet's text, and no longer applies \"only for xy\" requirements to the item it fetches."],
-        ["Blood Ravens I.O.U", "Tyranid Biomorphs are no longer offered: they are not weapon or equipment items."],
-        ["Armory access", "The Armory is now read from each model's own entry instead of two unit flags. Legion of the Damned (Sergeant and Ancient only) and the Indomitus Crusader and Bike Squad buttons are unchanged; Enginseers no longer pass the Armory to their Servitors; Henchman Warband added."],
+        ["Harpy", "No longer lists a Spore Mine cysts weapon."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Core Rules 1.50, Hastarii, Armeeanpassung der Harlequins und ein Schalter für experimentelle Regeln",
-    intro: "Die Dezember-Datenblätter sind eingearbeitet: Core Rules 1.50 (Stärke D, Skip-Marker, beliebig viele Dedicated Transports), die neuen Hastarii für Mechanicus, Armeeanpassung für Harlequins und ein Schalter in den Einstellungen für die experimentellen Regeln von Custodes und Necrons.",
+    title: "{v}: Datenblätter von Eldar, Imperial Guard, Necrons und Space Marines und Textänderungen der Core Rules 1.50",
+    intro: "Die neuen Datenblätter sind eingearbeitet (Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19 sowie Orks, Tyranids und Leagues of Votann), der Text der Core Rules 1.50 wurde an drei Stellen angepasst, und der Waffentausch der Mounted Pistoleers ist behoben.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
-        ["Waffenschaden in Skirmish", "Eine Waffe mit Schaden 3 oder höher im Datasheet einer Einheit oder aus ihren eigenen Optionen (Conversion beamer, Mining laser, Demolisher cannon) ist in Skirmish jetzt ein Fehler, und der Schalter \"In Skirmish nicht erlaubte Einheiten ausblenden\" blendet die 37 Einheiten aus, die mit einer solchen Waffe starten."],
-        ["Core Rules 1.50", "Stärke D durchschlägt Panzerung 10 oder weniger nicht mehr automatisch (ein Panzerungsdurchschlagswurf von 2+ durchschlägt immer), der Skip-Marker ersetzt das Aktivieren und kann nicht in zwei Runden hintereinander genutzt werden, und Pinned halbiert nur den Bewegungswert."],
-        ["Dedicated Transports", "Beliebig viele sind erlaubt, solange eine berechtigte Einheit das Spiel darin beginnt: Die Grenze zählt jetzt jede Einheit, die einsteigen kann, nicht nur normale Infanterie. Skirmish bleibt bei 0-1."],
-        ["Schalter für experimentelle Regeln", "Die Einstellungen haben ein neues Feld \"Experimentelle Regeln\", standardmäßig aus. Ist es an, wird eine Armee, deren Fraktion experimentelle Regeln hat (Custodes: eingehende Stärke -1; Necrons: Gauss -1 AP, Tesla Sunder), mit dem Kennzeichen \"Experimentell\" gespeichert und angezeigt, und der Druck enthält den Regelblock (Rigzar)."],
-        ["Datenblätter aktualisiert", "Custodes 1.10, Eldar 1.15, Dark Eldar 1.11, Necrons 1.16, Mechanicus 1.8, Harlequins 1.6, Imperial Guard, Space Marines, Tyranids, Chaos Space Marines, Knight Households und T'au."],
-        ["Übersetzungen", "Rund 220 Fähigkeitssätze auf Datenblättern, die noch englisch waren, gibt es jetzt auf Deutsch, Spanisch, Russisch und Japanisch (maschinell unterstützt, noch nicht von Muttersprachlern geprüft)."],
-        ["Wiki-Übersetzungen", "Die Formationskarten der Core Rules, die Armeeregeln der Orks und einige Armory-Hinweise der Space Marines waren auf Deutsch, Spanisch, Russisch und Japanisch noch englisch; sie sind jetzt übersetzt."],
-      ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Hastarii", "Hastarii Exterminators (Elite, 235 Pkt.) und Hastarii Fusiliers (Schwere Unterstützung, 340 Pkt.) sind dabei."],
-      ] },
-      { label: "Harlequins", rows: [
-        ["Armeeanpassung", "Neue Archetypen Faolchu's Blade (Skyweavers und Voidweavers als Truppen), The Heroes Path (dritter HQ-Platz, Great Harlequin wird Elite) und Visitors from the webway, dazu die Merkmale Dark, Light und Twilight."],
-      ] },
-      { label: "Adeptus Custodes", rows: [
-        ["Vertus Praetors", "Die Mindestgröße der Einheit ist jetzt 2."],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Bloodletters und Bloodcrushers", "Brass armor gibt jetzt den 3+-Rettungswurf. Sie wurde berechnet, änderte aber nie den Rettungswurf."],
+        ["Core Rules 1.50", "Advance wiederholt den Abstand von 1\" zu gegnerischen Modellen nicht mehr, Fahrzeuge (eigene wie gegnerische) müssen beim Bewegen umgangen werden, und der Ld-Test von Suppressive Fire wird abgelegt, nachdem alle Fernkampfangriffe der Einheit abgehandelt sind."],
+        ["Datenblätter aktualisiert", "Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, Orks, Tyranids und Leagues of Votann."],
       ] },
       { label: "Eldar", rows: [
-        ["Warp Spider Exarch", "Die Powerblades des Exarchen gingen an die ganze Einheit (5x). Jetzt sind es 1x."],
-        ["Distortion", "Der Regel-Tooltip entspricht jetzt dem Fähigkeitstext: -1 auf Rüstungsdurchschlag und Verwundungswürfe."],
-        ["Hemlock Wraithfighter", "Halbe Schusszahl."],
+        ["Wraithblades und Wraithlord", "Ghostaxe und Ghostswords der Wraithblades haben keine Reichweite, und die Bright lance des Wraithlord hat Armorbane(2)."],
       ] },
       { label: "Imperial Guard", rows: [
-        ["Command Squads", "Platoon und Company Command Squad können bis zu vier Lasguns einzeln gegen Spezialwaffen tauschen, wie das Blatt es sagt, statt einer Alles-oder-nichts-Wahl, die jedem Modell Plasmawerfer gab."],
-        ["Penal Legion Squad", "Die eine Aufwertung pro Modell der Einheit (Lasgun oder Close combat weapon und Las pistol) zählt jetzt jedes Modell: eine Einheit mit 10 Modellen zeigt 9x und 1x, nicht 1x und 2x (GH#336)."],
-        ["Tempestus Scions", "Captains können jetzt gewählt werden, wie in der Tabelle."],
-        ["Fanatism", "Kostet 5 Punkte."],
+        ["Tempestus Scions", "Können in Skirmish gewählt werden."],
       ] },
-      { label: "Imperial Navy", rows: [
-        ["Henchman Warband", "Die Henchman Warband der Navy nennt jetzt den Rogue Trader und den Rogue Trader Majoris (6 oder 12 Spezialistenmodelle), nicht den Inquisitor Lord."],
+      { label: "Knight Households", rows: [
+        ["Mounted Pistoleers", "Tauschen alle Modelle beide Hot-shot las pistols, bleibt die Pistole nicht mehr auf dem Datenblatt stehen."],
+      ] },
+      { label: "Leagues of Votann", rows: [
+        ["Frontier Momentum", "Wortlaut an das Datenblatt angepasst."],
       ] },
       { label: "Necrons", rows: [
-        ["Triarch Stalker", "Die Waffe Reinforced forelimbs ist AT(1), Extra Attack(2), und das Upgrade gibt nur noch WS 3+ (nicht mehr +2 Attacken)."],
-        ["Canoptek", "Die Explosion der Scarabs ist Stärke 4, AP -1; der Doomstalker hat ein zweites Feuerprofil für den Doomsday blaster."],
+        ["Destroyer Cult", "Kann den Hexmark Destroyer wählen."],
+        ["Canoptek", "Reanimator und Doomstalker erhalten Move through cover, und der Doomstalker kostet 242 Punkte."],
+        ["Triarch Stalker", "Seine Twin heavy gauss cannon hat AT(3) und Gauss."],
+        ["Tachyon arrow", "Stärke D statt 10."],
+      ] },
+      { label: "Orks", rows: [
+        ["Charaktereinheiten", "Der Einheitentyp von Boss, Big Mek, Dok, Head Honcho, Weirdboy, Mekboyz, Painboyz und Banna Wava lautet \"Character, Infantry\"; der Text der Gretchins und Snotlings sagt, dass Charaktere sich ihnen nicht anschließen können."],
       ] },
       { label: "Space Marines", rows: [
-        ["1st Company", "Ein als Troops genommener Honor Guard zählt jetzt zum Troops-Minimum, die Anforderung verlangt also nicht mehr zusätzliche Troops (R'shar)."],
-        ["Intercessor Squad", "Eine für einen Intercessor gekaufte schwere Waffe nimmt jetzt ein Bolt rifle von der Zahl: fünf Intercessors mit einem Heavy bolter zeigen 4 Bolt rifles, nicht 5 (mattrubin)."],
-        ["Watch spear", "Nur für Lieutenants. Zwei weitere Gegenstände in der Salamanders-Armory."],
+        ["Reiver Marines", "Erhalten Hunter und verlieren Precision insertion."],
       ] },
       { label: "Tyranids", rows: [
-        ["Prime und Von Ryan's", "Der Tyranid Prime erhält 1 Attacke; Von Ryan's Leaper Brood erhält +1 Stärke und +1 Widerstand und wechselt zu Fast Attack."],
-      ] },
-      { label: "Fehler", rows: [
-        ["Battle-Pilgrym-Tausch (TeCrisis)", "Die Option der Horus-Heresy-Skitarii Battle-Pilgrym Corpus, die Voltlock arquebus zu tauschen, fügte acht von jeder Waffe hinzu und behielt die arquebus; jetzt nimmt sie eine weg und fügt ein Power sword und eine Voltlock handgun hinzu."],
-        ["Escalation", "Fellblade, Spartan und ihre Chaos-Versionen: Der Laser destroyer lautet Armorbane(1), wie im Datenblatt und in den Core Rules, nicht Lance(1)."],
-        ["Blood Ravens I.O.U", "Die I.O.U-Auswahl zeigte die Überschrift des Reaver Lord. Sie zeigt jetzt den Text der Tabelle und wendet \"only for xy\"-Voraussetzungen auf den geholten Gegenstand nicht mehr an."],
-        ["Blood Ravens I.O.U", "Tyranid-Biomorphe werden nicht mehr angeboten: Sie sind keine Waffen- oder Ausrüstungsgegenstände."],
-        ["Armory-Zugang", "Der Armory-Zugang wird jetzt aus dem Eintrag jedes Modells gelesen statt aus zwei Einheiten-Flags. Legion of the Damned (nur Sergeant und Ancient) sowie die Buttons von Indomitus Crusader und Bike Squad bleiben unverändert; Enginseers geben die Armory nicht mehr an ihre Servitors weiter; Henchman Warband ergänzt."],
+        ["Harpy", "Führt keine Waffe Spore Mine cysts mehr auf."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: Core Rules 1.50, Hastarii, personalización de ejército de Harlequins e interruptor de reglas experimentales",
-    intro: "Las hojas de diciembre están dentro: Core Rules 1.50 (Fuerza D, ficha de salto, cualquier número de Transportes Dedicados), los nuevos Hastarii de Mechanicus, personalización de ejército para Harlequins y un interruptor en Preferencias para las reglas experimentales de Custodes y Necrons.",
+    title: "{v}: hojas de Eldar, Imperial Guard, Necrons y Space Marines, y cambios de texto en las Core Rules 1.50",
+    intro: "Entran las hojas nuevas (Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, además de Orks, Tyranids y Leagues of Votann), el texto de las Core Rules 1.50 cambia en tres sitios y se arregla el cambio de armas de los Mounted Pistoleers.",
     install: "",
     sections: [
       { label: "General", rows: [
-        ["Daño de armas en Skirmish", "Un arma con Daño 3 o más en la ficha de una unidad, o comprada de sus propias opciones (Conversion beamer, Mining laser, Demolisher cannon), ahora es un error en Skirmish, y el interruptor \"ocultar unidades no legales en Skirmish\" oculta las 37 unidades que empiezan con una."],
-        ["Core Rules 1.50", "La Fuerza D ya no penetra automáticamente el blindaje 10 o menos (una tirada de penetración de 2+ siempre penetra), la ficha de salto se usa en lugar de activar y no puede usarse dos turnos seguidos, y Pinned reduce a la mitad solo el movimiento."],
-        ["Transportes Dedicados", "Se puede llevar cualquier número, siempre que una unidad elegible empiece la partida dentro: el tope cuenta ahora cada unidad que puede embarcar, no solo la Infantería normal. Skirmish sigue en 0-1."],
-        ["Interruptor de reglas experimentales", "Preferencias tiene una casilla nueva \"Reglas experimentales\", apagada por defecto. Con ella activa, un ejército cuya facción tiene reglas experimentales (Custodes: Fuerza entrante -1; Necrons: Gauss -1 AP, Tesla Sunder) se guarda y se muestra con la etiqueta \"Experimental\", y la impresión incluye el bloque de reglas (Rigzar)."],
-        ["Hojas actualizadas", "Custodes 1.10, Eldar 1.15, Dark Eldar 1.11, Necrons 1.16, Mechanicus 1.8, Harlequins 1.6, Imperial Guard, Space Marines, Tyranids, Chaos Space Marines, Knight Households y T'au."],
-        ["Traducciones", "Unas 220 frases de habilidades de ficha que seguían en inglés ya tienen texto en alemán, español, ruso y japonés (con ayuda de traducción automática, aún sin revisar por nativos)."],
-        ["Traducciones del wiki", "Las tarjetas de formación de las Core Rules, las reglas de ejército de Orks y algunas notas de la armería de Space Marines seguían en inglés en alemán, español, ruso y japonés; ya están traducidas."],
-      ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Hastarii", "Hastarii Exterminators (Elites, 235 pts) y Hastarii Fusiliers (Apoyo pesado, 340 pts) ya están."],
-      ] },
-      { label: "Harlequins", rows: [
-        ["Personalización de ejército", "Arquetipos nuevos Faolchu's Blade (Skyweavers y Voidweavers como Tropas), The Heroes Path (tercer hueco de HQ, el Great Harlequin pasa a Élite) y Visitors from the webway, más los rasgos Dark, Light y Twilight."],
-      ] },
-      { label: "Adeptus Custodes", rows: [
-        ["Vertus Praetors", "El tamaño mínimo de la unidad es ahora 2."],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Bloodletters y Bloodcrushers", "Brass armor ahora da la salvación 3+. Tenía precio pero nunca cambiaba la salvación."],
+        ["Core Rules 1.50", "Advance ya no repite la distancia de 1\" a los modelos enemigos, los vehículos (amigos o enemigos) deben rodearse al mover, y la prueba de Ld de Suppressive Fire se hace después de resolver todos los ataques a distancia de la unidad."],
+        ["Hojas actualizadas", "Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, Orks, Tyranids y Leagues of Votann."],
       ] },
       { label: "Eldar", rows: [
-        ["Warp Spider Exarch", "Las Powerblades del Exarch iban a toda la escuadra (5x). Ahora son 1x."],
-        ["Distortion", "El tooltip de la regla ahora coincide con el texto de la habilidad: -1 a la penetración de armadura y a las tiradas de herir."],
-        ["Hemlock Wraithfighter", "La mitad de los disparos."],
+        ["Wraithblades y Wraithlord", "El Ghostaxe y las Ghostswords de los Wraithblades no tienen alcance, y la Bright lance del Wraithlord es Armorbane(2)."],
       ] },
       { label: "Imperial Guard", rows: [
-        ["Command Squads", "Los Platoon y Company Command Squads pueden cambiar hasta cuatro Lasguns por armas especiales una a una, como dice la hoja, en vez de una opción de todo o nada que daba plasma a cada modelo."],
-        ["Penal Legion Squad", "La mejora única por modelo de la escuadra (Lasgun, o Close combat weapon y Las pistol) ahora cuenta a cada modelo: una escuadra de 10 muestra 9x y 1x, no 1x y 2x (GH#336)."],
-        ["Tempestus Scions", "Ya se pueden coger Captains, como dice la hoja."],
-        ["Fanatism", "Cuesta 5 puntos."],
+        ["Tempestus Scions", "Se pueden elegir en Skirmish."],
       ] },
-      { label: "Imperial Navy", rows: [
-        ["Henchman Warband", "El Henchman Warband de la Navy ahora habla del Rogue Trader y del Rogue Trader Majoris (6 o 12 modelos especialistas), no del Inquisitor Lord."],
+      { label: "Knight Households", rows: [
+        ["Mounted Pistoleers", "Cuando todos los modelos cambian ambas Hot-shot las pistols, la pistola ya no se queda en la hoja de la unidad."],
+      ] },
+      { label: "Leagues of Votann", rows: [
+        ["Frontier Momentum", "Texto ajustado a la hoja."],
       ] },
       { label: "Necrons", rows: [
-        ["Triarch Stalker", "El arma Reinforced forelimbs es AT(1), Extra Attack(2) y la mejora solo da WS 3+ (ya no +2 Ataques)."],
-        ["Canoptek", "La explosión de los Scarabs es Fuerza 4, AP -1; el Doomstalker tiene un segundo perfil de disparo para el Doomsday blaster."],
+        ["Destroyer Cult", "Puede llevar el Hexmark Destroyer."],
+        ["Canoptek", "El Reanimator y el Doomstalker ganan Move through cover, y el Doomstalker cuesta 242 puntos."],
+        ["Triarch Stalker", "Su Twin heavy gauss cannon es AT(3) y Gauss."],
+        ["Tachyon arrow", "Fuerza D en lugar de 10."],
+      ] },
+      { label: "Orks", rows: [
+        ["Unidades Character", "El tipo de unidad del Boss, Big Mek, Dok, Head Honcho, Weirdboy, Mekboyz, Painboyz y Banna Wava dice \"Character, Infantry\"; el texto de los Gretchins y Snotlings dice que los Characters no pueden unirse a ellos."],
       ] },
       { label: "Space Marines", rows: [
-        ["1st Company", "El Honor Guard tomado como Troops ahora cuenta para el mínimo de Troops, así que el requisito ya no pide más Troops (R'shar)."],
-        ["Intercessor Squad", "Un arma pesada comprada para un Intercessor ahora quita un Bolt rifle del recuento: cinco Intercessors con un Heavy bolter muestran 4 Bolt rifles, no 5 (mattrubin)."],
-        ["Watch spear", "Solo para Lieutenants. Dos objetos más en la armería de Salamanders."],
+        ["Reiver Marines", "Ganan Hunter y pierden Precision insertion."],
       ] },
       { label: "Tyranids", rows: [
-        ["Prime y Von Ryan's", "El Tyranid Prime gana 1 Ataque; Von Ryan's Leaper Brood gana +1 Fuerza y +1 Resistencia y pasa a Ataque rápido."],
-      ] },
-      { label: "Errores", rows: [
-        ["Cambio del Battle-Pilgrym (TeCrisis)", "La opción del Battle-Pilgrym Corpus de los Skitarii de Horus Heresy para cambiar la Voltlock arquebus añadía ocho de cada arma y se quedaba con la arquebus; ahora quita una y añade una Power sword y una Voltlock handgun."],
-        ["Escalation", "Fellblade, Spartan y sus versiones Chaos: el Laser destroyer pone Armorbane(1), como dicen la hoja y las Core Rules, no Lance(1)."],
-        ["Blood Ravens I.O.U", "El selector del I.O.U mostraba el título del Reaver Lord. Ahora muestra el texto de la hoja y ya no aplica los requisitos \"only for xy\" al objeto que coge."],
-        ["Blood Ravens I.O.U", "Los biomorfos de Tyranids ya no se ofrecen: no son armas ni equipo."],
-        ["Acceso a la Armería", "La Armería se lee ahora de la entrada de cada modelo en lugar de dos banderas de unidad. Legion of the Damned (solo Sergeant y Ancient) y los botones de Indomitus Crusader y Bike Squad no cambian; los Enginseers ya no pasan la Armería a sus Servitors; Henchman Warband añadida."],
+        ["Harpy", "Ya no lista un arma Spore Mine cysts."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: Core Rules 1.50, Hastarii, настройка армии Harlequins и переключатель экспериментальных правил",
-    intro: "Декабрьские листы применены: Core Rules 1.50 (Сила D, жетон пропуска, любое число Dedicated Transports), новые Hastarii для Mechanicus, настройка армии для Harlequins и переключатель в настройках для экспериментальных правил Custodes и Necrons.",
+    title: "{v}: листы Eldar, Imperial Guard, Necrons и Space Marines и правки текста Core Rules 1.50",
+    intro: "Новые листы внесены (Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, а также Orks, Tyranids и Leagues of Votann), текст Core Rules 1.50 изменён в трёх местах, а обмен оружия у Mounted Pistoleers исправлен.",
     install: "",
     sections: [
       { label: "Общее", rows: [
-        ["Урон оружия в Skirmish", "Оружие с уроном 3 или выше в датащите отряда или купленное из его собственных опций (Conversion beamer, Mining laser, Demolisher cannon) теперь ошибка в Skirmish, а переключатель «скрыть отряды, недоступные в Skirmish» скрывает 37 отрядов, которые начинают с таким оружием."],
-        ["Core Rules 1.50", "Сила D больше не пробивает броню 10 и ниже автоматически (бросок на пробитие 2+ пробивает всегда), жетон пропуска используется вместо активации и не может применяться два хода подряд, а Pinned уменьшает вдвое только движение."],
-        ["Dedicated Transports", "Можно брать любое число, если подходящий отряд начинает игру внутри: предел теперь считает каждый отряд, который может сесть, а не только обычную пехоту. В Skirmish по-прежнему 0-1."],
-        ["Переключатель экспериментальных правил", "В настройках появилась галочка «Экспериментальные правила», по умолчанию выключена. Когда она включена, армия, у фракции которой есть экспериментальные правила (Custodes: входящая Сила -1; Necrons: Gauss -1 AP, Tesla Sunder), сохраняется и показывается с меткой «Экспериментально», а в печать добавляется блок правил (Rigzar)."],
-        ["Листы обновлены", "Custodes 1.10, Eldar 1.15, Dark Eldar 1.11, Necrons 1.16, Mechanicus 1.8, Harlequins 1.6, Imperial Guard, Space Marines, Tyranids, Chaos Space Marines, Knight Households и T'au."],
-        ["Переводы", "Около 220 предложений способностей в карточках, остававшихся на английском, теперь есть на немецком, испанском, русском и японском (с машинной помощью, пока без проверки носителями языка)."],
-        ["Переводы вики", "Карточки построения в Core Rules, правила армии Orks и несколько заметок об арсенале Space Marines оставались на английском в немецком, испанском, русском и японском; теперь они переведены."],
-      ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Hastarii", "Добавлены Hastarii Exterminators (Элита, 235 очк.) и Hastarii Fusiliers (Тяжёлая поддержка, 340 очк.)."],
-      ] },
-      { label: "Harlequins", rows: [
-        ["Настройка армии", "Новые архетипы Faolchu's Blade (Skyweavers и Voidweavers как Основа), The Heroes Path (третий слот HQ, Great Harlequin становится Элитой) и Visitors from the webway, а также черты Dark, Light и Twilight."],
-      ] },
-      { label: "Adeptus Custodes", rows: [
-        ["Vertus Praetors", "Минимальный размер отряда теперь 2."],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Bloodletters и Bloodcrushers", "Brass armor теперь даёт спасбросок 3+. Она стоила очки, но спасбросок не менялся."],
+        ["Core Rules 1.50", "Advance больше не повторяет дистанцию 1\" до вражеских моделей, технику (свою и вражескую) нужно обходить при движении, а проверка Ld от Suppressive Fire проходит после того, как разрешены все дальние атаки отряда."],
+        ["Листы обновлены", "Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, Orks, Tyranids и Leagues of Votann."],
       ] },
       { label: "Eldar", rows: [
-        ["Warp Spider Exarch", "Powerblades Эксарха получал весь отряд (5x). Теперь 1x."],
-        ["Distortion", "Подсказка к правилу теперь совпадает с текстом способности: -1 к пробиванию брони и к броскам на ранение."],
-        ["Hemlock Wraithfighter", "Вдвое меньше выстрелов."],
+        ["Wraithblades и Wraithlord", "У Ghostaxe и Ghostswords Wraithblades нет дальности, а Bright lance Wraithlord имеет Armorbane(2)."],
       ] },
       { label: "Imperial Guard", rows: [
-        ["Command Squads", "Platoon и Company Command Squad могут заменить до четырёх Lasgun на специальное оружие по одному, как в таблице, вместо выбора «всё или ничего», который давал плазмаган каждой модели."],
-        ["Penal Legion Squad", "Единственное улучшение на модель (Lasgun или Close combat weapon и Las pistol) теперь учитывается для каждой модели: отряд из 10 показывает 9x и 1x, а не 1x и 2x (GH#336)."],
-        ["Tempestus Scions", "Теперь можно брать Captains, как в таблице."],
-        ["Fanatism", "Стоит 5 очков."],
+        ["Tempestus Scions", "Можно брать в Skirmish."],
       ] },
-      { label: "Imperial Navy", rows: [
-        ["Henchman Warband", "Henchman Warband флота теперь говорит о Rogue Trader и Rogue Trader Majoris (6 или 12 специалистов), а не об Inquisitor Lord."],
+      { label: "Knight Households", rows: [
+        ["Mounted Pistoleers", "Когда все модели меняют обе Hot-shot las pistols, пистолет больше не остаётся в листе отряда."],
+      ] },
+      { label: "Leagues of Votann", rows: [
+        ["Frontier Momentum", "Формулировка приведена в соответствие с листом."],
       ] },
       { label: "Necrons", rows: [
-        ["Triarch Stalker", "Оружие Reinforced forelimbs — AT(1), Extra Attack(2), а улучшение даёт только WS 3+ (больше не +2 атаки)."],
-        ["Canoptek", "Взрыв Scarabs: Сила 4, AP -1; у Doomstalker появился второй профиль стрельбы для Doomsday blaster."],
+        ["Destroyer Cult", "Может взять Hexmark Destroyer."],
+        ["Canoptek", "Reanimator и Doomstalker получают Move through cover, а Doomstalker стоит 242 очка."],
+        ["Triarch Stalker", "Его Twin heavy gauss cannon имеет AT(3) и Gauss."],
+        ["Tachyon arrow", "Сила D вместо 10."],
+      ] },
+      { label: "Orks", rows: [
+        ["Персонажи", "Тип отряда у Boss, Big Mek, Dok, Head Honcho, Weirdboy, Mekboyz, Painboyz и Banna Wava теперь «Character, Infantry»; в тексте Gretchins и Snotlings сказано, что персонажи не могут к ним присоединяться."],
       ] },
       { label: "Space Marines", rows: [
-        ["1st Company", "Honor Guard, взятая как Troops, теперь учитывается в минимуме Troops, и требование больше не просит дополнительных Troops (R'shar)."],
-        ["Intercessor Squad", "Купленное тяжёлое оружие для Intercessor теперь убирает один Bolt rifle из счёта: пять Intercessors с одним Heavy bolter показывают 4 Bolt rifle, а не 5 (mattrubin)."],
-        ["Watch spear", "Только для Lieutenants. Ещё два предмета в арсенале Salamanders."],
+        ["Reiver Marines", "Получают Hunter и теряют Precision insertion."],
       ] },
       { label: "Tyranids", rows: [
-        ["Prime и Von Ryan's", "Tyranid Prime получает 1 Атаку; Von Ryan's Leaper Brood получает +1 Силу и +1 Стойкость и переходит в Fast Attack."],
-      ] },
-      { label: "Ошибки", rows: [
-        ["Обмен у Battle-Pilgrym (TeCrisis)", "Опция Skitarii Battle-Pilgrym Corpus из Horus Heresy заменить Voltlock arquebus добавляла по восемь единиц каждого оружия и оставляла arquebus; теперь она убирает одну и добавляет один Power sword и один Voltlock handgun."],
-        ["Escalation", "Fellblade, Spartan и их версии Chaos: Laser destroyer теперь Armorbane(1), как в листе и Core Rules, а не Lance(1)."],
-        ["Blood Ravens I.O.U", "Выбор I.O.U показывал заголовок Reaver Lord. Теперь показан текст из таблицы, а требования \"only for xy\" к выбранному предмету больше не применяются."],
-        ["Blood Ravens I.O.U", "Биоморфы тиранидов больше не предлагаются: это не оружие и не снаряжение."],
-        ["Доступ к арсеналу", "Доступ к арсеналу теперь читается из записи каждой модели, а не из двух флагов юнита. Legion of the Damned (только Sergeant и Ancient) и кнопки Indomitus Crusader и Bike Squad не изменились; Enginseer больше не передаёт арсенал своим Servitor; добавлен Henchman Warband."],
+        ["Harpy", "Больше не имеет оружия Spore Mine cysts."],
       ] },
     ],
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: Core Rules 1.50、Hastarii、Harlequinの軍隊カスタマイズ、実験的ルールのスイッチ",
-    intro: "12月のシートを反映しました。Core Rules 1.50(強さD、スキップトークン、Dedicated Transportsの数制限なし)、Mechanicusの新しいHastarii、Harlequinの軍隊カスタマイズ、CustodesとNecronsの実験的ルールを切り替える設定スイッチです。",
+    title: "{v}: Eldar・Imperial Guard・Necrons・Space Marinesのシートと、Core Rules 1.50の文面修正",
+    intro: "新しいシート(Eldar 1.16、Imperial Guard 1.17、Necrons 1.20、Space Marines 1.19、およびOrks、Tyranids、Leagues of Votann)を反映し、Core Rules 1.50の文面を3か所直し、Mounted Pistoleersの武器交換を修正しました。",
     install: "",
     sections: [
       { label: "全般", rows: [
-        ["スカーミッシュの武器ダメージ", "ユニットのデータシート上、または自身のオプションで購入した、ダメージ3以上の武器（Conversion beamer、Mining laser、Demolisher cannon）は、スカーミッシュでエラーになります。「スカーミッシュで使えないユニットを隠す」スイッチは、そうした武器を持って始まる37ユニットを隠します。"],
-        ["Core Rules 1.50", "強さDは装甲10以下を自動では貫通しなくなりました(貫通ロール2+は常に貫通)。スキップトークンは起動の代わりに使い、2ターン連続では使えません。Pinnedは移動値だけを半分にします。"],
-        ["Dedicated Transports", "対象のユニットが中でゲームを始める限り、何台でも選べます。上限は通常の歩兵だけでなく、搭乗できるすべてのユニットを数えます。Skirmishは0-1のままです。"],
-        ["実験的ルールのスイッチ", "設定に「実験的ルール」のチェックボックスが加わりました(初期値はオフ)。オンにすると、実験的ルールを持つ勢力(Custodes:受ける強さ-1、Necrons:Gauss -1 AP、Tesla Sunder)の軍隊に「実験的」タグが付いて保存・表示され、印刷にルール欄が入ります(Rigzar)。"],
-        ["シート更新", "Custodes 1.10、Eldar 1.15、Dark Eldar 1.11、Necrons 1.16、Mechanicus 1.8、Harlequins 1.6、Imperial Guard、Space Marines、Tyranids、Chaos Space Marines、Knight Households、T'auを反映しました。"],
-        ["翻訳", "英語のままだったデータシートのアビリティ文およそ220件に、ドイツ語・スペイン語・ロシア語・日本語の文が付きました（機械翻訳を併用、ネイティブによる確認はまだです）。"],
-        ["Wikiの翻訳", "Core Rulesの隊形カード、Orksの軍ルール、Space Marinesのアーモリーの注記が、ドイツ語・スペイン語・ロシア語・日本語でまだ英語のままでしたが、翻訳されました。"],
-      ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Hastarii", "Hastarii Exterminators(エリート、235点)とHastarii Fusiliers(ヘビーサポート、340点)を追加しました。"],
-      ] },
-      { label: "Harlequins", rows: [
-        ["軍隊カスタマイズ", "新しいアーキタイプ Faolchu's Blade(SkyweaversとVoidweaversがトループ)、The Heroes Path(HQ枠が3つ目、Great Harlequinはエリートに)、Visitors from the webway、そして特性 Dark、Light、Twilight。"],
-      ] },
-      { label: "Adeptus Custodes", rows: [
-        ["Vertus Praetors", "最小ユニットサイズが2になりました。"],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["BloodlettersとBloodcrushers", "Brass armorが3+セーヴを与えるようになりました。ポイントは加算されていましたが、セーヴは変わっていませんでした。"],
+        ["Core Rules 1.50", "Advanceは敵モデルから1\"離れる距離を繰り返さなくなり、車両(味方も敵も)は移動時に迂回する必要があり、Suppressive FireのLdテストは部隊のすべての遠距離攻撃が解決された後に行います。"],
+        ["シート更新", "Eldar 1.16、Imperial Guard 1.17、Necrons 1.20、Space Marines 1.19、Orks、Tyranids、Leagues of Votann。"],
       ] },
       { label: "Eldar", rows: [
-        ["Warp Spider Exarch", "エクサークのPowerbladesが部隊全体（5x）に付いていました。1xになりました。"],
-        ["Distortion", "ルールのツールチップが能力の文章と一致しました：装甲貫通とウーンドロールに-1。"],
-        ["Hemlock Wraithfighter", "射撃回数が半分になりました。"],
+        ["WraithbladesとWraithlord", "WraithbladesのGhostaxeとGhostswordsには射程がなく、WraithlordのBright lanceはArmorbane(2)です。"],
       ] },
       { label: "Imperial Guard", rows: [
-        ["Command Squads", "Platoon・Company Command Squadは、シートどおり、最大4丁のLasgunを特殊武器へ1丁ずつ交換できます。全モデルにプラズマガンが付く「全部か無か」の選択ではなくなりました。"],
-        ["Penal Legion Squad", "分隊の「1モデルにつき1つ」のアップグレード（LasgunまたはClose combat weaponとLas pistol）が全モデルに数えられるようになりました。10人の分隊は1xと2xではなく9xと1xと表示されます (GH#336)。"],
-        ["Tempestus Scions", "シートどおり Captain を選べるようになりました。"],
-        ["Fanatism", "コストは5点です。"],
+        ["Tempestus Scions", "Skirmishで選べます。"],
       ] },
-      { label: "Imperial Navy", rows: [
-        ["Henchman Warband", "海軍のHenchman Warbandの記述が、Inquisitor LordではなくRogue TraderとRogue Trader Majoris（専門モデル6体または12体）になりました。"],
+      { label: "Knight Households", rows: [
+        ["Mounted Pistoleers", "全モデルが両方のHot-shot las pistolを交換すると、そのピストルがデータシートに残らなくなりました。"],
+      ] },
+      { label: "Leagues of Votann", rows: [
+        ["Frontier Momentum", "文面をシートに合わせました。"],
       ] },
       { label: "Necrons", rows: [
-        ["Triarch Stalker", "Reinforced forelimbs は AT(1), Extra Attack(2) になり、アップグレードは WS 3+ のみ（+2 アタックは廃止）。"],
-        ["Canoptek", "Scarabsの爆発は強さ4、AP -1。Doomstalkerに、Doomsday blasterの2つ目の射撃プロファイルが加わりました。"],
+        ["Destroyer Cult", "Hexmark Destroyerを選べます。"],
+        ["Canoptek", "ReanimatorとDoomstalkerがMove through coverを得て、Doomstalkerは242ポイントです。"],
+        ["Triarch Stalker", "Twin heavy gauss cannonはAT(3)とGaussです。"],
+        ["Tachyon arrow", "強さは10ではなくDです。"],
+      ] },
+      { label: "Orks", rows: [
+        ["Characterユニット", "Boss、Big Mek、Dok、Head Honcho、Weirdboy、Mekboyz、Painboyz、Banna Wavaのユニットタイプは「Character, Infantry」になり、GretchinsとSnotlingsの文面はCharacterが加われないと書かれています。"],
       ] },
       { label: "Space Marines", rows: [
-        ["1st Company", "TroopsとしてHonor Guardを選ぶと、Troopsの最低数に数えられるようになり、追加のTroopsを求められなくなりました (R'shar)。"],
-        ["Intercessor Squad", "Intercessorに重火器を買うと、Bolt rifleの数が1つ減るようになりました。Heavy bolterを1つ買った5人のIntercessorsはBolt rifle 4丁と表示されます (mattrubin)。"],
-        ["Watch spear", "Lieutenant専用になりました。Salamanders武器庫にアイテムが2つ加わりました。"],
+        ["Reiver Marines", "Hunterを得て、Precision insertionを失います。"],
       ] },
       { label: "Tyranids", rows: [
-        ["PrimeとVon Ryan's", "Tyranid Primeは攻撃回数+1。Von Ryan's Leaper Broodは強さ+1、耐久+1でFast Attackに移動しました。"],
-      ] },
-      { label: "不具合", rows: [
-        ["Battle-Pilgrymの交換 (TeCrisis)", "Horus HeresyのSkitarii Battle-Pilgrym CorpusでVoltlock arquebusを交換するオプションは、各武器を8つずつ追加してarquebusを残していました。今はarquebusを1つ外し、Power swordとVoltlock handgunを1つずつ追加します。"],
-        ["Escalation", "Fellblade、Spartanとそのカオス版:Laser destroyerはLance(1)ではなく、シートとCore Rulesどおり Armorbane(1) です。"],
-        ["Blood Ravens I.O.U", "I.O.U の選択画面に Reaver Lord の見出しが出ていました。シートの文言を表示し、取得したアイテムに「only for xy」の条件を適用しないようにしました。"],
-        ["Blood Ravens I.O.U", "ティラニッドのバイオモーフは対象外になりました（武器・装備ではないため）。"],
-        ["アーモリーの利用権", "アーモリーの利用権は、2つのユニットフラグではなく各モデルの項目から読み取るようになりました。Legion of the Damned（Sergeant と Ancient のみ）、Indomitus Crusader と Bike Squad のボタンは変わりません。Enginseer は Servitor にアーモリーを引き継がなくなり、Henchman Warband を追加。"],
+        ["Harpy", "Spore Mine cystsの武器は載らなくなりました。"],
       ] },
     ],
     contrib: "👁️ 間違いを見つけましたか？アプリ内の不具合報告フォームをご利用ください — 部隊、交戦規模、アーキタイプ、画像を添えられます。",

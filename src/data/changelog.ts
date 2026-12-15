@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = 'l';
+export const REVISION = '';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -36,6 +36,16 @@ export interface KnownIssue {
 // KNOWN_ISSUES lives in known-issues.ts — import from there.
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '1.96',
+    date: '2026-12-15',
+    title: "Sheets of December 15 (Eldar, Imperial Guard, Necrons, Space Marines) and Core Rules 1.50 text changes",
+    changes: [
+      "SHEETS OF 2026-12-15 (Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, Orks, Tyranids, Leagues of Votann). Eldar: the Wraithblades' Ghostaxe and Ghostswords have no range; the Wraithlord's Bright lance is Armorbane(2). Imperial Guard: Tempestus Scions can be taken in Skirmish. Necrons: the Destroyer Cult may take the Hexmark Destroyer; the Tachyon arrow is Strength D; the Canoptek Reanimator and Doomstalker gain Move through cover; the Triarch Stalker's Twin heavy gauss cannon is AT(3) and Gauss; the Doomstalker costs 242 points. Orks: the unit type of the Character units reads \"Character, Infantry\" and the Gretchins' and Snotlings' text says Characters cannot join them. Space Marines: Reiver Marines gain Hunter and lose Precision insertion. Tyranids: the Harpy no longer lists a Spore Mine cysts weapon. Leagues of Votann: Frontier Momentum wording.",
+      "CORE RULES 1.50, TEXT CHANGES. The Advance order no longer repeats the 1\" distance from enemy models, vehicles (friendly or enemy) must be bypassed when moving, and the Leadership test of Suppressive Fire is taken after all the unit's ranged attacks are resolved. The cheat sheet, the in-app glossary and the Core Rules page of the wiki (all five languages) follow.",
+      "KNIGHT HOUSEHOLDS, MOUNTED PISTOLEERS: SWAPPING BOTH PISTOLS LEFT THE PISTOL ON THE CARD. When every model swapped both Hot-shot las pistols (two per five models, then all the remaining models), the pistol stayed listed because the two groups were read as one-copy-at-a-time swaps, like the Talos' Macro-scalpels. A group worded \"swap both\" now counts one swap per model. Checked against every option choice of every unit: only the Pistoleers changed.",
+    ],
+  },
   {
     version: '1.95',
     date: '2026-12-09',
@@ -58,6 +68,11 @@ export const CHANGELOG: ChangelogEntry[] = [
       "WIKI: LEFTOVER ENGLISH IN DE/ES/RU/JA. The Core Rules \"In formation\", \"In melee\" and \"Enemy models\" cards were never swapped for their translation (the build collapses a line break the translation table still had); the Orks army rules, the Space Marines Pinned/Fleeing line, and the Armory notes (Apothecary and Chaplain only, Teleport homer, the 1D6 vehicle table, Crew shaken, Force Weapon, auto-wounding hits) are translated.",
       "SPACE MARINES, 1ST COMPANY: HONOR GUARD COUNTS AS TROOPS (R'shar). The archetype lets Honor Guard be taken as Troops and lifts the one-per-HQ limit, but the Advisor exemption stayed on, so the first Honor Guard per HQ sat in the Troops slot without filling it and the army was told it was short of Troops (\"Need at least 2 Troops (have 1)\" with two Honor Guard and a Terminator squad). Under 1st Company it is now an ordinary Troops selection; in every other army it is still a free Advisor.",
       "IMPERIAL GUARD, PENAL LEGION SQUAD: THE PER-MODEL UPGRADE COUNTS EVERY MODEL (GH#336). The squad's one upgrade per model (Close combat weapon and Las pistol, or Lasgun) printed 1x on the Penal Legionnaires and 2x on the Penal Custodian. It now reads 9x and 1x for a squad of 10: every model carries it once. Only this datasheet has that shape.",
+      "CHAOS DAEMONS: BRASS ARMOR NOW GIVES THE 3+ SAVE (Unwise). The option for Bloodletters and Bloodcrushers was priced but never changed the save.",
+      "IMPERIAL NAVY, HENCHMAN WARBAND. The Navy's version talked about the Inquisitor Lord; it now says Rogue Trader and Rogue Trader Majoris (6 or 12 specialist models), as the sheet does (DemonGyro).",
+      "SKIRMISH: A WEAPON WITH DAMAGE 3 OR BETTER IS AN ERROR ON ANY DATASHEET (TeCrisis). The check only looked at weapons bought from the Armory; it now also reads the weapons on the datasheet and the ones bought from the unit's own options (Conversion beamer, Mining laser, Demolisher cannon), and the \"hide units not legal in Skirmish\" switch uses the same rule (37 more units hidden at the start).",
+      "ELDAR, WARP SPIDER EXARCH: THE POWERBLADES WENT TO THE WHOLE SQUAD (Birdy). \"Can additionally be equipped with\" was not read as a single extra weapon; it is now 1x. DISTORTION: the tooltip now matches the ability text (-1 to armor penetration and wound rolls).",
+      "IMPERIAL GUARD, PLATOON AND COMPANY COMMAND SQUADS: SPECIAL WEAPONS ONE BY ONE (Oli300). The squads let you swap up to four Lasguns for Special weapons one by one, as the sheet says, instead of an all-or-nothing choice that gave plasma guns to every Guardsman.",
     ],
   },
   {

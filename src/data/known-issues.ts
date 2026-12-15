@@ -2,6 +2,18 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-sm-indomitus-crusader-chainsword-marker-01",
+    status: "known",
+    title: "Indomitus Crusader Squad: the Neophytes keep their Astartes chainsword after swapping it (sheet)",
+    description: "Found checking every option of every unit (2026-12-15). On the Space Marines sheet 1.19 the weapon row is written \"Astartes chainswordᴳ\", a marker that belongs to the Armory item, while the equipped-with line and the swap options say \"Astartes chainsword\". The app cannot tell they are the same weapon, so after \"All Neophytes may swap their Astartes chainsword\" it keeps listing the chainsword next to the Bolt carbine. For the sheet authors (Unwise, Dominic): name the row \"Astartes chainsword\" on the datasheet.",
+  },
+  {
+    id: "ki-harlequins-skyweavers-weapon-name-spaces-01",
+    status: "known",
+    title: "Skyweavers: the Zephyrglaive stays after every model replaced it (sheet)",
+    description: "Found checking every option of every unit (2026-12-15). On the Harlequins sheet the weapon row is written \"Zephyrglaive\" followed by eight spaces, so the swap option \"Any model may replace its Zephyrglaive\" does not find it and the glaive stays listed next to the Star bolas. Three more weapon rows end in a space (Chaos Space Marines Greater Blight Drone \"Maw cannon - Phlegm \", Grey Knights Land Raider \"Multi-melta \", Tyranids Termagant Brood \"Shardlauncher \"); none of their options fails today. For the sheet authors (Unwise, Dominic): remove the spaces after the weapon names.",
+  },
+  {
     id: "ki-ig-penal-legion-per-model-weapons-01",
     status: "fixed",
     title: "Imperial Guard, Penal Legion Squad: the per-model upgrade printed one weapon for the squad and two for the Penal Custodian",
