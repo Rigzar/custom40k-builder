@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v195k_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v195l_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -61,6 +61,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Skirmish weapon Damage", "A weapon with Damage 3 or better on a unit's datasheet, or bought from its own options (Conversion beamer, Mining laser, Demolisher cannon), is now an error in Skirmish, and the \"hide units not legal in Skirmish\" switch hides the 37 units that start with one."],
         ["Core Rules 1.50", "Strength D no longer penetrates AV 10 or less automatically (an armor penetration roll of 2+ always penetrates), the skip token is used instead of activating and cannot be used two turns in a row, and Pinned halves only the movement statistic."],
         ["Dedicated Transports", "Any number may be taken, as long as an eligible unit starts the game inside them: the cap now counts every unit that can embark, not only plain Infantry. Skirmish stays at 0-1."],
         ["Experimental rules switch", "Preferences has a new \"Experimental rules\" box, off by default. With it on, an army whose faction has experimental rules (Custodes: incoming Strength -1; Necrons: Gauss -1 AP, Tesla Sunder) is saved and shown with an \"Experimental\" tag, and the print gets the rules block (Rigzar)."],
@@ -81,9 +82,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Bloodletters and Bloodcrushers", "Brass armor now gives the 3+ save. It was priced but never changed the save."],
       ] },
       { label: "Eldar", rows: [
+        ["Warp Spider Exarch", "The Exarch's Powerblades went to the whole squad (5x). They are now 1x."],
+        ["Distortion", "The rule tooltip now matches the ability text: -1 to armor penetration and wound rolls."],
         ["Hemlock Wraithfighter", "Half the shots."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Command Squads", "The Platoon and Company Command Squads let you swap up to four Lasguns for Special weapons one by one, as the sheet says, instead of an all-or-nothing choice that gave plasma guns to every model."],
         ["Penal Legion Squad", "The squad's one upgrade per model (Lasgun, or Close combat weapon and Las pistol) now counts every model: a squad of 10 reads 9x and 1x, not 1x and 2x (GH#336)."],
         ["Tempestus Scions", "Captains can now be taken, as the sheet says."],
         ["Fanatism", "Costs 5 points."],
@@ -119,6 +123,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "Allgemein", rows: [
+        ["Waffenschaden in Skirmish", "Eine Waffe mit Schaden 3 oder höher im Datasheet einer Einheit oder aus ihren eigenen Optionen (Conversion beamer, Mining laser, Demolisher cannon) ist in Skirmish jetzt ein Fehler, und der Schalter \"In Skirmish nicht erlaubte Einheiten ausblenden\" blendet die 37 Einheiten aus, die mit einer solchen Waffe starten."],
         ["Core Rules 1.50", "Stärke D durchschlägt Panzerung 10 oder weniger nicht mehr automatisch (ein Panzerungsdurchschlagswurf von 2+ durchschlägt immer), der Skip-Marker ersetzt das Aktivieren und kann nicht in zwei Runden hintereinander genutzt werden, und Pinned halbiert nur den Bewegungswert."],
         ["Dedicated Transports", "Beliebig viele sind erlaubt, solange eine berechtigte Einheit das Spiel darin beginnt: Die Grenze zählt jetzt jede Einheit, die einsteigen kann, nicht nur normale Infanterie. Skirmish bleibt bei 0-1."],
         ["Schalter für experimentelle Regeln", "Die Einstellungen haben ein neues Feld \"Experimentelle Regeln\", standardmäßig aus. Ist es an, wird eine Armee, deren Fraktion experimentelle Regeln hat (Custodes: eingehende Stärke -1; Necrons: Gauss -1 AP, Tesla Sunder), mit dem Kennzeichen \"Experimentell\" gespeichert und angezeigt, und der Druck enthält den Regelblock (Rigzar)."],
@@ -139,9 +144,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Bloodletters und Bloodcrushers", "Brass armor gibt jetzt den 3+-Rettungswurf. Sie wurde berechnet, änderte aber nie den Rettungswurf."],
       ] },
       { label: "Eldar", rows: [
+        ["Warp Spider Exarch", "Die Powerblades des Exarchen gingen an die ganze Einheit (5x). Jetzt sind es 1x."],
+        ["Distortion", "Der Regel-Tooltip entspricht jetzt dem Fähigkeitstext: -1 auf Rüstungsdurchschlag und Verwundungswürfe."],
         ["Hemlock Wraithfighter", "Halbe Schusszahl."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Command Squads", "Platoon und Company Command Squad können bis zu vier Lasguns einzeln gegen Spezialwaffen tauschen, wie das Blatt es sagt, statt einer Alles-oder-nichts-Wahl, die jedem Modell Plasmawerfer gab."],
         ["Penal Legion Squad", "Die eine Aufwertung pro Modell der Einheit (Lasgun oder Close combat weapon und Las pistol) zählt jetzt jedes Modell: eine Einheit mit 10 Modellen zeigt 9x und 1x, nicht 1x und 2x (GH#336)."],
         ["Tempestus Scions", "Captains können jetzt gewählt werden, wie in der Tabelle."],
         ["Fanatism", "Kostet 5 Punkte."],
@@ -177,6 +185,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Daño de armas en Skirmish", "Un arma con Daño 3 o más en la ficha de una unidad, o comprada de sus propias opciones (Conversion beamer, Mining laser, Demolisher cannon), ahora es un error en Skirmish, y el interruptor \"ocultar unidades no legales en Skirmish\" oculta las 37 unidades que empiezan con una."],
         ["Core Rules 1.50", "La Fuerza D ya no penetra automáticamente el blindaje 10 o menos (una tirada de penetración de 2+ siempre penetra), la ficha de salto se usa en lugar de activar y no puede usarse dos turnos seguidos, y Pinned reduce a la mitad solo el movimiento."],
         ["Transportes Dedicados", "Se puede llevar cualquier número, siempre que una unidad elegible empiece la partida dentro: el tope cuenta ahora cada unidad que puede embarcar, no solo la Infantería normal. Skirmish sigue en 0-1."],
         ["Interruptor de reglas experimentales", "Preferencias tiene una casilla nueva \"Reglas experimentales\", apagada por defecto. Con ella activa, un ejército cuya facción tiene reglas experimentales (Custodes: Fuerza entrante -1; Necrons: Gauss -1 AP, Tesla Sunder) se guarda y se muestra con la etiqueta \"Experimental\", y la impresión incluye el bloque de reglas (Rigzar)."],
@@ -197,9 +206,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Bloodletters y Bloodcrushers", "Brass armor ahora da la salvación 3+. Tenía precio pero nunca cambiaba la salvación."],
       ] },
       { label: "Eldar", rows: [
+        ["Warp Spider Exarch", "Las Powerblades del Exarch iban a toda la escuadra (5x). Ahora son 1x."],
+        ["Distortion", "El tooltip de la regla ahora coincide con el texto de la habilidad: -1 a la penetración de armadura y a las tiradas de herir."],
         ["Hemlock Wraithfighter", "La mitad de los disparos."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Command Squads", "Los Platoon y Company Command Squads pueden cambiar hasta cuatro Lasguns por armas especiales una a una, como dice la hoja, en vez de una opción de todo o nada que daba plasma a cada modelo."],
         ["Penal Legion Squad", "La mejora única por modelo de la escuadra (Lasgun, o Close combat weapon y Las pistol) ahora cuenta a cada modelo: una escuadra de 10 muestra 9x y 1x, no 1x y 2x (GH#336)."],
         ["Tempestus Scions", "Ya se pueden coger Captains, como dice la hoja."],
         ["Fanatism", "Cuesta 5 puntos."],
@@ -235,6 +247,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "Общее", rows: [
+        ["Урон оружия в Skirmish", "Оружие с уроном 3 или выше в датащите отряда или купленное из его собственных опций (Conversion beamer, Mining laser, Demolisher cannon) теперь ошибка в Skirmish, а переключатель «скрыть отряды, недоступные в Skirmish» скрывает 37 отрядов, которые начинают с таким оружием."],
         ["Core Rules 1.50", "Сила D больше не пробивает броню 10 и ниже автоматически (бросок на пробитие 2+ пробивает всегда), жетон пропуска используется вместо активации и не может применяться два хода подряд, а Pinned уменьшает вдвое только движение."],
         ["Dedicated Transports", "Можно брать любое число, если подходящий отряд начинает игру внутри: предел теперь считает каждый отряд, который может сесть, а не только обычную пехоту. В Skirmish по-прежнему 0-1."],
         ["Переключатель экспериментальных правил", "В настройках появилась галочка «Экспериментальные правила», по умолчанию выключена. Когда она включена, армия, у фракции которой есть экспериментальные правила (Custodes: входящая Сила -1; Necrons: Gauss -1 AP, Tesla Sunder), сохраняется и показывается с меткой «Экспериментально», а в печать добавляется блок правил (Rigzar)."],
@@ -255,9 +268,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Bloodletters и Bloodcrushers", "Brass armor теперь даёт спасбросок 3+. Она стоила очки, но спасбросок не менялся."],
       ] },
       { label: "Eldar", rows: [
+        ["Warp Spider Exarch", "Powerblades Эксарха получал весь отряд (5x). Теперь 1x."],
+        ["Distortion", "Подсказка к правилу теперь совпадает с текстом способности: -1 к пробиванию брони и к броскам на ранение."],
         ["Hemlock Wraithfighter", "Вдвое меньше выстрелов."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Command Squads", "Platoon и Company Command Squad могут заменить до четырёх Lasgun на специальное оружие по одному, как в таблице, вместо выбора «всё или ничего», который давал плазмаган каждой модели."],
         ["Penal Legion Squad", "Единственное улучшение на модель (Lasgun или Close combat weapon и Las pistol) теперь учитывается для каждой модели: отряд из 10 показывает 9x и 1x, а не 1x и 2x (GH#336)."],
         ["Tempestus Scions", "Теперь можно брать Captains, как в таблице."],
         ["Fanatism", "Стоит 5 очков."],
@@ -293,6 +309,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "全般", rows: [
+        ["スカーミッシュの武器ダメージ", "ユニットのデータシート上、または自身のオプションで購入した、ダメージ3以上の武器（Conversion beamer、Mining laser、Demolisher cannon）は、スカーミッシュでエラーになります。「スカーミッシュで使えないユニットを隠す」スイッチは、そうした武器を持って始まる37ユニットを隠します。"],
         ["Core Rules 1.50", "強さDは装甲10以下を自動では貫通しなくなりました(貫通ロール2+は常に貫通)。スキップトークンは起動の代わりに使い、2ターン連続では使えません。Pinnedは移動値だけを半分にします。"],
         ["Dedicated Transports", "対象のユニットが中でゲームを始める限り、何台でも選べます。上限は通常の歩兵だけでなく、搭乗できるすべてのユニットを数えます。Skirmishは0-1のままです。"],
         ["実験的ルールのスイッチ", "設定に「実験的ルール」のチェックボックスが加わりました(初期値はオフ)。オンにすると、実験的ルールを持つ勢力(Custodes:受ける強さ-1、Necrons:Gauss -1 AP、Tesla Sunder)の軍隊に「実験的」タグが付いて保存・表示され、印刷にルール欄が入ります(Rigzar)。"],
@@ -313,9 +330,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["BloodlettersとBloodcrushers", "Brass armorが3+セーヴを与えるようになりました。ポイントは加算されていましたが、セーヴは変わっていませんでした。"],
       ] },
       { label: "Eldar", rows: [
+        ["Warp Spider Exarch", "エクサークのPowerbladesが部隊全体（5x）に付いていました。1xになりました。"],
+        ["Distortion", "ルールのツールチップが能力の文章と一致しました：装甲貫通とウーンドロールに-1。"],
         ["Hemlock Wraithfighter", "射撃回数が半分になりました。"],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Command Squads", "Platoon・Company Command Squadは、シートどおり、最大4丁のLasgunを特殊武器へ1丁ずつ交換できます。全モデルにプラズマガンが付く「全部か無か」の選択ではなくなりました。"],
         ["Penal Legion Squad", "分隊の「1モデルにつき1つ」のアップグレード（LasgunまたはClose combat weaponとLas pistol）が全モデルに数えられるようになりました。10人の分隊は1xと2xではなく9xと1xと表示されます (GH#336)。"],
         ["Tempestus Scions", "シートどおり Captain を選べるようになりました。"],
         ["Fanatism", "コストは5点です。"],
