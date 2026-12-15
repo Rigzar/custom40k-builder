@@ -30,6 +30,7 @@ import { parseEquipMods, isUniqueItem, weaponCopiesPerModel, enhancementsUniqueP
 import { CSM_LEGACY_ITEM_RESTRICTIONS, csmLegacySlotBonus, legacySlotBonusOnly } from './codex_csm/legacies';
 import { getAssassinAccessAlignment, entryHasKeyword } from './keywords';
 import { FACTION_NAMES } from '../utils/factionLabel';
+import { skirmishBigWeapons } from './skirmishDamage';
 import { archetypeAllowedInSkirmish, skirmishPrintedStats, SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX } from './skirmishRules';
 import { typeCanEmbark } from './transportGate';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
@@ -3288,6 +3289,11 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
       // Carapace reached a 2+ armour save with no error (GitHub #288, Dave). The resolved profile has every source, so ask it.
       {
         const rpSk = resolveUnitProfile(item, u, state, data);
+        // Weapons with Damage 3 or better that the unit carries from its datasheet or bought from its own options (Armory weapons are named by item below).
+        // The conversion beamer's long range is D3 and a Mining laser is D3: a Skirmish list with either was accepted (TeCrisis, Discord 2026-12-15).
+        for (const bw of skirmishBigWeapons(rpSk)) {
+          items.push({ type: 'error', text: T('valSkirmishDamageBase', { unit: item.unitName, weapon: bw.name, d: bw.d }) });
+        }
         const sumMods = (stat: string) => [...(rpSk.optionStatMods ?? []), ...(rpSk.traitStatMods ?? [])]
           .filter(m => m.stat === stat).reduce((n, m) => n + m.delta, 0);
         const culpritFor = (stat: string, sign: number): string => {

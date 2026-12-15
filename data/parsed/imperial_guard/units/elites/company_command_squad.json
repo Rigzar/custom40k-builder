@@ -278,10 +278,14 @@
             "is_unique_per_army": false
         },
         {
-            "header": "All remaining Guardmen may be equipped with a Special weapon",
+            "header": "Each remaining Guardman may swap their Lasgun",
             "constraint": {
-                "type": "every"
+                "type": "fixed_max",
+                "max": 4
             },
+            "replaces": [
+                "Lasgun"
+            ],
             "choices": [
                 {
                     "name": "Flamer",

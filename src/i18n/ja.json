@@ -718,6 +718,7 @@
  "valSkirmishInvSaveBase": "スカーミッシュ：{unit} は自身の能力により {sv}+ のウォード・セーヴを持ちます — スカーミッシュでは最大 5+ です。",
  "valSkirmishToughnessBase": "スカーミッシュ：{unit} はデータシート上で T{t} です — 軍内で T8 にしてよいのは1ユニットのみで、他は最大 T7 です。",
  "valSkirmishDamageGain": "スカーミッシュ：{unit} がダメージ3以上の「{item}」を装備しています — 不可です。",
+ "valSkirmishDamageBase": "スカーミッシュ：{unit} は「{weapon}」（ダメージ{d}）を持っています — 最大2までです。",
  "valPerNExceeded": "{unit}：「{header}」— 交換 {used} 件。{size} 体の分隊では {max} 件までです。",
  "valFixedMaxExceeded": "{unit}：「{header}」— 交換 {used} 件。最大 {max} 件です。",
  "valDisjointSquadSize": "{unit}：分隊の規模は {min}、または {squadMin}〜{max} である必要があります（現在 {size}）。",

@@ -2630,7 +2630,8 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
       // one of them names a weapon the unit already carries, so the header is a safe signal.
       if ((g.choices ?? []).length === 0 && ch['__inline']) {
         const header = g.header ?? '';
-        const isExtra = /\b(additional|second|extra)\b/i.test(header);
+        // "additionally" counts too: "The Exarch can additionally be equipped with Powerblades" gave all five Warp Spiders Powerblades (Birdy).
+        const isExtra = /\b(additional(?:ly)?|second|extra)\b/i.test(header);
         // "One Veteran may be equipped with: +10 points Heavy flamer." (Guard Command Squads, GitHub #284): the weapon is NOT in the
         // base loadout, so the option adds one and the card said "4x Heavy flamer" for the whole squad. Only a weapon the unit does not
         // already carry counts here, and the LONGEST name wins so "Heavy flamer" is not read as the "Flamer" inside it.

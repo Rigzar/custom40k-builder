@@ -9,9 +9,10 @@ import { FACTION_LOADERS } from '../src/data/loaders';
 import { useArmyStore } from '../src/store/army';
 import { validateArmy } from '../src/engine/validators';
 import { skirmishBarredAtStart, skirmishPrintedStats } from '../src/engine/skirmishRules';
+import { skirmishStartsWithBigWeapon } from '../src/engine/skirmishDamage';
 console.warn = () => {};
 const L: any = FACTION_LOADERS; const S = () => useArmyStore.getState() as any;
-const DATASHEET_ERRORS = [/combined armour value of \d+ \(Front/, /armour save on its datasheet/, /ward save from its own abilities/, / is T\d+ — T8 is the most/];
+const DATASHEET_ERRORS = [/combined armour value of \d+ \(Front/, /armour save on its datasheet/, /ward save from its own abilities/, / is T\d+ — T8 is the most/, /with Damage \d+ — max 2 in Skirmish/];
 
 (async () => {
   let checked = 0, barred = 0, notAdded = 0, bad = 0;
@@ -30,7 +31,7 @@ const DATASHEET_ERRORS = [/combined armour value of \d+ \(Front/, /armour save o
         const st = S();
         const errs = validateArmy(st, data, null).filter((v: any) => (v.type ?? v.level) === 'error').map((v: any) => String(v.text));
         const rejected = errs.some(e => DATASHEET_ERRORS.some(re => re.test(e)));
-        const hide = skirmishBarredAtStart(u);
+        const hide = skirmishBarredAtStart(u) || skirmishStartsWithBigWeapon(u, data);
         if (hide) { barred++; hidden[key] = (hidden[key] ?? 0) + 1; }
         if (rejected !== hide) { bad++; console.log('FAIL', key, name, { validatorRejects: rejected, hideFilter: hide, stats: skirmishPrintedStats(u) }); }
         else if (hide && examples.length < 6) examples.push(`${key}/${name}`);

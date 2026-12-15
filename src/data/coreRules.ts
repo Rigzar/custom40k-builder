@@ -233,7 +233,7 @@ export const CODEX_WEAPON_ABILITIES: Record<string, RuleEntry> = {
   },
   'distortion': {
     name: 'Distortion',
-    description: 'The weapon has a -1 penalty for to wound rolls.',
+    description: 'The weapon has a -1 penalty for armor penetration and wound rolls.',
   },
   // Escalation.ods (the Lynx's Sonic lance is a Lord of War)
   'soundquake': {

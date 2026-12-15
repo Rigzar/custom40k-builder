@@ -718,6 +718,7 @@
  "valSkirmishInvSaveBase": "Стычка: у {unit} ward-спасбросок {sv}+ от собственных способностей — в Стычке максимум 5+.",
  "valSkirmishToughnessBase": "Стычка: {unit} имеет T{t} в датащите — только один отряд в армии может иметь T8, остальные максимум T7.",
  "valSkirmishDamageGain": "Стычка: {unit} берёт «{item}» с уроном 3 или выше — не допускается.",
+ "valSkirmishDamageBase": "Стычка: у {unit} есть «{weapon}» с уроном {d} — максимум 2 в Стычке.",
  "valPerNExceeded": "{unit}: «{header}» — {used} замен, допускается только {max} для отряда из {size}.",
  "valFixedMaxExceeded": "{unit}: «{header}» — {used} замен, максимум {max}.",
  "valDisjointSquadSize": "{unit}: размер отряда должен быть {min} или {squadMin}-{max} (сейчас {size}).",

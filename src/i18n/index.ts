@@ -185,7 +185,7 @@ export type TranslationKey =
   | 'valExtraAttackOneArmory' | 'valSkirmishUniqueLimit' | 'valSkirmishHqExceeds' | 'valSkirmishUnitExceeds' | 'valSkirmishSquadronMax'
   | 'valSkirmishCombinedArmourOver' | 'valSkirmishToughnessOver' | 'valSkirmishCombinedArmour' | 'valSkirmishArmourSaveGain' | 'valSkirmishInvSaveGain' | 'valSkirmishToughnessGain'
   | 'valSkirmishArmourSaveBase' | 'valSkirmishInvSaveBase' | 'valSkirmishToughnessBase'
-  | 'valSkirmishDamageGain' | 'valPerNExceeded' | 'valFixedMaxExceeded' | 'valDisjointSquadSize'
+  | 'valSkirmishDamageGain' | 'valSkirmishDamageBase' | 'valPerNExceeded' | 'valFixedMaxExceeded' | 'valDisjointSquadSize'
   | 'valRatioPerNExceeded' | 'valCrossGroupPoolExceeded' | 'valMustPickWeapon' | 'valLowEpicOnly' | 'valLowExceeds33' | 'valLowOk'
   | 'valPlatoonLinkedCount' | 'valPlatoonUnlinkedInfantry' | 'valSlotOverMax' | 'valUsingAops' | 'valSecondAopNeedsFull' | 'valAlliedNeedAtLeast'
   | 'valAlliedDetachmentPrefix' | 'valAlliedTransportOverMax' | 'valAlliedSlotNotAllowed' | 'valAlliedSlotOverMax' | 'valAlliedRatioExceedsTroops'
@@ -1342,6 +1342,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSkirmishInvSaveBase: 'Skirmish: {unit} has a {sv}+ ward save from its own abilities — max 5+ in Skirmish.',
     valSkirmishToughnessBase: 'Skirmish: {unit} is T{t} on its datasheet — only one unit in the army may have T8, the rest max T7.',
     valSkirmishDamageGain: 'Skirmish: {unit} equips "{item}" with Damage 3 or higher — not allowed.',
+    valSkirmishDamageBase: 'Skirmish: {unit} has "{weapon}" with Damage {d} — max 2 in Skirmish.',
     valPerNExceeded: '{unit}: "{header}" — {used} swaps, only {max} allowed for squad of {size}.',
     valFixedMaxExceeded: '{unit}: "{header}" — {used} swaps, maximum {max}.',
     valDisjointSquadSize: '{unit}: squad size must be {min} or {squadMin}-{max} (have {size}).',
@@ -2600,6 +2601,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSkirmishInvSaveBase: 'Scharmützel: {unit} hat durch eigene Fähigkeiten einen {sv}+ Ward-Save — max. 5+ im Scharmützel.',
     valSkirmishToughnessBase: 'Scharmützel: {unit} hat laut Datasheet T{t} — nur eine Einheit der Armee darf T8 haben, alle anderen max. T7.',
     valSkirmishDamageGain: 'Skirmish: {unit} rüstet „{item}" mit Schaden 3 oder höher aus — nicht erlaubt.',
+    valSkirmishDamageBase: 'Skirmish: {unit} hat „{weapon}" mit Schaden {d} — in Skirmish höchstens 2.',
     valPerNExceeded: '{unit}: „{header}" — {used} Tauschoptionen, nur {max} erlaubt für Trupp von {size}.',
     valFixedMaxExceeded: '{unit}: „{header}" — {used} Tauschoptionen, Maximum {max}.',
     valDisjointSquadSize: '{unit}: Truppgröße muss {min} oder {squadMin}-{max} sein (haben {size}).',
@@ -3858,6 +3860,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSkirmishInvSaveBase: 'Escaramuza: {unit} tiene una salvación Ward de {sv}+ por sus propias habilidades — máx. 5+ en Escaramuza.',
     valSkirmishToughnessBase: 'Escaramuza: {unit} tiene T{t} en su datasheet — solo una unidad del ejército puede tener T8, el resto máximo T7.',
     valSkirmishDamageGain: 'Skirmish: {unit} equipa "{item}" con Daño 3 o superior — no permitido.',
+    valSkirmishDamageBase: 'Skirmish: {unit} lleva "{weapon}" con Daño {d} — máximo 2 en Skirmish.',
     valPerNExceeded: '{unit}: "{header}" — {used} intercambios, solo {max} permitidos para escuadra de {size}.',
     valFixedMaxExceeded: '{unit}: "{header}" — {used} intercambios, máximo {max}.',
     valDisjointSquadSize: '{unit}: el tamaño de escuadra debe ser {min} o {squadMin}-{max} (tienes {size}).',
