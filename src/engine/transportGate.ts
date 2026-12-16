@@ -46,3 +46,19 @@ export function lowMoveEmbarkBlockReason(unit: Unit, rule: ArchetypeRule | null)
   if (unitHasTransportOption(unit)) return null;
   return `Movement ${m}" (<12") and no transport option — this archetype requires units with M<12" to start embarked.`;
 }
+
+const abilityTokens = (unit: Unit): string[] => (unit.abilities ?? []).flatMap(a => String(a).includes(':') ? [] : String(a).split(',')).map(t => t.trim().toLowerCase());
+/** Anti-Grav on the datasheet's plain ability line, or a Flyer unit type. */
+export function hasAntiGravOrIsFlyer(unit: Unit): boolean {
+  return /flyer/i.test(unit.unit_type ?? '') || /anti-?grav/i.test(unit.unit_type ?? '') || abilityTokens(unit).some(t => /^anti-?grav/.test(t));
+}
+
+/** Why Angel's Wrath / Skyhunter Phalanx do not allow this unit (ArchetypeRule.everyUnitFliesOrEmbarks / onlyAntiGravVehicles), or null. */
+export function mobilityEmbarkBlockReason(unit: Unit, rule: ArchetypeRule | null): string | null {
+  if (!rule || (!rule.onlyAntiGravVehicles && !rule.everyUnitFliesOrEmbarks)) return null;
+  if (hasAntiGravOrIsFlyer(unit)) return null;
+  const isVehicle = !!unit.is_vehicle || /vehicle/i.test(unit.unit_type ?? '');
+  if (rule.onlyAntiGravVehicles && isVehicle) return 'This archetype only allows vehicles with the Anti-Grav ability or the Flyer unit type.';
+  if (rule.everyUnitFliesOrEmbarks && !unitHasTransportOption(unit)) return 'This archetype only allows units with Anti-Grav, Flyers, and units that can embark in a transport.';
+  return null;
+}

@@ -9,7 +9,7 @@ import { retinueFactionKeys, retinueEligible, RETINUE_MAX_MODELS } from '../engi
 import { bringers, bringerWithRoom, broughtEligibleNames } from '../engine/broughtUnits';
 import { ironLordGuardKeys, ironLordGuardEligible } from '../engine/ironLordGuard';
 import { getArchetypeRule, getEffectiveSlot, isUnitAllowed, getEffectiveHqLimits, archetypeSlotBonus, unlockingLegacies } from '../engine/archetypes';
-import { lowMoveEmbarkBlockReason } from '../engine/transportGate';
+import { lowMoveEmbarkBlockReason, mobilityEmbarkBlockReason } from '../engine/transportGate';
 import { computeFreeSlotAdjustments, computeAlliedFreeSlotAdjustments, freeSlotsFor, ctanShardCapBlockReason, pointCapBlockReason, engagementGateBlockReason, countEmbarkableSelections, dedicatedTransportCap, getSlotUsage, getAopState } from '../engine/validators';
 import { isArmyItemGateBlocked, getAssassinAccessAlignment, assassinAccessGroupLabel, inquisitionLegacyOrdoUnlocks, chamberMilitantOrdo } from '../engine/keywords';
 import type { FactionData, Unit } from '../types/data';
@@ -200,7 +200,7 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
         if (!isUnitAllowed(name, u, rule, originalSlot)) continue;
         const effSlot = getEffectiveSlot(name, originalSlot, rule);
         if (effectiveSlotUnits[effSlot]) {
-          const disabledReason = lowMoveEmbarkBlockReason(u, rule) ?? engagementGateBlockReason(u, engagement) ?? undefined;
+          const disabledReason = lowMoveEmbarkBlockReason(u, rule) ?? mobilityEmbarkBlockReason(u, rule) ?? engagementGateBlockReason(u, engagement) ?? undefined;
           effectiveSlotUnits[effSlot].push({ name, minCost: u.min_cost, disabledReason });
         }
       }
@@ -434,7 +434,7 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
       { const needPrimarch = u.requires_primarch_legacy; if (needPrimarch && !primarchOpened(needPrimarch, archetype, legacy, primaryData.archetypes)) continue; }
       const effSlot = getEffectiveSlot(name, originalSlot, rule);
       if (effectiveSlotUnits[effSlot]) {
-        const disabledReason = lowMoveEmbarkBlockReason(u, rule) ?? ctanShardCapBlockReason(name, primaryData.faction, army) ?? pointCapBlockReason(u, store.pointLimit, army) ?? engagementGateBlockReason(u, engagement) ?? undefined;
+        const disabledReason = lowMoveEmbarkBlockReason(u, rule) ?? mobilityEmbarkBlockReason(u, rule) ?? ctanShardCapBlockReason(name, primaryData.faction, army) ?? pointCapBlockReason(u, store.pointLimit, army) ?? engagementGateBlockReason(u, engagement) ?? undefined;
         effectiveSlotUnits[effSlot].push({ name, minCost: u.min_cost, disabledReason });
       }
     }

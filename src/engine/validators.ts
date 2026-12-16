@@ -32,7 +32,7 @@ import { getAssassinAccessAlignment, entryHasKeyword } from './keywords';
 import { FACTION_NAMES } from '../utils/factionLabel';
 import { skirmishBigWeapons, skirmishStartsWithBigWeapon } from './skirmishDamage';
 import { archetypeAllowedInSkirmish, skirmishPrintedStats, skirmishBarredAtStart, skirmishOverPointCap, SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX } from './skirmishRules';
-import { typeCanEmbark } from './transportGate';
+import { typeCanEmbark, mobilityEmbarkBlockReason } from './transportGate';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
 import { SM_LEGACY_DISC_MAP } from './codex_space_marines/legacies';
 import {
@@ -1808,6 +1808,11 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
     if (!(r?.unlocksUnits ?? []).includes(item.unitName)) items.push({ type: 'error', text: T('valUnitNeedsChaosArchetype', { unit: item.unitName }) });
   }
 
+  // Horus Heresy Allegiance: <Traitor> and <Loyalist> are mutually exclusive in one army
+  { const kwOf = (e: RosterEntry) => resolveUnit(e, data)?.keywords ?? [];
+    const traitor = state.army.filter(e => !e.factionSource && kwOf(e).includes('Traitor')), loyal = state.army.filter(e => !e.factionSource && kwOf(e).includes('Loyalist'));
+    if (traitor.length && loyal.length) items.push({ type: 'error', text: `An army may contain units with <Traitor> or <Loyalist>, not both: ${traitor.map(e => e.unitName).join(', ')} (Traitor) and ${loyal.map(e => e.unitName).join(', ')} (Loyalist).` }); }
+
   if (rule) {
     // Banned units
     for (const item of state.army) {
@@ -1857,6 +1862,30 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
     // Horus Heresy general archetypes: the Legion of the army is the Legion of its Legacy, so there must be one
     if (rule.requiresLegacy && !state.legacy) {
       items.push({ type: 'error', text: `${cleanArchetypeName(state.archetype)}: select a Legacy. The Legion of that Legacy is the Legion of the whole army.` });
+    }
+
+    // Horus Heresy Skyhunter Phalanx / Angel's Wrath: a unit already in the list that the archetype does not allow (the archetype can be switched after the army is built)
+    if (rule.onlyAntiGravVehicles || rule.everyUnitFliesOrEmbarks) {
+      for (const item of state.army) {
+        const u = resolveUnit(item, data);
+        const why = u && !item.factionSource ? mobilityEmbarkBlockReason(u, rule) : null;
+        if (why) items.push({ type: 'error', text: `${item.unitName}: ${why}` });
+      }
+    }
+
+    // Horus Heresy Brethren of Iron: at least one Cortex Controller for every 3 <Cybernetica> units
+    if (rule.cortexPerCybernetica) {
+      let cybernetica = 0, controllers = 0;
+      for (const item of state.army) {
+        const u = resolveUnit(item, data);
+        if (!u) continue;
+        if ((u.keywords ?? []).includes('Cybernetica')) cybernetica++;
+        const picked = (u.option_groups ?? []).some((g, gi) => g.choices.some((c, ci) => c.name === 'Cortex Controller' && (item.optionQty?.[gi]?.[ci] ?? 0) > 0));
+        const rp = resolveUnitProfile(item, u, state, data);
+        if (picked || /Cortex Controller/i.test(rp.equippedWith ?? '') || (item.armory ?? []).some(a => a.itemName === 'Cortex Controller')) controllers++;
+      }
+      const need = Math.floor(cybernetica / rule.cortexPerCybernetica);
+      if (controllers < need) items.push({ type: 'error', text: `${cleanArchetypeName(state.archetype)}: ${cybernetica} Cybernetica units need ${need} model${need === 1 ? '' : 's'} with a Cortex Controller (1 for every ${rule.cortexPerCybernetica}), the army has ${controllers}.` });
     }
 
     // Required HQ unit type (e.g. LIIVI needs a Farseer, The First Curse needs a Patriarch)

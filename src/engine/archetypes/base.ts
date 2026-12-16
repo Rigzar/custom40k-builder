@@ -36,6 +36,21 @@ export interface ArchetypeRule {
    * like the other remaps, so the unit leaves its printed slot and counts in the Dedicated Transport one.
    */
   transportRemap?: string[];
+  /**
+   * Horus Heresy Skyhunter Phalanx: "May only take vehicles with the Anti-grav ability or Flyer unit type". A catalogue gate (transportGate.ts) and a
+   * validator error for a unit already in the list. Infantry that must start embarked stay as the sheet's text.
+   */
+  onlyAntiGravVehicles?: boolean;
+  /**
+   * Horus Heresy Angel's Wrath: "All units without Anti-Grav or Flyer must start embarked ... Units which cannot be embarked aboard a transport may not be
+   * taken". A unit is takeable when it has Anti-Grav, is a Flyer, or can embark (Infantry that is not Jump Pack or Monstrous). Same gate as above.
+   */
+  everyUnitFliesOrEmbarks?: boolean;
+  /**
+   * Horus Heresy Brethren of Iron: "At least 1 model must have a Cortex Controller for every 3 <Cybernetica> units". The army needs
+   * floor(Cybernetica units / this) entries that carry a Cortex Controller (on the datasheet, a chosen option or an Armory pick).
+   */
+  cortexPerCybernetica?: number;
   forcedMark: string | null;
   requireForcedMarkOnly: boolean;
   bannedUnits: string[];

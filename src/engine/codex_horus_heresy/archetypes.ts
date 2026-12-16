@@ -12,13 +12,11 @@ const r = (over: Partial<ArchetypeRule>): ArchetypeRule => ({ ...BASE, ...over }
  */
 export const HH_ARCHETYPES: Record<string, ArchetypeRule> = {
   'Armoured Spearhead': r({ requiresLegacy: true, troopsRemap: ['Legion Predator'], elitesRemap: ['Legion Sicaran'], slotCaps: [{ slot: 'Heavy Support', max: 1 }] }),   // "Only a single Heavy Support choice may be taken"
-  // "access to all Robot units from the Horus Heresy Mechanicum supplement" = Forces of the Machine God (loader key legio_titanicus); the only Robot of that supplement is the Thanatar Siege-Automata.
-  // The Castellax Battle-automata Maniple the sheet makes Troops is not in that supplement's data.
-  'Brethren of Iron': r({ requiresLegacy: true, alliedFaction: 'legio_titanicus', alliedMarkFilter: 'all', alliedUnitsOnly: ['Thanatar Siege-Automata'] }),
+  'Brethren of Iron': r({ requiresLegacy: true, alliedFaction: 'horus_heresy_mechanicum', alliedMarkFilter: 'all', alliedUnitsOnly: ['Castellax Battle-Automata', 'Domitar Battle-Automata', 'Arlatax Battle-Automata', 'Vorax Battle-Automata', 'Vulturax Stratos-Automata', 'Thanatar Siege-Automata'], cortexPerCybernetica: 3 }),   // "access to all <Cybernetica> units from the Horus Heresy Mechanicum supplement" (the Mechanicum book, not Forces of the Machine God)
   // TeCrisis's draft of 2026-12-13 replaced Death from Above with these three. Only structure is modelled; the transport / embark / reserve / Allied Detachment lines stay as the sheet's text.
-  "Angel's Wrath": r({ requiresLegacy: true, transportRemap: ['Storm Eagle'] }),   // "Storm Eagle Gunships may be taken as Dedicated Transports"; the embark lines stay as the sheet's text
-  'Skyhunter Phalanx': r({ requiresLegacy: true, troopsRemap: ['Legion Sky-hunter Squadron', 'Proteus Land Speeder Squadron'] }),   // "Sky-hunter Squadrons and Proteus Land speeder squadrons become Troops"
-  'Fury of the Ancients': r({ requiresLegacy: true, slotCaps: [{ slot: 'Heavy Support', max: 1 }, { slot: 'Fast Attack', max: 1 }] }),   // "Only a single Heavy Support choice and a single Fast Attack choice"
+  "Angel's Wrath": r({ requiresLegacy: true, transportRemap: ['Storm Eagle'], everyUnitFliesOrEmbarks: true }),   // "Storm Eagle Gunships may be taken as Dedicated Transports"; the embark lines stay as the sheet's text
+  'Skyhunter Phalanx': r({ requiresLegacy: true, troopsRemap: ['Legion Sky-hunter Squadron', 'Proteus Land Speeder Squadron'], onlyAntiGravVehicles: true }),   // "Sky-hunter Squadrons and Proteus Land speeder squadrons become Troops"
+  'Fury of the Ancients': r({ requiresLegacy: true, requiresHqUnit: 'Contemptor Dreadnought', hqPromotion: { unitNameContains: 'Contemptor Dreadnought', grantsAbilities: ['Ward(4+)'] }, slotCaps: [{ slot: 'Heavy Support', max: 1 }, { slot: 'Fast Attack', max: 1 }] }),   // "Only a single Heavy Support choice and a single Fast Attack choice"
   'Drop Pod Assault (HH)': { ...dropPodArchetype('Legion Drop Pod'), requiresLegacy: true },
   'Legion Specialists': r({ requiresLegacy: true, hqOverride: [1, 3] }),   // 1-3 HQ in the first AOP (the extra Elite is gone, 13 Nov)
   'Outrider Phalanx': r({ requiresLegacy: true, troopsRemap: ['Outrider Squadron', 'Legion Sky-hunter Squadron'], lowMoveMustEmbark: {} }),
