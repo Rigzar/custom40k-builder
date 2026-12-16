@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = '';
+export const REVISION = 'a';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -44,6 +44,11 @@ export const CHANGELOG: ChangelogEntry[] = [
       "SHEETS OF 2026-12-15 (Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, Orks, Tyranids, Leagues of Votann). Eldar: the Wraithblades' Ghostaxe and Ghostswords have no range; the Wraithlord's Bright lance is Armorbane(2). Imperial Guard: Tempestus Scions can be taken in Skirmish. Necrons: the Destroyer Cult may take the Hexmark Destroyer; the Tachyon arrow is Strength D; the Canoptek Reanimator and Doomstalker gain Move through cover; the Triarch Stalker's Twin heavy gauss cannon is AT(3) and Gauss; the Doomstalker costs 242 points. Orks: the unit type of the Character units reads \"Character, Infantry\" and the Gretchins' and Snotlings' text says Characters cannot join them. Space Marines: Reiver Marines gain Hunter and lose Precision insertion. Tyranids: the Harpy no longer lists a Spore Mine cysts weapon. Leagues of Votann: Frontier Momentum wording.",
       "CORE RULES 1.50, TEXT CHANGES. The Advance order no longer repeats the 1\" distance from enemy models, vehicles (friendly or enemy) must be bypassed when moving, and the Leadership test of Suppressive Fire is taken after all the unit's ranged attacks are resolved. The cheat sheet, the in-app glossary and the Core Rules page of the wiki (all five languages) follow.",
       "KNIGHT HOUSEHOLDS, MOUNTED PISTOLEERS: SWAPPING BOTH PISTOLS LEFT THE PISTOL ON THE CARD. When every model swapped both Hot-shot las pistols (two per five models, then all the remaining models), the pistol stayed listed because the two groups were read as one-copy-at-a-time swaps, like the Talos' Macro-scalpels. A group worded \"swap both\" now counts one swap per model. Checked against every option choice of every unit: only the Pistoleers changed.",
+      "SKIRMISH, HIDE UNITS NOT LEGAL: POINT LIMITS (TeCrisis). The switch only hid units barred by saves, Toughness, armour or Damage 3+ weapons, so an HQ over 150 points (the Wraithseer, 231) stayed in the list while the validator called it illegal. It now also hides an HQ over 150 points and any other unit outside Troops over 300, the validator's own rule: 50 more units.",
+      "SKIRMISH, SECOND AOP (TeCrisis). The Missions say a slot a faction cannot fill because of the restrictions counts as filled when working out a second AOP, but the app only checked whether the faction had any unit for the slot. The Genestealer Cults' only Heavy Support, the Goliath Rockgrinder, is barred by its armour, so their second AOP never opened. A slot whose every unit is barred in Skirmish now counts as filled.",
+      "MORE DAKKA! ON SEVERAL MODELS (Birdy, Discord). Two Mekboyz who each bought More Dakka! for their Tellyport blasta got Heavy 5 on both, because both items applied to every copy of the weapon. The same item reaching the same weapon now counts once (one item per model): Heavy 3 on each.",
+      "HENCHMAN WARBAND (GH#339). The Inquisition and Imperial Navy datasheets carried twelve identical duplicate weapon rows, one per specialist, so the card listed ten Las pistols. The duplicates are gone.",
+      "POINTS CALCULATOR: AMMO. The ranged weapon tab has an Ammo checkbox that divides the weapon cost by 5 (Dominic), and the rule is in the author's notes. No price in the sheets changes.",
     ],
   },
   {

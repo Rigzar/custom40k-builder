@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v196_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v196a_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -61,14 +61,22 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Skirmish point limits", "The \"hide units not legal in Skirmish\" switch now also hides an HQ over 150 points and any other unit outside Troops over 300 (Wraithseer, Yncarne, Daemon Prince...), the same rule the validator already applied."],
+        ["Skirmish second AOP", "A slot whose every unit is barred in Skirmish now counts as filled when working out whether a second AOP opens, as the Missions say (Genestealer Cults, whose only Heavy Support is barred by its armour)."],
         ["Core Rules 1.50", "Advance no longer repeats the 1\" distance from enemy models, vehicles (friendly or enemy) must be bypassed when moving, and the Leadership test of Suppressive Fire is taken after all of the unit's ranged attacks are resolved."],
         ["Sheets updated", "Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, Orks, Tyranids and Leagues of Votann."],
       ] },
       { label: "Eldar", rows: [
         ["Wraithblades and Wraithlord", "The Wraithblades' Ghostaxe and Ghostswords have no range, and the Wraithlord's Bright lance is Armorbane(2)."],
       ] },
+      { label: "Genestealer Cults", rows: [
+        ["Second AOP in Skirmish", "Filling the first AOP now opens the second one even though the Goliath Rockgrinder, your only Heavy Support, is barred in Skirmish."],
+      ] },
       { label: "Imperial Guard", rows: [
         ["Tempestus Scions", "Can be taken in Skirmish."],
+      ] },
+      { label: "Inquisition", rows: [
+        ["Henchman Warband", "The card no longer lists ten Las pistols (Inquisition and Imperial Navy): the datasheet carried twelve identical duplicate weapon rows, one per specialist."],
       ] },
       { label: "Knight Households", rows: [
         ["Mounted Pistoleers", "When every model swaps both Hot-shot las pistols, the pistol no longer stays on the datasheet."],
@@ -83,6 +91,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Tachyon arrow", "Strength D instead of 10."],
       ] },
       { label: "Orks", rows: [
+        ["More Dakka! on several models", "Two Mekboyz who each bought More Dakka! for their Tellyport blasta get Heavy 3 on each, not Heavy 5 on both."],
         ["Character units", "The unit type of the Boss, Big Mek, Dok, Head Honcho, Weirdboy, Mekboyz, Painboyz and Banna Wava reads \"Character, Infantry\"; the Gretchins' and Snotlings' text says Characters cannot join them."],
       ] },
       { label: "Space Marines", rows: [
@@ -100,14 +109,22 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "Allgemein", rows: [
+        ["Skirmish-Punktgrenzen", "Der Schalter \"In Skirmish nicht erlaubte Einheiten ausblenden\" blendet jetzt auch ein HQ über 150 Punkten und jede andere Einheit außerhalb von Troops über 300 aus (Wraithseer, Yncarne, Daemon Prince ...), nach derselben Regel, die der Prüfer schon anwandte."],
+        ["Skirmish: zweiter AOP", "Ein Slot, dessen Einheiten in Skirmish alle gesperrt sind, gilt jetzt als gefüllt, wenn geprüft wird, ob ein zweiter AOP sich öffnet, wie es die Missions sagen (Genestealer Cults, deren einzige Heavy Support durch ihre Panzerung gesperrt ist)."],
         ["Core Rules 1.50", "Advance wiederholt den Abstand von 1\" zu gegnerischen Modellen nicht mehr, Fahrzeuge (eigene wie gegnerische) müssen beim Bewegen umgangen werden, und der Ld-Test von Suppressive Fire wird abgelegt, nachdem alle Fernkampfangriffe der Einheit abgehandelt sind."],
         ["Datenblätter aktualisiert", "Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, Orks, Tyranids und Leagues of Votann."],
       ] },
       { label: "Eldar", rows: [
         ["Wraithblades und Wraithlord", "Ghostaxe und Ghostswords der Wraithblades haben keine Reichweite, und die Bright lance des Wraithlord hat Armorbane(2)."],
       ] },
+      { label: "Genestealer Cults", rows: [
+        ["Zweiter AOP in Skirmish", "Ist der erste AOP gefüllt, öffnet sich jetzt der zweite, obwohl der Goliath Rockgrinder, eure einzige Heavy Support, in Skirmish gesperrt ist."],
+      ] },
       { label: "Imperial Guard", rows: [
         ["Tempestus Scions", "Können in Skirmish gewählt werden."],
+      ] },
+      { label: "Inquisition", rows: [
+        ["Henchman Warband", "Die Karte listet nicht mehr zehn Las pistols auf (Inquisition und Imperial Navy): Das Datenblatt enthielt zwölf identische doppelte Waffenzeilen, eine pro Spezialist."],
       ] },
       { label: "Knight Households", rows: [
         ["Mounted Pistoleers", "Tauschen alle Modelle beide Hot-shot las pistols, bleibt die Pistole nicht mehr auf dem Datenblatt stehen."],
@@ -122,6 +139,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Tachyon arrow", "Stärke D statt 10."],
       ] },
       { label: "Orks", rows: [
+        ["More Dakka! bei mehreren Modellen", "Zwei Mekboyz, die jeweils More Dakka! für ihre Tellyport blasta gekauft haben, erhalten Heavy 3 pro Waffe, nicht Heavy 5 auf beiden."],
         ["Charaktereinheiten", "Der Einheitentyp von Boss, Big Mek, Dok, Head Honcho, Weirdboy, Mekboyz, Painboyz und Banna Wava lautet \"Character, Infantry\"; der Text der Gretchins und Snotlings sagt, dass Charaktere sich ihnen nicht anschließen können."],
       ] },
       { label: "Space Marines", rows: [
@@ -139,14 +157,22 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Límites de puntos en Skirmish", "El interruptor \"ocultar unidades no legales en Skirmish\" ahora también oculta un HQ de más de 150 puntos y cualquier otra unidad fuera de Troops de más de 300 (Wraithseer, Yncarne, Daemon Prince...), con la misma regla que ya aplicaba el validador."],
+        ["Segundo AOP en Skirmish", "Un slot cuyas unidades están todas prohibidas en Skirmish ahora cuenta como lleno al decidir si se abre un segundo AOP, como dicen las Missions (Genestealer Cults, cuyo único Heavy Support está prohibido por su blindaje)."],
         ["Core Rules 1.50", "Advance ya no repite la distancia de 1\" a los modelos enemigos, los vehículos (amigos o enemigos) deben rodearse al mover, y la prueba de Ld de Suppressive Fire se hace después de resolver todos los ataques a distancia de la unidad."],
         ["Hojas actualizadas", "Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, Orks, Tyranids y Leagues of Votann."],
       ] },
       { label: "Eldar", rows: [
         ["Wraithblades y Wraithlord", "El Ghostaxe y las Ghostswords de los Wraithblades no tienen alcance, y la Bright lance del Wraithlord es Armorbane(2)."],
       ] },
+      { label: "Genestealer Cults", rows: [
+        ["Segundo AOP en Skirmish", "Llenar el primer AOP ahora abre el segundo aunque el Goliath Rockgrinder, tu único Heavy Support, esté prohibido en Skirmish."],
+      ] },
       { label: "Imperial Guard", rows: [
         ["Tempestus Scions", "Se pueden elegir en Skirmish."],
+      ] },
+      { label: "Inquisition", rows: [
+        ["Henchman Warband", "La carta ya no lista diez Las pistols (Inquisición e Imperial Navy): la ficha traía doce filas de arma idénticas repetidas, una por especialista."],
       ] },
       { label: "Knight Households", rows: [
         ["Mounted Pistoleers", "Cuando todos los modelos cambian ambas Hot-shot las pistols, la pistola ya no se queda en la hoja de la unidad."],
@@ -161,6 +187,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Tachyon arrow", "Fuerza D en lugar de 10."],
       ] },
       { label: "Orks", rows: [
+        ["More Dakka! en varios modelos", "Dos Mekboyz que compran cada uno More Dakka! para su Tellyport blasta tienen Heavy 3 en cada una, no Heavy 5 en las dos."],
         ["Unidades Character", "El tipo de unidad del Boss, Big Mek, Dok, Head Honcho, Weirdboy, Mekboyz, Painboyz y Banna Wava dice \"Character, Infantry\"; el texto de los Gretchins y Snotlings dice que los Characters no pueden unirse a ellos."],
       ] },
       { label: "Space Marines", rows: [
@@ -178,14 +205,22 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "Общее", rows: [
+        ["Лимиты очков в Skirmish", "Переключатель «скрыть отряды, недоступные в Skirmish» теперь скрывает и HQ дороже 150 очков, и любой другой отряд вне Troops дороже 300 (Wraithseer, Yncarne, Daemon Prince...) — по тому же правилу, которое уже применял валидатор."],
+        ["Второй AOP в Skirmish", "Слот, все отряды которого запрещены в Skirmish, теперь считается заполненным при проверке открытия второго AOP, как сказано в Missions (Genestealer Cults, чей единственный Heavy Support запрещён из-за брони)."],
         ["Core Rules 1.50", "Advance больше не повторяет дистанцию 1\" до вражеских моделей, технику (свою и вражескую) нужно обходить при движении, а проверка Ld от Suppressive Fire проходит после того, как разрешены все дальние атаки отряда."],
         ["Листы обновлены", "Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, Orks, Tyranids и Leagues of Votann."],
       ] },
       { label: "Eldar", rows: [
         ["Wraithblades и Wraithlord", "У Ghostaxe и Ghostswords Wraithblades нет дальности, а Bright lance Wraithlord имеет Armorbane(2)."],
       ] },
+      { label: "Genestealer Cults", rows: [
+        ["Второй AOP в Skirmish", "Заполнение первого AOP теперь открывает второй, хотя Goliath Rockgrinder, ваш единственный Heavy Support, запрещён в Skirmish."],
+      ] },
       { label: "Imperial Guard", rows: [
         ["Tempestus Scions", "Можно брать в Skirmish."],
+      ] },
+      { label: "Inquisition", rows: [
+        ["Henchman Warband", "Карточка больше не перечисляет десять Las pistol (Inquisition и Imperial Navy): в датащите было двенадцать одинаковых дублирующих строк оружия, по одной на специалиста."],
       ] },
       { label: "Knight Households", rows: [
         ["Mounted Pistoleers", "Когда все модели меняют обе Hot-shot las pistols, пистолет больше не остаётся в листе отряда."],
@@ -200,6 +235,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Tachyon arrow", "Сила D вместо 10."],
       ] },
       { label: "Orks", rows: [
+        ["More Dakka! у нескольких моделей", "Два Mekboyz, каждый из которых купил More Dakka! для своей Tellyport blasta, получают Heavy 3 на каждой, а не Heavy 5 на обеих."],
         ["Персонажи", "Тип отряда у Boss, Big Mek, Dok, Head Honcho, Weirdboy, Mekboyz, Painboyz и Banna Wava теперь «Character, Infantry»; в тексте Gretchins и Snotlings сказано, что персонажи не могут к ним присоединяться."],
       ] },
       { label: "Space Marines", rows: [
@@ -217,14 +253,22 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "全般", rows: [
+        ["スカーミッシュのポイント上限", "「スカーミッシュで使えないユニットを隠す」スイッチは、150ポイントを超えるHQと、Troops以外で300ポイントを超えるユニット（Wraithseer、Yncarne、Daemon Prince など）も隠すようになりました。検証がすでに使っていた規則と同じです。"],
+        ["スカーミッシュの2つ目のAOP", "全ユニットがスカーミッシュで禁止されているスロットは、2つ目のAOPが開くかの判定で埋まっているものとして数えます（Missionsのとおり。唯一のHeavy Supportが装甲で禁止されるGenestealer Cults）。"],
         ["Core Rules 1.50", "Advanceは敵モデルから1\"離れる距離を繰り返さなくなり、車両(味方も敵も)は移動時に迂回する必要があり、Suppressive FireのLdテストは部隊のすべての遠距離攻撃が解決された後に行います。"],
         ["シート更新", "Eldar 1.16、Imperial Guard 1.17、Necrons 1.20、Space Marines 1.19、Orks、Tyranids、Leagues of Votann。"],
       ] },
       { label: "Eldar", rows: [
         ["WraithbladesとWraithlord", "WraithbladesのGhostaxeとGhostswordsには射程がなく、WraithlordのBright lanceはArmorbane(2)です。"],
       ] },
+      { label: "Genestealer Cults", rows: [
+        ["スカーミッシュの2つ目のAOP", "唯一のHeavy SupportであるGoliath Rockgrinderがスカーミッシュで禁止されていても、最初のAOPを埋めれば2つ目が開くようになりました。"],
+      ] },
       { label: "Imperial Guard", rows: [
         ["Tempestus Scions", "Skirmishで選べます。"],
+      ] },
+      { label: "Inquisition", rows: [
+        ["Henchman Warband", "カードに Las pistol が10丁並ばなくなりました（InquisitionとImperial Navy）。データシートに、専門家ごとに同じ武器行が12行重複していました。"],
       ] },
       { label: "Knight Households", rows: [
         ["Mounted Pistoleers", "全モデルが両方のHot-shot las pistolを交換すると、そのピストルがデータシートに残らなくなりました。"],
@@ -239,6 +283,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Tachyon arrow", "強さは10ではなくDです。"],
       ] },
       { label: "Orks", rows: [
+        ["複数モデルのMore Dakka!", "各自Tellyport blastaにMore Dakka!を買った2体のMekboyzは、両方がHeavy 5ではなく、それぞれHeavy 3になります。"],
         ["Characterユニット", "Boss、Big Mek、Dok、Head Honcho、Weirdboy、Mekboyz、Painboyz、Banna Wavaのユニットタイプは「Character, Infantry」になり、GretchinsとSnotlingsの文面はCharacterが加われないと書かれています。"],
       ] },
       { label: "Space Marines", rows: [
