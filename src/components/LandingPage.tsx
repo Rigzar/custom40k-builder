@@ -57,15 +57,14 @@ type AnnouncementLang = { title: string; intro: string; install: string; section
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
     title: "{v}: Eldar, Imperial Guard, Necrons and Space Marines sheets, and Core Rules 1.50 text changes",
-    intro: "The new sheets are in (Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, plus Orks, Tyranids and Leagues of Votann), the Core Rules 1.50 text changed in three places, and the Mounted Pistoleers swap is fixed.",
+    intro: "The new sheets are in (Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7, plus Orks, Tyranids and Leagues of Votann), the Core Rules 1.50 text changed in three places, and the Mounted Pistoleers swap is fixed.",
     install: "",
     sections: [
       { label: "General", rows: [
-        ["Sheets updated", "Space Marines 1.21, Imperial Guard 1.18, Genestealer Cults 1.8, Harlequins 1.7 (Neuro disruptor price), Leagues of Votann 1.9 and Eldar 1.16, plus the Venerable upgrade and the Dreadnought keyword on the Grey Knights and Chaos Space Marines Dreadnoughts."],
         ["Skirmish point limits", "The \"hide units not legal in Skirmish\" switch now also hides an HQ over 150 points and any other unit outside Troops over 300 (Wraithseer, Yncarne, Daemon Prince...), the same rule the validator already applied."],
         ["Skirmish second AOP", "A slot whose every unit is barred in Skirmish now counts as filled when working out whether a second AOP opens, as the Missions say (Genestealer Cults, whose only Heavy Support is barred by its armour)."],
         ["Core Rules 1.50", "Advance no longer repeats the 1\" distance from enemy models, vehicles (friendly or enemy) must be bypassed when moving, and the Leadership test of Suppressive Fire is taken after all of the unit's ranged attacks are resolved."],
-        ["Sheets updated", "Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, Orks, Tyranids and Leagues of Votann."],
+        ["Sheets updated", "Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 (Neuro disruptor price), Leagues of Votann 1.9, Orks 1.9 and Tyranids 1.15, plus the Venerable upgrade and the Dreadnought keyword on the Grey Knights and Chaos Space Marines Dreadnoughts."],
       ] },
       { label: "Eldar", rows: [
         ["Webway strike", "Webway strike can now be taken by any unit."],
@@ -113,15 +112,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   },
   de: {
     title: "{v}: Datenblätter von Eldar, Imperial Guard, Necrons und Space Marines und Textänderungen der Core Rules 1.50",
-    intro: "Die neuen Datenblätter sind eingearbeitet (Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19 sowie Orks, Tyranids und Leagues of Votann), der Text der Core Rules 1.50 wurde an drei Stellen angepasst, und der Waffentausch der Mounted Pistoleers ist behoben.",
+    intro: "Die neuen Datenblätter sind eingearbeitet (Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 sowie Orks, Tyranids und Leagues of Votann), der Text der Core Rules 1.50 wurde an drei Stellen angepasst, und der Waffentausch der Mounted Pistoleers ist behoben.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
-        ["Blätter aktualisiert", "Space Marines 1.21, Imperial Guard 1.18, Genestealer Cults 1.8, Harlequins 1.7 (Preis des Neuro disruptor), Leagues of Votann 1.9 und Eldar 1.16, dazu das Upgrade Venerable und das Schlüsselwort Dreadnought bei den Dreadnoughts der Grey Knights und der Chaos Space Marines."],
         ["Skirmish-Punktgrenzen", "Der Schalter \"In Skirmish nicht erlaubte Einheiten ausblenden\" blendet jetzt auch ein HQ über 150 Punkten und jede andere Einheit außerhalb von Troops über 300 aus (Wraithseer, Yncarne, Daemon Prince ...), nach derselben Regel, die der Prüfer schon anwandte."],
         ["Skirmish: zweiter AOP", "Ein Slot, dessen Einheiten in Skirmish alle gesperrt sind, gilt jetzt als gefüllt, wenn geprüft wird, ob ein zweiter AOP sich öffnet, wie es die Missions sagen (Genestealer Cults, deren einzige Heavy Support durch ihre Panzerung gesperrt ist)."],
         ["Core Rules 1.50", "Advance wiederholt den Abstand von 1\" zu gegnerischen Modellen nicht mehr, Fahrzeuge (eigene wie gegnerische) müssen beim Bewegen umgangen werden, und der Ld-Test von Suppressive Fire wird abgelegt, nachdem alle Fernkampfangriffe der Einheit abgehandelt sind."],
-        ["Datenblätter aktualisiert", "Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, Orks, Tyranids und Leagues of Votann."],
+        ["Blätter aktualisiert", "Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 (Preis des Neuro disruptor), Leagues of Votann 1.9, Orks 1.9 und Tyranids 1.15, dazu das Upgrade Venerable und das Schlüsselwort Dreadnought bei den Dreadnoughts der Grey Knights und der Chaos Space Marines."],
       ] },
       { label: "Eldar", rows: [
         ["Webway strike", "Webway strike kann jetzt von jeder Einheit genommen werden."],
@@ -169,15 +167,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   },
   es: {
     title: "{v}: hojas de Eldar, Imperial Guard, Necrons y Space Marines, y cambios de texto en las Core Rules 1.50",
-    intro: "Entran las hojas nuevas (Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, además de Orks, Tyranids y Leagues of Votann), el texto de las Core Rules 1.50 cambia en tres sitios y se arregla el cambio de armas de los Mounted Pistoleers.",
+    intro: "Entran las hojas nuevas (Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7, además de Orks, Tyranids y Leagues of Votann), el texto de las Core Rules 1.50 cambia en tres sitios y se arregla el cambio de armas de los Mounted Pistoleers.",
     install: "",
     sections: [
       { label: "General", rows: [
-        ["Hojas actualizadas", "Space Marines 1.21, Imperial Guard 1.18, Genestealer Cults 1.8, Harlequins 1.7 (precio del Neuro disruptor), Leagues of Votann 1.9 y Eldar 1.16, más la mejora Venerable y la palabra clave Dreadnought en los Dreadnoughts de los Grey Knights y los Chaos Space Marines."],
         ["Límites de puntos en Skirmish", "El interruptor \"ocultar unidades no legales en Skirmish\" ahora también oculta un HQ de más de 150 puntos y cualquier otra unidad fuera de Troops de más de 300 (Wraithseer, Yncarne, Daemon Prince...), con la misma regla que ya aplicaba el validador."],
         ["Segundo AOP en Skirmish", "Un slot cuyas unidades están todas prohibidas en Skirmish ahora cuenta como lleno al decidir si se abre un segundo AOP, como dicen las Missions (Genestealer Cults, cuyo único Heavy Support está prohibido por su blindaje)."],
         ["Core Rules 1.50", "Advance ya no repite la distancia de 1\" a los modelos enemigos, los vehículos (amigos o enemigos) deben rodearse al mover, y la prueba de Ld de Suppressive Fire se hace después de resolver todos los ataques a distancia de la unidad."],
-        ["Hojas actualizadas", "Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, Orks, Tyranids y Leagues of Votann."],
+        ["Hojas actualizadas", "Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 (precio del Neuro disruptor), Leagues of Votann 1.9, Orks 1.9 y Tyranids 1.15, más la mejora Venerable y la palabra clave Dreadnought en los Dreadnoughts de los Grey Knights y los Chaos Space Marines."],
       ] },
       { label: "Eldar", rows: [
         ["Webway strike", "Webway strike ahora puede tomarlo cualquier unidad."],
@@ -225,15 +222,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   },
   ru: {
     title: "{v}: листы Eldar, Imperial Guard, Necrons и Space Marines и правки текста Core Rules 1.50",
-    intro: "Новые листы внесены (Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, а также Orks, Tyranids и Leagues of Votann), текст Core Rules 1.50 изменён в трёх местах, а обмен оружия у Mounted Pistoleers исправлен.",
+    intro: "Новые листы внесены (Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7, а также Orks, Tyranids и Leagues of Votann), текст Core Rules 1.50 изменён в трёх местах, а обмен оружия у Mounted Pistoleers исправлен.",
     install: "",
     sections: [
       { label: "Общее", rows: [
-        ["Обновлены таблицы", "Space Marines 1.21, Imperial Guard 1.18, Genestealer Cults 1.8, Harlequins 1.7 (цена Neuro disruptor), Leagues of Votann 1.9 и Eldar 1.16, а также улучшение Venerable и ключевое слово Dreadnought у Дредноутов Grey Knights и Chaos Space Marines."],
         ["Лимиты очков в Skirmish", "Переключатель «скрыть отряды, недоступные в Skirmish» теперь скрывает и HQ дороже 150 очков, и любой другой отряд вне Troops дороже 300 (Wraithseer, Yncarne, Daemon Prince...) — по тому же правилу, которое уже применял валидатор."],
         ["Второй AOP в Skirmish", "Слот, все отряды которого запрещены в Skirmish, теперь считается заполненным при проверке открытия второго AOP, как сказано в Missions (Genestealer Cults, чей единственный Heavy Support запрещён из-за брони)."],
         ["Core Rules 1.50", "Advance больше не повторяет дистанцию 1\" до вражеских моделей, технику (свою и вражескую) нужно обходить при движении, а проверка Ld от Suppressive Fire проходит после того, как разрешены все дальние атаки отряда."],
-        ["Листы обновлены", "Eldar 1.16, Imperial Guard 1.17, Necrons 1.20, Space Marines 1.19, Orks, Tyranids и Leagues of Votann."],
+        ["Листы обновлены", "Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 (цена Neuro disruptor), Leagues of Votann 1.9, Orks 1.9 и Tyranids 1.15, а также улучшение Venerable и ключевое слово Dreadnought у Дредноутов Grey Knights и Chaos Space Marines."],
       ] },
       { label: "Eldar", rows: [
         ["Webway strike", "Webway strike теперь может взять любой отряд."],
@@ -281,15 +277,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   },
   ja: {
     title: "{v}: Eldar・Imperial Guard・Necrons・Space Marinesのシートと、Core Rules 1.50の文面修正",
-    intro: "新しいシート(Eldar 1.16、Imperial Guard 1.17、Necrons 1.20、Space Marines 1.19、およびOrks、Tyranids、Leagues of Votann)を反映し、Core Rules 1.50の文面を3か所直し、Mounted Pistoleersの武器交換を修正しました。",
+    intro: "新しいシート(Eldar 1.16、Imperial Guard 1.18、Necrons 1.20、Space Marines 1.21、Genestealer Cults 1.8、Harlequins 1.7、およびOrks、Tyranids、Leagues of Votann)を反映し、Core Rules 1.50の文面を3か所直し、Mounted Pistoleersの武器交換を修正しました。",
     install: "",
     sections: [
       { label: "全般", rows: [
-        ["シート更新", "Space Marines 1.21、Imperial Guard 1.18、Genestealer Cults 1.8、Harlequins 1.7（Neuro disruptorの価格）、Leagues of Votann 1.9、Eldar 1.16。あわせて、Grey KnightsとChaos Space MarinesのDreadnoughtにVenerable強化とDreadnoughtキーワードを追加。"],
         ["スカーミッシュのポイント上限", "「スカーミッシュで使えないユニットを隠す」スイッチは、150ポイントを超えるHQと、Troops以外で300ポイントを超えるユニット（Wraithseer、Yncarne、Daemon Prince など）も隠すようになりました。検証がすでに使っていた規則と同じです。"],
         ["スカーミッシュの2つ目のAOP", "全ユニットがスカーミッシュで禁止されているスロットは、2つ目のAOPが開くかの判定で埋まっているものとして数えます（Missionsのとおり。唯一のHeavy Supportが装甲で禁止されるGenestealer Cults）。"],
         ["Core Rules 1.50", "Advanceは敵モデルから1\"離れる距離を繰り返さなくなり、車両(味方も敵も)は移動時に迂回する必要があり、Suppressive FireのLdテストは部隊のすべての遠距離攻撃が解決された後に行います。"],
-        ["シート更新", "Eldar 1.16、Imperial Guard 1.17、Necrons 1.20、Space Marines 1.19、Orks、Tyranids、Leagues of Votann。"],
+        ["シート更新", "Eldar 1.16、Imperial Guard 1.18、Necrons 1.20、Space Marines 1.21、Genestealer Cults 1.8、Harlequins 1.7（Neuro disruptorの価格）、Leagues of Votann 1.9、Orks 1.9、Tyranids 1.15。あわせて、Grey KnightsとChaos Space MarinesのDreadnoughtにVenerable強化とDreadnoughtキーワードを追加。"],
       ] },
       { label: "Eldar", rows: [
         ["Webway strike", "Webway strikeを任意のユニットが選べるようになりました。"],
