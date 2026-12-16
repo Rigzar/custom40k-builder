@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = 'a';
+export const REVISION = 'b';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -49,6 +49,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       "MORE DAKKA! ON SEVERAL MODELS (Birdy, Discord). Two Mekboyz who each bought More Dakka! for their Tellyport blasta got Heavy 5 on both, because both items applied to every copy of the weapon. The same item reaching the same weapon now counts once (one item per model): Heavy 3 on each.",
       "HENCHMAN WARBAND (GH#339). The Inquisition and Imperial Navy datasheets carried twelve identical duplicate weapon rows, one per specialist, so the card listed ten Las pistols. The duplicates are gone.",
       "POINTS CALCULATOR: AMMO. The ranged weapon tab has an Ammo checkbox that divides the weapon cost by 5 (Dominic), and the rule is in the author's notes. No price in the sheets changes.",
+      "SHEETS OF 2026-12-17 (Space Marines 1.21, Imperial Guard 1.18, Genestealer Cults 1.8, Harlequins 1.7, Leagues of Votann 1.9, Eldar 1.16, Necrons 1.20). Space Marines: new Centurion Assault Squad (Elites, 309 points); the Venerable upgrade for Dreadnoughts, which under March of the Ancients costs 8 and is no longer unique; a second Servo arm for the Techmarine (+20); the new Cursed Founding text; Dreadnought keyword on the dreadnoughts. Imperial Guard: the Officer keyword on the six order-giving units, and the Macharius cross, Personal vox and Seasoned officer are for Officer units only. Genestealer Cults: demolition charge profiles and prices. Harlequins: the Neuro disruptor price. Grey Knights and Chaos Space Marines: the Venerable upgrade and the Dreadnought keyword. Eldar: Webway strike can be taken by any unit. Legiones Astartes supplement: the Legion Tactical Squad chainsword Strength.",
     ],
   },
   {
