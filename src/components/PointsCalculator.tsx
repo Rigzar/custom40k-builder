@@ -97,7 +97,7 @@ export function PointsCalculator({ lang }: { lang: Language }) {
 
   const [c, setC] = useState({ s: 4, t: 4, w: 1, i: 4, a: 2, ld: 8, sv: 3, ward: 0, move: 6, flying: false });
   const [v, setV] = useState({ s: 6, front: 12, side: 11, back: 10, i: 3, a: 1, hp: 3, ward: 0, move: 12, transport: 0, antiGrav: false });
-  const [r, setR] = useState({ range: 24, shots: 1, s: 4, ap: 1, damage: 1, bs: 3 });
+  const [r, setR] = useState({ range: 24, shots: 1, s: 4, ap: 1, damage: 1, bs: 3, ammo: false });
   const [m, setM] = useState({ s: 4, ap: 1, damage: 1, ws: 3 });
 
   const L = {
@@ -208,6 +208,7 @@ export function PointsCalculator({ lang }: { lang: Language }) {
             <Field label="AP" value={r.ap} set={n => setR({ ...r, ap: n })} hint="3 = AP-3" />
             <Field label="Damage" value={r.damage} set={n => setR({ ...r, damage: n })} />
             <Field label="Ballistic skill" value={r.bs} set={n => setR({ ...r, bs: n })} hint="3 = 3+" />
+            <Toggle label="Ammo" value={r.ammo} set={b => setR({ ...r, ammo: b })} />
           </div>
           <Result n={rangedPoints(r, tables)} />
         </div>

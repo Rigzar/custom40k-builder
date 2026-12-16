@@ -130,12 +130,14 @@ export interface RangedInput {
   damage: number;
   /** Ballistic skill as its number: 3 for "3+". */
   bs: number;
+  /** A weapon with Ammo(x): its cost is the weapon cost divided by 5 (Dominic, 2026-12-17). */
+  ammo?: boolean;
 }
 
-/** (Range + Strength + AP) x Shots x Damage x BallisticSkillMultiplier. */
+/** (Range + Strength + AP) x Shots x Damage x BallisticSkillMultiplier, divided by 5 when the weapon has Ammo. */
 export function rangedPoints(w: RangedInput, T: CalcTables = DEFAULT_TABLES): number {
   const bracket = fromLadder(T.range, w.range) + fromTable(T.sRanged, w.s) + fromTable(T.apRanged, w.ap);
-  return bracket * w.shots * w.damage * fromTable(T.skill, w.bs, 1);
+  return (bracket * w.shots * w.damage * fromTable(T.skill, w.bs, 1)) / (w.ammo ? 5 : 1);
 }
 
 export interface MeleeInput {
@@ -162,6 +164,7 @@ export const CALC_NOTES: string[] = [
   'A weapon that hits automatically pays the INVERTED Ballistic skill — a 2+ model pays the 5+ multiplier.',
   '"Fast" doubles the movement value before it is looked up.',
   'Grenades cost 0.5 per type.',
+  'A weapon with Ammo(x) costs its weapon cost divided by 5 (tick Ammo on the ranged weapon).',
   'Melee Strength is relative to the user: U is the model\'s own, +2 is user plus two, x2 is user doubled.',
 ];
 
