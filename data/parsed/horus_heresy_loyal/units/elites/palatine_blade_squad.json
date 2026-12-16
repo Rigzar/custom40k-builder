@@ -86,6 +86,51 @@
             "ap": "-2",
             "d": "1",
             "abilities": "-"
+        },
+        {
+            "name": "Power sword",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Power axe",
+            "range": "-",
+            "type": "Melee",
+            "s": "+2",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Phoenix power spear - Charge",
+            "range": "-",
+            "type": "Melee",
+            "s": "+3",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "Charge, Quick(+1), Unwieldy"
+        },
+        {
+            "name": "Phoenix power spear - Melee",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Unwieldy"
+        },
+        {
+            "name": "Phoenix rapier",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "-"
         }
     ],
     "option_groups": [
@@ -116,7 +161,7 @@
                 },
                 {
                     "name": "Phoenix rapier",
-                    "points": 0
+                    "points": 1
                 },
                 {
                     "name": "Phoenix power spear",

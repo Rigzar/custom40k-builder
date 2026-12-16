@@ -202,6 +202,33 @@
             "ap": "-2",
             "d": "1",
             "abilities": "Shred"
+        },
+        {
+            "name": "Legion rotor cannon",
+            "range": "30\"",
+            "type": "Assault 4",
+            "s": "5",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Suppression(3)"
+        },
+        {
+            "name": "Flamer",
+            "range": "9\"",
+            "type": "Assault 4",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1)"
+        },
+        {
+            "name": "Chainfist",
+            "range": "-",
+            "type": "Melee",
+            "s": "x2",
+            "ap": "-4",
+            "d": "3",
+            "abilities": "Armorbane(3), AT(3), Slow(-3)"
         }
     ],
     "option_groups": [
@@ -239,12 +266,12 @@
                     "points": 5
                 },
                 {
-                    "name": "Volkite charger",
+                    "name": "Legion volkite charger",
                     "points": 10
                 },
                 {
-                    "name": "Rotor cannon",
-                    "points": 0
+                    "name": "Legion rotor cannon",
+                    "points": 19
                 },
                 {
                     "name": "Flamer",
@@ -266,7 +293,7 @@
                     "points": 1
                 },
                 {
-                    "name": "Chainblade",
+                    "name": "Night Lords chainblade",
                     "points": 1
                 },
                 {

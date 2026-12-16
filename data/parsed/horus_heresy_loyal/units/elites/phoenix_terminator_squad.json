@@ -42,16 +42,7 @@
     "equipped_with": "Every model is equipped with: Tartaros Terminator armor; Frag grenades; Krak grenades; Phoenix power spear",
     "weapons": [
         {
-            "name": "Phoenix power spear",
-            "range": "",
-            "type": "",
-            "s": "",
-            "ap": "",
-            "d": "",
-            "abilities": "-"
-        },
-        {
-            "name": "- Charge",
+            "name": "Phoenix power spear - Charge",
             "range": "-",
             "type": "Melee",
             "s": "+3",
@@ -60,7 +51,7 @@
             "abilities": "Charge, Quick(+1), Unwieldy"
         },
         {
-            "name": "- Melee",
+            "name": "Phoenix power spear - Melee",
             "range": "-",
             "type": "Melee",
             "s": "+1",
@@ -87,11 +78,21 @@
             "choices": [
                 {
                     "name": "Sonic shrieker",
-                    "points": 0
+                    "points": 0,
+                    "effect": {
+                        "grants_abilities": [
+                            "Sonic shrieker: If model and its attached the unit uses a Charge order or gets charged by an enemy unit, enemies suffer -1 to melee hit rolls until the end of the current battle round."
+                        ]
+                    }
                 },
                 {
                     "name": "Sub-sonic pulser",
-                    "points": 0
+                    "points": 0,
+                    "effect": {
+                        "grants_abilities": [
+                            "Sub-sonic pulser: The model and its attached unit always gain the benefit of the \"Hold Your Ground\" Defensive Reaction."
+                        ]
+                    }
                 },
                 {
                     "name": "Legion sonic lance",
@@ -104,9 +105,7 @@
         }
     ],
     "abilities": [
-        "Massive(1), Skill Unmatched, Living Icons",
-        "Sonic shrieker: If model and its attached the unit uses a Charge order or gets charged by an enemy unit, enemies suffer -1 to melee hit rolls until the end of the current battle round.",
-        "Sub-sonic pulser: The model and its attached unit always gain the benefit of the \"Hold Your Ground\" Defensive Reaction."
+        "Massive(1), Skill Unmatched, Living Icons"
     ],
     "unit_type": "Infantry",
     "keywords": [
