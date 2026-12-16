@@ -54,7 +54,8 @@ export interface DeploymentUpgrade {
 
 /** Keyed by the app's faction display name, as `FactionData.faction` carries it. */
 export const DEPLOYMENT_UPGRADES: Record<string, DeploymentUpgrade> = {
-  'Eldar':            { name: 'Webway strike',   ability: 'Infiltrators', pointsPerWound: 1, eligible: 'infantry', perPoints: 1000 },
+  // Eldar 1.16 (2026-12): "one unit (and any attached character) may gain the Infiltrator ability" - no longer infantry only.
+  'Eldar':            { name: 'Webway strike',   ability: 'Infiltrators', pointsPerWound: 1, eligible: 'any', perPoints: 1000 },
   'Harlequins':       { name: 'Webway strike',   ability: 'Infiltrators', pointsPerWound: 1, eligible: 'infantry', perPoints: 1000 },
   'Dark Eldar':       { name: 'Webway raid',     ability: 'Infiltrators', pointsPerWound: 1, eligible: 'infantry', perPoints: 1000 },
   'Adeptus Custodes': { name: 'Lightning strike', ability: 'Deep Strike', pointsPerWound: 1, pointsPerHull: 4, eligible: 'infantryOrWalker', perPoints: 1000 },

@@ -58,7 +58,7 @@
       "ap": "*",
       "d": "*",
       "abilities": "Neuro disruptor (see Troupe)",
-      "p_unit": null,
+      "p_unit": 9,
       "p_char": 11
     },
     {

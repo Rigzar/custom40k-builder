@@ -99,7 +99,9 @@
         "Vox: Units equipped with a vox always count as being within range of this officer."
     ],
     "unit_type": "Vehicle",
-    "keywords": [],
+    "keywords": [
+        "Officer"
+    ],
     "is_vehicle": true,
     "is_character": false,
     "is_monster": false,

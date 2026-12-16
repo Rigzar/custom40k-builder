@@ -48,7 +48,7 @@
             "s": "8",
             "ap": "-2",
             "d": "2",
-            "abilities": "Ammo(1), AT(2), Blast(6), Seeking"
+            "abilities": "Ammo(1), AT(2), Blast(4)"
         }
     ],
     "option_groups": [
@@ -70,7 +70,7 @@
             "choices": [
                 {
                     "name": "1 Additional demolition charge",
-                    "points": 5
+                    "points": 10
                 }
             ],
             "inline_pts": null,

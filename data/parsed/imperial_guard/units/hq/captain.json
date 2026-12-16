@@ -74,7 +74,9 @@
         "Colonel: A Colonel issues 1 additional order."
     ],
     "unit_type": "Character model, Infantry",
-    "keywords": [],
+    "keywords": [
+        "Officer"
+    ],
     "is_vehicle": false,
     "is_character": true,
     "is_monster": false,

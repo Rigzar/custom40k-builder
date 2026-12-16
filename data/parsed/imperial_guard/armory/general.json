@@ -478,7 +478,7 @@
     {
       "name": "Macharius cross",
       "term_compat": false,
-      "desc": "The model can issue one more order per battle round than it normally could. Unique.",
+      "desc": "The model can issue one more order per battle round than it normally could. Unique. Only for <Officer> units.",
       "p_unit": 5,
       "p_char": 5
     },
@@ -513,7 +513,7 @@
     {
       "name": "Personal vox",
       "term_compat": false,
-      "desc": "Units equipped with a vox always count as being within range of this officer.",
+      "desc": "Units equipped with a vox always count as being within range of this officer. Only for <Officer> units.",
       "p_unit": null,
       "p_char": 5
     },
@@ -562,7 +562,7 @@
     {
       "name": "Seasoned officer",
       "term_compat": false,
-      "desc": "For each friendly model equipped with this item on the battlefield, one of your units may receive up to two orders simultaneously per turn, provided it is activated within range of an Officer.",
+      "desc": "For each friendly model equipped with this item on the battlefield, one of your units may receive up to two orders simultaneously per turn, provided it is activated within range of an Officer. Only for <Officer> units.",
       "p_unit": null,
       "p_char": 5
     },
@@ -805,10 +805,13 @@
     {
       "name": "Seasoned officer",
       "term_compat": false,
-      "desc": "A single unit can receive up to two simultaneous orders per turn if it is activated within range of an officer.",
+      "desc": "A single unit can receive up to two simultaneous orders per turn if it is activated within range of an officer. Only for <Officer> units.",
       "p_unit": 5,
       "p_char": null,
-      "category": "vehicle"
+      "category": "vehicle",
+      "requires_keywords": [
+        "Officer"
+      ]
     },
     {
       "name": "Smoke Launcher",

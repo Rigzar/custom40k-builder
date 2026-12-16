@@ -1395,6 +1395,13 @@
       "p_unit": 15,
       "p_char": null,
       "category": "vehicle"
+    },
+    {
+      "name": "Venerable",
+      "desc": "Enemy attacks receive a -1 AT penalty (to a minimum of 0). Unique.",
+      "p_unit": 5,
+      "p_char": null,
+      "category": "vehicle"
     }
   ],
   "daemon_weapons": []

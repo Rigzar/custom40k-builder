@@ -137,12 +137,13 @@
             },
             "choices": [
                 {
-                    "name": "Flamer and Plasma cutter",
-                    "points": 13,
+                    "name": "Flamer, Plasma cutter and a second Servo arm",
+                    "points": 20,
                     "effect": {
                         "grants_weapons": [
                             "Flamer",
-                            "Plasma cutter"
+                            "Plasma cutter",
+                            "Servo arm"
                         ]
                     }
                 }

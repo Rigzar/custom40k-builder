@@ -31,6 +31,8 @@ const KEYWORD_SENTENCES: Array<[RegExp, Gate]> = [
   [/^Only for characters and Command squads$/i, { requires_keywords: ['Character', 'Command Squad'] }],
   [/^(?:Psykers? only|Only for psykers)$/i, { requires_keywords: ['Psyker'] }],
   [/^Only for Ethereals$/i, { requires_keywords: ['Ethereal'] }],
+  // IG 1.18: the order items (Macharius cross, Personal vox, Seasoned officer) say "Only for <Officer> units"; the Officer keyword sits on the six units that give orders.
+  [/^Only for <?Officer>? units$/i, { requires_keywords: ['Officer'] }],
   [/^(?:Only for Bikes|Bikes? only)$/i, { requires_keywords: ['Bike'] }],
   [/^(?:Only for characters|Characters? only|Only for Character models)$/i, { requires_keywords: ['Character'] }],
   [/^Gravis armou?r only$/i, { requires_keywords: ['Gravis'] }],

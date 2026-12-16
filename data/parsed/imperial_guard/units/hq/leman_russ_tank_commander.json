@@ -267,7 +267,9 @@
         "Officer: A Leman Russ Tank Commander issues 1 order."
     ],
     "unit_type": "Vehicle",
-    "keywords": [],
+    "keywords": [
+        "Officer"
+    ],
     "is_vehicle": true,
     "is_character": false,
     "is_monster": false,

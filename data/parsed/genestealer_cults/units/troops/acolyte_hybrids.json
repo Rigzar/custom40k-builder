@@ -77,7 +77,7 @@
             "s": "8",
             "ap": "-2",
             "d": "2",
-            "abilities": "Ammo(1), AT(2), Blast(6), Seeking"
+            "abilities": "Ammo(1), AT(2), Blast(4)"
         },
         {
             "name": "Frag grenade",
@@ -181,7 +181,7 @@
                 },
                 {
                     "name": "Demolition charge",
-                    "points": 13
+                    "points": 10
                 },
                 {
                     "name": "Heavy rock cutter",

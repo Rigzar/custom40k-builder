@@ -168,4 +168,12 @@ export const SM_ARCHETYPES: Record<string, ArchetypeRule> = {
     ['Outflanking units may deploy on turn 1.'],
   ),
 
+  // SOURCE - March of the Ancients (Space Marines 1.21, Army Customisation):
+  // "- The "Venerable" equipment is no longer unique.
+  //  - The "Venerable" equipment costs 8 points."
+  'March of the Ancients': { ...BASE,
+    armoryItemOverrides: { Venerable: { points: 8, notUnique: true } },
+    notes: ['The Venerable equipment is no longer unique and costs 8 points.'],
+  },
+
 };

@@ -51,7 +51,9 @@
         "Statutory Execution: Each time time a friendly Imperial Guard unit within a 6\" radius fails a Leadership test, a model is removed from the unit and the Leadership test is repeated without any penalty.        "
     ],
     "unit_type": "Character model, Infantry",
-    "keywords": [],
+    "keywords": [
+        "Officer"
+    ],
     "is_vehicle": false,
     "is_character": true,
     "is_monster": false,

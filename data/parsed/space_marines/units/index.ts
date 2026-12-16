@@ -29,6 +29,7 @@ import troops_tactical_squad from './troops/tactical_squad.json';
 import elites_aggressor_squad from './elites/aggressor_squad.json';
 import elites_ancient from './elites/ancient.json';
 import elites_apothecary from './elites/apothecary.json';
+import elites_centurion_assault_squad from './elites/centurion_assault_squad.json';
 import elites_company_champion from './elites/company_champion.json';
 import elites_death_company from './elites/death_company.json';
 import elites_deathwing_knights from './elites/deathwing_knights.json';
@@ -117,6 +118,7 @@ export const slot_to_units: Record<string, string[]> = {
     "Aggressor Squad",
     "Ancient",
     "Apothecary",
+    "Centurion Assault Squad",
     "Company Champion",
     "Death Company",
     "Deathwing Knights",
@@ -273,4 +275,5 @@ export const units: Record<string, Unit> = {
   "Spartan": lords_of_war_spartan as Unit,
   "Warhound": lords_of_war_warhound as Unit,
   "Legion of the Damned": elites_legion_of_the_damned as Unit,
+  "Centurion Assault Squad": elites_centurion_assault_squad as Unit,
 };

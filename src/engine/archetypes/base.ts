@@ -213,6 +213,11 @@ export interface ArchetypeRule {
    */
   armoryUnlocks?: { items: string[]; points: number };
   /**
+   * Armory items whose price and Unique marker this archetype rewrites (SM March of the Ancients: "The Venerable equipment is no longer unique" and
+   * "costs 8 points"). Unlike armoryUnlocks it overrides a price the sheet DOES give. Applied by withArmoryUnlocks() in engine/armorySource.ts.
+   */
+  armoryItemOverrides?: Record<string, { points?: number; notUnique?: boolean }>;
+  /**
    * Caps a specific slot's max BELOW whatever the engagement's AOP/multiAop would otherwise
    * allow (distinct from `hqOverride`, which only stops HQ from being multiplied, and from
    * `bannedSlots`, which bans a slot outright rather than capping it) — e.g. IG Mechanised

@@ -41,9 +41,8 @@ export const ELDAR_SPECIAL_ABILITIES: EldarSpecialAbilityEntry[] = [
   {
     name: 'Webway strike',
     category: 'army-rule',
-    text: 'Verbatim (Index): "For each started 1000 points, one infantry unit may be set up using ' +
-      'Infiltrators for +1 point per Wound." (Same shape as Dark Eldar\'s Webway raid / Custodes ' +
-      'Lightning strike.)',
+    text: 'Verbatim (Index, 1.16): "For each started 1000 points of game size, one unit (and any attached character) may gain the ' +
+      '"Infiltrator" ability for +1 point per Wound." (Dark Eldar\'s Webway raid / Custodes Lightning strike still say infantry only.)',
   },
 
   // --- §4 cast-system ---

@@ -22,8 +22,8 @@ const ok = (c: boolean, m: string) => { console.log((c ? 'PASS ' : 'FAIL ') + m)
   // Techmarine
   const t = sm.units['Techmarine'];
   ok(['Flamer', 'Plasma cutter'].every(n => t.weapons.some((w: Any) => w.name === n)), 'Techmarine carries the Flamer and Plasma cutter profiles');
-  const gi = t.option_groups.findIndex((g: Any) => (g.choices ?? []).some((c: Any) => c.name === 'Flamer and Plasma cutter' && c.points === 13));
-  ok(gi >= 0, 'Techmarine has the "Flamer and Plasma cutter" +13 choice');
+  const gi = t.option_groups.findIndex((g: Any) => (g.choices ?? []).some((c: Any) => c.name === 'Flamer, Plasma cutter and a second Servo arm' && c.points === 20));
+  ok(gi >= 0, 'Techmarine has the "Flamer, Plasma cutter and a second Servo arm" +20 choice (sheet 1.21; was +13 in 1.18)');
   const base = mk('Techmarine', t);
   const withPair = mk('Techmarine', t, { [gi]: { 0: 1 } });
   const st: Any = { ...useArmyStore.getState(), data: sm, traitPool: [] };
@@ -31,7 +31,7 @@ const ok = (c: boolean, m: string) => { console.log((c ? 'PASS ' : 'FAIL ') + m)
   ok(!weaponNames(p0).includes('Flamer') && !weaponNames(p0).includes('Plasma cutter'), 'without the choice: no Flamer, no Plasma cutter');
   ok(weaponNames(p1).includes('Flamer') && weaponNames(p1).includes('Plasma cutter'), 'with the choice: Flamer and Plasma cutter appear');
   const pts0 = computeUnitPoints(base, t, '', 'space_marines', 2000), pts1 = computeUnitPoints(withPair, t, '', 'space_marines', 2000);
-  ok(pts1 - pts0 === 13, `the pair costs +13 (got ${pts1 - pts0})`);
+  ok(pts1 - pts0 === 20, `the set costs +20 (got ${pts1 - pts0})`);
 
   // Thunderfire Cannon
   const tf = sm.units['Thunderfire Cannon'];

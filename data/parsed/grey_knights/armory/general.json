@@ -488,6 +488,14 @@
       "p_char": 5
     },
     {
+      "name": "Venerable",
+      "term_compat": false,
+      "category": "vehicle",
+      "desc": "Enemy attacks receive a -1 AT penalty (to a minimum of 0). Unique.",
+      "p_unit": 5,
+      "p_char": null
+    },
+    {
       "name": "Warden of the Blade",
       "term_compat": false,
       "armour_compat": [],

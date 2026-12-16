@@ -36,6 +36,10 @@
       "desc": "- The army gets 4 HQ slots in total and has only access to Librarians, Chief Librarians and Librarian Dreadnoughts as HQ models. Librarians gain the \"Command Squad\" ability.\n- All of these models must be set up within 12\" of each other.\n- While a Chief Librarian is within 12\" of a Librarian, they may manifest all powers known to the Librarian and receive a +1 bonus to manifesting and dispelling psychic powers."
     },
     {
+      "name": "March of the Ancients",
+      "desc": "- The \"Venerable\" equipment is no longer unique.\n- The \"Venerable\" equipment costs 8 points."
+    },
+    {
       "name": "Renegades",
       "desc": "- Renegades are treated like \"Chaos Space Marines\" in the Ally matrix.\n- May select one Trait from the \"Chaos Space Marines\" list instead of the normal selection.\n- All units from the codex \"Space Marines\" count as having the keyword \"Chaos Space Marine\".",
       "skirmish": true
@@ -160,7 +164,7 @@
     },
     {
       "name": "Cursed Founding",
-      "desc": "Select one improvement that must be applied to any creature unit:\n- Apparitions: The unit gains the \"Deep Strike\" ability and must use it during the DEPLOYMENT PHASE instead of being set up as normal. It may deep strike anywhere that isn't the enemy's deployment zone, but may scatter into it. Additionally, the unit gains the \"Warded\" ability.\n- Aura of Doom: The unit gains the \"Terrifying(-2)\" ability.\n- Berserkers: The unit gains the \"Blind Rage\" ability.\n- Immolation: The model gains the \"Retribution(2)\" ability.\n- Ossific Blades: The model gains the \"Ossific Blades\" weapon. (See Armory).",
+      "desc": "Select one improvement from the list (and not more than one in total). It must be applied to any creature unit:\n- Apparitions: The unit gains the \"Deep Strike\" ability and must use it during the DEPLOYMENT PHASE instead of being set up as normal. It may deep strike anywhere that isn't the enemy's deployment zone, but may scatter into it. Additionally, the unit gains the \"Warded\" ability.\n- Aura of Doom: The unit gains the \"Terrifying(-2)\" ability.\n- Berserkers: The unit gains the \"Blind Rage\" ability.\n- Immolation: The model gains the \"Retribution(2)\" ability.\n- Ossific Blades: The model gains the \"Ossific Blades\" weapon. (See Armory).",
       "pts_unit": "5",
       "pts_char": "0",
       "pts_monster": "5",

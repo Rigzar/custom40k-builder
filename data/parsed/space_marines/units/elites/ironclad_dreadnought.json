@@ -194,10 +194,12 @@
     "abilities": [
         "Squadron",
         "Furioso: If the model has two melee weapons, it gains +2 attacks.",
-        "Ironclad Assault Launchers: Enemy units do not gain any bonus for charging this model."
+        "Ironclad Assault Launchers: Enemy units do not gain any bonus for charging this unit."
     ],
     "unit_type": "Vehicle, Walker",
-    "keywords": [],
+    "keywords": [
+        "Dreadnought"
+    ],
     "is_vehicle": true,
     "is_character": false,
     "is_monster": false,

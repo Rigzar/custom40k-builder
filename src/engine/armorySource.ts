@@ -75,6 +75,8 @@ const unlockKey = (n: string) => n.toLowerCase().replace(/[^a-z0-9]+/g, '');
  * touched, so a sheet that later prices them keeps its own number. Returns `data` itself when there is nothing to do.
  */
 export function withArmoryUnlocks(data: FactionData, rule: ArchetypeRule | null | undefined): FactionData {
+  const ov = rule?.armoryItemOverrides;
+  if (ov) data = withItemOverrides(data, ov);
   const u = rule?.armoryUnlocks;
   const gen = data.armory_general;
   if (!u || !gen) return data;
@@ -88,5 +90,27 @@ export function withArmoryUnlocks(data: FactionData, rule: ArchetypeRule | null 
   const out: FactionData = { ...data, armory_general: { ...gen, weapons: patch(gen.weapons as ArmoryItem[]) as never, equipment: patch(gen.equipment as ArmoryItem[]) as never } };
   if (!byKey) unlockCache.set(data, byKey = new Map());
   byKey.set(key, out);
+  return out;
+}
+
+const overrideCache = new WeakMap<FactionData, Map<string, FactionData>>();
+/** Rewrites the price and the Unique marker of the named items (ArchetypeRule.armoryItemOverrides). Returns the same data object when nothing matches. */
+function withItemOverrides(data: FactionData, ov: Record<string, { points?: number; notUnique?: boolean }>): FactionData {
+  const gen = data.armory_general;
+  if (!gen) return data;
+  const key = JSON.stringify(ov);
+  const hit = overrideCache.get(data)?.get(key);
+  if (hit) return hit;
+  const byName = new Map(Object.entries(ov).map(([n, o]) => [unlockKey(n), o]));
+  const patch = (arr: ArmoryItem[] | undefined) => (arr ?? []).map(a => {
+    const o = byName.get(unlockKey(a.name));
+    if (!o) return a;
+    const out: ArmoryItem = { ...a };
+    if (o.points != null) { if (a.p_unit != null) out.p_unit = o.points; if (a.p_char != null) out.p_char = o.points; }
+    if (o.notUnique && out.desc) out.desc = out.desc.replace(/\s*Unique\.?/g, "").trim();
+    return out;
+  });
+  const out: FactionData = { ...data, armory_general: { ...gen, weapons: patch(gen.weapons as ArmoryItem[]) as never, equipment: patch(gen.equipment as ArmoryItem[]) as never } };
+  let m = overrideCache.get(data); if (!m) overrideCache.set(data, m = new Map()); m.set(key, out);
   return out;
 }

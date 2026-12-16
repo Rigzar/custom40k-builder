@@ -219,7 +219,9 @@
         "Psyker: The model can cast 1 power and deny 1 power per battle round. It knows Smite and Fortitude."
     ],
     "unit_type": "Walker",
-    "keywords": [],
+    "keywords": [
+        "Dreadnought"
+    ],
     "is_vehicle": true,
     "is_character": false,
     "is_monster": false,

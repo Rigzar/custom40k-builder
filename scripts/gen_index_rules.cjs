@@ -3,9 +3,9 @@ const X = require('xlsx'), fs = require('fs');
 const dir = 'Codex/';
 const FILES = {
   'Adeptus Custodes': 'AdeptusCustodes1.10', 'Adeptus Mechanicus': 'AdeptusMechanicus1.8', 'Adeptus Sororitas': 'AdeptusSororitas1.4', 'Chaos Daemons': 'ChaosDaemons1.4',
-  'Chaos Space Marines': 'ChaosSpaceMarines1.13', 'Dark Eldar': 'DarkEldar1.11', 'Eldar': 'Eldar1.16', 'Genestealer Cults': 'GenestealerCults1.7', 'Grey Knights': 'GreyKnights1.5',
-  'Harlequins': 'Harlequins1.6', 'Imperial Guard': 'ImperialGuard1.17', 'Imperial Navy': 'ImperialNavy1.3', 'Inquisition': 'Inquisition1.6', 'Knight Households': 'KnightHouseholds1.1',
-  'Leagues of Votann': 'LeaguesofVotann1.8', 'Necrons': 'Necrons1.20', 'Orks': 'Orks1.9', 'Space Marines': 'SpaceMarines1.19', 'Tau Empire': 'TauEmpire1.11', 'Tyranids': 'Tyranids1.15',
+  'Chaos Space Marines': 'ChaosSpaceMarines1.13', 'Dark Eldar': 'DarkEldar1.11', 'Eldar': 'Eldar1.16', 'Genestealer Cults': 'GenestealerCults1.8', 'Grey Knights': 'GreyKnights1.5',
+  'Harlequins': 'Harlequins1.7', 'Imperial Guard': 'ImperialGuard1.18', 'Imperial Navy': 'ImperialNavy1.3', 'Inquisition': 'Inquisition1.6', 'Knight Households': 'KnightHouseholds1.1',
+  'Leagues of Votann': 'LeaguesofVotann1.9', 'Necrons': 'Necrons1.20', 'Orks': 'Orks1.9', 'Space Marines': 'SpaceMarines1.21', 'Tau Empire': 'TauEmpire1.11', 'Tyranids': 'Tyranids1.15',
 };
 const out = {};
 for (const [name, f] of Object.entries(FILES)) {
