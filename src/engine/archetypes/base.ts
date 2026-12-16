@@ -300,7 +300,7 @@ export interface ArchetypeRule {
    */
   grantsAbility?: { ability: string; units: string[] } | null;
   /** Removes models and abilities from named units while the archetype is active (see dataPatch.ts). Gretchin Revolutionary Committee: no Runtherds, no Cowardly. */
-  unitPatch?: { units: string[]; dropModels?: string[]; dropAbilityPrefixes?: string[]; dropAbilityNames?: string[] } | null;
+  unitPatch?: { units: string[]; dropModels?: string[]; dropAbilityPrefixes?: string[]; dropAbilityNames?: string[]; /** The squad maximum of the named units while the archetype is active (Fury of the Ancients: Contemptor and Castra-ferrum Dreadnoughts become 1-3). Raises the first fielded model's max. */ maxModels?: number } | null;
   /**
    * Caps how many Troops selections OTHER than `anchorUnit` are allowed, scaled by how many
    * copies of `anchorUnit` are in the army — e.g. IG Whiteshields' "You are only allowed one

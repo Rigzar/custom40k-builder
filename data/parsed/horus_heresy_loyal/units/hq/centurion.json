@@ -357,7 +357,7 @@
                 },
                 {
                     "name": "Moritat",
-                    "points": 0,
+                    "points": 7,
                     "effect": {
                         "grants_abilities": [
                             "Chain Fire: When given a Stand & Shoot order, the model may fire 2 Pistol weapons 3 times each. Roll the To-Hit rolls for each weapon individually one-at-a-time. If an unmodified 1 is rolled, the respective weapon stops shooting as part of this ability for this activation (Re-rolls may still allow the hit to resolve if its re-roll result is not another 1, but the weapon still counts as rolling a 1 for the purpose of htis ability and cannot fire subsequent hits as part of this ability during this activation)",

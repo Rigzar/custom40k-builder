@@ -17,7 +17,7 @@
             "name": "Librarian",
             "min": 1,
             "max": 1,
-            "points": 97
+            "points": 103
         }
     ],
     "variant_models": [
@@ -37,10 +37,10 @@
             "name": "Chief Librarian",
             "min": 0,
             "max": 1,
-            "points": 112
+            "points": 118
         }
     ],
-    "equipped_with": "A Librarian is equipped with: Frag grenades; Krak grenades.",
+    "equipped_with": "A Librarian is equipped with: Frag grenades; Krak grenades; Force sword. A Primus Nullifactor is additionally equipped with: Storm bolter.",
     "weapons": [
         {
             "name": "Frag grenades",
@@ -59,9 +59,94 @@
             "ap": "-2",
             "d": "1",
             "abilities": "-"
+        },
+        {
+            "name": "Force sword",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Force weapon"
+        },
+        {
+            "name": "Force axe",
+            "range": "-",
+            "type": "Melee",
+            "s": "+2",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Force weapon"
+        },
+        {
+            "name": "Force staff",
+            "range": "-",
+            "type": "Melee",
+            "s": "+3",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "AT(1), Force weapon"
+        },
+        {
+            "name": "Aether-shock maul",
+            "range": "-",
+            "type": "Melee",
+            "s": "+2",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Psi-shock"
+        },
+        {
+            "name": "Storm bolter",
+            "range": "24\"",
+            "type": "Rapid Fire 2",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Disintegrator rifle",
+            "range": "24\"",
+            "type": "Rapid Fire 1",
+            "s": "5",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Overheating"
+        },
+        {
+            "name": "Toxiferran flamer",
+            "range": "9\"",
+            "type": "Assault 4",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Auto Hit, Psi-Shock, Poison(3+), Suppression(3)"
         }
     ],
     "option_groups": [
+        {
+            "header": "A Librarian may swap their Force sword for",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Force staff",
+                    "points": 0
+                },
+                {
+                    "name": "Force axe",
+                    "points": 0
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Force sword"
+            ]
+        },
         {
             "header": "One Librarian per army may be upgraded to a Chief Librarian for +15 points.",
             "constraint": {
@@ -76,12 +161,97 @@
                     "Chief Librarian: The model may cast and deny 1 additional power per battle round."
                 ]
             }
+        },
+        {
+            "header": "One Librarian may be upgraded to a Primus Nullifactor for +72 points.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Primus Nullifactor",
+                    "points": 72,
+                    "effect": {
+                        "grants_abilities": [
+                            "Primus Nullifactor: The model knows all powers from the Aetherbane discipline.\nCredo Annihilato: When joined by a Legion Cataphractii Terminator Squad at the start of the game, the attached unit also gains the Hexagrammatic wards ability for the rest of the game.\nHexagrammatic wards: All attacks made by this model that targets a model with the \"Daemon\" or \"Greater Daemon\" ability gain the Soul burn(5+) ability."
+                        ]
+                    }
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "A Primus Nullifactor may swap their Storm bolter for",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Toxiferran flamer",
+                    "points": -2
+                },
+                {
+                    "name": "Disintegrator rifle",
+                    "points": -2
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Storm bolter"
+            ],
+            "requires_choice": [
+                "Primus Nullifactor"
+            ]
+        },
+        {
+            "header": "A Primus Nullifactor may swap their Force sword for",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Aether-shock maul",
+                    "points": 0
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Force sword"
+            ],
+            "requires_choice": [
+                "Primus Nullifactor"
+            ]
+        },
+        {
+            "header": "A Librarian may take",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Psychic hood",
+                    "points": 5,
+                    "effect": {
+                        "grants_abilities": [
+                            "Psychic hood: Add +1 to rolls to deny enemy psychic powers."
+                        ]
+                    }
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
         }
     ],
     "abilities": [
         "They Shall Know No Fear",
         "Chief Librarian: The model may cast and deny 1 additional power per battle round.",
-        "Psychic hood: Add +1 to rolls to deny enemy psychic powers.",
         "Psyker: The model may cast 1 power and deny 1 power per battle round. It knows Smite and all powers from a chosen discipline."
     ],
     "unit_type": "Character model, Infantry",
@@ -99,7 +269,7 @@
     "advisor": false,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 97,
+    "min_cost": 103,
     "armory": [
         {
             "name": "-",

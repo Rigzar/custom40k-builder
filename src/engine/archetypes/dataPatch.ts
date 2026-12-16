@@ -10,14 +10,14 @@ function dropNames(line: string, names: string[]): string {
   return line.split(',').map(x => x.trim()).filter(x => x && !names.includes(x.toLowerCase())).join(', ');
 }
 
-function patchUnit(u: Unit, p: { dropModels?: string[]; dropAbilityPrefixes?: string[]; dropAbilityNames?: string[] }): Unit {
+function patchUnit(u: Unit, p: { dropModels?: string[]; dropAbilityPrefixes?: string[]; dropAbilityNames?: string[]; maxModels?: number }): Unit {
   const drop = new Set((p.dropModels ?? []).map(n => n.toLowerCase()));
   const dropped = u.models.filter(m => drop.has(m.name.toLowerCase()));
   const prefixes = (p.dropAbilityPrefixes ?? []).map(x => x.toLowerCase());
   const names = (p.dropAbilityNames ?? []).map(x => x.toLowerCase());
   const out: Unit = {
     ...u,
-    models: u.models.map(m => drop.has(m.name.toLowerCase()) ? { ...m, min: 0, max: 0 } : m),
+    models: u.models.map((m, i) => drop.has(m.name.toLowerCase()) ? { ...m, min: 0, max: 0 } : p.maxModels && i === u.models.findIndex(x => x.max > 0) ? { ...m, max: Math.max(m.max, p.maxModels) } : m),
     // A bare name is taken out of the comma-separated keyword line ("Anti-Grav, Mindless, Regeneration(1)"): the C'tan
     // Shard's Mindless is one word inside that line, so dropping by line prefix could not reach it.
     abilities: (u.abilities ?? []).filter(a => !prefixes.some(x => a.toLowerCase().startsWith(x))).map(a => dropNames(a, names)),
