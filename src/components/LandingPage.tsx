@@ -102,7 +102,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Centurion Assault Squad", "New Elites unit (309 points)."],
         ["Venerable and March of the Ancients", "Dreadnoughts can take the Venerable upgrade. Under March of the Ancients it costs 8 and is no longer unique."],
         ["Techmarine", "A second Servo arm for +20 points."],
-        ["Cursed Founding", "The archetype has the new text of sheet 1.21."],
+        ["Cursed Founding", "The trait has the new text of sheet 1.21, and its five improvements are applied to your units."],
         ["Reiver Marines", "Gain Hunter and lose Precision insertion."],
       ] },
       { label: "Tyranids", rows: [
@@ -158,7 +158,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Centurion Assault Squad", "Neue Elites-Einheit (309 Punkte)."],
         ["Venerable und March of the Ancients", "Dreadnoughts können das Upgrade Venerable nehmen. Unter March of the Ancients kostet es 8 und ist nicht mehr einzigartig."],
         ["Techmarine", "Ein zweiter Servo arm für +20 Punkte."],
-        ["Cursed Founding", "Der Archetyp hat den neuen Text des Blatts 1.21."],
+        ["Cursed Founding", "Die Armeeeigenschaft hat den neuen Text des Blatts 1.21, und ihre fünf Verbesserungen werden auf eure Einheiten angewendet."],
         ["Reiver Marines", "Erhalten Hunter und verlieren Precision insertion."],
       ] },
       { label: "Tyranids", rows: [
@@ -214,7 +214,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Centurion Assault Squad", "Nueva unidad de Elites (309 puntos)."],
         ["Venerable y March of the Ancients", "Los Dreadnoughts pueden tomar la mejora Venerable. Con March of the Ancients cuesta 8 y ya no es única."],
         ["Techmarine", "Un segundo Servo arm por +20 puntos."],
-        ["Cursed Founding", "El arquetipo tiene el texto nuevo de la hoja 1.21."],
+        ["Cursed Founding", "El rasgo tiene el texto nuevo de la hoja 1.21, y sus cinco mejoras se aplican a tus unidades."],
         ["Reiver Marines", "Ganan Hunter y pierden Precision insertion."],
       ] },
       { label: "Tyranids", rows: [
@@ -270,7 +270,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Centurion Assault Squad", "Новый отряд Elites (309 очков)."],
         ["Venerable и March of the Ancients", "Дредноуты могут взять улучшение Venerable. При March of the Ancients оно стоит 8 и больше не уникально."],
         ["Techmarine", "Второй Servo arm за +20 очков."],
-        ["Cursed Founding", "У архетипа новый текст из таблицы 1.21."],
+        ["Cursed Founding", "У черты новый текст из таблицы 1.21, и её пять улучшений применяются к вашим отрядам."],
         ["Reiver Marines", "Получают Hunter и теряют Precision insertion."],
       ] },
       { label: "Tyranids", rows: [
@@ -326,7 +326,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Centurion Assault Squad", "新しいElitesユニット（309ポイント）。"],
         ["VenerableとMarch of the Ancients", "DreadnoughtがVenerable強化を選べます。March of the Ancientsでは8ポイントで、ユニークではなくなりました。"],
         ["Techmarine", "2つ目のServo armを+20ポイントで追加。"],
-        ["Cursed Founding", "アーキタイプがシート1.21の新しいテキストになりました。"],
+        ["Cursed Founding", "特性がシート1.21の新しいテキストになり、5つの強化がユニットに適用されます。"],
         ["Reiver Marines", "Hunterを得て、Precision insertionを失います。"],
       ] },
       { label: "Tyranids", rows: [
