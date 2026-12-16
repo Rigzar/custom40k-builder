@@ -3472,8 +3472,8 @@ function applyChosenWeaponStatBoosts(unit: Unit, item: RosterEntry, profile: Res
     // half of daemon weapons already applies via weaponTraitMap above, but numeric deltas never
     // had anywhere to go).
     .filter(a => (a.section === 'equipment' || a.section === 'daemon_weapons') && a.targetWeapon)
-    .map(a => { const effect = effectFor(a); return effect && { targetWeapon: a.targetWeapon!, effect, champion: (profile.championBoostSelIds ?? []).includes(a.id) }; })
-    .filter((b): b is { targetWeapon: string; effect: ChosenWeaponEffect; champion: boolean } =>
+    .map(a => { const effect = effectFor(a); return effect && { targetWeapon: a.targetWeapon!, effect, champion: (profile.championBoostSelIds ?? []).includes(a.id), key: a.itemName + '|' + (a.chosenPower ?? '') }; })
+    .filter((b): b is { targetWeapon: string; effect: ChosenWeaponEffect; champion: boolean; key: string } =>
       !!b && (!!b.effect.sDelta || !!b.effect.apDelta || !!b.effect.dDelta || !!b.effect.rangeDelta || !!b.effect.shotsDelta || !!b.effect.solariteX2ToX3));
   if (!boosts.length) return groups;
   const boostWith = (list: typeof boosts) => (w: Weapon): Weapon => {
@@ -3482,7 +3482,10 @@ function applyChosenWeaponStatBoosts(unit: Unit, item: RosterEntry, profile: Res
     // that profile alone and leave "(Overheating)" -- the one you actually shoot with --
     // untouched. It is one physical weapon: an enhancement applies to all of its profiles.
     // (GH#115: a Leman Russ Tank Commander's Regimental artefact appeared to do nothing.)
-    const matches = list.filter(b => weaponBaseName(b.targetWeapon) === weaponBaseName(w.name));
+    // One copy of an item per model: two Mekboyz who each bought More Dakka! for their Tellyport blasta have a +2 on EACH blasta, not +4 on both
+    // (Birdy, Discord). The same item reaching the same weapon more than once is the several models that bought it, so it counts once.
+    const matches = list.filter(b => weaponBaseName(b.targetWeapon) === weaponBaseName(w.name))
+      .filter((b, i, all) => all.findIndex(o => o.key === b.key) === i);
     if (!matches.length) return w;
     let s = w.s, ap = w.ap, d = w.d, range = w.range, type = w.type;
     for (const { effect } of matches) {

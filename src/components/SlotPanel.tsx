@@ -3,7 +3,7 @@ import { unitRequiredLegacy, unitRequiredArchetype, archetypeOpensUnit, primarch
 import { useArmyStore, type ArmyStore } from '../store/army';
 import { SLOT_ORDER, ALLIED_AOP, engagementFor } from '../engine/engagements';
 import { skirmishStartsWithBigWeapon } from '../engine/skirmishDamage';
-import { SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX, skirmishBarredAtStart } from '../engine/skirmishRules';
+import { SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX, skirmishBarredAtStart, skirmishOverPointCap } from '../engine/skirmishRules';
 import { alliedSlotFactor } from '../engine/navyRules';
 import { retinueFactionKeys, retinueEligible, RETINUE_MAX_MODELS } from '../engine/legendaryRetinue';
 import { bringers, bringerWithRoom, broughtEligibleNames } from '../engine/broughtUnits';
@@ -278,7 +278,7 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
       for (const slot of SLOT_ORDER) {
         effectiveSlotUnits[slot] = effectiveSlotUnits[slot].filter(e => {
           const d = e.factionSource ? data.allied?.[e.factionSource]?.units[e.name] : data.units[e.name];
-          if (d && (skirmishBarredAtStart(d) || skirmishStartsWithBigWeapon(d, data as never))) { hiddenSkirmish++; return false; }
+          if (d && (skirmishBarredAtStart(d) || skirmishOverPointCap(slot, d.min_cost) || skirmishStartsWithBigWeapon(d, data as never))) { hiddenSkirmish++; return false; }
           return true;
         });
       }
@@ -596,7 +596,7 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
     for (const slot of SLOT_ORDER) {
       effectiveSlotUnits[slot] = effectiveSlotUnits[slot].filter(e => {
         const d = e.factionSource ? primaryData.allied?.[e.factionSource]?.units[e.name] : primaryData.units[e.name];
-        if (d && (skirmishBarredAtStart(d) || skirmishStartsWithBigWeapon(d, primaryData as never))) { hiddenSkirmish++; return false; }
+        if (d && (skirmishBarredAtStart(d) || skirmishOverPointCap(slot, d.min_cost) || skirmishStartsWithBigWeapon(d, primaryData as never))) { hiddenSkirmish++; return false; }
         return true;
       });
     }

@@ -30,8 +30,8 @@ import { parseEquipMods, isUniqueItem, weaponCopiesPerModel, enhancementsUniqueP
 import { CSM_LEGACY_ITEM_RESTRICTIONS, csmLegacySlotBonus, legacySlotBonusOnly } from './codex_csm/legacies';
 import { getAssassinAccessAlignment, entryHasKeyword } from './keywords';
 import { FACTION_NAMES } from '../utils/factionLabel';
-import { skirmishBigWeapons } from './skirmishDamage';
-import { archetypeAllowedInSkirmish, skirmishPrintedStats, SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX } from './skirmishRules';
+import { skirmishBigWeapons, skirmishStartsWithBigWeapon } from './skirmishDamage';
+import { archetypeAllowedInSkirmish, skirmishPrintedStats, skirmishBarredAtStart, skirmishOverPointCap, SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX } from './skirmishRules';
 import { typeCanEmbark } from './transportGate';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
 import { SM_LEGACY_DISC_MAP } from './codex_space_marines/legacies';
@@ -485,7 +485,7 @@ export function getAopState(
   let unlocked = 1;
   for (let guard = 0; guard < 10; guard++) {
     const allFull = AOP_FILL_SLOTS.every(slot => {
-      if ((data.slot_to_units?.[slot] ?? []).length === 0) return true;     // the faction has nothing to put there
+      if (slotUnitsFieldable(data, slot, engKey).length === 0) return true;     // the faction has nothing to put there
       const cap = slot === 'HQ' && hqOwn ? getEffectiveHqLimits(rule, eng.aop.HQ)[1] : eng.aop[slot][1];
       const need = slot === 'HQ' && hqOwn ? cap : cap * unlocked;
       return usedOf(slot) >= need;
@@ -494,6 +494,22 @@ export function getAopState(
     unlocked++;
   }
   return { taken, unlocked };
+}
+
+/**
+ * The units of a slot that the army can really field. In Skirmish the Missions say "If a faction cannot fill a slot due to these restrictions, that slot
+ * counts as filled when determining eligibility for a second Army Organisation Plan", so a slot whose every unit is barred before anything is bought (a
+ * 2+ save, Toughness above 8, a combined armour above 34, a Damage 3+ weapon, an HQ over 150 points, any other unit over 300) has nothing to put there.
+ * Genestealer Cults' only Heavy Support, the Goliath Rockgrinder, is barred by its armour, so that army could never open a second AOP (TeCrisis, Discord).
+ */
+function slotUnitsFieldable(data: FactionData, slot: string, engKey: string): string[] {
+  const names = data.slot_to_units?.[slot] ?? [];
+  if (engKey !== 'skirmish') return names;
+  return names.filter(n => {
+    const u = data.units[n];
+    if (!u) return true;
+    return !(skirmishBarredAtStart(u) || skirmishOverPointCap(slot, u.min_cost) || skirmishStartsWithBigWeapon(u, data));
+  });
 }
 
 /** AOPs the list is using (see getAopState). */
@@ -3711,7 +3727,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
   if (eng.multiAop && aopState.taken > aopState.unlocked) {
     // The slot is over the first AOP, and the second one only opens once the whole first is filled.
     // What the first AOP must hold before another opens: the slots THIS army has units for, at the earned AOP's caps.
-    const fillList = AOP_FILL_SLOTS.filter(sl => (data.slot_to_units?.[sl] ?? []).length > 0).map(sl => {
+    const fillList = AOP_FILL_SLOTS.filter(sl => slotUnitsFieldable(data, sl, state.engagement).length > 0).map(sl => {
       const cap = sl === 'HQ' && rule?.hqOverride ? getEffectiveHqLimits(rule, eng.aop.HQ)[1] : eng.aop[sl][1] * aopState.unlocked;
       return `${cap} ${slotLabel(language, sl)}`;
     }).join(', ');

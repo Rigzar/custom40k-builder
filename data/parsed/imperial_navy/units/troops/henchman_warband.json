@@ -377,29 +377,11 @@
             "abilities": "-"
         },
         {
-            "name": "Las pistol",
-            "range": "12\"",
-            "type": "Pistol 1",
-            "s": "3",
-            "ap": "0",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
             "name": "Arco flail",
             "range": "-",
             "type": "Melee",
             "s": "+1",
             "ap": "-1",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Las pistol",
-            "range": "12\"",
-            "type": "Pistol 1",
-            "s": "3",
-            "ap": "0",
             "d": "1",
             "abilities": "-"
         },
@@ -420,15 +402,6 @@
             "ap": "-1",
             "d": "1",
             "abilities": "Soul Burn(6+)"
-        },
-        {
-            "name": "Power sword",
-            "range": "-",
-            "type": "Melee",
-            "s": "+1",
-            "ap": "-3",
-            "d": "1",
-            "abilities": "-"
         },
         {
             "name": "Ranger long rifle",
@@ -454,15 +427,6 @@
             "type": "Melee",
             "s": "U",
             "ap": "-1",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Las pistol",
-            "range": "12\"",
-            "type": "Pistol 1",
-            "s": "3",
-            "ap": "0",
             "d": "1",
             "abilities": "-"
         },
@@ -501,69 +465,6 @@
             "ap": "-4",
             "d": "1",
             "abilities": "Hits automatically wound"
-        },
-        {
-            "name": "Chainsword",
-            "range": "-",
-            "type": "Melee",
-            "s": "U",
-            "ap": "-1",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Las pistol",
-            "range": "12\"",
-            "type": "Pistol 1",
-            "s": "3",
-            "ap": "0",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Chainsword",
-            "range": "-",
-            "type": "Melee",
-            "s": "U",
-            "ap": "-1",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Las pistol",
-            "range": "12\"",
-            "type": "Pistol 1",
-            "s": "3",
-            "ap": "0",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Las pistol",
-            "range": "12\"",
-            "type": "Pistol 1",
-            "s": "3",
-            "ap": "0",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Las pistol",
-            "range": "12\"",
-            "type": "Pistol 1",
-            "s": "3",
-            "ap": "0",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Las pistol",
-            "range": "12\"",
-            "type": "Pistol 1",
-            "s": "3",
-            "ap": "0",
-            "d": "1",
-            "abilities": "-"
         },
         {
             "name": "Heavy bolter",
@@ -616,15 +517,6 @@
             "type": "Melee",
             "s": "U",
             "ap": "-3",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Las pistol",
-            "range": "12\"",
-            "type": "Pistol 1",
-            "s": "3",
-            "ap": "0",
             "d": "1",
             "abilities": "-"
         }
@@ -697,7 +589,7 @@
         "(Alien World Scouts) Command Squad, Squadron",
         "(Alien World Scouts) Leadership: While an Alien World Scout is alive, the unit gains the \"Move through Cover\" ability. If two are alive, they additionally gain \"Use Cover\".",
         "(Arch-Militant) Command Squad",
-        "(Arch-Militant) Steady Superiority: While an Arch-Militant is alive, the unit and its attached unit may shoot \u201cRapid fire\u201d weapons at full range with a \"Move & Shoot\" order and ignores the to hit penalty for \"Advance\" orders with \"Assault\" weapons.",
+        "(Arch-Militant) Steady Superiority: While an Arch-Militant is alive, the unit and its attached unit may shoot “Rapid fire” weapons at full range with a \"Move & Shoot\" order and ignores the to hit penalty for \"Advance\" orders with \"Assault\" weapons.",
         "(Archaeotech Researchers) Command Squad, Squadron",
         "(Archaeotech Researchers) Archaeotech Enhancement: While an Archaeotech Reseacher is alive, the unit gains the \"Piercing(6+)\" ability for all weapons. If two are alive, it gains \"Piercing(5+)\" instead.",
         "(Arco-flagellants) Berserk(5+), Blind rage",

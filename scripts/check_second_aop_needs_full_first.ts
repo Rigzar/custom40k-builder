@@ -52,6 +52,24 @@ type Any = any;
   const sk = getAopState(army({ HQ: 3 }), data, 'skirmish', null as Any);
   if (sk.taken !== 3 || sk.unlocked !== 1) fails.push(`skirmish: ${sk.taken}/${sk.unlocked}, want 3/1`);
 
+  // Skirmish: "If a faction cannot fill a slot due to these restrictions, that slot counts as filled" (TeCrisis, GSC). The Cults' only Heavy
+  // Support, the Goliath Rockgrinder, has a combined armour above 34, so with everything else full the second AOP must open.
+  {
+    const g: Any = await import('../data/parsed/genestealer_cults/units/index');
+    const gd: Any = {
+      faction: g.faction, units: g.units, slot_to_units: g.slot_to_units,
+      armory_general: { weapons: [], equipment: [] }, armory_marks: {}, armory_legions: {},
+      archetypes: [], legacies: [], traits: [], disciplines: {}, prayers: [], pacts: {}, animosity: {}, unit_versions: {},
+    };
+    const ge = (slot: string, name: string, i: number): Any => ({ id: slot + i, unitName: name, slot, size: g.units[name]?.default_size ?? 1, optionQty: {}, armory: [], traits: [], powers: [] });
+    const full = [ge('HQ', 'Magus', 0), ...[0, 1, 2].map(i => ge('Troops', 'Acolyte Hybrids', i)), ge('Elites', 'Nexos', 0), ge('Fast Attack', 'Atalan Jackals', 0)];
+    const hs = (g.slot_to_units['Heavy Support'] ?? []) as string[];
+    const r = getAopState(full, gd, 'skirmish', null as Any);
+    if (r.unlocked !== 2) fails.push(`GSC skirmish, Heavy Support barred (${hs.join(', ')}): unlocked ${r.unlocked}, want 2`);
+    const p = getAopState(full, gd, 'pitched', null as Any);
+    if (p.unlocked !== 1) fails.push(`GSC pitched keeps the Rockgrinder as a unit to fill: unlocked ${p.unlocked}, want 1`);
+  }
+
   for (const f of fails) console.log('  ' + f);
   if (fails.length) { console.error(`\nFAIL: ${fails.length} problem(s).`); process.exit(1); }
   console.log('OK — a second AOP needs the whole first one filled; no single slot opens it.');

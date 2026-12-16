@@ -93,3 +93,15 @@ export function skirmishBarredAtStart(u: Unit): boolean {
     || (s.wardBase !== null && s.wardBase <= 4)
     || (s.bestT !== null && s.bestT > 8);
 }
+
+/**
+ * Skirmish point caps (the validator's valSkirmishHqExceeds / valSkirmishUnitExceeds): an HQ may not cost more than 150 points and any unit outside
+ * Troops may not cost more than 300. `slot` is the slot the unit really occupies (an archetype can move it) and `minCost` its price as it starts:
+ * minimum models, nothing bought, so a unit over the cap here is over it in every build. Not only Characters: a Wraithseer is an HQ without being one.
+ */
+export function skirmishOverPointCap(slot: string, minCost: number): boolean {
+  if (!Number.isFinite(minCost)) return false;
+  if (slot === 'HQ') return minCost > 150;
+  if (slot === 'Troops') return false;
+  return minCost > 300;
+}
