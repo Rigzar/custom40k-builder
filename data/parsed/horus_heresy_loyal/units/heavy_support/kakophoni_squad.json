@@ -49,7 +49,7 @@
         }
     ],
     "variant_models": [],
-    "equipped_with": "Every model is equipped with: Bolt pistol; Cacophony; Frag grenades; Krak grenades.",
+    "equipped_with": "Every model is equipped with: Bolt pistol; Cacophony; Frag grenades; Krak grenades; Sonic shriekers",
     "weapons": [
         {
             "name": "Bolt pistol",
@@ -67,7 +67,7 @@
             "s": "6",
             "ap": "-2",
             "d": "1",
-            "abilities": "Deflagrate(5+), Sunder(2), Suppression(3)"
+            "abilities": "Deflagrate(5+), Sunder(2), Suppression(3), Overheating"
         },
         {
             "name": "Frag grenade",
@@ -90,7 +90,8 @@
     ],
     "option_groups": [],
     "abilities": [
-        "They Shall Know No Fear"
+        "They Shall Know No Fear",
+        "Sonic shriekers: If model and its attached the unit uses a Charge order or gets charged by an enemy unit, enemies suffer -1 to melee hit rolls until the end of the current battle round."
     ],
     "unit_type": "Infantry",
     "keywords": [
@@ -110,6 +111,5 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 5,
-    "min_cost": 310,
-    "requires_legacy": "Legacy of the Phoenician"
+    "min_cost": 310
 }

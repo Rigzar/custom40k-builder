@@ -240,7 +240,7 @@
         }
     ],
     "abilities": [
-        "Combat squads, Deep strike, They Shall Know No Fear"
+        "Combat squads, Deep strike"
     ],
     "unit_type": "Jump pack infantry",
     "keywords": [
@@ -259,6 +259,5 @@
     "advisor": false,
     "slot": "Fast Attack",
     "default_size": 5,
-    "min_cost": 237,
-    "requires_legacy": "Legacy of the Great Khan"
+    "min_cost": 237
 }

@@ -103,6 +103,5 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 1,
-    "min_cost": 138,
-    "requires_legacy": "Legacy of the Crimson King"
+    "min_cost": 138
 }

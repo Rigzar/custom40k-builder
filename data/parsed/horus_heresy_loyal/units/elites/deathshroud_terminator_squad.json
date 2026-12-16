@@ -84,7 +84,7 @@
         }
     ],
     "abilities": [
-        "Bodyguard, Massive(1), They Shall Know No Fear, Unyielding, Ward(5+)"
+        "Bodyguard, Massive(1), Unyielding, Ward(5+)"
     ],
     "unit_type": "Infantry",
     "keywords": [
@@ -103,6 +103,5 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 2,
-    "min_cost": 170,
-    "requires_legacy": "Legacy of the Death Lord"
+    "min_cost": 170
 }

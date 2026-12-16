@@ -116,7 +116,6 @@
     "slot": "Heavy Support",
     "default_size": 1,
     "min_cost": 250,
-    "requires_legacy": "Legacy of the Angel",
     "armory": [
         {
             "name": "-",

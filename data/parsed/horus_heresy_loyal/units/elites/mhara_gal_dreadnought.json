@@ -1,0 +1,137 @@
+{
+    "name": "Mhara Gal Dreadnought",
+    "models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "2+",
+                "BS": "3+",
+                "S": "6",
+                "FRONT": "12",
+                "SIDE": "12",
+                "REAR": "10",
+                "I": "5",
+                "A": "3",
+                "HP": "3"
+            },
+            "name": "Mhara Gal Dreadnought",
+            "min": 1,
+            "max": 1,
+            "points": 0
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "A Mhara Gal Dreadnought is equipped with: Warpfire cannon; Tainted claw with in-built Boltgun",
+    "weapons": [
+        {
+            "name": "Boltgun",
+            "range": "24\"",
+            "type": "Rapid Fire 1",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Tainted claw",
+            "range": "-",
+            "type": "Melee",
+            "s": "9",
+            "ap": "-4",
+            "d": "2",
+            "abilities": "Soul burn(6+)"
+        },
+        {
+            "name": "Greater Boltspitter",
+            "range": "48\"",
+            "type": "Rapid Fire 4",
+            "s": "5",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Warpfire cannon",
+            "range": "36\"",
+            "type": "Heavy 1",
+            "s": "5",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "Blast(4), Rending(4+), Suppression(3)"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "May replace either its Warpfire cannon for",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Greater Boltspitter",
+                    "points": 0
+                },
+                {
+                    "name": "Tainted claw with in-built Boltgun",
+                    "points": 0,
+                    "effect": {
+                        "grants_weapons": [
+                            "Tainted claw",
+                            "Boltgun"
+                        ]
+                    }
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "either its Warpfire cannon"
+            ]
+        },
+        {
+            "header": "May replace either its Tainted claw with in-built Boltgun for",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Greater Boltspitter",
+                    "points": 0
+                },
+                {
+                    "name": "Warpfire cannon",
+                    "points": 0
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "either its Tainted claw"
+            ]
+        }
+    ],
+    "abilities": [
+        "Daemon, Move through Cover, Terrifying(-1)",
+        "Furioso: If the model has two melee weapons, it gains +2 attacks.",
+        "Accursed: Units with the Daemon, Greater Daemon or Psyker abilities reduce their toughness by 1 while within 6\" of this model. This model is immune to this effect.",
+        "Shroud of Dark Fire: Any hit targetting this model from a Volkite, Plasma, Flame or Melta attack has its strength reduced by -1. Additionally, if this unit suffers an Explodes result when destroyed, its radius is 6+D6\" and is resolved as strength 8 instead."
+    ],
+    "unit_type": "Vehicle, Walker",
+    "keywords": [],
+    "is_vehicle": true,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": false,
+    "has_veteran_abilities": true,
+    "veteran_required": false,
+    "veteran_max": 1,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Elites",
+    "default_size": 1,
+    "min_cost": 0
+}

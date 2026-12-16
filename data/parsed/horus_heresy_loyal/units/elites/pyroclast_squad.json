@@ -150,7 +150,7 @@
         }
     ],
     "abilities": [
-        "Combat squads, They Shall Know No Fear, Unyielding, Ward(6+)",
+        "Combat squads, Unyielding, Ward(6+)",
         "Drakenscale: All to wound rolls against the model suffer a -1 penalty."
     ],
     "unit_type": "Infantry",
@@ -170,6 +170,5 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 5,
-    "min_cost": 350,
-    "requires_legacy": "Legacy of the Lord of Drakes"
+    "min_cost": 350
 }

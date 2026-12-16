@@ -119,6 +119,30 @@
       "desc": "The model can make one additional melee attack per round. Strength: 2 AP: -4 D: 1. Hits wound automatically.",
       "p_unit": 5,
       "p_char": 5
+    },
+    {
+      "name": "Skill Unmatched",
+      "term_compat": false,
+      "desc": "During a Fight or Charge order, choose one of the following:\n- A Perfect Guard: Melee attacks targeting this model suffer a penalty to their To-Hit roll of -1. Cumulative. This model reduces their number of attacks by 1.\n- A Perfect Strike: Melee attacks made by this model improve their To-Hit roll by +1. This model reduces their number of attacks by 1.\n- A Perfect Fury: Melee attacks made by this model suffer a penalty to their To-Hit roll of -1. This model gains +1 Attack.\nThe effects last until the end of the current battle round. Centurion only.",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Living Icon",
+      "term_compat": false,
+      "desc": "Units within 6\" of this model gain +1 to Combat Resolution.",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Phoenix Warden",
+      "term_compat": true,
+      "desc": "This unit gains the Skill Unmatched and Living Icon abilities.",
+      "p_unit": 40,
+      "p_char": 40,
+      "armour_compat": [
+        "Terminator"
+      ]
     }
   ],
   "daemon_weapons": []

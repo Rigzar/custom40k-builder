@@ -339,7 +339,7 @@
         }
     ],
     "abilities": [
-        "Deep strike, Massive(1), They Shall Know No Fear, Unyielding, Vanguard",
+        "Deep strike, Massive(1), Unyielding, Vanguard",
         "Gorgon Terminator armor: The model gains a 5+ ward save and the \"Warded\" ability."
     ],
     "unit_type": "Infantry",
@@ -359,6 +359,5 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 5,
-    "min_cost": 445,
-    "requires_legacy": "Legacy of the Gorgon"
+    "min_cost": 445
 }

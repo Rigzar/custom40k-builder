@@ -163,7 +163,7 @@
         }
     ],
     "abilities": [
-        "Furious charge, They Shall Know No Fear"
+        "Furious charge"
     ],
     "unit_type": "Infantry",
     "keywords": [
@@ -182,6 +182,5 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 5,
-    "min_cost": 277,
-    "requires_legacy": "Legacy of the Lord of Red Sands"
+    "min_cost": 277
 }

@@ -17,7 +17,7 @@
             "name": "Palatine Warrior",
             "min": 4,
             "max": 9,
-            "points": 46
+            "points": 51
         },
         {
             "stats": {
@@ -28,14 +28,14 @@
                 "T": "4",
                 "W": "2",
                 "I": "4",
-                "A": "2",
-                "LD": "8",
+                "A": "3",
+                "LD": "9",
                 "SV": "2+"
             },
             "name": "Palatine Prefector",
             "min": 1,
             "max": 1,
-            "points": 46,
+            "points": 55,
             "armory": [
                 {
                     "name": "-",
@@ -49,7 +49,7 @@
         }
     ],
     "variant_models": [],
-    "equipped_with": "Every model is equipped with: Bolt pistol; Frag grenades; Krak grenades.",
+    "equipped_with": "Every model is equipped with: Bolt pistol; Frag grenades; Krak grenades; Charnabal sabre",
     "weapons": [
         {
             "name": "Bolt pistol",
@@ -57,6 +57,15 @@
             "type": "Pistol 1",
             "s": "4",
             "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Charnabal sabre",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "-2",
             "d": "1",
             "abilities": "-"
         },
@@ -79,11 +88,52 @@
             "abilities": "-"
         }
     ],
-    "option_groups": [],
+    "option_groups": [
+        {
+            "header": "All models may be equipped with Jump Packs (see Armory) for +2 points per model.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 2,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "per_model": true
+        },
+        {
+            "header": "Any model may swap their Charnabal sabre for",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Power sword",
+                    "points": 0
+                },
+                {
+                    "name": "Power axe",
+                    "points": 0
+                },
+                {
+                    "name": "Phoenix rapier",
+                    "points": 0
+                },
+                {
+                    "name": "Phoenix power spear",
+                    "points": 0
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Charnabal sabre"
+            ]
+        }
+    ],
     "abilities": [
-        "They Shall Know No Fear",
-        "Skill Unmatched: The unit may re-roll 1 to hit and 1 to wound roll each activation per model.",
-        "Armory melee weapons: Every model got access to melee weapons from the Armory. May not select weapons with the \"Slow\" or \"Unwieldy\" rule."
+        "Counter-Attack",
+        "Skill Unmatched"
     ],
     "unit_type": "Infantry",
     "keywords": [
@@ -102,6 +152,5 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 5,
-    "min_cost": 230,
-    "requires_legacy": "Legacy of the Phoenician"
+    "min_cost": 259
 }

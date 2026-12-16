@@ -85,6 +85,5 @@
     "advisor": false,
     "slot": "Fast Attack",
     "default_size": 1,
-    "min_cost": 175,
-    "requires_legacy": "Legacy of the Great Khan"
+    "min_cost": 175
 }

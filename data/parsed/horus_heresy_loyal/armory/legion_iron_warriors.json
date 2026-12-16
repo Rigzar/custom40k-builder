@@ -2,49 +2,73 @@
   "name": "Iron Warriors Legion Armory",
   "weapons": [
     {
-      "name": "Axe of the Forgemaster",
+      "name": "Graviton mace",
       "term_compat": true,
       "range": "-",
       "type": "Melee",
-      "s": "+2",
-      "ap": "-2",
-      "d": "2",
-      "abilities": "Armorbane(3)",
+      "s": "U",
+      "ap": "-3",
+      "d": "1",
+      "abilities": "Haywire",
       "p_unit": null,
-      "p_char": 6,
+      "p_char": null,
       "armour_compat": [
         "Terminator"
       ]
     },
     {
-      "name": "Mechadendrite harness",
+      "name": "Graviton crusher",
       "term_compat": true,
       "range": "-",
       "type": "Melee",
-      "s": "4",
-      "ap": "-1",
+      "s": "+2",
+      "ap": "-4",
       "d": "1",
-      "abilities": "Extra Attack(2)",
+      "abilities": "Unwieldy, Haywire, Slow(-1)",
       "p_unit": null,
-      "p_char": 4,
+      "p_char": null,
+      "armour_compat": [
+        "Terminator"
+      ]
+    },
+    {
+      "name": "Graviton maul",
+      "term_compat": true,
+      "range": "-",
+      "type": "Melee",
+      "s": "+3",
+      "ap": "-4",
+      "d": "2",
+      "abilities": "Haywire",
+      "p_unit": null,
+      "p_char": null,
       "armour_compat": [
         "Terminator"
       ]
     },
     {
       "name": "Servo arm",
-      "term_compat": true,
+      "term_compat": false,
       "range": "-",
       "type": "Melee",
       "s": "x2",
       "ap": "-3",
       "d": "2",
       "abilities": "AT(2), Extra Attack(1), Limit(1), Slow(-5)",
-      "p_unit": 7,
-      "p_char": 9,
-      "armour_compat": [
-        "Terminator"
-      ]
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Shrapnel cannon",
+      "term_compat": false,
+      "range": "24\"",
+      "type": "Heavy 4",
+      "s": "5",
+      "ap": "0",
+      "d": "1",
+      "abilities": "Suppression(3)",
+      "p_unit": null,
+      "p_char": null
     }
   ],
   "equipment": [
@@ -71,7 +95,7 @@
     {
       "name": "Warsmith",
       "term_compat": true,
-      "desc": "At the end of its move, the model may attempt to repair a vehicle within 6\". On a 4+, one \"Weapon destroyed\" or \"Engine damage\" result is removed from the vehicle, or 1 hull point is restored. Alternatively, a vehicle within 6\" can reroll a hit roll and a wound or armor penetration roll. Additionally, this model counts as having the \"Datasmith\" Tech Priest upgrade for Robot units with the \"Cybernetica Cortex\" ability. Legion Praetor only.",
+      "desc": "At the end of its move, the model may attempt to repair a vehicle within 6\". On a 3+, one \"Weapon destroyed\" or \"Engine damage\" result is removed from the vehicle, or 1 hull point is restored. This model gains a Cortex Controller and a Servo arm. This model may join <Cybernetica> infantry and monstrous infantry units. Legion Praetor only.",
       "p_unit": null,
       "p_char": 15,
       "armour_compat": [
@@ -79,11 +103,11 @@
       ]
     },
     {
-      "name": "Graviton weapon",
+      "name": "Shrapnel Rounds",
       "term_compat": false,
-      "desc": "One melee weapon of the model gains the \"Grav\" and \"Haywire\" abilities.",
-      "p_unit": 5,
-      "p_char": 5
+      "desc": "The model and its attached unit's Bolt weapon gains Suppression(3), but reduces its AP by -1 and range by 6\".",
+      "p_unit": 10,
+      "p_char": 10
     },
     {
       "name": "Refined optics",

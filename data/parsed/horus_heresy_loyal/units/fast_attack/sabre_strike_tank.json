@@ -134,14 +134,14 @@
             ]
         },
         {
-            "header": "May take up to four Sabre missiles for +5 points each.",
+            "header": "May take up to four Sabre missiles for +2 points each.",
             "constraint": {
                 "type": "per_n",
                 "per_n": 1,
                 "count_per_n": 4
             },
             "choices": [],
-            "inline_pts": 5,
+            "inline_pts": 2,
             "variant_link": null,
             "is_unique_per_army": false
         }

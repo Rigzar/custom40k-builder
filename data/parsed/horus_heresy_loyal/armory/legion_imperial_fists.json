@@ -19,9 +19,9 @@
       "range": "-",
       "type": "Melee",
       "s": "x2",
-      "ap": "-3",
+      "ap": "-5",
       "d": "2",
-      "abilities": "AT(2), Slow(-1)",
+      "abilities": "AT(2), Slow(-3)",
       "p_unit": 18,
       "p_char": 22,
       "armour_compat": [
@@ -43,7 +43,7 @@
     {
       "name": "Vigil storm shield",
       "term_compat": true,
-      "desc": "The model gains a 3+ ward save. The ward save of a Vigil storm shield does not stack with other ward saves. The model may not gain an additional attack for carrying two close combat weapons.",
+      "desc": "The model gains a 3+ ward save. The ward save of a Vigil storm shield does not stack with other ward saves. The model may not gain an additional attack for carrying a melee weapon and a pistol.",
       "p_unit": 19,
       "p_char": 32,
       "armour_compat": [
@@ -55,6 +55,23 @@
       "term_compat": false,
       "desc": "One Astartes shotgun of the model gains the \"Rending(6+)\" ability.",
       "p_unit": 5,
+      "p_char": 5
+    },
+    {
+      "name": "Teleport Strike",
+      "term_compat": true,
+      "desc": "This unit gains the Deep Strike ability. All models must be equipped with Terminator armor.",
+      "p_unit": 10,
+      "p_char": null,
+      "armour_compat": [
+        "Terminator"
+      ]
+    },
+    {
+      "name": "Castellan",
+      "term_compat": false,
+      "desc": "Armistos only. When this model makes an attack with a Heavy weapon, increase the number of shots by 1. Additionally, the Armistos gains the option \"This model may swap its Master-crafted heavy bolter for an Illiastus assault cannon for +15 points.\". An Armistos with this upgrade may only be equipped with a Master-crafted heavy bolter, a Iliastus assault cannon, or a Master-crafted autocannon.",
+      "p_unit": null,
       "p_char": 5
     }
   ],

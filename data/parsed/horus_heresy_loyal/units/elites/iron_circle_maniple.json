@@ -66,6 +66,5 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 1,
-    "min_cost": 141,
-    "requires_legacy": "Legacy of the Lord of Iron"
+    "min_cost": 141
 }

@@ -193,10 +193,9 @@
         }
     ],
     "abilities": [
-        "Advisor, Command squad, They Shall Know No Fear",
+        "Advisor, Command squad",
         "Blessing of the Omnissiah: At the end of its move, the model may attempt to repair a vehicle within 6\". On a 4+, one \"Weapon destroyed\" or \"Engine damage\" result is removed from the vehicle, or 1 hull point is restored. Alternatively, a vehicle within 6\" may reroll a hit roll and a wound or armor penetration roll.",
-        "A Forge Lord counts as a HQ selections and fills up a slot, respectively.",
-        "Legiones Thallaxes: An army may include 1-3 Thallax Cohorts from the Horus Heresy Mechanicum Codex as Elites slots in this army. They gain the Support Squad ability, and benefit from this army's Army Traits (including their associate costs). Thallax Cohorts cannot use Dedicated Transports from this Codex, and can only be joined or join a Forge Lord.",
+        "Forge Lord: A Forge Lord counts as a HQ selections and fills up a slot, respectively.\nLegiones Thallaxes: An army may include 1-3 Thallax Cohorts from the Horus Heresy Mechanicum Codex as Elites slots in this army. They gain the Support Squad ability, and benefit from this army's Army Traits (including their associate costs). Thallax Cohorts cannot use Dedicated Transports from this Codex, and can only be joined or join a Forge Lord.",
         "Cyber-Familiar: The model may re-roll one ward save per battle round.",
         "Cortex Controller: <Cybernetica> models within 12\" of this model count as within Cybernetica range.",
         "Mortifactor: A Mortifactor counts as a HQ selection and fills up a slot respectively. A Mortifactor may begin the game attached to a Legion Contemptor Dreadnought (Unit size must be One). This attached unit shares its AOP slot and gains regenerate(1). A Mortifactor may not attach or be attached to by any other unit."

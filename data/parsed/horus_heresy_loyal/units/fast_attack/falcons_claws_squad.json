@@ -124,7 +124,7 @@
         }
     ],
     "abilities": [
-        "Outflank, They Shall Know No Fear",
+        "Outflank",
         "Smoke grenades: The unit may use its Smoke grenades once per game (as the Seeker Squad)."
     ],
     "unit_type": "Infantry",
@@ -144,6 +144,5 @@
     "advisor": false,
     "slot": "Fast Attack",
     "default_size": 5,
-    "min_cost": 207,
-    "requires_legacy": "Legacy of the Great Khan"
+    "min_cost": 207
 }

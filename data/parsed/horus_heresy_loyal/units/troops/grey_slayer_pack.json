@@ -224,7 +224,7 @@
         }
     ],
     "abilities": [
-        "Combat squads, They Shall Know No Fear"
+        "Combat squads"
     ],
     "unit_type": "Infantry",
     "keywords": [
@@ -243,6 +243,5 @@
     "advisor": false,
     "slot": "Troops",
     "default_size": 10,
-    "min_cost": 441,
-    "requires_legacy": "Legacy of the Wolf King"
+    "min_cost": 441
 }

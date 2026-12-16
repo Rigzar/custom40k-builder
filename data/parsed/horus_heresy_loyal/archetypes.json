@@ -92,97 +92,97 @@
   "legacies": [
     {
       "name": "Legacy of the Lion",
-      "desc": "- The army has access to the Dark Angels Armory.\n- The army has the Dark Angels Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Dark Angels Legion> units.",
+      "desc": "- The army has access to the Dark Angels Armory.\n- The army must choose an Allegiance (see Index).\n- The army has the Dark Angels Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Dark Angels Legion> units.",
       "armory_key": "Dark Angels"
     },
     {
       "name": "Legacy of the Great Khan",
-      "desc": "- The army has access to the White Scars Armory and the Stormcalling psychic discipline.\n- The army has the White Scars Legion Army Trait, and may not select another Army Trait.\n- The army has access to <White Scars Legion> units.",
+      "desc": "- The army has access to the White Scars Armory and the Stormcalling psychic discipline.\n- The army must choose an Allegiance (see Index).\n- The army has the White Scars Legion Army Trait, and may not select another Army Trait.\n- The army has access to <White Scars Legion> units.",
       "armory_key": "White Scars"
     },
     {
       "name": "Legacy of the Wolf King",
-      "desc": "- The army has access to the Space Wolves Armory and the Runecasting psychic discipline.\n- The army has the Space Wolves Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Space Wolves Legion> units.",
+      "desc": "- The army has access to the Space Wolves Armory and the Runecasting psychic discipline.\n- The army must choose an Allegiance (see Index).\n- The army has the Space Wolves Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Space Wolves Legion> units.",
       "armory_key": "Space Wolves"
     },
     {
       "name": "Legacy of the Praetorian of Terra",
-      "desc": "- The army has access to the Imperial Fists Armory.\n- The army has the Imperial Fists Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Imperial Fists Legion> units.",
+      "desc": "- The army has access to the Imperial Fists Armory.\n- The army must choose an Allegiance (see Index).\n- The army has the Imperial Fists Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Imperial Fists Legion> units.",
       "armory_key": "Imperial Fists"
     },
     {
       "name": "Legacy of the Angel",
-      "desc": "- The army has access to the Blood Angels Armory.\n- The army has the Blood Angels Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Blood Angels Legion> units.",
+      "desc": "- The army has access to the Blood Angels Armory.\n- The army must choose an Allegiance (see Index).\n- The army has the Blood Angels Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Blood Angels Legion> units.",
       "armory_key": "Blood Angels"
     },
     {
       "name": "Legacy of the Gorgon",
-      "desc": "- The army has access to the Iron Hands Armory.\n- The army has the Iron Hands Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Iron Hands Legion> units.",
+      "desc": "- The army has access to the Iron Hands Armory.\n- The army must choose an Allegiance (see Index).\n- The army has the Iron Hands Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Iron Hands Legion> units.",
       "armory_key": "Iron Hands"
     },
     {
       "name": "Legacy of the Avenging Son",
-      "desc": "- The army has access to the Ultramarines Armory.\n- The army has the Ultramarines Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Ultramarines Legion> units.",
+      "desc": "- The army has access to the Ultramarines Armory.\n- The army must choose an Allegiance (see Index).\n- The army has the Ultramarines Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Ultramarines Legion> units.",
       "armory_key": "Ultramarines"
     },
     {
       "name": "Legacy of the Lord of Drakes",
-      "desc": "- The army has access to the Salamanders Armory and the Fury of the Salamander psychic discipline.\n- The army has the Salamanders Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Salamanders Legion> units.",
+      "desc": "- The army has access to the Salamanders Armory and the Fury of the Salamander psychic discipline.\n- The army must choose an Allegiance (see Index).\n- The army has the Salamanders Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Salamanders Legion> units.",
       "armory_key": "Salamanders"
     },
     {
       "name": "Legacy of the Liberator",
-      "desc": "- The army has access to the Raven Guard Armory.\n- The army has the Raven Guard Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Raven Guard Legion> units.",
+      "desc": "- The army has access to the Raven Guard Armory.\n- The army must choose an Allegiance (see Index).\n- The army has the Raven Guard Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Raven Guard Legion> units.",
       "armory_key": "Raven Guard"
     },
     {
       "name": "Legacy of the Phoenician",
-      "desc": "- The army has access to the Emperor's Children Armory.\n- The army has the Emperor's Children Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Emperor's Children Legion> units.",
+      "desc": "- The army has access to the Emperor's Children Armory.\n- The army must choose an Allegiance (see Index).\n- The army has the Emperor's Children Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Emperor's Children Legion> units.",
       "armory_key": "Emperor's Children"
     },
     {
       "name": "Legacy of the Lord of Iron",
-      "desc": "- The army has access to the Iron Warriors Armory.\n- The army has the Iron Warriors Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Iron Warriors Legion> units.",
+      "desc": "- The army has access to the Iron Warriors Armory.\n- The army must choose an Allegiance (see Index).\n- The army has the Iron Warriors Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Iron Warriors Legion> units.",
       "armory_key": "Iron Warriors"
     },
     {
       "name": "Legacy of the Night Haunter",
-      "desc": "- The army has access to the Night Lords Armory.\n- The army has the Night Lords Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Night Lords Legion> units.",
+      "desc": "- The army has access to the Night Lords Armory.\n- The army must choose an Allegiance (see Index).\n- The army has the Night Lords Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Night Lords Legion> units.",
       "armory_key": "Night Lords"
     },
     {
       "name": "Legacy of the Lord of Red Sands",
-      "desc": "- The army has access to the World Eaters Armory.\n- The army has the World Eaters Legion Army Trait, and may not select another Army Trait.\n- The army has access to <World Eaters Legion> units.",
+      "desc": "- The army has access to the World Eaters Armory.\n- The army must choose an Allegiance (see Index).\n- The army has the World Eaters Legion Army Trait, and may not select another Army Trait.\n- The army has access to <World Eaters Legion> units.",
       "armory_key": "World Eaters"
     },
     {
       "name": "Legacy of the Death Lord",
-      "desc": "- The army has access to the Death Guard Armory and the Witchblood psychic discipline.\n- The army has the Death Guard Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Death Guard Legion> units.",
+      "desc": "- The army has access to the Death Guard Armory and the Witchblood psychic discipline.\n- The army must choose an Allegiance (see Index).\n- The army has the Death Guard Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Death Guard Legion> units.",
       "armory_key": "Death Guard"
     },
     {
       "name": "Legacy of the Crimson King",
-      "desc": "- The army has access to the Thousand Sons Armory and the Prosperine Arcana psychic discipline.\n- The army has the Thousand Sons Legion Army Trait, and may not select another Army Trait.\n- The army has access to Thousand Sons Legion> units.",
+      "desc": "- The army has access to the Thousand Sons Armory and the Prosperine Arcana psychic discipline.\n- The army must choose an Allegiance (see Index).\n- The army has the Thousand Sons Legion Army Trait, and may not select another Army Trait.\n- The army has access to Thousand Sons Legion> units.",
       "armory_key": "Thousand Sons"
     },
     {
       "name": "Legacy of the Warmaster",
-      "desc": "- The army has access to the Sons of Horus Armory.\n- The army has the Sons of Horus Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Sons of Horus Legion> units.",
+      "desc": "- The army has access to the Sons of Horus Armory.\n- The army must choose an Allegiance (see Index).\n- The army has the Sons of Horus Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Sons of Horus Legion> units.",
       "armory_key": "Sons of Horus"
     },
     {
       "name": "Legacy of the Archtraitor",
-      "desc": "- The army has access to the Word Bearers Armory and the Diabolism psychic discipline.\n- The army has the Word Bearers Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Word Bearers Legion> units.",
+      "desc": "- The army has access to the Word Bearers Armory and the Diabolism psychic discipline.\n- The army must choose an Allegiance (see Index).\n- The army has the Word Bearers Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Word Bearers Legion> units.",
       "armory_key": "Word Bearers"
     },
     {
       "name": "Legacy of the Hydra",
-      "desc": "- The army has access to the Alpha Legion Armory.\n- The army has the Alpha Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Alpha Legion> units.",
+      "desc": "- The army has access to the Alpha Legion Armory.\n- The army must choose an Allegiance (see Index).\n- The army has the Alpha Legion Army Trait, and may not select another Army Trait.\n- The army has access to <Alpha Legion> units.",
       "armory_key": "Alpha Legion"
     },
     {
       "name": "Legacy of the Sundered",
-      "desc": "- The army has access to the Armory of one Legion of this book, chosen when the army is built (not its Legion Archetypes), and the Malignant psychic discipline.\n- The army has the Blackshields Legion Army Trait, and may select one other Army Trait.",
+      "desc": "- The army has access to the Armory of one Legion of this book, chosen when the army is built (not its Legion Archetypes), and the Malignant psychic discipline.\n- The army may choose an Allegiance (see Index).\n- The army has the Blackshields Legion Army Trait, and may select one other Army Trait.",
       "armory_key": null,
       "legion": "Blackshields",
       "requires_archetype": "Blackshields"

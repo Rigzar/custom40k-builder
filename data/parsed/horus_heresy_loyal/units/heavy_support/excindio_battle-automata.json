@@ -226,6 +226,5 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 1,
-    "min_cost": 264,
-    "requires_legacy": "Legacy of the Lion"
+    "min_cost": 264
 }

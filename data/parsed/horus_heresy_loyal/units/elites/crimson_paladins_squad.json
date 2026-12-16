@@ -166,7 +166,7 @@
         }
     ],
     "abilities": [
-        "Deep strike, Massive(1), They Shall Know No Fear, Unyielding, Ward(4+)"
+        "Deep strike, Massive(1), Unyielding, Ward(4+)"
     ],
     "unit_type": "Infantry",
     "keywords": [
@@ -185,6 +185,5 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 5,
-    "min_cost": 386,
-    "requires_legacy": "Legacy of the Angel"
+    "min_cost": 386
 }

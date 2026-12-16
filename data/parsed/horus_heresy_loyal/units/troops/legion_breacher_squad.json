@@ -217,7 +217,6 @@
         }
     ],
     "abilities": [
-        "They Shall Know No Fear",
         "Boarding shield: The model gains the \"Deflect\", \"Parry\" and \"Unyielding\" abilities. All melee weapons carried by the model gain the \"Unwieldy\" ability. Additionally, the model always benefits from the \"Hold Your Ground\" effect."
     ],
     "unit_type": "Infantry",

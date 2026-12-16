@@ -90,7 +90,7 @@
     ],
     "option_groups": [],
     "abilities": [
-        "Combat squads, They Shall Know No Fear, Ward(5+)"
+        "Combat squads, Ward(5+)"
     ],
     "unit_type": "Infantry",
     "keywords": [
@@ -109,6 +109,5 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 10,
-    "min_cost": 531,
-    "requires_legacy": "Legacy of the Praetorian of Terra"
+    "min_cost": 531
 }

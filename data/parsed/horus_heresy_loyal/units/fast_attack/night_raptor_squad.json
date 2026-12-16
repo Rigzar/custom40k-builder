@@ -257,7 +257,7 @@
         }
     ],
     "abilities": [
-        "Combat squads, Deep strike, They Shall Know No Fear, Vanguard"
+        "Combat squads, Deep strike, Vanguard"
     ],
     "unit_type": "Jump pack infantry",
     "keywords": [
@@ -276,6 +276,5 @@
     "advisor": false,
     "slot": "Fast Attack",
     "default_size": 5,
-    "min_cost": 235,
-    "requires_legacy": "Legacy of the Night Haunter"
+    "min_cost": 235
 }

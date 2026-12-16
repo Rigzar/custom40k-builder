@@ -100,79 +100,39 @@
   ],
   "equipment": [
     {
-      "name": "Amulet of Spawndom",
+      "name": "Diabolist",
       "term_compat": true,
-      "desc": "If the model destroys an enemy character model, you can immediately place a friendly Chaos Spawn within 3\" of this model. If not, you can set up a Chaos Spawn following the rules for Deep Strike in any subsequent Reinforcement Phase. When set up, the closest enemy unit within 12\" immediately gains one Battleshock token. Unique.",
+      "desc": "This model gains the Daemon and Terrifying(-1) abilities. The model also gains the <Traitor> keyword. They can only know powers from the Diabolism discipline. Librarian only.",
       "p_unit": null,
-      "p_char": 10,
+      "p_char": 15,
       "armour_compat": [
         "Terminator"
       ]
     },
     {
-      "name": "Baleful icon",
+      "name": "Burning Lore",
       "term_compat": true,
-      "desc": "Any unit selecting this model or its attached unit as a charge target must resolve a test for dangerous terrain.",
-      "p_unit": 5,
-      "p_char": 5,
-      "armour_compat": [
-        "Terminator"
-      ]
-    },
-    {
-      "name": "Burning lore",
-      "term_compat": true,
-      "desc": "The model gains the \"Psyker\" ability and may cast 1 power and deny 1 power per battle round. It knows Smite, and all powers from Dark Hereticus or a chosen General discipline. Legion Praetor only.",
+      "desc": "This model gains the Daemon and Terrifying(-1) abilities. The model also gains the <Traitor> keyword. They gain the Psyker ability and can cast and deny 1 power per battle round. They only know powers from the Diabolism discipline. Praetor only.",
       "p_unit": null,
-      "p_char": 25,
+      "p_char": 20,
       "armour_compat": [
         "Terminator"
       ]
     },
     {
-      "name": "Charismatic leadership",
+      "name": "Dark Channelling",
       "term_compat": true,
-      "desc": "The model gains +1 Leadership, but loses this bonus if it ever flees.",
-      "p_unit": 5,
-      "p_char": 5,
+      "desc": "This model gains the Daemon and Terrifying(-1) abilities. The model also gains the <Traitor> keyword. Infantry only.",
+      "p_unit": 10,
+      "p_char": null,
       "armour_compat": [
         "Terminator"
       ]
     },
     {
-      "name": "Crown of the Blasphemer",
-      "term_compat": true,
-      "desc": "If the model attempts to use a prayer, the roll is automatically successful. Chaplain only. Unique.",
-      "p_unit": null,
-      "p_char": 5,
-      "armour_compat": [
-        "Terminator"
-      ]
-    },
-    {
-      "name": "The Scripts of Erebus",
-      "term_compat": true,
-      "desc": "If the model attempts to use a psychic power, the roll is automatically successful with the minimum cast value necessary. The model may choose to use the effect of this item. Unique.",
-      "p_unit": null,
-      "p_char": 10,
-      "armour_compat": [
-        "Terminator"
-      ]
-    },
-    {
-      "name": "The Skull of Monarchia",
-      "term_compat": true,
-      "desc": "The model and its attached unit receive a +5 bonus to all combat results and the \"Fearless\" ability. Unique.",
-      "p_unit": null,
-      "p_char": 5,
-      "armour_compat": [
-        "Terminator"
-      ]
-    },
-    {
-      "name": "Mhara Gal",
+      "name": "Dark Channelling",
       "term_compat": false,
-      "desc": "The model gains the \"Daemon\" and \"Terrifying(-2)\" abilities. Only for Walkers.",
+      "desc": "This model gains the Daemon and Terrifying(-1) abilities. The model also gains the <Traitor> keyword. Walkers only.",
       "p_unit": 50,
       "p_char": null,
       "category": "vehicle"

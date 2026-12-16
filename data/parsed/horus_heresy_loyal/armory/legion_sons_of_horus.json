@@ -58,14 +58,11 @@
   ],
   "equipment": [
     {
-      "name": "The Skull of Ker’ngar",
-      "term_compat": true,
+      "name": "Dark Emissary",
+      "term_compat": false,
       "desc": "All to wound rolls against the model suffer a -1 penalty. Unique.",
       "p_unit": null,
-      "p_char": 15,
-      "armour_compat": [
-        "Terminator"
-      ]
+      "p_char": null
     }
   ],
   "daemon_weapons": []

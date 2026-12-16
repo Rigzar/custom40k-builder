@@ -114,10 +114,23 @@
             "choices": [
                 {
                     "name": "2 Electromagnetic storm charge",
-                    "points": 25,
+                    "points": 5,
                     "effect": {
                         "grants_weapons": [
                             "Electromagnetic storm charge"
+                        ]
+                    }
+                },
+                {
+                    "name": "Phosphex bomb cluster",
+                    "points": 21
+                },
+                {
+                    "name": "2 Kraken penetrator heavy missile",
+                    "points": 32,
+                    "effect": {
+                        "grants_weapons": [
+                            "Kraken penetrator heavy missile"
                         ]
                     }
                 },
@@ -126,34 +139,21 @@
                     "points": 38
                 },
                 {
+                    "name": "2 Sunfury heavy missile",
+                    "points": 48,
+                    "effect": {
+                        "grants_weapons": [
+                            "Sunfury heavy missile"
+                        ]
+                    }
+                },
+                {
                     "name": "Twin autocannon",
                     "points": 53
                 },
                 {
                     "name": "Twin missile launcher",
                     "points": 81
-                },
-                {
-                    "name": "2 Kraken penetrator heavy missile",
-                    "points": 82,
-                    "effect": {
-                        "grants_weapons": [
-                            "Kraken penetrator heavy missile"
-                        ]
-                    }
-                },
-                {
-                    "name": "Phosphex bomb cluster",
-                    "points": 107
-                },
-                {
-                    "name": "2 Sunfury heavy missile",
-                    "points": 120,
-                    "effect": {
-                        "grants_weapons": [
-                            "Sunfury heavy missile"
-                        ]
-                    }
                 }
             ],
             "inline_pts": null,

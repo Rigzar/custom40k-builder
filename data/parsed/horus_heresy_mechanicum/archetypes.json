@@ -73,7 +73,7 @@
     {
       "name": "Dread Rites",
       "desc": "The unit gains the Aegis(6+) ability.",
-      "pts_unit": "5",
+      "pts_unit": "10",
       "pts_char": "5",
       "pts_monster": "5",
       "pts_veh": "5",
@@ -109,7 +109,7 @@
     {
       "name": "Entrenchment Protocols",
       "desc": "Infantry units gain \"Use Cover\" when performing Stand and Shoot orders until the end of the battle round.",
-      "pts_unit": "5",
+      "pts_unit": "10",
       "pts_char": "5",
       "pts_monster": "0",
       "pts_veh": "0",
@@ -128,7 +128,7 @@
     {
       "name": "Work of the Nekrotekᵂ",
       "desc": "All friendly <Cybernetica> units gain the \"Regeneration(1)\" special rule.",
-      "pts_unit": "5",
+      "pts_unit": "10",
       "pts_char": "0",
       "pts_monster": "5",
       "pts_veh": "5",

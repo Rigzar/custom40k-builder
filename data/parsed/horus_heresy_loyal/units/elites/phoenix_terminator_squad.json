@@ -1,0 +1,129 @@
+{
+    "name": "Phoenix Terminator Squad",
+    "models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "2+",
+                "BS": "3+",
+                "S": "4",
+                "T": "4",
+                "W": "2",
+                "I": "4",
+                "A": "2",
+                "LD": "8",
+                "SV": "2+"
+            },
+            "name": "Phoenix Terminator",
+            "min": 4,
+            "max": 9,
+            "points": 51
+        },
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "2+",
+                "BS": "3+",
+                "S": "4",
+                "T": "4",
+                "W": "2",
+                "I": "4",
+                "A": "3",
+                "LD": "9",
+                "SV": "2+"
+            },
+            "name": "Phoenix Champion",
+            "min": 1,
+            "max": 1,
+            "points": 55
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "Every model is equipped with: Tartaros Terminator armor; Frag grenades; Krak grenades; Phoenix power spear",
+    "weapons": [
+        {
+            "name": "Phoenix power spear",
+            "range": "",
+            "type": "",
+            "s": "",
+            "ap": "",
+            "d": "",
+            "abilities": "-"
+        },
+        {
+            "name": "- Charge",
+            "range": "-",
+            "type": "Melee",
+            "s": "+3",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "Charge, Quick(+1), Unwieldy"
+        },
+        {
+            "name": "- Melee",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Unwieldy"
+        },
+        {
+            "name": "Legion sonic lance",
+            "range": "9\"",
+            "type": "Assault 4",
+            "s": "4",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(2), Suppression(3)"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "Every model may take one of the following",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Sonic shrieker",
+                    "points": 0
+                },
+                {
+                    "name": "Sub-sonic pulser",
+                    "points": 0
+                },
+                {
+                    "name": "Legion sonic lance",
+                    "points": 0
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
+    "abilities": [
+        "Massive(1), Skill Unmatched, Living Icons",
+        "Sonic shrieker: If model and its attached the unit uses a Charge order or gets charged by an enemy unit, enemies suffer -1 to melee hit rolls until the end of the current battle round.",
+        "Sub-sonic pulser: The model and its attached unit always gain the benefit of the \"Hold Your Ground\" Defensive Reaction."
+    ],
+    "unit_type": "Infantry",
+    "keywords": [
+        "Emperor's Children Legion"
+    ],
+    "is_vehicle": false,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Elites",
+    "default_size": 5,
+    "min_cost": 259
+}
