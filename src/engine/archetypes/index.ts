@@ -802,6 +802,7 @@ export function getEffectiveSlot(
   // said nothing about the rest (Tyranid Swarming Masses).
   if (rule?.hqRemap?.includes(unitName)) return 'HQ';
   if (rule?.elitesRemap?.includes(unitName)) return 'Elites';
+  if (rule?.transportRemap?.includes(unitName)) return 'Dedicated Transport';
   if (rule?.demoteOtherTroops && originalSlot === 'Troops' && !rule.troopsRemap.includes(unitName)) return 'Elites';
   return originalSlot;
 }

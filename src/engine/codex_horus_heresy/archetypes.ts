@@ -1,5 +1,5 @@
 import type { ArchetypeRule } from '../archetypes/base';
-import { BASE } from '../archetypes/base';
+import { BASE, dropPodArchetype } from '../archetypes/base';
 
 const r = (over: Partial<ArchetypeRule>): ArchetypeRule => ({ ...BASE, ...over });
 
@@ -16,15 +16,15 @@ export const HH_ARCHETYPES: Record<string, ArchetypeRule> = {
   // The Castellax Battle-automata Maniple the sheet makes Troops is not in that supplement's data.
   'Brethren of Iron': r({ requiresLegacy: true, alliedFaction: 'legio_titanicus', alliedMarkFilter: 'all', alliedUnitsOnly: ['Thanatar Siege-Automata'] }),
   // TeCrisis's draft of 2026-12-13 replaced Death from Above with these three. Only structure is modelled; the transport / embark / reserve / Allied Detachment lines stay as the sheet's text.
-  "Angel's Wrath": r({ requiresLegacy: true }),
+  "Angel's Wrath": r({ requiresLegacy: true, transportRemap: ['Storm Eagle'] }),   // "Storm Eagle Gunships may be taken as Dedicated Transports"; the embark lines stay as the sheet's text
   'Skyhunter Phalanx': r({ requiresLegacy: true, troopsRemap: ['Legion Sky-hunter Squadron', 'Proteus Land Speeder Squadron'] }),   // "Sky-hunter Squadrons and Proteus Land speeder squadrons become Troops"
   'Fury of the Ancients': r({ requiresLegacy: true, slotCaps: [{ slot: 'Heavy Support', max: 1 }, { slot: 'Fast Attack', max: 1 }] }),   // "Only a single Heavy Support choice and a single Fast Attack choice"
-  'Drop Pod Assault (HH)': r({ requiresLegacy: true }),
+  'Drop Pod Assault (HH)': { ...dropPodArchetype('Legion Drop Pod'), requiresLegacy: true },
   'Legion Specialists': r({ requiresLegacy: true, hqOverride: [1, 3] }),   // 1-3 HQ in the first AOP (the extra Elite is gone, 13 Nov)
   'Outrider Phalanx': r({ requiresLegacy: true, troopsRemap: ['Outrider Squadron', 'Legion Sky-hunter Squadron'], lowMoveMustEmbark: {} }),
-  'Pride of the Legion': r({ requiresLegacy: true, troopsRemap: ['Legion Veteran Squad', 'Legion Terminator Cataphractii Squad', 'Legion Tartaros Terminator Squad'], troopsCount: 'remap', slotCaps: [{ slot: 'Heavy Support', max: 1 }, { slot: 'Fast Attack', max: 1 }] }),
+  'Pride of the Legion': r({ requiresLegacy: true, troopsRemap: ['Legion Veteran Squad', 'Legion Terminator Cataphractii Squad', 'Legion Tartaros Terminator Squad'], troopsCount: 'remap', transportRemap: ['Land Raider Carrier'], slotCaps: [{ slot: 'Heavy Support', max: 1 }, { slot: 'Fast Attack', max: 1 }] }),
   'Recon Demi-Company': r({ requiresLegacy: true, troopsRemap: ['Legion Scout Squad', 'Seeker Squad'], troopsCount: 'remap', slotCaps: [{ slot: 'Fortification', max: 0 }] }),
-  'Underworld Assault': r({ requiresLegacy: true }),
+  'Underworld Assault': { ...dropPodArchetype('Legion Termite'), requiresLegacy: true },
   // the Legion archetypes: their weapon and ability lines are text; the ones that make a unique unit of the Legion Troops (and the only one that counts towards the 25%) are in the table
   'Dark Angels': r({ troopsRemap: ['Dreadwing Interemptor Squad'], troopsCount: 'remap' }),
   'White Scars': r({ troopsRemap: ["Falcon's Claws Squad"], troopsCount: 'remap' }),

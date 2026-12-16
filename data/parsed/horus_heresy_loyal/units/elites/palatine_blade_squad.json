@@ -108,11 +108,11 @@
             "choices": [
                 {
                     "name": "Power sword",
-                    "points": 0
+                    "points": 1
                 },
                 {
                     "name": "Power axe",
-                    "points": 0
+                    "points": 1
                 },
                 {
                     "name": "Phoenix rapier",
@@ -120,7 +120,7 @@
                 },
                 {
                     "name": "Phoenix power spear",
-                    "points": 0
+                    "points": 10
                 }
             ],
             "inline_pts": null,

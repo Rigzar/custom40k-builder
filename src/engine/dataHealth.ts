@@ -136,6 +136,7 @@ export async function runDataHealth(): Promise<HealthFinding[]> {
       check('hqRemap', rule.hqRemap);
       check('troopsRemap', rule.troopsRemap);
       check('elitesRemap', rule.elitesRemap);
+      check('transportRemap', rule.transportRemap);
       check('bannedUnits', rule.bannedUnits);
       check('hqAllowed', rule.hqAllowed);
       check('grantVetAbilities', rule.grantVetAbilities);

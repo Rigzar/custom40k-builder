@@ -30,6 +30,12 @@ export interface ArchetypeRule {
    */
   notAdvisors?: string[];
   hqRemap?: string[];
+  /**
+   * NAMED units that may be taken as Dedicated Transports under this archetype (Horus Heresy: Angel's Wrath "Storm Eagle Gunships may be
+   * taken as Dedicated Transports", Pride of the Legion "Land Raider Carriers may be taken as Dedicated Transports"). Read by getEffectiveSlot
+   * like the other remaps, so the unit leaves its printed slot and counts in the Dedicated Transport one.
+   */
+  transportRemap?: string[];
   forcedMark: string | null;
   requireForcedMarkOnly: boolean;
   bannedUnits: string[];

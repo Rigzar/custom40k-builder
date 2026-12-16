@@ -213,15 +213,15 @@
             "choices": [
                 {
                     "name": "Legion volkite serpenta",
-                    "points": 0
+                    "points": 5
                 },
                 {
                     "name": "Hand flamer",
-                    "points": 0
+                    "points": 1
                 },
                 {
                     "name": "Plasma pistol",
-                    "points": 0
+                    "points": 8
                 }
             ],
             "inline_pts": null,
@@ -236,11 +236,11 @@
             "choices": [
                 {
                     "name": "Boltgun",
-                    "points": 0
+                    "points": 5
                 },
                 {
                     "name": "Volkite charger",
-                    "points": 0
+                    "points": 10
                 },
                 {
                     "name": "Rotor cannon",
@@ -248,7 +248,7 @@
                 },
                 {
                     "name": "Flamer",
-                    "points": 0
+                    "points": 5
                 }
             ],
             "inline_pts": null,
@@ -263,15 +263,15 @@
             "choices": [
                 {
                     "name": "Chainaxe",
-                    "points": 0
+                    "points": 1
                 },
                 {
                     "name": "Chainblade",
-                    "points": 0
+                    "points": 1
                 },
                 {
                     "name": "Chainglaive",
-                    "points": 0
+                    "points": 8
                 }
             ],
             "inline_pts": null,
@@ -286,23 +286,23 @@
             "choices": [
                 {
                     "name": "Power sword",
-                    "points": 0
+                    "points": 2
                 },
                 {
                     "name": "Power axe",
-                    "points": 0
+                    "points": 2
                 },
                 {
                     "name": "Power maul",
-                    "points": 0
+                    "points": 2
                 },
                 {
                     "name": "Power fist",
-                    "points": 0
+                    "points": 11
                 },
                 {
                     "name": "Chainfist",
-                    "points": 0
+                    "points": 19
                 }
             ],
             "inline_pts": null,

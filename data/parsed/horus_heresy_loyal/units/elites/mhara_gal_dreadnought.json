@@ -17,7 +17,7 @@
             "name": "Mhara Gal Dreadnought",
             "min": 1,
             "max": 1,
-            "points": 0
+            "points": 199
         }
     ],
     "variant_models": [],
@@ -69,11 +69,11 @@
             "choices": [
                 {
                     "name": "Greater Boltspitter",
-                    "points": 0
+                    "points": 23
                 },
                 {
                     "name": "Tainted claw with in-built Boltgun",
-                    "points": 0,
+                    "points": 1,
                     "effect": {
                         "grants_weapons": [
                             "Tainted claw",
@@ -97,11 +97,11 @@
             "choices": [
                 {
                     "name": "Greater Boltspitter",
-                    "points": 0
+                    "points": 23
                 },
                 {
                     "name": "Warpfire cannon",
-                    "points": 0
+                    "points": -1
                 }
             ],
             "inline_pts": null,
@@ -133,5 +133,5 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 1,
-    "min_cost": 0
+    "min_cost": 199
 }

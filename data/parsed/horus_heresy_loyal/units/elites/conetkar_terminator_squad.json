@@ -17,7 +17,7 @@
             "name": "Conetkar",
             "min": 4,
             "max": 9,
-            "points": 0
+            "points": 72
         },
         {
             "stats": {
@@ -35,7 +35,7 @@
             "name": "Dissident",
             "min": 1,
             "max": 1,
-            "points": 0
+            "points": 72
         }
     ],
     "variant_models": [],
@@ -87,11 +87,11 @@
             "choices": [
                 {
                     "name": "Heavy flamer",
-                    "points": 0
+                    "points": 13
                 },
                 {
                     "name": "Volkite cavitor",
-                    "points": 0
+                    "points": 21
                 }
             ],
             "inline_pts": null,
@@ -99,17 +99,23 @@
             "is_unique_per_army": false
         },
         {
-            "header": "The Dissident may swap their Night Lords chainblade for an Escaton power claw for + points.",
+            "header": "The Dissident may swap their Night Lords chainblade for an Escaton power claw for +9 points.",
             "constraint": {
                 "type": "one"
             },
-            "choices": [],
+            "choices": [
+                {
+                    "name": "Escaton power claw",
+                    "points": 9
+                }
+            ],
             "inline_pts": null,
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
                 "Night Lords chainblade"
-            ]
+            ],
+            "per_model": false
         }
     ],
     "abilities": [
@@ -132,5 +138,5 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 5,
-    "min_cost": 0
+    "min_cost": 360
 }

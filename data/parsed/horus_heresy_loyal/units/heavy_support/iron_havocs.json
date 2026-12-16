@@ -17,7 +17,7 @@
             "name": "Iron Havoc",
             "min": 4,
             "max": 9,
-            "points": 0
+            "points": 59
         },
         {
             "stats": {
@@ -35,7 +35,7 @@
             "name": "Iron Havoc Sergeant",
             "min": 1,
             "max": 1,
-            "points": 0
+            "points": 60
         }
     ],
     "variant_models": [],
@@ -177,15 +177,15 @@
             "choices": [
                 {
                     "name": "Autocannon",
-                    "points": 0
+                    "points": 11
                 },
                 {
                     "name": "Lascannon",
-                    "points": 0
+                    "points": 53
                 },
                 {
                     "name": "Missile launcher",
-                    "points": 0
+                    "points": 25
                 }
             ],
             "inline_pts": null,
@@ -229,19 +229,19 @@
             "choices": [
                 {
                     "name": "Power sword",
-                    "points": 0
+                    "points": -11
                 },
                 {
                     "name": "Power axe",
-                    "points": 0
+                    "points": -11
                 },
                 {
                     "name": "Power maul",
-                    "points": 0
+                    "points": -11
                 },
                 {
                     "name": "Power fist",
-                    "points": 0
+                    "points": -3
                 }
             ],
             "inline_pts": null,
@@ -297,5 +297,5 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 5,
-    "min_cost": 0
+    "min_cost": 296
 }
