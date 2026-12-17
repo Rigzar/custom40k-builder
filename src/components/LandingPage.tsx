@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v196b_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v196c_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -61,12 +61,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Vehicle squadrons", "A veteran ability on a squadron of vehicles is bought once for the whole squadron and costs every vehicle in it (a Doomstalker pair now pays 12, not 6)."],
         ["Skirmish point limits", "The \"hide units not legal in Skirmish\" switch now also hides an HQ over 150 points and any other unit outside Troops over 300 (Wraithseer, Yncarne, Daemon Prince...), the same rule the validator already applied."],
         ["Skirmish second AOP", "A slot whose every unit is barred in Skirmish now counts as filled when working out whether a second AOP opens, as the Missions say (Genestealer Cults, whose only Heavy Support is barred by its armour)."],
         ["Core Rules 1.50", "Advance no longer repeats the 1\" distance from enemy models, vehicles (friendly or enemy) must be bypassed when moving, and the Leadership test of Suppressive Fire is taken after all of the unit's ranged attacks are resolved."],
         ["Sheets updated", "Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 (Neuro disruptor price), Leagues of Votann 1.9, Orks 1.9 and Tyranids 1.15, plus the Venerable upgrade and the Dreadnought keyword on the Grey Knights and Chaos Space Marines Dreadnoughts."],
       ] },
       { label: "Eldar", rows: [
+        ["Hungering blade", "Adds its Extra Attack(4) to the weapon's own Extra Attack instead of replacing it (Biting blade 3 becomes 7, Mirrorswords and Powerblades 2 become 6)."],
         ["Webway strike", "Webway strike can now be taken by any unit."],
         ["Wraithblades and Wraithlord", "The Wraithblades' Ghostaxe and Ghostswords have no range, and the Wraithlord's Bright lance is Armorbane(2)."],
       ] },
@@ -98,6 +100,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Character units", "The unit type of the Boss, Big Mek, Dok, Head Honcho, Weirdboy, Mekboyz, Painboyz and Banna Wava reads \"Character, Infantry\"; the Gretchins' and Snotlings' text says Characters cannot join them."],
       ] },
       { label: "Space Marines", rows: [
+        ["Ironclad Dreadnought", "Hunter-killer missiles are two per model and the weapon profile shows on the card."],
         ["Centurion Assault Squad", "New Elites unit (309 points)."],
         ["Venerable and March of the Ancients", "Dreadnoughts can take the Venerable upgrade. Under March of the Ancients it costs 8 and is no longer unique."],
         ["Techmarine", "A second Servo arm for +20 points."],
@@ -116,12 +119,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "Allgemein", rows: [
+        ["Fahrzeugstaffeln", "Eine Veteranenfähigkeit für eine Fahrzeugstaffel wird einmal für die ganze Staffel gekauft und kostet jedes Fahrzeug darin (ein Doomstalker-Paar zahlt jetzt 12, nicht 6)."],
         ["Skirmish-Punktgrenzen", "Der Schalter \"In Skirmish nicht erlaubte Einheiten ausblenden\" blendet jetzt auch ein HQ über 150 Punkten und jede andere Einheit außerhalb von Troops über 300 aus (Wraithseer, Yncarne, Daemon Prince ...), nach derselben Regel, die der Prüfer schon anwandte."],
         ["Skirmish: zweiter AOP", "Ein Slot, dessen Einheiten in Skirmish alle gesperrt sind, gilt jetzt als gefüllt, wenn geprüft wird, ob ein zweiter AOP sich öffnet, wie es die Missions sagen (Genestealer Cults, deren einzige Heavy Support durch ihre Panzerung gesperrt ist)."],
         ["Core Rules 1.50", "Advance wiederholt den Abstand von 1\" zu gegnerischen Modellen nicht mehr, Fahrzeuge (eigene wie gegnerische) müssen beim Bewegen umgangen werden, und der Ld-Test von Suppressive Fire wird abgelegt, nachdem alle Fernkampfangriffe der Einheit abgehandelt sind."],
         ["Blätter aktualisiert", "Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 (Preis des Neuro disruptor), Leagues of Votann 1.9, Orks 1.9 und Tyranids 1.15, dazu das Upgrade Venerable und das Schlüsselwort Dreadnought bei den Dreadnoughts der Grey Knights und der Chaos Space Marines."],
       ] },
       { label: "Eldar", rows: [
+        ["Hungering blade", "Addiert sein Extra Attack(4) zum Extra Attack der Waffe, statt es zu ersetzen (Biting blade 3 wird 7, Mirrorswords und Powerblades 2 werden 6)."],
         ["Webway strike", "Webway strike kann jetzt von jeder Einheit genommen werden."],
         ["Wraithblades und Wraithlord", "Ghostaxe und Ghostswords der Wraithblades haben keine Reichweite, und die Bright lance des Wraithlord hat Armorbane(2)."],
       ] },
@@ -153,6 +158,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Charaktereinheiten", "Der Einheitentyp von Boss, Big Mek, Dok, Head Honcho, Weirdboy, Mekboyz, Painboyz und Banna Wava lautet \"Character, Infantry\"; der Text der Gretchins und Snotlings sagt, dass Charaktere sich ihnen nicht anschließen können."],
       ] },
       { label: "Space Marines", rows: [
+        ["Ironclad Dreadnought", "Hunter-killer-Raketen gibt es zwei pro Modell, und das Waffenprofil erscheint auf der Karte."],
         ["Centurion Assault Squad", "Neue Elites-Einheit (309 Punkte)."],
         ["Venerable und March of the Ancients", "Dreadnoughts können das Upgrade Venerable nehmen. Unter March of the Ancients kostet es 8 und ist nicht mehr einzigartig."],
         ["Techmarine", "Ein zweiter Servo arm für +20 Punkte."],
@@ -171,12 +177,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Escuadrones de vehículos", "Una habilidad de veterano en un escuadrón de vehículos se compra una vez para todo el escuadrón y cuesta por cada vehículo (una pareja de Doomstalker ahora paga 12, no 6)."],
         ["Límites de puntos en Skirmish", "El interruptor \"ocultar unidades no legales en Skirmish\" ahora también oculta un HQ de más de 150 puntos y cualquier otra unidad fuera de Troops de más de 300 (Wraithseer, Yncarne, Daemon Prince...), con la misma regla que ya aplicaba el validador."],
         ["Segundo AOP en Skirmish", "Un slot cuyas unidades están todas prohibidas en Skirmish ahora cuenta como lleno al decidir si se abre un segundo AOP, como dicen las Missions (Genestealer Cults, cuyo único Heavy Support está prohibido por su blindaje)."],
         ["Core Rules 1.50", "Advance ya no repite la distancia de 1\" a los modelos enemigos, los vehículos (amigos o enemigos) deben rodearse al mover, y la prueba de Ld de Suppressive Fire se hace después de resolver todos los ataques a distancia de la unidad."],
         ["Hojas actualizadas", "Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 (precio del Neuro disruptor), Leagues of Votann 1.9, Orks 1.9 y Tyranids 1.15, más la mejora Venerable y la palabra clave Dreadnought en los Dreadnoughts de los Grey Knights y los Chaos Space Marines."],
       ] },
       { label: "Eldar", rows: [
+        ["Hungering blade", "Suma su Extra Attack(4) al Extra Attack del arma en lugar de reemplazarlo (Biting blade pasa de 3 a 7, Mirrorswords y Powerblades de 2 a 6)."],
         ["Webway strike", "Webway strike ahora puede tomarlo cualquier unidad."],
         ["Wraithblades y Wraithlord", "El Ghostaxe y las Ghostswords de los Wraithblades no tienen alcance, y la Bright lance del Wraithlord es Armorbane(2)."],
       ] },
@@ -208,6 +216,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Unidades Character", "El tipo de unidad del Boss, Big Mek, Dok, Head Honcho, Weirdboy, Mekboyz, Painboyz y Banna Wava dice \"Character, Infantry\"; el texto de los Gretchins y Snotlings dice que los Characters no pueden unirse a ellos."],
       ] },
       { label: "Space Marines", rows: [
+        ["Ironclad Dreadnought", "Los misiles Hunter-killer son dos por modelo y el perfil del arma aparece en la ficha."],
         ["Centurion Assault Squad", "Nueva unidad de Elites (309 puntos)."],
         ["Venerable y March of the Ancients", "Los Dreadnoughts pueden tomar la mejora Venerable. Con March of the Ancients cuesta 8 y ya no es única."],
         ["Techmarine", "Un segundo Servo arm por +20 puntos."],
@@ -226,12 +235,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "Общее", rows: [
+        ["Отряды техники", "Способность ветеранов для отряда техники покупается один раз на весь отряд и оплачивается за каждую машину (пара Doomstalker теперь платит 12, а не 6)."],
         ["Лимиты очков в Skirmish", "Переключатель «скрыть отряды, недоступные в Skirmish» теперь скрывает и HQ дороже 150 очков, и любой другой отряд вне Troops дороже 300 (Wraithseer, Yncarne, Daemon Prince...) — по тому же правилу, которое уже применял валидатор."],
         ["Второй AOP в Skirmish", "Слот, все отряды которого запрещены в Skirmish, теперь считается заполненным при проверке открытия второго AOP, как сказано в Missions (Genestealer Cults, чей единственный Heavy Support запрещён из-за брони)."],
         ["Core Rules 1.50", "Advance больше не повторяет дистанцию 1\" до вражеских моделей, технику (свою и вражескую) нужно обходить при движении, а проверка Ld от Suppressive Fire проходит после того, как разрешены все дальние атаки отряда."],
         ["Листы обновлены", "Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 (цена Neuro disruptor), Leagues of Votann 1.9, Orks 1.9 и Tyranids 1.15, а также улучшение Venerable и ключевое слово Dreadnought у Дредноутов Grey Knights и Chaos Space Marines."],
       ] },
       { label: "Eldar", rows: [
+        ["Hungering blade", "Прибавляет свой Extra Attack(4) к Extra Attack оружия, а не заменяет его (Biting blade 3 становится 7, Mirrorswords и Powerblades 2 становятся 6)."],
         ["Webway strike", "Webway strike теперь может взять любой отряд."],
         ["Wraithblades и Wraithlord", "У Ghostaxe и Ghostswords Wraithblades нет дальности, а Bright lance Wraithlord имеет Armorbane(2)."],
       ] },
@@ -263,6 +274,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Персонажи", "Тип отряда у Boss, Big Mek, Dok, Head Honcho, Weirdboy, Mekboyz, Painboyz и Banna Wava теперь «Character, Infantry»; в тексте Gretchins и Snotlings сказано, что персонажи не могут к ним присоединяться."],
       ] },
       { label: "Space Marines", rows: [
+        ["Ironclad Dreadnought", "Ракеты Hunter-killer берутся по две на модель, а профиль оружия виден на карточке."],
         ["Centurion Assault Squad", "Новый отряд Elites (309 очков)."],
         ["Venerable и March of the Ancients", "Дредноуты могут взять улучшение Venerable. При March of the Ancients оно стоит 8 и больше не уникально."],
         ["Techmarine", "Второй Servo arm за +20 очков."],
@@ -281,12 +293,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     install: "",
     sections: [
       { label: "全般", rows: [
+        ["車両部隊", "車両部隊のベテラン能力は部隊全体で1回購入し、部隊内の全車両分のコストがかかります（Doomstalker 2両は6ではなく12ポイント）。"],
         ["スカーミッシュのポイント上限", "「スカーミッシュで使えないユニットを隠す」スイッチは、150ポイントを超えるHQと、Troops以外で300ポイントを超えるユニット（Wraithseer、Yncarne、Daemon Prince など）も隠すようになりました。検証がすでに使っていた規則と同じです。"],
         ["スカーミッシュの2つ目のAOP", "全ユニットがスカーミッシュで禁止されているスロットは、2つ目のAOPが開くかの判定で埋まっているものとして数えます（Missionsのとおり。唯一のHeavy Supportが装甲で禁止されるGenestealer Cults）。"],
         ["Core Rules 1.50", "Advanceは敵モデルから1\"離れる距離を繰り返さなくなり、車両(味方も敵も)は移動時に迂回する必要があり、Suppressive FireのLdテストは部隊のすべての遠距離攻撃が解決された後に行います。"],
         ["シート更新", "Eldar 1.16、Imperial Guard 1.18、Necrons 1.20、Space Marines 1.21、Genestealer Cults 1.8、Harlequins 1.7（Neuro disruptorの価格）、Leagues of Votann 1.9、Orks 1.9、Tyranids 1.15。あわせて、Grey KnightsとChaos Space MarinesのDreadnoughtにVenerable強化とDreadnoughtキーワードを追加。"],
       ] },
       { label: "Eldar", rows: [
+        ["Hungering blade", "武器自身のExtra Attackを置き換えず、Extra Attack(4)を加算します（Biting bladeは3から7、MirrorswordsとPowerbladesは2から6）。"],
         ["Webway strike", "Webway strikeを任意のユニットが選べるようになりました。"],
         ["WraithbladesとWraithlord", "WraithbladesのGhostaxeとGhostswordsには射程がなく、WraithlordのBright lanceはArmorbane(2)です。"],
       ] },
@@ -318,6 +332,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Characterユニット", "Boss、Big Mek、Dok、Head Honcho、Weirdboy、Mekboyz、Painboyz、Banna Wavaのユニットタイプは「Character, Infantry」になり、GretchinsとSnotlingsの文面はCharacterが加われないと書かれています。"],
       ] },
       { label: "Space Marines", rows: [
+        ["Ironclad Dreadnought", "Hunter-killerミサイルは1モデルにつき2発で、武器プロファイルがカードに表示されます。"],
         ["Centurion Assault Squad", "新しいElitesユニット（309ポイント）。"],
         ["VenerableとMarch of the Ancients", "DreadnoughtがVenerable強化を選べます。March of the Ancientsでは8ポイントで、ユニークではなくなりました。"],
         ["Techmarine", "2つ目のServo armを+20ポイントで追加。"],
