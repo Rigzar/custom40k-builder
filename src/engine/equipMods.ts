@@ -564,6 +564,9 @@ export interface ChosenWeaponEffect {
    *  two" (mergeWeaponAbilities' normal Deadly handling) — a weapon starting at Deadly(4+)
    *  must become Deadly(3+), not stay at 4+. */
   deadlyStack?: boolean;
+  /** Hungering blade: "cumulative Extra Attack(x)" — adds x to the weapon's EXISTING Extra Attack(n) (Extra Attack(n+x)), or grants Extra Attack(x)
+   *  if it has none. Not the "keep the better of the two" of mergeWeaponAbilities. */
+  extraAttackStack?: number;
   /** Crusade weapon's "Solarite" enhancement: set Strength to x3, but ONLY if the weapon's
    *  current Strength is already "x2" (SOURCE: "Only for weapons that have a x2 for their
    *  Strength value.") — narrow enough to model as its own flag rather than a generic set-value
@@ -723,7 +726,9 @@ export const CHOSEN_WEAPON_GRANT_ITEMS: Record<string, ChosenWeaponEffect> = {
   'Maelstrom Weapon': { sDelta: 1 },
   'Reaver Weapon': { sDelta: 1 },
   'Fire blade': { abilities: ['Precision(5+)'], apDelta: -2 },
-  'Hungering bladeʸ': { abilities: ['Extra Attack(4)'] },
+  // "gains cumulative Extra Attack(4)": Core Rules, multiple instances with an explicit cumulative statement = combined, so the 4 are
+  // ADDED to whatever Extra Attack the weapon already has (Biting blade 3 -> 7), never the better of the two (Birdy / MeMegaCreeper, Discord).
+  'Hungering bladeʸ': { extraAttackStack: 4 },
   'Silent bladeʸ': { abilities: ['Shield breaker(-2)'] },
   'Sorrow bladeʸ': { abilities: ['Decimate'], sDelta: 1 },
   // Found via an armory-wide modifier audit (2026-08-31): both paid for and correctly targeted

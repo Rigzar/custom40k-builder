@@ -2668,9 +2668,11 @@ function EquippedWeaponStats({ armItem, extraTraits = [] }: { armItem: ArmoryIte
   const cls = 'text-[10px] text-zinc-500 mt-0.5 pl-1 border-l border-amber-900/40';
   function appendTraits(base: string | undefined): string {
     const b = (base && base !== '-') ? base : '';
-    return extraTraits.length > 0
-      ? [b, ...extraTraits.map(t => `${t} ◆`)].filter(Boolean).join(', ')
-      : b;
+    if (!extraTraits.length) return b;
+    // Same merge as the weapon table: a weapon with Extra Attack(3) that gains Extra Attack(7) reads "Extra Attack(7) ◆", not both.
+    const { merged, improved, added } = mergeWeaponAbilities(b, extraTraits);
+    const marked = new Set([...improved, ...added].map(s => s.toLowerCase().trim()));
+    return merged.split(', ').filter(a => a && a !== '-').map(a => marked.has(a.toLowerCase().trim()) ? `${a} ◆` : a).join(', ');
   }
   if (armItem.profiles && armItem.profiles.length > 0) {
     return (

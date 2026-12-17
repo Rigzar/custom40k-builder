@@ -1540,6 +1540,11 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
       const currentDeadly = targetW?.abilities?.match(/Deadly\((\d+)\+\)/i)?.[1];
       abilities.push(`Deadly(${currentDeadly ? parseInt(currentDeadly, 10) - 1 : 5}+)`);
     }
+    if (fixed?.extraAttackStack) {
+      // Cumulative (Hungering blade): Extra Attack(n) + x. mergeWeaponAbilities keeps the HIGHER value of two, which turned 3 + 4 into 4.
+      const currentEa = targetW?.abilities?.match(/Extra Attack\((\d+)\)/i)?.[1];
+      abilities.push(`Extra Attack(${(currentEa ? parseInt(currentEa, 10) : 0) + fixed.extraAttackStack})`);
+    }
     if (abilities.length === 0) continue;
     const isCharacterScoped = (armItem.p_char != null && armItem.p_unit == null) || championOnlyArmory;
     const target = (isCharacterScoped && hasCharacterScopedBuyer) ? championWeaponTraitMap : weaponTraitMap;
