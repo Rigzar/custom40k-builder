@@ -45,14 +45,16 @@ export function liveArmoryPoints(a: ArmorySelection, item: RosterEntry, unit: Un
   if (byGameSize !== null) return byGameSize;
   // A vehicle squadron buys each copy for ONE vehicle (the Armory lets it hold as many copies as it has
   // vehicles), so the price of a copy never scales with the squadron size: scaling it as well charged a
-  // 2-vehicle squadron 4x for an item on both (Sophtym).
+  // 2-vehicle squadron 4x for an item on both (Sophtym). That is the VEHICLE-item ("perModel") case only: a VETERAN ability ("perWound")
+  // is one selection for the whole unit ("paid for every model in the unit and per Wound or Hull point"), so it always scales with the
+  // number of models, vehicles included (GH#342: Terrain expert on two Ironclad Dreadnoughts must cost 12, not 6).
   const copies = unit.is_vehicle ? 1 : item.size;
   if (a.scaling === 'perModel') return a.points * copies;
   if (a.scaling === 'perWound') {
     const wStatKey = unit.is_vehicle ? 'HP' : 'W';
     const baseModel = unit.models.find(m => m.max > 0) ?? unit.models[0];
     const woundsPerModel = parseInt(String(baseModel?.stats?.[wStatKey] ?? '1'), 10) || 1;
-    return a.points * woundsPerModel * copies;
+    return a.points * woundsPerModel * item.size;
   }
   return a.points;
 }

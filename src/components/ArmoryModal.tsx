@@ -316,7 +316,11 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
     // codex's own "Point costs are paid per unit/model" is about price, never quantity) — never
     // scale the cap by item.size the way an ordinary has_armory_access squad's gear would.
     if (isBiomorph(arm.desc)) return 1;
-    const accessorCount = isVehicle ? 
+    // A veteran ability is ONE purchase for the whole unit: the sheet says "Point costs must be paid for every model in the unit and per
+    // Wound or Hull point of the model", and liveArmoryPoints() already multiplies by the squadron size. A vehicle squadron used to be
+    // allowed one copy per vehicle, which then charged each copy for every vehicle (GH#342).
+    if (isVehicle && arm.category === 'veteran') return 1;
+    const accessorCount = isVehicle ?
         item.size : 
         (!unitHasArmoryAccess(unit) && unit.armory_model_types?.length) ? 
             armoryTypeHolders(unit, item.modelSizes) : 
@@ -2001,7 +2005,7 @@ function EquipmentGroups({
     if (isVehicle || isMonster) {
       const vp = parsePrice(arm.p_veh);
       if (vp == null) return '—';
-      const total = vp * unitWounds * (isVehicle ? 1 : unitSize);
+      const total = vp * unitWounds * unitSize;
       return `+${total} pts (${vp}${t('perWoundSuffix')})`;
     }
     if (isChar) {

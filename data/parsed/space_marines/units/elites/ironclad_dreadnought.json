@@ -177,13 +177,19 @@
         {
             "header": "May be equipped with up to two Hunter-killer missiles from the Armory.",
             "constraint": {
-                "type": "fixed_max",
-                "max": 2
+                "type": "per_n",
+                "per_n": 1,
+                "count_per_n": 2
             },
             "choices": [
                 {
                     "name": "Hunter-killer missile",
-                    "points": 5
+                    "points": 5,
+                    "effect": {
+                        "grants_weapons": [
+                            "Hunter-killer missile"
+                        ]
+                    }
                 }
             ],
             "inline_pts": null,
