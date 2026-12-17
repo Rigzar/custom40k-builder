@@ -61,36 +61,16 @@
       "p_char": null
     },
     {
-      "name": "Stasis missile launcher",
+      "name": "Stasis missile",
       "term_compat": false,
-      "range": "",
-      "type": "",
-      "s": "",
-      "ap": "",
-      "d": "",
-      "abilities": "",
+      "range": "48\"",
+      "type": "Heavy 1",
+      "s": "4",
+      "ap": "0",
+      "d": "1",
+      "abilities": "Blast(4), Suppression(3), Target models reduce their Initiative by 1 until end of their next activation.",
       "p_unit": null,
-      "p_char": null,
-      "profiles": [
-        {
-          "name": "Krak missile",
-          "range": "48\"",
-          "type": "Heavy 1",
-          "s": "8",
-          "ap": "-3",
-          "d": "2",
-          "abilities": "AT(2), Anti-air"
-        },
-        {
-          "name": "Stasis missile",
-          "range": "48\"",
-          "type": "Heavy 1",
-          "s": "4",
-          "ap": "0",
-          "d": "1",
-          "abilities": "Blast(4), Suppression(3)"
-        }
-      ]
+      "p_char": null
     },
     {
       "name": "Terranic greatsword",

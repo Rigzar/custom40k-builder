@@ -59,10 +59,46 @@
       "p_char": null
     },
     {
+      "name": "Shrapnel pistol",
+      "term_compat": false,
+      "range": "10\"",
+      "type": "Pistol 1",
+      "s": "4",
+      "ap": "0",
+      "d": "1",
+      "abilities": "Suppression(1)",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Shrapnel bolter",
+      "term_compat": false,
+      "range": "18\"",
+      "type": "Rapid fire 1",
+      "s": "4",
+      "ap": "0",
+      "d": "1",
+      "abilities": "Suppression(1)",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
       "name": "Shrapnel cannon",
       "term_compat": false,
       "range": "24\"",
       "type": "Heavy 4",
+      "s": "5",
+      "ap": "0",
+      "d": "1",
+      "abilities": "Suppression(3)",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Gravis Shrapnel cannon",
+      "term_compat": false,
+      "range": "36\"",
+      "type": "Heavy 8",
       "s": "5",
       "ap": "0",
       "d": "1",
@@ -97,7 +133,7 @@
       "term_compat": true,
       "desc": "At the end of its move, the model may attempt to repair a vehicle within 6\". On a 3+, one \"Weapon destroyed\" or \"Engine damage\" result is removed from the vehicle, or 1 hull point is restored. This model gains a Cortex Controller and a Servo arm. This model may join <Cybernetica> infantry and monstrous infantry units. Legion Praetor only.",
       "p_unit": null,
-      "p_char": 15,
+      "p_char": null,
       "armour_compat": [
         "Terminator"
       ]

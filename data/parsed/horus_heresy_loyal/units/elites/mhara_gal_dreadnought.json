@@ -119,7 +119,10 @@
         "Shroud of Dark Fire: Any hit targetting this model from a Volkite, Plasma, Flame or Melta attack has its strength reduced by -1. Additionally, if this unit suffers an Explodes result when destroyed, its radius is 6+D6\" and is resolved as strength 8 instead."
     ],
     "unit_type": "Vehicle, Walker",
-    "keywords": [],
+    "keywords": [
+        "Traitor",
+        "Word Bearers Legion"
+    ],
     "is_vehicle": true,
     "is_character": false,
     "is_monster": false,

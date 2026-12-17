@@ -2,7 +2,7 @@
   "archetypes": [
     {
       "name": "Dark Mechanicum (HH)",
-      "desc": "- Venomcrawlers, Defilers, Decimators, Blood Slaughterers, Forgefiends, Maulerfiends, and Heldrakes may be taken from the \"Chaos Space Marine\" codex. These gain the <Corrupted Engine> keyword.\n- Models with access to the Armory can also access the Chaos Space Marine Armory.\n- Unique equipment, or equipment with the same description or effect, cannot be selected twice.\n- May only select the Servants of the Warmaster Legacy.\n- May not take <Ordo Reductor> units."
+      "desc": "- Venomcrawlers, Defilers, Decimators, Blood Slaughterers, Forgefiends, Maulerfiends, and Heldrakes may be taken from the Chaos Space Marine army list. These gain the <Corrupted Engine> keyword.\n- Models with Armory access may also use the Chaos Space Marine Armory.\n- Unique equipment, or equipment with the same description or effect, cannot be selected twice.\n- May only select the Servants of the Warmaster Legacy.\n- May not take <Ordo Reductor> units."
     },
     {
       "name": "Ordo Reductor War Covenant",
@@ -22,7 +22,7 @@
     },
     {
       "name": "Stataraga",
-      "desc": "- Vorax Battle-Automata may be taken as Troops.\n- Must have more Castellax Battle-Automata and Vorax Battle-Automata (combine the total number of units) than other Troops.\n- May take only one Heavy Support. \n- May not take <Ordo Reductor> units."
+      "desc": "- Vorax Battle-Automata may be taken as Troops.\n- Only Castellax Battle-Automata and Vorax Battle-Automata count towards the 25% Troops requirement.\n- May take only one Heavy Support. \n- May not take <Ordo Reductor> units."
     }
   ],
   "legacies": [
@@ -66,15 +66,15 @@
       "desc": "Vehicles repair either one Engine Damage or Weapon Damage on themselves during each Rally phase. (This cannot restore weapons with the \"Ammo\" ability).",
       "pts_unit": "0",
       "pts_char": "0",
-      "pts_monster": "5*",
-      "pts_veh": "5*",
+      "pts_monster": "5",
+      "pts_veh": "5",
       "enables_second_legacy": false
     },
     {
       "name": "Dread Rites",
       "desc": "The unit gains the Aegis(6+) ability.",
-      "pts_unit": "10",
-      "pts_char": "5",
+      "pts_unit": "5",
+      "pts_char": "0",
       "pts_monster": "5",
       "pts_veh": "5",
       "enables_second_legacy": false
@@ -109,8 +109,8 @@
     {
       "name": "Entrenchment Protocols",
       "desc": "Infantry units gain \"Use Cover\" when performing Stand and Shoot orders until the end of the battle round.",
-      "pts_unit": "10",
-      "pts_char": "5",
+      "pts_unit": "5",
+      "pts_char": "0",
       "pts_monster": "0",
       "pts_veh": "0",
       "enables_second_legacy": false

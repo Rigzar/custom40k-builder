@@ -149,8 +149,8 @@
       "ap": "-2",
       "d": "1",
       "abilities": "Piercing(5+)",
-      "p_unit": 64,
-      "p_char": 80
+      "p_unit": null,
+      "p_char": null
     }
   ],
   "equipment": [

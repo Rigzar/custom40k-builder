@@ -138,8 +138,8 @@
       "name": "Phoenix Warden",
       "term_compat": true,
       "desc": "This unit gains the Skill Unmatched and Living Icon abilities.",
-      "p_unit": 40,
-      "p_char": 40,
+      "p_unit": null,
+      "p_char": null,
       "armour_compat": [
         "Terminator"
       ]

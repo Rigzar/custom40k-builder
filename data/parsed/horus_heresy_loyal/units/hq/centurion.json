@@ -270,7 +270,7 @@
     ],
     "option_groups": [
         {
-            "header": "May be upgraded to one of the following",
+            "header": "May be upgraded to one of the following Consul upgrades",
             "constraint": {
                 "type": "one"
             },

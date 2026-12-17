@@ -14,6 +14,18 @@
       "p_char": 40
     },
     {
+      "name": "Twin Iliastus assault cannon",
+      "term_compat": false,
+      "range": "24\"",
+      "type": "Heavy 8",
+      "s": "6",
+      "ap": "-2",
+      "d": "1",
+      "abilities": "Piercing(5+)",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
       "name": "Solarite power gauntlet",
       "term_compat": true,
       "range": "-",
@@ -70,9 +82,9 @@
     {
       "name": "Castellan",
       "term_compat": false,
-      "desc": "Armistos only. When this model makes an attack with a Heavy weapon, increase the number of shots by 1. Additionally, the Armistos gains the option \"This model may swap its Master-crafted heavy bolter for an Illiastus assault cannon for +15 points.\". An Armistos with this upgrade may only be equipped with a Master-crafted heavy bolter, a Iliastus assault cannon, or a Master-crafted autocannon.",
+      "desc": "Armistos only. When this model makes an attack with a Heavy weapon, increase the number of shots by 1. An Armistos with this upgrade may only be equipped with a Master-crafted heavy bolter, a Iliastus assault cannon, or a Master-crafted autocannon.",
       "p_unit": null,
-      "p_char": 5
+      "p_char": null
     }
   ],
   "daemon_weapons": []

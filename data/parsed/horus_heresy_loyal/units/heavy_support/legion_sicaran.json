@@ -112,6 +112,33 @@
             "ap": "-2",
             "d": "1",
             "abilities": "Suppression(3)"
+        },
+        {
+            "name": "Heavy flamer",
+            "range": "9\"",
+            "type": "Assault 4",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1)"
+        },
+        {
+            "name": "Lascannon",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "9",
+            "ap": "-4",
+            "d": "3",
+            "abilities": "AT(2)"
+        },
+        {
+            "name": "Legion volkite culverin",
+            "range": "48\"",
+            "type": "Heavy 3",
+            "s": "6",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Deadly(5+)"
         }
     ],
     "option_groups": [
@@ -143,6 +170,47 @@
             "is_unique_per_army": false,
             "replaces": [
                 "Legion accelerator autocannon"
+            ]
+        },
+        {
+            "header": "May swap both Heavy bolters with",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "2 Heavy flamer",
+                    "points": 0,
+                    "effect": {
+                        "grants_weapons": [
+                            "Heavy flamer"
+                        ]
+                    }
+                },
+                {
+                    "name": "2 Legion volkite culverin",
+                    "points": 32,
+                    "effect": {
+                        "grants_weapons": [
+                            "Legion volkite culverin"
+                        ]
+                    }
+                },
+                {
+                    "name": "2 Lascannon",
+                    "points": 102,
+                    "effect": {
+                        "grants_weapons": [
+                            "Lascannon"
+                        ]
+                    }
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Heavy bolter"
             ]
         },
         {

@@ -17,11 +17,11 @@
             "name": "Legion Predator",
             "min": 1,
             "max": 1,
-            "points": 204
+            "points": 232
         }
     ],
     "variant_models": [],
-    "equipped_with": "A Legion Predator is a single model and is equipped with: Twin flamestorm cannon.",
+    "equipped_with": "A Legion Predator is a single model and is equipped with: Predator autocannon.",
     "weapons": [
         {
             "name": "Executioner plasma cannon - Standard",
@@ -60,29 +60,29 @@
             "abilities": "AT(1), Blast(4), Grav"
         },
         {
-            "name": "Heavy bolter - Bolt ammo",
+            "name": "Havoc launcher",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Anti-Air, Blast(4)"
+        },
+        {
+            "name": "Multi-melta",
+            "range": "24\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "2",
+            "abilities": "AT(2), Melta"
+        },
+        {
+            "name": "Heavy bolter",
             "range": "36\"",
             "type": "Rapid Fire 2",
             "s": "5",
             "ap": "-2",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Heavy bolter - Stalker ammo",
-            "range": "42\"",
-            "type": "Heavy 2",
-            "s": "5",
-            "ap": "-3",
-            "d": "1",
-            "abilities": "-"
-        },
-        {
-            "name": "Heavy bolter - Assault ammo",
-            "range": "30\"",
-            "type": "Assault 4",
-            "s": "5",
-            "ap": "-1",
             "d": "1",
             "abilities": "-"
         },
@@ -159,24 +159,6 @@
             "abilities": "-"
         },
         {
-            "name": "Twin assault cannon",
-            "range": "24\"",
-            "type": "Heavy 8",
-            "s": "6",
-            "ap": "-2",
-            "d": "1",
-            "abilities": "Piercing(5+)"
-        },
-        {
-            "name": "Twin flamestorm cannon",
-            "range": "12\"",
-            "type": "Heavy 12",
-            "s": "6",
-            "ap": "-2",
-            "d": "1",
-            "abilities": "Auto Hit, Sunder(1)"
-        },
-        {
             "name": "Twin lascannon",
             "range": "48\"",
             "type": "Heavy 2",
@@ -193,35 +175,18 @@
             "ap": "-2",
             "d": "1",
             "abilities": "Deadly(5+)"
+        },
+        {
+            "name": "Neutron blaster",
+            "range": "24\"",
+            "type": "Heavy 1",
+            "s": "10",
+            "ap": "-6",
+            "d": "4",
+            "abilities": "AT(2), Tank hunter"
         }
     ],
     "option_groups": [
-        {
-            "header": "May swap their Twin assault cannon",
-            "constraint": {
-                "type": "one"
-            },
-            "choices": [
-                {
-                    "name": "Twin assault cannon",
-                    "points": 0
-                },
-                {
-                    "name": "Predator autocannon",
-                    "points": 24
-                },
-                {
-                    "name": "Twin lascannon",
-                    "points": 74
-                }
-            ],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false,
-            "replaces": [
-                "Twin assault cannon"
-            ]
-        },
         {
             "header": "May be equipped with one of the following",
             "constraint": {
@@ -261,7 +226,7 @@
             "is_unique_per_army": false
         },
         {
-            "header": "May be equipped with an additional Storm bolter for +11 points.",
+            "header": "May be equipped with",
             "constraint": {
                 "type": "one"
             },
@@ -269,6 +234,22 @@
                 {
                     "name": "Storm bolter",
                     "points": 11
+                },
+                {
+                    "name": "Heavy bolter",
+                    "points": 18
+                },
+                {
+                    "name": "Heavy flamer",
+                    "points": 0
+                },
+                {
+                    "name": "Multi-melta",
+                    "points": 0
+                },
+                {
+                    "name": "Havoc launcher",
+                    "points": 0
                 }
             ],
             "inline_pts": null,
@@ -276,41 +257,49 @@
             "is_unique_per_army": false
         },
         {
-            "header": "May also swap their Twin assault cannon",
+            "header": "May also swap their Predator autocannon",
             "constraint": {
                 "type": "one"
             },
             "choices": [
                 {
                     "name": "Flamestorm cannon",
-                    "points": -34
+                    "points": 0
                 },
                 {
                     "name": "Executioner plasma cannon",
-                    "points": 132
+                    "points": 0
                 },
                 {
                     "name": "Graviton cannon",
-                    "points": 104
+                    "points": 0
                 },
                 {
                     "name": "Magna-melta cannon",
-                    "points": 122
+                    "points": 0
                 },
                 {
                     "name": "Volkite macro-saker",
-                    "points": -12
+                    "points": 0
+                },
+                {
+                    "name": "Neutron blaster",
+                    "points": 0
+                },
+                {
+                    "name": "Twin lascannon",
+                    "points": 0
                 },
                 {
                     "name": "Heavy conversion beam cannon",
-                    "points": 53
+                    "points": 0
                 }
             ],
             "inline_pts": null,
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
-                "Twin assault cannon"
+                "Predator autocannon"
             ]
         }
     ],
@@ -332,5 +321,5 @@
     "advisor": false,
     "slot": "Heavy Support",
     "default_size": 1,
-    "min_cost": 204
+    "min_cost": 232
 }

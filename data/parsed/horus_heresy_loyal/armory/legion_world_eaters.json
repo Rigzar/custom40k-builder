@@ -54,7 +54,7 @@
       "s": "U",
       "ap": "-3",
       "d": "1",
-      "abilities": "Extra Attack(1), Shred, Unwieldy",
+      "abilities": "Extra Attack(1), Quick(1), Unwieldy",
       "p_unit": 6,
       "p_char": 7,
       "armour_compat": [
@@ -79,14 +79,11 @@
   ],
   "equipment": [
     {
-      "name": "Rune of brass",
-      "term_compat": true,
-      "desc": "Psykers within 18\" suffer a \"Perils of the Warp\" attack on each double when trying to manifest a psychic power. Additionally, they have to roll two dice and apply both peril results. Unique.",
+      "name": "Berserker",
+      "term_compat": false,
+      "desc": "This model gains +1 Attack. Melee To-Hit rolls targeting this model and from this model reduce their penalty by -1. Non-psyker models only.",
       "p_unit": null,
-      "p_char": 15,
-      "armour_compat": [
-        "Terminator"
-      ]
+      "p_char": 5
     }
   ],
   "daemon_weapons": []
