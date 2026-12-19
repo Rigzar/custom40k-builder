@@ -105,6 +105,22 @@ export function registerHhMarks(faction: string, legacies: Array<{ name: string;
   REGISTRY.set(faction, { legionOfLegacy, marks });
 }
 
+/** The name a Legion keyword and a Legacy's Legion share: lower case, no apostrophe, no trailing "Legion" ("<Night Lords Legion>" and "Night Lords", "Alpha Legion" and "Alpha"). */
+export function hhLegionKey(name: string): string {
+  return name.toLowerCase().replace(/[\u2019']/g, '').replace(/\s+legion$/, '').trim();
+}
+
+/** The Legions of a book, as hhLegionKey names: the Legion of every Legacy that has one. Empty for a book that is not registered. */
+export function hhLegionKeys(faction: string): Set<string> {
+  return new Set(Object.values(REGISTRY.get(faction)?.legionOfLegacy ?? {}).map(hhLegionKey));
+}
+
+/** The Legion a Legacy confers, as a hhLegionKey name; null when the Legacy confers none (Legacy of the Sundered) or the book is not registered. */
+export function hhLegionKeyOfLegacy(faction: string, legacy: string | null | undefined): string | null {
+  const l = REGISTRY.get(faction)?.legionOfLegacy[legacy ?? ''];
+  return l && hhLegionKey(l) !== 'blackshields' ? hhLegionKey(l) : null;
+}
+
 /**
  * The mark that applies to a unit of an army: the Legion of the army's Legacy (the Legacy of the unit itself in Shattered Legions / Blackshields), or the Legion
  * a special unit belongs to (its mark is locked). Only the two alpha books have them.

@@ -21,6 +21,7 @@ import { applyVariantSlotOverride, hasSlotOptIn, variantIsHq, hasAllMarksVariant
 import { removedUnitNote } from './unitRenames';
 import { markArmoryLost } from '../utils/armoryGuard';
 import { validateSpaceMarines } from './codex_space_marines/validator';
+import { hhLegionKey, hhLegionKeys, hhLegionKeyOfLegacy } from './codex_horus_heresy/archetypes';
 import { validateDarkEldar } from './codex_dark_eldar/validator';
 import { findArmoryItem, isOptionAvailable, resolveUnitProfile } from './resolver';
 import { enforcerWeaponBonus, enforcerCount, supportSystemCap, supportSystemsOwned } from '../lib/supportSystems';
@@ -1813,6 +1814,35 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
   { const kwOf = (e: RosterEntry) => resolveUnit(e, data)?.keywords ?? [];
     const traitor = state.army.filter(e => !e.factionSource && kwOf(e).includes('Traitor')), loyal = state.army.filter(e => !e.factionSource && kwOf(e).includes('Loyalist'));
     if (traitor.length && loyal.length) items.push({ type: 'error', text: `An army may contain units with <Traitor> or <Loyalist>, not both: ${traitor.map(e => e.unitName).join(', ')} (Traitor) and ${loyal.map(e => e.unitName).join(', ')} (Loyalist).` }); }
+
+  // Horus Heresy Legion (Index of the Legiones Astartes sheet, 2026-12-20): "Each legacy (except Legacy of the Sundered) confers a Legion
+  // Keyword ... A unit may not be chosen which already possesses a Legion keyword which does not match the rest of the army detachment
+  // (a Sons of Horus Legion army cannot include a Kakophoni Squad, which has the Emperor's Children Legion keyword)."
+  // The Legion of the army is the Legion of each of its Legacies and, in a Legion archetype, the archetype's own. With none chosen yet the
+  // units must still share one Legion between them.
+  // Blackshields are the exception: the second Legacy only opens its Legion's Armory and the units do not belong to it.
+  if (data.faction?.startsWith('Horus Heresy:') && hhLegionKey(cleanArchetypeName(state.archetype ?? '')) !== 'blackshields') {
+    const legions = hhLegionKeys(data.faction);
+    if (legions.size) {
+      const unitLegions = (e: RosterEntry): string[] => (resolveUnit(e, data)?.keywords ?? []).map(hhLegionKey).filter(k => legions.has(k));
+      const army = new Set<string>();
+      for (const l of [state.legacy, state.legacy2, state.legacy3]) { const k = hhLegionKeyOfLegacy(data.faction, l); if (k) army.add(k); }
+      const archKey = hhLegionKey(cleanArchetypeName(state.archetype ?? ''));
+      if (legions.has(archKey)) army.add(archKey);
+      const legionName = (k: string) => k.replace(/\b\w/g, c => c.toUpperCase());
+      const withLegion = state.army.filter(e => !e.factionSource && unitLegions(e).length > 0);
+      if (army.size) {
+        for (const e of withLegion) {
+          const ks = unitLegions(e);
+          if (!ks.some(k => army.has(k))) items.push({ type: 'error', text: `${e.unitName} has the <${ks.map(legionName).join('> and <')} Legion> keyword, which does not match the Legion of the army (${Array.from(army).map(legionName).join(' / ')}).` });
+        }
+      } else if (withLegion.length > 1) {
+        let common: Set<string> | null = null;
+        for (const e of withLegion) { const ks = unitLegions(e); common = common ? new Set(ks.filter(k => common!.has(k))) : new Set(ks); }
+        if (common && common.size === 0) items.push({ type: 'error', text: `Units of different Legions in one army: ${withLegion.map(e => `${e.unitName} (${unitLegions(e).map(legionName).join(' / ')})`).join(', ')}. A unit may not be chosen whose Legion keyword does not match the rest of the army.` });
+      }
+    }
+  }
 
   if (rule) {
     // Banned units
