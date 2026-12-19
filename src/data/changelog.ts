@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = 'c';
+export const REVISION = 'd';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -51,6 +51,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       "POINTS CALCULATOR: AMMO. The ranged weapon tab has an Ammo checkbox that divides the weapon cost by 5 (Dominic), and the rule is in the author's notes. No price in the sheets changes.",
       "SHEETS OF 2026-12-17 (Space Marines 1.21, Imperial Guard 1.18, Genestealer Cults 1.8, Harlequins 1.7, Leagues of Votann 1.9, Eldar 1.16, Necrons 1.20). Space Marines: new Centurion Assault Squad (Elites, 309 points); the Venerable upgrade for Dreadnoughts, which under March of the Ancients costs 8 and is no longer unique; a second Servo arm for the Techmarine (+20); the new Cursed Founding text; Dreadnought keyword on the dreadnoughts. Imperial Guard: the Officer keyword on the six order-giving units, and the Macharius cross, Personal vox and Seasoned officer are for Officer units only. Genestealer Cults: demolition charge profiles and prices. Harlequins: the Neuro disruptor price. Grey Knights and Chaos Space Marines: the Venerable upgrade and the Dreadnought keyword. Eldar: Webway strike can be taken by any unit. Legiones Astartes supplement: the Legion Tactical Squad chainsword Strength.",
       "FIXES: Hungering blade (Eldar) adds its Extra Attack(4) to the weapon's own Extra Attack instead of replacing it, and the equipment panel merges ability lists like the weapon table; a veteran ability on a squadron of vehicles is bought once for the whole squadron and costs every vehicle in it (GH#342); Ironclad Dreadnought Hunter-killer missiles are two per model and show their weapon profile (GH#341).",
+      "ELDAR 1.17: Swooping Hawks Haywire grenades have AT(2), Hawk 38 / Exarch 62 points and the Grenade pack ability; Children of Prophecy charges 5 points per character; Armorbane is written without the plus on Wasps, Hornets, Falcon and Fire Prism.",
     ],
   },
   {

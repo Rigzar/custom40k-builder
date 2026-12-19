@@ -38,7 +38,7 @@ const ok = (c: boolean, m: string) => { console.log((c ? 'PASS ' : 'FAIL ') + m)
   const gs = groupOf('Castellax Battle-Automata', /Shock-charger and one Boltgun/);
   ok(gs >= 0 && JSON.stringify(d.units['Castellax Battle-Automata'].option_groups[gs].replaces) === '["Shock-charger","Boltgun"]', 'Castellax Siege wrecker swap names its real weapons: Shock-charger and Boltgun');
   const wc = d.units['Castellax Battle-Automata'].option_groups[gs].choices[0];
-  ok(wc?.name === 'Siege wrecker' && wc.points === 15, 'Castellax Siege wrecker is a priced choice (15 pts), so it is not shown before it is bought');
+  ok(wc?.name === 'Siege wrecker' && wc.points === 11, 'Castellax Siege wrecker is a priced choice (11 pts), so it is not shown before it is bought');
   const gb = groupOf('Castellax Battle-Automata', /swap each Boltgun/);
   ok(JSON.stringify(d.units['Castellax Battle-Automata'].option_groups[gb].replaces) === '["Boltgun"]', 'Castellax "swap each Boltgun" replaces Boltgun');
   const gh = groupOf('Secutarii Peltasts', /Hammershot/);

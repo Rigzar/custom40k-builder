@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v196c_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v196d_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -68,6 +68,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Sheets updated", "Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 (Neuro disruptor price), Leagues of Votann 1.9, Orks 1.9 and Tyranids 1.15, plus the Venerable upgrade and the Dreadnought keyword on the Grey Knights and Chaos Space Marines Dreadnoughts."],
       ] },
       { label: "Eldar", rows: [
+        ["Swooping Hawks", "Haywire grenades now have AT(2). A Hawk costs 38 and an Exarch 62, and the unit gets the Grenade pack ability."],
+        ["Sheet 1.17", "Children of Prophecy charges 5 points per character, and Armorbane is written without the plus on Wasps, Hornets, Falcon and Fire Prism."],
         ["Hungering blade", "Adds its Extra Attack(4) to the weapon's own Extra Attack instead of replacing it (Biting blade 3 becomes 7, Mirrorswords and Powerblades 2 become 6)."],
         ["Webway strike", "Webway strike can now be taken by any unit."],
         ["Wraithblades and Wraithlord", "The Wraithblades' Ghostaxe and Ghostswords have no range, and the Wraithlord's Bright lance is Armorbane(2)."],
@@ -126,6 +128,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Blätter aktualisiert", "Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 (Preis des Neuro disruptor), Leagues of Votann 1.9, Orks 1.9 und Tyranids 1.15, dazu das Upgrade Venerable und das Schlüsselwort Dreadnought bei den Dreadnoughts der Grey Knights und der Chaos Space Marines."],
       ] },
       { label: "Eldar", rows: [
+        ["Swooping Hawks", "Haywire-Granaten haben jetzt AT(2). Ein Hawk kostet 38 und ein Exarch 62, und die Einheit erhält die Fähigkeit Grenade pack."],
+        ["Blatt 1.17", "Children of Prophecy kostet 5 Punkte pro Charakter, und Armorbane steht bei Wasps, Hornets, Falcon und Fire Prism ohne Plus."],
         ["Hungering blade", "Addiert sein Extra Attack(4) zum Extra Attack der Waffe, statt es zu ersetzen (Biting blade 3 wird 7, Mirrorswords und Powerblades 2 werden 6)."],
         ["Webway strike", "Webway strike kann jetzt von jeder Einheit genommen werden."],
         ["Wraithblades und Wraithlord", "Ghostaxe und Ghostswords der Wraithblades haben keine Reichweite, und die Bright lance des Wraithlord hat Armorbane(2)."],
@@ -184,6 +188,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Hojas actualizadas", "Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 (precio del Neuro disruptor), Leagues of Votann 1.9, Orks 1.9 y Tyranids 1.15, más la mejora Venerable y la palabra clave Dreadnought en los Dreadnoughts de los Grey Knights y los Chaos Space Marines."],
       ] },
       { label: "Eldar", rows: [
+        ["Swooping Hawks", "Las granadas Haywire ahora tienen AT(2). Un Hawk cuesta 38 y un Exarch 62, y la unidad gana la habilidad Grenade pack."],
+        ["Hoja 1.17", "Children of Prophecy cobra 5 puntos por personaje, y Armorbane se escribe sin el más en Wasps, Hornets, Falcon y Fire Prism."],
         ["Hungering blade", "Suma su Extra Attack(4) al Extra Attack del arma en lugar de reemplazarlo (Biting blade pasa de 3 a 7, Mirrorswords y Powerblades de 2 a 6)."],
         ["Webway strike", "Webway strike ahora puede tomarlo cualquier unidad."],
         ["Wraithblades y Wraithlord", "El Ghostaxe y las Ghostswords de los Wraithblades no tienen alcance, y la Bright lance del Wraithlord es Armorbane(2)."],
@@ -242,6 +248,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Листы обновлены", "Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 (цена Neuro disruptor), Leagues of Votann 1.9, Orks 1.9 и Tyranids 1.15, а также улучшение Venerable и ключевое слово Dreadnought у Дредноутов Grey Knights и Chaos Space Marines."],
       ] },
       { label: "Eldar", rows: [
+        ["Swooping Hawks", "Гранаты Haywire теперь имеют AT(2). Hawk стоит 38, Exarch 62, а отряд получает способность Grenade pack."],
+        ["Таблица 1.17", "Children of Prophecy берёт 5 очков за персонажа, а Armorbane у Wasps, Hornets, Falcon и Fire Prism пишется без плюса."],
         ["Hungering blade", "Прибавляет свой Extra Attack(4) к Extra Attack оружия, а не заменяет его (Biting blade 3 становится 7, Mirrorswords и Powerblades 2 становятся 6)."],
         ["Webway strike", "Webway strike теперь может взять любой отряд."],
         ["Wraithblades и Wraithlord", "У Ghostaxe и Ghostswords Wraithblades нет дальности, а Bright lance Wraithlord имеет Armorbane(2)."],
@@ -300,6 +308,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["シート更新", "Eldar 1.16、Imperial Guard 1.18、Necrons 1.20、Space Marines 1.21、Genestealer Cults 1.8、Harlequins 1.7（Neuro disruptorの価格）、Leagues of Votann 1.9、Orks 1.9、Tyranids 1.15。あわせて、Grey KnightsとChaos Space MarinesのDreadnoughtにVenerable強化とDreadnoughtキーワードを追加。"],
       ] },
       { label: "Eldar", rows: [
+        ["Swooping Hawks", "Haywireグレネードが AT(2) になりました。Hawkは38、Exarchは62ポイントで、部隊は Grenade pack 能力を得ます。"],
+        ["シート1.17", "Children of Prophecy はキャラクター1体につき5ポイントになり、Wasps、Hornets、Falcon、Fire Prism の Armorbane はプラス記号なしで表記されます。"],
         ["Hungering blade", "武器自身のExtra Attackを置き換えず、Extra Attack(4)を加算します（Biting bladeは3から7、MirrorswordsとPowerbladesは2から6）。"],
         ["Webway strike", "Webway strikeを任意のユニットが選べるようになりました。"],
         ["WraithbladesとWraithlord", "WraithbladesのGhostaxeとGhostswordsには射程がなく、WraithlordのBright lanceはArmorbane(2)です。"],

@@ -30,7 +30,7 @@ const SHEETS = {
   chaos_daemons:      ['1t4UjzvS44a2h-x5KJGM-GyIou66yt0XfpOqqjAE1zl8', 'ChaosDaemons1.4.ods'],
   chaos_space_marines:['1Tj4zAtpprqI2W5VeIoV_HsuzhX_3XGhDMMgM2axOiBw', 'ChaosSpaceMarines1.13.ods'],
   dark_eldar:         ['1SGc2WinOPa4gy66gICT4KiczzOgugDMe-v5JGz-bPQ8', 'DarkEldar1.11.ods'],
-  eldar:              ['139EqmDtxDjDZ4t6tllqHKjATrTpKQgJks7UzmKkUSkw', 'Eldar1.16.ods'],
+  eldar:              ['139EqmDtxDjDZ4t6tllqHKjATrTpKQgJks7UzmKkUSkw', 'Eldar1.17.ods'],
   genestealer_cults:  ['1s0RwILJINi2QcCYnpjQ8und3QRoTDZWp83UJGlo8hqQ', 'GenestealerCults1.8.ods'],
   grey_knights:       ['1XkDkdshwkySGDwBaF4sQblDcE4xITkm1iSSlZSUE_mk', 'GreyKnights1.5.ods'],
   harlequins:         ['1E_9Vy6kWaAUXVBV-BiyJK4GD7_r72cYwEa115_G2Dec', 'Harlequins1.7.ods'],
