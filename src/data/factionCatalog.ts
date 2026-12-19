@@ -69,7 +69,7 @@ export const CATEGORIES: FactionCategory[] = [
     pillFg: '#c8b56a', pillFgLight: '#6b5a17', dividerColor: '#3a3520',
     factions: [
       { key: 'space_marines',      name: 'Space Marines',      available: true, status: 'complete', version: '1.21' },
-      { key: 'imperial_guard',     name: 'Imperial Guard',     available: true, status: 'complete', version: '1.18' },
+      { key: 'imperial_guard',     name: 'Imperial Guard',     available: true, status: 'complete', version: '1.19' },
       { key: 'adeptus_mechanicus', name: 'Adeptus Mechanicus', available: true, status: 'complete', version: '1.8' },
       { key: 'adeptus_custodes',   name: 'Adeptus Custodes',   available: true, status: 'complete', version: '1.10' },
       { key: 'adeptus_sororitas',  name: 'Adeptus Sororitas',  available: true, status: 'complete', version: '1.4' },
@@ -87,7 +87,7 @@ export const CATEGORIES: FactionCategory[] = [
       { key: 'tau_empire',        name: 'Tau Empire',        available: true, status: 'complete', version: '1.11' },
       { key: 'necrons',           name: 'Necrons',           available: true, status: 'complete', version: '1.20' },
       { key: 'orks',              name: 'Orks',              available: true, status: 'complete', version: '1.9' },
-      { key: 'eldar',             name: 'Eldar',             available: true, status: 'complete', version: '1.16' },
+      { key: 'eldar',             name: 'Eldar',             available: true, status: 'complete', version: '1.17' },
       { key: 'dark_eldar',        name: 'Dark Eldar',        available: true, status: 'complete', version: '1.11' },
       { key: 'genestealer_cults', name: 'Genestealer Cults', available: true, status: 'complete', version: '1.8' },
       { key: 'harlequins',        name: 'Harlequins',        available: true, status: 'complete', version: '1.7' },

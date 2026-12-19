@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v196d_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v197_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,301 +56,131 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: Eldar, Imperial Guard, Necrons and Space Marines sheets, and Core Rules 1.50 text changes",
-    intro: "The new sheets are in (Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7, plus Orks, Tyranids and Leagues of Votann), the Core Rules 1.50 text changed in three places, and the Mounted Pistoleers swap is fixed.",
+    title: "{v}: Imperial Guard 1.19, Chaos Space Marines, Harlequins and Tau Empire sheets",
+    intro: "The new sheets are in: Imperial Guard 1.19 (a new Artillery Company archetype and a reworked Special Weapon Squad), plus small changes to Chaos Space Marines, Harlequins and Tau Empire.",
     install: "",
     sections: [
       { label: "General", rows: [
-        ["Vehicle squadrons", "A veteran ability on a squadron of vehicles is bought once for the whole squadron and costs every vehicle in it (a Doomstalker pair now pays 12, not 6)."],
-        ["Skirmish point limits", "The \"hide units not legal in Skirmish\" switch now also hides an HQ over 150 points and any other unit outside Troops over 300 (Wraithseer, Yncarne, Daemon Prince...), the same rule the validator already applied."],
-        ["Skirmish second AOP", "A slot whose every unit is barred in Skirmish now counts as filled when working out whether a second AOP opens, as the Missions say (Genestealer Cults, whose only Heavy Support is barred by its armour)."],
-        ["Core Rules 1.50", "Advance no longer repeats the 1\" distance from enemy models, vehicles (friendly or enemy) must be bypassed when moving, and the Leadership test of Suppressive Fire is taken after all of the unit's ranged attacks are resolved."],
-        ["Sheets updated", "Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 (Neuro disruptor price), Leagues of Votann 1.9, Orks 1.9 and Tyranids 1.15, plus the Venerable upgrade and the Dreadnought keyword on the Grey Knights and Chaos Space Marines Dreadnoughts."],
-      ] },
-      { label: "Eldar", rows: [
-        ["Swooping Hawks", "Haywire grenades now have AT(2). A Hawk costs 38 and an Exarch 62, and the unit gets the Grenade pack ability."],
-        ["Sheet 1.17", "Children of Prophecy charges 5 points per character, and Armorbane is written without the plus on Wasps, Hornets, Falcon and Fire Prism."],
-        ["Hungering blade", "Adds its Extra Attack(4) to the weapon's own Extra Attack instead of replacing it (Biting blade 3 becomes 7, Mirrorswords and Powerblades 2 become 6)."],
-        ["Webway strike", "Webway strike can now be taken by any unit."],
-        ["Wraithblades and Wraithlord", "The Wraithblades' Ghostaxe and Ghostswords have no range, and the Wraithlord's Bright lance is Armorbane(2)."],
-      ] },
-      { label: "Genestealer Cults", rows: [
-        ["Demolition charges", "Profiles and prices follow sheet 1.8."],
-        ["Second AOP in Skirmish", "Filling the first AOP now opens the second one even though the Goliath Rockgrinder, your only Heavy Support, is barred in Skirmish."],
+        ["Sheets updated", "Imperial Guard 1.19, Chaos Space Marines, Harlequins and Tau Empire."],
       ] },
       { label: "Imperial Guard", rows: [
-        ["Officer", "The six units that give orders carry the Officer keyword, and the Macharius cross, Personal vox and Seasoned officer now say Only for Officer units."],
-        ["Tempestus Scions", "Can be taken in Skirmish."],
+        ["Special Weapon Squad", "A Sergeant, who can become a Veteran Sergeant for +5 and gains access to the Armory, now leads 5 to 10 Guardsmen. The special weapons add the Autostubber (+3) and the Missile launcher (+29), and a Lasgun that was swapped is no longer listed."],
+        ["Artillery Company", "New archetype. The app shows its text only: the spotters, the +1 hit on Blast weapons and the 6\" Movement limit are not applied yet."],
       ] },
-      { label: "Inquisition", rows: [
-        ["Henchman Warband", "The card no longer lists ten Las pistols (Inquisition and Imperial Navy): the datasheet carried twelve identical duplicate weapon rows, one per specialist."],
+      { label: "Chaos Space Marines", rows: [
+        ["Warpsmith", "The Flamer tendril gains Extra Attack(4) and Limit(4), and the Meltagun tendril gains Limit(1)."],
+        ["Giant Chaos Spawn", "The Giant warped mutations gain AT(1)."],
       ] },
-      { label: "Knight Households", rows: [
-        ["Mounted Pistoleers", "When every model swaps both Hot-shot las pistols, the pistol no longer stays on the datasheet."],
+      { label: "Harlequins", rows: [
+        ["Psychic discipline", "The wording of one power changed and a typo was fixed."],
+        ["Great Harlequin, Death Jester, Shadowseer", "Their unit type reads \"Character, Infantry\"."],
       ] },
-      { label: "Leagues of Votann", rows: [
-        ["Frontier Momentum", "Wording updated to match the sheet."],
-      ] },
-      { label: "Necrons", rows: [
-        ["Destroyer Cult", "Can take the Hexmark Destroyer."],
-        ["Canoptek", "The Reanimator and the Doomstalker gain Move through cover, and the Doomstalker costs 242 points."],
-        ["Triarch Stalker", "Its Twin heavy gauss cannon is AT(3) and Gauss."],
-        ["Tachyon arrow", "Strength D instead of 10."],
-      ] },
-      { label: "Orks", rows: [
-        ["More Dakka! on several models", "Two Mekboyz who each bought More Dakka! for their Tellyport blasta get Heavy 3 on each, not Heavy 5 on both."],
-        ["Character units", "The unit type of the Boss, Big Mek, Dok, Head Honcho, Weirdboy, Mekboyz, Painboyz and Banna Wava reads \"Character, Infantry\"; the Gretchins' and Snotlings' text says Characters cannot join them."],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Ironclad Dreadnought", "Hunter-killer missiles are two per model and the weapon profile shows on the card."],
-        ["Centurion Assault Squad", "New Elites unit (309 points)."],
-        ["Venerable and March of the Ancients", "Dreadnoughts can take the Venerable upgrade. Under March of the Ancients it costs 8 and is no longer unique."],
-        ["Techmarine", "A second Servo arm for +20 points."],
-        ["Cursed Founding", "The trait has the new text of sheet 1.21, and its five improvements are applied to your units."],
-        ["Reiver Marines", "Gain Hunter and lose Precision insertion."],
-      ] },
-      { label: "Tyranids", rows: [
-        ["Harpy", "No longer lists a Spore Mine cysts weapon."],
+      { label: "Tau Empire", rows: [
+        ["Command and control node", "Adds +1 to rolls in the Initiative phase and -1 to rolls in the Rally phase (it added +1 to both)."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Datenblätter von Eldar, Imperial Guard, Necrons und Space Marines und Textänderungen der Core Rules 1.50",
-    intro: "Die neuen Datenblätter sind eingearbeitet (Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 sowie Orks, Tyranids und Leagues of Votann), der Text der Core Rules 1.50 wurde an drei Stellen angepasst, und der Waffentausch der Mounted Pistoleers ist behoben.",
+    title: "{v}: Datenblätter von Imperial Guard 1.19, Chaos Space Marines, Harlequins und Tau Empire",
+    intro: "Die neuen Datenblätter sind eingearbeitet: Imperial Guard 1.19 (neuer Archetyp Artillery Company und überarbeitete Special Weapon Squad) sowie kleine Änderungen bei Chaos Space Marines, Harlequins und Tau Empire.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
-        ["Fahrzeugstaffeln", "Eine Veteranenfähigkeit für eine Fahrzeugstaffel wird einmal für die ganze Staffel gekauft und kostet jedes Fahrzeug darin (ein Doomstalker-Paar zahlt jetzt 12, nicht 6)."],
-        ["Skirmish-Punktgrenzen", "Der Schalter \"In Skirmish nicht erlaubte Einheiten ausblenden\" blendet jetzt auch ein HQ über 150 Punkten und jede andere Einheit außerhalb von Troops über 300 aus (Wraithseer, Yncarne, Daemon Prince ...), nach derselben Regel, die der Prüfer schon anwandte."],
-        ["Skirmish: zweiter AOP", "Ein Slot, dessen Einheiten in Skirmish alle gesperrt sind, gilt jetzt als gefüllt, wenn geprüft wird, ob ein zweiter AOP sich öffnet, wie es die Missions sagen (Genestealer Cults, deren einzige Heavy Support durch ihre Panzerung gesperrt ist)."],
-        ["Core Rules 1.50", "Advance wiederholt den Abstand von 1\" zu gegnerischen Modellen nicht mehr, Fahrzeuge (eigene wie gegnerische) müssen beim Bewegen umgangen werden, und der Ld-Test von Suppressive Fire wird abgelegt, nachdem alle Fernkampfangriffe der Einheit abgehandelt sind."],
-        ["Blätter aktualisiert", "Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 (Preis des Neuro disruptor), Leagues of Votann 1.9, Orks 1.9 und Tyranids 1.15, dazu das Upgrade Venerable und das Schlüsselwort Dreadnought bei den Dreadnoughts der Grey Knights und der Chaos Space Marines."],
-      ] },
-      { label: "Eldar", rows: [
-        ["Swooping Hawks", "Haywire-Granaten haben jetzt AT(2). Ein Hawk kostet 38 und ein Exarch 62, und die Einheit erhält die Fähigkeit Grenade pack."],
-        ["Blatt 1.17", "Children of Prophecy kostet 5 Punkte pro Charakter, und Armorbane steht bei Wasps, Hornets, Falcon und Fire Prism ohne Plus."],
-        ["Hungering blade", "Addiert sein Extra Attack(4) zum Extra Attack der Waffe, statt es zu ersetzen (Biting blade 3 wird 7, Mirrorswords und Powerblades 2 werden 6)."],
-        ["Webway strike", "Webway strike kann jetzt von jeder Einheit genommen werden."],
-        ["Wraithblades und Wraithlord", "Ghostaxe und Ghostswords der Wraithblades haben keine Reichweite, und die Bright lance des Wraithlord hat Armorbane(2)."],
-      ] },
-      { label: "Genestealer Cults", rows: [
-        ["Demolition charges", "Profile und Preise folgen jetzt dem Blatt 1.8."],
-        ["Zweiter AOP in Skirmish", "Ist der erste AOP gefüllt, öffnet sich jetzt der zweite, obwohl der Goliath Rockgrinder, eure einzige Heavy Support, in Skirmish gesperrt ist."],
+        ["Datenblätter aktualisiert", "Imperial Guard 1.19, Chaos Space Marines, Harlequins und Tau Empire."],
       ] },
       { label: "Imperial Guard", rows: [
-        ["Officer", "Die sechs Einheiten, die Befehle geben, tragen das Schlüsselwort Officer, und Macharius cross, Personal vox und Seasoned officer gelten nur für Officer-Einheiten."],
-        ["Tempestus Scions", "Können in Skirmish gewählt werden."],
+        ["Special Weapon Squad", "Ein Sergeant, der für +5 zum Veteran Sergeant werden kann und dann Zugang zur Armory erhält, führt jetzt 5 bis 10 Guardsmen. Bei den Spezialwaffen kommen Autostubber (+3) und Missile launcher (+29) hinzu, und ein getauschtes Lasgun wird nicht mehr aufgeführt."],
+        ["Artillery Company", "Neuer Archetyp. Die App zeigt nur den Text an: die Spotter, der +1-Treffer bei Blast-Waffen und die Bewegungsgrenze von 6\" werden noch nicht angewendet."],
       ] },
-      { label: "Inquisition", rows: [
-        ["Henchman Warband", "Die Karte listet nicht mehr zehn Las pistols auf (Inquisition und Imperial Navy): Das Datenblatt enthielt zwölf identische doppelte Waffenzeilen, eine pro Spezialist."],
+      { label: "Chaos Space Marines", rows: [
+        ["Warpsmith", "Der Flamer tendril erhält Extra Attack(4) und Limit(4), der Meltagun tendril erhält Limit(1)."],
+        ["Giant Chaos Spawn", "Die Giant warped mutations erhalten AT(1)."],
       ] },
-      { label: "Knight Households", rows: [
-        ["Mounted Pistoleers", "Tauschen alle Modelle beide Hot-shot las pistols, bleibt die Pistole nicht mehr auf dem Datenblatt stehen."],
+      { label: "Harlequins", rows: [
+        ["Psychische Disziplin", "Der Wortlaut einer Kraft wurde geändert und ein Tippfehler korrigiert."],
+        ["Great Harlequin, Death Jester, Shadowseer", "Ihr Einheitentyp lautet \"Character, Infantry\"."],
       ] },
-      { label: "Leagues of Votann", rows: [
-        ["Frontier Momentum", "Wortlaut an das Datenblatt angepasst."],
-      ] },
-      { label: "Necrons", rows: [
-        ["Destroyer Cult", "Kann den Hexmark Destroyer wählen."],
-        ["Canoptek", "Reanimator und Doomstalker erhalten Move through cover, und der Doomstalker kostet 242 Punkte."],
-        ["Triarch Stalker", "Seine Twin heavy gauss cannon hat AT(3) und Gauss."],
-        ["Tachyon arrow", "Stärke D statt 10."],
-      ] },
-      { label: "Orks", rows: [
-        ["More Dakka! bei mehreren Modellen", "Zwei Mekboyz, die jeweils More Dakka! für ihre Tellyport blasta gekauft haben, erhalten Heavy 3 pro Waffe, nicht Heavy 5 auf beiden."],
-        ["Charaktereinheiten", "Der Einheitentyp von Boss, Big Mek, Dok, Head Honcho, Weirdboy, Mekboyz, Painboyz und Banna Wava lautet \"Character, Infantry\"; der Text der Gretchins und Snotlings sagt, dass Charaktere sich ihnen nicht anschließen können."],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Ironclad Dreadnought", "Hunter-killer-Raketen gibt es zwei pro Modell, und das Waffenprofil erscheint auf der Karte."],
-        ["Centurion Assault Squad", "Neue Elites-Einheit (309 Punkte)."],
-        ["Venerable und March of the Ancients", "Dreadnoughts können das Upgrade Venerable nehmen. Unter March of the Ancients kostet es 8 und ist nicht mehr einzigartig."],
-        ["Techmarine", "Ein zweiter Servo arm für +20 Punkte."],
-        ["Cursed Founding", "Die Armeeeigenschaft hat den neuen Text des Blatts 1.21, und ihre fünf Verbesserungen werden auf eure Einheiten angewendet."],
-        ["Reiver Marines", "Erhalten Hunter und verlieren Precision insertion."],
-      ] },
-      { label: "Tyranids", rows: [
-        ["Harpy", "Führt keine Waffe Spore Mine cysts mehr auf."],
+      { label: "Tau Empire", rows: [
+        ["Command and control node", "Gibt +1 auf Würfe in der Initiative-Phase und -1 auf Würfe in der Rally-Phase (vorher +1 auf beide)."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: hojas de Eldar, Imperial Guard, Necrons y Space Marines, y cambios de texto en las Core Rules 1.50",
-    intro: "Entran las hojas nuevas (Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7, además de Orks, Tyranids y Leagues of Votann), el texto de las Core Rules 1.50 cambia en tres sitios y se arregla el cambio de armas de los Mounted Pistoleers.",
+    title: "{v}: hojas de Imperial Guard 1.19, Chaos Space Marines, Harlequins y Tau Empire",
+    intro: "Entran las hojas nuevas: Imperial Guard 1.19 (un arquetipo nuevo, Artillery Company, y una Special Weapon Squad reformada), además de cambios pequeños en Chaos Space Marines, Harlequins y Tau Empire.",
     install: "",
     sections: [
       { label: "General", rows: [
-        ["Escuadrones de vehículos", "Una habilidad de veterano en un escuadrón de vehículos se compra una vez para todo el escuadrón y cuesta por cada vehículo (una pareja de Doomstalker ahora paga 12, no 6)."],
-        ["Límites de puntos en Skirmish", "El interruptor \"ocultar unidades no legales en Skirmish\" ahora también oculta un HQ de más de 150 puntos y cualquier otra unidad fuera de Troops de más de 300 (Wraithseer, Yncarne, Daemon Prince...), con la misma regla que ya aplicaba el validador."],
-        ["Segundo AOP en Skirmish", "Un slot cuyas unidades están todas prohibidas en Skirmish ahora cuenta como lleno al decidir si se abre un segundo AOP, como dicen las Missions (Genestealer Cults, cuyo único Heavy Support está prohibido por su blindaje)."],
-        ["Core Rules 1.50", "Advance ya no repite la distancia de 1\" a los modelos enemigos, los vehículos (amigos o enemigos) deben rodearse al mover, y la prueba de Ld de Suppressive Fire se hace después de resolver todos los ataques a distancia de la unidad."],
-        ["Hojas actualizadas", "Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 (precio del Neuro disruptor), Leagues of Votann 1.9, Orks 1.9 y Tyranids 1.15, más la mejora Venerable y la palabra clave Dreadnought en los Dreadnoughts de los Grey Knights y los Chaos Space Marines."],
-      ] },
-      { label: "Eldar", rows: [
-        ["Swooping Hawks", "Las granadas Haywire ahora tienen AT(2). Un Hawk cuesta 38 y un Exarch 62, y la unidad gana la habilidad Grenade pack."],
-        ["Hoja 1.17", "Children of Prophecy cobra 5 puntos por personaje, y Armorbane se escribe sin el más en Wasps, Hornets, Falcon y Fire Prism."],
-        ["Hungering blade", "Suma su Extra Attack(4) al Extra Attack del arma en lugar de reemplazarlo (Biting blade pasa de 3 a 7, Mirrorswords y Powerblades de 2 a 6)."],
-        ["Webway strike", "Webway strike ahora puede tomarlo cualquier unidad."],
-        ["Wraithblades y Wraithlord", "El Ghostaxe y las Ghostswords de los Wraithblades no tienen alcance, y la Bright lance del Wraithlord es Armorbane(2)."],
-      ] },
-      { label: "Genestealer Cults", rows: [
-        ["Demolition charges", "Perfiles y precios siguen la hoja 1.8."],
-        ["Segundo AOP en Skirmish", "Llenar el primer AOP ahora abre el segundo aunque el Goliath Rockgrinder, tu único Heavy Support, esté prohibido en Skirmish."],
+        ["Hojas actualizadas", "Imperial Guard 1.19, Chaos Space Marines, Harlequins y Tau Empire."],
       ] },
       { label: "Imperial Guard", rows: [
-        ["Officer", "Las seis unidades que dan órdenes llevan la palabra clave Officer, y la Macharius cross, el Personal vox y el Seasoned officer ahora son solo para unidades Officer."],
-        ["Tempestus Scions", "Se pueden elegir en Skirmish."],
+        ["Special Weapon Squad", "Un Sergeant, que puede pasar a Veteran Sergeant por +5 y gana acceso a la armería, lidera ahora de 5 a 10 Guardsmen. Las armas especiales añaden el Autostubber (+3) y el Missile launcher (+29), y un Lasgun cambiado ya no aparece en la lista."],
+        ["Artillery Company", "Arquetipo nuevo. La app solo muestra su texto: los spotters, el +1 para impactar de las armas Blast y el límite de 6\" de movimiento aún no se aplican."],
       ] },
-      { label: "Inquisition", rows: [
-        ["Henchman Warband", "La carta ya no lista diez Las pistols (Inquisición e Imperial Navy): la ficha traía doce filas de arma idénticas repetidas, una por especialista."],
+      { label: "Chaos Space Marines", rows: [
+        ["Warpsmith", "El Flamer tendril gana Extra Attack(4) y Limit(4), y el Meltagun tendril gana Limit(1)."],
+        ["Giant Chaos Spawn", "Las Giant warped mutations ganan AT(1)."],
       ] },
-      { label: "Knight Households", rows: [
-        ["Mounted Pistoleers", "Cuando todos los modelos cambian ambas Hot-shot las pistols, la pistola ya no se queda en la hoja de la unidad."],
+      { label: "Harlequins", rows: [
+        ["Disciplina psíquica", "Cambia el texto de un poder y se corrige una errata."],
+        ["Great Harlequin, Death Jester, Shadowseer", "Su tipo de unidad dice \"Character, Infantry\"."],
       ] },
-      { label: "Leagues of Votann", rows: [
-        ["Frontier Momentum", "Texto ajustado a la hoja."],
-      ] },
-      { label: "Necrons", rows: [
-        ["Destroyer Cult", "Puede llevar el Hexmark Destroyer."],
-        ["Canoptek", "El Reanimator y el Doomstalker ganan Move through cover, y el Doomstalker cuesta 242 puntos."],
-        ["Triarch Stalker", "Su Twin heavy gauss cannon es AT(3) y Gauss."],
-        ["Tachyon arrow", "Fuerza D en lugar de 10."],
-      ] },
-      { label: "Orks", rows: [
-        ["More Dakka! en varios modelos", "Dos Mekboyz que compran cada uno More Dakka! para su Tellyport blasta tienen Heavy 3 en cada una, no Heavy 5 en las dos."],
-        ["Unidades Character", "El tipo de unidad del Boss, Big Mek, Dok, Head Honcho, Weirdboy, Mekboyz, Painboyz y Banna Wava dice \"Character, Infantry\"; el texto de los Gretchins y Snotlings dice que los Characters no pueden unirse a ellos."],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Ironclad Dreadnought", "Los misiles Hunter-killer son dos por modelo y el perfil del arma aparece en la ficha."],
-        ["Centurion Assault Squad", "Nueva unidad de Elites (309 puntos)."],
-        ["Venerable y March of the Ancients", "Los Dreadnoughts pueden tomar la mejora Venerable. Con March of the Ancients cuesta 8 y ya no es única."],
-        ["Techmarine", "Un segundo Servo arm por +20 puntos."],
-        ["Cursed Founding", "El rasgo tiene el texto nuevo de la hoja 1.21, y sus cinco mejoras se aplican a tus unidades."],
-        ["Reiver Marines", "Ganan Hunter y pierden Precision insertion."],
-      ] },
-      { label: "Tyranids", rows: [
-        ["Harpy", "Ya no lista un arma Spore Mine cysts."],
+      { label: "Tau Empire", rows: [
+        ["Command and control node", "Da +1 a las tiradas de la fase de Initiative y -1 a las de la fase de Rally (antes daba +1 a ambas)."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: листы Eldar, Imperial Guard, Necrons и Space Marines и правки текста Core Rules 1.50",
-    intro: "Новые листы внесены (Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7, а также Orks, Tyranids и Leagues of Votann), текст Core Rules 1.50 изменён в трёх местах, а обмен оружия у Mounted Pistoleers исправлен.",
+    title: "{v}: листы Imperial Guard 1.19, Chaos Space Marines, Harlequins и Tau Empire",
+    intro: "Новые листы внесены: Imperial Guard 1.19 (новый архетип Artillery Company и переработанный Special Weapon Squad), а также небольшие изменения у Chaos Space Marines, Harlequins и Tau Empire.",
     install: "",
     sections: [
       { label: "Общее", rows: [
-        ["Отряды техники", "Способность ветеранов для отряда техники покупается один раз на весь отряд и оплачивается за каждую машину (пара Doomstalker теперь платит 12, а не 6)."],
-        ["Лимиты очков в Skirmish", "Переключатель «скрыть отряды, недоступные в Skirmish» теперь скрывает и HQ дороже 150 очков, и любой другой отряд вне Troops дороже 300 (Wraithseer, Yncarne, Daemon Prince...) — по тому же правилу, которое уже применял валидатор."],
-        ["Второй AOP в Skirmish", "Слот, все отряды которого запрещены в Skirmish, теперь считается заполненным при проверке открытия второго AOP, как сказано в Missions (Genestealer Cults, чей единственный Heavy Support запрещён из-за брони)."],
-        ["Core Rules 1.50", "Advance больше не повторяет дистанцию 1\" до вражеских моделей, технику (свою и вражескую) нужно обходить при движении, а проверка Ld от Suppressive Fire проходит после того, как разрешены все дальние атаки отряда."],
-        ["Листы обновлены", "Eldar 1.16, Imperial Guard 1.18, Necrons 1.20, Space Marines 1.21, Genestealer Cults 1.8, Harlequins 1.7 (цена Neuro disruptor), Leagues of Votann 1.9, Orks 1.9 и Tyranids 1.15, а также улучшение Venerable и ключевое слово Dreadnought у Дредноутов Grey Knights и Chaos Space Marines."],
-      ] },
-      { label: "Eldar", rows: [
-        ["Swooping Hawks", "Гранаты Haywire теперь имеют AT(2). Hawk стоит 38, Exarch 62, а отряд получает способность Grenade pack."],
-        ["Таблица 1.17", "Children of Prophecy берёт 5 очков за персонажа, а Armorbane у Wasps, Hornets, Falcon и Fire Prism пишется без плюса."],
-        ["Hungering blade", "Прибавляет свой Extra Attack(4) к Extra Attack оружия, а не заменяет его (Biting blade 3 становится 7, Mirrorswords и Powerblades 2 становятся 6)."],
-        ["Webway strike", "Webway strike теперь может взять любой отряд."],
-        ["Wraithblades и Wraithlord", "У Ghostaxe и Ghostswords Wraithblades нет дальности, а Bright lance Wraithlord имеет Armorbane(2)."],
-      ] },
-      { label: "Genestealer Cults", rows: [
-        ["Demolition charges", "Профили и цены теперь по таблице 1.8."],
-        ["Второй AOP в Skirmish", "Заполнение первого AOP теперь открывает второй, хотя Goliath Rockgrinder, ваш единственный Heavy Support, запрещён в Skirmish."],
+        ["Листы обновлены", "Imperial Guard 1.19, Chaos Space Marines, Harlequins и Tau Empire."],
       ] },
       { label: "Imperial Guard", rows: [
-        ["Officer", "Шесть отрядов, отдающих приказы, получили ключевое слово Officer, а Macharius cross, Personal vox и Seasoned officer теперь только для отрядов Officer."],
-        ["Tempestus Scions", "Можно брать в Skirmish."],
+        ["Special Weapon Squad", "Теперь отряд ведёт Sergeant, который за +5 может стать Veteran Sergeant и получить доступ к арсеналу, и 5–10 Guardsmen. В специальное оружие добавлены Autostubber (+3) и Missile launcher (+29), а заменённый Lasgun больше не показывается."],
+        ["Artillery Company", "Новый архетип. Приложение показывает только его текст: наводчики, +1 к попаданию у оружия Blast и предел движения 6\" пока не применяются."],
       ] },
-      { label: "Inquisition", rows: [
-        ["Henchman Warband", "Карточка больше не перечисляет десять Las pistol (Inquisition и Imperial Navy): в датащите было двенадцать одинаковых дублирующих строк оружия, по одной на специалиста."],
+      { label: "Chaos Space Marines", rows: [
+        ["Warpsmith", "Flamer tendril получает Extra Attack(4) и Limit(4), а Meltagun tendril получает Limit(1)."],
+        ["Giant Chaos Spawn", "Giant warped mutations получают AT(1)."],
       ] },
-      { label: "Knight Households", rows: [
-        ["Mounted Pistoleers", "Когда все модели меняют обе Hot-shot las pistols, пистолет больше не остаётся в листе отряда."],
+      { label: "Harlequins", rows: [
+        ["Псайкерская дисциплина", "Изменена формулировка одной силы и исправлена опечатка."],
+        ["Great Harlequin, Death Jester, Shadowseer", "Тип отряда теперь «Character, Infantry»."],
       ] },
-      { label: "Leagues of Votann", rows: [
-        ["Frontier Momentum", "Формулировка приведена в соответствие с листом."],
-      ] },
-      { label: "Necrons", rows: [
-        ["Destroyer Cult", "Может взять Hexmark Destroyer."],
-        ["Canoptek", "Reanimator и Doomstalker получают Move through cover, а Doomstalker стоит 242 очка."],
-        ["Triarch Stalker", "Его Twin heavy gauss cannon имеет AT(3) и Gauss."],
-        ["Tachyon arrow", "Сила D вместо 10."],
-      ] },
-      { label: "Orks", rows: [
-        ["More Dakka! у нескольких моделей", "Два Mekboyz, каждый из которых купил More Dakka! для своей Tellyport blasta, получают Heavy 3 на каждой, а не Heavy 5 на обеих."],
-        ["Персонажи", "Тип отряда у Boss, Big Mek, Dok, Head Honcho, Weirdboy, Mekboyz, Painboyz и Banna Wava теперь «Character, Infantry»; в тексте Gretchins и Snotlings сказано, что персонажи не могут к ним присоединяться."],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Ironclad Dreadnought", "Ракеты Hunter-killer берутся по две на модель, а профиль оружия виден на карточке."],
-        ["Centurion Assault Squad", "Новый отряд Elites (309 очков)."],
-        ["Venerable и March of the Ancients", "Дредноуты могут взять улучшение Venerable. При March of the Ancients оно стоит 8 и больше не уникально."],
-        ["Techmarine", "Второй Servo arm за +20 очков."],
-        ["Cursed Founding", "У черты новый текст из таблицы 1.21, и её пять улучшений применяются к вашим отрядам."],
-        ["Reiver Marines", "Получают Hunter и теряют Precision insertion."],
-      ] },
-      { label: "Tyranids", rows: [
-        ["Harpy", "Больше не имеет оружия Spore Mine cysts."],
+      { label: "Tau Empire", rows: [
+        ["Command and control node", "Даёт +1 к броскам в фазе Initiative и −1 к броскам в фазе Rally (раньше +1 к обоим)."],
       ] },
     ],
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: Eldar・Imperial Guard・Necrons・Space Marinesのシートと、Core Rules 1.50の文面修正",
-    intro: "新しいシート(Eldar 1.16、Imperial Guard 1.18、Necrons 1.20、Space Marines 1.21、Genestealer Cults 1.8、Harlequins 1.7、およびOrks、Tyranids、Leagues of Votann)を反映し、Core Rules 1.50の文面を3か所直し、Mounted Pistoleersの武器交換を修正しました。",
+    title: "{v}: Imperial Guard 1.19、Chaos Space Marines、Harlequins、Tau Empireのシート",
+    intro: "新しいシートを反映しました。Imperial Guard 1.19(新アーキタイプArtillery Companyと作り直したSpecial Weapon Squad)と、Chaos Space Marines、Harlequins、Tau Empireの小さな変更です。",
     install: "",
     sections: [
       { label: "全般", rows: [
-        ["車両部隊", "車両部隊のベテラン能力は部隊全体で1回購入し、部隊内の全車両分のコストがかかります（Doomstalker 2両は6ではなく12ポイント）。"],
-        ["スカーミッシュのポイント上限", "「スカーミッシュで使えないユニットを隠す」スイッチは、150ポイントを超えるHQと、Troops以外で300ポイントを超えるユニット（Wraithseer、Yncarne、Daemon Prince など）も隠すようになりました。検証がすでに使っていた規則と同じです。"],
-        ["スカーミッシュの2つ目のAOP", "全ユニットがスカーミッシュで禁止されているスロットは、2つ目のAOPが開くかの判定で埋まっているものとして数えます（Missionsのとおり。唯一のHeavy Supportが装甲で禁止されるGenestealer Cults）。"],
-        ["Core Rules 1.50", "Advanceは敵モデルから1\"離れる距離を繰り返さなくなり、車両(味方も敵も)は移動時に迂回する必要があり、Suppressive FireのLdテストは部隊のすべての遠距離攻撃が解決された後に行います。"],
-        ["シート更新", "Eldar 1.16、Imperial Guard 1.18、Necrons 1.20、Space Marines 1.21、Genestealer Cults 1.8、Harlequins 1.7（Neuro disruptorの価格）、Leagues of Votann 1.9、Orks 1.9、Tyranids 1.15。あわせて、Grey KnightsとChaos Space MarinesのDreadnoughtにVenerable強化とDreadnoughtキーワードを追加。"],
-      ] },
-      { label: "Eldar", rows: [
-        ["Swooping Hawks", "Haywireグレネードが AT(2) になりました。Hawkは38、Exarchは62ポイントで、部隊は Grenade pack 能力を得ます。"],
-        ["シート1.17", "Children of Prophecy はキャラクター1体につき5ポイントになり、Wasps、Hornets、Falcon、Fire Prism の Armorbane はプラス記号なしで表記されます。"],
-        ["Hungering blade", "武器自身のExtra Attackを置き換えず、Extra Attack(4)を加算します（Biting bladeは3から7、MirrorswordsとPowerbladesは2から6）。"],
-        ["Webway strike", "Webway strikeを任意のユニットが選べるようになりました。"],
-        ["WraithbladesとWraithlord", "WraithbladesのGhostaxeとGhostswordsには射程がなく、WraithlordのBright lanceはArmorbane(2)です。"],
-      ] },
-      { label: "Genestealer Cults", rows: [
-        ["Demolition charges", "プロファイルと価格をシート1.8に合わせました。"],
-        ["スカーミッシュの2つ目のAOP", "唯一のHeavy SupportであるGoliath Rockgrinderがスカーミッシュで禁止されていても、最初のAOPを埋めれば2つ目が開くようになりました。"],
+        ["シート更新", "Imperial Guard 1.19、Chaos Space Marines、Harlequins、Tau Empire。"],
       ] },
       { label: "Imperial Guard", rows: [
-        ["Officer", "命令を出す6ユニットにOfficerキーワードを追加し、Macharius cross、Personal vox、Seasoned officerはOfficerユニット専用になりました。"],
-        ["Tempestus Scions", "Skirmishで選べます。"],
+        ["Special Weapon Squad", "+5でVeteran Sergeantになりアーモリーを使えるSergeantが、5〜10人のGuardsmenを率います。特殊武器にAutostubber(+3)とMissile launcher(+29)が加わり、交換したLasgunは表示されなくなりました。"],
+        ["Artillery Company", "新アーキタイプです。アプリは文面のみ表示します。スポッター、Blast武器の命中+1、移動6\"の上限はまだ適用されません。"],
       ] },
-      { label: "Inquisition", rows: [
-        ["Henchman Warband", "カードに Las pistol が10丁並ばなくなりました（InquisitionとImperial Navy）。データシートに、専門家ごとに同じ武器行が12行重複していました。"],
+      { label: "Chaos Space Marines", rows: [
+        ["Warpsmith", "Flamer tendrilはExtra Attack(4)とLimit(4)を、Meltagun tendrilはLimit(1)を得ます。"],
+        ["Giant Chaos Spawn", "Giant warped mutationsがAT(1)を得ます。"],
       ] },
-      { label: "Knight Households", rows: [
-        ["Mounted Pistoleers", "全モデルが両方のHot-shot las pistolを交換すると、そのピストルがデータシートに残らなくなりました。"],
+      { label: "Harlequins", rows: [
+        ["サイキック・ディシプリン", "1つのパワーの文面を変更し、誤字を直しました。"],
+        ["Great Harlequin、Death Jester、Shadowseer", "ユニットタイプは「Character, Infantry」です。"],
       ] },
-      { label: "Leagues of Votann", rows: [
-        ["Frontier Momentum", "文面をシートに合わせました。"],
-      ] },
-      { label: "Necrons", rows: [
-        ["Destroyer Cult", "Hexmark Destroyerを選べます。"],
-        ["Canoptek", "ReanimatorとDoomstalkerがMove through coverを得て、Doomstalkerは242ポイントです。"],
-        ["Triarch Stalker", "Twin heavy gauss cannonはAT(3)とGaussです。"],
-        ["Tachyon arrow", "強さは10ではなくDです。"],
-      ] },
-      { label: "Orks", rows: [
-        ["複数モデルのMore Dakka!", "各自Tellyport blastaにMore Dakka!を買った2体のMekboyzは、両方がHeavy 5ではなく、それぞれHeavy 3になります。"],
-        ["Characterユニット", "Boss、Big Mek、Dok、Head Honcho、Weirdboy、Mekboyz、Painboyz、Banna Wavaのユニットタイプは「Character, Infantry」になり、GretchinsとSnotlingsの文面はCharacterが加われないと書かれています。"],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Ironclad Dreadnought", "Hunter-killerミサイルは1モデルにつき2発で、武器プロファイルがカードに表示されます。"],
-        ["Centurion Assault Squad", "新しいElitesユニット（309ポイント）。"],
-        ["VenerableとMarch of the Ancients", "DreadnoughtがVenerable強化を選べます。March of the Ancientsでは8ポイントで、ユニークではなくなりました。"],
-        ["Techmarine", "2つ目のServo armを+20ポイントで追加。"],
-        ["Cursed Founding", "特性がシート1.21の新しいテキストになり、5つの強化がユニットに適用されます。"],
-        ["Reiver Marines", "Hunterを得て、Precision insertionを失います。"],
-      ] },
-      { label: "Tyranids", rows: [
-        ["Harpy", "Spore Mine cystsの武器は載らなくなりました。"],
+      { label: "Tau Empire", rows: [
+        ["Command and control node", "Initiativeフェイズの判定に+1、Rallyフェイズの判定に-1を与えます(以前は両方+1)。"],
       ] },
     ],
     contrib: "👁️ 間違いを見つけましたか？アプリ内の不具合報告フォームをご利用ください — 部隊、交戦規模、アーキタイプ、画像を添えられます。",
