@@ -90,7 +90,6 @@
     ],
     "option_groups": [],
     "abilities": [
-        "They Shall Know No Fear",
         "Sonic shriekers: If model and its attached the unit uses a Charge order or gets charged by an enemy unit, enemies suffer -1 to melee hit rolls until the end of the current battle round."
     ],
     "unit_type": "Infantry",

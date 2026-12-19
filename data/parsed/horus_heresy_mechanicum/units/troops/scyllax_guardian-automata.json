@@ -17,11 +17,11 @@
             "name": "Scyllax",
             "min": 4,
             "max": 16,
-            "points": 52
+            "points": 55
         }
     ],
     "variant_models": [],
-    "equipped_with": "Every model is equipped with: Bionics; Kraken boltgun; Rad furnace",
+    "equipped_with": "Every model is equipped with: Bionics; Kraken boltgun; Rad furnace; Scyllax combat array",
     "weapons": [
         {
             "name": "Kraken boltgun",
@@ -112,6 +112,24 @@
             "ap": "-1",
             "d": "1",
             "abilities": "Deadly(5+)"
+        },
+        {
+            "name": "Scyllax combat array - Standard",
+            "range": "-",
+            "type": "Melee",
+            "s": "U",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "-"
+        },
+        {
+            "name": "Scyllax combat array - Dismember",
+            "range": "-",
+            "type": "Melee",
+            "s": "+3",
+            "ap": "-4",
+            "d": "1",
+            "abilities": "AT(1), Hits on unmodified 6+ only."
         }
     ],
     "option_groups": [
@@ -179,7 +197,7 @@
         }
     ],
     "abilities": [
-        "Move through cover, Unyielding",
+        "Move through cover, Unyielding, Support Unit",
         "Guardian-Automata: Unless joined by a character, this unit may not perform Advance Orders and suffers a -1 to Initiative."
     ],
     "unit_type": "Infantry",
@@ -197,5 +215,5 @@
     "advisor": false,
     "slot": "Troops",
     "default_size": 4,
-    "min_cost": 208
+    "min_cost": 220
 }
