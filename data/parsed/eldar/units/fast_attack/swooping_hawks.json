@@ -17,7 +17,7 @@
             "name": "Swooping Hawk",
             "min": 5,
             "max": 10,
-            "points": 37
+            "points": 38
         }
     ],
     "variant_models": [
@@ -40,7 +40,7 @@
             "points": 61
         }
     ],
-    "equipped_with": "Every model is equipped with: Lasblaster; Haywire grenades; Plasma grenades.",
+    "equipped_with": "Every model is equipped with: Haywire grenades; Lasblaster; Plasma grenades.",
     "weapons": [
         {
             "name": "Hawk's talon",
@@ -58,7 +58,7 @@
             "s": "3",
             "ap": "0",
             "d": "1",
-            "abilities": "Haywire"
+            "abilities": "AT(2), Haywire"
         },
         {
             "name": "Lasblaster",
@@ -205,6 +205,7 @@
     ],
     "abilities": [
         "Battle Focus, Ward(5+)",
+        "Grenade pack: Whenever the unit is deployed on the battlefield, its grenades gain +6\" range, Blast(6) and \"Seeking\" for the remaining battleround.",
         "Sky Dive: Once per game, at the start of their activation, the unit may use a Stand & Shoot order to be immediately re-deployed anywhere on the battlefield. They must keep a minimum distance of 6\" to enemy models."
     ],
     "unit_type": "Jump pack",
@@ -224,5 +225,5 @@
     "advisor": false,
     "slot": "Fast Attack",
     "default_size": 5,
-    "min_cost": 185
+    "min_cost": 190
 }

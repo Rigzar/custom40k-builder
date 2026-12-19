@@ -85,7 +85,7 @@
       "name": "Children of Prophecy",
       "desc": "The unit may re-roll 1s and 2s for manifestating or denying psychic powers. Only for Psykers.",
       "pts_unit": "5",
-      "pts_char": "0",
+      "pts_char": "5",
       "pts_monster": "5",
       "pts_veh": null,
       "enables_second_legacy": false
