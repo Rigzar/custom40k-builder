@@ -58,7 +58,7 @@
         "Anti-grav, Deflect, Parry, Terrifying(-1), Ward(4+)",
         "Cegorach\u2019s Favour: The model may re-roll any one die per activation."
     ],
-    "unit_type": "Character model, Infantry",
+    "unit_type": "Character, Infantry",
     "keywords": [
         "Harlequin"
     ],

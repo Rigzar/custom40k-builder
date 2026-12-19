@@ -15,14 +15,70 @@
                 "SV": "5+"
             },
             "name": "Guardsman",
-            "min": 6,
-            "max": 6,
+            "min": 5,
+            "max": 10,
+            "points": 9
+        },
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "4+",
+                "BS": "4+",
+                "S": "3",
+                "T": "3",
+                "W": "1",
+                "I": "3",
+                "A": "1",
+                "LD": "6",
+                "SV": "5+"
+            },
+            "name": "Sergeant",
+            "min": 1,
+            "max": 1,
             "points": 9
         }
     ],
-    "variant_models": [],
+    "variant_models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "4+",
+                "BS": "4+",
+                "S": "3",
+                "T": "3",
+                "W": "1",
+                "I": "3",
+                "A": "1",
+                "LD": "7",
+                "SV": "5+"
+            },
+            "name": "Veteran Sergeant",
+            "min": 0,
+            "max": 1,
+            "points": 14,
+            "armory": [
+                {
+                    "name": "-",
+                    "categories": [
+                        "weapons",
+                        "gear"
+                    ],
+                    "conditions": ""
+                }
+            ]
+        }
+    ],
     "equipped_with": "Every model is equipped with: Lasgun; Frag grenades.",
     "weapons": [
+        {
+            "name": "Autostubber",
+            "range": "24\"",
+            "type": "Rapid Fire 2",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Suppression(1)"
+        },
         {
             "name": "Demolition charge",
             "range": "6\"",
@@ -105,6 +161,24 @@
             "abilities": "AT(2), Overheating"
         },
         {
+            "name": "Missile launcher - Frag missile",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Blast(4)"
+        },
+        {
+            "name": "Missile launcher - Krak missile",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "Anti-air, AT(2)"
+        },
+        {
             "name": "Sniper rifle",
             "range": "36\"",
             "type": "Heavy 1",
@@ -126,12 +200,16 @@
             "is_unique_per_army": false
         },
         {
-            "header": "Three Guardsmen must be equipped with a Special weapon",
+            "header": "Three Guardsmen must swap their Lasguns with",
             "constraint": {
                 "type": "fixed_max",
                 "max": 3
             },
             "choices": [
+                {
+                    "name": "Autostubber",
+                    "points": 3
+                },
                 {
                     "name": "Flamer",
                     "points": 5
@@ -155,10 +233,27 @@
                 {
                     "name": "Sniper rifle",
                     "points": 16
+                },
+                {
+                    "name": "Missile launcher",
+                    "points": 29
                 }
             ],
             "inline_pts": null,
             "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Lasgun"
+            ]
+        },
+        {
+            "header": "The Sergeant may be upgraded to a Veteran Sergeant for +5 points and gains access to weapons and gear from the Armory.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 5,
+            "variant_link": "Veteran Sergeant",
             "is_unique_per_army": false
         },
         {
@@ -191,7 +286,7 @@
     "is_monster": false,
     "is_psyker": false,
     "has_armory_access": false,
-    "champion_has_armory": false,
+    "champion_has_armory": true,
     "has_veteran_abilities": false,
     "veteran_required": false,
     "veteran_max": null,

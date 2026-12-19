@@ -5,6 +5,10 @@
       "desc": "- The army doubles the amount of units that may enter from reserves each round during the Reinforcement phase. Roll one die for each unit.\n- May not select any Heavy Support units."
     },
     {
+      "name": "Artillery Company",
+      "desc": "- Infantry units become \"spotters\".\n- Weapons with the \"Blast(x)\" ability cause +1 hit to enemy targets that are within 18\" of at least one friendly spotter unit.\n- No unit in the army may have more than 6\" Movement in their profile."
+    },
+    {
       "name": "Brood Brothers",
       "desc": "- Brood Brothers are treated like \"Genestealer Cults\" in the Ally matrix.\n- All creature units must gain the \"Ambush\" ability (see Genestealer Cults) for 1 point per Wound.\n- Models with access to the Armory can also access the Genestealer Cult Armory.\n- Unique equipment, or equipment with the same description or effect, cannot be selected twice.\n- May not select a Legacy.",
       "skirmish": true

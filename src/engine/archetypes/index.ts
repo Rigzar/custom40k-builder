@@ -372,6 +372,17 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
     ],
   },
 
+  // SOURCE — Artillery Company (Imperial Guard 1.19, Army Customisation, not available in Skirmish).
+  // Spotters and the +1 hit on Blast weapons are battle rules, and "no unit above 6\" Movement" has
+  // no hook in the engine yet, so this archetype only shows its text.
+  'Artillery Company': { ...BASE,
+    notes: [
+      'Infantry units become "spotters".',
+      'Weapons with Blast(x) cause +1 hit to enemy targets within 18" of at least one friendly spotter unit.',
+      'No unit in the army may have more than 6" Movement in its profile.',
+    ],
+  },
+
   // SOURCE — Ratling Company (Imperial Guard 1.05, Army Customisation):
   // "- All Creature units gain +1 Ballistic Skill.
   //   - All Creature units suffer -1 Strength and -1 Toughness.

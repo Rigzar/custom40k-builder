@@ -443,7 +443,7 @@
     {
       "name": "Command and control nodeᴵ",
       "term_compat": false,
-      "desc": "The army adds +1 to rolls during the Initative and Rally phase.",
+      "desc": "The army adds +1 to rolls during the Initative phase and -1 to rolls during the Rally phase.",
       "p_unit": null,
       "p_char": 5,
       "support_system": true
