@@ -409,18 +409,19 @@
             "is_unique_per_army": false
         },
         {
-            "header": "May take an Abeyant for +45 points. The model gains +1 Strength, +1 Toughness, +1 Wounds, the \"Anti-Grav\" ability, the \"Monstrous Infantry\" unit type.",
+            "header": "May take an Abeyant for +35 points.",
             "constraint": {
                 "type": "one"
             },
             "choices": [],
-            "inline_pts": 45,
+            "inline_pts": 35,
             "variant_link": null,
             "is_unique_per_army": false
         }
     ],
     "abilities": [
         "Cybertheurgist, Unyielding, Ward(5+), Battlesmith(5+)(Magos Dominus only), Battlesmith(4+)(Archmagos Dominus only)",
+        "Abeyant: This model gains +1 Toughness, +2 Wounds, the \"Anti-Grav\" ability, the \"Monstrous Infantry\" unit type.",
         "Archmagos Dominus: May perform two Cybertheurgy powers each activation. The army may only contain one Archmagos Reductor, Archmagos Dominus or Archmagos Prime.",
         "Patris Cybernetica: May join <Cybernetica> Monstrous Infantry or <Cybernetica> Monstrous Creature units.",
         "Machinator Array: A model with a Machinator Array gains +1 to Battlesmith rolls."

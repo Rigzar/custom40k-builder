@@ -359,7 +359,7 @@
                 },
                 {
                     "name": "Ordinator",
-                    "points": 10,
+                    "points": 30,
                     "effect": {
                         "grants_weapons": [
                             "Ordinator Bombardment"
@@ -541,12 +541,12 @@
             "is_unique_per_army": false
         },
         {
-            "header": "If this model does not have the Malagra, Ordinator, or Myrmidax Orders of High Techno-Arcana upgrade, they may take an Abeyant for +45 points. This model gains +1 Strength, +1 Toughness, +1 Wounds, the \"Anti-Grav\" ability, the \"Monstrous Infantry\" unit type.",
+            "header": "If this model does not have the Malagra, Ordinator, or Myrmidax Orders of High Techno-Arcana upgrade, they may take an Abeyant for +35 points.",
             "constraint": {
                 "type": "one"
             },
             "choices": [],
-            "inline_pts": 45,
+            "inline_pts": 35,
             "variant_link": null,
             "is_unique_per_army": false
         }
@@ -554,6 +554,7 @@
     "abilities": [
         "Cybertheurgist, Unyielding, Ward(5+), Battlesmith(4+)",
         "Archmagos Prime: May perform two Cybertheurgy powers each activation. The army may only contain one Archmagos Reductor, Archmagos Dominus or Archmagos Prime. An Archmagos Prime must always be the army's Warlord.",
+        "Abeyant: This model gains +1 Toughness, +2 Wounds, the \"Anti-Grav\" ability, the \"Monstrous Infantry\" unit type.",
         "Machinator Array: A model with a Machinator Array gains +1 to Battlesmith rolls.",
         "Rad Furnace: All melee attacks by this model gain the Rad special rule. This model is also immune to the effects of the \"Rad\" special rule.",
         "Orders of High Techno-Arcana",

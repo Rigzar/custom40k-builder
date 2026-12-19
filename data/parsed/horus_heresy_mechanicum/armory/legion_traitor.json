@@ -5,7 +5,7 @@
     {
       "name": "Xanathite Abeyant",
       "term_compat": false,
-      "desc": "This model gains +1 Strength, +1 Toughness, +2 Wounds. It also comes with 2 Archaeotech pistols and a Photon thruster. The model also gains Massive(3). The model gains the \"Monstrous Infantry\" unit type. Unique. May not be taken by a model with an Abeyant.",
+      "desc": "This model gains +2 Toughness, +2 Wounds. It also comes with 2 Archaeotech pistols and a Photon thruster. The model also gains Massive(3). The model gains the \"Monstrous Infantry\" unit type. Unique. May not be taken by a model with an Abeyant.",
       "p_unit": null,
       "p_char": 100
     },

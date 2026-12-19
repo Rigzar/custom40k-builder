@@ -39,7 +39,7 @@
             "s": "8",
             "ap": "-5",
             "d": "1",
-            "abilities": "AT(1), Melta"
+            "abilities": "AT(1), Blast(4), Melta"
         },
         {
             "name": "Earthshaker cannon",
@@ -123,7 +123,7 @@
             "choices": [
                 {
                     "name": "Dual melta cannon",
-                    "points": -33
+                    "points": 31
                 },
                 {
                     "name": "Medusa siege cannon with HE shells",

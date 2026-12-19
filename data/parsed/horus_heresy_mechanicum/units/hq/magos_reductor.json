@@ -454,12 +454,12 @@
             "is_unique_per_army": false
         },
         {
-            "header": "May take an Abeyant for +45 points. The model gains +1 Strength, +1 Toughness, +1 Wounds, the \"Anti-Grav\" ability, the \"Monstrous Infantry\" unit type.",
+            "header": "May take an Abeyant for +35 points.",
             "constraint": {
                 "type": "one"
             },
             "choices": [],
-            "inline_pts": 45,
+            "inline_pts": 35,
             "variant_link": null,
             "is_unique_per_army": false
         }
@@ -467,6 +467,7 @@
     "abilities": [
         "Unyielding, Ward(5+), Battlesmith(5+)(Magos Reductor only), Battlesmith(4+)(Archmagos Reductor only)",
         "Archmagos Reductor: The army may only contain one Archmagos Reductor, Archmagos Dominus or Archmagos Prime.",
+        "Abeyant: This model gains +1 Toughness, +2 Wounds, the \"Anti-Grav\" ability, the \"Monstrous Infantry\" unit type.",
         "Machinator Array: A model with a Machinator Array gains +1 to Battlesmith rolls.",
         "Rad Furnace: All melee attacks by this model gain the Rad special rule. This model is also immune to the effects of the \"Rad\" special rule.",
         "Master of Destruction: The model's ranged and melee weapons all have Sunder(1) and Tank Hunter. Instead of firing any ranged weapons, this model can confer the \"Master of Destruction\" ability to all Heavy ranged weapons of a friendly vehicle or unit within 6\" until this model's next activation.",

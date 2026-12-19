@@ -73,9 +73,9 @@
             "range": "-",
             "type": "Melee",
             "s": "x2",
-            "ap": "-3",
+            "ap": "-4",
             "d": "2",
-            "abilities": "AT(2)"
+            "abilities": "AT(2), Tank hunter, Unwieldy"
         },
         {
             "name": "Siege claw with Rad cleanser - Rad cleanser (Ranged)",

@@ -37,16 +37,31 @@
       ]
     },
     {
-      "name": "Fenrisian axe",
+      "name": "Great frost blade",
       "term_compat": true,
       "range": "-",
       "type": "Melee",
       "s": "+2",
-      "ap": "-2",
+      "ap": "-4",
       "d": "1",
-      "abilities": "-",
-      "p_unit": 6,
-      "p_char": 6,
+      "abilities": "Extra Attack(1), Unwieldy",
+      "p_unit": null,
+      "p_char": null,
+      "armour_compat": [
+        "Terminator"
+      ]
+    },
+    {
+      "name": "Fenrisian axe",
+      "term_compat": true,
+      "range": "-",
+      "type": "Melee",
+      "s": "+1",
+      "ap": "0",
+      "d": "1",
+      "abilities": "Extra Attack(1)",
+      "p_unit": 2,
+      "p_char": 2,
       "armour_compat": [
         "Terminator"
       ]
@@ -123,6 +138,53 @@
       "term_compat": true,
       "desc": "Once per game, when the model or its attached unit is charged, it may activate the bombs: until the end of the battle round all weapons of the model and its attached unit gain \"Poison(3+)\" and \"Overheating\". Only for characters and Command squads.",
       "p_unit": 15,
+      "p_char": 15,
+      "armour_compat": [
+        "Terminator"
+      ]
+    },
+    {
+      "name": "Aether-Rune Armour",
+      "term_compat": false,
+      "desc": "This model gains a +2 save, +1 Wound and Aegis(4+).",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Jarl",
+      "term_compat": true,
+      "desc": "When performing a Counter-Attack meta order, the model and its attached unit has the Furious Charge ability. Praetor only.",
+      "p_unit": null,
+      "p_char": 10,
+      "armour_compat": [
+        "Terminator"
+      ]
+    },
+    {
+      "name": "Pack Thegn",
+      "term_compat": true,
+      "desc": "When performing a Counter-Attack meta order, the model has the Furious Charge ability. Centurion without the Praetor upgrade only.",
+      "p_unit": null,
+      "p_char": 5,
+      "armour_compat": [
+        "Terminator"
+      ]
+    },
+    {
+      "name": "Speaker of the Dead",
+      "term_compat": true,
+      "desc": "This model gains Leadership 10. This model and its attached unit also gain Favoured Enemy when performing melee attacks. This model gains the Narthecium ability and a Power maul with the Master-crafted ability. Centurion without Consul upgrades only.",
+      "p_unit": null,
+      "p_char": 5,
+      "armour_compat": [
+        "Terminator"
+      ]
+    },
+    {
+      "name": "Caster of Runes",
+      "term_compat": true,
+      "desc": "This model gains Aegis(4+) and knows all powers from the Runecasting discipline. Librarians only.",
+      "p_unit": null,
       "p_char": 15,
       "armour_compat": [
         "Terminator"

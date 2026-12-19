@@ -143,7 +143,7 @@
             ]
         },
         {
-            "header": "One Legionary may be equipped with a Legion vexilla for +5 points.",
+            "header": "One model may be equipped with a Legion vexilla for +5 points.",
             "constraint": {
                 "type": "one"
             },
@@ -159,7 +159,7 @@
             "per_model": false
         },
         {
-            "header": "One Legionary may be equipped with a Nuncio-vox for +5 points.",
+            "header": "One model may be equipped with a Nuncio-vox for +5 points.",
             "constraint": {
                 "type": "one"
             },
@@ -169,7 +169,7 @@
             "is_unique_per_army": false
         },
         {
-            "header": "One Legionary may be equipped with a Augury scanner for +10 points.",
+            "header": "One model may be equipped with a Augury scanner for +10 points.",
             "constraint": {
                 "type": "one"
             },

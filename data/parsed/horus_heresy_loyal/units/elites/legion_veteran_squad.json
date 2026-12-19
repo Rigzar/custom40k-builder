@@ -319,6 +319,24 @@
             "ap": "-4",
             "d": "2",
             "abilities": "AT(2), Overheating"
+        },
+        {
+            "name": "Missile launcher - Frag missile",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Blast(4)"
+        },
+        {
+            "name": "Missile launcher - Krak missile",
+            "range": "48\"",
+            "type": "Heavy 1",
+            "s": "8",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(2), Anti-air"
         }
     ],
     "option_groups": [
@@ -415,18 +433,22 @@
             "is_unique_per_army": false
         },
         {
-            "header": "Any model may replace their Boltgun and Bolt pistol for a Pair of lightning claws for +10 points per model.",
+            "header": "Any model may swap their Boltgun and Bolt pistol for",
             "constraint": {
                 "type": "every"
             },
-            "choices": [],
-            "inline_pts": 10,
+            "choices": [
+                {
+                    "name": "Pair of lightning claws",
+                    "points": 10
+                }
+            ],
+            "inline_pts": null,
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
                 "Boltgun"
-            ],
-            "per_model": true
+            ]
         },
         {
             "header": "For every 5 models, one Veteran may swap their Boltgun",
@@ -463,6 +485,10 @@
                 {
                     "name": "Heavy bolter",
                     "points": 13
+                },
+                {
+                    "name": "Missile launcher",
+                    "points": 35
                 }
             ],
             "inline_pts": null,
@@ -471,6 +497,42 @@
             "replaces": [
                 "Boltgun"
             ]
+        },
+        {
+            "header": "One model may be equipped with a Legion vexilla for +5 points.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Legion vexilla",
+                    "points": 5
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "per_model": false
+        },
+        {
+            "header": "One model may be equipped with a Nuncio-vox for +5 points.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 5,
+            "variant_link": null,
+            "is_unique_per_army": false
+        },
+        {
+            "header": "One model may be equipped with a Augury scanner for +10 points.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": 10,
+            "variant_link": null,
+            "is_unique_per_army": false
         },
         {
             "header": "The whole squad may be equipped with Melta bombs for +5 points per model.",

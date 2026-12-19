@@ -36,7 +36,7 @@
       "range": "Cybernetica range",
       "target": "Friendly <Cybernetica> unit.",
       "cast_value": "6",
-      "effect": "The target's ranged weapons gain \"Deflagrate(5+)\".",
+      "effect": "The target's ranged weapons gain \"Deflagrate(5+)\" until the end of the battle round.",
       "duration": "Until the caster's next activation",
       "complexity": "Basic"
     },
@@ -46,7 +46,7 @@
       "range": "Cybernetica range",
       "target": "Friendly <Cybernetica> unit.",
       "cast_value": "8",
-      "effect": "The target is destroyed and explodes like a vehicle with a 6\" radius with a Strength equal to its Toughness and AP equal to 6 minus the Armour Save number (eg. 2+ being AP:-4; 3+ being AP:-3; 4+ becoming -2, etc).",
+      "effect": "The target is destroyed and explodes like a vehicle with a 6\" radius with a Strength equal to its Toughness and AP equal to 6 minus the Armour Save number (eg. 2+ being AP:-4; 3+ being AP:-3; 4+ becoming -2, etc).\n\n\nWhen performing a psychic test to manifest this power, any failure triggers Perils of the Warp.",
       "duration": "Until the caster's next activation",
       "complexity": "Basic"
     }
@@ -70,7 +70,7 @@
       "cast_value": "7",
       "effect": "The target suffers D6 automatic hits with Strength: 1 AP: -5 D: 1; Haywire",
       "duration": "Instant",
-      "complexity": "Normal"
+      "complexity": "Basic"
     }
   ],
   "Artificia Cybernetica": [
@@ -104,17 +104,17 @@
       "cast_value": "8",
       "effect": "The target immediately performs a ranged attack with one ranged weapon against an enemy unit within line of sight of both the Cybertheurgist and Cybertheurgy power target. This attack follows the normal rules for ranged combat as though the target unit was performing a \"Stand and shoot\" order. This ranged attack does not affect the performance of the target unit during its own activation though rules such as Ammo still apply.",
       "duration": "Instant",
-      "complexity": "Normal"
+      "complexity": "Complex"
     },
     {
       "name": "Ephemera Exocluo",
       "type": "Witchfire",
       "range": "24\"",
       "target": "Enemy <Cybernetica> unit, or enemy vehicle.",
-      "cast_value": "7",
-      "effect": "The target may perform melee attacks using the following profile: Strength: U AP-3 D:1 Poison(2+), Rad",
+      "cast_value": "8",
+      "effect": "The target suffers 6 automatic hits with Strength: 3 AP: -0 D: 1; Blind.\n\nA unit which suffers one or more wounds from this attack suffers a -2 penalty to Leadership until the end of the next battle round.\n\nA unit which suffers one or more wounds from this attack cannot benefit from a nuncio vox, vox, personal vox or vox disruptor array until the end of the next battle round.",
       "duration": "Instant",
-      "complexity": "Normal"
+      "complexity": "Complex"
     }
   ],
   "Ephemera Lacyraemarta": [
@@ -122,7 +122,7 @@
       "name": "Ephemera Instigare",
       "type": "Augmentation",
       "range": "Cybernetica range",
-      "target": "Friendly <Cybernetica> unit with \"Cybernetica\" or friendly Vehicle",
+      "target": "Friendly <Cybernetica> unit or friendly Vehicle",
       "cast_value": "5",
       "effect": "The target unit increases its Movement by twice its Initiative, and gains the Furious Charge ability until end of its next activation.",
       "duration": "Instant",
@@ -130,11 +130,11 @@
     },
     {
       "name": "Ephemera Excrusis",
-      "type": "Witchfire",
+      "type": "Augmentation",
       "range": "-",
       "target": "Self",
       "cast_value": "7",
-      "effect": "The target suffers 6 automatic hits with Strength: 3 AP: -0 D: 1; Blind.",
+      "effect": "Until the end of the battle round, the target may perform melee attacks using the following profile: Strength: U AP-3 D:1 Poison(2+), Rad",
       "duration": "Instant",
       "complexity": "Normal"
     }
@@ -156,7 +156,7 @@
       "range": "-",
       "target": "Self",
       "cast_value": "7",
-      "effect": "The target may perform one melee attack until end of next activation at Initiative 1 with Strength: 10 AP-5 D:2 AT(2), Tank Hunter\n\nMay only target fortifications, vehicles, or <Cybernetica> units.",
+      "effect": "Until the end of the battle round, the target may perform one melee attack instead of its usual number of attacks at Initiative 1 with the following profile: Strength: 10 AP-5 D:2 AT(2), Tank Hunter\n\nMay only target fortifications, vehicles, or <Cybernetica> units.",
       "duration": "Instant",
       "complexity": "Normal"
     }

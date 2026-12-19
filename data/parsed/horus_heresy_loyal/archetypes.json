@@ -591,7 +591,7 @@
     },
     "Imperial Fists": {
       "abbr": "IF",
-      "note": "Mark of Imperial Fists (IF): The unit gains the \"Deflagrate(5+)\" ability with Bolt weapons. Legion Tactical Squads gain \"Deflagrate(4+)\" with Bolt weapons. The unit gains +1 Leadership and can re-roll Leadership tests caused by suppression while it is in cover. Costs +20 points per unit, +0 per character model, +10 per Monstrous Creature or vehicle.",
+      "note": "Mark of Imperial Fists (IF): The unit gains +1 to their To-Hit rolls with Bolt Weapons. The unit gains +1 Leadership and can re-roll Leadership tests caused by suppression while it is in cover. Costs +20 points per unit, +0 per character model, +10 per Monstrous Creature or vehicle.",
       "cost": {
         "unit": 20,
         "char": 0,

@@ -273,7 +273,7 @@
     {
       "name": "Utan Jump Booster",
       "term_compat": false,
-      "desc": "The model's movement is 12\". It gains Anti-grav.",
+      "desc": "The model's movement is 12\". It gains Anti-grav and Unyielding.",
       "p_unit": 12,
       "p_char": 19
     },

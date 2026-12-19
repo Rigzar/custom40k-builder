@@ -126,26 +126,34 @@
     ],
     "option_groups": [
         {
-            "header": "Any model may take Rad grenades for +2 points each.",
+            "header": "Any model may take",
             "constraint": {
-                "type": "one"
+                "type": "every"
             },
-            "choices": [],
-            "inline_pts": 2,
+            "choices": [
+                {
+                    "name": "Rad grenades",
+                    "points": 2
+                }
+            ],
+            "inline_pts": null,
             "variant_link": null,
-            "is_unique_per_army": false,
-            "per_model": true
+            "is_unique_per_army": false
         },
         {
-            "header": "Any model may take Haywire grenades for +2 points each.",
+            "header": "Any model may take",
             "constraint": {
-                "type": "one"
+                "type": "every"
             },
-            "choices": [],
-            "inline_pts": 2,
+            "choices": [
+                {
+                    "name": "Haywire grenades",
+                    "points": 2
+                }
+            ],
+            "inline_pts": null,
             "variant_link": null,
-            "is_unique_per_army": false,
-            "per_model": true
+            "is_unique_per_army": false
         },
         {
             "header": "The Ordinator-Pilgrym may swap their Voltlock arquebus with a Power sword and Voltlock handgun for +10 points.",

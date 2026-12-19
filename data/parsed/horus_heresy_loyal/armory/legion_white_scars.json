@@ -147,9 +147,9 @@
     {
       "name": "Shamshir Jetbike (Scatterbolt launcher)",
       "term_compat": false,
-      "desc": "The model gains +6\" movement, +1 Toughness, +1 Wound, a 2+ Armor save, a Scatterbolt launcher and the \"Jet Bike\" type. Only for infantry.",
+      "desc": "The model gains +6\" movement, +1 Toughness, +1 Wound, a 2+ Armor save, a Scatterbolt launcher and the \"Jet Bike\" type. A model with a Shamshir Jetbike gains Warded when moving from an Advance order until end of the battle-round. Only for infantry.",
       "p_unit": null,
-      "p_char": 65
+      "p_char": 70
     },
     {
       "name": "Stormwrath Bolts",
@@ -160,6 +160,13 @@
       "armour_compat": [
         "Terminator"
       ]
+    },
+    {
+      "name": "Stormseer",
+      "term_compat": false,
+      "desc": "This model gains Aegis(4+) and knows all powers from the Stormcalling discipline. Librarians only.",
+      "p_unit": null,
+      "p_char": 15
     },
     {
       "name": "Enhanced engines",

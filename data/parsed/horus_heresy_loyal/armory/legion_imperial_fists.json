@@ -82,9 +82,9 @@
     {
       "name": "Castellan",
       "term_compat": false,
-      "desc": "Armistos only. When this model makes an attack with a Heavy weapon, increase the number of shots by 1. An Armistos with this upgrade may only be equipped with a Master-crafted heavy bolter, a Iliastus assault cannon, or a Master-crafted autocannon.",
+      "desc": "Armistos only. When this model makes an attack with a Heavy weapon, increase the number of shots by 1. An Armistos with this upgrade may only be equipped with a Master-crafted heavy bolter, a Iliastus assault cannon, or a Master-crafted autocannon. Centurion with Armistos upgrade only.",
       "p_unit": null,
-      "p_char": null
+      "p_char": 5
     }
   ],
   "daemon_weapons": []

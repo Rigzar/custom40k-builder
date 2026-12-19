@@ -174,41 +174,6 @@
       ]
     },
     {
-      "name": "Combi-grav",
-      "term_compat": true,
-      "range": "",
-      "type": "",
-      "s": "",
-      "ap": "",
-      "d": "",
-      "abilities": "",
-      "p_unit": 20,
-      "p_char": 24,
-      "profiles": [
-        {
-          "name": "Bolter",
-          "range": "24\"",
-          "type": "Rapid Fire 2",
-          "s": "4",
-          "ap": "-1",
-          "d": "1",
-          "abilities": "Combi"
-        },
-        {
-          "name": "Grav gun",
-          "range": "24\"",
-          "type": "Rapid Fire 1",
-          "s": "5",
-          "ap": "-3",
-          "d": "1",
-          "abilities": "Grav, Combi"
-        }
-      ],
-      "armour_compat": [
-        "Terminator"
-      ]
-    },
-    {
       "name": "Combi-melta",
       "term_compat": true,
       "range": "",

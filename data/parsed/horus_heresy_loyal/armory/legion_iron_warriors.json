@@ -133,7 +133,7 @@
       "term_compat": true,
       "desc": "At the end of its move, the model may attempt to repair a vehicle within 6\". On a 3+, one \"Weapon destroyed\" or \"Engine damage\" result is removed from the vehicle, or 1 hull point is restored. This model gains a Cortex Controller and a Servo arm. This model may join <Cybernetica> infantry and monstrous infantry units. Legion Praetor only.",
       "p_unit": null,
-      "p_char": null,
+      "p_char": 20,
       "armour_compat": [
         "Terminator"
       ]
