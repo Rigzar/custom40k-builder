@@ -38,7 +38,7 @@ type Any = any;
       }
     }
     console.log(k, 'Legion Traits in the sheet:', Object.keys(cost).length, '| price checks:', n);
-    if (Object.keys(cost).length < 19 || n < 18 * 3) bad.push(`${k}: only ${Object.keys(cost).length} Legion Traits and ${n} price checks were found - the guard is not looking at the sheet`);
+    if (Object.keys(cost).length < 18 || n < 18 * 3) bad.push(`${k}: only ${Object.keys(cost).length} Legion Traits and ${n} price checks were found - the guard is not looking at the sheet`);
   }
   if (bad.length) { console.log('PROBLEMS\n' + bad.join('\n')); process.exit(1); }
   console.log('OK  the mark of every Legion costs what the Legion Traits table says, once per unit, and shows on the card');

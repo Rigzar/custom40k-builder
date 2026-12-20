@@ -1264,7 +1264,15 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     const lc = itemName.toLowerCase();
     const asWeapon = (data.armory_general.weapons as import('../types/data').ArmoryItem[])
       .find(w => w.name.toLowerCase() === lc);
-    if (asWeapon) { pushGrantedWeapon(asWeapon); continue; }
+    if (asWeapon) {
+      // An Armory entry's "Only for Bikes" in its abilities column is the purchase restriction
+      // (already enforced by `requires_keywords` when BOUGHT). A Trait that hands the item over
+      // bypasses that gate, so the note would just be wrong on the unit (GH#343: IG Heavy
+      // Infantry's Krak grenades read "Only for Bikes").
+      const ab = (asWeapon.abilities ?? '').trim();
+      pushGrantedWeapon(/^only for\b/i.test(ab) ? { ...asWeapon, abilities: '-' } : asWeapon);
+      continue;
+    }
     const asEquip = (data.armory_general.equipment as import('../types/data').ArmoryItem[])
       .find(e => e.name.toLowerCase() === lc);
     if (asEquip) traitGrantedEquip.push({ name: asEquip.name, desc: asEquip.desc ?? '', armourKeyword: asEquip.armourKeyword });
