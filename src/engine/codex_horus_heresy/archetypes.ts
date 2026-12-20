@@ -105,6 +105,9 @@ export function registerHhMarks(faction: string, legacies: Array<{ name: string;
   REGISTRY.set(faction, { legionOfLegacy, marks });
 }
 
+/** Where the Legion an army picks WITHOUT a Legacy is kept: a sub-choice of the army, so it travels with every save, export and cloud save. */
+export const HH_LEGION_CHOICE_KEY = '__hh_legion__';
+
 /** The name a Legion keyword and a Legacy's Legion share: lower case, no apostrophe, no trailing "Legion" ("<Night Lords Legion>" and "Night Lords", "Alpha Legion" and "Alpha"). */
 export function hhLegionKey(name: string): string {
   return name.toLowerCase().replace(/[\u2019']/g, '').replace(/\s+legion$/, '').trim();

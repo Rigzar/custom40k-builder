@@ -767,6 +767,7 @@ export function cleanArchetypeName(name: string): string {
   // The Space Marines and Chaos Space Marines sheets both call their Horus Heresy archetype "Legiones Astartes"; the app keeps
   // two internal names (the rule table is keyed by name) and shows the sheet's.
   if (name === 'Legion SM' || name === 'Legion CSM') return 'Legiones Astartes';
+  if (name === 'Legion SM draft' || name === 'Legion CSM draft') return 'Legiones Astartes (HH codex, draft)';
   return name.replace(/ \(HH\)$/, '').replace(/[ˢᴷᵀᴺ]+$/, '');
 }
 

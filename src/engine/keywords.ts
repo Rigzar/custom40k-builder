@@ -219,7 +219,7 @@ function _getArchetypeKeywords(
  * rule above: the supplement's units get the Traits there once a Mark gives them the Chaos Space Marine keyword.
  */
 export function isSmLegionSupplementEntry(armyFaction: string | undefined, entry: { factionSource?: string | null }): boolean {
-  return armyFaction === 'Space Marines' && entry.factionSource === 'horus_heresy';
+  return armyFaction === 'Space Marines' && (entry.factionSource === 'horus_heresy' || entry.factionSource === 'horus_heresy_loyal');
 }
 
 export function entryHasKeyword(unit: Unit, entry: ShortRosterEntry, keyword: string, rule: ArchetypeRule | null): boolean {

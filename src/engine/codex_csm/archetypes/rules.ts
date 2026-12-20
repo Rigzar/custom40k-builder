@@ -80,6 +80,11 @@ export const CSM_STRUCTURED_NOTES: Record<string, StructuredNote[]> = {
     { category: 'restriction', text: 'Only HH Troops (Breacher, Tactical, Tactical Support Squads) count towards the 25% Troops requirement.' },
   ],
 
+  'Legion CSM draft': [
+    { category: 'mechanic',    text: 'DRAFT for testing: access to all units of the new Horus Heresy Legiones Astartes codex.' },
+    { category: 'restriction', text: 'Marks of Chaos follow the Legion of the army; units with <Loyalist> may not be taken.' },
+  ],
+
   'Legionnaire Warband': [
     { category: 'troops',      text: 'Legionnaires count as Troops.' },
     { category: 'requirement', text: 'All units must be given at least 1 Veteran ability.' },

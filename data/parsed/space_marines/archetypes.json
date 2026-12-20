@@ -32,6 +32,12 @@
       "skirmish": true
     },
     {
+      "name": "Legion SM draft",
+      "desc": "- DRAFT, for testing: the army has access to everything from the new Horus Heresy Legiones Astartes codex.\n- When taken as a supplement to Space Marines, all Infantry squads of the codex gain the \"They Shall Know No Fear\" ability.\n- Only units without <Traitor> may be taken.\n- Choose the Legion of the army below.",
+      "skirmish": false,
+      "alpha": true
+    },
+    {
       "name": "Librarian Conclave",
       "desc": "- The army gets 4 HQ slots in total and has only access to Librarians, Chief Librarians and Librarian Dreadnoughts as HQ models. Librarians gain the \"Command Squad\" ability.\n- All of these models must be set up within 12\" of each other.\n- While a Chief Librarian is within 12\" of a Librarian, they may manifest all powers known to the Librarian and receive a +1 bonus to manifesting and dispelling psychic powers."
     },

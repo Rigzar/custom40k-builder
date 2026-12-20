@@ -1,0 +1,176 @@
+{
+  "name": "Blackshield Armory",
+  "weapons": [
+    {
+      "name": "Xenos deathlock",
+      "term_compat": false,
+      "range": "18\"",
+      "type": "Assault 2",
+      "s": "6",
+      "ap": "-2",
+      "d": "1",
+      "abilities": "Deflagrate(5+); Overheating",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Xenos doomlock",
+      "term_compat": false,
+      "range": "9\"",
+      "type": "Pisstol 2",
+      "s": "6",
+      "ap": "-2",
+      "d": "1",
+      "abilities": "Deflagrate(5+); Overheating",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Xenos Halo blade",
+      "term_compat": false,
+      "range": "-",
+      "type": "Melee",
+      "s": "+3",
+      "ap": "-3",
+      "d": "1",
+      "abilities": "Unwieldy",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Scavenged Autopistol",
+      "term_compat": false,
+      "range": "12\"",
+      "type": "Pistol 2",
+      "s": "3",
+      "ap": "0",
+      "d": "1",
+      "abilities": "-",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Scavenged Shotgun",
+      "term_compat": false,
+      "range": "12\"",
+      "type": "Pistol 2",
+      "s": "3",
+      "ap": "0",
+      "d": "1",
+      "abilities": "-",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Scavenged Autorifle",
+      "term_compat": false,
+      "range": "24\"",
+      "type": "Pistol 2",
+      "s": "3",
+      "ap": "0",
+      "d": "1",
+      "abilities": "-",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Scavenged Stubcarbine",
+      "term_compat": false,
+      "range": "12\"",
+      "type": "Pistol 3",
+      "s": "3",
+      "ap": "0",
+      "d": "1",
+      "abilities": "-",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Scavenged Heavy Stubber",
+      "term_compat": false,
+      "range": "36\"",
+      "type": "Assault 3",
+      "s": "4",
+      "ap": "0",
+      "d": "1",
+      "abilities": "-",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Scavenged Laspistol",
+      "term_compat": false,
+      "range": "12\"",
+      "type": "Pistol 1",
+      "s": "3",
+      "ap": "0",
+      "d": "1",
+      "abilities": "-",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Scavenged Lasgun",
+      "term_compat": false,
+      "range": "24\"",
+      "type": "Pistol 2",
+      "s": "3",
+      "ap": "0",
+      "d": "1",
+      "abilities": "-",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Scavenged Lascarbine",
+      "term_compat": false,
+      "range": "18\"",
+      "type": "Pistol 2",
+      "s": "3",
+      "ap": "0",
+      "d": "1",
+      "abilities": "-",
+      "p_unit": null,
+      "p_char": null
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Aberrant",
+      "term_compat": false,
+      "desc": "This unit must reduce its Leadership by -1 and Ballistic Skill becomes 4+ (unless it would already be worse). This unit gains +1 Strength. Additionally, this unit gains a cumulative +1 Strength when it successfully performs a Charge Order until end of the battle round. The unit loses \"Heart of the Legion\", \"Wrath of the Legion\" and \"Fury of the Legion\" if it had either ability. May not be taken with Clone.",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Clone",
+      "term_compat": false,
+      "desc": "This unit gains Ward(5+). If this unit is not a Character, it reduces its Leadership and Initiative by -1. The unit loses \"Heart of the Legion\", \"Wrath of the Legion\" and \"Fury of the Legion\" if it had either ability. May not be taken with Aberrant.",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Legacy of Nikea",
+      "term_compat": false,
+      "desc": "May gain the Psyker ability and know all powers from the Malignant psychic discipline.",
+      "p_unit": 10,
+      "p_char": 10
+    },
+    {
+      "name": "The point costs for traits have to be paid per unit. If point costs are marked with *, then they must be paid for every Wound or Hull point in the unit.",
+      "term_compat": false,
+      "desc": "",
+      "p_unit": null,
+      "p_char": null
+    },
+    {
+      "name": "Augmetic Transport Bay",
+      "term_compat": false,
+      "desc": "This model may transport non-vehicle <Cybernetica> units regardless of their unit type and counts its transport capacity as +3 when transporting these units. Transports only.",
+      "p_unit": 5,
+      "p_char": null,
+      "category": "vehicle"
+    }
+  ],
+  "daemon_weapons": []
+}

@@ -46,43 +46,43 @@
     },
     {
       "name": "Dark Angels",
-      "desc": "- Must select \"Legacy of the Lion\".\n- The army gets access to all units from this book that can take the Dark Angels Legion and all units must take it.\n- Dreadwing Interemptor Squad units can be taken as Troops.\n- Only Dreadwing Interemptor Squad units count towards the 25% Troops limitation.."
+      "desc": "- Must select \"Legacy of the Lion\".\n- Dreadwing Interemptor Squad units can be taken as Troops.\n- Only Dreadwing Interemptor Squad units count towards the 25% Troops limitation.."
     },
     {
       "name": "White Scars",
-      "desc": "- Must select \"Legacy of the Great Khan\".\n- The army gets access to all units from this book that can take the White Scars Legion and all units must take it.\n- Falcon's Claws Squad units can be taken as Troops.\n- Only Falcon's Claws Squad units count towards the 25% Troops limitation."
+      "desc": "- Must select \"Legacy of the Great Khan\".\n- Falcon's Claws Squad units can be taken as Troops.\n- Only Falcon's Claws Squad units count towards the 25% Troops limitation."
     },
     {
       "name": "Space Wolves",
-      "desc": "- Must select \"Legacy of the Wolf King\".\n- The army gets access to all units from this book that can take the Space Wolves Legion and all units must take it.\n- Any model may exchange their Astartes chainswords for Fenrisian axes for +2 points each."
+      "desc": "- Must select \"Legacy of the Wolf King\".\n- Any model may exchange their Astartes chainswords for Fenrisian axes for +2 points each."
     },
     {
       "name": "Imperial Fists",
-      "desc": "- Must select \"Legacy of the Praetorian of Terra\".\n- The army gets access to all units from this book that can take the Imperial Fists Legion and all units must take it.\n- Phalanx Warder Squad units can be taken as Troops.\n- Only Phalanx Warder Squad units count towards the 25% Troops limitation."
+      "desc": "- Must select \"Legacy of the Praetorian of Terra\".\n- Phalanx Warder Squad units can be taken as Troops.\n- Only Phalanx Warder Squad units count towards the 25% Troops limitation."
     },
     {
       "name": "Blood Angels",
-      "desc": "- Must select \"Legacy of the Angel\".\n- The army gets access to all units from this book that can take the Blood Angels Legion and all units must take it.\n- Crimson Paladins Squad units can be taken as Troops.\n- Only Crimson Paladins Squad units count towards the 25% Troops limitation.\n- Any model may exchange their Plasma pistols for Inferno pistols for free."
+      "desc": "- Must select \"Legacy of the Angel\".\n- Crimson Paladins Squad units can be taken as Troops.\n- Only Crimson Paladins Squad units count towards the 25% Troops limitation.\n- Any model may exchange their Plasma pistols for Inferno pistols for free."
     },
     {
       "name": "Iron Hands",
-      "desc": "- Must select \"Legacy of the Gorgon\".\n- The army gets access to all units from this book that can take the Iron Hands Legion and all units must take it.\n- Medusan Immortal Squad units can be taken as Troops.\n- Only Medusan Immortal Squad units count towards the 25% Troops limitation."
+      "desc": "- Must select \"Legacy of the Gorgon\".\n- Medusan Immortal Squad units can be taken as Troops.\n- Only Medusan Immortal Squad units count towards the 25% Troops limitation."
     },
     {
       "name": "Ultramarines",
-      "desc": "- Must select \"Legacy of the Avenging Son\".\n- The army gets access to all units from this book that can take the Ultramarines Legion and all units must take it."
+      "desc": "- Must select \"Legacy of the Avenging Son\"."
     },
     {
       "name": "Salamanders",
-      "desc": "- Must select \"Legacy of the Lord of Drakes\".\n- The army gets access to all units from this book that can take the Salamanders Legion and all units must take it.\n- Pyroclast Squad units can be taken as Troops.\n- Only Pyroclast Squad units count towards the 25% Troops limitation."
+      "desc": "- Must select \"Legacy of the Lord of Drakes\".\n- Pyroclast Squad units can be taken as Troops.\n- Only Pyroclast Squad units count towards the 25% Troops limitation."
     },
     {
       "name": "Raven Guard",
-      "desc": "- Must select \"Legacy of the Liberator\".\n- The army gets access to all units from this book that can take the Raven Guard Legion and all units must take it.\n- Dark Fury Squad units can be taken as Troops.\n- Only Dark Fury Squad units count towards the 25% Troops limitation."
+      "desc": "- Must select \"Legacy of the Liberator\".\n- Dark Fury Squad units can be taken as Troops.\n- Only Dark Fury Squad units count towards the 25% Troops limitation."
     },
     {
       "name": "Blackshields",
-      "desc": "- Must select \"Legacy of the Sundered\".\n- Units and characters belong to no Legion of this book: the army has no access to the special units of any Legion.\n- Legion Veteran Squads can be taken as Troops and count towards the 25% Troops limitation.\n- Any model may swap its Plasma gun or Nemesis-Bolter for a Gauss blaster, its Plasma pistol for a Tesla carbine and its Power sword for a Hyperphase sword. Profiles and prices: see the Necrons codex and its Armory.\n- The side of the army (Loyalist or Traitor) is the one of this book.\n\n\n- Must select \"Legacy of the Sundered\".\n- Rules which target or can only affect <Traitor> or <Loyalist> models may affect all models in this army.\n- When taken as an allied detachment, this army is always treated as Allies of Convenience."
+      "desc": "- Must select \"Legacy of the Sundered\".\n- This army has no access to the special units of any Legion.\n- This army has no HQ slots but gains +2 Elite slots.\n- All Character and Champion models (ex. Sergeants) gain +1 Wound, +1 Leadership and one of the following: +1 Initiative, +1 Strength, improve their BS by 1, or improve their WS by 1.\n- Non-character non-champion creature models in this army have -1 Leadership.\n- Legion Veteran Squads can be taken as Troops and count towards the 25% Troops limitation.\n- Rules which target or can only affect <Traitor> or <Loyalist> models may affect all models in this army.\n- When taken as an allied detachment, this army is always treated as Allies of Convenience."
     },
     {
       "name": "Shattered Legions",
@@ -182,8 +182,8 @@
     },
     {
       "name": "Legacy of the Sundered",
-      "desc": "- The army has access to the Armory of one Legion of this book, chosen when the army is built (not its Legion Archetypes), and the Malignant psychic discipline.\n- The army may choose an Allegiance (see Index).\n- The army has the Blackshields Legion Army Trait, and may select one other Army Trait.",
-      "armory_key": null,
+      "desc": "- The army has access to the Blackshield Armory.\n- Units with the Psyker ability have access to the Malignant psychic discipline.\n- The army may choose an Allegiance (see Index).",
+      "armory_key": "Blackshields",
       "legion": "Blackshields",
       "requires_archetype": "Blackshields"
     }
@@ -521,6 +521,56 @@
       "pts_monster": "5",
       "pts_veh": null,
       "enables_second_legacy": false,
+      "requires_archetype": "Blackshields"
+    },
+    {
+      "name": "The Eternal Vendetta",
+      "enables_second_legacy": false,
+      "desc": "Blackshields only. Select one Legion keyword (See index). This army has Favoured Enemy against units with that Legion keyword.",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
+      "requires_archetype": "Blackshields"
+    },
+    {
+      "name": "Panoply of Old",
+      "enables_second_legacy": false,
+      "desc": "Blackshields only. Select one Legion keyword (See index). This army has access to wargear and weapons from this Legion's armory.",
+      "pts_unit": "0",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
+      "requires_archetype": "Blackshields"
+    },
+    {
+      "name": "Only in Death does Duty End",
+      "enables_second_legacy": false,
+      "desc": "Blackshields only. Units in this army have the \"They Shall Know No Fear\" rule.",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
+      "requires_archetype": "Blackshields"
+    },
+    {
+      "name": "The Spoils of Victory",
+      "enables_second_legacy": false,
+      "desc": "Blackshields only. Units in this army may not Pursue following Combat Resolution. When a unit in this army otherwise wins Combat resolution it may remove a Battleshock token.",
+      "pts_unit": "5",
+      "pts_char": "0",
+      "pts_monster": "3",
+      "pts_veh": null,
+      "requires_archetype": "Blackshields"
+    },
+    {
+      "name": "Pride is our Armour",
+      "enables_second_legacy": false,
+      "desc": "Blackshields only. Legion Veteran Squads gain Heart of the Legion and Fury of the Legion abilities (See Legion Tactical Squad).",
+      "pts_unit": "0",
+      "pts_char": "0",
+      "pts_monster": "0",
+      "pts_veh": null,
       "requires_archetype": "Blackshields"
     },
     {

@@ -34,6 +34,12 @@
       "skirmish": true
     },
     {
+      "name": "Legion CSM draft",
+      "desc": "- DRAFT, for testing: the army has access to everything from the new Horus Heresy Legiones Astartes codex.\n- When taken as a supplement to Chaos Space Marines, all units of the codex gain access to Marks of Chaos. World Eaters must have the Mark of Khorne, Emperor's Children Slaanesh, Thousand Sons Tzeentch, Death Guard Nurgle; Night Lords, Word Bearers, Iron Warriors and Alpha Legion the Mark of Chaos Undivided or no mark.\n- Only units without <Loyalist> may be taken.\n- Choose the Legion of the army below.",
+      "skirmish": false,
+      "alpha": true
+    },
+    {
       "name": "Legionnaire Warband",
       "desc": "- Legionnaires can be taken as Troops.\n- All units in the army must be given at least one Veteran ability.\n- Units who can't take a Veteran ability may not be selected.\n- Marks of Chaos do not count as Veteran abilities in relation to fulfilling this requirement."
     },

@@ -24,6 +24,7 @@ const FACTION_TO_CODE: Record<string, string> = {
   space_marines:       'SM',
   grey_knights:        'GK',
   horus_heresy:        'SM',
+  horus_heresy_loyal:  'SM',
   adeptus_custodes:    'AdC',
   adeptus_mechanicus:  'AdM',
   chaos_daemons:       'CD',

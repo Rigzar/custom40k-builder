@@ -299,6 +299,8 @@ export interface ArchetypeRule {
    * dataHealth, like every other list in this file.
    */
   grantsAbility?: { ability: string; units: string[] } | null;
+  /** An ability the MAIN army's archetype puts on every unit of its integrated supplement that has this unit type (Space Marines, draft Legiones Astartes: "all Infantry squads gain They Shall Know No Fear"). */
+  grantsAbilityToSupplement?: { ability: string; unitType: string };
   /** Removes models and abilities from named units while the archetype is active (see dataPatch.ts). Gretchin Revolutionary Committee: no Runtherds, no Cowardly. */
   unitPatch?: { units: string[]; dropModels?: string[]; dropAbilityPrefixes?: string[]; dropAbilityNames?: string[]; /** The squad maximum of the named units while the archetype is active (Fury of the Ancients: Contemptor and Castra-ferrum Dreadnoughts become 1-3). Raises the first fielded model's max. */ maxModels?: number } | null;
   /**

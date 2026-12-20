@@ -21,7 +21,7 @@ import { applyVariantSlotOverride, hasSlotOptIn, variantIsHq, hasAllMarksVariant
 import { removedUnitNote } from './unitRenames';
 import { markArmoryLost } from '../utils/armoryGuard';
 import { validateSpaceMarines } from './codex_space_marines/validator';
-import { hhLegionKey, hhLegionKeys, hhLegionKeyOfLegacy } from './codex_horus_heresy/archetypes';
+import { hhLegionKey, hhLegionKeys, hhLegionKeyOfLegacy, HH_LEGION_CHOICE_KEY } from './codex_horus_heresy/archetypes';
 import { validateDarkEldar } from './codex_dark_eldar/validator';
 import { findArmoryItem, isOptionAvailable, resolveUnitProfile } from './resolver';
 import { enforcerWeaponBonus, enforcerCount, supportSystemCap, supportSystemsOwned } from '../lib/supportSystems';
@@ -1841,6 +1841,37 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
         for (const e of withLegion) { const ks = unitLegions(e); common = common ? new Set(ks.filter(k => common!.has(k))) : new Set(ks); }
         if (common && common.size === 0) items.push({ type: 'error', text: `Units of different Legions in one army: ${withLegion.map(e => `${e.unitName} (${unitLegions(e).map(legionName).join(' / ')})`).join(', ')}. A unit may not be chosen whose Legion keyword does not match the rest of the army.` });
       }
+    }
+  }
+
+  // Draft "Legiones Astartes" supplement (admins and Servitors only): the new single Horus Heresy codex inside Space Marines or Chaos Space Marines.
+  //   Allegiance: "If taken as an Allied Detachment to the Chaos Space Marines codex, only units without <Loyalist> may be taken. ... to the
+  //   Space Marines codex, only units without <Traitor>." Legion: a unit may not carry a Legion keyword other than the army's; the army's Legion is
+  //   the one chosen in the army configuration (this supplement has no Legacy of its own to give one).
+  if (rule?.alliedFaction === 'horus_heresy_loyal') {
+    // The archetype injects the codex's units into the catalogue (factionSource), whatever the allied detachment panel says.
+    const supl = state.army.filter(e => e.factionSource === 'horus_heresy_loyal' && !e.ownArmy);
+    const kwOfS = (e: RosterEntry) => resolveUnit(e, data)?.keywords ?? [];
+    const banned = data.faction === 'Chaos Space Marines' ? 'Loyalist' : data.faction === 'Space Marines' ? 'Traitor' : '';
+    if (banned) for (const e of supl) if (kwOfS(e).includes(banned)) items.push({ type: 'error', text: `${e.unitName} has the <${banned}> keyword, which a Horus Heresy supplement to the ${data.faction} codex may not take.` });
+    const chosen = (state.traitSubChoices ?? {})[HH_LEGION_CHOICE_KEY] ?? '';
+    const legionName = (k: string) => k.replace(/\b\w/g, c => c.toUpperCase());
+    const unitLegions = (e: RosterEntry) => kwOfS(e).filter(k => /\bLegion$/i.test(k) || k === 'Alpha Legion').map(hhLegionKey);
+    const withLegion = supl.filter(e => unitLegions(e).length > 0);
+    // Marks of Chaos (Chaos Space Marines only): "World Eaters must have the Mark of Khorne, Emperor's Children Slaanesh, Thousand Sons Tzeentch, Death Guard Nurgle".
+    if (data.faction === 'Chaos Space Marines') {
+      const need: Record<string, string> = { 'world eaters': 'Khorne', 'emperors children': 'Slaanesh', 'thousand sons': 'Tzeentch', 'death guard': 'Nurgle' };
+      for (const e of supl) {
+        const lg = unitLegions(e).find(k => need[k]) ?? (chosen && need[hhLegionKey(chosen)] ? hhLegionKey(chosen) : '');
+        if (lg && e.mark !== need[lg]) items.push({ type: 'error', text: `${e.unitName} (${legionName(lg)}) must have the Mark of ${need[lg]}.` });
+      }
+    }
+    if (chosen) {
+      for (const e of withLegion) if (!unitLegions(e).includes(hhLegionKey(chosen))) items.push({ type: 'error', text: `${e.unitName} has the <${unitLegions(e).map(legionName).join('> and <')} Legion> keyword, which does not match the Legion of the army (${legionName(hhLegionKey(chosen))}).` });
+    } else if (withLegion.length > 1) {
+      let common: Set<string> | null = null;
+      for (const e of withLegion) { const ks = unitLegions(e); common = common ? new Set(ks.filter(k => common!.has(k))) : new Set(ks); }
+      if (common && common.size === 0) items.push({ type: 'error', text: `Units of different Legions in one army: ${withLegion.map(e => e.unitName).join(', ')}. Choose the Legion of the army.` });
     }
   }
 

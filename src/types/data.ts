@@ -642,6 +642,8 @@ export interface Archetype {
   name: string; desc: string;
   /** The codex's "AVAILABLE IN SKIRMISH?" column says YES. Missing means not available (see engine/skirmishRules.ts). */
   skirmish?: boolean;
+  /** Draft archetype: only admins and Servitors (alpha testers) see it in the list, and it is drawn in another colour. */
+  alpha?: boolean;
 }
 export interface Legacy {
   name: string;

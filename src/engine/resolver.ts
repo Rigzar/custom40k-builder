@@ -1944,6 +1944,11 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   if (rule?.grantsCommandSquad?.includes(item.unitName)) {
     ruleNotes.push('Command squad');
   }
+  // An integrated supplement unit of the right type takes the ability the MAIN army's archetype grants it (draft Legiones Astartes in Space Marines).
+  if (item.factionSource && !item.ownArmy) {
+    const g = getArchetypeRule(state.archetype ?? '')?.grantsAbilityToSupplement;
+    if (g && getArchetypeRule(state.archetype ?? '')?.alliedFaction === item.factionSource && new RegExp('\\b' + g.unitType + '\\b', 'i').test(unit.unit_type ?? '') && !ruleNotes.includes(g.ability)) ruleNotes.push(g.ability);
+  }
   // Archetype-granted ability on named units (Swarming Masses -> Combat squads).
   if (rule?.grantsAbility?.units.includes(item.unitName)) {
     ruleNotes.push(rule.grantsAbility.ability);

@@ -116,6 +116,22 @@ export const SM_ARCHETYPES: Record<string, ArchetypeRule> = {
     ],
   },
 
+  // DRAFT (admins and Servitors only): the same supplement, but the new single Horus Heresy Legiones Astartes codex. Index, "Allied Supplements":
+  // "When taken as a supplement to Space Marines, all Infantry squads gain the 'They Shall Know No Fear' ability" (resolver) and
+  // "only units without <Traitor> may be taken" (validator).
+  'Legion SM draft': { ...BASE,
+    troopsRemap: ['Legion Breacher Squad', 'Legion Tactical Squad', 'Legion Tactical Support Squad'],
+    troopsCount: 'remap',
+    alliedFaction: 'horus_heresy_loyal', alliedMarkFilter: 'all',
+    grantsAbilityToSupplement: { ability: 'They Shall Know No Fear', unitType: 'Infantry' },
+    armoryOnlyFaction: 'horus_heresy_loyal',
+    notes: [
+      'DRAFT for testing: access to all units of the new Horus Heresy Legiones Astartes codex.',
+      'All Infantry squads of the codex gain They Shall Know No Fear; units with <Traitor> may not be taken.',
+      'Choose the Legion of the army.',
+    ],
+  },
+
   // SOURCE — Librarian Conclave:
   // "- The army gets 4 HQ slots in total and has only access to Librarians, Chief Librarians
   //    and Librarian Dreadnoughts as HQ models. Librarians gain the 'Command Squad' ability.

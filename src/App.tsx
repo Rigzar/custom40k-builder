@@ -1134,7 +1134,7 @@ export default function App() {
                 </button>
               </div>
 
-              <ArmyConfig showBattleSetup={false} />
+              <ArmyConfig showBattleSetup={false} canSeeAlpha={canSeeAlpha} />
 
               {/* The allied detachment is part of configuring the army, not of picking units — it
                   used to live in the builder's left sidebar, four collapsibles down. */}

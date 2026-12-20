@@ -238,6 +238,21 @@ function _buildCSMArchetypes(): Record<string, ArchetypeRule> {
   // SOURCE — Legion:
   // - The army has access to everything from the Horus Heresy Legiones Astartes supplement.
   // - Only Troops from the Horus Heresy Space Marine Supplement count towards the 25% Troops.
+  // DRAFT (admins and Servitors only): the same supplement, but the new single Horus Heresy Legiones Astartes codex (Index, "Allied Supplements"):
+  // all its units may take Marks of Chaos, the Legions of Khorne, Slaanesh, Tzeentch and Nurgle must have theirs, units with <Loyalist> may not be taken.
+  'Legion CSM draft': { ...BASE,
+    troopsRemap: ['Legion Breacher Squad', 'Legion Tactical Squad', 'Legion Tactical Support Squad'],
+    troopsCount: 'remap',
+    alliedFaction: 'horus_heresy_loyal', alliedMarkFilter: 'all',
+    grantsKeywords: [{keyword: 'Chaos Space Marine', factions: ['horus_heresy_loyal'], ifKeywords: CHAOS_MARKS}],
+    armoryOnlyFaction: 'horus_heresy_loyal',
+    notes: [
+      'DRAFT for testing: access to all units of the new Horus Heresy Legiones Astartes codex.',
+      'All units may take Marks of Chaos; the Legion of the army fixes the Mark (World Eaters Khorne, Emperor\'s Children Slaanesh, Thousand Sons Tzeentch, Death Guard Nurgle; the others Undivided or none).',
+      'Units with <Loyalist> may not be taken. Choose the Legion of the army.',
+    ],
+  },
+
   'Legion CSM': { ...BASE,
     troopsRemap: ['Legion Breacher Squad', 'Legion Tactical Squad', 'Legion Tactical Support Squad'],
     troopsCount: 'remap',

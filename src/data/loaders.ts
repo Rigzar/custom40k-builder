@@ -388,7 +388,7 @@ async function loadFaction(key: string): Promise<FactionData> {
     // Alpha faction (admins and Servitors only, see factionCatalog.alpha): the loyal book of the Horus Heresy project, built from the Google book
     // by scratch_cx/hh_codex/build_*.cjs. Self-contained: its own units, general Armory, one Armory per Legion (opened by the Legacy) and its Archetypes / Legacies / Legion traits.
     case 'horus_heresy_loyal': {
-      const [u, g, arch, discs, prayers, l0, l1, l2, l3, l4, l5, l6, l7, l8, l9, l10, l11, l12, l13, l14, l15, l16, l17] = await Promise.all([
+      const [u, g, arch, discs, prayers, l0, l1, l2, l3, l4, l5, l6, l7, l8, l9, l10, l11, l12, l13, l14, l15, l16, l17, l18] = await Promise.all([
         import('../../data/parsed/horus_heresy_loyal/units/index').then(m => ({ default: { faction: m.faction, slot_to_units: m.slot_to_units, units: m.units } })),
         import('../../data/parsed/horus_heresy_loyal/armory/general.json'),
         import('../../data/parsed/horus_heresy_loyal/archetypes.json'),
@@ -412,8 +412,9 @@ async function loadFaction(key: string): Promise<FactionData> {
         import('../../data/parsed/horus_heresy_loyal/armory/legion_sons_of_horus.json'),
         import('../../data/parsed/horus_heresy_loyal/armory/legion_word_bearers.json'),
         import('../../data/parsed/horus_heresy_loyal/armory/legion_alpha_legion.json'),
+        import('../../data/parsed/horus_heresy_loyal/armory/legion_blackshield.json'),
       ]);
-      const hh = await asm(u, g, arch, noRules, {}, { "Dark Angels": l0, "White Scars": l1, "Space Wolves": l2, "Imperial Fists": l3, "Blood Angels": l4, "Iron Hands": l5, "Ultramarines": l6, "Salamanders": l7, "Raven Guard": l8, "Emperor's Children": l9, "Iron Warriors": l10, "Night Lords": l11, "World Eaters": l12, "Death Guard": l13, "Thousand Sons": l14, "Sons of Horus": l15, "Word Bearers": l16, "Alpha Legion": l17 }, { disciplines: discs, prayers });
+      const hh = await asm(u, g, arch, noRules, {}, { "Dark Angels": l0, "White Scars": l1, "Space Wolves": l2, "Imperial Fists": l3, "Blood Angels": l4, "Iron Hands": l5, "Ultramarines": l6, "Salamanders": l7, "Raven Guard": l8, "Emperor's Children": l9, "Iron Warriors": l10, "Night Lords": l11, "World Eaters": l12, "Death Guard": l13, "Thousand Sons": l14, "Sons of Horus": l15, "Word Bearers": l16, "Alpha Legion": l17, "Blackshields": l18 }, { disciplines: discs, prayers });
       registerHhMarks(hh.faction, hh.legacies, (hh as any).legion_marks);
       return hh;
     }

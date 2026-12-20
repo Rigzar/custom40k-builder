@@ -6,7 +6,7 @@ import { useArmyStore } from '../store/army';
 import { ENGAGEMENTS, maxArmyTraits } from '../engine/engagements';
 import { getArchetypeRule, getEffectiveSlotFor, cleanArchetypeName } from '../engine/archetypes';
 import { archetypeRequiredLegacy, secondTraitGate } from '../lib/legacyGatedChoices';
-import { hhMarkFor } from '../engine/codex_horus_heresy/archetypes';
+import { hhMarkFor, HH_LEGION_CHOICE_KEY } from '../engine/codex_horus_heresy/archetypes';
 import { allowEngagementChange, commitPointsLimit } from '../utils/engagementGuard';
 import { archetypeAllowedInSkirmish } from '../engine/skirmishRules';
 import { useT } from '../i18n';
@@ -39,7 +39,7 @@ function SectionHeader({ icon, label, accent = 'amber' }: { icon: string; label:
  * writes the alliedArchetype/alliedLegacy/alliedTraitPool store fields instead, so the two
  * customisation flows can never drift out of sync with each other again.
  */
-export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSetup = true, onlyBattleSetup = false }: { scope?: 'primary' | 'allied'; alliedFactionLabel?: string; showBattleSetup?: boolean; onlyBattleSetup?: boolean }) {
+export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSetup = true, onlyBattleSetup = false, canSeeAlpha = false }: { scope?: 'primary' | 'allied'; alliedFactionLabel?: string; showBattleSetup?: boolean; onlyBattleSetup?: boolean; canSeeAlpha?: boolean }) {
   const store = useArmyStore();
   const isAllied = scope === 'allied';
   const primaryKey = Object.entries(FACTION_NAMES).find(([, v]) => v === store.data?.faction)?.[0];   // for archetypes limited to an allied detachment of one faction
@@ -273,17 +273,18 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                       <option value="">{t('noArchetype')}</option>
                       {data.archetypes
                         .filter(a => engagement !== 'skirmish' || archetypeAllowedInSkirmish(data, a.name))
+                        .filter(a => !a.alpha || canSeeAlpha || a.name === archetype)   // draft archetypes: admins and Servitors only
                         .filter(a => { const only = getArchetypeRule(a.name)?.alliedOnlyTo; return !only || (isAllied && primaryKey === only) || a.name === archetype; })
                         .map(a => {
                           // Listed by its name, as the sheet writes it; a Legion archetype sets its Legacy when picked (the text under the list says which).
-                          return <option key={a.name} value={a.name}>{nm(cleanArchetypeName(a.name))}</option>;
+                          return <option key={a.name} value={a.name} style={a.alpha ? { color: '#c084fc' } : undefined}>{nm(cleanArchetypeName(a.name))}</option>;
                         })}
                     </select>
                     {engagement === 'skirmish' && (
                       <div className="text-[10px] text-zinc-500 mt-1 pl-1">{t('skirmishArchetypesOnly')}</div>
                     )}
                     {archetype && (
-                      <div className={`mt-2 border-l-2 ${accentBorder} pl-3 space-y-0.5`}>
+                      <div className={`mt-2 border-l-2 ${data.archetypes.find(a => a.name === archetype)?.alpha ? 'border-purple-500' : accentBorder} pl-3 space-y-0.5`}>
                         <div className="text-[10px] text-zinc-400 leading-relaxed">
                           {localiseAbility(data.archetypes.find(a => a.name === archetype)?.desc ?? "")}
                         </div>
@@ -316,6 +317,24 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                     )}
                   </div>
                 )}
+
+                {/* Horus Heresy Legion of the army, for an army without a Legacy (Index: "An army detachment without a legacy may choose one of the following Legion keywords"). Admins and Servitors only. */}
+                {!isAllied && canSeeAlpha && (data.faction.startsWith('Horus Heresy:') || data.archetypes.find(a => a.name === archetype)?.alpha) && (() => {
+                  const src = data.faction.startsWith('Horus Heresy:') ? data : (store.supplementData?.[getArchetypeRule(archetype)?.alliedFaction ?? ''] ?? null);
+                  const legions = Array.from(new Set((src?.legacies ?? []).map(l => l.armory_key).filter((k): k is string => !!k && k !== 'Blackshields')));
+                  if (!legions.length) return null;
+                  const chosen = store.traitSubChoices?.[HH_LEGION_CHOICE_KEY] ?? '';
+                  return (
+                    <div className="border-l-2 border-purple-500 pl-3">
+                      <div className="text-[10px] text-purple-300 uppercase tracking-widest mb-1.5">Legion of the army (draft)</div>
+                      <select value={chosen} onChange={e => store.setTraitSubChoice(HH_LEGION_CHOICE_KEY, e.target.value)} className={selectClass}>
+                        <option value="">No Legion chosen</option>
+                        {legions.map(l => <option key={l} value={l}>{l}</option>)}
+                      </select>
+                      <div className="text-[10px] text-zinc-500 mt-1">Used when the army has no Legacy. Every unit of the codex must belong to this Legion or to none.</div>
+                    </div>
+                  );
+                })()}
 
                 {/* Legacy */}
                 {data.legacies.length > 0 && (
