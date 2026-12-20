@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = '';
+export const REVISION = 'a';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -44,6 +44,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       "IMPERIAL GUARD 1.19. Special Weapon Squad: a Sergeant (who can become a Veteran Sergeant for +5 points and gains access to the Armory) leads 5 to 10 Guardsmen; the special weapons add the Autostubber (+3) and the Missile launcher (+29, Frag and Krak missiles), and the Lasgun of a model that swapped it is no longer listed. New archetype Artillery Company (not available in Skirmish): the app shows its text, but the spotters, the +1 hit on Blast weapons and the 6\" Movement limit are not applied yet.",
       "CHAOS SPACE MARINES. Warpsmith: the Flamer tendril gains Extra Attack(4) and Limit(4), and the Meltagun tendril gains Limit(1). Giant Chaos Spawn: the Giant warped mutations gain AT(1).",
       "HARLEQUINS AND TAU EMPIRE. Harlequins: the wording of one psychic power changed and a typo was fixed; the Great Harlequin, Death Jester and Shadowseer read \"Character, Infantry\". Tau Empire: the Command and control node adds +1 to rolls in the Initiative phase and -1 to rolls in the Rally phase.",
+      "IMPERIAL GUARD, HEAVY INFANTRY (GH#343). The Krak grenades the trait hands over no longer show the Armory's \"Only for Bikes\" purchase note; that note only applies when the grenades are bought.",
     ],
   },
   {

@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v197_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v197a_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -64,6 +64,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Sheets updated", "Imperial Guard 1.19, Chaos Space Marines, Harlequins and Tau Empire."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Heavy Infantry (GH#343)", "The Krak grenades the trait gives no longer show the \"Only for Bikes\" note."],
         ["Special Weapon Squad", "A Sergeant, who can become a Veteran Sergeant for +5 and gains access to the Armory, now leads 5 to 10 Guardsmen. The special weapons add the Autostubber (+3) and the Missile launcher (+29), and a Lasgun that was swapped is no longer listed."],
         ["Artillery Company", "New archetype. The app shows its text only: the spotters, the +1 hit on Blast weapons and the 6\" Movement limit are not applied yet."],
       ] },
@@ -90,6 +91,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Datenblätter aktualisiert", "Imperial Guard 1.19, Chaos Space Marines, Harlequins und Tau Empire."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Heavy Infantry (GH#343)", "Die Krak-Granaten, die das Merkmal gibt, zeigen nicht mehr den Hinweis \"Only for Bikes\"."],
         ["Special Weapon Squad", "Ein Sergeant, der für +5 zum Veteran Sergeant werden kann und dann Zugang zur Armory erhält, führt jetzt 5 bis 10 Guardsmen. Bei den Spezialwaffen kommen Autostubber (+3) und Missile launcher (+29) hinzu, und ein getauschtes Lasgun wird nicht mehr aufgeführt."],
         ["Artillery Company", "Neuer Archetyp. Die App zeigt nur den Text an: die Spotter, der +1-Treffer bei Blast-Waffen und die Bewegungsgrenze von 6\" werden noch nicht angewendet."],
       ] },
@@ -116,6 +118,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Hojas actualizadas", "Imperial Guard 1.19, Chaos Space Marines, Harlequins y Tau Empire."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Heavy Infantry (GH#343)", "Las granadas Krak que da el rasgo ya no muestran la nota \"Only for Bikes\"."],
         ["Special Weapon Squad", "Un Sergeant, que puede pasar a Veteran Sergeant por +5 y gana acceso a la armería, lidera ahora de 5 a 10 Guardsmen. Las armas especiales añaden el Autostubber (+3) y el Missile launcher (+29), y un Lasgun cambiado ya no aparece en la lista."],
         ["Artillery Company", "Arquetipo nuevo. La app solo muestra su texto: los spotters, el +1 para impactar de las armas Blast y el límite de 6\" de movimiento aún no se aplican."],
       ] },
@@ -142,6 +145,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Листы обновлены", "Imperial Guard 1.19, Chaos Space Marines, Harlequins и Tau Empire."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Heavy Infantry (GH#343)", "Крак-гранаты, которые даёт черта, больше не показывают пометку \"Only for Bikes\"."],
         ["Special Weapon Squad", "Теперь отряд ведёт Sergeant, который за +5 может стать Veteran Sergeant и получить доступ к арсеналу, и 5–10 Guardsmen. В специальное оружие добавлены Autostubber (+3) и Missile launcher (+29), а заменённый Lasgun больше не показывается."],
         ["Artillery Company", "Новый архетип. Приложение показывает только его текст: наводчики, +1 к попаданию у оружия Blast и предел движения 6\" пока не применяются."],
       ] },
@@ -168,6 +172,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["シート更新", "Imperial Guard 1.19、Chaos Space Marines、Harlequins、Tau Empire。"],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Heavy Infantry (GH#343)", "特性で得られるクラック・グレネードに「Only for Bikes」の注記が表示されなくなりました。"],
         ["Special Weapon Squad", "+5でVeteran Sergeantになりアーモリーを使えるSergeantが、5〜10人のGuardsmenを率います。特殊武器にAutostubber(+3)とMissile launcher(+29)が加わり、交換したLasgunは表示されなくなりました。"],
         ["Artillery Company", "新アーキタイプです。アプリは文面のみ表示します。スポッター、Blast武器の命中+1、移動6\"の上限はまだ適用されません。"],
       ] },
