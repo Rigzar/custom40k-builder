@@ -45,9 +45,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-ig-commissar-exemption-anchored-to-hq-not-infantry-01",
-    status: "known",
+    status: "fixed",
     title: "IMPERIAL GUARD — Commissar: the free Elite slot is counted per HQ selection, but the datasheet says per Infantry-type selection",
-    description: "The Commissar sheet reads \"For each Infantry type unit selection, one Commissar may be selected that does not occupy an Elite slot\". The engine exempts Commissars by id and caps them at the number of HQ selections (the shared Advisor rule), so 1 HQ and 5 Infantry Squads with 5 Commissars exempts 1 where the sheet allows up to 5. It errs on the strict side: a list that is legal by the sheet can show an Elite-slot error, never the reverse. Fixing it means giving the slot count the army state that the Commissar test needs, which the slot panel and the validator both call without it.",
+    description: "The Commissar sheet reads \"For each Infantry type unit selection, one Commissar may be selected that does not occupy an Elite slot\". The engine exempts Commissars by id and caps them at the number of HQ selections (the shared Advisor rule), so 1 HQ and 5 Infantry Squads with 5 Commissars exempts 1 where the sheet allows up to 5. It errs on the strict side: a list that is legal by the sheet can show an Elite-slot error, never the reverse. FIXED 2026-12-21: the slot count now receives the army state, so the Commissar is exempted once per Infantry-type selection (3 Infantry Squads free 3 Commissars; with none, none are free).",
   },
   {
     id: "ki-limit-sentences-printed-not-enforced-01",

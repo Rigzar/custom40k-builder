@@ -68,6 +68,11 @@ export function textDriven(faction: string, unitName: string, kind: 'unique' | '
   return !!TEXT_DRIVEN[faction]?.[kind]?.includes(unitName);
 }
 
+/** True when the sentence anchors the exemption to "Infantry type unit" selections (Commissar) instead of HQ selections. */
+export function infantryAnchored(unit: Unit): boolean {
+  return textLimitsOf(unit).some(l => l.kind === 'free' && 'units' in l.anchor && l.anchor.units.some(n => /^infantry type unit$/i.test(n)));
+}
+
 /** How many entries of the army the anchor names. `isHq` is the caller's own test for "occupies an HQ selection". */
 export function anchorCount(anchor: Anchor, army: RosterEntry[], isHq: (e: RosterEntry) => boolean): number {
   if ('hq' in anchor) return army.filter(e => !e.factionSource && isHq(e)).length;

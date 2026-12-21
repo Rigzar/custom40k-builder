@@ -49,6 +49,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       "LEAGUES OF VOTANN, HEARTHKYN SKYRIGGERS. The Theyn upgrade (+5 points, gains access to the Armory) now works: it was written as a list choice instead of the upgrade the other four Votann units use, so buying it changed nothing.",
       "ARMY LIMITS READ FROM THE SHEET. One reader now turns the limit sentences a datasheet prints into rules: Adeptus Custodes Shield-Captain and Shield-Captain on Jetbike (\"Only one Shield-Captain per army\") now share one cap and refuse a second; Dark Eldar Court of the Archon and Kabalite Trueborn are limited to one per HQ selection (the Trueborn Raid archetype still lifts it); an Imperial Guard Preacher no longer takes an Elite slot for each HQ selection. These had been printed as text and enforced nothing.",
       "HENCHMAN WARBAND (Inquisition and Imperial Navy). A warband with no Jokaero Weaponsmith no longer lists the four Jokaero digital weapons eight times: the sheet spells the weapon in lower case in one place and in capitals in another, and the lookup was case-sensitive.",
+      "IMPERIAL GUARD, COMMISSAR. The free Elite slot now follows the datasheet (\"for each Infantry type unit selection\"): three Infantry Squads free three Commissars, where it used to stop at the number of HQ selections.",
       "CORE RULES 1.50. Hunter now reads that the unit does not have to make a Disorderly Charge (and therefore gains Charge benefits as normal); the Spanish, German, Russian and Japanese texts follow.",
     ],
   },

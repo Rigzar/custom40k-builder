@@ -286,7 +286,7 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
     const catalogueFilter = applyCatalogueFilter(effectiveSlotUnits, data as unknown as UnitSource, catFilter);
     const allyFree = computeAlliedFreeSlotAdjustments(army, (store.alliedData ?? data) as FactionData, alliedFactionKey, store);
     const usedAllied = (slot: string) =>
-      Math.max(0, getSlotUsage(army, store.data!, slot, rule, alliedFactionKey ?? undefined, true, engagement) - freeSlotsFor(allyFree, slot));
+      Math.max(0, getSlotUsage(army, store.data!, slot, rule, alliedFactionKey ?? undefined, true, engagement, undefined, undefined, store) - freeSlotsFor(allyFree, slot));
     // Core Rules: each Troop beyond 1 grants +1 Elites/FA/HS slot — precompute troop count.
     const allyTroopCount = usedAllied('Troops');
     const allyExtrasUsed = ['Elites', 'Fast Attack', 'Heavy Support'].reduce((n, sl) => n + usedAllied(sl), 0);
@@ -572,7 +572,7 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
   // The caps scale with the AOPs the list has EARNED (the whole first one filled), the same number the
   // validator uses, so a "+" is greyed out exactly when the validator would reject the unit.
   const aopMult = getAopState(army, primaryData, engagement, rule, alliedFaction ?? undefined,
-    engagement === 'skirmish' ? undefined : freeSlots).unlocked;
+    engagement === 'skirmish' ? undefined : freeSlots, store).unlocked;
 
   // Legacy of the Iron Lord (CSM 1.11): "a single vehicle Heavy Support choice from codex Imperial Guard per AOP".
   {
@@ -642,7 +642,7 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
           : slot === 'Troops' ? freeSlots.troops
           : 0;
         // Missions (Skirmish): the allies' selections are part of the army's regular AOP, so they are counted here.
-        const used = Math.max(0, getSlotUsage(army, primaryData, slot, rule, alliedFaction ?? undefined, (engagement === 'skirmish' && alliedFaction) ? undefined : false, engagement) - slotAdj);
+        const used = Math.max(0, getSlotUsage(army, primaryData, slot, rule, alliedFaction ?? undefined, (engagement === 'skirmish' && alliedFaction) ? undefined : false, engagement, undefined, undefined, store) - slotAdj);
         const isFull = used >= max && max > 0;
         const isUnder = used < min;
         const countColor = isFull ? 'text-red-400' : isUnder ? 'text-amber-400' : 'text-zinc-400';

@@ -18,7 +18,7 @@ import {
   unlockingLegacies,
 } from './archetypes';
 import { applyVariantSlotOverride, hasSlotOptIn, variantIsHq, hasAllMarksVariant, cannotFillMandatory } from './slotOverrides';
-import { textLimitsOf, textDriven, anchorCount } from './textLimits';
+import { textLimitsOf, textDriven, anchorCount, infantryAnchored } from './textLimits';
 import { removedUnitNote } from './unitRenames';
 import { markArmoryLost } from '../utils/armoryGuard';
 import { validateSpaceMarines } from './codex_space_marines/validator';
@@ -216,6 +216,7 @@ export function advisorExemptIds(
   data: FactionData,
   rule: Rule,
   alliedFaction?: string,
+  state?: ArmyState,
 ): Set<string> {
   const hqCountCache = new Map<boolean, number>();
   function hqCount(isAllied: boolean): number {
@@ -248,7 +249,10 @@ export function advisorExemptIds(
     const key = `${isAllied}:${i.unitName}`;
     const n = seen.get(key) ?? 0;
     seen.set(key, n + 1);
-    if (n < hqCount(isAllied) * (u.advisorRatio ?? 1)) exempt.add(i.id);
+    // Commissar: "For each Infantry type unit selection, one Commissar may be selected that does not occupy an Elite slot" -- anchored to
+    // Infantry selections, not to HQ. Needs the army state to read each selection's effective type; without it the HQ anchor (stricter) stays.
+    const anchor = state && !isAllied && infantryAnchored(u) ? countInfantrySelections(state, data, false) : hqCount(isAllied);
+    if (n < anchor * (u.advisorRatio ?? 1)) exempt.add(i.id);
   }
   // ASSASSINS, by the same id-based route and for the same reason. "Execution Force": however
   // many Assassins you bring, they occupy a SINGLE Elite slot between them — so every one after
@@ -283,8 +287,9 @@ function getSlotUsage(
   engagement?: string,
   excludeFactionSources?: string[],
   excludeSlotOptIns?: boolean,
+  state?: ArmyState,
 ): number {
-  const exemptIds = engagement === 'skirmish' ? new Set<string>() : advisorExemptIds(army, data, rule, alliedFaction);
+  const exemptIds = engagement === 'skirmish' ? new Set<string>() : advisorExemptIds(army, data, rule, alliedFaction, state);
   if (engagement !== 'skirmish') {
     // Entourage / Herald apply per DETACHMENT (Dominic, 2026-11-13: "applies and yes, same detachment"): the Greater Daemon must sit in the same
     // detachment as the Herald it frees. A user-picked allied Chaos Daemons detachment is one scope; the Daemons an archetype of a Chaos Space
@@ -462,12 +467,13 @@ export function getAopState(
   rule: Rule,
   alliedFaction?: string,
   freeSlots?: { elites: number; fa: number; hs: number; hq?: number },
+  state?: ArmyState,
 ): AopState {
   const eng = engagementFor(engKey, data.faction);
   if (!eng.multiAop) return { taken: 1, unlocked: 1 };
   const usedOf = (slot: typeof SLOT_ORDER[number]): number => {
     // Exclude allied units from main AOP calculation
-    const raw = getSlotUsage(army, data, slot, rule, alliedFaction, false, engKey);
+    const raw = getSlotUsage(army, data, slot, rule, alliedFaction, false, engKey, undefined, undefined, state);
     const adj = slot === 'HQ' ? (freeSlots?.hq ?? 0)
       : slot === 'Elites' ? (freeSlots?.elites ?? 0)
       : slot === 'Fast Attack' ? (freeSlots?.fa ?? 0)
@@ -524,8 +530,9 @@ export function getAopRequirement(
   rule: Rule,
   alliedFaction?: string,
   freeSlots?: { elites: number; fa: number; hs: number; hq?: number },
+  state?: ArmyState,
 ): number {
-  return getAopState(army, data, engKey, rule, alliedFaction, freeSlots).taken;
+  return getAopState(army, data, engKey, rule, alliedFaction, freeSlots, state).taken;
 }
 
 // Animosity of the Gods only exists as a mechanic for factions that actually carry a
@@ -3059,14 +3066,14 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
     ? ['chaos_daemons']
     : undefined;
   const aopState = getAopState(state.army, data, state.engagement, rule, state.alliedFaction,
-    state.engagement === 'skirmish' ? undefined : freeSlots);
+    state.engagement === 'skirmish' ? undefined : freeSlots, state);
   const aopMult = aopState.taken;
   for (const slot of SLOT_ORDER) {
     if (slot === 'Lords of War') continue; // Escalation: Epic-only + 33% pts cap, handled separately
     const hqLimits = getEffectiveHqLimits(rule, eng.aop.HQ);
     const min = slot === 'HQ' ? hqLimits[0] : eng.aop[slot][0];
     // For integrated supplements (HH Legion), count both primary and supplement units toward the primary AOP.
-    const rawUsed = getSlotUsage(state.army, data, slot, rule, state.alliedFaction, alliesShareAop ? undefined : false, state.engagement, summoningExcl, true);
+    const rawUsed = getSlotUsage(state.army, data, slot, rule, state.alliedFaction, alliesShareAop ? undefined : false, state.engagement, summoningExcl, true, state);
     // Skirmish (Missions, Unit Restrictions): "All units occupy an Army Organisation slot, even if
     // their rules state otherwise." That is every free-slot mechanism in the game, not only the
     // Advisor one getSlotUsage already switches off — Royal Court, the Daemon heralds, Geminae
@@ -3838,7 +3845,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
     if (slot === 'Lords of War') continue; // Escalation: handled by the dedicated block above
     const hqLimits = getEffectiveHqLimits(rule, eng.aop.HQ);
     const engMax = slot === 'HQ' ? hqLimits[1] : eng.aop[slot][1];
-    const rawUsed = getSlotUsage(state.army, data, slot, rule, state.alliedFaction, alliesShareAop ? undefined : false, state.engagement, summoningExcl);
+    const rawUsed = getSlotUsage(state.army, data, slot, rule, state.alliedFaction, alliesShareAop ? undefined : false, state.engagement, summoningExcl, undefined, state);
     // Skirmish (Missions, Unit Restrictions): "All units occupy an Army Organisation slot, even if
     // their rules state otherwise." That is every free-slot mechanism in the game, not only the
     // Advisor one getSlotUsage already switches off — Royal Court, the Daemon heralds, Geminae

@@ -45,6 +45,14 @@ const free = (d: Any) => { const st: Any = S(); return computeFreeSlotAdjustment
     S().addUnit(hq, 'HQ'); S().addUnit('Preacher', 'Elites'); ok(free(d).elites === 1, 'HQ + Preacher: one Elite slot is free');
     S().addUnit('Preacher', 'Elites'); ok(free(d).elites === 1, 'HQ + 2 Preachers: still only one is free');
     S().addUnit(hq, 'HQ'); ok(free(d).elites === 2, '2 HQ + 2 Preachers: both free'); }
+  { const d = await load('imperial_guard');
+    // Commissar: "For each Infantry type unit selection, one Commissar ... does not occupy an Elite slot" -> follows the Infantry selections, not the HQ count.
+    const elites = (nInf: number, nCom: number) => { fresh(d); S().setPointLimit(2000); S().addUnit('Captain', 'HQ');
+      for (let i = 0; i < nInf; i++) S().addUnit('Infantry Squad', 'Troops'); for (let i = 0; i < nCom; i++) S().addUnit('Commissar', 'Elites'); for (let i = 0; i < 25; i++) S().addUnit('Atlas', 'Elites');
+      const t = (validateArmy(S() as Any, d) as Any[]).map(x => x.text).find(x => /^Elites over maximum/.test(x)) ?? ''; const m = t.match(/\((\d+)\/\d+\)/); return m ? Number(m[1]) : NaN; };
+    ok(elites(0, 2) - elites(0, 0) === 2, 'no Infantry selection: 2 Commissars both occupy an Elite slot');
+    ok(elites(1, 2) - elites(1, 0) === 1, '1 Infantry Squad: 1 of 2 Commissars is free');
+    ok(elites(3, 3) - elites(3, 0) === 0, '3 Infantry Squads: 3 Commissars are all free (more than the HQ count)'); }
   console.log(failures ? `\n${failures} FAILED` : '\nall passed');
   process.exit(failures ? 1 : 0);
 })();
