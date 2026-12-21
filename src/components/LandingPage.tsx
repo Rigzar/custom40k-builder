@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v197a_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v197b_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -68,6 +68,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Special Weapon Squad", "A Sergeant, who can become a Veteran Sergeant for +5 and gains access to the Armory, now leads 5 to 10 Guardsmen. The special weapons add the Autostubber (+3) and the Missile launcher (+29), and a Lasgun that was swapped is no longer listed."],
         ["Artillery Company", "New archetype. The app shows its text only: the spotters, the +1 hit on Blast weapons and the 6\" Movement limit are not applied yet."],
       ] },
+      { label: "Space Marines", rows: [
+        ["The Flesh is Weak", "The Honor Guard now receives the trait: a Warded upgrade nobody had bought counted as a ward save it already had."],
+      ] },
       { label: "Chaos Space Marines", rows: [
         ["Warpsmith", "The Flamer tendril gains Extra Attack(4) and Limit(4), and the Meltagun tendril gains Limit(1)."],
         ["Giant Chaos Spawn", "The Giant warped mutations gain AT(1)."],
@@ -94,6 +97,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Heavy Infantry (GH#343)", "Die Krak-Granaten, die das Merkmal gibt, zeigen nicht mehr den Hinweis \"Only for Bikes\"."],
         ["Special Weapon Squad", "Ein Sergeant, der für +5 zum Veteran Sergeant werden kann und dann Zugang zur Armory erhält, führt jetzt 5 bis 10 Guardsmen. Bei den Spezialwaffen kommen Autostubber (+3) und Missile launcher (+29) hinzu, und ein getauschtes Lasgun wird nicht mehr aufgeführt."],
         ["Artillery Company", "Neuer Archetyp. Die App zeigt nur den Text an: die Spotter, der +1-Treffer bei Blast-Waffen und die Bewegungsgrenze von 6\" werden noch nicht angewendet."],
+      ] },
+      { label: "Space Marines", rows: [
+        ["The Flesh is Weak", "Die Honor Guard erhält das Merkmal jetzt: ein nicht gekauftes Warded-Upgrade zählte als bereits vorhandener Ward-Save."],
       ] },
       { label: "Chaos Space Marines", rows: [
         ["Warpsmith", "Der Flamer tendril erhält Extra Attack(4) und Limit(4), der Meltagun tendril erhält Limit(1)."],
@@ -122,6 +128,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Special Weapon Squad", "Un Sergeant, que puede pasar a Veteran Sergeant por +5 y gana acceso a la armería, lidera ahora de 5 a 10 Guardsmen. Las armas especiales añaden el Autostubber (+3) y el Missile launcher (+29), y un Lasgun cambiado ya no aparece en la lista."],
         ["Artillery Company", "Arquetipo nuevo. La app solo muestra su texto: los spotters, el +1 para impactar de las armas Blast y el límite de 6\" de movimiento aún no se aplican."],
       ] },
+      { label: "Space Marines", rows: [
+        ["The Flesh is Weak", "La Honor Guard ya recibe el rasgo: una mejora Warded que nadie había comprado contaba como un ward save que ya tenía."],
+      ] },
       { label: "Chaos Space Marines", rows: [
         ["Warpsmith", "El Flamer tendril gana Extra Attack(4) y Limit(4), y el Meltagun tendril gana Limit(1)."],
         ["Giant Chaos Spawn", "Las Giant warped mutations ganan AT(1)."],
@@ -149,6 +158,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Special Weapon Squad", "Теперь отряд ведёт Sergeant, который за +5 может стать Veteran Sergeant и получить доступ к арсеналу, и 5–10 Guardsmen. В специальное оружие добавлены Autostubber (+3) и Missile launcher (+29), а заменённый Lasgun больше не показывается."],
         ["Artillery Company", "Новый архетип. Приложение показывает только его текст: наводчики, +1 к попаданию у оружия Blast и предел движения 6\" пока не применяются."],
       ] },
+      { label: "Space Marines", rows: [
+        ["The Flesh is Weak", "Honor Guard теперь получает черту: некупленное улучшение Warded считалось уже имеющимся ward save."],
+      ] },
       { label: "Chaos Space Marines", rows: [
         ["Warpsmith", "Flamer tendril получает Extra Attack(4) и Limit(4), а Meltagun tendril получает Limit(1)."],
         ["Giant Chaos Spawn", "Giant warped mutations получают AT(1)."],
@@ -175,6 +187,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Heavy Infantry (GH#343)", "特性で得られるクラック・グレネードに「Only for Bikes」の注記が表示されなくなりました。"],
         ["Special Weapon Squad", "+5でVeteran Sergeantになりアーモリーを使えるSergeantが、5〜10人のGuardsmenを率います。特殊武器にAutostubber(+3)とMissile launcher(+29)が加わり、交換したLasgunは表示されなくなりました。"],
         ["Artillery Company", "新アーキタイプです。アプリは文面のみ表示します。スポッター、Blast武器の命中+1、移動6\"の上限はまだ適用されません。"],
+      ] },
+      { label: "Space Marines", rows: [
+        ["The Flesh is Weak", "Honor Guard が特性を受け取るようになりました。購入していない Warded のアップグレードが、すでにウォードセーブを持っているものとして数えられていました。"],
       ] },
       { label: "Chaos Space Marines", rows: [
         ["Warpsmith", "Flamer tendrilはExtra Attack(4)とLimit(4)を、Meltagun tendrilはLimit(1)を得ます。"],

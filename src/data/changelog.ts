@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = 'a';
+export const REVISION = 'b';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -45,6 +45,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       "CHAOS SPACE MARINES. Warpsmith: the Flamer tendril gains Extra Attack(4) and Limit(4), and the Meltagun tendril gains Limit(1). Giant Chaos Spawn: the Giant warped mutations gain AT(1).",
       "HARLEQUINS AND TAU EMPIRE. Harlequins: the wording of one psychic power changed and a typo was fixed; the Great Harlequin, Death Jester and Shadowseer read \"Character, Infantry\". Tau Empire: the Command and control node adds +1 to rolls in the Initiative phase and -1 to rolls in the Rally phase.",
       "IMPERIAL GUARD, HEAVY INFANTRY (GH#343). The Krak grenades the trait hands over no longer show the Armory's \"Only for Bikes\" purchase note; that note only applies when the grenades are bought.",
+      "SPACE MARINES, THE FLESH IS WEAK (R'shar). The Honor Guard now receives the trait: its unbought Bladeguard upgrade (Warded) was counted as a ward save it already had. The Legion of the Damned is still skipped, which is correct (Daemon is already a 5+ ward save).",
     ],
   },
   {
