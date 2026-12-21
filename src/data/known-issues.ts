@@ -44,6 +44,30 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     description: "Reported by R'shar (Discord 2026-12-08): neither Stalwart nor The Flesh is Weak showed on the Legiones Astartes units. DemonGyro read it as intended (the army \"has access to everything from the supplement\" and \"all main-faction units receive the selected traits\"), and Dominic ruled on 2026-12-09 that Legion Astartes should get Traits and that the wording is what misleads. applyArmyTraits (store/army.ts) and traitsApply (resolver.ts) only let through the army's own units, allies and, for Chaos Space Marines, supplement units holding the Chaos Space Marine keyword. A supplement unit of a Space Marines army is now let through by isSmLegionSupplementEntry() in keywords.ts: it receives and pays for the selected Traits and their effects reach the profile. A Trait's own condition still applies (The Flesh is Weak skips a unit that already has a ward save). Checked on a Space Marines army with the Legion SM archetype: Tactical Squad Stalwart +5 and The Flesh is Weak +2; Legion Tactical Squad Stalwart +5 only, because its sheet already gives it a ward save. Still open for Dominic: the Trait picker line \"All main-faction units receive the selected traits\" does not mention the supplement's units.",
   },
   {
+    id: "ki-ig-commissar-exemption-anchored-to-hq-not-infantry-01",
+    status: "known",
+    title: "IMPERIAL GUARD — Commissar: the free Elite slot is counted per HQ selection, but the datasheet says per Infantry-type selection",
+    description: "The Commissar sheet reads \"For each Infantry type unit selection, one Commissar may be selected that does not occupy an Elite slot\". The engine exempts Commissars by id and caps them at the number of HQ selections (the shared Advisor rule), so 1 HQ and 5 Infantry Squads with 5 Commissars exempts 1 where the sheet allows up to 5. It errs on the strict side: a list that is legal by the sheet can show an Elite-slot error, never the reverse. Fixing it means giving the slot count the army state that the Commissar test needs, which the slot panel and the validator both call without it.",
+  },
+  {
+    id: "ki-limit-sentences-printed-not-enforced-01",
+    status: "fixed",
+    title: "Several datasheet limit sentences were printed as text and enforced nothing (Custodes Shield-Captain, Dark Eldar Court of the Archon and Kabalite Trueborn, Imperial Guard Preacher)",
+    description: "Found by building an army that breaks each sentence. The engine enforced these limits four different ways, each written by hand for one unit, so a sentence that nobody wired stayed as text. A single reader (src/engine/textLimits.ts) now derives the rule from the sentence itself and covers these four units; the older per-unit code keeps the rest until scripts/check_text_limits_shadow.ts shows the reader reproduces it. The Shield-Captain and the Shield-Captain on Jetbike print the same sentence and share ONE cap (confirmed by the maintainer). Still open: the Space Marines Honor Guard cap, which needs the archetype that lifts it modelled first.",
+  },
+  {
+    id: "ki-inq-henchman-eviscerator-profile-missing-01",
+    status: "known",
+    title: "INQUISITION / IMPERIAL NAVY — Henchman Warband: the Missionary Eviscerator (+6 points) has no weapon profile on the datasheet",
+    description: "The datasheet offers \"The Missionary may be equipped with an Eviscerator for +6 points\" but the Henchman Warband weapon table no longer has an Eviscerator row (the profile only exists in the Armory and on the Missionaries datasheet), so buying it adds points and no weapon. For the sheet author: add the Eviscerator profile to the Henchman Warband weapons.",
+  },
+  {
+    id: "ki-lov-skyriggers-theyn-dead-upgrade-01",
+    status: "fixed",
+    title: "LEAGUES OF VOTANN — Hearthkyn Skyriggers: the Theyn upgrade did nothing",
+    description: "Found by buying every option of every faction through the real builder and comparing the result with and without it. The Skyriggers' \"One model may be upgraded to a Theyn for +5pts\" was stored as a one-item list choice, while the Warriors, Steeljacks, Yaegirs and Pioneers store it as an in-line upgrade; the builder only turns the Theyn model on for the in-line form, so ticking it added no points, no Theyn and no Armory access. It now uses the same form as the other four. Every other option with an Armory text promise (36 more) and the Neurothrope were checked the same way and do change the unit.",
+  },
+  {
     id: "ki-sm-flesh-is-weak-unbought-ward-01",
     status: "fixed",
     title: "SPACE MARINES — The Flesh is Weak (and Bionic Improvement) skipped the Honor Guard because of a Warded upgrade nobody had bought (R'shar)",

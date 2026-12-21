@@ -445,7 +445,7 @@ export const CORE_MODEL_ABILITIES: Record<string, RuleEntry> = {
   },
   'hunter': {
     name: 'Hunter',
-    description: "The unit does not scatter when being set up via Deep Strike. Additionally, it gains Charge benefits normally and doesn't have to make a Disorderly Charge.",
+    description: "The unit does not scatter when being set up via Deep Strike. Additionally, it doesn't have to make a Disorderly Charge (therefore gaining Charge benefits as normal).",
   },
   'infiltrator': {
     name: 'Infiltrator',

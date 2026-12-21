@@ -46,6 +46,10 @@ export const CHANGELOG: ChangelogEntry[] = [
       "HARLEQUINS AND TAU EMPIRE. Harlequins: the wording of one psychic power changed and a typo was fixed; the Great Harlequin, Death Jester and Shadowseer read \"Character, Infantry\". Tau Empire: the Command and control node adds +1 to rolls in the Initiative phase and -1 to rolls in the Rally phase.",
       "IMPERIAL GUARD, HEAVY INFANTRY (GH#343). The Krak grenades the trait hands over no longer show the Armory's \"Only for Bikes\" purchase note; that note only applies when the grenades are bought.",
       "SPACE MARINES, THE FLESH IS WEAK (R'shar). The Honor Guard now receives the trait: its unbought Bladeguard upgrade (Warded) was counted as a ward save it already had. The Legion of the Damned is still skipped, which is correct (Daemon is already a 5+ ward save).",
+      "LEAGUES OF VOTANN, HEARTHKYN SKYRIGGERS. The Theyn upgrade (+5 points, gains access to the Armory) now works: it was written as a list choice instead of the upgrade the other four Votann units use, so buying it changed nothing.",
+      "ARMY LIMITS READ FROM THE SHEET. One reader now turns the limit sentences a datasheet prints into rules: Adeptus Custodes Shield-Captain and Shield-Captain on Jetbike (\"Only one Shield-Captain per army\") now share one cap and refuse a second; Dark Eldar Court of the Archon and Kabalite Trueborn are limited to one per HQ selection (the Trueborn Raid archetype still lifts it); an Imperial Guard Preacher no longer takes an Elite slot for each HQ selection. These had been printed as text and enforced nothing.",
+      "HENCHMAN WARBAND (Inquisition and Imperial Navy). A warband with no Jokaero Weaponsmith no longer lists the four Jokaero digital weapons eight times: the sheet spells the weapon in lower case in one place and in capitals in another, and the lookup was case-sensitive.",
+      "CORE RULES 1.50. Hunter now reads that the unit does not have to make a Disorderly Charge (and therefore gains Charge benefits as normal); the Spanish, German, Russian and Japanese texts follow.",
     ],
   },
   {

@@ -18,6 +18,7 @@ import {
   unlockingLegacies,
 } from './archetypes';
 import { applyVariantSlotOverride, hasSlotOptIn, variantIsHq, hasAllMarksVariant, cannotFillMandatory } from './slotOverrides';
+import { textLimitsOf, textDriven, anchorCount } from './textLimits';
 import { removedUnitNote } from './unitRenames';
 import { markArmoryLost } from '../utils/armoryGuard';
 import { validateSpaceMarines } from './codex_space_marines/validator';
@@ -1389,6 +1390,37 @@ export function computeRingleaderFreeSlots(army: RosterEntry[], data: FactionDat
   return pairs ? { hq: pairs, notes: [`Ringleader: ${[...names].join(', ')} — ${pairs} pair${pairs === 1 ? '' : 's'} share one HQ slot.`] } : { hq: 0, notes: [] };
 }
 
+/**
+ * The "does not occupy an Elite slot" sentences read straight off the datasheet (see textLimits.ts), for the units that
+ * had no function of their own. Imperial Guard Preacher: "For each HQ selection, one Preacher may be selected that does
+ * not occupy an Elite slot." The credit is the smaller of the units taken and the selections that anchor them.
+ */
+export function computeTextDrivenFreeSlots(
+  army: RosterEntry[],
+  data: FactionData,
+  rule: ReturnType<typeof getArchetypeRule>,
+): { hq: number; elites: number; fa: number; hs: number; notes: string[] } {
+  const out = { hq: 0, elites: 0, fa: 0, hs: 0, notes: [] as string[] };
+  const seen = new Set<string>();
+  const SLOT_NAME = { hq: 'HQ', elites: 'Elite', fa: 'Fast Attack', hs: 'Heavy Support' } as const;
+  for (const item of army) {
+    if (item.factionSource || seen.has(item.unitName)) continue;
+    const u = resolveUnit(item, data);
+    if (!u || !textDriven(data.faction, u.name, 'free')) continue;
+    seen.add(item.unitName);
+    const lim = textLimitsOf(u).find(l => l.kind === 'free');
+    if (!lim || lim.kind !== 'free') continue;
+    const have = army.filter(e => !e.factionSource && e.unitName === item.unitName).length;
+    const credited = Math.min(have, anchorCount(lim.anchor, army, e => getEffectiveSlotFor(e, rule) === 'HQ'));
+    if (credited > 0) {
+      out[lim.slot] += credited;
+      out.notes.push(`${u.name}: ${credited} of ${have} unit${have === 1 ? '' : 's'} exempted from the ${SLOT_NAME[lim.slot]} slot (1 per HQ selection).`);
+    }
+    if (have > credited) out.notes.push(`${u.name}: ${have - credited} extra unit${have - credited === 1 ? '' : 's'} exceed the HQ-selection ratio and still occupy a normal ${SLOT_NAME[lim.slot]} slot.`);
+  }
+  return out;
+}
+
 export function computeFreeSlotAdjustments(
   army: RosterEntry[],
   data: FactionData,
@@ -1428,15 +1460,16 @@ export function computeFreeSlotAdjustments(
   const ringleader      = computeRingleaderFreeSlots(army, data);
   const barge           = computeCatacombBargeFreeSlots(army, data);
   const dakkarig        = computeBigMekDakkarigFreeSlots(army, data);
+  const textFree        = computeTextDrivenFreeSlots(army, data, rule);
 
   return {
-    hq: cd.hq + geminaeSuperia.hq + archetypeHq.hq + tyrantGuard.hq + subCommander.hq
+    hq: textFree.hq + cd.hq + geminaeSuperia.hq + archetypeHq.hq + tyrantGuard.hq + subCommander.hq
       + etherealGuard.hq + spiritseer.hq + royalCourt.hq + hqShared.hq + navy.hq + retinue.hq + ringleader.hq + barge.hq + dakkarig.hq,
-    elites: assassin.elites + warlock.elites + crusaders.elites + servitor.elites + gscElite.elites
+    elites: textFree.elites + assassin.elites + warlock.elites + crusaders.elites + servitor.elites + gscElite.elites
       + einhyrChampion.elites + cultistFirebrand.elites + commissar.elites + krootEscort.elites
       + krootShaper.elites + plasmacyte.elites + cryptothralls.elites + hexmark.elites + navy.elites + possessedLord.elites,
-    fa: cd.fa + krootEscort.fa,
-    hs: krootEscort.hs,
+    fa: textFree.fa + cd.fa + krootEscort.fa,
+    hs: textFree.hs + krootEscort.hs,
     troops: 0,
     notes: [
       ...cd.notes, ...assassin.notes, ...warlock.notes, ...geminaeSuperia.notes,
@@ -1445,6 +1478,7 @@ export function computeFreeSlotAdjustments(
       ...subCommander.notes, ...etherealGuard.notes, ...krootEscort.notes, ...krootShaper.notes,
       ...plasmacyte.notes, ...cryptothralls.notes, ...possessedLord.notes, ...hexmark.notes, ...spiritseer.notes,
       ...royalCourt.notes, ...hqShared.notes, ...navy.notes, ...retinue.notes, ...ringleader.notes, ...barge.notes, ...dakkarig.notes,
+      ...textFree.notes,
     ],
   };
 }
@@ -2300,6 +2334,28 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
     }
   }
 
+  // Per-selection caps read off the datasheet sentence ("For every Dracon (HQ) selection, the army may include one Kabalite
+  // Trueborn unit."), for the units that had no block of their own like Chosen above. An archetype may lift the cap
+  // (Dark Eldar "Trueborn Raid": no longer limited to one per Dracon).
+  {
+    const isHq = (e: RosterEntry) => getEffectiveSlotFor(e, rule) === 'HQ';
+    const doneCap = new Set<string>();
+    for (const item of state.army) {
+      if (item.factionSource || doneCap.has(item.unitName)) continue;
+      const u = resolveUnit(item, data);
+      if (!u || !textDriven(data.faction, u.name, 'cap')) continue;
+      doneCap.add(item.unitName);
+      if (getArchetypeRule(effectiveArchetypeFor(item, state))?.liftsUniqueLimit?.includes(item.unitName)) continue;
+      const lim = textLimitsOf(u).find(l => l.kind === 'cap');
+      if (!lim || lim.kind !== 'cap') continue;
+      const have = state.army.filter(e => !e.factionSource && e.unitName === item.unitName).length;
+      const allowed = anchorCount(lim.anchor, state.army, isHq);
+      if (have > allowed) {
+        items.push({ type: 'error', text: `${u.name}: you may include ${allowed} ${u.name} unit(s) — one per HQ selection (have ${have}).` });
+      }
+    }
+  }
+
   // Poxwalkers: Slaves of Darkness — cannot outnumber Plague Marine units
   if (data.faction === 'Chaos Space Marines') {
     const poxCount = state.army.filter(i => !i.factionSource && i.unitName === 'Poxwalkers').length;
@@ -2758,8 +2814,13 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
         && !(g.inline_pts != null && g.choices.length === 0),
     );
     // Horus Heresy Primarch: "Each Primarch has the Unique ability (only one of him per army)".
-    if (isUniqueUnit || u.requires_primarch_legacy) {
-      uniqueUnitCounts[item.unitName] = (uniqueUnitCounts[item.unitName] ?? 0) + 1;
+    // "Only one Shield-Captain per army." printed as a line with nothing to pick, with no `is_unique_per_army` flag behind it.
+    const uniqueText = textDriven(data.faction, u.name, 'unique') ? textLimitsOf(u).find(l => l.kind === 'unique') : undefined;
+    const uniqueByText = !!uniqueText;
+    if (isUniqueUnit || u.requires_primarch_legacy || uniqueByText) {
+      // A cap named by a family sentence is counted under the family ("Shield-Captain" covers the Jetbike too).
+      const capKey = !isUniqueUnit && !u.requires_primarch_legacy && uniqueText?.kind === 'unique' ? uniqueText.label : item.unitName;
+      uniqueUnitCounts[capKey] = (uniqueUnitCounts[capKey] ?? 0) + 1;
     }
   }
   for (const [name, count] of Object.entries(uniqueUnitCounts)) {

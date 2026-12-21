@@ -17,3 +17,9 @@ Newest entry last.
 - **Weapon ability changed: Piercing(x+)**
   - before: Unmodified wound rolls of x+ always succeed and improve the attack's AP by -2. Successful armor penetration rolls of x+ gain a +2 bonus to the result and are considered to have AT(1) unless their AT is already higher.
   - after: Unmodified wound rolls of x+ always succeed and improve the attack's AP by -2. Unmodified armor penetration rolls of x+ gain a +2 bonus to the result and are considered to have AT(1) unless their AT is already higher.
+
+## 2026-12-21 — Core Rules 1.50 → 1.50
+
+- **Model ability changed: Hunter**
+  - before: The unit does not scatter when being set up via Deep Strike. Additionally, it gains Charge benefits normally and doesn't have to make a Disorderly Charge.
+  - after: The unit does not scatter when being set up via Deep Strike. Additionally, it doesn’t have to make a Disorderly Charge (therefore gaining Charge benefits as normal).

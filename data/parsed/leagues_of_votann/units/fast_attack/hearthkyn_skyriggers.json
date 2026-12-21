@@ -167,13 +167,8 @@
             "constraint": {
                 "type": "one"
             },
-            "choices": [
-                {
-                    "name": "Theyn",
-                    "points": 5
-                }
-            ],
-            "inline_pts": null,
+            "choices": [],
+            "inline_pts": 5,
             "variant_link": "Theyn",
             "is_unique_per_army": false
         }

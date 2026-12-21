@@ -2918,7 +2918,10 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
     for (const m of unit.equipped_with.matchAll(/([A-Za-z][A-Za-z '\-]*(?:\/[A-Za-z][A-Za-z '\-]*)*)\s*:\s*([^.]+)\./g)) {
       const owners = m[1].split('/').map(s => s.trim());
       for (const wName of m[2].split(',').map(s => s.trim())) {
-        weaponOwners.set(wName, [...(weaponOwners.get(wName) ?? []), ...owners]);
+        // Keyed lower-case: the sheet spells a weapon one way in equipped_with ("Jokaero digital weapons") and another in the
+        // profile table ("Jokaero Digital Weapons - Beams"); a missed match counts the weapon for the whole warband.
+        const ownerKey = wName.toLowerCase();
+        weaponOwners.set(ownerKey, [...(weaponOwners.get(ownerKey) ?? []), ...owners]);
       }
     }
     // The Servitor's swap group grants "Shock charger" automatically alongside whichever of its
@@ -2932,7 +2935,7 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
     for (const grp of groups) {
       grp.weapons = grp.weapons.filter(w => {
         if (baseName(w.name) === 'Shock charger') return servitorSwapBought;
-        const owners = weaponOwners.get(baseName(w.name));
+        const owners = weaponOwners.get(baseName(w.name).toLowerCase());
         // Not named in equipped_with at all: an option-group-bought weapon (the Servitor's Heavy
         // bolter/Multi-melta/Plasma cannon swap, the Missionary's Eviscerator) already gated by
         // its own purchase quantity — leave it alone.
@@ -2950,7 +2953,7 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
         // Swapped away: "Any Servitor may swap their Paired shock chargers ..." takes one pair off per swap.
         const swappedAway = unit.option_groups.reduce((s, g, gi) => s + ((g.replaces ?? []).some(r => r.toLowerCase() === bn.toLowerCase()) ? qtyOf(gi) : 0), 0);
         if (bn === 'Shock charger') { ov.set(w.name, servitorSwapGi >= 0 ? qtyOf(servitorSwapGi) : 0); continue; }
-        const owners = weaponOwners.get(bn);
+        const owners = weaponOwners.get(bn.toLowerCase());
         if (owners) { ov.set(w.name, Math.max(0, [...new Set(owners)].reduce((s, o) => s + (item.modelSizes?.[o] ?? 0), 0) - swappedAway)); continue; }
         let bought = 0;
         unit.option_groups.forEach((g, gi) => {

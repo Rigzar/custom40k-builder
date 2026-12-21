@@ -26,7 +26,7 @@
     "Greater Daemon": "The model has a 4+ ward save.",
     "Haste(x”)": "The Infantry model gains x” increased movement for Advance movement.",
     "Hit & Run": "After all models in a melee combat have been activated (but before the Combat Result is determined), the unit may move 3D6\" away from the enemy in a straight line. The unit may not get into engagement range with another enemy unit with this move. The unit cannot consolidate after making this move. Enemy units cannot pursue and must make a 3” consolidation move if able.",
-    "Hunter": "The unit does not scatter when being set up via Deep Strike. Additionally, it gains Charge benefits normally and doesn't have to make a Disorderly Charge.",
+    "Hunter": "The unit does not scatter when being set up via Deep Strike. Additionally, it doesn’t have to make a Disorderly Charge (therefore gaining Charge benefits as normal).",
     "Infiltrator": "During deployment, a unit with this ability can be declared as an Infiltrator. After all normal deployment is complete, Infiltrators can be deployed anywhere on the battlefield, maintaining: 18\" distance from enemy units if in direct line of sight. 12\" distance if out of line of sight. Units deployed this way cannot make a Vanguard move. Simultaneous Units: If both players have Infiltrator units, alternate deploying them, starting with the player who deployed first.",
     "Massive(X)": "The model occupies X additional spaces in transport vehicles.",
     "Mindless": "The unit automatically passes every Leadership test. It can contest mission objectives, but never hold them.",

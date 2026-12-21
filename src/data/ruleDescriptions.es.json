@@ -72,7 +72,7 @@
  "greater daemon": "El modelo tiene una salvación Ward de 4+.",
  "haste": "El modelo de Infantería gana {X}\" de movimiento adicional en el movimiento de Advance.",
  "hit & run": "Después de que todos los modelos de un cuerpo a cuerpo hayan sido activados (pero antes de determinar el Resultado del Combate), la unidad puede moverse 3D6\" alejándose del enemigo en línea recta. La unidad no puede entrar en rango de combate con otra unidad enemiga con este movimiento. La unidad no puede consolidar tras este movimiento. Las unidades enemigas no pueden perseguir y deben hacer un movimiento de consolidación de 3\" si pueden.",
- "hunter": "La unidad no se dispersa al desplegarse mediante Deep Strike. Además, obtiene los beneficios de Charge con normalidad y no tiene que hacer una Disorderly Charge.",
+ "hunter": "La unidad no se dispersa al desplegarse mediante Deep Strike. Además, no tiene que hacer una Disorderly Charge (por tanto, obtiene los beneficios de Charge con normalidad).",
  "infiltrator": "Durante el despliegue, una unidad con esta habilidad puede declararse Infiltrator. Una vez completado todo el despliegue normal, los Infiltrators pueden desplegarse en cualquier lugar del campo de batalla, manteniendo: 18\" de distancia a las unidades enemigas si hay línea de visión directa, 12\" si no la hay. Las unidades desplegadas así no pueden hacer un movimiento Vanguard. Unidades simultáneas: si ambos jugadores tienen unidades Infiltrator, las despliegan alternativamente, empezando por el jugador que desplegó primero.",
  "massive": "El modelo ocupa {X} espacios adicionales en los vehículos de transporte.",
  "mindless": "La unidad supera automáticamente todas las pruebas de Liderazgo. Puede disputar objetivos de misión, pero nunca mantenerlos.",
