@@ -17,7 +17,7 @@
  */
 import overrides from '../data/wiki-translations.json';
 import { WIKI_BUILTIN } from './i18n-builtin';
-import { setRuleLanguage, localiseAbility } from '../vendor/src/data/coreRules';
+import { setRuleLanguage, setRuleOverrides, localiseAbility } from '../vendor/src/data/coreRules';
 import { jaProse } from '../vendor/src/utils/jaProse';
 import RU_RULES from '../vendor/src/data/ruleDescriptions.ru.json';
 import JA_RULES from '../vendor/src/data/ruleDescriptions.ja.json';
@@ -149,6 +149,18 @@ export function wtf(key: WikiKey, vars: Record<string, string | number>): string
 const BUILTIN_RULES: Partial<Record<WikiLang, Record<string, string>>> = { ru: RU_RULES, ja: JA_RULES, es: ES_RULES };
 /** Corrections that win over the admin-edited text: a German Armorbane that still described the pre-1.4x rule, and rules the admin never translated. */
 const RULE_FIXES: Partial<Record<WikiLang, Record<string, string>>> = { de: DE_RULE_FIXES };
+/**
+ * The shared rules module (also used by the unit pages: special-rule texts, tooltips) reads its translations from
+ * RULE_OVERRIDES, which the app fills from the database. The static wiki has no database, so without this the glossary
+ * PAGE was translated but every datasheet showed the same rule in English. Same priority as wtContent: corrections first,
+ * then the admin-edited texts of wiki-translations.json (the built-in es/ru/ja texts are already inside the module).
+ */
+{
+  const desc: Record<string, string> = {};
+  for (const [id, text] of Object.entries(O[WIKI_LANG]?.glossary ?? {})) desc[`rule.${id}.desc`] = text;
+  for (const [id, text] of Object.entries(RULE_FIXES[WIKI_LANG] ?? {})) desc[`rule.${id}.desc`] = text;
+  setRuleOverrides({ [WIKI_LANG]: desc });
+}
 export function wtContent(namespace: 'glossary' | 'armyRules', id: string, english: string): string {
   const builtin = namespace === 'glossary' ? BUILTIN_RULES[WIKI_LANG]?.[id] : undefined;
   const fixed = namespace === 'glossary' ? RULE_FIXES[WIKI_LANG]?.[id] : undefined;

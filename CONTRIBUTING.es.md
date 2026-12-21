@@ -391,7 +391,6 @@ wiki/           La wiki (Astro, cinco idiomas) — se compila aparte con `npm ru
 UnwiseGetData/  El script de actualización desde las hojas del colaborador del autor (Python) — ver "Auto-actualización de unidades"
 scripts/        Herramientas y guards (en .gitignore; un núcleo está versionado)
 .github/        CI, CodeQL y el workflow de actualización de unidades (update-units.yml)
-tts/            Mod de Tabletop Simulator (Lua) + su test headless
 ```
 
 ### Navegación — los cuatro pasos
@@ -774,42 +773,7 @@ quinta afirmación y tiene su propio guard, `scripts/check_jump_pack_deep_strike
 
 ### Exportar a Tabletop Simulator
 
-Un ejército montado aquí se puede exportar a una mesa de Tabletop Simulator. Son dos mitades que
-hay que cambiar juntas:
-
-| Archivo | Función |
-|---|---|
-| `src/utils/ttsExport.ts` | Construye el payload y lo descarga (el botón **TTS** de la vista de impresión) |
-| `tts/Custom40k.lua` | El mod: lee ese payload y crea las cartas |
-| `tts/Custom40kTable.lua` | El mod todo en uno (script Global): enlazador de miniaturas, reglas, seguimiento de batalla, calculadora de ataque, poderes, misiones. Lee el mismo payload más sus campos `rules`, `game`, `joinedTo` y `grantsToUnit` |
-| `tts/build_tokens.cjs`, `public/tts/tokens/` | Dibuja las imágenes de los tokens de orden y de Battleshock que el mod de mesa coloca junto a las unidades (`npm i --no-save sharp`, luego `node tts/build_tokens.cjs`). Los nombres de archivo son el contrato con `TOKEN_FILES` en `Custom40kTable.lua`; la mesa los carga desde el sitio desplegado |
-| `tts/Custom40kInstaller.lua`, `tts/build_installer.cjs`, `public/tts/Custom40kTable.lua` | Un objeto que instala / actualiza el mod en cualquier mesa descargando la copia pública del script. Tras cambiar `Custom40kTable.lua` ejecuta `node tts/build_installer.cjs` (actualiza la copia pública y el objeto guardado) y haz push; `node tts/test/run_installer.cjs` falla mientras la copia esté desactualizada |
-
-**El mod no lleva codex, a propósito.** La app resuelve el ejército antes — con el mismo
-`resolveUnitProfile` que usan la ficha de unidad y la vista de impresión — así que lo que se
-exporta son stats finales, perfiles de arma finales y texto de reglas real. El Lua nunca necesita
-conocer una regla de Custom40k, y actualizar un codex nunca obliga a resubir el ítem del Workshop.
-Mantenelo así: si te encontrás metiendo lógica de reglas en el Lua, el arreglo va en la exportación.
-
-`TTS_SCHEMA` (TypeScript) y `SCHEMA` (Lua) tienen que coincidir; subí los dos juntos cuando cambie
-la forma del payload.
-
-**Esquema 2 (loadouts).** Una unidad cuyos modelos llevan equipo distinto se exporta como una entrada de `models[]` por loadout, cada una con un `count` entero y una lista `modelWeapons` que apunta a `weapons[].id`. La división es `splitGroup()` en `ttsExport.ts`; lee los grupos de armas del resolver, así que un recuento mal ahí es un problema del resolver o de la hoja, no del export. Tras tocarlo, ejecutá `npx tsx scripts/_tts_sweep.ts` (cada unidad x cada opción x dos tamaños; indica qué unidades salen con `loadoutsExact: false` y por qué) y `npx tsx scripts/_tts_one.ts <facción> "<unidad>" '<optionQty json>'` para mirar una.
-
-**El Lua tiene test — ejecutalo antes de tocarlo.** TTS no tiene modo headless, así que el script
-corre bajo la VM de Lua `fengari` con los globales de TTS simulados, alimentado con una
-exportación real:
-
-```
-npx jiti tts/test/makeExport.ts "Codex/<un ejército guardado>.json" army.json
-node tts/test/run.cjs army.json          # agregá --dump para leer las cartas renderizadas
-node tts/test/run_table.cjs army.json    # el script Global todo en uno: pulsa cada pestaña y comprueba el XML y las cuentas
-```
-
-Su primera ejecución encontró cuatro bugs antes de que el archivo llegara al juego; el peor: en Lua
-`ipairs` se detiene en el primer hueco `nil` de una tabla literal, lo que borraba en silencio la
-línea de alcance/objetivo/duración de cada rezo — rompiendo justo lo que v1.70 acababa de arreglar.
-Ver `tts/README.md`.
+Un ejército montado aquí todavía se puede exportar como archivo para Tabletop Simulator (el botón **TTS** de la vista de impresión, `src/utils/ttsExport.ts`). Exporta el ejército ya resuelto — por el mismo `resolveUnitProfile` que usan la ficha de unidad y la vista de impresión —, así que quien lea el archivo nunca necesita una copia del códice. El mod de Tabletop Simulator que lo leía (las carpetas `tts/` y `public/tts/`) se eliminó el 2026-12-21 y se rehará desde cero; está en el historial de git anterior a esa fecha, el botón **TTS** y la exportación se quedan. `TTS_SCHEMA` es la versión del payload: súbela cuando cambie su forma. `_tts_sweep.ts` y `_tts_one.ts` comprueban la exportación.
 
 ### Cuándo editar los archivos de legado
 
@@ -1026,7 +990,7 @@ admins, igual que Campaign.
 | una actualización de unidades desde las hojas | `check_unit_update.cjs` |
 | Gitfinda | `_gitfinda_test.mjs`, `_gitfinda_time_test.ts` |
 | nombres en katakana, encabezados de opciones, traducciones del changelog | `_ja_names_test.ts`, `_headers_test.ts`, `_changelog_align_test.ts` |
-| la exportación a TTS | `_tts_sweep.ts`, `_tts_one.ts`, `tts/test/run.cjs` |
+| la exportación a TTS | `_tts_sweep.ts`, `_tts_one.ts` |
 
 \* los guards de las secciones de arriba que no están en esta tabla son locales del mantenedor; la regla que fijan está descrita allí.
 

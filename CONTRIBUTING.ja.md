@@ -391,7 +391,6 @@ wiki/           Wiki（Astro、5言語）— wiki/ の中で `npm run build` を
 UnwiseGetData/  作者の協力者によるシート更新スクリプト（Python）— 「ユニット自動更新」を参照
 scripts/        開発ツールとガード（.gitignore対象；中核部分は管理対象）
 .github/        CI、CodeQL、ユニット更新のワークフロー（update-units.yml）
-tts/            Tabletop Simulatorのmod（Lua）とそのヘッドレステスト
 ```
 
 ### ナビゲーション — 4つのステップ
@@ -699,32 +698,7 @@ npx tsx scripts/check_unit_types.ts
 
 ### Tabletop Simulatorへのエクスポート
 
-ここで作った軍勢はTabletop Simulatorのテーブルにエクスポートできます。2つの半分で、一緒に変更しなければなりません：
-
-| ファイル | 役割 |
-|---|---|
-| `src/utils/ttsExport.ts` | ペイロードを作ってダウンロードする（印刷ビューの**TTS**ボタン） |
-| `tts/Custom40k.lua` | mod：そのペイロードを読んでカードを生成する |
-| `tts/Custom40kTable.lua` | オールインワンのテーブルmod（Globalスクリプト）：ミニチュア紐付け、ルール、バトル進行、攻撃計算、サイキックパワー、ミッション。同じペイロードと `rules`、`game`、`joinedTo`、`grantsToUnit` フィールドを読みます |
-| `tts/build_tokens.cjs`、`public/tts/tokens/` | テーブルmodがユニットの横に置くオーダーとバトルショックのトークン画像を描画します（`npm i --no-save sharp` のあと `node tts/build_tokens.cjs`）。ファイル名は `Custom40kTable.lua` の `TOKEN_FILES` との取り決めで、テーブルは公開サイトから読み込みます |
-| `tts/Custom40kInstaller.lua`、`tts/build_installer.cjs`、`public/tts/Custom40kTable.lua` | スクリプトの公開コピーをダウンロードして、どのテーブルにもテーブルmodをインストール／更新するオブジェクト。`Custom40kTable.lua` を変更したら `node tts/build_installer.cjs`（公開コピーと保存オブジェクトを更新）を実行してpushします。コピーが古い間は `node tts/test/run_installer.cjs` が失敗します |
-
-**modは意図的にコーデックスを持ちません。** アプリが先に軍勢を解決します — ユニットカードと印刷ビューが使うのと同じ `resolveUnitProfile` で — なので、出荷されるのは最終的な能力値、最終的な武器プロフィール、実際のルールテキストです。
-LuaがCustom40kのルールを知る必要は決してなく、コーデックスの更新でWorkshopのアイテムを再アップロードする必要もありません。そのままにしてください：Luaにルールのロジックを足したくなったら、直すべきはエクスポート側です。
-
-`TTS_SCHEMA`（TypeScript）と `SCHEMA`（Lua）は一致しなければなりません；ペイロードの形が変わるときは両方を一緒に上げてください。
-
-**スキーマ2（ロードアウト）。** モデルが異なる装備を持つユニットは、ロードアウトごとに1つの `models[]` エントリとしてエクスポートされ、それぞれ整数の `count` と、`weapons[].id` を指す `modelWeapons` のリストを持ちます。分割は `ttsExport.ts` の `splitGroup()` が行います；リゾルバーの武器グループを読むので、そこでの数の誤りはリゾルバーかシートの問題であり、エクスポートの問題ではありません。触った後は `npx tsx scripts/_tts_sweep.ts`（全ユニット×単独のオプションすべて×2つのサイズ；どのユニットが `loadoutsExact: false` になるかと理由を出力します）と、1つを見るための `npx tsx scripts/_tts_one.ts <勢力> "<ユニット>" '<optionQty json>'` を実行してください。
-
-**Luaはテストされています — 触る前にテストを実行してください。** TTSにはヘッドレスモードがないので、スクリプトは `fengari` のLua VMの下でTTSのグローバルをスタブにして、実際のエクスポートを与えて実行されます：
-
-```
-npx jiti tts/test/makeExport.ts "Codex/<保存した軍勢>.json" army.json
-node tts/test/run.cjs army.json          # --dump を付けると描画されたカードを読めます
-node tts/test/run_table.cjs army.json    # オールインワンのGlobalスクリプト：全タブをクリックし、XMLと計算を検証します
-```
-
-最初の実行で、ファイルがゲームに届く前に4つのバグが見つかりました。最悪だったのは、Luaの `ipairs` がテーブルリテラルの最初の `nil` の穴で止まることで — これが各祈りの射程／ターゲット／持続の行を黙って消し、v1.70が直したばかりのものをちょうど再び壊しました。`tts/README.md` を参照してください。
+ここで作った軍勢は、引き続きTabletop Simulator用のファイルとしてエクスポートできます（印刷ビューの**TTS**ボタン、`src/utils/ttsExport.ts`）。軍勢は解決済みの状態で出力されます — ユニットカードや印刷ビューと同じ `resolveUnitProfile` を通すため、ファイルを読む側がコデックスのコピーを持つ必要はありません。このファイルを読んでいたTabletop Simulatorのmod（`tts/` と `public/tts/` フォルダ）は2026-12-21に削除され、ゼロから作り直します。それ以前のgit履歴に残っています。**TTS**ボタンとエクスポートは残ります。`TTS_SCHEMA` はペイロードのバージョンです：形が変わるときに上げてください。`_tts_sweep.ts` と `_tts_one.ts` がエクスポートを検証します。
 
 ### ガード — どれを実行するか
 
@@ -739,7 +713,7 @@ node tts/test/run_table.cjs army.json    # オールインワンのGlobalスク�
 | シートからのユニット更新 | `check_unit_update.cjs` |
 | Gitfinda | `_gitfinda_test.mjs`、`_gitfinda_time_test.ts` |
 | カタカナの名前、オプションの見出し、変更履歴の翻訳 | `_ja_names_test.ts`、`_headers_test.ts`、`_changelog_align_test.ts` |
-| TTSエクスポート | `_tts_sweep.ts`、`_tts_one.ts`、`tts/test/run.cjs` |
+| TTSエクスポート | `_tts_sweep.ts`、`_tts_one.ts` |
 
 \* 上のセクションにあるガードのうち、この表にないものはメンテナーのローカルにあります；それらが固定するルールはそのセクションに書かれています。
 

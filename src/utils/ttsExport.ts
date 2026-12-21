@@ -25,8 +25,9 @@ import { CHAOS_MARKS_GOD } from '../types/keywords';
  * The payload deliberately mirrors what Print View shows, because that is the view that has always
  * been "the army as it actually plays".
  *
- * Consumed by `tts/Custom40k.lua`. Bump `schema` when the shape changes so the mod can refuse a
- * payload it does not understand instead of silently rendering half a datasheet.
+ * The Tabletop Simulator mod that first read this file (the `tts/` folder) was removed on 2026-12-21 and will be rebuilt from scratch; the export
+ * itself stays, others use it. Bump `schema` when the shape changes so a reader can refuse a payload it does not understand
+ * instead of silently rendering half a datasheet.
  */
 
 export const TTS_SCHEMA = 2;

@@ -412,7 +412,6 @@ wiki/           The wiki (Astro, five languages) — built separately with `npm 
 UnwiseGetData/  The author's collaborator's sheet-update script (Python) — see "Unit auto-update"
 scripts/        Dev tools and guards (git-ignored; a core set is tracked)
 .github/        CI, CodeQL and the unit-update workflow (update-units.yml)
-tts/            Tabletop Simulator mod (Lua) + its headless test
 ```
 
 ### Navigation — the four steps
@@ -808,40 +807,7 @@ Infantry's "gains Deep Strike" is the fifth builder-owned statement and has its 
 
 ### Tabletop Simulator export
 
-An army built here can be exported to a Tabletop Simulator table. It is two halves that must be
-changed together:
-
-| File | Job |
-|---|---|
-| `src/utils/ttsExport.ts` | Builds the payload and downloads it (the **TTS** button in Print View) |
-| `tts/Custom40k.lua` | The mod: reads that payload and spawns the cards |
-| `tts/Custom40kTable.lua` | The all-in-one table mod (Global script): binder, rules, battle tracker, attack calculator, powers, missions. Reads the same payload plus its `rules`, `game`, `joinedTo` and `grantsToUnit` fields |
-| `tts/build_tokens.cjs`, `public/tts/tokens/` | Draws the order and Battleshock token images the table mod spawns beside units (`npm i --no-save sharp`, then `node tts/build_tokens.cjs`). The file names are the contract with `TOKEN_FILES` in `Custom40kTable.lua`; the table loads them from the deployed site |
-| `tts/Custom40kInstaller.lua`, `tts/build_installer.cjs`, `public/tts/Custom40kTable.lua` | An object that installs / updates the table mod on any table by downloading the public copy of the script. After changing `Custom40kTable.lua` run `node tts/build_installer.cjs` (refreshes the public copy and the saved object) and push; `node tts/test/run_installer.cjs` fails while the copy is stale |
-
-**The mod carries no codex, on purpose.** The app resolves the army first — through the same
-`resolveUnitProfile` the unit card and Print View use — so what ships is final stats, final weapon
-profiles and real rules text. The Lua never has to know a Custom40k rule, and a codex update never
-means re-uploading the Workshop item. Keep it that way: if you find yourself adding rules logic to
-the Lua, the fix belongs in the export instead.
-
-`TTS_SCHEMA` (TypeScript) and `SCHEMA` (Lua) must match; bump both together when the payload shape
-changes.
-
-**Schema 2 (loadouts).** A unit whose models carry different gear is exported as one `models[]` entry per loadout, each with an integer `count` and a `modelWeapons` list pointing at `weapons[].id`. The splitting is `splitGroup()` in `ttsExport.ts`; it reads the resolver's weapon groups, so a wrong count there is a resolver or sheet problem, not an export one. After touching it run `npx tsx scripts/_tts_sweep.ts` (every unit x every single option x two sizes; it prints which units come out `loadoutsExact: false` and why) and `npx tsx scripts/_tts_one.ts <faction> "<unit>" '<optionQty json>'` to look at one.
-
-**The Lua is tested — run the test before you touch it.** TTS has no headless mode, so the script
-runs under the `fengari` Lua VM with TTS's globals stubbed, fed a real export:
-
-```
-npx jiti tts/test/makeExport.ts "Codex/<a saved army>.json" army.json
-node tts/test/run.cjs army.json          # add --dump to read the rendered cards
-node tts/test/run_table.cjs army.json    # the all-in-one Global script: clicks every tab, checks the XML and the maths
-```
-
-Its first run caught four bugs before the file ever reached the game, the worst being that Lua's
-`ipairs` stops at the first `nil` hole in a table literal — which silently deleted every prayer's
-range/target/duration line, re-breaking exactly what v1.70 had just fixed. See `tts/README.md`.
+An army built here can still be exported as a file for Tabletop Simulator (the **TTS** button in Print View, `src/utils/ttsExport.ts`). It exports the army fully resolved — through the same `resolveUnitProfile` the unit card and Print View use — so whoever reads the file never needs a copy of the codex. The Tabletop Simulator mod that read it (the `tts/` and `public/tts/` folders) was removed on 2026-12-21 and will be rebuilt from scratch; it is in git history before that date, the **TTS** button and the export stay. `TTS_SCHEMA` is the payload's version: bump it when the shape changes. `_tts_sweep.ts` and `_tts_one.ts` check the export.
 
 ### Guards — which one to run
 
@@ -856,7 +822,7 @@ range/target/duration line, re-breaking exactly what v1.70 had just fixed. See `
 | a unit update from the sheets | `check_unit_update.cjs` |
 | Gitfinda | `_gitfinda_test.mjs`, `_gitfinda_time_test.ts` |
 | katakana names, option headings, changelog translations | `_ja_names_test.ts`, `_headers_test.ts`, `_changelog_align_test.ts` |
-| the TTS export | `_tts_sweep.ts`, `_tts_one.ts`, `tts/test/run.cjs` |
+| the TTS export | `_tts_sweep.ts`, `_tts_one.ts` |
 
 \* the guards in the sections above that are not in this table are maintainer-local; the rule they pin is described there.
 
