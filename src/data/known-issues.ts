@@ -87,9 +87,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-skirmish-hide-switch-covers-datasheet-caps-only-01",
-    status: "known",
+    status: "fixed",
     title: "SKIRMISH — the \"hide units that are not legal\" switch hides only what the datasheet bars, not the point caps or Squadrons",
-    description: "Added 2026-12-07 at TeCrisis's request (Battle Setup, Skirmish only). It hides the units barred before anything is bought: a 2+ armour save, a ward save of 4+ or better from the unit's own abilities, Toughness above 8, a combined armour value above 34. It does NOT hide a unit whose cheapest build already breaks a points cap (HQ over 150, any other non-Troops over 300), nor a Squadron beyond one model (that one is a size you choose, not a fixed fact of the datasheet). A unit that is exactly on armour value 34 or Toughness 8 is also shown, because one such unit is allowed. A unit built from optional model groups (the Henchman Warband with its 2+ Crusaders) is hidden only if every build of it is barred. scripts/check_skirmish_hide.ts runs every unit of every faction through the validator and the filter and fails if they disagree.",
+    description: "Added 2026-12-07 at TeCrisis's request (Battle Setup, Skirmish only). It hides the units barred before anything is bought: a 2+ armour save, a ward save of 4+ or better from the unit's own abilities, Toughness above 8, a combined armour value above 34. FIXED 2026-12-21 (the points caps went in with ca854334, reported by TeCrisis with the Wraithseer): it also hides a unit whose cheapest build already breaks a points cap (HQ over 150, any other non-Troops over 300, whatever slot the unit really occupies) and a unit that starts with a Damage 3+ weapon it cannot drop. It still does not hide a Squadron beyond one model, on purpose: that is a size you choose, not a fixed fact of the datasheet. A unit that is exactly on armour value 34 or Toughness 8 is also shown, because one such unit is allowed. A unit built from optional model groups (the Henchman Warband with its 2+ Crusaders) is hidden only if every build of it is barred. scripts/check_skirmish_hide.ts runs every unit of every faction through the validator and the filter and fails if they disagree.",
   },
   {
     id: "ki-necrons-yngir-allied-ctan-shard-01",
@@ -123,9 +123,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-orks-dakkarig-equipped-with-empty-01",
-    status: "known",
+    status: "fixed",
     title: "Orks Big Mek Dakkarig: the sheet's \"equipped with\" line names no weapons",
-    description: "Orks 1.9 adds the Big Mek Dakkarig (a Walker, 250 points, one per Big Mek, no HQ slot). Its tab reads \"A Big Mek Dakkarig is equipped with:\" and then nothing, although the weapon table lists the Blitzkannon and the Multi-busta launcha. The app lists both; the sheet needs the line completed (Dominic).",
+    description: "Orks 1.9 adds the Big Mek Dakkarig (a Walker, 250 points, one per Big Mek, no HQ slot). Its tab reads \"A Big Mek Dakkarig is equipped with:\" and then nothing, although the weapon table lists the Blitzkannon and the Multi-busta launcha. FIXED 2026-12-21: the Orks 1.9 sheet now reads \"A Big Mek Dakkarig is equipped with: Blitzkannon; Multi-busta launcha.\", and the app already carried both.",
   },
   {
     id: "ki-dec04-sheet-notes-sm-custodes-orks-01",
