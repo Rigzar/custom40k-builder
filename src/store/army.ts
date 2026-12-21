@@ -14,6 +14,7 @@ import { applyUnitRenames, applyArmoryRenames, applyOptionGroupRemovals, migrate
 import { findArmoryItem } from '../engine/resolver';
 import { isPsykerOnlyTrait, traitExcludesUnit } from '../engine/traitEffects';
 import { parseInvSaveFromAbilities, wardSaveIn } from '../engine/equipMods';
+import { ownWardAbilities } from '../lib/wardSave';
 import { effectiveSubfactions, traitRequiredSubfaction } from '../engine/codex_dark_eldar/subfaction';
 import { armoryItemsLostByDeselecting, repairOrphanedArmory, dropLegacyArmory, dropMarkArmory } from '../utils/armoryGuard';
 import { enforcerWeaponBonus } from '../lib/supportSystems';
@@ -65,7 +66,9 @@ function alreadyHasArmorSave4Plus(unit: Unit, item: RosterEntry, data: FactionDa
 /** Same exemption pattern, for Bionic Improvement's "...do not already have a ward
  *  save from their datasheet or Armory." */
 function alreadyHasInvulnSave(unit: Unit, item: RosterEntry, data: FactionData): boolean {
-  if (parseInvSaveFromAbilities(unit.abilities ?? []) !== null) return true;
+  // Only the lines that apply to THIS roster entry: a datasheet prints its optional wargear's rule text beside its innate rules
+  // (Honor Guard: "Bladeguard: The model gains the Warded ability"), and an unbought one is not a ward save the unit has.
+  if (parseInvSaveFromAbilities(ownWardAbilities(unit, item)) !== null) return true;
   return (item.armory ?? []).some(sel => {
     const ai = findArmoryItem(data, sel);
     return wardSaveIn(ai?.desc) !== null;

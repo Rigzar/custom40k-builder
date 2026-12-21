@@ -27,6 +27,7 @@ import { findArmoryItem, isOptionAvailable, resolveUnitProfile } from './resolve
 import { enforcerWeaponBonus, enforcerCount, supportSystemCap, supportSystemsOwned } from '../lib/supportSystems';
 import { secondTraitGate, archetypeRequiredLegacy, unitRequiredLegacy, unitRequiredArchetype, archetypeOpensUnit, primarchOpened } from '../lib/legacyGatedChoices';
 import { parseInvSaveFromAbilities, wardSaveIn } from './equipMods';
+import { ownWardAbilities } from '../lib/wardSave';
 import { parseEquipMods, isUniqueItem, weaponCopiesPerModel, enhancementsUniquePerArmy } from './equipMods';
 import { CSM_LEGACY_ITEM_RESTRICTIONS, csmLegacySlotBonus, legacySlotBonusOnly } from './codex_csm/legacies';
 import { getAssassinAccessAlignment, entryHasKeyword } from './keywords';
@@ -2324,7 +2325,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
       if (!u || u.is_vehicle) continue; // vehicles use the Iron Repair effect, not inv save
       // Check datasheet abilities for inv save — uses parseInvSaveFromAbilities for consistency
       // with the InvSv stat display (same source of truth).
-      const hasInvFromDatasheet = parseInvSaveFromAbilities(u.abilities ?? []) !== null;
+      const hasInvFromDatasheet = parseInvSaveFromAbilities(ownWardAbilities(u, item)) !== null;
       // Check armory selections for inv-save items
       const hasInvFromArmory = item.armory.some(a => INV_SAVE_ARMORY_ITEMS.has(a.itemName));
       if (hasInvFromDatasheet || hasInvFromArmory) {
