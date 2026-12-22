@@ -424,6 +424,9 @@ scripts/        開発ツールとガード（.gitignore対象；中核部分は
 | `resolver.ts` | ユニットプロフィールの解決 — マーク、バリアント、アーキタイプを適用し、`FACTION_RESOLVERS` に振り分ける；武器グループ（`computeWeaponGroups`）と数（`modelRowCounts`、`fillMissingWeaponCounts`）を作る |
 | `slotUsage.ts` | リストが各ロールのスロットをいくつ使うかと Army Organisation Plan(`getSlotUsage`、`getAopState`)。`validators.ts` が再エクスポートします |
 | `freeSlots.ts` | ユニットをスロットから外すすべてのルール(`computeFreeSlotAdjustments` とユニットごとの `compute...FreeSlots`)。`validators.ts` が再エクスポートします |
+| `validation/archetypeRules.ts` | `validateArmy` のアーキタイプ・Legacy・マーク・軍団のチェック(約1,400行):ルールごとに1セクションで、それぞれ `ctx.items` に書き込みます |
+| `validation/alliedArchetypeRules.ts` | 同盟分遣隊の固有アーキタイプに対する同じチェック |
+| `validation/platoonRatios.ts` | 帝国防衛軍の Platoon の編成比率(ki-45b) |
 | `archetypes/base.ts` | `ArchetypeRule` の形（アーキタイプが設定できるすべてのフラグ）＋デフォルトの `BASE` — 全勢力で共通 |
 | `archetypes/index.ts` | `ARCHETYPE_RULES` — 全勢力の全アーキタイプを名前で引く |
 | `legacies.ts` | `getLegacyStructuredNotes(faction, name)` / `getLegacyExtraPower(faction, name)` — 各勢力の `codex_<faction>/legacies.ts` を読む勢力横断のディスパッチャー |
@@ -913,7 +916,7 @@ data/parsed/
   - **タイプと能力は同じものではありません。** `"Jump Pack Infantry"` はユニットの**タイプ**（Deep Strikeを与える）；`"Jump pack"` は**能力**（与えない）。データシートが文字どおり言っていることをモデル化してください。
 - **`OptionGroup.per_model`** — データシートが「for +X points **per model**」（または「...receive one of the following upgrades **per model**」）と言うインラインオプション、または通常の `choices[]` グループで `true` にします。ポイントエンジンは、ユニット全体で1回ではなく、`inline_pts × ユニットのサイズ`（インライン）または `choice.points × qty × ユニットのサイズ`（選択肢）を課金します。1回限りのインラインオプション（サージェント1人の昇格）と、「every model may swap X」のグループ（`qty` がすでに選んだ数と等しい）は設定しないままにします。
 - **`equipMods.ts`** — アーモリーのアイテムの `desc` から `+stat`、セーブ、引用された能力を解析します。引用されたユニットタイプの語はスキップし（タイプのシステムが扱う）、付与される能力をユニットの基本の能力に対して重複排除します。
-- **Skirmishの装備の上限**は `validators.ts`（`eng.statCaps` ブロックの中）にあります。Missions補足の制限を強制します：2+のアーマーセーブ、4+以上のインヴァルン、T8+、Damage 3の武器、Uniqueのアーモリーアイテム2つ以上を得られない — すべてMissionsとCore Rulesのドキュメント（`Codex/*.docx`）に基づきます。新しい上限はUIではなくここに追加してください。
+- **Skirmishの装備の上限**は `validation/alliedArchetypeRules.ts`（`eng.statCaps` ブロックの中）にあります。Missions補足の制限を強制します：2+のアーマーセーブ、4+以上のインヴァルン、T8+、Damage 3の武器、Uniqueのアーモリーアイテム2つ以上を得られない — すべてMissionsとCore Rulesのドキュメント（`Codex/*.docx`）に基づきます。新しい上限はUIではなくここに追加してください。
 
 > **文字コード（文字化け）：** JSONやTSのデータを手で編集するときは、ファイルをUTF-8に保ってください。`â€"`（本来は `—`）のような文字化けはコピー＆ペーストで紛れ込みます；`scripts/_scan_mojibake.cjs` が検出します。リッチテキストのエディタから貼り付けないでください。
 

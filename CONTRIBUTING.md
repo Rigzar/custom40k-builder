@@ -448,6 +448,9 @@ screen a player can reach must have a visible way out that does not destroy thei
 | `resolver.ts` | Unit profile resolution — applies marks, variants, archetypes, dispatches to `FACTION_RESOLVERS`; builds the weapon groups (`computeWeaponGroups`) and the counts (`modelRowCounts`, `fillMissingWeaponCounts`) |
 | `slotUsage.ts` | How many slots of each role a roster occupies and the Army Organisation Plans (`getSlotUsage`, `getAopState`); re-exported by `validators.ts` |
 | `freeSlots.ts` | Every rule that takes a unit out of a slot (`computeFreeSlotAdjustments` and the per-unit `compute...FreeSlots`); re-exported by `validators.ts` |
+| `validation/archetypeRules.ts` | The archetype, Legacy, Mark and Legion checks of `validateArmy` (about 1,400 lines): one section per rule, each pushing into `ctx.items` |
+| `validation/alliedArchetypeRules.ts` | The same checks for an Allied Detachment's own archetype |
+| `validation/platoonRatios.ts` | Imperial Guard Platoon grouping ratios (ki-45b) |
 | `archetypes/base.ts` | `ArchetypeRule` shape (every flag an archetype can set) + the `BASE` default — shared by every faction |
 | `archetypes/index.ts` | `ARCHETYPE_RULES` — every archetype for every faction, keyed by name |
 | `legacies.ts` | `getLegacyStructuredNotes(faction, name)` / `getLegacyExtraPower(faction, name)` — cross-faction dispatcher that reads each faction's `codex_<faction>/legacies.ts` |
@@ -1026,7 +1029,7 @@ Some rules can't be expressed by the description text alone — they need struct
   - **Type vs ability is not the same thing.** `"Jump Pack Infantry"` is a unit TYPE (gives Deep Strike); `"Jump pack"` is an ABILITY (does not). Model what the datasheet literally says.
 - **`OptionGroup.per_model`** — set `true` on an inline option OR a regular `choices[]` group whose datasheet says "for +X points **per model**" (or "...receive one of the following upgrades **per model**"). The points engine then charges `inline_pts × unit size` (inline) or `choice.points × qty × unit size` (choices) instead of once for the whole unit. Flat one-off inline options (promote one Sergeant) and "every model may swap X" groups (whose `qty` already equals the chosen count) leave it unset.
 - **`equipMods.ts`** — parses `+stat`, saves, and quoted abilities from an armory item's `desc`. It skips quoted unit-type words (they're handled by the type system) and de-duplicates granted abilities against the unit's base abilities.
-- **Skirmish equipment caps** live in `validators.ts` (inside the `eng.statCaps` block). They enforce the Missions-supplement restrictions: no gaining a 2+ armour save, 4+ or better invuln, T8+, a Damage-3 weapon, or more than one Unique armory item — all grounded in the Missions and Core Rules documents (`Codex/*.docx`). Add new caps here, not in the UI.
+- **Skirmish equipment caps** live in `validation/alliedArchetypeRules.ts` (inside the `eng.statCaps` block). They enforce the Missions-supplement restrictions: no gaining a 2+ armour save, 4+ or better invuln, T8+, a Damage-3 weapon, or more than one Unique armory item — all grounded in the Missions and Core Rules documents (`Codex/*.docx`). Add new caps here, not in the UI.
 
 > **Encoding (mojibake):** when editing JSON or TS data by hand, keep files UTF-8. Garbled sequences like `â€"` (should be `—`) creep in from copy-paste; `scripts/_scan_mojibake.cjs` detects them. Don't paste from rich-text editors.
 

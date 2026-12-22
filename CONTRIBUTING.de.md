@@ -431,6 +431,9 @@ sichtbaren Ausgang, der seine Arbeit nicht zerstoert.
 | `resolver.ts` | Einheitenprofil-Auflösung – wendet Zeichen, Varianten und Archetypen an, dispatcht an `FACTION_RESOLVERS` Baut die Waffengruppen (`computeWeaponGroups`) und die Anzahlen (`modelRowCounts`, `fillMissingWeaponCounts`). |
 | `slotUsage.ts` | Wie viele Slots jeder Rolle eine Liste belegt und die Army Organisation Plans (`getSlotUsage`, `getAopState`); wird von `validators.ts` re-exportiert |
 | `freeSlots.ts` | Jede Regel, die eine Einheit aus einem Slot nimmt (`computeFreeSlotAdjustments` und die `compute...FreeSlots` je Einheit); wird von `validators.ts` re-exportiert |
+| `validation/archetypeRules.ts` | Die Archetyp-, Legacy-, Mal- und Legion-Prüfungen von `validateArmy` (rund 1.400 Zeilen): ein Abschnitt je Regel, jeder schreibt in `ctx.items` |
+| `validation/alliedArchetypeRules.ts` | Dieselben Prüfungen für den eigenen Archetyp eines Verbündeten-Kontingents |
+| `validation/platoonRatios.ts` | Gruppierungsverhältnisse des Imperial-Guard-Platoons (ki-45b) |
 | `archetypes/base.ts` | `ArchetypeRule`-Form (jedes Flag, das ein Archetyp setzen kann) + der `BASE`-Standard |
 | `archetypes/index.ts` | `ARCHETYPE_RULES` – jeder Archetyp jeder Fraktion, nach Namen indiziert |
 | `legacies.ts` | `getLegacyStructuredNotes(faction, name)` / `getLegacyExtraPower(faction, name)` – fraktionsübergreifender Dispatcher, der das `codex_<fraktion>/legacies.ts` jeder Fraktion liest |
@@ -844,7 +847,7 @@ Manche Regeln lassen sich nicht allein über den Beschreibungstext ausdrücken �
   - **Typ und Fähigkeit sind nicht dasselbe.** `"Jump Pack Infantry"` ist ein Einheiten-TYP (gibt Deep Strike); `"Jump pack"` ist eine FÄHIGKEIT (nicht). Modelliere, was das Datenblatt wörtlich sagt.
 - **`OptionGroup.per_model`** — auf `true` setzen bei einer Inline-Option ODER einer normalen `choices[]`-Gruppe, deren Datenblatt "for +X points **per model**" sagt (oder "...receive one of the following upgrades **per model**"). Die Punkte-Engine berechnet dann `inline_pts × Einheitengröße` (inline) bzw. `choice.points × qty × Einheitengröße` (choices) statt einmalig für die ganze Einheit. Flache Einmal-Inline-Optionen (einen Sergeant befördern) und "every model may swap X"-Gruppen (deren `qty` schon der gewählten Anzahl entspricht) lassen es ungesetzt.
 - **`equipMods.ts`** — parst `+Stat`, Rettungswürfe und Fähigkeiten in Anführungszeichen aus dem `desc` eines Armory-Gegenstands. Es überspringt zitierte Einheitentyp-Wörter (die das Typsystem behandelt) und dedupliziert gewährte Fähigkeiten gegen die Basis-Fähigkeiten der Einheit.
-- **Skirmish-Ausrüstungs-Caps** liegen in `validators.ts` (im `eng.statCaps`-Block). Sie setzen die Beschränkungen des Missions-Supplements durch: kein Erlangen eines 2+ Rüstungswurfs, 4+ oder besseren Rettungswurfs, T8+, einer Schaden-3-Waffe oder mehr als eines Unique-Armory-Gegenstands — alles fundiert in den Dokumenten Missions und Core Rules (`Codex/*.docx`). Neue Caps hier hinzufügen, nicht in der UI.
+- **Skirmish-Ausrüstungs-Caps** liegen in `validation/alliedArchetypeRules.ts` (im `eng.statCaps`-Block). Sie setzen die Beschränkungen des Missions-Supplements durch: kein Erlangen eines 2+ Rüstungswurfs, 4+ oder besseren Rettungswurfs, T8+, einer Schaden-3-Waffe oder mehr als eines Unique-Armory-Gegenstands — alles fundiert in den Dokumenten Missions und Core Rules (`Codex/*.docx`). Neue Caps hier hinzufügen, nicht in der UI.
 
 > **Kodierung (Mojibake):** Beim manuellen Bearbeiten von JSON oder TS die Dateien UTF-8 halten. Verstümmelte Sequenzen wie `â€"` (sollte `—` sein) schleichen sich beim Kopieren ein; `scripts/_scan_mojibake.cjs` erkennt sie. Nicht aus Rich-Text-Editoren einfügen.
 

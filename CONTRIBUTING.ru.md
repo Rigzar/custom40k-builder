@@ -443,6 +443,9 @@ Units). Больше ничто в приложении не решает, гд�
 | `resolver.ts` | Разрешение профиля юнита — применяет метки, варианты, архетипы, передаёт в `FACTION_RESOLVERS`; строит группы оружия (`computeWeaponGroups`) и количества (`modelRowCounts`, `fillMissingWeaponCounts`) |
 | `slotUsage.ts` | Сколько слотов каждой роли занимает список и Army Organisation Plan (`getSlotUsage`, `getAopState`); реэкспортируется из `validators.ts` |
 | `freeSlots.ts` | Каждое правило, выводящее отряд из слота (`computeFreeSlotAdjustments` и `compute...FreeSlots` по отрядам); реэкспортируется из `validators.ts` |
+| `validation/archetypeRules.ts` | Проверки архетипа, Legacy, Метки и Легиона из `validateArmy` (около 1 400 строк): по разделу на правило, каждый пишет в `ctx.items` |
+| `validation/alliedArchetypeRules.ts` | Те же проверки для собственного архетипа союзного отряда |
+| `validation/platoonRatios.ts` | Соотношения группировки Platoon Имперской Гвардии (ki-45b) |
 | `archetypes/base.ts` | Форма `ArchetypeRule` (каждый флаг, который может задать архетип) + значение по умолчанию `BASE` — общее для всех фракций |
 | `archetypes/index.ts` | `ARCHETYPE_RULES` — все архетипы всех фракций по имени |
 | `legacies.ts` | `getLegacyStructuredNotes(faction, name)` / `getLegacyExtraPower(faction, name)` — межфракционный диспетчер, читающий `codex_<faction>/legacies.ts` каждой фракции |
@@ -1021,7 +1024,7 @@ data/parsed/
   - **Тип и способность — не одно и то же.** `"Jump Pack Infantry"` — это ТИП юнита (даёт Deep Strike); `"Jump pack"` — это СПОСОБНОСТЬ (не даёт). Моделируйте то, что буквально сказано в датащите.
 - **`OptionGroup.per_model`** — ставьте `true` на inline-опцию ИЛИ обычную группу `choices[]`, чей датащит говорит «for +X points **per model**» (или «...receive one of the following upgrades **per model**»). Тогда движок очков берёт `inline_pts × размер юнита` (inline) или `choice.points × qty × размер юнита` (choices) вместо одного раза за весь юнит. Разовые inline-опции (повысить одного Sergeant) и группы «every model may swap X» (чей `qty` уже равен выбранному числу) оставляйте без неё.
 - **`equipMods.ts`** — разбирает `+stat`, сейвы и способности в кавычках из `desc` предмета арсенала. Он пропускает слова типов юнита в кавычках (их обрабатывает система типов) и дедуплицирует выданные способности относительно базовых способностей юнита.
-- **Лимиты снаряжения в Skirmish** находятся в `validators.ts` (внутри блока `eng.statCaps`). Они обеспечивают ограничения из дополнения Missions: нельзя получить 2+ броню, 4+ или лучше инвуль, T8+, оружие с Damage 3 или более одного Unique предмета арсенала — всё это основано на документах Missions и Core Rules (`Codex/*.docx`). Новые лимиты добавляйте сюда, а не в интерфейс.
+- **Лимиты снаряжения в Skirmish** находятся в `validation/alliedArchetypeRules.ts` (внутри блока `eng.statCaps`). Они обеспечивают ограничения из дополнения Missions: нельзя получить 2+ броню, 4+ или лучше инвуль, T8+, оружие с Damage 3 или более одного Unique предмета арсенала — всё это основано на документах Missions и Core Rules (`Codex/*.docx`). Новые лимиты добавляйте сюда, а не в интерфейс.
 
 > **Кодировка (mojibake):** при ручной правке данных JSON или TS сохраняйте файлы в UTF-8. Искажённые последовательности вроде `â€"` (должно быть `—`) появляются при копировании и вставке; `scripts/_scan_mojibake.cjs` их находит. Не вставляйте из редакторов с форматированием.
 
