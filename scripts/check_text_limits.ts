@@ -97,6 +97,20 @@ const free = (d: Any) => { const st: Any = S(); return computeFreeSlotAdjustment
     S().setDeclineFreeSlot((S() as Any).army.filter((i: Any) => i.unitName === 'Tyrant Guard Brood')[1].id, true); ok(free(d).hq === 0, 'declining both: no Brood is free');
     const d2 = await load('imperial_navy'); fresh(d2); S().addUnit('Rogue Trader', 'HQ'); S().addUnit('Voidmaster', 'HQ'); S().addUnit('Voidmaster', 'HQ');
     ok(free(d2).hq === 1, 'Imperial Navy: 1 Rogue Trader frees 1 of 2 Voidmasters'); }
+  { // 2026-12-22 (later): Hexmark Destroyer and Slaughterbound (Possessed Lord) read from the sheet
+    const abl = (a: string, n: string) => (textLimitsOf({ name: n, option_groups: [], abilities: [a] } as Any)[0] ?? {}) as Any;
+    const hex = abl('Royal Assassin: For each Lord or Skorpekh Lord, a Hexmark Destroyer can be chosen that does not occupy an elite slot.', 'Hexmark Destroyer');
+    ok(hex.slot === 'elites' && hex.anchor?.units?.join('|') === 'Lord|Skorpekh Lord', 'Hexmark: "a ... can be chosen", "Lord or Skorpekh Lord" gives two anchors');
+    const slb = abl('Possessed Lord: For every "Eightbound" unit, you may select one Slaughterbound without using up an Elite slot.', 'Slaughterbound');
+    ok(slb.slot === 'elites' && slb.anchor?.units?.join('|') === 'Eightbound', 'Slaughterbound: the quoted "Eightbound" is the anchor');
+    const dn = await load('necrons'); fresh(dn); S().addUnit('Lord', 'HQ'); S().addUnit('Hexmark Destroyer', 'Elites'); S().addUnit('Hexmark Destroyer', 'Elites');
+    ok(free(dn).elites === 1, 'Necrons: 1 Lord frees 1 of 2 Hexmark Destroyers');
+    fresh(dn); S().addUnit('Ancient Destructor Lord', 'HQ'); S().addUnit('Hexmark Destroyer', 'Elites');
+    ok(free(dn).elites === 0, 'Necrons: an Ancient Destructor Lord is not a "Lord" and frees no Hexmark Destroyer');
+    fresh(dn); S().addUnit('Skorpekh Lord', 'HQ'); S().addUnit('Hexmark Destroyer', 'Elites');
+    ok(free(dn).elites === 1, 'Necrons: a Skorpekh Lord frees a Hexmark Destroyer');
+    const dc = await load('chaos_space_marines'); fresh(dc); S().addUnit('Eightbound', 'Elites'); S().addUnit('Slaughterbound', 'Elites'); S().addUnit('Slaughterbound', 'Elites');
+    ok(free(dc).elites === 1, 'Chaos Space Marines: 1 Eightbound frees 1 of 2 Slaughterbound'); }
   console.log(failures ? `\n${failures} FAILED` : '\nall passed');
   process.exit(failures ? 1 : 0);
 })();

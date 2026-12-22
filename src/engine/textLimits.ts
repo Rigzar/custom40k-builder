@@ -37,8 +37,8 @@ export const TEXT_DRIVEN: Record<string, { unique?: string[]; cap?: string[]; fr
   'Eldar': { free: ['Spiritseer'] },
   // "For every 500 points of game size, one X may be included ... that does not take up an Elite slot": a cap by game size, each unit on its own.
   'Genestealer Cults': { free: ['Abominant', 'Benefictus', 'Biophagus', 'Clamavus', 'Kelermorph', 'Locus', 'Nexos', 'Sanctus', 'Reductus Saboteur'] },
-  'Chaos Space Marines': { free: ['Cultist Firebrand'] },
-  'Necrons': { free: ['Cryptothralls'] },
+  'Chaos Space Marines': { free: ['Cultist Firebrand', 'Slaughterbound'] },
+  'Necrons': { free: ['Cryptothralls', 'Hexmark Destroyer'] },
   'Imperial Guard': { free: ['Preacher'] },
   // Read from the sheet since 2026-12-22. The Concession line on Arco-flagellants is word for word the Crusaders one and was never enforced.
   'Adeptus Sororitas': { free: ['Crusaders', 'Arco-flagellants', 'Geminae Superia'] },
@@ -46,6 +46,10 @@ export const TEXT_DRIVEN: Record<string, { unique?: string[]; cap?: string[]; fr
   'Tyranids': { free: ['Tyrant Guard Brood'] },
   'Imperial Navy': { free: ['Voidmaster'] },
 };
+
+/** Units whose anchor names are exact unit names: the sheet lists every type ("Lord or Skorpekh Lord"), so the Ancient Destructor Lord is not one of them. */
+export const EXACT_ANCHORS: Record<string, string[]> = { 'Necrons': ['Hexmark Destroyer'] };
+export const exactAnchor = (faction: string, unitName: string) => !!EXACT_ANCHORS[faction]?.includes(unitName);
 
 const norm = (s: string) => s.replace(/[“”"']/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 
@@ -104,7 +108,11 @@ export function textLimitsOf(unit: Unit): TextLimit[] {
     const body = String(raw).replace(/^\s*[A-Za-z' -]{2,40}:\s*/, '').trim();
     let m = body.match(new RegExp('^One unit of (.+?) can be selected for (?:each|every) (.+?) that does not occupy an? ' + SLOT_A, 'i'));
     if (m && sameUnit(m[1], unit.name)) { out.push({ kind: 'free', anchor: parseAnchor(m[2]), slot: SLOT_WORD[m[3].toLowerCase()] }); continue; }
-    m = body.match(new RegExp('^For (?:every|each) (.+?) in the army, one (.+?) (?:unit |squad )?may be (?:selected|taken) that does not occupy an? ' + SLOT_A, 'i'));
+    // "For each Lord or Skorpekh Lord, a Hexmark Destroyer can be chosen that does not occupy an elite slot." (Royal Assassin)
+    m = body.match(new RegExp('^For (?:every|each) (.+?)(?: in the army)?, (?:one|an?|a single) (.+?) (?:unit |squad )?(?:may|can) be (?:selected|taken|chosen) that does not occupy an? ' + SLOT_A, 'i'));
+    if (m && sameUnit(m[2], unit.name)) { out.push({ kind: 'free', anchor: parseAnchor(m[1]), slot: SLOT_WORD[m[3].toLowerCase()] }); continue; }
+    // "For every \"Eightbound\" unit, you may select one Slaughterbound without using up an Elite slot." (Possessed Lord)
+    m = body.match(new RegExp('^For (?:every|each) ["“]?(.+?)["”]?(?: unit)?, you may select one (.+?) without using up an? ' + SLOT_A, 'i'));
     if (m && sameUnit(m[2], unit.name)) out.push({ kind: 'free', anchor: parseAnchor(m[1]), slot: SLOT_WORD[m[3].toLowerCase()] });
   }
   return out;
@@ -120,12 +128,12 @@ export function infantryAnchored(unit: Unit): boolean {
 }
 
 /** How many entries of the army the anchor names. `isHq` is the caller's own test for "occupies an HQ selection". */
-export function anchorCount(anchor: Anchor, army: RosterEntry[], isHq: (e: RosterEntry) => boolean): number {
+export function anchorCount(anchor: Anchor, army: RosterEntry[], isHq: (e: RosterEntry) => boolean, exact = false): number {
   if ('points' in anchor) return 0; // counted against the game size by the caller, see pointsCap
   if ('hq' in anchor) return army.filter(e => !e.factionSource && isHq(e)).length;
   const names = anchor.units.map(norm);
   // The sheet may say "Master Shaper" for the unit "Kroot Master Shaper": a trailing word-aligned match counts too.
-  return army.filter(e => !e.factionSource && names.some(n => norm(e.unitName) === n || norm(e.unitName).endsWith(' ' + n))).length;
+  return army.filter(e => !e.factionSource && names.some(n => norm(e.unitName) === n || (!exact && norm(e.unitName).endsWith(' ' + n)))).length;
 }
 
 /** How many copies a points-based exemption allows at this game size (0 = no limit set, the caller treats every copy as free). */

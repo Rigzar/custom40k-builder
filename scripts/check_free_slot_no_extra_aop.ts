@@ -16,7 +16,7 @@
  *
  *   npx tsx scripts/check_free_slot_no_extra_aop.ts
  */
-import { getAopRequirement, computeFreeSlotAdjustments, computeHexmarkDestroyerFreeSlots } from '../src/engine/validators';
+import { getAopRequirement, computeFreeSlotAdjustments } from '../src/engine/validators';
 type Any = any;
 
 (async () => {
@@ -44,7 +44,7 @@ type Any = any;
     e('Lord', 'h1'), e('Lychguard', 'e1'), e('Deathmarks', 'e2'), e('Pariahs', 'e3'),
     e('Hexmark Destroyer', 'e4'),
   ];
-  const free = computeHexmarkDestroyerFreeSlots(army, data);
+  const free = computeFreeSlotAdjustments(army, data, null as Any, state(army));
   if (free.elites !== 1) fails.push(`the Lord exempts ${free.elites} Hexmark, want 1`);
 
   // The multiplier itself, which is what the bug was: a legal list is not REJECTED either way
@@ -62,7 +62,7 @@ type Any = any;
 
   // And the negative: with no Lord there is no exemption, so a fourth Elite is over the cap.
   const noLord: Any[] = army.filter(i => i.id !== 'h1').concat([e('Overlord', 'h2')]);
-  const free2 = computeHexmarkDestroyerFreeSlots(noLord, data);
+  const free2 = computeFreeSlotAdjustments(noLord, data, null as Any, state(noLord));
   if (free2.elites !== 0) fails.push(`without a Lord the Hexmark is still exempted (${free2.elites})`);
 
   // HQ opens a second AOP like any other slot: 3 HQs is 3/2, which is fully using the AOP.

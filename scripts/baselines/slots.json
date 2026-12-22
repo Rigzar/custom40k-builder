@@ -7,8 +7,8 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Possessed Lord: 2 Slaughterbound occupy no Elite slot (1 per Eightbound unit).",
-    "Cultist Firebrand: 2 of 2 units exempted from the Elite slot (1 per Cultists, have 4)."
+    "Cultist Firebrand: 2 of 2 units exempted from the Elite slot (1 per Cultists, have 4).",
+    "Slaughterbound: 2 of 2 units exempted from the Elite slot (1 per Eightbound, have 2)."
    ]
   },
   "msgs": [
@@ -27,7 +27,7 @@
    "error: Lords of War are only allowed in Epic Battle (have 8).",
    "error: Over points limit (30780/3000).",
    "ok: Cultist Firebrand: 2 of 2 units exempted from the Elite slot (1 per Cultists, have 4).",
-   "ok: Possessed Lord: 2 Slaughterbound occupy no Elite slot (1 per Eightbound unit).",
+   "ok: Slaughterbound: 2 of 2 units exempted from the Elite slot (1 per Eightbound, have 2).",
    "ok: Troops: 1474 pts (≥750 required).",
    "ok: Using 12 AOPs.",
    "warn: A second AOP only opens once the whole first one is filled: 8 HQ, 24 Troops, 12 Elites, 12 Fast Attack, 12 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
@@ -7213,11 +7213,11 @@
    "troops": 0,
    "notes": [
     "Plasmacyte: 2 of 2 units exempted from the Elite slot (1 per started 500pts of game size, 3000pts → max 6).",
-    "Royal Assassin: 2 of 2 Hexmark Destroyers exempted from Elite slot (1 per Lord/Skorpekh Lord, have 4).",
     "Royal Court (Lord): 2 of 2 Crypteks exempted from HQ slot (max 2).",
     "Royal Court (Lord): 2 of 2 Royal Wardens exempted from HQ slot (max 2).",
     "Catacomb Command Barge: 2 of 2 exempted from the HQ slot (needs an Overlord, one per Lord; have 2).",
-    "Cryptothralls: 2 of 2 units exempted from the Elite slot (1 per Cryptek, have 2)."
+    "Cryptothralls: 2 of 2 units exempted from the Elite slot (1 per Cryptek, have 2).",
+    "Hexmark Destroyer: 2 of 2 units exempted from the Elite slot (1 per Lord/Skorpekh Lord, have 4)."
    ]
   },
   "msgs": [
@@ -7233,8 +7233,8 @@
    "error: Over points limit (17942/3000).",
    "ok: Catacomb Command Barge: 2 of 2 exempted from the HQ slot (needs an Overlord, one per Lord; have 2).",
    "ok: Cryptothralls: 2 of 2 units exempted from the Elite slot (1 per Cryptek, have 2).",
+   "ok: Hexmark Destroyer: 2 of 2 units exempted from the Elite slot (1 per Lord/Skorpekh Lord, have 4).",
    "ok: Plasmacyte: 2 of 2 units exempted from the Elite slot (1 per started 500pts of game size, 3000pts → max 6).",
-   "ok: Royal Assassin: 2 of 2 Hexmark Destroyers exempted from Elite slot (1 per Lord/Skorpekh Lord, have 4).",
    "ok: Royal Court (Lord): 2 of 2 Crypteks exempted from HQ slot (max 2).",
    "ok: Royal Court (Lord): 2 of 2 Royal Wardens exempted from HQ slot (max 2).",
    "ok: Troops: 960 pts (≥750 required).",

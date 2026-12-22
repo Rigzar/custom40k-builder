@@ -9,7 +9,7 @@ import type { ArmyState, RosterEntry } from '../types/army';
 import { resolveUnit } from './points';
 import { getArchetypeRule, getEffectiveSlotFor } from './archetypes';
 import { applyVariantSlotOverride } from './slotOverrides';
-import { textLimitsOf, textDriven, anchorCount, pointsCap } from './textLimits';
+import { textLimitsOf, textDriven, anchorCount, pointsCap, exactAnchor } from './textLimits';
 import { getAssassinAccessAlignment } from './keywords';
 import { ASSASSIN_NAMES, cdHeraldRule, countInfantrySelections } from './slotUsage';
 
@@ -290,48 +290,6 @@ export function computeNecronPlasmacyteFreeSlots(
 }
 
 /**
- * Chaos Space Marines Slaughterbound, Possessed Lord: "For every \"Eightbound\" unit, you may select one
- * Slaughterbound without using up an Elite slot." (GH#272: both took an Elite slot.) One free Elite per Eightbound
- * unit, up to the number of Slaughterbound taken.
- */
-export function computePossessedLordFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { elites: number; notes: string[] } {
-  if (data.faction !== 'Chaos Space Marines') return { elites: 0, notes: [] };
-  let bearers = 0, eightbound = 0;
-  for (const item of army) {
-    if (item.factionSource) continue;
-    if (item.unitName === 'Eightbound') eightbound++;
-    else if (item.unitName === 'Slaughterbound') bearers++;
-  }
-  const free = Math.min(bearers, eightbound);
-  return free ? { elites: free, notes: [`Possessed Lord: ${free} Slaughterbound occupy no Elite slot (1 per Eightbound unit).`] } : { elites: 0, notes: [] };
-}
-
-/**
- * Necrons Hexmark Destroyer: "Royal Assassin — For each Lord or Skorpekh Lord, a Hexmark
- * Destroyer can be chosen that does not occupy an Elite slot." Ratio-against-sibling pattern,
- * same as the Kroot Shaper (now read from the sheet by textLimits.ts). Source: Hexmark Destroyer ability text (datasheet).
- */
-export function computeHexmarkDestroyerFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { elites: number; notes: string[] } {
-  if (data.faction !== 'Necrons') return { elites: 0, notes: [] };
-  const hexmarkCount = army.filter(i => i.unitName === 'Hexmark Destroyer' && !i.factionSource).length;
-  if (hexmarkCount === 0) return { elites: 0, notes: [] };
-  const anchorCount = army.filter(i => (i.unitName === 'Lord' || i.unitName === 'Skorpekh Lord') && !i.factionSource).length;
-  if (anchorCount === 0) return { elites: 0, notes: [] };
-  const credited = Math.min(hexmarkCount, anchorCount);
-  const notes = [`Royal Assassin: ${credited} of ${hexmarkCount} Hexmark Destroyer${hexmarkCount === 1 ? '' : 's'} exempted from Elite slot (1 per Lord/Skorpekh Lord, have ${anchorCount}).`];
-  if (hexmarkCount > anchorCount) {
-    notes.push(`Royal Assassin: ${hexmarkCount - anchorCount} extra Hexmark Destroyer${hexmarkCount - anchorCount === 1 ? '' : 's'} exceed the ratio and still occupy a normal Elite slot.`);
-  }
-  return { elites: credited, notes };
-}
-
-/**
  * Necrons Royal Court: Crypteks, Royal Wardens, and Lords can be taken without using an HQ slot
  * when an Overlord (= a Lord that took the Overlord upgrade, option_groups[0] __inline) or a
  * Lord is present.
@@ -544,7 +502,7 @@ export function computeTextDrivenFreeSlots(
       if (have > cap) out.notes.push(`${u.name}: ${have - cap} extra unit${have - cap === 1 ? '' : 's'} exceed the game-size cap and still occupy a normal ${SLOT_NAME[lim.slot]} slot.`);
       continue;
     }
-    const anchors = anchorCount(lim.anchor, army, e => getEffectiveSlotFor(e, rule) === 'HQ');
+    const anchors = anchorCount(lim.anchor, army, e => getEffectiveSlotFor(e, rule) === 'HQ', exactAnchor(data.faction, u.name));
     const credited = Math.min(have, anchors);
     const label = 'units' in lim.anchor ? lim.anchor.units.join('/') : 'HQ selection';
     const ratio = 'units' in lim.anchor ? `1 per ${label}, have ${anchors}` : `1 per ${label}`;
@@ -575,8 +533,6 @@ export function computeFreeSlotAdjustments(
   const archetypeHq     = computeArchetypeHqFreeSlots(army, rule, pts);
   const commissar       = computeCommissarFreeSlots(army, data, state);
   const plasmacyte      = computeNecronPlasmacyteFreeSlots(army, data, pts);
-  const possessedLord   = computePossessedLordFreeSlots(army, data);
-  const hexmark         = computeHexmarkDestroyerFreeSlots(army, data);
   const royalCourt      = computeRoyalCourtFreeSlots(army, data);
   const hqShared        = computeArchetypeHqSharedSlots(army, rule);
   const retinue         = alliedScope ? { hq: 0, notes: [] as string[] } : computeRetinueFreeSlots(army, data);
@@ -588,14 +544,14 @@ export function computeFreeSlotAdjustments(
   return {
     hq: textFree.hq + cd.hq + archetypeHq.hq + royalCourt.hq + hqShared.hq + retinue.hq + ringleader.hq + barge.hq + dakkarig.hq,
     elites: textFree.elites + assassin.elites + warlock.elites + commissar.elites
-      + plasmacyte.elites + hexmark.elites + possessedLord.elites,
+      + plasmacyte.elites,
     fa: textFree.fa + cd.fa,
     hs: textFree.hs,
     troops: 0,
     notes: [
       ...cd.notes, ...assassin.notes, ...warlock.notes,
       ...archetypeHq.notes, ...commissar.notes,
-      ...plasmacyte.notes, ...possessedLord.notes, ...hexmark.notes,
+      ...plasmacyte.notes,
       ...royalCourt.notes, ...hqShared.notes, ...retinue.notes, ...ringleader.notes, ...barge.notes, ...dakkarig.notes,
       ...textFree.notes,
     ],
