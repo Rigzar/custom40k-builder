@@ -123,13 +123,15 @@ function fromTraitAbilities(traits: Array<{ name: string }> | null | undefined):
 }
 
 /**
- * Every "Warded" the model has, from ANY source: its datasheet, an option it took, its equipment, a Mark. The ability is a modifier on
+ * Every "Warded" the model has, from ANY source: its datasheet, an option it took, its equipment, a Mark, an army trait. The ability is a modifier on
  * the best save ("improves an existing ward save by +1... Cumulative with itself"), so it is counted here and applied once, after
  * the flat sources have settled -- applied per source, a Bladeguard Honor Guard's own Warded gave 6+ and a Refractor field's 5+ won
  * outright instead of the two making 4+ (Unwise, Discord 2026-12-03).
  */
 function wardedInstances(src: WardSources): number {
-  return (src.markWarded ?? 0) + equipWardedCount(src.equipAbilities) + countWarded(src.abilities ?? []) + countWarded(src.optionAbilities ?? []);
+  // An army trait that hands out "Warded" (Space Marines Cursed Founding > Apparitions, GH#346) arrives as an ability NAME too.
+  return (src.markWarded ?? 0) + equipWardedCount(src.equipAbilities) + countWarded(src.abilities ?? []) + countWarded(src.optionAbilities ?? [])
+    + countWarded((src.traitAbilities ?? []).map(t => t.name));
 }
 
 export function wardSave(src: WardSources): number | null {

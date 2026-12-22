@@ -15,6 +15,9 @@
  *   replaces   a "replaces" / "removes_weapons" entry that names no weapon of the unit
  *   grants     an option effect that grants a weapon the faction's armory does not have
  *   text-limit an option line with nothing to pick that reads like a limit the app does not enforce
+ *   squadron   an option group on a unit of 2+ single vehicles / walkers whose wording limits the WHOLE unit ("Must pick two weapons", "May be equipped with one
+ *              big gun") with no "every" / "each" / "per": the app then gives the picks to the squadron, not to each model (GH#345: a Dreadnought
+ *              squad of 2 could arm only one). Each model reads "Every model must pick two weapons", which the app already scales per model
  *   shape      a model without stats, a choice without a number of points, a weapon without a type
  */
 import fs from 'node:fs';
@@ -82,6 +85,20 @@ const LIMIT_LIKE = /\b(only one|only \d+|may only (?:be )?(?:take|select|include
         if ((g.choices ?? []).length === 0 && typeof g.header === 'string' && LIMIT_LIKE.test(g.header)) {
           const read = textLimitsOf(u).length > 0 || g.is_unique_per_army || g.constraint;
           if (!read) add(fk, uname, 'text-limit', `"${g.header.slice(0, 110)}" is shown as text only`);
+        }
+      }
+
+      // an option group written for the unit as a whole on a unit that can be several single-model vehicles or walkers
+      {
+        const maxModels = (u.models ?? []).reduce((n: number, m: Any) => n + (m.max ?? 1), 0);
+        const singles = /is a single model/i.test(JSON.stringify(u.equipped_with ?? '')) || /\bsquadron\b/i.test(JSON.stringify(u.abilities ?? [])) || u.is_vehicle === true;
+        if (maxModels > 1 && singles) {
+          (u.option_groups ?? []).forEach((g: Any, gi: number) => {
+            const header = String(g.header ?? '');
+            if (!(g.choices ?? []).length || /mark of chaos|veteran|armou?ry|psyker/i.test(header)) return;
+            const scaled = g.constraint?.type === 'every' || g.constraint?.type === 'per_n' || /\b(every|each|per|all)\b/i.test(header);
+            if (!scaled) add(fk, uname, 'squadron', `group ${gi} "${header.slice(0, 90)}" (${g.constraint?.type}${g.constraint?.max != null ? ' ' + g.constraint.max : ''}) limits the whole unit of up to ${maxModels} models`);
+          });
         }
       }
 

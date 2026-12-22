@@ -2,6 +2,24 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-gh346-apparitions-warded-01",
+    status: "fixed",
+    title: "Cursed Founding > Apparitions: \"Warded\" did not improve the ward save (GH#346)",
+    description: "FIXED 2026-12-22 (unwise-red, GitHub #346). The Apparitions improvement gives every model the Warded ability, but the ward save was worked out from the datasheet, the options, the equipment and the Marks, never from an army trait, so the card showed the ability and no save. A trait that grants Warded now counts like any other source: 6+ with nothing else, and it improves an existing ward save by one (a 5+ becomes 4+). Guarded by scripts/check_gh344_gh346.ts.",
+  },
+  {
+    id: "ki-gh344-allied-empty-slot-counts-filled-01",
+    status: "fixed",
+    title: "An allied detachment could not take its units when its archetype leaves a slot empty: Knight Households Freeblade (GH#344)",
+    description: "FIXED 2026-12-22 (unwise-red, GitHub #344). Freeblade is a Scion and one Knight, so it can never have a Troop, but an allied detachment needs a Troop for each Elite / Fast Attack / Heavy Support and at least one Troop of its own: the Knight was reported as exceeding its Troops and the detachment as missing them. By the Missions (\"If a faction cannot fill a slot ... that slot counts as filled\") a slot the archetype leaves with no unit to take now counts as filled, for the allied detachment and for the army's own second Army Organisation Plan (the archetype's banned slots, banned units and \"only these units\" lists are read). Without such an archetype nothing changes: a Knight with no Troop is still refused. Guarded by scripts/check_gh344_gh346.ts.",
+  },
+  {
+    id: "ki-gh345-sm-dreadnought-lascannon-sheet-01",
+    status: "known",
+    title: "Space Marines sheet: the Dreadnought picks two weapons for the whole unit, and the Tactical Squad Lascannon is AT(2) (GH#345, sheet)",
+    description: "Reported 2026-12-20 (DanSansPants, GitHub #345) and both halves are on the Space Marines sheet 1.21, so the app shows what the sheet says. (1) The Dreadnought tab reads \"Must pick two weapons from this list\", with no \"Every model\": the unit is 1-2 Dreadnoughts and each one should pick its own two, as the Orks Deff Dreads sheet says (\"Every model must pick two weapons\"), which the app already reads per model. (2) The Lascannon is AT(2) on Tactical Squad and Legion of the Damned and AT(3) on Devastator Squad, Predator, Razorback and the rest; the twin Lascannon of the Stormtalon Gunship is AT(2) while every other twin Lascannon is AT(3). The app is not patched: the sheet needs the wording and the values fixed.",
+  },
+  {
     id: "ki-sm-indomitus-crusader-chainsword-marker-01",
     status: "known",
     title: "Indomitus Crusader Squad: the Neophytes keep their Astartes chainsword after swapping it (sheet)",

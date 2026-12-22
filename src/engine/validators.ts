@@ -495,7 +495,7 @@ export function getAopState(
   let unlocked = 1;
   for (let guard = 0; guard < 10; guard++) {
     const allFull = AOP_FILL_SLOTS.every(slot => {
-      if (slotUnitsFieldable(data, slot, engKey).length === 0) return true;     // the faction has nothing to put there
+      if (slotUnitsFieldable(data, slot, engKey, rule).length === 0) return true;     // the faction (or its archetype) has nothing to put there
       const cap = slot === 'HQ' && hqOwn ? getEffectiveHqLimits(rule, eng.aop.HQ)[1] : eng.aop[slot][1];
       const need = slot === 'HQ' && hqOwn ? cap : cap * unlocked;
       return usedOf(slot) >= need;
@@ -507,13 +507,24 @@ export function getAopState(
 }
 
 /**
+ * The units of a slot a detachment can still take once its ARCHETYPE has had its say: a banned slot holds nothing, a banned unit is out, and an
+ * archetype that names the only units allowed (Knight Households' Freeblade: a Scion and one Knight) leaves every other unit out. A slot left with
+ * nothing counts as filled for the Army Organisation Plan, exactly like one the faction never had a unit for (GH#344).
+ */
+function unitsUnderArchetype(names: string[], slot: string, rule?: Rule): string[] {
+  if (!rule) return names;
+  if (rule.bannedSlots?.includes(slot) || rule.closedPrimaryRoster) return [];
+  return names.filter(n => !rule.bannedUnits?.includes(n) && (!rule.allowedUnitsOnly?.length || rule.allowedUnitsOnly.includes(n)));
+}
+
+/**
  * The units of a slot that the army can really field. In Skirmish the Missions say "If a faction cannot fill a slot due to these restrictions, that slot
  * counts as filled when determining eligibility for a second Army Organisation Plan", so a slot whose every unit is barred before anything is bought (a
  * 2+ save, Toughness above 8, a combined armour above 34, a Damage 3+ weapon, an HQ over 150 points, any other unit over 300) has nothing to put there.
  * Genestealer Cults' only Heavy Support, the Goliath Rockgrinder, is barred by its armour, so that army could never open a second AOP (TeCrisis, Discord).
  */
-function slotUnitsFieldable(data: FactionData, slot: string, engKey: string): string[] {
-  const names = data.slot_to_units?.[slot] ?? [];
+function slotUnitsFieldable(data: FactionData, slot: string, engKey: string, rule?: Rule): string[] {
+  const names = unitsUnderArchetype(data.slot_to_units?.[slot] ?? [], slot, rule);
   if (engKey !== 'skirmish') return names;
   return names.filter(n => {
     const u = data.units[n];
@@ -3664,7 +3675,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
   if (eng.multiAop && aopState.taken > aopState.unlocked) {
     // The slot is over the first AOP, and the second one only opens once the whole first is filled.
     // What the first AOP must hold before another opens: the slots THIS army has units for, at the earned AOP's caps.
-    const fillList = AOP_FILL_SLOTS.filter(sl => slotUnitsFieldable(data, sl, state.engagement).length > 0).map(sl => {
+    const fillList = AOP_FILL_SLOTS.filter(sl => slotUnitsFieldable(data, sl, state.engagement, rule).length > 0).map(sl => {
       const cap = sl === 'HQ' && rule?.hqOverride ? getEffectiveHqLimits(rule, eng.aop.HQ)[1] : eng.aop[sl][1] * aopState.unlocked;
       return `${cap} ${slotLabel(language, sl)}`;
     }).join(', ');
@@ -3713,7 +3724,9 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
       const allyFree = computeAlliedFreeSlotAdjustments(state.army, alliedData, state.alliedFaction, state);
       for (const note of allyFree.notes) items.push({ type: 'ok', text: `${T('valAlliedDetachmentPrefix')} ${note}` });
       const alliedUsed = (sl: string) => Math.max(0, getSlotUsage(state.army, data, sl, allyRuleForAop, state.alliedFaction, true, state.engagement) - freeSlotsFor(allyFree, sl));
-      const alliedTroops = alliedUsed('Troops');
+      // A slot the ally's archetype leaves with no unit to take counts as filled (Freeblade has no Troops, so its Knight is not held back by a Troop it can never have).
+      const alliedFieldable = (sl: string) => !alliedData?.slot_to_units || unitsUnderArchetype(alliedData.slot_to_units[sl] ?? [], sl, allyRuleForAop).length > 0;
+      const alliedTroops = alliedFieldable('Troops') ? alliedUsed('Troops') : Math.max(alliedUsed('Troops'), ALLIED_AOP['Troops'][1]);
       const extrasUsed = troopScaledSlots.reduce((n, sl) => n + alliedUsed(sl), 0);
       if (extrasUsed > alliedTroops * alliedSlotFactor(data.faction)) {
         items.push({ type: 'error', text: T('valAlliedRatioExceedsTroops', { slot: troopScaledSlots.join(' / '), used: extrasUsed, troops: alliedTroops }) });
@@ -3725,7 +3738,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
         // Imperial Navy, Warrant of Trade: the army doubles its available slots for allied detachments.
         const max = baseMax * alliedSlotFactor(data.faction);
         const used = alliedUsed(slot);
-        if (min > 0 && used < min) {
+        if (min > 0 && used < min && alliedFieldable(slot)) {
           items.push({ type: 'error', text: T('valAlliedNeedAtLeast', { min, slot, used }) });
         }
         if (slot === 'Dedicated Transport') {
