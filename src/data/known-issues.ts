@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-sororitas-arco-flagellants-concession-01",
+    status: "fixed",
+    title: "Adeptus Sororitas: the Arco-flagellants never got the free Elite slot their sheet gives them",
+    description: "FIXED 2026-12-22. Sororitas 1.4, Arco-flagellants tab: \"Concession: One unit of Arco-flagellants can be selected for each Missionary or Preacher that does not occupy an Elite slot.\" The Crusaders print the same line and had a hand-written rule since GH#255, the Arco-flagellants had none, so every unit took an Elite slot. The free slot for Crusaders, Arco-flagellants, Einhyr Champion, Geminae Superia, Tyrant Guard Brood (its decline toggle is kept) and Voidmaster is now read from the sentence itself by textLimits.ts; the slot snapshot of 701 scenarios changes only in the one Sororitas list that contains Arco-flagellants.",
+  },
+  {
     id: "ki-gh346-apparitions-warded-01",
     status: "fixed",
     title: "Cursed Founding > Apparitions: \"Warded\" did not improve the ward save (GH#346)",

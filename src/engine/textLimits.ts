@@ -40,6 +40,11 @@ export const TEXT_DRIVEN: Record<string, { unique?: string[]; cap?: string[]; fr
   'Chaos Space Marines': { free: ['Cultist Firebrand'] },
   'Necrons': { free: ['Cryptothralls'] },
   'Imperial Guard': { free: ['Preacher'] },
+  // Read from the sheet since 2026-12-22. The Concession line on Arco-flagellants is word for word the Crusaders one and was never enforced.
+  'Adeptus Sororitas': { free: ['Crusaders', 'Arco-flagellants', 'Geminae Superia'] },
+  'Leagues of Votann': { free: ['Einhyr Champion'] },
+  'Tyranids': { free: ['Tyrant Guard Brood'] },
+  'Imperial Navy': { free: ['Voidmaster'] },
 };
 
 const norm = (s: string) => s.replace(/[“”"']/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -52,7 +57,7 @@ function sameUnit(a: string, b: string): boolean { return norm(a) === norm(b) ||
 
 function parseAnchor(raw: string): Anchor {
   const hqMarked = /\(\s*HQ\s*\)/i.test(raw);
-  const text = raw.replace(/\(\s*HQ\s*\)/i, '').trim();
+  const text = raw.replace(/\(\s*HQ\s*\)/i, '').replace(/\s+in the army$/i, '').replace(/\s+taken in an? [\w ]+ slot$/i, '').trim();
   // "Archon" is the Dark Eldar leader title; the sheet means any HQ selection by it and by "Dracon (HQ)".
   if (hqMarked || /^(HQ|Archon)$/i.test(text)) return { hq: true };
   // "Master Shaper or unit of Kroot Carnivores", "Cultists unit": the anchor is the unit name without the filler words.
@@ -77,6 +82,8 @@ export function textLimitsOf(unit: Unit): TextLimit[] {
       [new RegExp('^For (?:every|each) (?:unit of )?(.+?)(?: selection)?,? one (.+?) (?:unit |squad )?may be (?:selected|taken) (?:that does not occupy|without using) an? ' + SLOT, 'i'), 2, 1, 3],
       [new RegExp('^(?:1|one) unit of (.+?) can be taken for (?:each|every) (.+?)\\.\\s*Does not occupy an? ' + SLOT, 'i'), 1, 2, 3],
       [new RegExp('^For (?:every|each) (.+?) you may select a unit of (.+?) that take up no ' + SLOT, 'i'), 2, 1, 3],
+      // "For every Living Saint, the army may include one Geminae Superia unit that does not take up an HQ slot."  /  "... a single Einhyr Champion may be included in the army that does not take up an Elite slot."
+      [new RegExp('^For (?:every|each) (?!(?:started )?\\d+ points)(?:unit of )?(.+?)(?: selection)?(?: taken in an? [\\w ]+ slot)?,? (?:the army may include )?(?:one|a single) (.+?) (?:unit |squad |brood )?(?:may be included in the army )?that does not (?:take up|occupy) an? ' + SLOT, 'i'), 2, 1, 3],
     ];
     let hit = false;
     for (const [re, si, ai, sl] of freeForms) {
@@ -89,6 +96,16 @@ export function textLimitsOf(unit: Unit): TextLimit[] {
     if (m && sameUnit(m[3], unit.name)) { out.push({ kind: 'free', anchor: { points: Number(m[2]), started: !!m[1] }, slot: SLOT_WORD[m[4].toLowerCase()] }); continue; }
     m = h.match(/^For (?:every|each) (.+?) selection,? the army may include one (.+?) unit\b/i);
     if (m && norm(m[2]) === me) out.push({ kind: 'cap', anchor: parseAnchor(m[1]) });
+  }
+  // The same exemptions are sometimes printed as an ability line: "Concession: One unit of Crusaders can be selected for each Missionary or
+  // Preacher that does not occupy an Elite slot." / "Seneschal: For each Rogue Trader in the army, one Voidmaster may be selected that does not occupy an HQ slot."
+  const SLOT_A = '(Elite|Fast Attack|Heavy Support|HQ)s?[ -]slot';
+  for (const raw of unit.abilities ?? []) {
+    const body = String(raw).replace(/^\s*[A-Za-z' -]{2,40}:\s*/, '').trim();
+    let m = body.match(new RegExp('^One unit of (.+?) can be selected for (?:each|every) (.+?) that does not occupy an? ' + SLOT_A, 'i'));
+    if (m && sameUnit(m[1], unit.name)) { out.push({ kind: 'free', anchor: parseAnchor(m[2]), slot: SLOT_WORD[m[3].toLowerCase()] }); continue; }
+    m = body.match(new RegExp('^For (?:every|each) (.+?) in the army, one (.+?) (?:unit |squad )?may be (?:selected|taken) that does not occupy an? ' + SLOT_A, 'i'));
+    if (m && sameUnit(m[2], unit.name)) out.push({ kind: 'free', anchor: parseAnchor(m[1]), slot: SLOT_WORD[m[3].toLowerCase()] });
   }
   return out;
 }

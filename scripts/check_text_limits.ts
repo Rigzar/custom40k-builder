@@ -75,6 +75,28 @@ const free = (d: Any) => { const st: Any = S(); return computeFreeSlotAdjustment
     ok(t('For every unit of Kroot Carnivores, one unit of Krootox Riders may be taken without using a Heavy Support slot.', 'Krootox Riders').slot === 'hs', 'Krootox Riders: "one unit of X" subject');
     const d = await load('tau_empire'); fresh(d); S().addUnit('Kroot Master Shaper', 'HQ'); S().addUnit('Kroot Shaper', 'Elites');
     ok(free(d).elites === 1, '"Master Shaper" in the sentence counts the unit "Kroot Master Shaper"'); }
+  { // 2026-12-22: five more per-unit exemptions now read from the sheet (Crusaders, Arco-flagellants, Einhyr Champion, Geminae Superia, Tyrant Guard, Voidmaster)
+    const grp = (h: string, n: string) => (textLimitsOf({ name: n, option_groups: [{ header: h, choices: [] }] } as Any)[0] ?? {}) as Any;
+    const abl = (a: string, n: string) => (textLimitsOf({ name: n, option_groups: [], abilities: [a] } as Any)[0] ?? {}) as Any;
+    const geminae = grp('For every Living Saint, the army may include one Geminae Superia unit that does not take up an HQ slot.', 'Geminae Superia');
+    ok(geminae.kind === 'free' && geminae.slot === 'hq' && geminae.anchor?.units?.[0] === 'Living Saint', 'Geminae Superia: "For every Living Saint, the army may include one X unit that does not take up an HQ slot"');
+    const einhyr = grp('For every unit of Einhyr Hearthguard taken in an Elite slot, a single Einhyr Champion may be included in the army that does not take up an Elite slot.', 'Einhyr Champion');
+    ok(einhyr.slot === 'elites' && einhyr.anchor?.units?.join('|') === 'Einhyr Hearthguard', 'Einhyr Champion: anchor is the Hearthguard, not "taken in an Elite slot"');
+    const tg = grp('For every Hive Tyrant, Neurotyrant or Swarmlord selection, the army may include one Tyrant Guard Brood that does not take up an HQ slot.', 'Tyrant Guard Brood');
+    ok(tg.slot === 'hq' && tg.anchor?.units?.join('|') === 'Hive Tyrant|Neurotyrant|Swarmlord', 'Tyrant Guard Brood: three anchors');
+    const concession = abl('Concession: One unit of Crusaders can be selected for each Missionary or Preacher that does not occupy an Elite slot.   ', 'Crusaders');
+    ok(concession.slot === 'elites' && concession.anchor?.units?.join('|') === 'Missionary|Preacher', 'Crusaders: the Concession ability line parses');
+    const voidmaster = abl('Seneschal: For each Rogue Trader in the army, one Voidmaster may be selected that does not occupy an HQ slot.', 'Voidmaster');
+    ok(voidmaster.slot === 'hq' && voidmaster.anchor?.units?.join('|') === 'Rogue Trader', 'Voidmaster: "in the army" is filler, the anchor is Rogue Trader');
+    ok(abl('Concession: One unit of Arco-flagellants can be selected for each Missionary or Preacher that does not occupy an Elite slot.', 'Crusaders').kind === undefined, 'a Concession line about ANOTHER unit is not read as this unit\'s');
+    ok(grp('For every 500 points of game size, one Abominant may be included in the army that does not take up an Elite slot.', 'Abominant').anchor?.points === 500, 'the new wording does not swallow the game-size sentence');
+    const d = await load('tyranids'); fresh(d); S().addUnit('Hive Tyrant', 'HQ'); S().addUnit('Tyrant Guard Brood', 'HQ'); S().addUnit('Tyrant Guard Brood', 'HQ');
+    ok(free(d).hq === 1, 'Tyranids: 1 Hive Tyrant frees 1 of 2 Tyrant Guard Broods');
+    const second = (S() as Any).army.filter((i: Any) => i.unitName === 'Tyrant Guard Brood')[0];
+    S().setDeclineFreeSlot(second.id, true); ok(free(d).hq === 1, 'declining the free slot on one Brood leaves the other one free');
+    S().setDeclineFreeSlot((S() as Any).army.filter((i: Any) => i.unitName === 'Tyrant Guard Brood')[1].id, true); ok(free(d).hq === 0, 'declining both: no Brood is free');
+    const d2 = await load('imperial_navy'); fresh(d2); S().addUnit('Rogue Trader', 'HQ'); S().addUnit('Voidmaster', 'HQ'); S().addUnit('Voidmaster', 'HQ');
+    ok(free(d2).hq === 1, 'Imperial Navy: 1 Rogue Trader frees 1 of 2 Voidmasters'); }
   console.log(failures ? `\n${failures} FAILED` : '\nall passed');
   process.exit(failures ? 1 : 0);
 })();

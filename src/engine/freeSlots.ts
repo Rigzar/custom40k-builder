@@ -180,109 +180,6 @@ export function computeEldarWarlockFreeSlots(
 }
 
 /**
- * Adeptus Sororitas Geminae Superia: "For every Living Saint, the army may include one Geminae
- * Superia unit that does not take up an HQ slot." (Geminae Superia.ods OPTIONS line) — a ratio
- * against a DIFFERENT named unit's count, not the purchasing unit's own model count (so `per_n`
- * doesn't fit) and not unconditional (so the `advisor` flag doesn't fit either). Mirrors
- * computeAssassinFreeSlots/computeEldarWarlockFreeSlots' "collapse N flagged entries → a slot
- * credit" shape, capped by how many Living Saints are actually in the army.
- */
-export function computeGeminaeSuperiaFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { hq: number; notes: string[] } {
-  if (data.faction !== 'Adeptus Sororitas') return { hq: 0, notes: [] };
-  const geminaeCount = army.filter(i => i.unitName === 'Geminae Superia').length;
-  const livingSaintCount = army.filter(i => i.unitName === 'Living Saint').length;
-  if (geminaeCount === 0 || livingSaintCount === 0) return { hq: 0, notes: [] };
-  const credited = Math.min(geminaeCount, livingSaintCount);
-  const notes = [`Geminae Superia: ${credited} of ${geminaeCount} unit${geminaeCount === 1 ? '' : 's'} exempted from the HQ slot (1 per Living Saint, have ${livingSaintCount}).`];
-  if (geminaeCount > livingSaintCount) {
-    notes.push(`Geminae Superia: ${geminaeCount - livingSaintCount} extra unit${geminaeCount - livingSaintCount === 1 ? '' : 's'} exceed the Living Saint ratio and still occupy a normal HQ slot.`);
-  }
-  return { hq: credited, notes };
-}
-
-/**
- * Adeptus Sororitas Crusaders: "Concession: One unit of Crusaders can be selected for each
- * Preacher that does not occupy an Elite slot." (Crusaders.ods ability text — not even an
- * inert placeholder option_group, just descriptive ability text with zero enforcement
- * anywhere). Same ratio-against-a-sibling-unit shape as computeGeminaeSuperiaFreeSlots, found
- * during that same audit pass.
- */
-export function computeCrusadersFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { elites: number; notes: string[] } {
-  if (data.faction !== 'Adeptus Sororitas') return { elites: 0, notes: [] };
-  const crusadersCount = army.filter(i => i.unitName === 'Crusaders').length;
-  // The sheet now reads "for each Missionary or Preacher that does not occupy an Elite slot" (Sororitas 1.2). A Missionary is an HQ, so it
-  // always qualifies: a list with a Missionary and no Preacher still paid an Elite slot for its Crusaders (GH#255).
-  const preacherCount = army.filter(i => i.unitName === 'Preacher' || i.unitName === 'Missionary').length;
-  if (crusadersCount === 0 || preacherCount === 0) return { elites: 0, notes: [] };
-  const credited = Math.min(crusadersCount, preacherCount);
-  const notes = [`Crusaders: ${credited} of ${crusadersCount} unit${crusadersCount === 1 ? '' : 's'} exempted from the Elite slot (1 per Missionary or Preacher, have ${preacherCount}).`];
-  if (crusadersCount > preacherCount) {
-    notes.push(`Crusaders: ${crusadersCount - preacherCount} extra unit${crusadersCount - preacherCount === 1 ? '' : 's'} exceed the Missionary / Preacher ratio and still occupy a normal Elite slot.`);
-  }
-  return { elites: credited, notes };
-}
-
-/**
- * Leagues of Votann Einhyr Champion: "For every unit of Einhyr Hearthguard taken in an Elite
- * slot, a single Einhyr Champion may be included that does not take up an Elite slot." Same
- * ratio-against-a-sibling-unit shape as Crusaders/Preacher.
- */
-export function computeEinhyrChampionFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { elites: number; notes: string[] } {
-  if (data.faction !== 'Leagues of Votann') return { elites: 0, notes: [] };
-  const championCount = army.filter(i => i.unitName === 'Einhyr Champion').length;
-  const hearthguardCount = army.filter(i => i.unitName === 'Einhyr Hearthguard').length;
-  if (championCount === 0 || hearthguardCount === 0) return { elites: 0, notes: [] };
-  const credited = Math.min(championCount, hearthguardCount);
-  const notes = [`Einhyr Champion: ${credited} of ${championCount} unit${championCount === 1 ? '' : 's'} exempted from the Elite slot (1 per Einhyr Hearthguard, have ${hearthguardCount}).`];
-  if (championCount > hearthguardCount) {
-    notes.push(`Einhyr Champion: ${championCount - hearthguardCount} extra unit${championCount - hearthguardCount === 1 ? '' : 's'} exceed the Einhyr Hearthguard ratio and still occupy a normal Elite slot.`);
-  }
-  return { elites: credited, notes };
-}
-
-/**
- * Tyranids Tyrant Guard Brood (Tyranids 1.02.ods, "Tyrant Guard Brood" sheet, verbatim): "For
- * every Hive Tyrant, Neurotyrant or Swarmlord selection, the army may include one Tyrant Guard
- * Brood that does not take up an HQ slot." Same shape as the Elite exemptions, HQ instead of
- * Elites (Tyrant Guard Brood's own printed slot is HQ).
- *
- * The Neurotyrant was missing from the anchor list, so a Guard bought alongside one took a normal
- * HQ slot (GitHub #79).
- *
- * The sheet's own wording is permissive ("the army MAY include one... that does not take up an
- * HQ slot"), not mandatory — a player can decline the freebie on a specific Guard and let it
- * occupy a normal HQ slot instead (Discord: wanted exactly one Guard to count as their HQ pick,
- * but it kept getting auto-exempted with no way to turn that off). `declineFreeSlot` opts a unit
- * OUT of the exemption pool entirely, so it's never eligible to be one of the `credited` units.
- */
-export const TYRANT_GUARD_ANCHORS = ['Hive Tyrant', 'Neurotyrant', 'Swarmlord'];
-export function computeTyrantGuardFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { hq: number; notes: string[] } {
-  if (data.faction !== 'Tyranids') return { hq: 0, notes: [] };
-  const eligible = army.filter(i => i.unitName === 'Tyrant Guard Brood' && !i.declineFreeSlot);
-  const guardCount = eligible.length;
-  const anchorCount = army.filter(i => TYRANT_GUARD_ANCHORS.includes(i.unitName)).length;
-  if (guardCount === 0 || anchorCount === 0) return { hq: 0, notes: [] };
-  const credited = Math.min(guardCount, anchorCount);
-  const notes = [`Tyrant Guard Brood: ${credited} of ${guardCount} unit${guardCount === 1 ? '' : 's'} exempted from the HQ slot (1 per Hive Tyrant/Neurotyrant/Swarmlord, have ${anchorCount}).`];
-  if (guardCount > anchorCount) {
-    notes.push(`Tyrant Guard Brood: ${guardCount - anchorCount} extra unit${guardCount - anchorCount === 1 ? '' : 's'} exceed the Hive Tyrant/Neurotyrant/Swarmlord ratio and still occupy a normal HQ slot.`);
-  }
-  return { hq: credited, notes };
-}
-
-/**
  * Imperial Guard Commissar: ability text/flag says `advisor: true` (copied from the per-HQ
  * "Advisor:" pattern), but its OWN datasheet ratio is "For each Infantry type unit selection,
  * one Commissar may be selected that does not occupy an Elite slot" — anchored to Infantry-type
@@ -598,27 +495,6 @@ export interface FreeSlotAdjustments {
  * otherwise", so both callers zero the whole adjustment in Skirmish — see their `slotAdj`.
  */
 /**
- * Imperial Navy (Imperial Navy 1.1): Voidmaster - "For each Rogue Trader in the army, one Voidmaster
- * may be selected that does not occupy an HQ slot." Same ratio-against-a-sibling shape as the Einhyr
- * Champion. (The Explorator left the codex in 1.1.)
- */
-export function computeNavyFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { hq: number; elites: number; notes: string[] } {
-  if (data.faction !== 'Imperial Navy') return { hq: 0, elites: 0, notes: [] };
-  const traders = army.filter(i => i.unitName === 'Rogue Trader').length;
-  const notes: string[] = [];
-  const credit = (unit: string, slot: string) => {
-    const count = army.filter(i => i.unitName === unit).length;
-    const credited = Math.min(count, traders);
-    if (count > 0) notes.push(`${unit}: ${credited} of ${count} unit${count === 1 ? '' : 's'} exempted from the ${slot} slot (1 per Rogue Trader, have ${traders}).`);
-    return credited;
-  };
-  return { hq: credit('Voidmaster', 'HQ'), elites: 0, notes };
-}
-
-/**
  * Genestealer Cults RINGLEADER (Magus, Primus, Acolyte Iconward): "You may select up to two units with this ability for a single HQ
  * slot. Each unit may only be taken once." Two different Ringleader units share one HQ slot, so each pair hands one slot back.
  * (GitHub #261: a Magus and a Primus counted as two HQ slots.)
@@ -656,7 +532,8 @@ export function computeTextDrivenFreeSlots(
     seen.add(item.unitName);
     const lim = textLimitsOf(u).find(l => l.kind === 'free');
     if (!lim || lim.kind !== 'free') continue;
-    const have = army.filter(e => !e.factionSource && e.unitName === item.unitName).length;
+    // A unit the player declined the free slot for (Tyrant Guard Brood) still counts as a unit, but never as one of the exempt ones.
+    const have = army.filter(e => !e.factionSource && e.unitName === item.unitName && !e.declineFreeSlot).length;
     if ('points' in lim.anchor) {
       // A cap by game size. No game size set: every copy is free, silently (as the old GSC function did).
       if (!pointLimit) { out[lim.slot] += have; continue; }
@@ -695,18 +572,13 @@ export function computeFreeSlotAdjustments(
   const cd              = alliedScope ? { hq: 0, fa: 0, notes: [] as string[] } : computeCdFreeSlots(army, data, rule);
   const assassin        = computeAssassinFreeSlots(army, data);
   const warlock         = computeEldarWarlockFreeSlots(army, data, pts);
-  const geminaeSuperia  = computeGeminaeSuperiaFreeSlots(army, data);
   const archetypeHq     = computeArchetypeHqFreeSlots(army, rule, pts);
-  const crusaders       = computeCrusadersFreeSlots(army, data);
-  const einhyrChampion  = computeEinhyrChampionFreeSlots(army, data);
-  const tyrantGuard     = computeTyrantGuardFreeSlots(army, data);
   const commissar       = computeCommissarFreeSlots(army, data, state);
   const plasmacyte      = computeNecronPlasmacyteFreeSlots(army, data, pts);
   const possessedLord   = computePossessedLordFreeSlots(army, data);
   const hexmark         = computeHexmarkDestroyerFreeSlots(army, data);
   const royalCourt      = computeRoyalCourtFreeSlots(army, data);
   const hqShared        = computeArchetypeHqSharedSlots(army, rule);
-  const navy            = computeNavyFreeSlots(army, data);
   const retinue         = alliedScope ? { hq: 0, notes: [] as string[] } : computeRetinueFreeSlots(army, data);
   const ringleader      = computeRingleaderFreeSlots(army, data);
   const barge           = computeCatacombBargeFreeSlots(army, data);
@@ -714,19 +586,17 @@ export function computeFreeSlotAdjustments(
   const textFree        = computeTextDrivenFreeSlots(army, data, rule, pts);
 
   return {
-    hq: textFree.hq + cd.hq + geminaeSuperia.hq + archetypeHq.hq + tyrantGuard.hq + royalCourt.hq + hqShared.hq + navy.hq + retinue.hq + ringleader.hq + barge.hq + dakkarig.hq,
-    elites: textFree.elites + assassin.elites + warlock.elites + crusaders.elites
-      + einhyrChampion.elites + commissar.elites
-      + plasmacyte.elites + hexmark.elites + navy.elites + possessedLord.elites,
+    hq: textFree.hq + cd.hq + archetypeHq.hq + royalCourt.hq + hqShared.hq + retinue.hq + ringleader.hq + barge.hq + dakkarig.hq,
+    elites: textFree.elites + assassin.elites + warlock.elites + commissar.elites
+      + plasmacyte.elites + hexmark.elites + possessedLord.elites,
     fa: textFree.fa + cd.fa,
     hs: textFree.hs,
     troops: 0,
     notes: [
-      ...cd.notes, ...assassin.notes, ...warlock.notes, ...geminaeSuperia.notes,
-      ...archetypeHq.notes, ...crusaders.notes,
-      ...einhyrChampion.notes, ...tyrantGuard.notes, ...commissar.notes,
+      ...cd.notes, ...assassin.notes, ...warlock.notes,
+      ...archetypeHq.notes, ...commissar.notes,
       ...plasmacyte.notes, ...possessedLord.notes, ...hexmark.notes,
-      ...royalCourt.notes, ...hqShared.notes, ...navy.notes, ...retinue.notes, ...ringleader.notes, ...barge.notes, ...dakkarig.notes,
+      ...royalCourt.notes, ...hqShared.notes, ...retinue.notes, ...ringleader.notes, ...barge.notes, ...dakkarig.notes,
       ...textFree.notes,
     ],
   };

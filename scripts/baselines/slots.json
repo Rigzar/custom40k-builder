@@ -5132,18 +5132,19 @@
  "adeptus_sororitas :: kitchen-sink": {
   "free": {
    "hq": 2,
-   "elites": 2,
+   "elites": 4,
    "fa": 0,
    "hs": 0,
    "troops": 0,
    "notes": [
     "Geminae Superia: 2 of 2 units exempted from the HQ slot (1 per Living Saint, have 2).",
-    "Crusaders: 2 of 2 units exempted from the Elite slot (1 per Missionary or Preacher, have 4)."
+    "Arco-flagellants: 2 of 2 units exempted from the Elite slot (1 per Missionary/Preacher, have 4).",
+    "Crusaders: 2 of 2 units exempted from the Elite slot (1 per Missionary/Preacher, have 4)."
    ]
   },
   "msgs": [
    "error: Canoness in Paragon Warsuit: only 1 allowed per army (have 2).",
-   "error: Elites over maximum (10/3).",
+   "error: Elites over maximum (8/3).",
    "error: Fast Attack over maximum (6/3).",
    "error: HQ over maximum (10/2).",
    "error: Heavy Support over maximum (8/3).",
@@ -5152,7 +5153,8 @@
    "error: Over points limit (7304/3000).",
    "error: Palatine: only 1 allowed per army (have 2).",
    "error: Troops: 474 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Crusaders: 2 of 2 units exempted from the Elite slot (1 per Missionary or Preacher, have 4).",
+   "ok: Arco-flagellants: 2 of 2 units exempted from the Elite slot (1 per Missionary/Preacher, have 4).",
+   "ok: Crusaders: 2 of 2 units exempted from the Elite slot (1 per Missionary/Preacher, have 4).",
    "ok: Geminae Superia: 2 of 2 units exempted from the HQ slot (1 per Living Saint, have 2).",
    "ok: Using 5 AOPs.",
    "warn: A second AOP only opens once the whole first one is filled: 2 HQ, 6 Troops, 3 Elites, 3 Fast Attack, 3 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
