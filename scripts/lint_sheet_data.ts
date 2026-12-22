@@ -18,6 +18,8 @@
  *   squadron   an option group on a unit of 2+ single vehicles / walkers whose wording limits the WHOLE unit ("Must pick two weapons", "May be equipped with one
  *              big gun") with no "every" / "each" / "per": the app then gives the picks to the squadron, not to each model (GH#345: a Dreadnought
  *              squad of 2 could arm only one). Each model reads "Every model must pick two weapons", which the app already scales per model
+ *   drift      the same weapon (name, range, type, S, AP, D) with DIFFERENT abilities on two units of one faction (Lascannon AT(2) here, AT(3) there;
+ *              Armorbane(+2) here, Armorbane(2) there). Not always a slip, so it is worded as a question to the author
  *   shape      a model without stats, a choice without a number of points, a weapon without a type
  */
 import fs from 'node:fs';
@@ -48,6 +50,8 @@ const LIMIT_LIKE = /\b(only one|only \d+|may only (?:be )?(?:take|select|include
     let d: Any;
     try { d = await load(); } catch (e) { add(fk, '(faction)', 'load', String(e)); continue; }
     const armoryWeapons = new Set<string>((d.armory_general?.weapons ?? []).map((w: Any) => w.name));
+    // the same weapon profile on several units, to compare their abilities once the faction is read (the `drift` check)
+    const profiles = new Map<string, Map<string, string[]>>();
     for (const [uname, u] of Object.entries<Any>(d.units ?? {})) {
       const weapons: string[] = (u.weapons ?? []).map((w: Any) => w.name);
       const models: string[] = [...(u.models ?? []), ...(u.variant_models ?? [])].map((m: Any) => m.name);
@@ -102,9 +106,27 @@ const LIMIT_LIKE = /\b(only one|only \d+|may only (?:be )?(?:take|select|include
         }
       }
 
+      for (const w of u.weapons ?? []) {
+        if (!w.name || / - /.test(w.name) || /\*$/.test(w.name)) continue;      // a multi-profile heading or one of its modes
+        const key = [String(w.name).trim().toLowerCase(), w.range, w.type, w.s ?? w.S, w.ap ?? w.AP, w.d ?? w.D].join('|');
+        // compared with the capitals and the order of the list ignored ("Anti-Air" and "Anti-air" are the same ability); shown as written
+        const written = ([] as string[]).concat(w.abilities ?? []).join(', ').trim() || '-';
+        const ab = written === '-' ? '-' : written.split(',').map(x => x.trim().toLowerCase()).filter(Boolean).sort().join(', ') + '\u0000' + written;
+        if (!profiles.has(key)) profiles.set(key, new Map());
+        const byAb = profiles.get(key)!; const k2 = ab.split('\u0000')[0]; const prev = [...byAb.keys()].find(k => k.split('\u0000')[0] === k2);
+        const slot = prev ?? ab; if (!byAb.has(slot)) byAb.set(slot, []); byAb.get(slot)!.push(uname);
+      }
+
       // shape
       for (const m of u.models ?? []) if (!m.stats && !m.name) add(fk, uname, 'shape', 'a model has neither name nor stats');
       for (const w of u.weapons ?? []) if (!w.type) add(fk, uname, 'shape', `weapon "${w.name}" has no type`);
+    }
+    for (const [key, byAb] of profiles) {
+      if (byAb.size < 2) continue;
+      const [name, ...rest] = key.split('|');
+      const parts = [...byAb.entries()].sort((a, b) => b[1].length - a[1].length);
+      const shown = (k: string) => k.split('\u0000')[1] ?? k;
+      for (const [ab, us] of parts.slice(1)) for (const un of us) add(fk, un, 'drift', `"${name}" (${rest.join(' ')}) has [${shown(ab)}] here, [${shown(parts[0][0])}] on ${parts[0][1].slice(0, 2).join(', ')}${parts[0][1].length > 2 ? ' and more' : ''}`);
     }
   }
 
