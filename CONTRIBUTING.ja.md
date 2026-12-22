@@ -422,7 +422,8 @@ scripts/        開発ツールとガード（.gitignore対象；中核部分は
 |---|---|
 | `points.ts` | ポイント計算 — 基本コスト＋オプション＋特性＋アーモリー |
 | `resolver.ts` | ユニットプロフィールの解決 — マーク、バリアント、アーキタイプを適用し、`FACTION_RESOLVERS` に振り分ける；武器グループ（`computeWeaponGroups`）と数（`modelRowCounts`、`fillMissingWeaponCounts`）を作る |
-| `validators.ts` | 軍勢の検証 — スロットの上限、アーキタイプの制約、形式の上限 |
+| `slotUsage.ts` | リストが各ロールのスロットをいくつ使うかと Army Organisation Plan(`getSlotUsage`、`getAopState`)。`validators.ts` が再エクスポートします |
+| `freeSlots.ts` | ユニットをスロットから外すすべてのルール(`computeFreeSlotAdjustments` とユニットごとの `compute...FreeSlots`)。`validators.ts` が再エクスポートします |
 | `archetypes/base.ts` | `ArchetypeRule` の形（アーキタイプが設定できるすべてのフラグ）＋デフォルトの `BASE` — 全勢力で共通 |
 | `archetypes/index.ts` | `ARCHETYPE_RULES` — 全勢力の全アーキタイプを名前で引く |
 | `legacies.ts` | `getLegacyStructuredNotes(faction, name)` / `getLegacyExtraPower(faction, name)` — 各勢力の `codex_<faction>/legacies.ts` を読む勢力横断のディスパッチャー |
@@ -763,7 +764,7 @@ npx tsx scripts/check_unit_types.ts
 
 ### データシートが印字する制限文(`src/engine/textLimits.ts`)
 
-選ぶものがないデータシートのオプション行は、制限であることがあります："Only one Shield-Captain per army."(`unique`)、"For every Dracon (HQ) selection, the army may include one Kabalite Trueborn unit."(`cap`)、"For each HQ selection, one Preacher may be selected that does not occupy an Elite slot."(`free`)。これらは1つのモジュールが読むので、情報源はシートだけです。以前はユニットごとに手書きの関数で、新しい文は誰かが気づくまでただのテキストのままでした。同じ `unique` の文を印字する2つのユニット(Custodes の2つの Shield-Captain)は1つの上限を共有します。そのファイルの `TEXT_DRIVEN` が、今リーダーが適用するユニット(Shield-Captain の2つ、Court of the Archon、Kabalite Trueborn、Preacher、そして名前付きユニットまたはゲームサイズに結び付いた無料スロットのユニット:Servitors、Sub-Commander、Ethereal Guard、Cryptothralls、Kroot の護衛と Shaper、Spiritseer、Cultist Firebrand、Genestealer Cults のエリート9種)。ゲームサイズの文は丸め方を保ちます。"For every 500 points of game size" は切り捨て、"For each started 500 points" は切り上げですを並べており、Commissar は歩兵の選択に結び付いています(`infantryAnchored`)。`src/engine/validators.ts` の古い `compute...FreeSlots` 関数は、他のユニットのためにまだ動いています。ユニットを `TEXT_DRIVEN` に移して(その関数を削除して)よいのは、`npx tsx scripts/check_text_limits_shadow.ts` でリーダーがそれを再現していると示され、全ユニットのスロット使用のスナップショットが前後で同一のときだけです。古い関数が既にカバーしているユニットは絶対に入れないでください。二重に数えられます。別の言い回しで制限を書いたシートは読まれません。いつもの文を作者に頼んでください。
+選ぶものがないデータシートのオプション行は、制限であることがあります："Only one Shield-Captain per army."(`unique`)、"For every Dracon (HQ) selection, the army may include one Kabalite Trueborn unit."(`cap`)、"For each HQ selection, one Preacher may be selected that does not occupy an Elite slot."(`free`)。これらは1つのモジュールが読むので、情報源はシートだけです。以前はユニットごとに手書きの関数で、新しい文は誰かが気づくまでただのテキストのままでした。同じ `unique` の文を印字する2つのユニット(Custodes の2つの Shield-Captain)は1つの上限を共有します。そのファイルの `TEXT_DRIVEN` が、今リーダーが適用するユニット(Shield-Captain の2つ、Court of the Archon、Kabalite Trueborn、Preacher、そして名前付きユニットまたはゲームサイズに結び付いた無料スロットのユニット:Servitors、Sub-Commander、Ethereal Guard、Cryptothralls、Kroot の護衛と Shaper、Spiritseer、Cultist Firebrand、Genestealer Cults のエリート9種)。ゲームサイズの文は丸め方を保ちます。"For every 500 points of game size" は切り捨て、"For each started 500 points" は切り上げですを並べており、Commissar は歩兵の選択に結び付いています(`infantryAnchored`)。`src/engine/freeSlots.ts` の古い `compute...FreeSlots` 関数は、他のユニットのためにまだ動いています。ユニットを `TEXT_DRIVEN` に移して(その関数を削除して)よいのは、`npx tsx scripts/check_text_limits_shadow.ts` でリーダーがそれを再現していると示され、全ユニットのスロット使用のスナップショットが前後で同一のときだけです。古い関数が既にカバーしているユニットは絶対に入れないでください。二重に数えられます。別の言い回しで制限を書いたシートは読まれません。いつもの文を作者に頼んでください。
 
 ### シートスクリプトのオプショングループ:ローダーが正規化するもの(`src/data/loaders.ts`)
 
@@ -810,7 +811,7 @@ Inquisitor パネルのボタンは Action `update-units.yml` を起動し、プ
 ### 2つの選択を求めるアーモリーのアイテムと、スロットを使わないユニット
 
 - **1つのアイテムの中の2つの名前付き選択**(Eldar の "Paragon of war":"It must chose two Exarch powers"):2つの名前は `ArmorySelection.chosenPower` に `"A + B"` としてまとめて入ります。アーモリーのモーダルは2つのセレクターを表示し、1つだけではアイテムを追加できません。`src/engine/resolver.ts` の `getActiveExarchPowers` がこの文字列を分けます。2つのものを選ぶ新しいアイテムにも同じ形を使ってください。
-- **「スロットを使わない」ユニット**(Necrons の Catacomb Command Barge:"Does not use up an HQ slot"、Lordにつき1つ):`src/engine/validators.ts` に、免除されるユニット数とメモを返す `compute...FreeSlots` 関数を書き、`computeFreeSlotAdjustments` に追加します。スロットパネルとバリデーターはこの1つの関数を読むので、食い違うことはありません。
+- **「スロットを使わない」ユニット**(Necrons の Catacomb Command Barge:"Does not use up an HQ slot"、Lordにつき1つ):`src/engine/freeSlots.ts` に、免除されるユニット数とメモを返す `compute...FreeSlots` 関数を書き、`computeFreeSlotAdjustments` に追加します。スロットパネルとバリデーターはこの1つの関数を読むので、食い違うことはありません。
 
 ### Gitfinda — 対戦相手探し（`api/_lib/gitfinda.js`、`src/components/GitfindaModal.tsx`）
 
