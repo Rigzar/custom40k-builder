@@ -24,7 +24,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { FACTION_LOADERS } from '../src/data/loaders';
+import { FACTION_LOADERS, weaponReferenceCorrections } from '../src/data/loaders';
 import { textLimitsOf } from '../src/engine/textLimits';
 import { weaponBaseName, weaponKey } from '../src/utils/weaponName';
 type Any = any;
@@ -49,6 +49,8 @@ const LIMIT_LIKE = /\b(only one|only \d+|may only (?:be )?(?:take|select|include
     if (only.length && !only.includes(fk)) continue;
     let d: Any;
     try { d = await load(); } catch (e) { add(fk, '(faction)', 'load', String(e)); continue; }
+    // the loader already points these at the weapon row, so the app works; they are listed so the author can keep one spelling
+    for (const r of weaponReferenceCorrections(d)) add(fk, r.unit, 'spelling', `an option says "${r.written}" and the weapon row says "${r.weaponRow.trim()}"`);
     const armoryWeapons = new Set<string>((d.armory_general?.weapons ?? []).map((w: Any) => w.name));
     // the same weapon profile on several units, to compare their abilities once the faction is read (the `drift` check)
     const profiles = new Map<string, Map<string, string[]>>();

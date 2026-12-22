@@ -629,13 +629,23 @@ function applyIntrinsicAllies(data: FactionData, key: string): void {
  * weapon rows and the choice names keep the sheet's spelling.
  */
 const nameKey = (s: string) => s.trim().replace(/\s+/g, ' ').toLowerCase();
+/** Every reference the normaliser had to correct, per loaded faction, so the sheet check can tell the author (the data itself is already fixed). */
+const weaponReferenceFixes = new WeakMap<FactionData, Array<{ unit: string; written: string; weaponRow: string }>>();
+export const weaponReferenceCorrections = (data: FactionData) => weaponReferenceFixes.get(data) ?? [];
 function normaliseWeaponReferences(data: FactionData): void {
+  const fixes: Array<{ unit: string; written: string; weaponRow: string }> = [];
+  weaponReferenceFixes.set(data, fixes);
   for (const unit of Object.values(data.units)) {
     const byKey = new Map<string, string>();
     for (const w of unit.weapons ?? []) byKey.set(nameKey(w.name), w.name);
     if (byKey.size === 0) continue;
     const own = new Set(byKey.values());
-    const fix = (n: string) => (own.has(n) ? n : byKey.get(nameKey(n)) ?? n);
+    const fix = (n: string) => {
+      if (own.has(n)) return n;
+      const hit = byKey.get(nameKey(n));
+      if (hit && hit !== n) fixes.push({ unit: unit.name, written: n, weaponRow: hit });
+      return hit ?? n;
+    };
     for (const g of unit.option_groups ?? []) {
       if (g.replaces) g.replaces = g.replaces.map(fix);
       for (const c of g.choices ?? []) {
