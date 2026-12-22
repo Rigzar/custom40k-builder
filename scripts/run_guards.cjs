@@ -18,7 +18,8 @@ const inCI = !!process.env.CI;
 const jobs = Math.max(1, Number(process.env.GUARD_JOBS || 4));
 const hasCodex = fs.existsSync(path.join(__dirname, '..', 'Codex'));
 
-let files = fs.readdirSync(__dirname).filter(f => /^check_.*\.(ts|cjs)$/.test(f)).sort();
+// `also_run` in the baseline lists guards whose file name does not start with check_ (the translation tests).
+let files = [...fs.readdirSync(__dirname).filter(f => /^check_.*\.(ts|cjs)$/.test(f)), ...(baseline.also_run || [])].sort();
 if (only) files = files.filter(f => f.includes(only));
 
 const results = [];

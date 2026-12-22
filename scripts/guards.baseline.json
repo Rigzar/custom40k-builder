@@ -5,12 +5,18 @@
     "check_enhancement_uniqueness.ts": "2 failures, an Armory sheet question for the authors",
     "check_hh_cards.ts": "Horus Heresy Loyal Legion Champion: a limit sentence left as an option line in TeCrisis's sheet",
     "check_see_refs.ts": "1 failure on a (see X) reference, sheet wording",
-    "check_sheets_2026_11_30.ts": "1 failure from a sheet slip waiting for the author"
+    "check_sheets_2026_11_30.ts": "1 failure from a sheet slip waiting for the author",
+    "_headers_test.ts": "199 Horus Heresy option headings still in English: the alpha books are not translated until TeCrisis calls a part final"
   },
   "needs_local_files": {
     "check_ally_matrix_vs_core.cjs": "reads Codex/Custom40k Core Rules.docx, which is not in the repository",
     "check_summaries_vs_core.cjs": "reads Codex/Custom40k Core Rules.docx, which is not in the repository",
     "check_discord_2026_11_30.ts": "reads a shared army file kept in scratch_cx/, which is not in the repository",
     "check_hh_legion_bonus.ts": "reads the converted Horus Heresy books kept in scratch_cx/hh_codex/, which are not in the repository"
-  }
+  },
+  "also_run": [
+    "_changelog_align_test.ts",
+    "_headers_test.ts",
+    "_ja_names_test.ts"
+  ]
 }

@@ -1,0 +1,149 @@
+DEAD adeptus_custodes | Shield-Captain on Jetbike | g0 (inline) Only one Shield-Captain per army.
+DEAD adeptus_custodes | Shield-Captain | g0 (inline) Only one Shield-Captain per army.
+DEAD adeptus_mechanicus | Hastarii Exterminators | g1 (inline) The unit may select one Doctrina Imperative.
+DEAD adeptus_mechanicus | Hastarii Fusiliers | g1 (inline) The unit may select one Doctrina Imperative.
+DEAD adeptus_mechanicus | Ironstrider Ballistarii | g1 (inline) The unit may select one Doctrina Imperative.
+DEAD adeptus_mechanicus | Magos | g3 (inline) Can select one Doctrina Imperative.
+DEAD adeptus_mechanicus | Pteraxii Skystalkers | g0 (inline) The unit may select one Doctrina Imperative.
+DEAD adeptus_mechanicus | Pteraxii Sterylizors | g0 (inline) The unit may select one Doctrina Imperative.
+DEAD adeptus_mechanicus | Serberys Raiders | g1 (inline) The unit may select one Doctrina Imperative.
+DEAD adeptus_mechanicus | Serberys Sulphurhounds | g2 (inline) The unit may select one Doctrina Imperative.
+DEAD adeptus_mechanicus | Servitors | g2 (inline) For each Magos, Archmagos, or Tech-Priest selectio
+DEAD adeptus_mechanicus | Sicaran Infiltrators | g1 (inline) The unit may select one Doctrina Imperative.
+DEAD adeptus_mechanicus | Sicaran Ruststalkers | g1 (inline) The unit may select one Doctrina Imperative.
+DEAD adeptus_mechanicus | Skitarii Marshal | g0 (inline) Can select one Doctrina Imperative.
+DEAD adeptus_mechanicus | Skitarii Rangers | g2 (inline) The unit may select one Doctrina Imperative.
+DEAD adeptus_mechanicus | Skitarii Vanguard | g2 (inline) The unit may select one Doctrina Imperative.
+DEAD adeptus_mechanicus | Sydonian Dragoons | g2 (inline) The unit may select one Doctrina Imperative.
+DEAD adeptus_mechanicus | Sydonian Skatros | g1 (inline) The unit may select one Doctrina Imperative.
+DEAD adeptus_mechanicus | Tech-Priest | g1 (inline) For each HQ selection, one Tech-Priest may be sele
+DEAD adeptus_mechanicus | Tech-Priest | g2 (inline) Can select one Doctrina Imperative.
+DEAD adeptus_sororitas | Canoness in Paragon Warsuit | g0 (inline) Only one Canoness or Canoness in Paragon Warsuit p
+DEAD adeptus_sororitas | Geminae Superia | g0 (inline) For every Living Saint, the army may include one G
+DEAD adeptus_sororitas | Living Saint | g0 (inline) Only one Living Saint per army.
+DEAD adeptus_sororitas | Palatine | g0 (inline) Only one Canoness or Canoness in Paragon Warsuit p
+DEAD chaos_daemons | Bloodthirster | g0 (inline) Only one Greater Daemon of each type per army.
+DEAD chaos_daemons | Great Unclean One | g2 (inline) Only one Greater Daemon of each type per army.
+DEAD chaos_daemons | Keeper of Secrets | g0 (inline) Only one Greater Daemon of each type per army.
+DEAD chaos_daemons | Lord of Change | g0 (inline) Only one Greater Daemon of each type per army.
+DEAD chaos_space_marines | Accursed Cultists | g1 (inline) Per 5 Accursed Cultist models you may set up 1 Tor
+DEAD chaos_space_marines | Chosen | g0 (inline) For every HQ selection, the army may include one C
+DEAD chaos_space_marines | Cultist Firebrand | g1 (inline) For each Cultists unit, one Cultist Firebrand unit
+DEAD dark_eldar | Beastpack | g0 (inline) The unit consists of 3 to 11 models in any combina
+DEAD dark_eldar | Court of the Archon | g0 (inline) For every Archon selection, the army may include o
+DEAD dark_eldar | Kabalite Trueborn | g0 (inline) For every Dracon (HQ) selection, the army may incl
+DEAD eldar | Autarch | g0 (inline) Only one Autarch per army.
+DEAD eldar | Avatar of Khaine | g0 (inline) Only one Avatar of Khaine per army.
+DEAD eldar | Avatar of Khaine | g1 (inline) Can not be the mandatory HQ selection.
+DEAD eldar | Farseer | g0 (inline) Only one Farseer per army.
+DEAD eldar | Guardian Defenders | g0 (inline) The unit may contain 1 Heavy weapon platform for e
+DEAD eldar | Spiritseer | g0 (inline) For every unit of Wraithblades, Wraithguard or Wra
+DEAD eldar | Storm Guardians | g0 (inline) The unit may contain 1 Serpent scale platform for 
+DEAD eldar | Warlocks | g0 (inline) For every 500 points of game size, a single Warloc
+DEAD eldar | Wraithseer | g0 (inline) Only one Wraithseer per army.
+DEAD eldar | Yncarne | g0 (inline) Only one Yncarne per army.
+DEAD eldar | Yncarne | g1 (inline) Can not be the mandatory HQ selection.
+DEAD genestealer_cults | Abominant | g0 (inline) For every 500 points of game size, one Abominant m
+DEAD genestealer_cults | Acolyte Iconward | g0 (inline) Only one Acolyte Iconward per army.
+DEAD genestealer_cults | Benefictus | g0 (inline) For every 500 points of game size, one Benefictus 
+DEAD genestealer_cults | Biophagus | g0 (inline) For every 500 points of game size, one Biophagus m
+DEAD genestealer_cults | Clamavus | g0 (inline) For every 500 points of game size, one Clamavus ma
+DEAD genestealer_cults | Kelermorph | g0 (inline) For every 500 points of game size, one Kelermorph 
+DEAD genestealer_cults | Locus | g0 (inline) For every 500 points of game size, one Locus may b
+DEAD genestealer_cults | Magus | g0 (inline) Only one Magus per army.
+DEAD genestealer_cults | Nexos | g0 (inline) For every 500 points of game size, one Nexos may b
+DEAD genestealer_cults | Patriarch | g0 (inline) Only one Patriarch per army.
+DEAD genestealer_cults | Primus | g0 (inline) Only one Primus per army.
+DEAD genestealer_cults | Reductus Saboteur | g0 (inline) For every 500 points of game size, one Reductus Sa
+DEAD genestealer_cults | Sanctus | g0 (inline) For every 500 points of game size, one Sanctus may
+DEAD grey_knights | Brotherhood Champion | g1 (inline) Only one per army.
+DEAD grey_knights | Captain in Nemesis Armor | g3 (inline) Only one Captain or Captain in Nemesis Armor per a
+DEAD grey_knights | Captain | g2 (inline) Only one Captain or Captain in Nemesis Armor per a
+DEAD grey_knights | Ghost Terminator Squad | g0 (inline) An army may only contain a single Ghost Terminator
+DEAD grey_knights | Paladin Squad | g0 (inline) Only one Paladin squad per army.
+DEAD grey_knights | Purifier Squad | g0 (inline) Only one Purifier squad per army.
+DEAD harlequins | Great Harlequin | g0 (inline) Only one Great Harlequin per army.
+DEAD harlequins | Solitaire | g0 (inline) Only one Solitaire per army.
+DEAD imperial_guard | Commissar | g0 (inline) For each Infantry type unit selection, one Commiss
+DEAD imperial_guard | Company Command Squad | g0 (inline) For each HQ selection, one Company Command Squad m
+DEAD imperial_guard | Company Command Squad | g8 Las pistol & Close combat weapon
+DEAD imperial_guard | Conscript Infantry Platoon | g0 (inline) Can't be selected without a Platoon Command Squad.
+DEAD imperial_guard | Conscript Infantry Platoon | g3 Las pistol & Close combat weapon
+DEAD imperial_guard | Crusaders | g0 (inline) For each HQ selection, one Crusader unit may be se
+DEAD imperial_guard | Engineseer | g2 (inline) For each HQ selection, one Engineseer may be selec
+DEAD imperial_guard | Heavy Weapon Squad | g2 Las pistol & Close combat weapon
+DEAD imperial_guard | Infantry Squad | g0 (inline) Can't be selected without a Platoon Command Squad.
+DEAD imperial_guard | Infantry Squad | g6 Las pistol & Close combat weapon
+DEAD imperial_guard | Leman Russ Commissar | g0 (inline) Only one Leman Russ Commissar per army.
+DEAD imperial_guard | Leman Russ Tank Commander | g0 (inline) Only one Leman Russ Tank Commander or Rogal Dorn T
+DEAD imperial_guard | Lord Commissar | g0 (inline) Only one Lord Commissar per army.
+DEAD imperial_guard | Mechanised Infantry | g5 Las pistol & Close combat weapon
+DEAD imperial_guard | Platoon Command Squad | g0 (inline) The following units can/must be selected for each 
+DEAD imperial_guard | Platoon Command Squad | g5 Las pistol & Close combat weapon
+DEAD imperial_guard | Preacher | g0 (inline) For each HQ selection, one Preacher may be selecte
+DEAD imperial_guard | Rogal Dorn Tank Commander | g0 (inline) Only one Leman Russ Tank Commander or Rogal Dorn T
+DEAD imperial_guard | Special Weapon Squad | g3 Las pistol & Close combat weapon
+DEAD imperial_guard | Stormtrooper Command Squad | g4 (inline) For each HQ selection, one Stormtrooper Command Sq
+DEAD imperial_guard | Veterans | g5 Las pistol & Close combat weapon
+DEAD inquisition | Henchman Warband | g0 (inline) A Henchman Warband may consist of up to 6 speciali
+DEAD leagues_of_votann | Einhyr Champion | g0 (inline) For every unit of Einhyr Hearthguard taken in an E
+DEAD necrons | Ancient Destructor Lord | g0 (inline) Only one Ancient Destructor Lord per army.
+DEAD necrons | C'tan Shard | g0 (inline) Only one C'tan Shard per army.
+DEAD necrons | Canoptek Scarabs | g1 (inline) For each "Warriors" unit, one "Canoptek Scarabs" u
+DEAD necrons | Catacomb Command Barge | g0 (inline) Can only be taken by an Overlord. The Overlord mus
+DEAD necrons | Cryptothralls | g0 (inline) For every Cryptek you may select a unit of Cryptot
+DEAD necrons | Lychguard | g1 (inline) For every HQ unit, you may pick one Lychguard unit
+DEAD orks | Beast Snagga Boyz | g2 (inline) Can get one Kustom job.
+DEAD orks | Big Mek | g2 (inline) Can get one Kustom job.
+DEAD orks | Boss | g1 (inline) Can get one Kustom job.
+DEAD orks | Boyz | g5 (inline) Can get one Kustom job.
+DEAD orks | Burna Boyz | g3 (inline) Can get one Kustom job.
+DEAD orks | Cybork Slashas | g3 (inline) Can get one Kustom job.
+DEAD orks | Deffkoptas | g3 (inline) Can get one Kustom job.
+DEAD orks | Dok | g1 (inline) Can get one Kustom job.
+DEAD orks | Flash Gitz | g0 (inline) Can get one Kustom job.
+DEAD orks | Gretchins | g0 (inline) The unit may contain one Runtherd for every 10 Gre
+DEAD orks | Lootas | g3 (inline) Can get one Kustom job.
+DEAD orks | Mek Gunz | g1 (inline) Can get one Kustom job.
+DEAD orks | Mekboyz | g0 (inline) Can get one Kustom job.
+DEAD orks | Nobz | g1 (inline) Can get one Kustom job.
+DEAD orks | Painboyz | g0 (inline) Can get one Kustom job.
+DEAD orks | Skarboyz | g4 (inline) Can get one Kustom job.
+DEAD orks | Snotlings | g0 (inline) The unit may contain one Runtherd for every 3 Snot
+DEAD orks | Squighog Boyz | g2 (inline) Can get one Kustom job.
+DEAD orks | Stormboyz | g2 (inline) Can get one Kustom job.
+DEAD orks | Tankbustas | g5 (inline) Can get one Kustom job.
+DEAD orks | Warbikers | g1 (inline) Can get one Kustom job.
+DEAD orks | Weirdboy | g1 (inline) Can get one Kustom job.
+DEAD space_marines | Captain Dreadnought | g2 (inline) Only one Captain or Captain Dreadnought per army.
+DEAD space_marines | Chaplain Dreadnought | g2 (inline) Only one Master of Sanctity or Chaplain Dreadnough
+DEAD space_marines | Chaplain | g1 (inline) Only one Master of Sanctity or Chaplain Dreadnough
+DEAD space_marines | Emperor's Champion | g0 (inline) An army may only contain 1 Emperor's Champion. He 
+DEAD space_marines | Honor Guard | g0 (inline) For every HQ selection, the army may include one H
+DEAD space_marines | Kill Team Veterans | g1 (inline) Up to three models that are equipped with a Power 
+DEAD space_marines | Librarian Dreadnought | g1 (inline) Only one Chief Librarian or Librarian Dreadnought 
+DEAD space_marines | Librarian | g1 (inline) Only one Chief Librarian or Librarian Dreadnought 
+DEAD tau_empire | Barracuda Air Superiority Fighter | g2 (inline) Can get up to 4 Seeker missiles from the Armory.
+DEAD tau_empire | Broadside Battlesuits | g3 (inline) Any model may pick up to two SUPPORT SYSTEMS from 
+DEAD tau_empire | Commander | g2 (inline) May pick up to two SUPPORT SYSTEMS from the armory
+DEAD tau_empire | Crisis Battlesuits | g1 (inline) Any model may pick up to two SUPPORT SYSTEMS from 
+DEAD tau_empire | Crisis Honor Guard | g0 (inline) One Crisis Honor Guard may be selected for each HQ
+DEAD tau_empire | Crisis Honor Guard | g3 (inline) Any model may pick up to two SUPPORT SYSTEMS from 
+DEAD tau_empire | Ethereal Guard | g0 (inline) 1 unit of Ethereal Guard can be taken for each Eth
+DEAD tau_empire | Ghostkeel Battlesuits | g2 (inline) Any Ghostkeel Shas'vre may pick up to two SUPPORT 
+DEAD tau_empire | Hazard Battlesuits | g1 (inline) Any model may pick up to two SUPPORT SYSTEMS from 
+DEAD tau_empire | Kroot Hounds | g0 (inline) For every unit of Kroot Carnivores, one unit of Kr
+DEAD tau_empire | Kroot Lone-Spear | g0 (inline) For every unit of Kroot Carnivores, one Kroot Lone
+DEAD tau_empire | Kroot Shaper | g0 (inline) For every Master Shaper or unit of Kroot Carnivore
+DEAD tau_empire | Krootox Rampagers | g0 (inline) For every unit of Kroot Carnivores, one unit of Kr
+DEAD tau_empire | Krootox Riders | g0 (inline) For every unit of Kroot Carnivores, one unit of Kr
+DEAD tau_empire | R'varna Battlesuit | g0 (inline) Any R’varna Shas'vre may pick up to two SUPPORT SY
+DEAD tau_empire | Remora Stealth Drones | g0 (inline) Any model may pick up to two SUPPORT SYSTEMS from 
+DEAD tau_empire | Riptide Battlesuit | g2 (inline) Any Riptide Shas'vre may pick up to two SUPPORT SY
+DEAD tau_empire | Stealth Battlesuits | g2 (inline) Any model may pick up to two SUPPORT SYSTEMS from 
+DEAD tau_empire | Sub-Commander | g0 (inline) For every unit of Commander or Ethereal, one Sub-C
+DEAD tau_empire | Support Turrets | g0 (inline) Can only be selected if at least one other "Troops
+DEAD tau_empire | Tetras | g0 (inline) Any model may pick up to two SUPPORT SYSTEMS from 
+DEAD tau_empire | Y'vahra Battlesuit | g0 (inline) Any Y'vahra Shas'vre may pick up to two SUPPORT SY
+DEAD tyranids | Tyrant Guard Brood | g0 (inline) For every Hive Tyrant, Neurotyrant or Swarmlord se
+DEAD tyranids | Zoanthrope Brood | g1 (inline) For every three models, one Zoanthrope may be upgr
