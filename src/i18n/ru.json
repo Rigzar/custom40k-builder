@@ -680,6 +680,7 @@
  "valNoTraitsAllowed": "Архетип «{archetype}»: черты не допускаются.",
  "valChoiceMarkRestriction": "{unit}: «{choice}» требует Метку {requiredMark} (сейчас: {currentMark}).",
  "valOptionNotAvailableMark": "{unit}: «{header}» недоступно с Меткой {mark} — снимите один из выборов.",
+ "valOptionRequiresMark": "{unit}: «{header}» доступно только с Меткой {mark} — выберите эту Метку или снимите выбор.",
  "valOptionRequiresArchetype": "{unit}: «{header}» требует архетип «{archetype}» — снимите один из выборов.",
  "valOptionRequiresChoice": "{unit}: для «{header}» сначала нужно выбрать один из {choices} — снимите выбор.",
  "valInquisitorOneUpgrade": "{unit}: Инквизитора можно улучшить до Жреца ИЛИ Псайкера, но не до обоих.",

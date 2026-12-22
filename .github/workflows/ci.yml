@@ -30,3 +30,21 @@ jobs:
       - name: Sheet lint (warning only: a NEW slip in the sheet data shows here, it does not block the merge)
         continue-on-error: true
         run: npx tsx scripts/lint_sheet_data.ts --check
+
+  # The wiki is deployed on its own (Vercel, Root Directory wiki). A data or rule-text change that breaks its build (astro check, any of the
+  # five languages) used to show only at deploy time; this builds it on every push and pull request too.
+  wiki:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: wiki/package-lock.json
+      - name: Install wiki dependencies
+        run: npm ci
+        working-directory: wiki
+      - name: Build the wiki (vendor, translations, astro check, five languages)
+        run: npm run build
+        working-directory: wiki

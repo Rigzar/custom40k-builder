@@ -175,7 +175,7 @@ export type TranslationKey =
   | 'valArchetypeSlotNotAllowed' | 'valArchetypeRequiresHqUnit' | 'valArchetypeRequiresHqUpgrade'
   | 'valArchetypeTroopsRatioCap' | 'valArchetypeRequiresEscort' | 'valArchetypeTroopsModelRatioCap'
   | 'valArchetypeNoVetAbilities' | 'valArchetypeHqNotAllowed' | 'valArchetypeForcedMarkConflict'
-  | 'valNoLegacyAllowed' | 'valNoTraitsAllowed' | 'valChoiceMarkRestriction' | 'valOptionNotAvailableMark'
+  | 'valNoLegacyAllowed' | 'valNoTraitsAllowed' | 'valChoiceMarkRestriction' | 'valOptionNotAvailableMark' | 'valOptionRequiresMark'
   | 'valOptionRequiresArchetype' | 'valOptionRequiresChoice' | 'valInquisitorOneUpgrade' | 'valOptionOnlyInArmy' | 'val2ndLegacyRequiresTrait' | 'valAssassinSelectionRule'
   | 'valNeedAtLeastSlot' | 'valSummoningNoMandatoryAop' | 'valSkirmishHqOncePerArmy' | 'valTroopsRatioFail' | 'valTroopsRatioOk' | 'valAllyArchetypeUnitNotAllowed'
   | 'valSkirmishNoFreeSlots'
@@ -1304,6 +1304,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valNoTraitsAllowed: 'Archetype "{archetype}": no Traits are allowed.',
     valChoiceMarkRestriction: '{unit}: "{choice}" requires Mark of {requiredMark} (current: {currentMark}).',
     valOptionNotAvailableMark: '{unit}: "{header}" is not available with Mark of {mark} — deselect one.',
+    valOptionRequiresMark: '{unit}: "{header}" is only available with Mark of {mark} — take that Mark or deselect it.',
     valOptionRequiresArchetype: '{unit}: "{header}" requires the "{archetype}" archetype — deselect one.',
     valOptionRequiresChoice: '{unit}: "{header}" needs one of {choices} selected first — deselect it.',
     valInquisitorOneUpgrade: '{unit}: an Inquisitor may be upgraded to a Priest OR a Psyker, not both.',
@@ -2563,6 +2564,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valNoTraitsAllowed: 'Archetyp „{archetype}": keine Eigenschaften erlaubt.',
     valChoiceMarkRestriction: '{unit}: „{choice}" erfordert Mal von {requiredMark} (aktuell: {currentMark}).',
     valOptionNotAvailableMark: '{unit}: „{header}" ist mit Mal von {mark} nicht verfügbar — bitte abwählen.',
+    valOptionRequiresMark: '{unit}: „{header}" ist nur mit Mal von {mark} verfügbar — wähle dieses Mal oder wähle es ab.',
     valOptionRequiresArchetype: '{unit}: „{header}" erfordert den Archetyp „{archetype}" — bitte abwählen.',
     valOptionRequiresChoice: '{unit}: „{header}" setzt voraus, dass zuvor {choices} gewählt wurde — bitte abwählen.',
     valInquisitorOneUpgrade: '{unit}: ein Inquisitor darf zum Priester ODER zum Psioniker aufgewertet werden, nicht zu beidem.',
@@ -3822,6 +3824,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valNoTraitsAllowed: 'Arquetipo "{archetype}": no se permiten Rasgos.',
     valChoiceMarkRestriction: '{unit}: "{choice}" requiere Marca de {requiredMark} (actual: {currentMark}).',
     valOptionNotAvailableMark: '{unit}: "{header}" no está disponible con Marca de {mark} — deselecciónalo.',
+    valOptionRequiresMark: '{unit}: "{header}" solo está disponible con Marca de {mark} — elige esa Marca o deselecciónalo.',
     valOptionRequiresArchetype: '{unit}: "{header}" requiere el arquetipo "{archetype}" — deselecciónalo.',
     valOptionRequiresChoice: '{unit}: "{header}" necesita que antes elijas {choices} — deselecciónalo.',
     valInquisitorOneUpgrade: '{unit}: un Inquisidor puede mejorarse a Sacerdote O a Psíquico, no a los dos.',

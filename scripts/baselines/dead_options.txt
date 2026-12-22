@@ -66,25 +66,17 @@ DEAD harlequins | Great Harlequin | g0 (inline) Only one Great Harlequin per arm
 DEAD harlequins | Solitaire | g0 (inline) Only one Solitaire per army.
 DEAD imperial_guard | Commissar | g0 (inline) For each Infantry type unit selection, one Commiss
 DEAD imperial_guard | Company Command Squad | g0 (inline) For each HQ selection, one Company Command Squad m
-DEAD imperial_guard | Company Command Squad | g8 Las pistol & Close combat weapon
 DEAD imperial_guard | Conscript Infantry Platoon | g0 (inline) Can't be selected without a Platoon Command Squad.
-DEAD imperial_guard | Conscript Infantry Platoon | g3 Las pistol & Close combat weapon
 DEAD imperial_guard | Crusaders | g0 (inline) For each HQ selection, one Crusader unit may be se
 DEAD imperial_guard | Engineseer | g2 (inline) For each HQ selection, one Engineseer may be selec
-DEAD imperial_guard | Heavy Weapon Squad | g2 Las pistol & Close combat weapon
 DEAD imperial_guard | Infantry Squad | g0 (inline) Can't be selected without a Platoon Command Squad.
-DEAD imperial_guard | Infantry Squad | g6 Las pistol & Close combat weapon
 DEAD imperial_guard | Leman Russ Commissar | g0 (inline) Only one Leman Russ Commissar per army.
 DEAD imperial_guard | Leman Russ Tank Commander | g0 (inline) Only one Leman Russ Tank Commander or Rogal Dorn T
 DEAD imperial_guard | Lord Commissar | g0 (inline) Only one Lord Commissar per army.
-DEAD imperial_guard | Mechanised Infantry | g5 Las pistol & Close combat weapon
 DEAD imperial_guard | Platoon Command Squad | g0 (inline) The following units can/must be selected for each 
-DEAD imperial_guard | Platoon Command Squad | g5 Las pistol & Close combat weapon
 DEAD imperial_guard | Preacher | g0 (inline) For each HQ selection, one Preacher may be selecte
 DEAD imperial_guard | Rogal Dorn Tank Commander | g0 (inline) Only one Leman Russ Tank Commander or Rogal Dorn T
-DEAD imperial_guard | Special Weapon Squad | g3 Las pistol & Close combat weapon
 DEAD imperial_guard | Stormtrooper Command Squad | g4 (inline) For each HQ selection, one Stormtrooper Command Sq
-DEAD imperial_guard | Veterans | g5 Las pistol & Close combat weapon
 DEAD inquisition | Henchman Warband | g0 (inline) A Henchman Warband may consist of up to 6 speciali
 DEAD leagues_of_votann | Einhyr Champion | g0 (inline) For every unit of Einhyr Hearthguard taken in an E
 DEAD necrons | Ancient Destructor Lord | g0 (inline) Only one Ancient Destructor Lord per army.

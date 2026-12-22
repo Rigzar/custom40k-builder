@@ -680,6 +680,7 @@
  "valNoTraitsAllowed": "アーキタイプ「{archetype}」：特性は使用できません。",
  "valChoiceMarkRestriction": "{unit}：「{choice}」には {requiredMark} の印が必要です（現在：{currentMark}）。",
  "valOptionNotAvailableMark": "{unit}：「{header}」は {mark} の印とは併用できません — 片方の選択を外してください。",
+ "valOptionRequiresMark": "{unit}：「{header}」は {mark} の印がある場合のみ選べます — その印を選ぶか、選択を外してください。",
  "valOptionRequiresArchetype": "{unit}：「{header}」にはアーキタイプ「{archetype}」が必要です — 片方の選択を外してください。",
  "valOptionRequiresChoice": "{unit}：「{header}」には先に {choices} のいずれかを選択する必要があります — 選択を外してください。",
  "valInquisitorOneUpgrade": "{unit}：審問官はプリーストまたはサイカーにアップグレードできますが、両方にはできません。",

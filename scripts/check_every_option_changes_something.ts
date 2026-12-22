@@ -28,8 +28,8 @@ const snap = (p: Any) => JSON.stringify(p, (k, v) => (k === 'pts' ? undefined : 
     let d: Any; try { d = await (FACTION_LOADERS as Any)[faction](); } catch { continue; }
     for (const [uname, unit] of Object.entries<Any>(d.units)) {
       const groups: Any[] = unit.option_groups ?? [];
-      const run = (q: Any) => {
-        S().clearArmy(); S().setData(d); S().setEngagement('pitched'); S().setPointLimit(4000);
+      const run = (q: Any, gate?: () => void) => {
+        S().clearArmy(); S().setData(d); S().setEngagement('pitched'); S().setPointLimit(4000); if (gate) gate();
         S().addUnit(uname, unit.slot); const e0: Any = S().army[0]; if (!e0) throw new Error('addUnit failed');
         if (q) S().updateUnit(e0.id, { optionQty: q } as Any);
         const e: Any = S().army[0]; const u = resolveUnit(e, S().data!)!;
@@ -39,6 +39,13 @@ const snap = (p: Any) => JSON.stringify(p, (k, v) => (k === 'pts' ? undefined : 
       let base: Any; try { base = run(null); } catch (ex: Any) { errs.push(`${faction} | ${uname} | base: ${String(ex.message).slice(0, 70)}`); continue; }
       const pre: Any = {}; groups.forEach((g, k) => { if (g.variant_link && !(g.choices ?? []).length) pre[k] = { __inline: 1 }; });
       groups.forEach((g, gi) => {
+        // A group (or a choice) that only exists under an army trait, an archetype or a legacy is probed WITH that gate switched on, otherwise the
+        // resolver drops it before it can do anything and the probe proves nothing.
+        const gateOf = (c?: Any) => () => {
+          const trait = g.requires_trait; if (trait) useArmyStore.setState({ traitPool: [trait] } as Any);
+          const arch = g.requires_archetype ?? c?.requires_archetype; if (arch) S().setArchetype(arch);
+          const leg = g.requires_legacy ?? c?.requires_legacy; if (leg) S().setLegacy(leg);
+        };
         // The Mark of Chaos picker is not bought through optionQty (the card stores the mark on the entry), so probing it here proves nothing.
         if ((g.choices ?? []).length && (g.choices as Any[]).every(c => /^(Undivided|Khorne|Nurgle|Slaanesh|Tzeentch)$/i.test(c.name))) return;
         // an inline group (no choices): the toggle itself
@@ -46,7 +53,8 @@ const snap = (p: Any) => JSON.stringify(p, (k, v) => (k === 'pts' ? undefined : 
         for (const [label, q] of items) {
           n++;
           try {
-            const b = run(pre[gi] ? q : { ...pre, ...q }); const a = run(pre[gi] ? null : (Object.keys(pre).length ? pre : null));
+            const ci0 = (g.choices ?? []).findIndex((c: Any) => c.name === label); const gate = gateOf(ci0 >= 0 ? g.choices[ci0] : undefined);
+            const b = run(pre[gi] ? q : { ...pre, ...q }, gate); const a = run(pre[gi] ? null : (Object.keys(pre).length ? pre : null), gate);
             if (a.pts === b.pts && a.snap === b.snap) dead.push(`${faction} | ${uname} | g${gi} ${label}`);
           } catch (ex: Any) { errs.push(`${faction} | ${uname} | g${gi} ${label}: ${String(ex.message).slice(0, 70)}`); }
         }
