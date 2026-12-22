@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const DATA_DIR = 'C:/Users/Rigza/Desktop/handoff/custom40k-builder/data/parsed';
+const DATA_DIR = path.join(__dirname, '..', 'data', 'parsed');
 const files = fs.readdirSync(DATA_DIR).filter(f => f.endsWith('.json'));
 
 for (const file of files) {
