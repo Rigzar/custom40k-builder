@@ -1005,6 +1005,9 @@ deaktiviert, genau wie bei Campaign.
 | Katakana-Namen, Options-Überschriften, Changelog-Übersetzungen | `_ja_names_test.ts`, `_headers_test.ts`, `_changelog_align_test.ts` |
 | Limit-Sätze, freie Slots | `check_text_limits.ts`, `check_text_limits_shadow.ts` |
 | Optionen, die eine Waffe nennen | `check_weapon_reference_spelling.ts` |
+| CI-Guards, Baseline | `run_guards.cjs`, `guards.baseline.json` |
+| Schnappschüsse von Slots und Waffenzeilen | `snap.cjs`, `baselines/` |
+| Fehler in den Sheet-Daten | `lint_sheet_data.ts` |
 | dem TTS-Export | `_tts_sweep.ts`, `_tts_one.ts` |
 
 \* die Guards in den Abschnitten oben, die nicht in dieser Tabelle stehen, liegen nur beim Maintainer; die Regel, die sie absichern, ist dort beschrieben.
@@ -1023,6 +1026,14 @@ Ein japanischer Spieler wollte die Namen in Katakana. **Die Daten werden nie üb
 - Andere englische Engine-Daten haben ihren eigenen Zeichenhelfer, nie ein rohes `{x.name}`: Slots über `slotLabel(lang, slot)` (`src/utils/slotLabel.ts`), Einheitentypen über `unitTypeLabel(lang, typ)` (`src/utils/unitTypeLabel.ts`), Engagement-Namen und Regelzeilen über `engName`/`engNotes` (`src/utils/engagementText.ts`), Typ/Ziel/Dauer von Psikräften über `powerMetaLine` (nutzt die Texttabelle), und Prüfmeldungen lokalisieren ihre `{slot}`/`{unit}`-Werte in `T()` in `src/engine/validators.ts`. Eine fest eingetippte englische Beschriftung in einer Komponente ist ein Fehler: lege stattdessen einen Schlüssel in `src/i18n` an (in allen fünf Sprachen).
 - **Überschriften von Optionsgruppen** (`g.header`, der Satz über jedem Optionsblock) werden Satz für Satz über `localiseAbility()` und `src/data/abilityTexts.<lang>.json` übersetzt, Schlüssel ist ein Hash des englischen Textes, genau wie bei einem Regeltext. Eine von den Blättern umformulierte Überschrift hat keine Übersetzung, bis sie ergänzt wird; `npx tsx scripts/_headers_test.ts` listet jede Überschrift des Spiels ohne Übersetzung auf, in allen vier Sprachen.
 - **Prüfen, ob das Wiki übersetzt ist:** nach `npm run build` in `wiki/` vergleicht `node wiki/scripts/_audit_all_i18n.mjs <Sprache>` jede gebaute Seite mit ihrem englischen Zwilling und listet die langen Zeilen, die identisch sind (Waffen- und Einheitennamen bleiben auf Deutsch, Spanisch und Russisch absichtlich englisch); `node wiki/scripts/_audit_page_i18n.mjs <Sprache> <Pfad>` tut das für ausgewählte Seiten. Das Wiki bekommt seine deutschen Regeltexte aus `wiki/src/data/wiki-translations.json` über `setRuleOverrides` in `wiki/src/lib/i18n.ts`.
+
+### Sicherheitsnetze: Guards in der CI, Schnappschüsse und der Sheet-Lint
+
+Drei Werkzeuge fangen eine Regression ab, bevor ein Spieler sie sieht. Keines verändert deine Sheets.
+
+- **Guards** (`npm run guards`, `scripts/run_guards.cjs`): führt jedes `scripts/check_*`-Skript aus, vier gleichzeitig, und vergleicht das Ergebnis mit `scripts/guards.baseline.json`. Die CI führt es bei jedem Push und Pull Request aus; ein Fehler, der nicht in der Baseline steht, blockiert den Merge. `known_failing` listet Guards, die auf einen Sheet-Autor warten (jeweils mit Grund); `needs_local_files` listet Guards, die `Codex/` oder `scratch_cx/` lesen, die nicht im Repository liegen; die CI überspringt sie. Wenn du einen Fehler behebst und ein bekannter Guard grün wird, druckt das Skript `NOW PASSES`: nimm ihn aus der Baseline. `--only <Name>` führt die Guards aus, deren Dateiname diesen Text enthält.
+- **Schnappschüsse** (`npm run snap`, `scripts/snap.cjs`): misst Slot-Belegung und jede Validator-Meldung für jede Einheit jeder Fraktion sowie die aufgelösten Waffenzeilen jeder Einheit und vergleicht mit `scripts/baselines/`. Nach einer Änderung in `src/` muss `identical` erscheinen; sonst lies die ausgegebenen Zeilen, denn das hat die Änderung im Spiel bewirkt. Ein Sheet-Update verschiebt die Baselines zu Recht: prüfe die Zeilen und führe `npm run snap:update` im selben Commit aus.
+- **Sheet-Lint** (`npx tsx scripts/lint_sheet_data.ts [Fraktion ...]`): listet die Fehler in den geladenen Daten, die immer wieder zu Bug-Reports werden: Namen mit überzähligen Leerzeichen, "equipped with"-Zeilen, deren Subjekt kein Modell der Einheit nennt, ersetzte Waffen, die nicht zur Einheit gehören, gewährte Waffen, die nirgends existieren, Modelle ohne Werte. Führe es nach jedem Sheet-Update aus; seine Ausgabe schickst du an die Sheet-Autoren. Die CI führt `--check` als Warnung aus: ein NEUER Fehler erscheint dort, blockiert den Merge aber nicht; `--write-baseline` übernimmt die heutigen Funde.
 
 ### Limit-Sätze, die ein Datenblatt druckt (`src/engine/textLimits.ts`)
 

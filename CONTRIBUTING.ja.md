@@ -715,6 +715,9 @@ npx tsx scripts/check_unit_types.ts
 | カタカナの名前、オプションの見出し、変更履歴の翻訳 | `_ja_names_test.ts`、`_headers_test.ts`、`_changelog_align_test.ts` |
 | 制限文、無料スロット | `check_text_limits.ts`、`check_text_limits_shadow.ts` |
 | 武器を名指しするオプション | `check_weapon_reference_spelling.ts` |
+| CI のガード、ベースライン | `run_guards.cjs`、`guards.baseline.json` |
+| スロットと武器行のスナップショット | `snap.cjs`、`baselines/` |
+| シートデータの不具合 | `lint_sheet_data.ts` |
 | TTSエクスポート | `_tts_sweep.ts`、`_tts_one.ts` |
 
 \* 上のセクションにあるガードのうち、この表にないものはメンテナーのローカルにあります；それらが固定するルールはそのセクションに書かれています。
@@ -749,6 +752,14 @@ npx tsx scripts/check_unit_types.ts
 ### アイテム本文から読むアーモリー制限(`src/data/textGates.ts`)
 
 本文で購入者を制限するアーモリーアイテム("Kroot only"、"Only for Infantry"、"Painboy only"、"Exo-armor only")は、読み込み時にその文から制限を得ます:`requires_keywords` / `requires_all_keywords` / `excludes_keywords`(ユニットタイプとフラグ)、`requires_unit_names`(ユニット、そのモデル、または有効な昇格)、`requires_owned_item`(同じモデルの別のアーモリーアイテム)。データに既に制限があるアイテムはそのまま、役割の文はファクションにその名前のユニットがある場合だけ制限になります。シートに新しい言い回しが出たら触ってください。Legacy の制限("Vior'la Sept only")は `legacyItemAllowed` が扱います。
+
+### セーフティネット:CI のガード、スナップショット、シート lint
+
+プレイヤーが気づく前に回帰を見つける三つのツールです。どれもシートを変更しません。
+
+- **ガード**(`npm run guards`、`scripts/run_guards.cjs`):`scripts/check_*` の全スクリプトを四つずつ実行し、結果を `scripts/guards.baseline.json` と比較します。CI は push と pull request のたびに実行し、ベースラインにない失敗はマージをブロックします。`known_failing` はシート作者の対応待ちのガード(理由付き)、`needs_local_files` はリポジトリにない `Codex/` や `scratch_cx/` を読むガードで、CI はこれをスキップします。不具合を直して既知のガードが通るようになると `NOW PASSES` と表示されるので、ベースラインから外してください。`--only <名前>` はファイル名にその文字列を含むガードだけを実行します。
+- **スナップショット**(`npm run snap`、`scripts/snap.cjs`):全勢力の各ユニットについてスロット使用量とバリデーターの全メッセージ、各ユニットの解決済み武器行を測定し、`scripts/baselines/` と比較します。`src/` の変更後は `identical` と表示されるはずです。違う場合は表示された行を読んでください。それが変更によるゲームへの影響です。シートの更新ではベースラインが正当に動くので、行を確認し、同じコミットで `npm run snap:update` を実行します。
+- **シート lint**(`npx tsx scripts/lint_sheet_data.ts [勢力 ...]`):バグ報告になりがちな読み込み済みデータの不具合を一覧にします。余分なスペースのある名前、主語がユニットのどのモデルも指さない "equipped with" の行、ユニットにない置き換え対象の武器、どこにも存在しない付与武器、能力値のないモデルなどです。シートを更新するたびに実行し、その出力をシート作者に送ります。CI は `--check` を警告として実行します。新しい不具合はそこに表示されますが、マージはブロックしません。`--write-baseline` は今日の検出結果を受け入れます。
 
 ### データシートが印字する制限文(`src/engine/textLimits.ts`)
 

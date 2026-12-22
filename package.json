@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "guards": "node scripts/run_guards.cjs",
+    "snap": "node scripts/snap.cjs",
+    "snap:update": "node scripts/snap.cjs --update"
   },
   "dependencies": {
     "@vercel/postgres": "^0.10.0",
@@ -30,6 +33,7 @@
     "fengari": "^0.1.5",
     "globals": "^17.6.0",
     "tailwindcss": "^4.3.0",
+    "tsx": "^4.23.16",
     "typescript": "~5.8",
     "typescript-eslint": "^8.59.2",
     "vite": "^8.0.12",

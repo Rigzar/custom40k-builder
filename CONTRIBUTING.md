@@ -824,6 +824,9 @@ An army built here can still be exported as a file for Tabletop Simulator (the *
 | katakana names, option headings, changelog translations | `_ja_names_test.ts`, `_headers_test.ts`, `_changelog_align_test.ts` |
 | limit sentences, free slots | `check_text_limits.ts`, `check_text_limits_shadow.ts` |
 | options that name a weapon | `check_weapon_reference_spelling.ts` |
+| CI guards, baseline | `run_guards.cjs`, `guards.baseline.json` |
+| snapshots of slot usage and weapon rows | `snap.cjs`, `baselines/` |
+| sheet data slips | `lint_sheet_data.ts` |
 | the TTS export | `_tts_sweep.ts`, `_tts_one.ts` |
 
 \* the guards in the sections above that are not in this table are maintainer-local; the rule they pin is described there.
@@ -858,6 +861,14 @@ An Armory sentence that names a rule in quotes and points to a unit ("gains the 
 ### Armory restrictions read from the item text (`src/data/textGates.ts`)
 
 An Armory item whose own text limits the buyer ("Kroot only", "Only for Infantry", "Painboy only", "Exo-armor only") gets its gate at load time from that sentence: `requires_keywords` / `requires_all_keywords` / `excludes_keywords` (unit type and flags), `requires_unit_names` (the unit, its models or its ACTIVE promotion) or `requires_owned_item` (another Armory item on the same model). An item that already carries a gate in the data is left alone, and a role sentence is only turned into a gate when some unit of the faction answers to it, so a misspelt name never locks an item away from everyone. Touch it when a sheet adds a new restriction wording; Legacy restrictions ("Vior'la Sept only") go through `legacyItemAllowed` instead.
+
+### Safety nets: guards in CI, snapshots and the sheet lint
+
+Three tools catch a regression before a player does. All of them are read-only against your sheets.
+
+- **Guards** (`npm run guards`, `scripts/run_guards.cjs`): runs every `scripts/check_*` script, four at a time, and compares the result with `scripts/guards.baseline.json`. CI runs it on every push and pull request, and a failure that is not in the baseline blocks the merge. `known_failing` lists guards that wait for a sheet author (each with the reason); `needs_local_files` lists guards that read `Codex/` or `scratch_cx/`, which are not in the repository, so CI skips them. When you fix a slip and a known guard starts passing, the runner prints `NOW PASSES`: remove it from the baseline. `--only <name>` runs the guards whose file name contains that text.
+- **Snapshots** (`npm run snap`, `scripts/snap.cjs`): measures slot usage and every validator message for each unit of every faction, and every unit's resolved weapon rows, then compares with `scripts/baselines/`. After a change in `src/` it must say `identical`; if it does not, read the lines it prints, because that is what the change did to the game. A sheet update legitimately moves the baselines: review the lines, then run `npm run snap:update` in the same commit.
+- **Sheet lint** (`npx tsx scripts/lint_sheet_data.ts [faction ...]`): lists the slips in the loaded data that keep turning into bug reports: names with stray spaces, "equipped with" lines whose subject names no model of the unit, replaced weapons that are not on the unit, granted weapons that exist nowhere, models without stats. Run it after every sheet update; its output is what you send to the sheet authors. CI runs `--check` as a warning: a NEW slip shows there but does not block the merge; `--write-baseline` accepts today's findings.
 
 ### Limit sentences a datasheet prints (`src/engine/textLimits.ts`)
 

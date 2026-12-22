@@ -992,6 +992,9 @@ admins, igual que Campaign.
 | nombres en katakana, encabezados de opciones, traducciones del changelog | `_ja_names_test.ts`, `_headers_test.ts`, `_changelog_align_test.ts` |
 | frases de límite, huecos gratis | `check_text_limits.ts`, `check_text_limits_shadow.ts` |
 | opciones que nombran un arma | `check_weapon_reference_spelling.ts` |
+| guards del CI, línea base | `run_guards.cjs`, `guards.baseline.json` |
+| fotos de huecos y filas de armas | `snap.cjs`, `baselines/` |
+| fallos de datos de las hojas | `lint_sheet_data.ts` |
 | la exportación a TTS | `_tts_sweep.ts`, `_tts_one.ts` |
 
 \* los guards de las secciones de arriba que no están en esta tabla son locales del mantenedor; la regla que fijan está descrita allí.
@@ -1010,6 +1013,14 @@ Un jugador japonés pidió los nombres en katakana. **Los datos nunca se traduce
 - Los demás datos del motor en inglés tienen su propio ayudante de dibujo, nunca un `{x.name}` en bruto: los slots con `slotLabel(lang, slot)` (`src/utils/slotLabel.ts`), los tipos de unidad con `unitTypeLabel(lang, tipo)` (`src/utils/unitTypeLabel.ts`), los nombres de engagement y sus líneas de reglas con `engName`/`engNotes` (`src/utils/engagementText.ts`), el tipo/objetivo/duración de los poderes psíquicos con `powerMetaLine` (usa la tabla de textos) y los mensajes del validador localizan sus valores `{slot}`/`{unit}` dentro de `T()` en `src/engine/validators.ts`. Una etiqueta en inglés escrita a mano en un componente es un fallo: añade una clave a `src/i18n` (en los cinco idiomas).
 - Los **encabezados de grupos de opciones** (`g.header`, la frase sobre cada bloque de opciones) se traducen frase a frase con `localiseAbility()` y `src/data/abilityTexts.<lang>.json`, con clave un hash del texto en inglés, igual que un texto de regla. Un encabezado que las hojas reescriben no tiene traducción hasta añadirla; `npx tsx scripts/_headers_test.ts` lista cada encabezado del juego que no la tiene, en los cuatro idiomas.
 - **Comprobar que la wiki está traducida:** tras `npm run build` en `wiki/`, `node wiki/scripts/_audit_all_i18n.mjs <idioma>` compara cada página generada con su gemela en inglés y lista las líneas largas idénticas (los nombres de armas y de unidades se quedan en inglés a propósito en alemán, español y ruso); `node wiki/scripts/_audit_page_i18n.mjs <idioma> <ruta>` lo hace para las páginas que elijas. La wiki obtiene sus textos de reglas en alemán de `wiki/src/data/wiki-translations.json` mediante `setRuleOverrides` en `wiki/src/lib/i18n.ts`.
+
+### Redes de seguridad: guards en CI, fotos y el lint de hojas
+
+Tres herramientas detectan una regresión antes que un jugador. Ninguna modifica tus hojas.
+
+- **Guards** (`npm run guards`, `scripts/run_guards.cjs`): ejecuta cada script `scripts/check_*`, de cuatro en cuatro, y compara el resultado con `scripts/guards.baseline.json`. El CI lo ejecuta en cada push y pull request, y un fallo que no esté en la línea base bloquea la fusión. `known_failing` lista los guards que esperan a un autor de hoja (cada uno con su motivo); `needs_local_files` lista los que leen `Codex/` o `scratch_cx/`, que no están en el repositorio, así que el CI los salta. Cuando arreglas un fallo y un guard conocido pasa a verde, el ejecutor imprime `NOW PASSES`: quítalo de la línea base. `--only <nombre>` ejecuta los guards cuyo nombre de archivo contiene ese texto.
+- **Fotos** (`npm run snap`, `scripts/snap.cjs`): mide los huecos y cada mensaje del validador para cada unidad de cada facción, y las filas de armas resueltas de cada unidad, y lo compara con `scripts/baselines/`. Tras un cambio en `src/` debe decir `identical`; si no, lee las líneas que imprime, porque eso es lo que el cambio hizo en el juego. Una actualización de hojas mueve las líneas base de forma legítima: revisa las líneas y ejecuta `npm run snap:update` en el mismo commit.
+- **Lint de hojas** (`npx tsx scripts/lint_sheet_data.ts [facción ...]`): lista los fallos de los datos cargados que acaban siendo reportes de bugs: nombres con espacios sobrantes, líneas "equipped with" cuyo sujeto no nombra ningún modelo de la unidad, armas sustituidas que no están en la unidad, armas concedidas que no existen en ningún sitio, modelos sin estadísticas. Ejecútalo tras cada actualización de hojas; su salida es lo que envías a los autores. El CI ejecuta `--check` como aviso: un fallo NUEVO aparece ahí pero no bloquea la fusión; `--write-baseline` acepta los hallazgos de hoy.
 
 ### Frases de límite que imprime una ficha (`src/engine/textLimits.ts`)
 

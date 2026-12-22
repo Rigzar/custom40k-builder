@@ -20,3 +20,13 @@ jobs:
         run: npm ci
       - name: Build (TypeScript + Vite)
         run: npm run build
+      - name: Guards (every scripts/check_* script; a failure not in scripts/guards.baseline.json blocks the merge)
+        run: node scripts/run_guards.cjs
+        env:
+          GUARD_JOBS: 4
+      - name: Snapshots (what changed in slot counts and weapon rows; informational)
+        continue-on-error: true
+        run: node scripts/snap.cjs
+      - name: Sheet lint (warning only: a NEW slip in the sheet data shows here, it does not block the merge)
+        continue-on-error: true
+        run: npx tsx scripts/lint_sheet_data.ts --check
