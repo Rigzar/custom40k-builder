@@ -713,6 +713,8 @@ npx tsx scripts/check_unit_types.ts
 | シートからのユニット更新 | `check_unit_update.cjs` |
 | Gitfinda | `_gitfinda_test.mjs`、`_gitfinda_time_test.ts` |
 | カタカナの名前、オプションの見出し、変更履歴の翻訳 | `_ja_names_test.ts`、`_headers_test.ts`、`_changelog_align_test.ts` |
+| 制限文、無料スロット | `check_text_limits.ts`、`check_text_limits_shadow.ts` |
+| 武器を名指しするオプション | `check_weapon_reference_spelling.ts` |
 | TTSエクスポート | `_tts_sweep.ts`、`_tts_one.ts` |
 
 \* 上のセクションにあるガードのうち、この表にないものはメンテナーのローカルにあります；それらが固定するルールはそのセクションに書かれています。
@@ -730,6 +732,7 @@ npx tsx scripts/check_unit_types.ts
 - **Wiki：生成されるものと手書きのもの。** Core Rules ページの「特殊ルール」と「兵器能力」のタブは、用語集（`src/data/coreRules.ts`）から Core Rules の順序で生成されます（`wiki/src/pages/rules/index.astro` の `SPECIAL_KEYS` / `WEAPON_KEYS`）。各派閥の軍ルールは `src/data/factionIndexRules.ts` から取得します。アーキタイプ、Armory、サイキックパワー、祈りの文章は `wd()` と `wiki/src/data/data-lines.json`（`{ 言語: { "英語の行": "翻訳" } }`）で1行ずつ翻訳します。`wiki/src/data/rule-fixes.de.json` は古いドイツ語のルール文を上書きします。データに新しい英語の行が増えると、`data-lines.json` に項目ができるまで他の4言語のWikiでは英語のまま表示されます。Core Rules と Missions ページのそれ以外は手書きです。Core Rules の更新後は英語のブロックを変更し、`wiki/src/data/page-translations/` に4言語の翻訳を追加してください（`node wiki/scripts/extract-page-strings.mjs` でブロック一覧を出せます）。
 - その他の英語のエンジンデータには専用の描画ヘルパーがあり、素の `{x.name}` は決して使いません：スロットは `slotLabel(lang, slot)`（`src/utils/slotLabel.ts`）、ユニットタイプは `unitTypeLabel(lang, type)`（`src/utils/unitTypeLabel.ts`）、形式の名前とルールの行は `engName`/`engNotes`（`src/utils/engagementText.ts`）、サイキックパワーの種類／ターゲット／持続は `powerMetaLine`（テキストの表を使う）、バリデーターのメッセージは `src/engine/validators.ts` の `T()` の中で `{slot}`/`{unit}` の値がローカライズされます。コンポーネントに直書きした英語のラベルはバグです：代わりに `src/i18n`（5言語すべて）にキーを追加してください。
 - **オプショングループの見出し**（`g.header`、各オプションブロックの上の文）は、`localiseAbility()` と `src/data/abilityTexts.<言語>.json` を通して、英語テキストのハッシュをキーにして文ごとに翻訳されます — ルールのテキストとまったく同じです。シートが言い換えた見出しは、追加されるまで翻訳がありません；`npx tsx scripts/_headers_test.ts` は、ゲーム内で翻訳のない見出しを、4つの言語それぞれについて一覧にします。
+- **Wikiが翻訳されているかの確認:** `wiki/` で `npm run build` した後、`node wiki/scripts/_audit_all_i18n.mjs <言語>` が、ビルドした全ページを英語版と比べ、同一の長い行を列挙します(ドイツ語・スペイン語・ロシア語では武器名とユニット名は意図的に英語のままです)。`node wiki/scripts/_audit_page_i18n.mjs <言語> <パス>` は選んだページに対して同じことをします。Wikiのドイツ語のルール文は、`wiki/src/lib/i18n.ts` の `setRuleOverrides` を通して `wiki/src/data/wiki-translations.json` から取られます。
 
 ### ユニットが軍から得るキーワード(`src/engine/keywords.ts` の `grantedKeywords`)
 
@@ -747,6 +750,10 @@ npx tsx scripts/check_unit_types.ts
 
 本文で購入者を制限するアーモリーアイテム("Kroot only"、"Only for Infantry"、"Painboy only"、"Exo-armor only")は、読み込み時にその文から制限を得ます:`requires_keywords` / `requires_all_keywords` / `excludes_keywords`(ユニットタイプとフラグ)、`requires_unit_names`(ユニット、そのモデル、または有効な昇格)、`requires_owned_item`(同じモデルの別のアーモリーアイテム)。データに既に制限があるアイテムはそのまま、役割の文はファクションにその名前のユニットがある場合だけ制限になります。シートに新しい言い回しが出たら触ってください。Legacy の制限("Vior'la Sept only")は `legacyItemAllowed` が扱います。
 
+### データシートが印字する制限文(`src/engine/textLimits.ts`)
+
+選ぶものがないデータシートのオプション行は、制限であることがあります："Only one Shield-Captain per army."(`unique`)、"For every Dracon (HQ) selection, the army may include one Kabalite Trueborn unit."(`cap`)、"For each HQ selection, one Preacher may be selected that does not occupy an Elite slot."(`free`)。これらは1つのモジュールが読むので、情報源はシートだけです。以前はユニットごとに手書きの関数で、新しい文は誰かが気づくまでただのテキストのままでした。同じ `unique` の文を印字する2つのユニット(Custodes の2つの Shield-Captain)は1つの上限を共有します。そのファイルの `TEXT_DRIVEN` が、今リーダーが適用するユニット(Shield-Captain の2つ、Court of the Archon、Kabalite Trueborn、Preacher)を並べており、Commissar は歩兵の選択に結び付いています(`infantryAnchored`)。`src/engine/validators.ts` の古い `compute...FreeSlots` 関数は、他のユニットのためにまだ動いています。ユニットを `TEXT_DRIVEN` に移して(その関数を削除して)よいのは、`npx tsx scripts/check_text_limits_shadow.ts` でリーダーがそれを再現していると示され、全ユニットのスロット使用のスナップショットが前後で同一のときだけです。古い関数が既にカバーしているユニットは絶対に入れないでください。二重に数えられます。別の言い回しで制限を書いたシートは読まれません。いつもの文を作者に頼んでください。
+
 ### シートスクリプトのオプショングループ:ローダーが正規化するもの(`src/data/loaders.ts`)
 
 シートをユニットファイルに変換するスクリプトは、"Every X may..." の行をすべて単純なグループとして書き出します。アプリはシートを内側から直せないため、勢力の読み込み時にいくつかの形を正規化します。そのために生成されたユニットファイルを手で編集しないでください。`loaders.ts` にルールを追加・調整し、シート自体が間違っているときはシートの作者に伝えてください。
@@ -755,6 +762,7 @@ npx tsx scripts/check_unit_types.ts
 - `normaliseMustPickPerModel`: 複数モデルのユニットの「Must pick one weapon from this list」は、各モデルごとの選択(`every`)です。Field Ordnance Battery と同じです。例:Knight Households の Lancebreakers(1-4チーム)は、スクリプトから全チームで1つの選択として出てきていました。
 - `linkSharedCapGroups`: シートの "Any number of models may do one of the following" は複数のグループとして書かれます。それらに `shares_cap_with`(他のグループの番号)が付き、`src/store/army.ts` の `setOptionQty` が合計をユニットのサイズ以内に保ちます。例:Boyz の "Replace their Choppa and Slugga with a Shoota" と "Be additionally equipped with a Shoota" は、10体のユニットで合わせて10を超えられません。
 - `requires_choice`: モデルがまだ持っていない武器への交換(Boyz:"two Boyz equipped with a Shoota may swap it")は、必要な選択が済むまで、グレーアウトのまま選択肢と価格を並べてカードに残ります。シートに載っているルールを隠してはいけません。
+- `normaliseWeaponReferences`: 武器を名指しするオプション("Warp autopistol and Chainsword may be replaced")は、シートが大文字小文字や余分な空白をどう書いても("Warp Autopistol"、"Shardlauncher ")、そのユニットの武器を見つけます。エンジンが読むもの(`replaces`、`removes_weapons`)だけが武器行の表記に合わされ、描画される名前はシートのままです。例:Eldritch shield と Tzaangor blade に交換する Chaos Space Marines の Tzaangors は、Warp autopistol を失うようになりました。ガード:`check_weapon_reference_spelling.ts`。
 
 ### 全体ボーナスではなくアップグレードとなる特性(`OPT_IN_TRAITS`、`src/store/army.ts`)
 

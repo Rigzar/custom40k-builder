@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v197b_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v197c_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -62,11 +62,17 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     sections: [
       { label: "General", rows: [
         ["Sheets updated", "Imperial Guard 1.19, Chaos Space Marines, Harlequins and Tau Empire."],
+        ["Army limits", "One reader now turns the limit sentences on a datasheet (\"Only one...\", \"one per HQ\", \"free slot per HQ\") into rules, so a new sheet cannot leave one unenforced."],
+        ["Translations", "More German, Spanish, Russian and Japanese: rule texts, option headings and katakana names. The German wiki now shows the datasheet rule texts too."],
+        ["Weapon names in options", "An option now finds its weapon whatever capitals or spaces the sheet used. Names are still drawn as written."],
+        ["Core Rules 1.50", "Hunter now reads that the unit does not have to make a Disorderly Charge."],
       ] },
       { label: "Imperial Guard", rows: [
         ["Heavy Infantry (GH#343)", "The Krak grenades the trait gives no longer show the \"Only for Bikes\" note."],
         ["Special Weapon Squad", "A Sergeant, who can become a Veteran Sergeant for +5 and gains access to the Armory, now leads 5 to 10 Guardsmen. The special weapons add the Autostubber (+3) and the Missile launcher (+29), and a Lasgun that was swapped is no longer listed."],
         ["Artillery Company", "New archetype. The app shows its text only: the spotters, the +1 hit on Blast weapons and the 6\" Movement limit are not applied yet."],
+        ["Preacher", "No longer uses an Elite slot for each HQ, as the sheet says."],
+        ["Commissar", "The free Elite slot follows the Infantry selections, not the HQ count."],
       ] },
       { label: "Space Marines", rows: [
         ["The Flesh is Weak", "The Honor Guard now receives the trait: a Warded upgrade nobody had bought counted as a ward save it already had."],
@@ -74,6 +80,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Chaos Space Marines", rows: [
         ["Warpsmith", "The Flamer tendril gains Extra Attack(4) and Limit(4), and the Meltagun tendril gains Limit(1)."],
         ["Giant Chaos Spawn", "The Giant warped mutations gain AT(1)."],
+        ["Tzaangors", "The model that swaps to the Eldritch shield and Tzaangor blade now loses its Warp autopistol."],
       ] },
       { label: "Harlequins", rows: [
         ["Psychic discipline", "The wording of one power changed and a typo was fixed."],
@@ -81,6 +88,18 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Tau Empire", rows: [
         ["Command and control node", "Adds +1 to rolls in the Initiative phase and -1 to rolls in the Rally phase (it added +1 to both)."],
+      ] },
+      { label: "Adeptus Custodes", rows: [
+        ["Shield-Captain", "The Shield-Captain and the Shield-Captain on Jetbike share one limit: only one of the two per army."],
+      ] },
+      { label: "Dark Eldar", rows: [
+        ["Court of the Archon, Kabalite Trueborn", "One of each per HQ selection, as the sheet says. Trueborn Raid still lifts the Trueborn limit."],
+      ] },
+      { label: "Leagues of Votann", rows: [
+        ["Hearthkyn Skyriggers", "The Theyn upgrade (+5, gains access to the Armory) now works."],
+      ] },
+      { label: "Inquisition and Imperial Navy", rows: [
+        ["Henchman Warband", "The Jokaero weapons no longer show eight times without a Jokaero Weaponsmith."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
@@ -92,11 +111,17 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     sections: [
       { label: "Allgemein", rows: [
         ["Datenblätter aktualisiert", "Imperial Guard 1.19, Chaos Space Marines, Harlequins und Tau Empire."],
+        ["Armeelimits", "Ein einziger Leser macht aus den Limit-Sätzen eines Datenblatts (\"Only one...\", \"one per HQ\", \"free slot per HQ\") Regeln, damit ein neues Sheet keines mehr unbeachtet lässt."],
+        ["Übersetzungen", "Mehr Deutsch, Spanisch, Russisch und Japanisch: Regeltexte, Optionsüberschriften und Katakana-Namen. Das deutsche Wiki zeigt jetzt auch die Regeltexte der Datenblätter."],
+        ["Waffennamen in Optionen", "Eine Option findet ihre Waffe jetzt, egal welche Groß- und Kleinschreibung oder Leerzeichen das Sheet benutzt. Namen werden weiter so gezeigt, wie sie stehen."],
+        ["Core Rules 1.50", "Hunter besagt jetzt, dass die Einheit keinen Disorderly Charge machen muss."],
       ] },
       { label: "Imperial Guard", rows: [
         ["Heavy Infantry (GH#343)", "Die Krak-Granaten, die das Merkmal gibt, zeigen nicht mehr den Hinweis \"Only for Bikes\"."],
         ["Special Weapon Squad", "Ein Sergeant, der für +5 zum Veteran Sergeant werden kann und dann Zugang zur Armory erhält, führt jetzt 5 bis 10 Guardsmen. Bei den Spezialwaffen kommen Autostubber (+3) und Missile launcher (+29) hinzu, und ein getauschtes Lasgun wird nicht mehr aufgeführt."],
         ["Artillery Company", "Neuer Archetyp. Die App zeigt nur den Text an: die Spotter, der +1-Treffer bei Blast-Waffen und die Bewegungsgrenze von 6\" werden noch nicht angewendet."],
+        ["Preacher", "Belegt nicht mehr für jedes HQ einen Elite-Slot, wie im Sheet."],
+        ["Commissar", "Der freie Elite-Slot folgt den Infanterie-Auswahlen, nicht der HQ-Anzahl."],
       ] },
       { label: "Space Marines", rows: [
         ["The Flesh is Weak", "Die Honor Guard erhält das Merkmal jetzt: ein nicht gekauftes Warded-Upgrade zählte als bereits vorhandener Ward-Save."],
@@ -104,6 +129,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Chaos Space Marines", rows: [
         ["Warpsmith", "Der Flamer tendril erhält Extra Attack(4) und Limit(4), der Meltagun tendril erhält Limit(1)."],
         ["Giant Chaos Spawn", "Die Giant warped mutations erhalten AT(1)."],
+        ["Tzaangors", "Das Modell, das auf Eldritch shield und Tzaangor blade tauscht, verliert jetzt seine Warp autopistol."],
       ] },
       { label: "Harlequins", rows: [
         ["Psychische Disziplin", "Der Wortlaut einer Kraft wurde geändert und ein Tippfehler korrigiert."],
@@ -111,6 +137,18 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Tau Empire", rows: [
         ["Command and control node", "Gibt +1 auf Würfe in der Initiative-Phase und -1 auf Würfe in der Rally-Phase (vorher +1 auf beide)."],
+      ] },
+      { label: "Adeptus Custodes", rows: [
+        ["Shield-Captain", "Shield-Captain und Shield-Captain on Jetbike teilen sich ein Limit: nur einer der beiden pro Armee."],
+      ] },
+      { label: "Dark Eldar", rows: [
+        ["Court of the Archon, Kabalite Trueborn", "Je eine pro HQ-Auswahl, wie im Sheet. Trueborn Raid hebt das Trueborn-Limit weiter auf."],
+      ] },
+      { label: "Leagues of Votann", rows: [
+        ["Hearthkyn Skyriggers", "Das Theyn-Upgrade (+5, Zugriff auf die Armory) funktioniert jetzt."],
+      ] },
+      { label: "Inquisition und Imperial Navy", rows: [
+        ["Henchman Warband", "Die Jokaero-Waffen erscheinen ohne Jokaero Weaponsmith nicht mehr achtmal."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
@@ -122,11 +160,17 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     sections: [
       { label: "General", rows: [
         ["Hojas actualizadas", "Imperial Guard 1.19, Chaos Space Marines, Harlequins y Tau Empire."],
+        ["Límites del ejército", "Un solo lector convierte las frases de límite de una ficha (\"Only one...\", \"one per HQ\", \"free slot per HQ\") en reglas, para que una hoja nueva no deje ninguna sin aplicar."],
+        ["Traducciones", "Más alemán, español, ruso y japonés: textos de reglas, encabezados de opciones y nombres en katakana. La wiki en alemán ya muestra también los textos de reglas de las fichas."],
+        ["Nombres de armas en las opciones", "Una opción encuentra ahora su arma aunque la hoja use otras mayúsculas o espacios. Los nombres se siguen dibujando como están escritos."],
+        ["Core Rules 1.50", "Hunter ahora dice que la unidad no tiene que hacer una Disorderly Charge."],
       ] },
       { label: "Imperial Guard", rows: [
         ["Heavy Infantry (GH#343)", "Las granadas Krak que da el rasgo ya no muestran la nota \"Only for Bikes\"."],
         ["Special Weapon Squad", "Un Sergeant, que puede pasar a Veteran Sergeant por +5 y gana acceso a la armería, lidera ahora de 5 a 10 Guardsmen. Las armas especiales añaden el Autostubber (+3) y el Missile launcher (+29), y un Lasgun cambiado ya no aparece en la lista."],
         ["Artillery Company", "Arquetipo nuevo. La app solo muestra su texto: los spotters, el +1 para impactar de las armas Blast y el límite de 6\" de movimiento aún no se aplican."],
+        ["Preacher", "Ya no ocupa un hueco de Elite por cada HQ, como dice la hoja."],
+        ["Commissar", "El hueco de Elite gratis sigue las selecciones de Infantería, no el número de HQ."],
       ] },
       { label: "Space Marines", rows: [
         ["The Flesh is Weak", "La Honor Guard ya recibe el rasgo: una mejora Warded que nadie había comprado contaba como un ward save que ya tenía."],
@@ -134,6 +178,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Chaos Space Marines", rows: [
         ["Warpsmith", "El Flamer tendril gana Extra Attack(4) y Limit(4), y el Meltagun tendril gana Limit(1)."],
         ["Giant Chaos Spawn", "Las Giant warped mutations ganan AT(1)."],
+        ["Tzaangors", "El modelo que cambia al Eldritch shield y Tzaangor blade ahora pierde su Warp autopistol."],
       ] },
       { label: "Harlequins", rows: [
         ["Disciplina psíquica", "Cambia el texto de un poder y se corrige una errata."],
@@ -141,6 +186,18 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Tau Empire", rows: [
         ["Command and control node", "Da +1 a las tiradas de la fase de Initiative y -1 a las de la fase de Rally (antes daba +1 a ambas)."],
+      ] },
+      { label: "Adeptus Custodes", rows: [
+        ["Shield-Captain", "El Shield-Captain y el Shield-Captain on Jetbike comparten un solo límite: solo uno de los dos por ejército."],
+      ] },
+      { label: "Dark Eldar", rows: [
+        ["Court of the Archon, Kabalite Trueborn", "Uno de cada por selección de HQ, como dice la hoja. Trueborn Raid sigue levantando el límite de Trueborn."],
+      ] },
+      { label: "Leagues of Votann", rows: [
+        ["Hearthkyn Skyriggers", "La mejora Theyn (+5, da acceso a la Armory) ya funciona."],
+      ] },
+      { label: "Inquisition e Imperial Navy", rows: [
+        ["Henchman Warband", "Las armas Jokaero ya no salen ocho veces sin un Jokaero Weaponsmith."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
@@ -152,11 +209,17 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     sections: [
       { label: "Общее", rows: [
         ["Листы обновлены", "Imperial Guard 1.19, Chaos Space Marines, Harlequins и Tau Empire."],
+        ["Лимиты армии", "Один читатель превращает предложения-ограничения в карточке (\"Only one...\", \"one per HQ\", \"free slot per HQ\") в правила, чтобы новая таблица не оставляла ни одно без действия."],
+        ["Переводы", "Больше немецкого, испанского, русского и японского: тексты правил, заголовки опций и имена катаканой. Немецкая вики теперь показывает и тексты правил карточек."],
+        ["Названия оружия в опциях", "Опция теперь находит своё оружие независимо от регистра букв и пробелов в таблице. Названия по-прежнему показываются как написаны."],
+        ["Core Rules 1.50", "Hunter теперь говорит, что отряд не обязан совершать Disorderly Charge."],
       ] },
       { label: "Imperial Guard", rows: [
         ["Heavy Infantry (GH#343)", "Крак-гранаты, которые даёт черта, больше не показывают пометку \"Only for Bikes\"."],
         ["Special Weapon Squad", "Теперь отряд ведёт Sergeant, который за +5 может стать Veteran Sergeant и получить доступ к арсеналу, и 5–10 Guardsmen. В специальное оружие добавлены Autostubber (+3) и Missile launcher (+29), а заменённый Lasgun больше не показывается."],
         ["Artillery Company", "Новый архетип. Приложение показывает только его текст: наводчики, +1 к попаданию у оружия Blast и предел движения 6\" пока не применяются."],
+        ["Preacher", "Больше не занимает слот Elite за каждый HQ, как в таблице."],
+        ["Commissar", "Бесплатный слот Elite следует за выбором пехоты, а не за числом HQ."],
       ] },
       { label: "Space Marines", rows: [
         ["The Flesh is Weak", "Honor Guard теперь получает черту: некупленное улучшение Warded считалось уже имеющимся ward save."],
@@ -164,6 +227,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Chaos Space Marines", rows: [
         ["Warpsmith", "Flamer tendril получает Extra Attack(4) и Limit(4), а Meltagun tendril получает Limit(1)."],
         ["Giant Chaos Spawn", "Giant warped mutations получают AT(1)."],
+        ["Tzaangors", "Модель, меняющаяся на Eldritch shield и Tzaangor blade, теперь теряет свой Warp autopistol."],
       ] },
       { label: "Harlequins", rows: [
         ["Псайкерская дисциплина", "Изменена формулировка одной силы и исправлена опечатка."],
@@ -171,6 +235,18 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Tau Empire", rows: [
         ["Command and control node", "Даёт +1 к броскам в фазе Initiative и −1 к броскам в фазе Rally (раньше +1 к обоим)."],
+      ] },
+      { label: "Adeptus Custodes", rows: [
+        ["Shield-Captain", "Shield-Captain и Shield-Captain on Jetbike делят один лимит: только один из двух на армию."],
+      ] },
+      { label: "Dark Eldar", rows: [
+        ["Court of the Archon, Kabalite Trueborn", "По одному на выбор HQ, как в таблице. Trueborn Raid по-прежнему снимает лимит Trueborn."],
+      ] },
+      { label: "Leagues of Votann", rows: [
+        ["Hearthkyn Skyriggers", "Улучшение Theyn (+5, даёт доступ к Armory) теперь работает."],
+      ] },
+      { label: "Inquisition и Imperial Navy", rows: [
+        ["Henchman Warband", "Оружие Jokaero больше не показывается восемь раз без Jokaero Weaponsmith."],
       ] },
     ],
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
@@ -182,11 +258,17 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     sections: [
       { label: "全般", rows: [
         ["シート更新", "Imperial Guard 1.19、Chaos Space Marines、Harlequins、Tau Empire。"],
+        ["軍の上限", "データシートの制限文(\"Only one...\"、\"one per HQ\"、\"free slot per HQ\")を、1つのリーダーがルールに変えます。新しいシートでも適用漏れが出ません。"],
+        ["翻訳", "ドイツ語・スペイン語・ロシア語・日本語を拡充しました:ルール文、オプションの見出し、カタカナの名前。ドイツ語版Wikiにもデータシートのルール文が出ます。"],
+        ["オプション内の武器名", "オプションは、シートが大文字小文字や空白をどう書いても、その武器を見つけます。名前は書かれたとおりに表示されます。"],
+        ["Core Rules 1.50", "Hunter が、ユニットは Disorderly Charge をする必要がないと書かれるようになりました。"],
       ] },
       { label: "Imperial Guard", rows: [
         ["Heavy Infantry (GH#343)", "特性で得られるクラック・グレネードに「Only for Bikes」の注記が表示されなくなりました。"],
         ["Special Weapon Squad", "+5でVeteran Sergeantになりアーモリーを使えるSergeantが、5〜10人のGuardsmenを率います。特殊武器にAutostubber(+3)とMissile launcher(+29)が加わり、交換したLasgunは表示されなくなりました。"],
         ["Artillery Company", "新アーキタイプです。アプリは文面のみ表示します。スポッター、Blast武器の命中+1、移動6\"の上限はまだ適用されません。"],
+        ["Preacher", "シートどおり、HQごとにElite枠を使わなくなりました。"],
+        ["Commissar", "無料のElite枠は、HQの数ではなく歩兵の選択に従います。"],
       ] },
       { label: "Space Marines", rows: [
         ["The Flesh is Weak", "Honor Guard が特性を受け取るようになりました。購入していない Warded のアップグレードが、すでにウォードセーブを持っているものとして数えられていました。"],
@@ -194,6 +276,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Chaos Space Marines", rows: [
         ["Warpsmith", "Flamer tendrilはExtra Attack(4)とLimit(4)を、Meltagun tendrilはLimit(1)を得ます。"],
         ["Giant Chaos Spawn", "Giant warped mutationsがAT(1)を得ます。"],
+        ["Tzaangors", "Eldritch shield と Tzaangor blade に交換するモデルは、Warp autopistol を失うようになりました。"],
       ] },
       { label: "Harlequins", rows: [
         ["サイキック・ディシプリン", "1つのパワーの文面を変更し、誤字を直しました。"],
@@ -201,6 +284,18 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Tau Empire", rows: [
         ["Command and control node", "Initiativeフェイズの判定に+1、Rallyフェイズの判定に-1を与えます(以前は両方+1)。"],
+      ] },
+      { label: "Adeptus Custodes", rows: [
+        ["Shield-Captain", "Shield-Captain と Shield-Captain on Jetbike は1つの上限を共有します。軍につきどちらか1つだけです。"],
+      ] },
+      { label: "Dark Eldar", rows: [
+        ["Court of the Archon、Kabalite Trueborn", "シートどおり、HQ選択ごとに各1つ。Trueborn Raid は引き続き Trueborn の上限を外します。"],
+      ] },
+      { label: "Leagues of Votann", rows: [
+        ["Hearthkyn Skyriggers", "Theyn のアップグレード(+5、アーモリーを使えるようになる)が機能します。"],
+      ] },
+      { label: "Inquisition と Imperial Navy", rows: [
+        ["Henchman Warband", "Jokaero Weaponsmith がいないときに、Jokaero の武器が8回表示されなくなりました。"],
       ] },
     ],
     contrib: "👁️ 間違いを見つけましたか？アプリ内の不具合報告フォームをご利用ください — 部隊、交戦規模、アーキタイプ、画像を添えられます。",

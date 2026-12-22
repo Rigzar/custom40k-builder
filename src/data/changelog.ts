@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = 'b';
+export const REVISION = 'c';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -51,6 +51,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       "HENCHMAN WARBAND (Inquisition and Imperial Navy). A warband with no Jokaero Weaponsmith no longer lists the four Jokaero digital weapons eight times: the sheet spells the weapon in lower case in one place and in capitals in another, and the lookup was case-sensitive.",
       "IMPERIAL GUARD, COMMISSAR. The free Elite slot now follows the datasheet (\"for each Infantry type unit selection\"): three Infantry Squads free three Commissars, where it used to stop at the number of HQ selections.",
       "OPTIONS READ WEAPON NAMES WITHOUT CARING ABOUT CAPITALS OR SPACES. When an option names a weapon (\"Warp autopistol and Chainsword may be replaced\") the app now finds the unit's weapon whatever capital letters or stray spaces the sheet used, and shows the sheet's own spelling. It fixed the Chaos Space Marines Tzaangors: the model that swaps to the Eldritch shield and Tzaangor blade now loses its Warp autopistol, which it kept before because the header wrote \"Warp autopistol\" and the weapon row \"Warp Autopistol\". Nothing on screen changes: names are drawn exactly as the sheet writes them.",
+      "TRANSLATIONS. About 130 more rule and option sentences, 95 option headings and 180 katakana names in German, Spanish, Russian and Japanese, and the German wiki now receives the translated rule texts on datasheets (English lines there fell from 37% to 17%). Horus Heresy texts wait until the author calls them final. The Tabletop Simulator table mod was removed from the repository (the export and its button stay).",
       "CORE RULES 1.50. Hunter now reads that the unit does not have to make a Disorderly Charge (and therefore gains Charge benefits as normal); the Spanish, German, Russian and Japanese texts follow.",
     ],
   },
