@@ -621,6 +621,30 @@ function applyIntrinsicAllies(data: FactionData, key: string): void {
   if (r.notMandatoryHq) data.intrinsic_allies_not_mandatory_hq = r.notMandatoryHq;
 }
 
+/**
+ * A sheet may write the same weapon with another capital letter or a stray space in an option ("Big Zzappa" in the
+ * choice, "Big zzappa" in the weapon row; "Shardlauncher" vs "Shardlauncher "), and the engine matches weapon names
+ * exactly, so the option silently did nothing. Point the references the engine reads (what a group replaces and what a
+ * choice removes) at the unit's own spelling of the weapon, ignoring case and spacing. Nothing that is DRAWN changes: the
+ * weapon rows and the choice names keep the sheet's spelling.
+ */
+const nameKey = (s: string) => s.trim().replace(/\s+/g, ' ').toLowerCase();
+function normaliseWeaponReferences(data: FactionData): void {
+  for (const unit of Object.values(data.units)) {
+    const byKey = new Map<string, string>();
+    for (const w of unit.weapons ?? []) byKey.set(nameKey(w.name), w.name);
+    if (byKey.size === 0) continue;
+    const own = new Set(byKey.values());
+    const fix = (n: string) => (own.has(n) ? n : byKey.get(nameKey(n)) ?? n);
+    for (const g of unit.option_groups ?? []) {
+      if (g.replaces) g.replaces = g.replaces.map(fix);
+      for (const c of g.choices ?? []) {
+        if (c.effect?.removes_weapons) c.effect.removes_weapons = c.effect.removes_weapons.map(fix);
+      }
+    }
+  }
+}
+
 /** Public loader map - used by App.tsx for both primary and allied faction loading. */
 export const FACTION_LOADERS: Record<string, () => Promise<FactionData>> = Object.fromEntries(
   ['chaos_space_marines', 'chaos_daemons', 'space_marines', 'imperial_guard', 'adeptus_mechanicus',
@@ -631,6 +655,7 @@ export const FACTION_LOADERS: Record<string, () => Promise<FactionData>> = Objec
      aliasRenamedUnits(data, k);
      normaliseMonsterFlag(data);
      normaliseKeywordList(data);
+     normaliseWeaponReferences(data);
      normaliseEveryModelPick(data);
      normaliseMustPickPerModel(data);
      linkSharedCapGroups(data);
