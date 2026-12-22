@@ -770,22 +770,6 @@ export function computeCrusadersFreeSlots(
  * unitName "Magos"), so counting Magos covers it already. Same ratio-against-a-sibling-unit
  * shape, except the anchor is the SUM of two different unit names, not one.
  */
-export function computeServitorFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { elites: number; notes: string[] } {
-  if (data.faction !== 'Adeptus Mechanicus') return { elites: 0, notes: [] };
-  const servitorCount = army.filter(i => i.unitName === 'Servitors').length;
-  const anchorCount = army.filter(i => i.unitName === 'Magos' || i.unitName === 'Tech-Priest').length;
-  if (servitorCount === 0 || anchorCount === 0) return { elites: 0, notes: [] };
-  const credited = Math.min(servitorCount, anchorCount);
-  const notes = [`Servitors: ${credited} of ${servitorCount} unit${servitorCount === 1 ? '' : 's'} exempted from the Elite slot (1 per Magos/Tech-Priest, have ${anchorCount}).`];
-  if (servitorCount > anchorCount) {
-    notes.push(`Servitors: ${servitorCount - anchorCount} extra unit${servitorCount - anchorCount === 1 ? '' : 's'} exceed the Magos/Tech-Priest ratio and still occupy a normal Elite slot.`);
-  }
-  return { elites: credited, notes };
-}
-
 /**
  * Genestealer Cults: 9 named Elites characters (Abominant, Benefictus, Biophagus, Clamavus, Kelermorph,
  * Locus, Nexos, Sanctus, Reductus Saboteur) each independently say "For every 500 points of game
@@ -949,22 +933,6 @@ export function computeCommissarFreeSlots(
  * every HQ selection (Tau has other HQ units, e.g. Ethereal Guard, that shouldn't count). Same
  * wrong-anchor bug class as Commissar.
  */
-export function computeSubCommanderFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { hq: number; notes: string[] } {
-  if (data.faction !== 'Tau Empire') return { hq: 0, notes: [] };
-  const subCount = army.filter(i => i.unitName === 'Sub-Commander').length;
-  const anchorCount = army.filter(i => i.unitName === 'Commander' || i.unitName === 'Ethereal').length;
-  if (subCount === 0 || anchorCount === 0) return { hq: 0, notes: [] };
-  const credited = Math.min(subCount, anchorCount);
-  const notes = [`Sub-Commander: ${credited} of ${subCount} unit${subCount === 1 ? '' : 's'} exempted from the HQ slot (1 per Commander/Ethereal, have ${anchorCount}).`];
-  if (subCount > anchorCount) {
-    notes.push(`Sub-Commander: ${subCount - anchorCount} extra unit${subCount - anchorCount === 1 ? '' : 's'} exceed the Commander/Ethereal ratio and still occupy a normal HQ slot.`);
-  }
-  return { hq: credited, notes };
-}
-
 /**
  * Necrons 1.12: the Catacomb Command Barge is listed under HQ and "Can not be selected without having an Overlord in the army. Does not use up
  * an HQ slot." One Barge per Lord in the army is exempted from the HQ slot (the Overlord is a Lord that starts the game inside it).
@@ -1005,22 +973,6 @@ export function computeBigMekDakkarigFreeSlots(
  * T'au Ethereal Guard: same wrong-anchor bug — "1 unit of Ethereal Guard can be taken for each
  * Ethereal. Does not occupy an HQ slot", anchored to Ethereal count specifically, not any HQ.
  */
-export function computeEtherealGuardFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { hq: number; notes: string[] } {
-  if (data.faction !== 'Tau Empire') return { hq: 0, notes: [] };
-  const guardCount = army.filter(i => i.unitName === 'Ethereal Guard').length;
-  const etherealCount = army.filter(i => i.unitName === 'Ethereal').length;
-  if (guardCount === 0 || etherealCount === 0) return { hq: 0, notes: [] };
-  const credited = Math.min(guardCount, etherealCount);
-  const notes = [`Ethereal Guard: ${credited} of ${guardCount} unit${guardCount === 1 ? '' : 's'} exempted from the HQ slot (1 per Ethereal, have ${etherealCount}).`];
-  if (guardCount > etherealCount) {
-    notes.push(`Ethereal Guard: ${guardCount - etherealCount} extra unit${guardCount - etherealCount === 1 ? '' : 's'} exceed the Ethereal ratio and still occupy a normal HQ slot.`);
-  }
-  return { hq: credited, notes };
-}
-
 /**
  * T'au Kroot Lone-Spear / Krootox Riders / Krootox Rampagers: all 3 had `advisor: true` but
  * their own option_group header is "For every unit of Kroot Carnivores, one <name> may be
@@ -1114,7 +1066,7 @@ export function computeNecronPlasmacyteFreeSlots(
  * Eldar Spiritseer: "For every unit of Wraithblades, Wraithguard or Wraithlord, one Spiritseer
  * may be selected without using a HQ slot." Same ratio-against-sibling-units shape as
  * computeEinhyrChampionFreeSlots, except the anchor is the SUM of three unit names (mirrors
- * computeKrootShaperFreeSlots/computeServitorFreeSlots' combined-anchor pattern). Found unwired
+ * computeKrootShaperFreeSlots / the sheet-text reader's combined-anchor pattern). Found unwired
  * during the 2026-06-28 cross-faction free-slot sweep.
  */
 export function computeSpiritseerFreeSlots(
@@ -1137,23 +1089,6 @@ export function computeSpiritseerFreeSlots(
  * Necrons Cryptothralls: "For every Cryptek you may select a unit of [Cryptothralls] that take
  * up no Elite-slot." Ratio-against-Cryptek pattern. Source: Cryptothralls option_group header.
  */
-export function computeCryptothrallsFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { elites: number; notes: string[] } {
-  if (data.faction !== 'Necrons') return { elites: 0, notes: [] };
-  const cryptothrallCount = army.filter(i => i.unitName === 'Cryptothralls' && !i.factionSource).length;
-  if (cryptothrallCount === 0) return { elites: 0, notes: [] };
-  const cryptekCount = army.filter(i => i.unitName === 'Cryptek' && !i.factionSource).length;
-  if (cryptekCount === 0) return { elites: 0, notes: [] };
-  const credited = Math.min(cryptothrallCount, cryptekCount);
-  const notes = [`Cryptothralls: ${credited} of ${cryptothrallCount} unit${cryptothrallCount === 1 ? '' : 's'} exempted from Elite slot (1 per Cryptek, have ${cryptekCount}).`];
-  if (cryptothrallCount > cryptekCount) {
-    notes.push(`Cryptothralls: ${cryptothrallCount - cryptekCount} extra unit${cryptothrallCount - cryptekCount === 1 ? '' : 's'} exceed the ratio and still occupy a normal Elite slot.`);
-  }
-  return { elites: credited, notes };
-}
-
 /**
  * Chaos Space Marines Slaughterbound, Possessed Lord: "For every \"Eightbound\" unit, you may select one
  * Slaughterbound without using up an Elite slot." (GH#272: both took an Elite slot.) One free Elite per Eightbound
@@ -1418,12 +1353,15 @@ export function computeTextDrivenFreeSlots(
     const lim = textLimitsOf(u).find(l => l.kind === 'free');
     if (!lim || lim.kind !== 'free') continue;
     const have = army.filter(e => !e.factionSource && e.unitName === item.unitName).length;
-    const credited = Math.min(have, anchorCount(lim.anchor, army, e => getEffectiveSlotFor(e, rule) === 'HQ'));
+    const anchors = anchorCount(lim.anchor, army, e => getEffectiveSlotFor(e, rule) === 'HQ');
+    const credited = Math.min(have, anchors);
+    const label = 'units' in lim.anchor ? lim.anchor.units.join('/') : 'HQ selection';
+    const ratio = 'units' in lim.anchor ? `1 per ${label}, have ${anchors}` : `1 per ${label}`;
     if (credited > 0) {
       out[lim.slot] += credited;
-      out.notes.push(`${u.name}: ${credited} of ${have} unit${have === 1 ? '' : 's'} exempted from the ${SLOT_NAME[lim.slot]} slot (1 per HQ selection).`);
+      out.notes.push(`${u.name}: ${credited} of ${have} unit${have === 1 ? '' : 's'} exempted from the ${SLOT_NAME[lim.slot]} slot (${ratio}).`);
     }
-    if (have > credited) out.notes.push(`${u.name}: ${have - credited} extra unit${have - credited === 1 ? '' : 's'} exceed the HQ-selection ratio and still occupy a normal ${SLOT_NAME[lim.slot]} slot.`);
+    if (have > credited) out.notes.push(`${u.name}: ${have - credited} extra unit${have - credited === 1 ? '' : 's'} exceed the ${'units' in lim.anchor ? label : 'HQ-selection'} ratio and still occupy a normal ${SLOT_NAME[lim.slot]} slot.`);
   }
   return out;
 }
@@ -1445,18 +1383,14 @@ export function computeFreeSlotAdjustments(
   const geminaeSuperia  = computeGeminaeSuperiaFreeSlots(army, data);
   const archetypeHq     = computeArchetypeHqFreeSlots(army, rule, pts);
   const crusaders       = computeCrusadersFreeSlots(army, data);
-  const servitor        = computeServitorFreeSlots(army, data);
   const gscElite        = computeGscEliteFreeSlots(army, data, pts);
   const einhyrChampion  = computeEinhyrChampionFreeSlots(army, data);
   const tyrantGuard     = computeTyrantGuardFreeSlots(army, data);
   const cultistFirebrand= computeCultistFirebrandFreeSlots(army, data);
   const commissar       = computeCommissarFreeSlots(army, data, state);
-  const subCommander    = computeSubCommanderFreeSlots(army, data);
-  const etherealGuard   = computeEtherealGuardFreeSlots(army, data);
   const krootEscort     = computeKrootCarnivoreEscortFreeSlots(army, data);
   const krootShaper     = computeKrootShaperFreeSlots(army, data);
   const plasmacyte      = computeNecronPlasmacyteFreeSlots(army, data, pts);
-  const cryptothralls   = computeCryptothrallsFreeSlots(army, data);
   const possessedLord   = computePossessedLordFreeSlots(army, data);
   const hexmark         = computeHexmarkDestroyerFreeSlots(army, data);
   const spiritseer      = computeSpiritseerFreeSlots(army, data);
@@ -1470,20 +1404,19 @@ export function computeFreeSlotAdjustments(
   const textFree        = computeTextDrivenFreeSlots(army, data, rule);
 
   return {
-    hq: textFree.hq + cd.hq + geminaeSuperia.hq + archetypeHq.hq + tyrantGuard.hq + subCommander.hq
-      + etherealGuard.hq + spiritseer.hq + royalCourt.hq + hqShared.hq + navy.hq + retinue.hq + ringleader.hq + barge.hq + dakkarig.hq,
-    elites: textFree.elites + assassin.elites + warlock.elites + crusaders.elites + servitor.elites + gscElite.elites
+    hq: textFree.hq + cd.hq + geminaeSuperia.hq + archetypeHq.hq + tyrantGuard.hq + spiritseer.hq + royalCourt.hq + hqShared.hq + navy.hq + retinue.hq + ringleader.hq + barge.hq + dakkarig.hq,
+    elites: textFree.elites + assassin.elites + warlock.elites + crusaders.elites + gscElite.elites
       + einhyrChampion.elites + cultistFirebrand.elites + commissar.elites + krootEscort.elites
-      + krootShaper.elites + plasmacyte.elites + cryptothralls.elites + hexmark.elites + navy.elites + possessedLord.elites,
+      + krootShaper.elites + plasmacyte.elites + hexmark.elites + navy.elites + possessedLord.elites,
     fa: textFree.fa + cd.fa + krootEscort.fa,
     hs: textFree.hs + krootEscort.hs,
     troops: 0,
     notes: [
       ...cd.notes, ...assassin.notes, ...warlock.notes, ...geminaeSuperia.notes,
-      ...archetypeHq.notes, ...crusaders.notes, ...servitor.notes, ...gscElite.notes,
+      ...archetypeHq.notes, ...crusaders.notes, ...gscElite.notes,
       ...einhyrChampion.notes, ...tyrantGuard.notes, ...cultistFirebrand.notes, ...commissar.notes,
-      ...subCommander.notes, ...etherealGuard.notes, ...krootEscort.notes, ...krootShaper.notes,
-      ...plasmacyte.notes, ...cryptothralls.notes, ...possessedLord.notes, ...hexmark.notes, ...spiritseer.notes,
+      ...krootEscort.notes, ...krootShaper.notes,
+      ...plasmacyte.notes, ...possessedLord.notes, ...hexmark.notes, ...spiritseer.notes,
       ...royalCourt.notes, ...hqShared.notes, ...navy.notes, ...retinue.notes, ...ringleader.notes, ...barge.notes, ...dakkarig.notes,
       ...textFree.notes,
     ],
@@ -2057,7 +1990,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
 
     // Requires >=1 escortUnit selection per troopsUnit selection counted as Troops (e.g. AdMech
     // Servitor Maniple: "For each Servitor unit taken as Troops, the army must also take a
-    // Tech-priest"). Distinct from computeServitorFreeSlots, which grants the Tech-priest its OWN
+    // Tech-priest"). Distinct from the Servitors rule (read from the sheet by textLimits.ts), which grants the Tech-priest its OWN
     // free Elite slot unconditionally — this is the mandatory count requirement on top.
     if (rule.requiresEscortPerTroopsUnit) {
       const { troopsUnit, escortUnit } = rule.requiresEscortPerTroopsUnit;

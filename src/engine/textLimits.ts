@@ -30,12 +30,20 @@ export const TEXT_DRIVEN: Record<string, { unique?: string[]; cap?: string[]; fr
   // Both datasheets print "Only one Shield-Captain per army.": one cap shared by the two (Rigzar, 2026-12-21).
   'Adeptus Custodes': { unique: ['Shield-Captain', 'Shield-Captain on Jetbike'] },
   'Dark Eldar': { cap: ['Court of the Archon', 'Kabalite Trueborn'] },
+  // Same exemption, anchored to units instead of HQ (the old per-unit functions counted exactly these names).
+  'Adeptus Mechanicus': { free: ['Servitors'] },
+  'Tau Empire': { free: ['Sub-Commander', 'Ethereal Guard'] },
+  'Necrons': { free: ['Cryptothralls'] },
   'Imperial Guard': { free: ['Preacher'] },
 };
 
 const norm = (s: string) => s.replace(/[“”"']/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 
 const SLOT_WORD: Record<string, 'hq' | 'elites' | 'fa' | 'hs'> = { hq: 'hq', elite: 'elites', 'fast attack': 'fa', 'heavy support': 'hs' };
+
+/** "Servitor squad" is the unit "Servitors": compare the names without the plural and the word squad / unit. */
+const stem = (n: string) => norm(n).replace(/\b(squad|unit|brood)\b/g, '').replace(/s\b/g, '').replace(/[^a-z0-9]/g, '');
+function sameUnit(a: string, b: string): boolean { return norm(a) === norm(b) || stem(a) === stem(b); }
 
 function parseAnchor(raw: string): Anchor {
   const hqMarked = /\(\s*HQ\s*\)/i.test(raw);
@@ -56,8 +64,20 @@ export function textLimitsOf(unit: Unit): TextLimit[] {
     // The sentence names a family ("Shield-Captain"); a unit whose own name starts with it ("Shield-Captain on Jetbike") prints the same
     // sentence and shares ONE cap with the rest of the family, like BattleScribe's `shared` constraints.
     if (m && (norm(m[1]) === me || me.startsWith(norm(m[1]) + ' '))) { out.push({ kind: 'unique', label: m[1].trim() }); continue; }
-    m = h.match(/^For (?:every|each) (.+?) selection,? one (.+?) (?:unit )?may be selected that does not occupy an? (Elite|Fast Attack|Heavy Support|HQ)s? slot/i);
-    if (m && norm(m[2]) === me) { out.push({ kind: 'free', anchor: parseAnchor(m[1]), slot: SLOT_WORD[m[3].toLowerCase()] }); continue; }
+    // The same exemption is worded four ways across the sheets; every wording names the subject, the anchor and the slot.
+    const SLOT = '(Elite|Fast Attack|Heavy Support|HQ)s?[ -]slot';
+    const freeForms: Array<[RegExp, number, number, number]> = [
+      // [pattern, group of the subject, group of the anchor, group of the slot]
+      [new RegExp('^For (?:every|each) (?:unit of )?(.+?)(?: selection)?,? one (.+?) (?:unit |squad )?may be (?:selected|taken) (?:that does not occupy|without using) an? ' + SLOT, 'i'), 2, 1, 3],
+      [new RegExp('^(?:1|one) unit of (.+?) can be taken for (?:each|every) (.+?)\\.\\s*Does not occupy an? ' + SLOT, 'i'), 1, 2, 3],
+      [new RegExp('^For (?:every|each) (.+?) you may select a unit of (.+?) that take up no ' + SLOT, 'i'), 2, 1, 3],
+    ];
+    let hit = false;
+    for (const [re, si, ai, sl] of freeForms) {
+      m = h.match(re);
+      if (m && sameUnit(m[si], unit.name)) { out.push({ kind: 'free', anchor: parseAnchor(m[ai]), slot: SLOT_WORD[m[sl].toLowerCase()] }); hit = true; break; }
+    }
+    if (hit) continue;
     m = h.match(/^For (?:every|each) (.+?) selection,? the army may include one (.+?) unit\b/i);
     if (m && norm(m[2]) === me) out.push({ kind: 'cap', anchor: parseAnchor(m[1]) });
   }
