@@ -27,7 +27,7 @@ jobs:
       - name: Snapshots (what changed in slot counts and weapon rows; informational)
         continue-on-error: true
         run: node scripts/snap.cjs
-      - name: Sheet lint (warning only: a NEW slip in the sheet data shows here, it does not block the merge)
+      - name: "Sheet lint (warning only; a NEW slip in the sheet data shows here, it does not block the merge)"
         continue-on-error: true
         run: npx tsx scripts/lint_sheet_data.ts --check
 
