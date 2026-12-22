@@ -32,7 +32,9 @@ export const TEXT_DRIVEN: Record<string, { unique?: string[]; cap?: string[]; fr
   'Dark Eldar': { cap: ['Court of the Archon', 'Kabalite Trueborn'] },
   // Same exemption, anchored to units instead of HQ (the old per-unit functions counted exactly these names).
   'Adeptus Mechanicus': { free: ['Servitors'] },
-  'Tau Empire': { free: ['Sub-Commander', 'Ethereal Guard'] },
+  'Tau Empire': { free: ['Sub-Commander', 'Ethereal Guard', 'Kroot Lone-Spear', 'Krootox Riders', 'Krootox Rampagers', 'Kroot Hounds', 'Kroot Shaper'] },
+  'Eldar': { free: ['Spiritseer'] },
+  'Chaos Space Marines': { free: ['Cultist Firebrand'] },
   'Necrons': { free: ['Cryptothralls'] },
   'Imperial Guard': { free: ['Preacher'] },
 };
@@ -42,7 +44,7 @@ const norm = (s: string) => s.replace(/[“”"']/g, '').replace(/\s+/g, ' ').tr
 const SLOT_WORD: Record<string, 'hq' | 'elites' | 'fa' | 'hs'> = { hq: 'hq', elite: 'elites', 'fast attack': 'fa', 'heavy support': 'hs' };
 
 /** "Servitor squad" is the unit "Servitors": compare the names without the plural and the word squad / unit. */
-const stem = (n: string) => norm(n).replace(/\b(squad|unit|brood)\b/g, '').replace(/s\b/g, '').replace(/[^a-z0-9]/g, '');
+const stem = (n: string) => norm(n).replace(/\b(unit of|squad|unit|brood)\b/g, '').replace(/s\b/g, '').replace(/[^a-z0-9]/g, '');
 function sameUnit(a: string, b: string): boolean { return norm(a) === norm(b) || stem(a) === stem(b); }
 
 function parseAnchor(raw: string): Anchor {
@@ -50,7 +52,8 @@ function parseAnchor(raw: string): Anchor {
   const text = raw.replace(/\(\s*HQ\s*\)/i, '').trim();
   // "Archon" is the Dark Eldar leader title; the sheet means any HQ selection by it and by "Dracon (HQ)".
   if (hqMarked || /^(HQ|Archon)$/i.test(text)) return { hq: true };
-  return { units: text.split(/,|\bor\b|\band\b|\//i).map(s => s.trim()).filter(Boolean) };
+  // "Master Shaper or unit of Kroot Carnivores", "Cultists unit": the anchor is the unit name without the filler words.
+  return { units: text.split(/,|\bor\b|\band\b|\//i).map(s => s.trim().replace(/^unit of\s+/i, '').replace(/(?<!type)\s+units?$/i, '').trim()).filter(Boolean) };
 }
 
 /** The limit sentences of one datasheet that name THIS unit as their subject. */
@@ -96,6 +99,7 @@ export function infantryAnchored(unit: Unit): boolean {
 /** How many entries of the army the anchor names. `isHq` is the caller's own test for "occupies an HQ selection". */
 export function anchorCount(anchor: Anchor, army: RosterEntry[], isHq: (e: RosterEntry) => boolean): number {
   if ('hq' in anchor) return army.filter(e => !e.factionSource && isHq(e)).length;
-  const names = new Set(anchor.units.map(norm));
-  return army.filter(e => !e.factionSource && names.has(norm(e.unitName))).length;
+  const names = anchor.units.map(norm);
+  // The sheet may say "Master Shaper" for the unit "Kroot Master Shaper": a trailing word-aligned match counts too.
+  return army.filter(e => !e.factionSource && names.some(n => norm(e.unitName) === n || norm(e.unitName).endsWith(' ' + n))).length;
 }

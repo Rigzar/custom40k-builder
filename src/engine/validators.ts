@@ -861,26 +861,6 @@ export function computeTyrantGuardFreeSlots(
 }
 
 /**
- * Chaos Space Marines Cultist Firebrand: "For each Cultists unit, one Cultist Firebrand unit may
- * be selected that does not occupy an Elite slot." Same shape again.
- */
-export function computeCultistFirebrandFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { elites: number; notes: string[] } {
-  if (data.faction !== 'Chaos Space Marines') return { elites: 0, notes: [] };
-  const firebrandCount = army.filter(i => i.unitName === 'Cultist Firebrand').length;
-  const cultistsCount = army.filter(i => i.unitName === 'Cultists').length;
-  if (firebrandCount === 0 || cultistsCount === 0) return { elites: 0, notes: [] };
-  const credited = Math.min(firebrandCount, cultistsCount);
-  const notes = [`Cultist Firebrand: ${credited} of ${firebrandCount} unit${firebrandCount === 1 ? '' : 's'} exempted from the Elite slot (1 per Cultists, have ${cultistsCount}).`];
-  if (firebrandCount > cultistsCount) {
-    notes.push(`Cultist Firebrand: ${firebrandCount - cultistsCount} extra unit${firebrandCount - cultistsCount === 1 ? '' : 's'} exceed the Cultists ratio and still occupy a normal Elite slot.`);
-  }
-  return { elites: credited, notes };
-}
-
-/**
  * Imperial Guard Commissar: ability text/flag says `advisor: true` (copied from the per-HQ
  * "Advisor:" pattern), but its OWN datasheet ratio is "For each Infantry type unit selection,
  * one Commissar may be selected that does not occupy an Elite slot" — anchored to Infantry-type
@@ -974,67 +954,6 @@ export function computeBigMekDakkarigFreeSlots(
  * Ethereal. Does not occupy an HQ slot", anchored to Ethereal count specifically, not any HQ.
  */
 /**
- * T'au Kroot Lone-Spear / Krootox Riders / Krootox Rampagers: all 3 had `advisor: true` but
- * their own option_group header is "For every unit of Kroot Carnivores, one <name> may be
- * taken without using a[n] <own slot> slot" — anchored to Kroot Carnivores count, not HQ.
- * Krootox Riders/Rampagers' header text said "ELITE slot" (copy-pasted from Lone-Spear, which IS
- * an Elites unit) despite being Heavy Support/Fast Attack themselves — corrected the text to
- * match each unit's own printed slot, since every sibling in this mechanic family exempts itself
- * from its OWN slot, never a foreign one.
- */
-export function computeKrootCarnivoreEscortFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { elites: number; fa: number; hs: number; notes: string[] } {
-  if (data.faction !== 'Tau Empire') return { elites: 0, fa: 0, hs: 0, notes: [] };
-  const carnivoreCount = army.filter(i => i.unitName === 'Kroot Carnivores').length;
-  let elites = 0, fa = 0, hs = 0;
-  const notes: string[] = [];
-  const escorts: Array<{ name: string; slotKey: 'elites' | 'fa' | 'hs'; slotLabel: string }> = [
-    { name: 'Kroot Lone-Spear', slotKey: 'elites', slotLabel: 'Elite' },
-    { name: 'Krootox Riders', slotKey: 'hs', slotLabel: 'Heavy Support' },
-    { name: 'Krootox Rampagers', slotKey: 'fa', slotLabel: 'Fast Attack' },
-    // GH#16: same shape as Krootox Rampagers — "For every unit of Kroot Carnivores, one unit of
-    // Kroot Hounds may be taken without using a FAST ATTACK slot." Missed by the 2026-06-26 sweep
-    // because its option_group header says "without using" rather than "without taking/occupying".
-    { name: 'Kroot Hounds', slotKey: 'fa', slotLabel: 'Fast Attack' },
-  ];
-  for (const { name, slotKey, slotLabel } of escorts) {
-    const count = army.filter(i => i.unitName === name).length;
-    if (count === 0 || carnivoreCount === 0) continue;
-    const credited = Math.min(count, carnivoreCount);
-    if (slotKey === 'elites') elites += credited; else if (slotKey === 'fa') fa += credited; else hs += credited;
-    notes.push(`${name}: ${credited} of ${count} unit${count === 1 ? '' : 's'} exempted from the ${slotLabel} slot (1 per Kroot Carnivores, have ${carnivoreCount}).`);
-    if (count > carnivoreCount) {
-      notes.push(`${name}: ${count - carnivoreCount} extra unit${count - carnivoreCount === 1 ? '' : 's'} exceed the Kroot Carnivores ratio and still occupy a normal ${slotLabel} slot.`);
-    }
-  }
-  return { elites, fa, hs, notes };
-}
-
-/**
- * T'au Kroot Shaper (GH#17): "For every Master Shaper or unit of Kroot Carnivores, one Kroot
- * Shaper may be taken without using an Elite slot." Structurally different from the other Kroot
- * escorts above — the anchor is (Master Shaper count + Kroot Carnivores count) COMBINED, not
- * Carnivores alone, so it can't reuse computeKrootCarnivoreEscortFreeSlots' per-name loop.
- */
-export function computeKrootShaperFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { elites: number; notes: string[] } {
-  if (data.faction !== 'Tau Empire') return { elites: 0, notes: [] };
-  const shaperCount = army.filter(i => i.unitName === 'Kroot Shaper').length;
-  const anchorCount = army.filter(i => i.unitName === 'Kroot Master Shaper' || i.unitName === 'Kroot Carnivores').length;
-  if (shaperCount === 0 || anchorCount === 0) return { elites: 0, notes: [] };
-  const credited = Math.min(shaperCount, anchorCount);
-  const notes = [`Kroot Shaper: ${credited} of ${shaperCount} unit${shaperCount === 1 ? '' : 's'} exempted from the Elite slot (1 per Master Shaper/Kroot Carnivores, have ${anchorCount}).`];
-  if (shaperCount > anchorCount) {
-    notes.push(`Kroot Shaper: ${shaperCount - anchorCount} extra unit${shaperCount - anchorCount === 1 ? '' : 's'} exceed the Master Shaper/Kroot Carnivores ratio and still occupy a normal Elite slot.`);
-  }
-  return { elites: credited, notes };
-}
-
-/**
  * Necrons Plasmacyte (Necrons 1.1.ods, "Plasmacyte" sheet, verbatim): "For each started 500
  * points game size, one Plasmacyte may be taken without using up an Elite slot."
  *
@@ -1060,29 +979,6 @@ export function computeNecronPlasmacyteFreeSlots(
     notes.push(`Plasmacyte: ${count - cap} extra unit${count - cap === 1 ? '' : 's'} exceed the game-size cap and still occupy a normal Elite slot.`);
   }
   return { elites: credited, notes };
-}
-
-/**
- * Eldar Spiritseer: "For every unit of Wraithblades, Wraithguard or Wraithlord, one Spiritseer
- * may be selected without using a HQ slot." Same ratio-against-sibling-units shape as
- * computeEinhyrChampionFreeSlots, except the anchor is the SUM of three unit names (mirrors
- * computeKrootShaperFreeSlots / the sheet-text reader's combined-anchor pattern). Found unwired
- * during the 2026-06-28 cross-faction free-slot sweep.
- */
-export function computeSpiritseerFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { hq: number; notes: string[] } {
-  if (data.faction !== 'Eldar') return { hq: 0, notes: [] };
-  const spiritseerCount = army.filter(i => i.unitName === 'Spiritseer').length;
-  const anchorCount = army.filter(i => i.unitName === 'Wraithblades' || i.unitName === 'Wraithguard' || i.unitName === 'Wraithlord').length;
-  if (spiritseerCount === 0 || anchorCount === 0) return { hq: 0, notes: [] };
-  const credited = Math.min(spiritseerCount, anchorCount);
-  const notes = [`Spiritseer: ${credited} of ${spiritseerCount} unit${spiritseerCount === 1 ? '' : 's'} exempted from the HQ slot (1 per Wraithblades/Wraithguard/Wraithlord, have ${anchorCount}).`];
-  if (spiritseerCount > anchorCount) {
-    notes.push(`Spiritseer: ${spiritseerCount - anchorCount} extra unit${spiritseerCount - anchorCount === 1 ? '' : 's'} exceed the Wraith ratio and still occupy a normal HQ slot.`);
-  }
-  return { hq: credited, notes };
 }
 
 /**
@@ -1112,7 +1008,7 @@ export function computePossessedLordFreeSlots(
 /**
  * Necrons Hexmark Destroyer: "Royal Assassin — For each Lord or Skorpekh Lord, a Hexmark
  * Destroyer can be chosen that does not occupy an Elite slot." Ratio-against-sibling pattern,
- * same as computeKrootShaperFreeSlots. Source: Hexmark Destroyer ability text (datasheet).
+ * same as the Kroot Shaper (now read from the sheet by textLimits.ts). Source: Hexmark Destroyer ability text (datasheet).
  */
 export function computeHexmarkDestroyerFreeSlots(
   army: RosterEntry[],
@@ -1361,7 +1257,8 @@ export function computeTextDrivenFreeSlots(
       out[lim.slot] += credited;
       out.notes.push(`${u.name}: ${credited} of ${have} unit${have === 1 ? '' : 's'} exempted from the ${SLOT_NAME[lim.slot]} slot (${ratio}).`);
     }
-    if (have > credited) out.notes.push(`${u.name}: ${have - credited} extra unit${have - credited === 1 ? '' : 's'} exceed the ${'units' in lim.anchor ? label : 'HQ-selection'} ratio and still occupy a normal ${SLOT_NAME[lim.slot]} slot.`);
+    // A unit-anchored exemption with no anchor in the army stays silent, as the old per-unit functions did.
+    if (have > credited && (credited > 0 || !('units' in lim.anchor))) out.notes.push(`${u.name}: ${have - credited} extra unit${have - credited === 1 ? '' : 's'} exceed the ${'units' in lim.anchor ? label : 'HQ-selection'} ratio and still occupy a normal ${SLOT_NAME[lim.slot]} slot.`);
   }
   return out;
 }
@@ -1386,14 +1283,10 @@ export function computeFreeSlotAdjustments(
   const gscElite        = computeGscEliteFreeSlots(army, data, pts);
   const einhyrChampion  = computeEinhyrChampionFreeSlots(army, data);
   const tyrantGuard     = computeTyrantGuardFreeSlots(army, data);
-  const cultistFirebrand= computeCultistFirebrandFreeSlots(army, data);
   const commissar       = computeCommissarFreeSlots(army, data, state);
-  const krootEscort     = computeKrootCarnivoreEscortFreeSlots(army, data);
-  const krootShaper     = computeKrootShaperFreeSlots(army, data);
   const plasmacyte      = computeNecronPlasmacyteFreeSlots(army, data, pts);
   const possessedLord   = computePossessedLordFreeSlots(army, data);
   const hexmark         = computeHexmarkDestroyerFreeSlots(army, data);
-  const spiritseer      = computeSpiritseerFreeSlots(army, data);
   const royalCourt      = computeRoyalCourtFreeSlots(army, data);
   const hqShared        = computeArchetypeHqSharedSlots(army, rule);
   const navy            = computeNavyFreeSlots(army, data);
@@ -1404,19 +1297,18 @@ export function computeFreeSlotAdjustments(
   const textFree        = computeTextDrivenFreeSlots(army, data, rule);
 
   return {
-    hq: textFree.hq + cd.hq + geminaeSuperia.hq + archetypeHq.hq + tyrantGuard.hq + spiritseer.hq + royalCourt.hq + hqShared.hq + navy.hq + retinue.hq + ringleader.hq + barge.hq + dakkarig.hq,
+    hq: textFree.hq + cd.hq + geminaeSuperia.hq + archetypeHq.hq + tyrantGuard.hq + royalCourt.hq + hqShared.hq + navy.hq + retinue.hq + ringleader.hq + barge.hq + dakkarig.hq,
     elites: textFree.elites + assassin.elites + warlock.elites + crusaders.elites + gscElite.elites
-      + einhyrChampion.elites + cultistFirebrand.elites + commissar.elites + krootEscort.elites
-      + krootShaper.elites + plasmacyte.elites + hexmark.elites + navy.elites + possessedLord.elites,
-    fa: textFree.fa + cd.fa + krootEscort.fa,
-    hs: textFree.hs + krootEscort.hs,
+      + einhyrChampion.elites + commissar.elites
+      + plasmacyte.elites + hexmark.elites + navy.elites + possessedLord.elites,
+    fa: textFree.fa + cd.fa,
+    hs: textFree.hs,
     troops: 0,
     notes: [
       ...cd.notes, ...assassin.notes, ...warlock.notes, ...geminaeSuperia.notes,
       ...archetypeHq.notes, ...crusaders.notes, ...gscElite.notes,
-      ...einhyrChampion.notes, ...tyrantGuard.notes, ...cultistFirebrand.notes, ...commissar.notes,
-      ...krootEscort.notes, ...krootShaper.notes,
-      ...plasmacyte.notes, ...possessedLord.notes, ...hexmark.notes, ...spiritseer.notes,
+      ...einhyrChampion.notes, ...tyrantGuard.notes, ...commissar.notes,
+      ...plasmacyte.notes, ...possessedLord.notes, ...hexmark.notes,
       ...royalCourt.notes, ...hqShared.notes, ...navy.notes, ...retinue.notes, ...ringleader.notes, ...barge.notes, ...dakkarig.notes,
       ...textFree.notes,
     ],

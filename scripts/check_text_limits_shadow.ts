@@ -2,7 +2,9 @@
  * Migration map for src/engine/textLimits.ts. For every datasheet sentence the reader understands (unique / cap / free slot) it asks the
  * real engine whether the sentence is ENFORCED today, by building the army that breaks it. A line marked "NOT ENFORCED" is a rule that is
  * printed and does nothing; a line marked "per-unit code" is covered by an older hand-written function that can move to the reader once
- * both agree (add the unit to TEXT_DRIVEN, delete the function, rerun scratch snapshot diff). Report only: it never fails.
+ * both agree (add the unit to TEXT_DRIVEN, delete the function, rerun `node scripts/snap.cjs`). Report only: it never fails.
+ * The probe fills HQ slots, so a sentence anchored to NAMED units (Servitors per Magos, Kroot Shaper per Kroot Carnivores) can print
+ * NOT ENFORCED here even when it works: for those, `node scripts/snap.cjs` is the proof (same credited slots, same errors).
  *   npx tsx scripts/check_text_limits_shadow.ts
  */
 const mem: Record<string, string> = {};

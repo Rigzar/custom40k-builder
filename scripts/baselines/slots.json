@@ -7,8 +7,8 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Cultist Firebrand: 2 of 2 units exempted from the Elite slot (1 per Cultists, have 2).",
-    "Possessed Lord: 2 Slaughterbound occupy no Elite slot (1 per Eightbound unit)."
+    "Possessed Lord: 2 Slaughterbound occupy no Elite slot (1 per Eightbound unit).",
+    "Cultist Firebrand: 2 of 2 units exempted from the Elite slot (1 per Cultists, have 4)."
    ]
   },
   "msgs": [
@@ -26,7 +26,7 @@
    "error: Legionnaires: requires at least 1 veteran ability.",
    "error: Lords of War are only allowed in Epic Battle (have 8).",
    "error: Over points limit (30780/3000).",
-   "ok: Cultist Firebrand: 2 of 2 units exempted from the Elite slot (1 per Cultists, have 2).",
+   "ok: Cultist Firebrand: 2 of 2 units exempted from the Elite slot (1 per Cultists, have 4).",
    "ok: Possessed Lord: 2 Slaughterbound occupy no Elite slot (1 per Eightbound unit).",
    "ok: Troops: 1474 pts (≥750 required).",
    "ok: Using 12 AOPs.",
@@ -6487,13 +6487,13 @@
    "hs": 2,
    "troops": 0,
    "notes": [
-    "Kroot Lone-Spear: 2 of 2 units exempted from the Elite slot (1 per Kroot Carnivores, have 2).",
-    "Krootox Riders: 2 of 2 units exempted from the Heavy Support slot (1 per Kroot Carnivores, have 2).",
-    "Krootox Rampagers: 2 of 2 units exempted from the Fast Attack slot (1 per Kroot Carnivores, have 2).",
-    "Kroot Hounds: 2 of 2 units exempted from the Fast Attack slot (1 per Kroot Carnivores, have 2).",
-    "Kroot Shaper: 2 of 2 units exempted from the Elite slot (1 per Master Shaper/Kroot Carnivores, have 4).",
     "Ethereal Guard: 2 of 2 units exempted from the HQ slot (1 per Ethereal, have 2).",
-    "Sub-Commander: 2 of 2 units exempted from the HQ slot (1 per Commander/Ethereal, have 4)."
+    "Sub-Commander: 2 of 2 units exempted from the HQ slot (1 per Commander/Ethereal, have 4).",
+    "Kroot Lone-Spear: 2 of 2 units exempted from the Elite slot (1 per Kroot Carnivores, have 2).",
+    "Kroot Shaper: 2 of 2 units exempted from the Elite slot (1 per Master Shaper/Kroot Carnivores, have 4).",
+    "Kroot Hounds: 2 of 2 units exempted from the Fast Attack slot (1 per Kroot Carnivores, have 2).",
+    "Krootox Rampagers: 2 of 2 units exempted from the Fast Attack slot (1 per Kroot Carnivores, have 2).",
+    "Krootox Riders: 2 of 2 units exempted from the Heavy Support slot (1 per Kroot Carnivores, have 2)."
    ]
   },
   "msgs": [
@@ -6560,15 +6560,12 @@
    "fa": 0,
    "hs": 0,
    "troops": 0,
-   "notes": [
-    "Ethereal Guard: 2 extra units exceed the Ethereal ratio and still occupy a normal HQ slot."
-   ]
+   "notes": []
   },
   "msgs": [
    "error: HQ over maximum (3/2).",
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Ethereal Guard: 2 extra units exceed the Ethereal ratio and still occupy a normal HQ slot.",
    "ok: Using 2 AOPs.",
    "ok: Within limit (178/3000).",
    "warn: A second AOP only opens once the whole first one is filled: 2 HQ, 6 Troops, 3 Elites, 3 Fast Attack, 3 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
@@ -7454,14 +7451,11 @@
    "fa": 0,
    "hs": 0,
    "troops": 0,
-   "notes": [
-    "Cryptothralls: 2 extra units exceed the Cryptek ratio and still occupy a normal Elite slot."
-   ]
+   "notes": []
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Cryptothralls: 2 extra units exceed the Cryptek ratio and still occupy a normal Elite slot.",
    "ok: Within limit (600/3000)."
   ]
  },
