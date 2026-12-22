@@ -18,7 +18,7 @@ import {
   unlockingLegacies,
 } from './archetypes';
 import { applyVariantSlotOverride, hasSlotOptIn, variantIsHq, hasAllMarksVariant, cannotFillMandatory } from './slotOverrides';
-import { textLimitsOf, textDriven, anchorCount, infantryAnchored } from './textLimits';
+import { textLimitsOf, textDriven, anchorCount, infantryAnchored, pointsCap } from './textLimits';
 import { removedUnitNote } from './unitRenames';
 import { markArmoryLost } from '../utils/armoryGuard';
 import { validateSpaceMarines } from './codex_space_marines/validator';
@@ -763,50 +763,6 @@ export function computeCrusadersFreeSlots(
 }
 
 /**
- * Adeptus Mechanicus Servitors: "For each Magos, Archmagos, or Tech-Priest selection, one
- * Servitor squad may be selected that does not occupy an Elite slot." (servitors.ts' own
- * option_group header — an inert placeholder, empty choices, same unenforced shape as Crusaders'
- * before computeCrusadersFreeSlots). Archmagos is a variant promotion of Magos (same RosterEntry
- * unitName "Magos"), so counting Magos covers it already. Same ratio-against-a-sibling-unit
- * shape, except the anchor is the SUM of two different unit names, not one.
- */
-/**
- * Genestealer Cults: 9 named Elites characters (Abominant, Benefictus, Biophagus, Clamavus, Kelermorph,
- * Locus, Nexos, Sanctus, Reductus Saboteur) each independently say "For every 500 points of game
- * size, one <name> may be included in the army that does not take up an Elite slot" — found as
- * an inert empty-choices option_group on every one of them (no per-unit inline flag like Eldar
- * Warlocks have, so every copy is eligible up to the cap, same as Geminae Superia/Servitors —
- * just points-capped instead of unit-ratio-capped). Each unit's cap is computed independently
- * (not pooled), per its own ods-verbatim wording.
- */
-const GSC_POINTS_FREE_ELITES = ['Abominant', 'Benefictus', 'Biophagus', 'Clamavus', 'Kelermorph', 'Locus', 'Nexos', 'Sanctus', 'Reductus Saboteur'];
-export function computeGscEliteFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-  pointLimit: number,
-): { elites: number; notes: string[] } {
-  if (data.faction !== 'Genestealer Cults') return { elites: 0, notes: [] };
-  if (!pointLimit) {
-    const elites = GSC_POINTS_FREE_ELITES.reduce((sum, name) => sum + army.filter(i => i.unitName === name).length, 0);
-    return { elites, notes: [] };
-  }
-  const cap = Math.floor(pointLimit / 500);
-  let elites = 0;
-  const notes: string[] = [];
-  for (const name of GSC_POINTS_FREE_ELITES) {
-    const count = army.filter(i => i.unitName === name).length;
-    if (count === 0) continue;
-    const credited = Math.min(count, cap);
-    elites += credited;
-    notes.push(`${name}: ${credited} of ${count} unit${count === 1 ? '' : 's'} exempted from the Elite slot (1 per 500pts of game size, ${pointLimit}pts → max ${cap}).`);
-    if (count > cap) {
-      notes.push(`${name}: ${count - cap} extra unit${count - cap === 1 ? '' : 's'} exceed the game-size cap and still occupy a normal Elite slot.`);
-    }
-  }
-  return { elites, notes };
-}
-
-/**
  * Leagues of Votann Einhyr Champion: "For every unit of Einhyr Hearthguard taken in an Elite
  * slot, a single Einhyr Champion may be included that does not take up an Elite slot." Same
  * ratio-against-a-sibling-unit shape as Crusaders/Preacher.
@@ -907,13 +863,6 @@ export function computeCommissarFreeSlots(
 }
 
 /**
- * T'au Sub-Commander: had `advisor: true` (assumes a per-HQ-count ratio), but its OWN
- * option_group header says "For every unit of Commander or Ethereal, one Sub-Commander unit may
- * be taken without using a HQ slot" — anchored to Commander+Ethereal count specifically, NOT
- * every HQ selection (Tau has other HQ units, e.g. Ethereal Guard, that shouldn't count). Same
- * wrong-anchor bug class as Commissar.
- */
-/**
  * Necrons 1.12: the Catacomb Command Barge is listed under HQ and "Can not be selected without having an Overlord in the army. Does not use up
  * an HQ slot." One Barge per Lord in the army is exempted from the HQ slot (the Overlord is a Lord that starts the game inside it).
  */
@@ -950,10 +899,6 @@ export function computeBigMekDakkarigFreeSlots(
 }
 
 /**
- * T'au Ethereal Guard: same wrong-anchor bug — "1 unit of Ethereal Guard can be taken for each
- * Ethereal. Does not occupy an HQ slot", anchored to Ethereal count specifically, not any HQ.
- */
-/**
  * Necrons Plasmacyte (Necrons 1.1.ods, "Plasmacyte" sheet, verbatim): "For each started 500
  * points game size, one Plasmacyte may be taken without using up an Elite slot."
  *
@@ -981,10 +926,6 @@ export function computeNecronPlasmacyteFreeSlots(
   return { elites: credited, notes };
 }
 
-/**
- * Necrons Cryptothralls: "For every Cryptek you may select a unit of [Cryptothralls] that take
- * up no Elite-slot." Ratio-against-Cryptek pattern. Source: Cryptothralls option_group header.
- */
 /**
  * Chaos Space Marines Slaughterbound, Possessed Lord: "For every \"Eightbound\" unit, you may select one
  * Slaughterbound without using up an Elite slot." (GH#272: both took an Elite slot.) One free Elite per Eightbound
@@ -1237,6 +1178,7 @@ export function computeTextDrivenFreeSlots(
   army: RosterEntry[],
   data: FactionData,
   rule: ReturnType<typeof getArchetypeRule>,
+  pointLimit = 0,
 ): { hq: number; elites: number; fa: number; hs: number; notes: string[] } {
   const out = { hq: 0, elites: 0, fa: 0, hs: 0, notes: [] as string[] };
   const seen = new Set<string>();
@@ -1249,6 +1191,16 @@ export function computeTextDrivenFreeSlots(
     const lim = textLimitsOf(u).find(l => l.kind === 'free');
     if (!lim || lim.kind !== 'free') continue;
     const have = army.filter(e => !e.factionSource && e.unitName === item.unitName).length;
+    if ('points' in lim.anchor) {
+      // A cap by game size. No game size set: every copy is free, silently (as the old GSC function did).
+      if (!pointLimit) { out[lim.slot] += have; continue; }
+      const cap = pointsCap(lim.anchor, pointLimit);
+      const got = Math.min(have, cap);
+      out[lim.slot] += got;
+      out.notes.push(`${u.name}: ${got} of ${have} unit${have === 1 ? '' : 's'} exempted from the ${SLOT_NAME[lim.slot]} slot (1 per ${lim.anchor.started ? 'started ' : ''}${lim.anchor.points}pts of game size, ${pointLimit}pts → max ${cap}).`);
+      if (have > cap) out.notes.push(`${u.name}: ${have - cap} extra unit${have - cap === 1 ? '' : 's'} exceed the game-size cap and still occupy a normal ${SLOT_NAME[lim.slot]} slot.`);
+      continue;
+    }
     const anchors = anchorCount(lim.anchor, army, e => getEffectiveSlotFor(e, rule) === 'HQ');
     const credited = Math.min(have, anchors);
     const label = 'units' in lim.anchor ? lim.anchor.units.join('/') : 'HQ selection';
@@ -1280,7 +1232,6 @@ export function computeFreeSlotAdjustments(
   const geminaeSuperia  = computeGeminaeSuperiaFreeSlots(army, data);
   const archetypeHq     = computeArchetypeHqFreeSlots(army, rule, pts);
   const crusaders       = computeCrusadersFreeSlots(army, data);
-  const gscElite        = computeGscEliteFreeSlots(army, data, pts);
   const einhyrChampion  = computeEinhyrChampionFreeSlots(army, data);
   const tyrantGuard     = computeTyrantGuardFreeSlots(army, data);
   const commissar       = computeCommissarFreeSlots(army, data, state);
@@ -1294,11 +1245,11 @@ export function computeFreeSlotAdjustments(
   const ringleader      = computeRingleaderFreeSlots(army, data);
   const barge           = computeCatacombBargeFreeSlots(army, data);
   const dakkarig        = computeBigMekDakkarigFreeSlots(army, data);
-  const textFree        = computeTextDrivenFreeSlots(army, data, rule);
+  const textFree        = computeTextDrivenFreeSlots(army, data, rule, pts);
 
   return {
     hq: textFree.hq + cd.hq + geminaeSuperia.hq + archetypeHq.hq + tyrantGuard.hq + royalCourt.hq + hqShared.hq + navy.hq + retinue.hq + ringleader.hq + barge.hq + dakkarig.hq,
-    elites: textFree.elites + assassin.elites + warlock.elites + crusaders.elites + gscElite.elites
+    elites: textFree.elites + assassin.elites + warlock.elites + crusaders.elites
       + einhyrChampion.elites + commissar.elites
       + plasmacyte.elites + hexmark.elites + navy.elites + possessedLord.elites,
     fa: textFree.fa + cd.fa,
@@ -1306,7 +1257,7 @@ export function computeFreeSlotAdjustments(
     troops: 0,
     notes: [
       ...cd.notes, ...assassin.notes, ...warlock.notes, ...geminaeSuperia.notes,
-      ...archetypeHq.notes, ...crusaders.notes, ...gscElite.notes,
+      ...archetypeHq.notes, ...crusaders.notes,
       ...einhyrChampion.notes, ...tyrantGuard.notes, ...commissar.notes,
       ...plasmacyte.notes, ...possessedLord.notes, ...hexmark.notes,
       ...royalCourt.notes, ...hqShared.notes, ...navy.notes, ...retinue.notes, ...ringleader.notes, ...barge.notes, ...dakkarig.notes,

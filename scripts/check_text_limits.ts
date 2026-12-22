@@ -14,6 +14,7 @@ import { FACTION_LOADERS } from '../src/data/loaders';
 import { useArmyStore } from '../src/store/army';
 import { validateArmy, computeFreeSlotAdjustments } from '../src/engine/validators';
 import { getArchetypeRule } from '../src/engine/archetypes';
+import { textLimitsOf, pointsCap } from '../src/engine/textLimits';
 type Any = any;
 let failures = 0;
 const ok = (c: boolean, m: string) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failures++; };
@@ -53,6 +54,27 @@ const free = (d: Any) => { const st: Any = S(); return computeFreeSlotAdjustment
     ok(elites(0, 2) - elites(0, 0) === 2, 'no Infantry selection: 2 Commissars both occupy an Elite slot');
     ok(elites(1, 2) - elites(1, 0) === 1, '1 Infantry Squad: 1 of 2 Commissars is free');
     ok(elites(3, 3) - elites(3, 0) === 0, '3 Infantry Squads: 3 Commissars are all free (more than the HQ count)'); }
+  { // game-size caps: "For every 500 points of game size" floors, "For each STARTED 500 points" rounds up
+    const unit = (header: string, name: string): Any => ({ name, option_groups: [{ header, choices: [] }] });
+    const a = textLimitsOf(unit('For every 500 points of game size, one Abominant may be included in the army that does not take up an Elite slot.', 'Abominant'))[0] as Any;
+    ok(a?.kind === 'free' && a.slot === 'elites' && a.anchor.points === 500 && a.anchor.started === false, 'GSC wording parses as a points anchor, not started');
+    ok(pointsCap(a.anchor, 2750) === 5 && pointsCap(a.anchor, 3000) === 6, '"every 500 points" floors: 2750 -> 5, 3000 -> 6');
+    const p = textLimitsOf(unit('For each started 500 points game size, one Plasmacyte may be taken without using up an Elite slot.', 'Plasmacyte'))[0] as Any;
+    ok(p?.kind === 'free' && p.anchor.started === true && pointsCap(p.anchor, 2750) === 6, '"each started 500 points" rounds up: 2750 -> 6');
+    const d = await load('genestealer_cults');
+    fresh(d); S().setPointLimit(1000); for (let i = 0; i < 3; i++) S().addUnit('Abominant', 'Elites');
+    ok(free(d).elites === 2, 'GSC at 1000 pts, 3 Abominants: 2 are free (1 per 500 points)');
+    S().setPointLimit(1500); ok(free(d).elites === 3, 'at 1500 pts all 3 are free'); }
+  { // named-unit anchors in the four wordings the sheets use
+    const t = (h: string, n: string) => (textLimitsOf({ name: n, option_groups: [{ header: h, choices: [] }] } as Any)[0] ?? {}) as Any;
+    ok(t('For each Magos, Archmagos, or Tech-Priest selection, one Servitor squad may be selected that does not occupy an Elite slot.', 'Servitors').anchor?.units?.length === 3, 'Servitors: three anchors, "squad" ignored in the subject');
+    ok(t('For every unit of Commander or Ethereal, one Sub-Commander unit may be taken without using a HQ slot.', 'Sub-Commander').slot === 'hq', 'Sub-Commander wording parses');
+    ok(t('1 unit of Ethereal Guard can be taken for each Ethereal. Does not occupy an HQ slot.', 'Ethereal Guard').anchor?.units?.[0] === 'Ethereal', 'Ethereal Guard wording parses');
+    ok(t('For every Cryptek you may select a unit of Cryptothralls that take up no Elite-slot.', 'Cryptothralls').slot === 'elites', 'Cryptothralls wording parses');
+    ok(t('For every Master Shaper or unit of Kroot Carnivores, one Kroot Shaper may be taken without using an Elite slot.', 'Kroot Shaper').anchor?.units?.join('|') === 'Master Shaper|Kroot Carnivores', 'Kroot Shaper: "unit of" is dropped from the anchor');
+    ok(t('For every unit of Kroot Carnivores, one unit of Krootox Riders may be taken without using a Heavy Support slot.', 'Krootox Riders').slot === 'hs', 'Krootox Riders: "one unit of X" subject');
+    const d = await load('tau_empire'); fresh(d); S().addUnit('Kroot Master Shaper', 'HQ'); S().addUnit('Kroot Shaper', 'Elites');
+    ok(free(d).elites === 1, '"Master Shaper" in the sentence counts the unit "Kroot Master Shaper"'); }
   console.log(failures ? `\n${failures} FAILED` : '\nall passed');
   process.exit(failures ? 1 : 0);
 })();

@@ -19,7 +19,8 @@
 import type { RosterEntry } from '../types/army';
 import type { Unit } from '../types/data';
 
-export type Anchor = { hq: true } | { units: string[] };
+/** `points`: "For every 500 points of game size" floors, "For each STARTED 500 points" rounds up (the two wordings mean different things). */
+export type Anchor = { hq: true } | { units: string[] } | { points: number; started: boolean };
 export type TextLimit =
   | { kind: 'unique'; label: string }
   | { kind: 'cap'; anchor: Anchor }
@@ -34,6 +35,8 @@ export const TEXT_DRIVEN: Record<string, { unique?: string[]; cap?: string[]; fr
   'Adeptus Mechanicus': { free: ['Servitors'] },
   'Tau Empire': { free: ['Sub-Commander', 'Ethereal Guard', 'Kroot Lone-Spear', 'Krootox Riders', 'Krootox Rampagers', 'Kroot Hounds', 'Kroot Shaper'] },
   'Eldar': { free: ['Spiritseer'] },
+  // "For every 500 points of game size, one X may be included ... that does not take up an Elite slot": a cap by game size, each unit on its own.
+  'Genestealer Cults': { free: ['Abominant', 'Benefictus', 'Biophagus', 'Clamavus', 'Kelermorph', 'Locus', 'Nexos', 'Sanctus', 'Reductus Saboteur'] },
   'Chaos Space Marines': { free: ['Cultist Firebrand'] },
   'Necrons': { free: ['Cryptothralls'] },
   'Imperial Guard': { free: ['Preacher'] },
@@ -81,6 +84,9 @@ export function textLimitsOf(unit: Unit): TextLimit[] {
       if (m && sameUnit(m[si], unit.name)) { out.push({ kind: 'free', anchor: parseAnchor(m[ai]), slot: SLOT_WORD[m[sl].toLowerCase()] }); hit = true; break; }
     }
     if (hit) continue;
+    // "For every 500 points of game size, one Abominant may be included in the army that does not take up an Elite slot."
+    m = h.match(new RegExp('^For (?:every|each)( started)? (\\d+) points(?: of)?(?: game size)?,? one (.+?) (?:unit )?may be (?:included in the army|selected|taken) (?:that does not take up|that does not occupy|without using up|without using) an? ' + SLOT, 'i'));
+    if (m && sameUnit(m[3], unit.name)) { out.push({ kind: 'free', anchor: { points: Number(m[2]), started: !!m[1] }, slot: SLOT_WORD[m[4].toLowerCase()] }); continue; }
     m = h.match(/^For (?:every|each) (.+?) selection,? the army may include one (.+?) unit\b/i);
     if (m && norm(m[2]) === me) out.push({ kind: 'cap', anchor: parseAnchor(m[1]) });
   }
@@ -98,8 +104,14 @@ export function infantryAnchored(unit: Unit): boolean {
 
 /** How many entries of the army the anchor names. `isHq` is the caller's own test for "occupies an HQ selection". */
 export function anchorCount(anchor: Anchor, army: RosterEntry[], isHq: (e: RosterEntry) => boolean): number {
+  if ('points' in anchor) return 0; // counted against the game size by the caller, see pointsCap
   if ('hq' in anchor) return army.filter(e => !e.factionSource && isHq(e)).length;
   const names = anchor.units.map(norm);
   // The sheet may say "Master Shaper" for the unit "Kroot Master Shaper": a trailing word-aligned match counts too.
   return army.filter(e => !e.factionSource && names.some(n => norm(e.unitName) === n || norm(e.unitName).endsWith(' ' + n))).length;
+}
+
+/** How many copies a points-based exemption allows at this game size (0 = no limit set, the caller treats every copy as free). */
+export function pointsCap(anchor: { points: number; started: boolean }, pointLimit: number): number {
+  return (anchor.started ? Math.ceil : Math.floor)(pointLimit / anchor.points);
 }
