@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-weapon-ability-list-typing-01",
+    status: "fixed",
+    title: "A missing comma between two weapon abilities hid the second one",
+    description: "FIXED 2026-12-24. Every weapon row now goes through one reader when a faction loads: missing commas, a space before the value and other spellings of a rule name (Hekaton Land Fortress, Y'vahra, Grot bomm, Hell rifle, Canoptek Tomb Stalker). \"Ammo (1)\" also slipped past the rule that Master-crafted can not go on Ammo weapons.",
+  },
+  {
     id: "ki-conditional-ward-new-spelling-01",
     status: "fixed",
     title: "A ward save \"against ranged attacks\" or \"in melee\" was shown as the model's normal ward save",
@@ -45,9 +51,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-holy-trinity-skirmish-open-01",
-    status: "known",
+    status: "fixed",
     title: "The Holy Trinity in Skirmish: three forced traits against \"Only one Trait may be selected\"",
-    description: "OPEN QUESTION. The legacy says the army must take three traits; the Missions say a Skirmish army may select only one. Until the author answers, the app keeps all three and the validator reports the trait limit.",
+    description: "ANSWERED AND FIXED 2026-12-24. The author: it can not be selected in Skirmish games. The Legacy is no longer offered there, a saved Skirmish list that has it is told so, and changing the battle type asks before removing it.",
   },
   {
     id: "ki-sororitas-arco-flagellants-concession-01",

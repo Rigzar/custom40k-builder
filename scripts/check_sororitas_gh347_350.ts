@@ -10,6 +10,7 @@ const mem: Record<string, string> = {};
 (globalThis as any).localStorage = { getItem: (k: string) => mem[k] ?? null, setItem: (k: string, v: string) => { mem[k] = v; }, removeItem: (k: string) => { delete mem[k]; } };
 (globalThis as any).document = { documentElement: {}, addEventListener() {} }; (globalThis as any).window = { addEventListener() {} };
 console.warn = () => {}; console.error = () => {};
+import { legacyAllowedInSkirmish } from '../src/engine/skirmishRules';
 import { FACTION_LOADERS } from '../src/data/loaders';
 import { useArmyStore } from '../src/store/army';
 import { computeUnitPoints } from '../src/engine/points';
@@ -79,7 +80,11 @@ const ok = (c: boolean, m: string) => { if (!c) { fails++; console.log('FAIL', m
   const act = () => useArmyStore.getState() as Any;
   act().setTraitPool(['Shield of Aversion']); ok(pool().length === 3 && !pool().includes('Shield of Aversion'), 'Holy Trinity: a hand edit does not change the three traits');
   act().setEngagement('skirmish'); ok(pool().length === 3, 'Holy Trinity: Skirmish does not silently drop two of them');
-  ok((validateArmy(act(), sor) as Any[]).some(i => i.type === 'error' && /3/.test(i.text) && /trait/i.test(i.text)), 'Holy Trinity in Skirmish: the validator says the trait limit is exceeded');
+  { const errs = (validateArmy(act(), sor) as Any[]).filter(i => i.type === 'error').map(i => i.text);
+    ok(errs.some(t => /Holy Trinity.*not available in Skirmish/.test(t)), 'Holy Trinity in Skirmish is refused (author, 2026-12-24)');
+    ok(!errs.some(t => /trait/i.test(t)), 'and it is not also reported as too many traits'); }
+  ok(!legacyAllowedInSkirmish(sor, 'The Holy Trinity') && sor.legacies.filter((l: Any) => l.name !== 'The Holy Trinity').every((l: Any) => legacyAllowedInSkirmish(sor, l.name)), 'only The Holy Trinity is barred');
+  ok(!legacyAllowedInSkirmish({ legacies: [{ name: 'X', desc: "Something. Can't be selected in Skirmish games." }] } as Any, 'X') && legacyAllowedInSkirmish({ legacies: [{ name: 'X', desc: 'One marker in Skirmish.' }] } as Any, 'X'), 'the phrase in the sheet bars a Legacy, a mention of Skirmish does not');
   act().setEngagement('pitched'); ok(pool().length === 3, 'Holy Trinity: three traits again in Pitched Battle');
   act().setArchetype(sor.archetypes[0].name); ok(pool().length === 3, `Holy Trinity: changing archetype (${sor.archetypes[0].name}) keeps them`);
   act().setArchetype(''); act().setLegacy(''); ok(pool().length === 0, 'leaving the Holy Trinity clears what it set');

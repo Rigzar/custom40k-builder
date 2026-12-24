@@ -774,6 +774,7 @@ npx tsx scripts/check_unit_types.ts
 - **特性を指定するレガシー**（The Holy Trinity）。`src/engine/forcedTraits.ts` に特性名と一括価格を追加します。ストア、選択画面、同盟軍はすべてここを読みます。
 - **併用できないアイテム**（"Can not be taken together with other plagues"、"Limit one crest per model"）。`src/engine/itemFamilies.ts` がアイテム自身の文から種類を読みます。Armory とバリデーターの両方が使うので、新しいアイテムにはその文があれば十分です。
 - **バリデーターのメッセージ**は `T('key', {...})` を通し、5言語の文を用意します。コードに英語を直接書くと `scripts/check_validator_messages_translated.cjs` が失敗します。
+- **武器アビリティの一覧**は `normaliseAbilityList`（`src/data/coreRules.ts`）が読みます。勢力の読み込み時にすべての武器へ適用され、wiki でも使われます。カンマの抜け、値の前の空白、名前の別表記はデータを直す必要がありません。`ABILITY_SPELLINGS` への追加は、Core Rules から同じルールだと確実に分かる場合だけにしてください。
 - 確認：`npx tsx scripts/check_sororitas_gh347_350.ts`。
 
 ### データシートが印字する制限文(`src/engine/textLimits.ts`)

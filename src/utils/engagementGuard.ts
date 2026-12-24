@@ -1,14 +1,14 @@
 import type { EngagementType } from '../types/army';
 import { useArmyStore } from '../store/army';
-import { archetypeAllowedInSkirmish } from '../engine/skirmishRules';
+import { archetypeAllowedInSkirmish, legacyAllowedInSkirmish } from '../engine/skirmishRules';
 import { ENGAGEMENTS, engagementForPoints } from '../engine/engagements';
 
 /**
  * Gate for changing the engagement type.
  *
  * Missions (Skirmish): "Only Archetypes that are available in Skirmish may be selected." Allies ARE allowed there now
- * (Missions, Allies), so the only thing a switch into Skirmish can take away is an archetype the codex does not mark
- * "available in Skirmish" -- on the primary army or on the ally. It used to be an Allied Detachment that vanished
+ * (Missions, Allies), so what a switch into Skirmish can take away is an archetype the codex does not mark "available in
+ * Skirmish" or a Legacy that is not (The Holy Trinity) -- on the primary army or on the ally. It used to be an Allied Detachment that vanished
  * silently and could not be undone (user report 2026-08-09); the same care applies to an archetype: say so first, and
  * only drop it when the player agrees.
  *
@@ -20,10 +20,14 @@ export function allowEngagementChange(next: EngagementType, confirmMessage: stri
   const s = useArmyStore.getState();
   const primaryBlocked = !!s.archetype && !archetypeAllowedInSkirmish(s.data, s.archetype);
   const alliedBlocked = !!s.alliedArchetype && !archetypeAllowedInSkirmish(s.alliedData, s.alliedArchetype);
-  if (!primaryBlocked && !alliedBlocked) return true;
+  const legacyBlocked = ([['legacy', s.setLegacy], ['legacy2', s.setLegacy2], ['legacy3', s.setLegacy3]] as const).filter(([k]) => !legacyAllowedInSkirmish(s.data, s[k]));
+  const alliedLegacyBlocked = !legacyAllowedInSkirmish(s.alliedData, s.alliedLegacy);
+  if (!primaryBlocked && !alliedBlocked && !legacyBlocked.length && !alliedLegacyBlocked) return true;
   if (!confirm(confirmMessage)) return false;
   if (primaryBlocked) s.setArchetype('');
   if (alliedBlocked) s.setAlliedArchetype('');
+  for (const [, clear] of legacyBlocked) clear('');
+  if (alliedLegacyBlocked) s.setAlliedLegacy('');
   return true;
 }
 

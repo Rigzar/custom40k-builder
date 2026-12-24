@@ -1048,6 +1048,7 @@ Drei Werkzeuge fangen eine Regression ab, bevor ein Spieler sie sieht. Keines ve
 - **Eine Legacy, die ihre Traits nennt** (The Holy Trinity). In `src/engine/forcedTraits.ts` eintragen (Namen und Pauschalpreis); Store, Auswahl und verbündetes Kontingent lesen es von dort.
 - **Gegenstände, die einander ausschließen** ("Can not be taken together with other plagues", "Limit one crest per model"). `src/engine/itemFamilies.ts` liest die Familie aus dem Text des Gegenstands; Armory und Validator nutzen beide diese Stelle, ein neuer Gegenstand braucht also nur den Satz.
 - **Validator-Meldungen** laufen über `T('key', {...})` mit Text in den fünf Sprachen; `scripts/check_validator_messages_translated.cjs` schlägt bei Englisch im Code fehl.
+- **Listen von Waffenfähigkeiten** liest `normaliseAbilityList` (`src/data/coreRules.ts`), beim Laden einer Fraktion auf jede Waffe angewendet und auch im Wiki: Ein fehlendes Komma, ein Leerzeichen vor dem Wert oder eine andere Schreibweise braucht keine Korrektur in den Daten. Eine neue Schreibweise nur dann in `ABILITY_SPELLINGS` eintragen, wenn die Core Rules keinen Zweifel lassen, dass es dieselbe Regel ist.
 - Prüfung: `npx tsx scripts/check_sororitas_gh347_350.ts`.
 
 ### Limit-Sätze, die ein Datenblatt druckt (`src/engine/textLimits.ts`)

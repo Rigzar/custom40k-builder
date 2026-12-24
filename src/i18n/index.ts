@@ -72,7 +72,7 @@ export type TranslationKey =
   | 'stepFaction' | 'stepConfig' | 'stepUnits' | 'stepReview' | 'homeLabel' | 'stepLockedHint'
   | 'continueLabel' | 'continueArmy' | 'discardArmyConfirm' | 'startNewArmy' | 'loadGuardText' | 'saveAndOpen' | 'openWithoutSaving' | 'saveAndStartNew' | 'importReplacesConfirm' | 'armReasonSupport' | 'reviewList' | 'detachmentPrimary' | 'changeLabel'
   | 'changeFactionConfirm' | 'backToConfig' | 'backToUnits' | 'saveAndExport' | 'alliedSeparateDetachment'
-  | 'skirmishDropsAllyConfirm' | 'skirmishDropsArchetypeConfirm' | 'skirmishArchetypesOnly' | 'skirmishHideInvalid' | 'skirmishHideInvalidHint' | 'skirmishHiddenCount'
+  | 'skirmishDropsArchetypeConfirm' | 'skirmishArchetypesOnly' | 'skirmishHideInvalid' | 'skirmishHideInvalidHint' | 'skirmishHiddenCount'
   | 'catFilterSearch' | 'catFilterMore' | 'catFilterClear' | 'catFilterKeyword' | 'catFilterAbility' | 'catFilterWeaponAbility' | 'catFilterMark' | 'catFilterCanTakeMark' | 'catFilterMarkOf' | 'catFilterHidden' | 'catFilterNone'
   | 'armoryLostOnDowngradeConfirm'
   | 'armoryLostOnMarkChangeConfirm'
@@ -193,7 +193,7 @@ export type TranslationKey =
   | 'valMarkNotAllowedHq' | 'valLockedMarkIncompatibleHq' | 'valMarkNotAllowedAllyHq'
   | 'valLockedMarkIncompatibleAllyHq' | 'valOnlyTwoTraits' | 'valSectorLordAcolytes' | 'valScarabsAsTroopsCap' | 'valUnitNotInCodex' | 'valUnitRemovedFromCodex' | 'valMinistorumThirdTraitPerUnit'
   | 'unitNotInCodexTitle' | 'unitNotInCodexBody' | 'removeFromList' | 'moveUnitUp' | 'moveUnitDown' | 'valVeteranRequired' | 'valUndividedLegacyRestriction'
-  | 'valSkirmishNoArchetypes' | 'valSkirmishNoAllies' | 'valSkirmishArchetypeNotAllowed' | 'valSkirmishAllyTroops' | 'valSkirmishAllyExtras' | 'valArmyValid'
+  | 'valSkirmishArchetypeNotAllowed' | 'valSkirmishLegacyNotAllowed' | 'valSkirmishAllyTroops' | 'valSkirmishAllyExtras' | 'valArmyValid'
   | 'valIronWithin'
   | 'valBlackCrusadeNoChampion' | 'valBlackCrusadeTooMany' | 'valBlackCrusadeLockedMark' | 'valBlackCrusadeChampionOk'
   | 'valMixedWarbandMultiLegacy'
@@ -719,7 +719,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     loadingText: "Loading…",
     errTitle: "Something went wrong",
     errBody: "This view hit an error and couldn't render. The rest of the app is fine — close this and try again. If it keeps happening, please report it with the message below.",
-    engNoteSkirmish: "HQ ≤150 pts · non-Troops ≤300 pts · no Archetypes · 1 Trait · no Squadrons > 1 model",
+    engNoteSkirmish: "HQ ≤150 pts · non-Troops ≤300 pts · only Archetypes marked for Skirmish · 1 Trait · no Squadrons > 1 model",
     engNotePitched: "Standard engagement · ≥25% Troops · multi-AOP allowed",
     engNoteEpic: "Large engagement · ≥25% Troops · Lords of War allowed (max 33% pts) · multi-AOP allowed",
     inquisitorPanel: "Inquisitor panel",
@@ -868,7 +868,6 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     reaverLordSearch: 'Search the armouries…',
     iouPickLabel: 'I.O.U — choose one weapon or equipment item from the (Legacy) Armory of any other army',
     iouChosenLabel: 'I.O.U — item taken',
-    skirmishDropsAllyConfirm: 'Skirmish allows no allies, so switching to it REMOVES your Allied Detachment and every unit in it. Going back to another engagement will not bring them back. Continue?',
     transportCapacityLabel: 'Transport',
     armoryLostOnDowngradeConfirm: 'Only the upgraded model has access to the Armory, so removing the upgrade also REMOVES the {count} item(s) bought for it: {items}. Continue?',
     armoryLostOnMarkChangeConfirm: 'A Mark\'s Armoury is only open while the unit carries that Mark, so this change also REMOVES the {count} item(s) bought from it: {items}. Continue?',
@@ -882,7 +881,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     battleSetup: 'Battle Setup',
     armyDoctrine: 'Army Doctrine',
     notAvailableInSkirmish: 'Not available in Skirmish.',
-    skirmishDropsArchetypeConfirm: 'This army has an archetype that is not available in Skirmish, so switching to Skirmish REMOVES it. Going back to another battle type will not bring it back. Continue?',
+    skirmishDropsArchetypeConfirm: 'This army has an archetype or a Legacy that is not available in Skirmish, so switching to Skirmish REMOVES it. Going back to another battle type will not bring it back. Continue?',
     skirmishArchetypesOnly: 'Skirmish: only the archetypes this codex marks as available in Skirmish are listed.',
     skirmishHideInvalid: 'Hide units that are not legal in Skirmish',
     skirmishHideInvalidHint: 'Leaves out of the unit lists the units the Missions bar before anything is bought: a 2+ armour save, a ward save of 4+ or better, Toughness above 8 or a combined armour value above 34. A unit exactly on 34 or Toughness 8 stays, because one is allowed.',
@@ -1414,9 +1413,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valOnlyTwoTraits: 'Only {max} Army Trait(s) allowed (have {count}).',
     valVeteranRequired: '{unit}: requires at least 1 veteran ability.',
     valUndividedLegacyRestriction: '{legacy}: {unit} must be Undivided (current: {mark}).',
-    valSkirmishNoArchetypes: 'Skirmish: Archetypes are not allowed.',
-    valSkirmishNoAllies: 'Skirmish: Allied detachments are not allowed.',
     valSkirmishArchetypeNotAllowed: 'Skirmish: the archetype "{name}" is not available in Skirmish.',
+    valSkirmishLegacyNotAllowed: 'Skirmish: the Legacy "{name}" is not available in Skirmish.',
     valSkirmishAllyTroops: 'Skirmish allies must include exactly {need} Troops unit (have {have}).',
     valSkirmishAllyExtras: 'Skirmish allies may include at most {max} Elite, Fast Attack or Heavy Support unit in total (have {have}).',
     valArmyValid: 'Army is valid.',
@@ -2023,7 +2021,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     loadingText: "Lädt…",
     errTitle: "Etwas ist schiefgelaufen",
     errBody: "In dieser Ansicht ist ein Fehler aufgetreten. Der Rest der App ist in Ordnung — schließe das Fenster und versuche es erneut. Wenn es weiterhin passiert, melde es bitte mit der folgenden Meldung.",
-    engNoteSkirmish: "HQ ≤150 Pkt. · Nicht-Troops ≤300 Pkt. · keine Archetypen · 1 Trait · keine Squadrons > 1 Modell",
+    engNoteSkirmish: "HQ ≤150 Pkt. · Nicht-Troops ≤300 Pkt. · nur Archetypen, die für Skirmish freigegeben sind · 1 Trait · keine Squadrons > 1 Modell",
     engNotePitched: "Standardgefecht · ≥25 % Troops · Multi-AOP erlaubt",
     engNoteEpic: "Große Schlacht · ≥25 % Troops · Lords of War erlaubt (max. 33 % Pkt.) · Multi-AOP erlaubt",
     inquisitorPanel: "Inquisitor-Panel",
@@ -2172,7 +2170,6 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     reaverLordSearch: 'Armories durchsuchen…',
     iouPickLabel: 'I.O.U — eine Waffe oder einen Ausrüstungsgegenstand aus der (Legacy-)Armory einer beliebigen anderen Armee wählen',
     iouChosenLabel: 'I.O.U — gewählter Gegenstand',
-    skirmishDropsAllyConfirm: 'Skirmish erlaubt keine Verbündeten. Der Wechsel dorthin ENTFERNT dein verbündetes Detachment und alle seine Einheiten. Ein Wechsel zurück bringt sie nicht wieder. Fortfahren?',
     transportCapacityLabel: 'Transport',
     armoryLostOnDowngradeConfirm: 'Nur das verbesserte Modell hat Zugriff auf die Armory. Wird die Verbesserung entfernt, verschwinden auch die {count} dafür gekauften Gegenstände: {items}. Fortfahren?',
     armoryLostOnMarkChangeConfirm: 'Die Rüstkammer eines Mals steht nur offen, solange die Einheit dieses Mal trägt. Diese Änderung ENTFERNT daher auch die {count} daraus gekauften Gegenstände: {items}. Fortfahren?',
@@ -2186,7 +2183,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     battleSetup: 'Schlachtvorbereitung',
     armyDoctrine: 'Armee-Doktrin',
     notAvailableInSkirmish: 'Im Scharmützel nicht verfügbar.',
-    skirmishDropsArchetypeConfirm: 'Diese Armee hat einen Archetyp, der in Skirmish nicht verfügbar ist, daher ENTFERNT der Wechsel zu Skirmish ihn. Ein Wechsel zurück bringt ihn nicht wieder. Fortfahren?',
+    skirmishDropsArchetypeConfirm: 'Diese Armee hat einen Archetyp oder eine Legacy, die in Skirmish nicht verfügbar sind, daher ENTFERNT der Wechsel zu Skirmish sie. Ein Wechsel zurück bringt sie nicht wieder. Fortfahren?',
     skirmishArchetypesOnly: 'Skirmish: Es werden nur die Archetypen angezeigt, die dieser Codex für Skirmish freigibt.',
     skirmishHideInvalid: 'Einheiten ausblenden, die in Skirmish nicht erlaubt sind',
     skirmishHideInvalidHint: 'Blendet in den Einheitenlisten die Einheiten aus, die die Missions von Anfang an ausschließen: Rüstungswurf 2+, Ward-Rettungswurf 4+ oder besser, Widerstand über 8 oder ein Gesamtpanzerwert über 34. Eine Einheit genau auf 34 oder Widerstand 8 bleibt sichtbar, weil eine erlaubt ist.',
@@ -2716,9 +2713,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valOnlyTwoTraits: 'Nur {max} Armee-Eigenschaft(en) erlaubt (haben {count}).',
     valVeteranRequired: '{unit}: erfordert mindestens 1 Veteranenfähigkeit.',
     valUndividedLegacyRestriction: '{legacy}: {unit} muss Ungeteilt sein (aktuell: {mark}).',
-    valSkirmishNoArchetypes: 'Skirmish: Archetypen sind nicht erlaubt.',
-    valSkirmishNoAllies: 'Skirmish: Verbündete Abteilungen sind nicht erlaubt.',
     valSkirmishArchetypeNotAllowed: 'Skirmish: Der Archetyp „{name}“ ist in Skirmish nicht verfügbar.',
+    valSkirmishLegacyNotAllowed: 'Skirmish: Die Legacy „{name}“ ist in Skirmish nicht verfügbar.',
     valSkirmishAllyTroops: 'Skirmish-Verbündete müssen genau {need} Troops-Einheit enthalten (vorhanden: {have}).',
     valSkirmishAllyExtras: 'Skirmish-Verbündete dürfen insgesamt höchstens {max} Elite-, Fast-Attack- oder Heavy-Support-Einheit enthalten (vorhanden: {have}).',
     valArmyValid: 'Armee ist gültig.',
@@ -3325,7 +3321,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     loadingText: "Cargando…",
     errTitle: "Algo ha salido mal",
     errBody: "Esta vista ha tenido un error y no se pudo mostrar. El resto de la aplicación funciona: ciérrala e inténtalo de nuevo. Si sigue ocurriendo, infórmanos con el mensaje de abajo.",
-    engNoteSkirmish: "HQ ≤150 pts · no-Troops ≤300 pts · sin arquetipos · 1 rasgo · sin escuadrones > 1 modelo",
+    engNoteSkirmish: "HQ ≤150 pts · no-Troops ≤300 pts · solo arquetipos disponibles en Skirmish · 1 rasgo · sin escuadrones > 1 modelo",
     engNotePitched: "Enfrentamiento estándar · ≥25 % Troops · multi-AOP permitido",
     engNoteEpic: "Gran enfrentamiento · ≥25 % Troops · Lords of War permitidos (máx. 33 % pts) · multi-AOP permitido",
     inquisitorPanel: "Panel Inquisidor",
@@ -3474,7 +3470,6 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     reaverLordSearch: 'Buscar en las armerías…',
     iouPickLabel: 'I.O.U — elige un arma o un objeto de equipo de la armería (de Legado) de cualquier otro ejército',
     iouChosenLabel: 'I.O.U — objeto tomado',
-    skirmishDropsAllyConfirm: 'Skirmish no permite aliados, así que cambiar a él ELIMINA tu Destacamento Aliado y todas sus unidades. Volver a otro tipo de batalla no los recupera. ¿Continuar?',
     transportCapacityLabel: 'Transporte',
     armoryLostOnDowngradeConfirm: 'Solo el modelo mejorado tiene acceso a la armería, así que quitar la mejora ELIMINA también los {count} objeto(s) comprados para él: {items}. ¿Continuar?',
     armoryLostOnMarkChangeConfirm: 'La armería de una Marca solo está abierta mientras la unidad lleva esa Marca, así que este cambio ELIMINA también los {count} objeto(s) comprados en ella: {items}. ¿Continuar?',
@@ -3488,7 +3483,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     battleSetup: 'Configuración de batalla',
     armyDoctrine: 'Doctrina del ejército',
     notAvailableInSkirmish: 'No disponible en Skirmish.',
-    skirmishDropsArchetypeConfirm: 'Este ejército tiene un arquetipo que no está disponible en Skirmish, así que cambiar a Skirmish lo QUITA. Volver a otro tipo de batalla no lo recuperará. ¿Continuar?',
+    skirmishDropsArchetypeConfirm: 'Este ejército tiene un arquetipo o una Legacy que no está disponible en Skirmish, así que cambiar a Skirmish lo QUITA. Volver a otro tipo de batalla no lo recuperará. ¿Continuar?',
     skirmishArchetypesOnly: 'Skirmish: solo se muestran los arquetipos que este códice marca como disponibles en Skirmish.',
     skirmishHideInvalid: 'Ocultar las unidades que no son legales en Skirmish',
     skirmishHideInvalidHint: 'Deja fuera de las listas de unidades las que las Missions prohíben antes de comprar nada: salvación de armadura 2+, salvación Ward de 4+ o mejor, Resistencia superior a 8 o un valor de blindaje combinado superior a 34. Una unidad justo en 34 o Resistencia 8 se queda, porque se permite una.',
@@ -4018,9 +4013,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valOnlyTwoTraits: 'Solo se permiten {max} Rasgo(s) de Ejército (tienes {count}).',
     valVeteranRequired: '{unit}: requiere al menos 1 habilidad veterana.',
     valUndividedLegacyRestriction: '{legacy}: {unit} debe ser Indiviso (actual: {mark}).',
-    valSkirmishNoArchetypes: 'Skirmish: los Arquetipos no están permitidos.',
-    valSkirmishNoAllies: 'Skirmish: los destacamentos aliados no están permitidos.',
     valSkirmishArchetypeNotAllowed: 'Skirmish: el arquetipo «{name}» no está disponible en Skirmish.',
+    valSkirmishLegacyNotAllowed: 'Skirmish: la Legacy «{name}» no está disponible en Skirmish.',
     valSkirmishAllyTroops: 'Los aliados en Skirmish deben incluir exactamente {need} unidad de Troops (hay {have}).',
     valSkirmishAllyExtras: 'Los aliados en Skirmish pueden incluir como máximo {max} unidad de Elite, Fast Attack o Heavy Support en total (hay {have}).',
     valArmyValid: 'El ejército es válido.',

@@ -9,7 +9,7 @@ import { getArchetypeRule, getEffectiveSlotFor, cleanArchetypeName } from '../en
 import { archetypeRequiredLegacy, secondTraitGate } from '../lib/legacyGatedChoices';
 import { hhMarkFor, HH_LEGION_CHOICE_KEY } from '../engine/codex_horus_heresy/archetypes';
 import { allowEngagementChange, commitPointsLimit } from '../utils/engagementGuard';
-import { archetypeAllowedInSkirmish } from '../engine/skirmishRules';
+import { archetypeAllowedInSkirmish, legacyAllowedInSkirmish } from '../engine/skirmishRules';
 import { useT } from '../i18n';
 import { FACTION_NAMES } from '../utils/factionLabel';
 import { TraitPickerModal, traitCostParts } from './TraitPickerModal';
@@ -153,6 +153,8 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
   const traitGate = secondTraitGate(data.archetypes.find(x => x.name === archetype));
   const visibleTraitSlots = traitGate && !(traitPool[0] && traitGate.includes(traitPool[0])) ? Math.min(1, traitSlotCount) : traitSlotCount;
   // A Legacy that names its Traits (The Holy Trinity): all of them are shown, whatever the slot count, and none can be picked by hand.
+  // Skirmish does not offer a Legacy it bars; one already on the list stays visible, with the error from the army check
+  const offeredLegacies = data.legacies.filter(l => engagement !== 'skirmish' || l.name === legacy || l.name === legacy2 || l.name === legacy3 || legacyAllowedInSkirmish(data, l.name));
   const namedTraits = forcedTraits(legacy);
   const traitSlots = Array.from({ length: namedTraits ? namedTraits.length : visibleTraitSlots }, (_, i) => i);
 
@@ -355,13 +357,13 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                         className={`${selectClass}${lockedLegacy ? ' opacity-60 cursor-not-allowed' : ''}`}
                       >
                         <option value="">{t('noLegacy')}</option>
-                        {data.legacies.filter(l => !l.requires_archetype || l.requires_archetype === archetype).map(l => <option key={l.name} value={l.name}>{nm(l.name)}</option>)}
+                        {offeredLegacies.filter(l => !l.requires_archetype || l.requires_archetype === archetype).map(l => <option key={l.name} value={l.name}>{nm(l.name)}</option>)}
                       </select>
                       {data.legacies.length > 1 && (
                         <details className="mt-2 border border-zinc-800 bg-zinc-950/50">
                           <summary className="px-3 py-1.5 text-[10px] uppercase tracking-widest text-zinc-500 cursor-pointer select-none hover:text-zinc-300">{t('legacyBrowseAll')}</summary>
                           <div className="px-3 pb-2 space-y-2">
-                            {data.legacies.filter(l => !l.requires_archetype || l.requires_archetype === archetype).map(l => (
+                            {offeredLegacies.filter(l => !l.requires_archetype || l.requires_archetype === archetype).map(l => (
                               <div key={l.name} className="text-[10px] leading-relaxed">
                                 <div className={l.name === legacy ? 'text-amber-400 font-semibold' : 'text-zinc-300 font-semibold'}>{nm(l.name)}</div>
                                 <div className="text-zinc-500 whitespace-pre-line">{localiseAbility(l.desc ?? '')}</div>
@@ -388,7 +390,7 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                             className={selectClass}
                           >
                             <option value="">{t('secondLegacyNone')}</option>
-                            {data.legacies.filter(l => l.name !== legacy && !l.requires_archetype && (!rule?.legacy2ArmoryOnly || (l as any).armory_key)).map(l => (
+                            {offeredLegacies.filter(l => l.name !== legacy && !l.requires_archetype && (!rule?.legacy2ArmoryOnly || (l as any).armory_key)).map(l => (
                               <option key={l.name} value={l.name}>{nm(l.name)}</option>
                             ))}
                           </select>
@@ -407,7 +409,7 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                             <div className="mt-2">
                               <select value={legacy3} onChange={e => setLegacy3(e.target.value)} className={selectClass}>
                                 <option value="">{t('secondLegacyNone')}</option>
-                                {data.legacies.filter(l => l.name !== legacy && l.name !== legacy2 && !l.requires_archetype).map(l => (
+                                {offeredLegacies.filter(l => l.name !== legacy && l.name !== legacy2 && !l.requires_archetype).map(l => (
                                   <option key={l.name} value={l.name}>{nm(l.name)}</option>
                                 ))}
                               </select>

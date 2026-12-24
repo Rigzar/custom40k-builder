@@ -1098,6 +1098,54 @@ export function lookupRule(token: string): { displayName: string; description: s
   };
 }
 
+/** Other spellings of a rule's name in the sheets -> the Core Rules name. Only names the Core Rules leave no doubt about. */
+const ABILITY_SPELLINGS: Record<string, string> = {
+  'ammunition': 'Ammo',
+  'armor piercing': 'Piercing',
+  'armour piercing': 'Piercing',
+  'armor pierching': 'Piercing',
+  'extra attacks': 'Extra Attack',
+};
+/** Is the WHOLE text one rule of the glossary ("Limit(4)", "Blood Drinker")? Unlike normaliseKey, nothing may be left over. */
+function isOneRule(t: string): boolean {
+  const { key } = splitToken(t);
+  return Object.prototype.hasOwnProperty.call(RULES, resolveAlias(key)) || key in ABILITY_SPELLINGS;
+}
+/** "Limit(4) Sunder(1)" -> ["Limit(4)", "Sunder(1)"]: only when every piece is a rule, so a sentence or a restriction is left alone. */
+function splitRun(t: string): string[] | null {
+  if (isOneRule(t)) return [t];
+  for (const m of t.matchAll(/\s+(?![^(]*\))/g)) {
+    const left = t.slice(0, m.index);
+    if (!isOneRule(left)) continue;
+    const right = splitRun(t.slice(m.index! + m[0].length));
+    if (right) return [left, ...right];
+  }
+  return null;
+}
+/**
+ * A weapon's ability list as the rules mean it, whatever way the sheet typed it: a missing comma ("Limit(4) Sunder(1)", which hid the
+ * second ability), a space before the value ("Ammo (1)") or another spelling of the name ("Armour piercing(5+)", "Extra Attacks(2)").
+ * A text with nothing to correct comes back unchanged.
+ */
+export function normaliseAbilityList(text: string): string {
+  let changed = false;
+  const out = text.split(/,(?![^(]*\))/).flatMap(raw => {
+    const t = raw.trim();
+    const run = splitRun(t);
+    if (!run) return [t];
+    if (run.length > 1) changed = true;
+    return run.map(r => {
+      const m = r.match(/^(.+?)(\s*)(\([^)]*\))?$/)!;
+      const name = ABILITY_SPELLINGS[m[1].trim().toLowerCase()] ?? m[1].trim();
+      // only a value closes up to the name: "(see Troupe)" is a reference and keeps its space
+      const gap = m[3] && !/^\([+-]?\d+\+?["”]?\)$/.test(m[3]) ? m[2] : '';
+      if (name !== m[1] || gap !== m[2]) changed = true;
+      return name + gap + (m[3] ?? '');
+    });
+  });
+  return changed ? out.filter(Boolean).join(', ') : text;
+}
+
 /**
  * Parse an ability string into renderable parts.
  *
@@ -1124,7 +1172,7 @@ export function parseAbility(raw: string): AbilityPart[] {
   }
 
   // Otherwise: comma-separated rule tokens
-  return trimmed.split(',').map(token => {
+  return normaliseAbilityList(trimmed).split(',').map(token => {
     const t = token.trim();
     if (!t) return null;
     const found = lookupRule(t);

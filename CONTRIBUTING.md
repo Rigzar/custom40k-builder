@@ -883,6 +883,7 @@ Three tools catch a regression before a player does. All of them are read-only a
 - **A Legacy that names its Traits** (The Holy Trinity). Add it to `src/engine/forcedTraits.ts` (names and flat price); the store, the picker and the allied detachment all read it from there.
 - **Items that exclude each other** ("Can not be taken together with other plagues", "Limit one crest per model"). `src/engine/itemFamilies.ts` reads the family from the item's own text; the Armory and the validator both use it, so a new item only needs the sentence.
 - **Validator messages** go through `T('key', {...})` with the text in the five languages; `scripts/check_validator_messages_translated.cjs` fails on English written in the code.
+- **Weapon ability lists** are read by `normaliseAbilityList` (`src/data/coreRules.ts`), applied to every weapon when a faction loads and by the wiki: a missing comma, a space before the value or another spelling of the name needs no fix in the data. Add a new spelling to `ABILITY_SPELLINGS` only when the Core Rules leave no doubt it is the same rule.
 - Check: `npx tsx scripts/check_sororitas_gh347_350.ts`.
 
 ### Limit sentences a datasheet prints (`src/engine/textLimits.ts`)

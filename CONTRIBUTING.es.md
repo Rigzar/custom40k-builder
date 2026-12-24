@@ -1035,6 +1035,7 @@ Tres herramientas detectan una regresión antes que un jugador. Ninguna modifica
 - **Una Legacy que nombra sus Traits** (The Holy Trinity). Se añade en `src/engine/forcedTraits.ts` (nombres y precio fijo); la store, el selector y el destacamento aliado lo leen de ahí.
 - **Objetos que se excluyen entre sí** ("Can not be taken together with other plagues", "Limit one crest per model"). `src/engine/itemFamilies.ts` lee la familia del texto del propio objeto; la Armería y el validador lo usan, así que un objeto nuevo solo necesita la frase.
 - **Los mensajes del validador** pasan por `T('clave', {...})` con el texto en los cinco idiomas; `scripts/check_validator_messages_translated.cjs` falla si hay inglés escrito en el código.
+- **Las listas de habilidades de arma** las lee `normaliseAbilityList` (`src/data/coreRules.ts`), aplicada a cada arma al cargar una facción y también en la wiki: una coma olvidada, un espacio antes del valor u otra forma de escribir el nombre no necesitan arreglo en los datos. Añade una escritura nueva a `ABILITY_SPELLINGS` solo si las Core Rules no dejan duda de que es la misma regla.
 - Comprobación: `npx tsx scripts/check_sororitas_gh347_350.ts`.
 
 ### Frases de límite que imprime una ficha (`src/engine/textLimits.ts`)

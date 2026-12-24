@@ -23,6 +23,7 @@
  *   5. Add engine/factions/<faction>/ if it needs a custom resolver/traits/validators.
  */
 
+import { normaliseAbilityList } from './coreRules';
 import type { FactionData } from '../types/data';
 import { applyTextGates } from './textGates';
 import { applyModelRatios } from './modelRatios';
@@ -655,6 +656,35 @@ function normaliseWeaponReferences(data: FactionData): void {
   }
 }
 
+/** Every ability list the loader had to correct, for the sheet check (the data itself is already right). */
+const abilityListFixes = new WeakMap<FactionData, Array<{ where: string; written: string; read: string }>>();
+export const abilityListCorrections = (data: FactionData) => abilityListFixes.get(data) ?? [];
+/**
+ * Weapon ability lists are typed by hand in the sheets. Every weapon row (datasheets, Armory, weapons an option grants) goes through
+ * normaliseAbilityList, so the rule that reads "AT(4)" or "Ammo(1)" finds it even when the sheet forgot the comma before it.
+ */
+function normaliseWeaponAbilities(data: FactionData): void {
+  const fixes: Array<{ where: string; written: string; read: string }> = [];
+  abilityListFixes.set(data, fixes);
+  const seen = new Set<object>();
+  const walk = (o: unknown, owner: string): void => {
+    if (!o || typeof o !== 'object' || seen.has(o)) return;
+    seen.add(o);
+    if (Array.isArray(o)) { for (const x of o) walk(x, owner); return; }
+    const r = o as Record<string, unknown>;
+    if (typeof r.abilities === 'string' && ('ap' in r || 'range' in r)) {
+      const read = normaliseAbilityList(r.abilities);
+      if (read !== r.abilities) {
+        fixes.push({ where: [owner, r.name].filter(Boolean).join(' / '), written: r.abilities, read });
+        r.abilities = read;
+      }
+    }
+    const next = typeof r.unit_type === 'string' && typeof r.name === 'string' ? r.name : owner;
+    for (const v of Object.values(r)) if (v && typeof v === 'object') walk(v, next);
+  };
+  walk(data, '');
+}
+
 /** Public loader map - used by App.tsx for both primary and allied faction loading. */
 export const FACTION_LOADERS: Record<string, () => Promise<FactionData>> = Object.fromEntries(
   ['chaos_space_marines', 'chaos_daemons', 'space_marines', 'imperial_guard', 'adeptus_mechanicus',
@@ -676,6 +706,7 @@ export const FACTION_LOADERS: Record<string, () => Promise<FactionData>> = Objec
      if (k === 'knight_households') applyKnightHouseholdRules(data);
      // The supplements are not regenerated from a sheet by the unit update, so their corrections still apply.
      applyDataOverrides(data, (await getDataOverrides())[k], !['horus_heresy', 'legio_titanicus', 'legion_of_the_damned', 'escalation', 'horus_heresy_loyal', 'horus_heresy_mechanicum', 'knight_households'].includes(k));
+     normaliseWeaponAbilities(data);
      return data;
    }])
 );

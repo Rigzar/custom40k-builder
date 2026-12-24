@@ -215,7 +215,9 @@ function promotionSurcharge(optionRows, name) {
       const a = w[k], b = p[k];
       if (!a) continue;
       if (k === 'abilities' && (a === '-' || !a) && (b === '-' || !b)) continue;
-      if (!eq(a, b)) log(`weapon ${w.name} ${k} "${b}" → ods "${a}"`);
+      // a missing comma between two abilities ("Limit(4) Sunder(1)") is read right by the app (normaliseAbilityList), so it is no difference
+      const comma = v => k === 'abilities' ? v.replace(/\)\s+(?=[A-Z][A-Za-z -]*\()/g, '), ') : v;
+      if (!eq(comma(a), comma(b))) log(`weapon ${w.name} ${k} "${b}" → ods "${a}"`);
     }
   }
   const odsW = new Set(s.weapons.filter(w => !w.isHeader).map(w => norm(w.name).toLowerCase()));
@@ -230,7 +232,8 @@ function promotionSurcharge(optionRows, name) {
   for (const r of s.options) {
     const c0 = (r[0] ?? '').trim();
     const m = c0.match(/^-\s*(.+)$/);
-    if (!m) continue;
+    // "- May be equipped with:" / "- Has access to ... Armory." typed with a dash is a heading or a statement, not something to buy
+    if (!m || /:$/.test(m[1].trim()) || /^has access to\b/i.test(m[1])) continue;
     const pts = (r.slice(1).find(x => /points?/i.test(x)) ?? '').match(/([+-]?\d+)/);
     odsChoices.set(norm(m[1]).toLowerCase(), pts ? +pts[1] : null);
   }

@@ -21,7 +21,8 @@ import { hasAllMarksVariant } from '../slotOverrides';
 import { findArmoryItem } from '../resolver';
 import { secondTraitGate } from '../../lib/legacyGatedChoices';
 import { csmLegacySlotBonus, legacySlotBonusOnly } from '../codex_csm/legacies';
-import { archetypeAllowedInSkirmish, SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX } from '../skirmishRules';
+import { forcedTraits } from '../forcedTraits';
+import { archetypeAllowedInSkirmish, legacyAllowedInSkirmish, SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX } from '../skirmishRules';
 import { PLATOON_ANCHOR_UNIT, PLATOON_MEMBER_LIMITS } from '../codex_imperial_guard/platoon';
 import { getSlotUsage, countEmbarkableSelections, dedicatedTransportCap, AOP_FILL_SLOTS, unitsUnderArchetype, slotUnitsFieldable } from '../slotUsage';
 import { computeAlliedFreeSlotAdjustments, freeSlotsFor } from '../freeSlots';
@@ -291,7 +292,8 @@ export function validatePlatoonRatios(ctx: ValidatePlatoonRatiosCtx): void {
   if (traitGate && state.traitPool.length > 1 && !traitGate.includes(state.traitPool[0])) {
     items.push({ type: 'error', text: T('valSecondTraitGate', { archetype: state.archetype, a: traitGate[0], b: traitGate[1] }) });
   }
-  if (state.traitPool.length > maxTraits) {
+  // a Legacy that Skirmish bars for the Traits it names is reported as such below, not as too many Traits
+  if (state.traitPool.length > maxTraits && !(state.engagement === 'skirmish' && forcedTraits(state.legacy))) {
     items.push({ type: 'error', text: T('valOnlyTwoTraits', { count: state.traitPool.length, max: maxTraits }) });
   }
 
@@ -346,6 +348,13 @@ export function validatePlatoonRatios(ctx: ValidatePlatoonRatiosCtx): void {
   // up to one of the following: 1 Elite unit. 1 Fast Attack unit. 1 Heavy Support unit."
   if (state.engagement === 'skirmish' && state.archetype && !archetypeAllowedInSkirmish(data, state.archetype)) {
     items.push({ type: 'error', text: T('valSkirmishArchetypeNotAllowed', { name: state.archetype }) });
+  }
+  if (state.engagement === 'skirmish') {
+    const barred = [
+      ...[state.legacy, state.legacy2, state.legacy3].filter(l => !legacyAllowedInSkirmish(data, l)),
+      ...(state.alliedFaction && !legacyAllowedInSkirmish(alliedData, state.alliedLegacy) ? [state.alliedLegacy] : []),
+    ];
+    for (const name of barred) items.push({ type: 'error', text: T('valSkirmishLegacyNotAllowed', { name: name! }) });
   }
   if (state.engagement === 'skirmish' && state.alliedFaction) {
     if (state.alliedArchetype && !archetypeAllowedInSkirmish(alliedData, state.alliedArchetype)) {

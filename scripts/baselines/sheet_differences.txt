@@ -32,7 +32,6 @@ chaos_space_marines > Myphitic Blight-Hauler > option choice "bile spurt" not in
 chaos_space_marines > Possessed > option choice "jump packs" not in the ods
 chaos_space_marines > Scarab Occult Terminators > option choice "hellfyre missile rack" not in the ods
 chaos_space_marines > Traitor Guard > option choice "chainsword & laspistol" not in the ods
-chaos_space_marines > Warpsmith > weapon Flamer tendril abilities "Auto Hit, Extra Attack(4), Limit(4), Sunder(1)" → ods "Auto Hit, Extra Attack(4), Limit(4) Sunder(1)"
 chaos_space_marines > archetypes > Legion CSM > not in the sheet
 chaos_space_marines > archetypes > Legion CSM draft > not in the sheet
 chaos_space_marines > archetypes > Legiones Astartes > not in the app
@@ -252,8 +251,6 @@ imperial_guard > Mechanised Infantry > option choice "las pistol & close combat 
 imperial_guard > Platoon Command Squad > option choice "las pistol & close combat weapon" not in the ods
 imperial_guard > Rough Riders > ability not matched: Upgrades:
 imperial_guard > Special Weapon Squad > option choice "las pistol & close combat weapon" not in the ods
-imperial_guard > Vendetta > option choice "has access to vehicle equipment from the armory." missing from production
-imperial_guard > Vendetta > option choice "may be equipped with:" missing from production
 imperial_guard > Veterans > option choice "las pistol & close combat weapon" not in the ods
 imperial_guard > Wyvern > option choice "twin heavy stubber" not in the ods
 imperial_guard > Wyvern > option choice "twin-linked heavy stubber" missing from production
@@ -267,7 +264,6 @@ imperial_navy > Valkyrie > option choice "multiple rocket pod" not in the ods
 imperial_navy > Valkyrie > option choice "two heavy bolters" missing from production
 imperial_navy > Valkyrie > option choice "two hellstrike missiles" missing from production
 imperial_navy > Valkyrie > option choice "two multiple rocket pods" missing from production
-imperial_navy > Vendetta > option choice "may be equipped with:" missing from production
 imperial_navy > Voidsmen > option choice "carapace armor" not in the ods
 inquisition > Armory > Terminator armor > text differs > The model gains +1 Toughness, +1 Attack, 2+ armor save and the abilities "Massive(1)", "Deep strike", "Unyielding" and "Ward(5+)". Infantry only.
 inquisition > Inquisitor > option choice "priest" missing from production

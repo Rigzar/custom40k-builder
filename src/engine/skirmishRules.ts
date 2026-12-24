@@ -1,6 +1,7 @@
 import type { FactionData, Unit } from '../types/data';
 import { parseInvSaveFromAbilities } from './equipMods';
 import { ownWardAbilities } from '../lib/wardSave';
+import { forcedTraits } from './forcedTraits';
 
 /**
  * Custom40k Missions (Skirmish), the Army Building Basics:
@@ -14,6 +15,19 @@ import { ownWardAbilities } from '../lib/wardSave';
 export function archetypeAllowedInSkirmish(data: Pick<FactionData, 'archetypes'> | null | undefined, name: string | null | undefined): boolean {
   if (!name) return true; // no archetype selected: nothing to refuse
   return !!data?.archetypes.find(a => a.name === name)?.skirmish;
+}
+
+/**
+ * Is this Legacy available in Skirmish? Two ways it is not:
+ *  - it makes the army take more Traits than the one a Skirmish army may select: The Holy Trinity names three and "can't be selected in
+ *    Skirmish games, then" (the author, Discord 2026-12-24);
+ *  - its own text says so ("Can't be selected in Skirmish"), read from the sheet so another Legacy only needs the phrase.
+ */
+const NOT_IN_SKIRMISH = /\b(?:can['’]t|can ?not|may not|not (?:available|allowed))\b[^.]*\bskirmish/i;
+export function legacyAllowedInSkirmish(data: Pick<FactionData, 'legacies'> | null | undefined, name: string | null | undefined): boolean {
+  if (!name) return true;
+  if ((forcedTraits(name)?.length ?? 0) > 1) return false;
+  return !NOT_IN_SKIRMISH.test(data?.legacies.find(l => l.name === name)?.desc ?? '');
 }
 
 /**
