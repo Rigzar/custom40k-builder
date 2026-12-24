@@ -1247,7 +1247,7 @@ export default function App() {
                     : <SlotPanel />}
                 </CollapsiblePanel>
 
-                <ValidationPanel />
+                <ErrorBoundary variant="inline" label="Validation" resetKey={army}><ValidationPanel /></ErrorBoundary>
 
                 {/* Doctrine/traits are step ②'s — say where they went instead of leaving the
                     player hunting for the archetype dropdown that used to be one tab away. */}

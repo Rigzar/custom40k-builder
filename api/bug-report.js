@@ -18,7 +18,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { what, expected, faction, contact } = req.body ?? {};
+    const { what, expected, faction, contact, crash } = req.body ?? {};
     if (!what || typeof what !== 'string' || !what.trim()) {
       res.status(400).json({ error: 'Missing "what" field' });
       return;
@@ -30,7 +30,7 @@ export default async function handler(req, res) {
       ? contact.replace(/[\u0000-\u001f\u007f@`]/g, '').trim().slice(0, 64)
       : '';
 
-    const title = `[Bug] ${what.trim().slice(0, 80)}`;
+    const title = `${crash === true ? '[Crash]' : '[Bug]'} ${what.trim().split('\n')[0].slice(0, 80)}`;
     const body = [
       '**What happened?**',
       what.trim(),
@@ -45,16 +45,30 @@ export default async function handler(req, res) {
       '_Reported via the in-app bug form._',
     ].join('\n');
 
+    const headers = {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'custom40k-builder-bug-form',
+    };
+
+    // The crash screen sends the same first line for everybody who hits the same crash: one issue, and the next lists as comments
+    // on it (five at most, that is enough to find the cause).
+    if (crash === true) {
+      const open = await fetch(`https://api.github.com/repos/${repo}/issues?state=open&labels=crash&per_page=100`, { headers });
+      const same = open.ok ? (await open.json()).find(i => i.title === title) : null;
+      if (same) {
+        if (same.comments < 5) await fetch(same.comments_url, { method: 'POST', headers, body: JSON.stringify({ body }) });
+        res.status(200).json({ ok: true, url: same.html_url });
+        return;
+      }
+    }
+
     const ghRes = await fetch(`https://api.github.com/repos/${repo}/issues`, {
       method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: 'application/vnd.github+json',
-        'Content-Type': 'application/json',
-        'X-GitHub-Api-Version': '2022-11-28',
-        'User-Agent': 'custom40k-builder-bug-form',
-      },
-      body: JSON.stringify({ title, body, labels: ['bug-report'] }),
+      headers,
+      body: JSON.stringify({ title, body, labels: crash === true ? ['bug-report', 'crash'] : ['bug-report'] }),
     });
 
     if (!ghRes.ok) {

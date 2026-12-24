@@ -65,6 +65,7 @@ export type TranslationKey =
   | 'supplements' | 'supplementsDesc' | 'available' | 'comingSoon'
   | 'viewCatalog' | 'hhRequires' | 'hhDesc' | 'escRequires' | 'escDesc' | 'assAlwaysAvailable' | 'assDesc'
   | 'hhCardDesc' | 'mgCardTitle' | 'mgCardDesc' | 'escCardDesc' | 'assCardDesc'
+  | 'errReport' | 'errReportSent' | 'errReportNote' | 'errInlineBody' | 'errPageBody' | 'errRetry' | 'errDownloadList' | 'errStartClean' | 'errStartCleanConfirm' | 'errReload'
   | 'bugIntro' | 'bugWhat' | 'bugWhatPh' | 'bugExpected' | 'bugExpectedPh' | 'bugWhere' | 'bugWherePh' | 'bugContact' | 'bugOptional' | 'bugContactPh' | 'bugContactNote' | 'bugError' | 'bugCancel' | 'bugSending' | 'bugSend' | 'prPsychicPowers' | 'prPrayers' | 'prRules' | 'prCategories' | 'prDedicatedTransport' | 'prPtsPerWound' | 'prModeCards' | 'prModeSimple' | 'prModeList' | 'armSpecial' | 'armRemoveOne' | 'legalPrivacy' | 'legalTerms' | 'legalCookies' | 'legalNotice' | 'legalAccessibility' | 'colWhite' | 'colGold' | 'colRed' | 'colBlue' | 'colGreen' | 'colPurple' | 'colOrange' | 'colCyan' | 'colPink' | 'colBone' | 'inquisitorPanel' | 'engNoteSkirmish' | 'engNotePitched' | 'engNoteEpic' | 'prConfiguration' | 'prMatchInfo' | 'prForceComposition' | 'prArmyRoster' | 'prUnitsWord' | 'prPlayer' | 'prWarlord' | 'prTraits' | 'prRadarCaption' | 'applyBtn' | 'loadingText' | 'errTitle' | 'errBody' | 'catChaos' | 'catImperium' | 'catXenos' | 'bugButton' | 'gwDisclaimer' | 'footerFan' | 'defaultArmyName' | 'prUnitWord' | 'ptsHeader' | 'prArmyOverview' | 'prAxisMove' | 'prAxisAttacks' | 'prAxisTough' | 'prAxisWounds' | 'prAxisSave' | 'prAxisShoot' | 'bugReportTitle' | 'bugSent' | 'bugSentSub' | 'engineSoonTitle' | 'engineSoonBody' | 'voteUp' | 'voteDown' | 'removeFriend' | 'traitNotApplicable' | 'prUnit' | 'prDrones' | 'prDescription' | 'prTotal' | 'prUnitComposition' | 'prArmyPower' | 'prArchetypeRules' | 'prOfficerOrders' | 'prArmyRules' | 'prGeneralPsychic' | 'ttsButtonTitle' | 'wardSaveLabel' | 'suppHH' | 'suppLegiones' | 'suppTaghmata' | 'suppEsc' | 'suppAss' | 'suppExec' | 'navEvents' | 'navEventsSignIn' | 'navWiki' | 'navLoginSignIn' | 'navMessages' | 'navGlossary' | 'navFieldManual' | 'navCommunityArmies'
   | 'navCampaignAlphaOpen' | 'campaignRulesLink' | 'navDiscord' | 'navDiscordJoin' | 'referenceModelTag' | 'gfFocusGone' | 'armReasonCap' | 'armReasonUnique' | 'armReasonKustom' | 'armReasonUnwieldy' | 'armReasonArmour' | 'armReasonFamily' | 'armReasonDaemon' | 'armReasonNeeds' | 'armReasonOnly' | 'armReasonMark' | 'armReasonNoPrice' | 'armReasonVet' | 'armCarryTitle' | 'armClearAll' | 'navCampaignAlphaAdmin' | 'navCampaignComingSoon' | 'armReasonTerm' | 'armReasonGravis' | 'armReasonGlyph' | 'armReasonTau' | 'armReasonVehicleShop' | 'armReasonMeleeOnly' | 'armReasonOrdo' | 'armReasonExarch' | 'armReasonAuthority' | 'armReasonPickWeapon' | 'armReasonPickEnh' | 'armReasonCharOnly' | 'armReasonAdvBioform' | 'armReasonNotChar'
   | 'howToActivate' | 'catalogLabel' | 'unitTypeLabel' | 'fromPtsLabel' | 'weaponTypeLabel' | 'ptsSuffixLabel'
@@ -719,6 +720,16 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     loadingText: "Loading…",
     errTitle: "Something went wrong",
     errBody: "This view hit an error and couldn't render. The rest of the app is fine — close this and try again. If it keeps happening, please report it with the message below.",
+    errReport: "Send report",
+    errReportSent: "Report sent, thank you",
+    errReportNote: "The report is public on GitHub. It carries the error, the app version and this list, without its name or your account.",
+    errInlineBody: "This part could not be shown. The rest of your list is fine.",
+    errPageBody: "The app could not be shown. Your list is still in this browser: save a copy before starting again.",
+    errRetry: "Try again",
+    errDownloadList: "Save a copy of the list",
+    errStartClean: "Start with an empty list",
+    errStartCleanConfirm: "The open list will be closed. Saved armies are not touched. Continue?",
+    errReload: "Reload",
     engNoteSkirmish: "HQ ≤150 pts · non-Troops ≤300 pts · only Archetypes marked for Skirmish · 1 Trait · no Squadrons > 1 model",
     engNotePitched: "Standard engagement · ≥25% Troops · multi-AOP allowed",
     engNoteEpic: "Large engagement · ≥25% Troops · Lords of War allowed (max 33% pts) · multi-AOP allowed",
@@ -2022,6 +2033,16 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     loadingText: "Lädt…",
     errTitle: "Etwas ist schiefgelaufen",
     errBody: "In dieser Ansicht ist ein Fehler aufgetreten. Der Rest der App ist in Ordnung — schließe das Fenster und versuche es erneut. Wenn es weiterhin passiert, melde es bitte mit der folgenden Meldung.",
+    errReport: "Bericht senden",
+    errReportSent: "Bericht gesendet, danke",
+    errReportNote: "Der Bericht ist öffentlich auf GitHub. Er enthält den Fehler, die App-Version und diese Liste, ohne ihren Namen und ohne dein Konto.",
+    errInlineBody: "Dieser Teil konnte nicht angezeigt werden. Der Rest deiner Liste ist in Ordnung.",
+    errPageBody: "Die App konnte nicht angezeigt werden. Deine Liste ist noch in diesem Browser: Speichere eine Kopie, bevor du neu beginnst.",
+    errRetry: "Erneut versuchen",
+    errDownloadList: "Kopie der Liste speichern",
+    errStartClean: "Mit leerer Liste beginnen",
+    errStartCleanConfirm: "Die offene Liste wird geschlossen. Gespeicherte Armeen bleiben erhalten. Fortfahren?",
+    errReload: "Neu laden",
     engNoteSkirmish: "HQ ≤150 Pkt. · Nicht-Troops ≤300 Pkt. · nur Archetypen, die für Skirmish freigegeben sind · 1 Trait · keine Squadrons > 1 Modell",
     engNotePitched: "Standardgefecht · ≥25 % Troops · Multi-AOP erlaubt",
     engNoteEpic: "Große Schlacht · ≥25 % Troops · Lords of War erlaubt (max. 33 % Pkt.) · Multi-AOP erlaubt",
@@ -3323,6 +3344,16 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     loadingText: "Cargando…",
     errTitle: "Algo ha salido mal",
     errBody: "Esta vista ha tenido un error y no se pudo mostrar. El resto de la aplicación funciona: ciérrala e inténtalo de nuevo. Si sigue ocurriendo, infórmanos con el mensaje de abajo.",
+    errReport: "Enviar informe",
+    errReportSent: "Informe enviado, gracias",
+    errReportNote: "El informe es público en GitHub. Lleva el error, la versión de la app y esta lista, sin su nombre ni tu cuenta.",
+    errInlineBody: "Esta parte no se pudo mostrar. El resto de tu lista está bien.",
+    errPageBody: "La app no se pudo mostrar. Tu lista sigue en este navegador: guarda una copia antes de empezar de nuevo.",
+    errRetry: "Reintentar",
+    errDownloadList: "Guardar una copia de la lista",
+    errStartClean: "Empezar con una lista vacía",
+    errStartCleanConfirm: "Se cerrará la lista abierta. Los ejércitos guardados no se tocan. ¿Continuar?",
+    errReload: "Recargar",
     engNoteSkirmish: "HQ ≤150 pts · no-Troops ≤300 pts · solo arquetipos disponibles en Skirmish · 1 rasgo · sin escuadrones > 1 modelo",
     engNotePitched: "Enfrentamiento estándar · ≥25 % Troops · multi-AOP permitido",
     engNoteEpic: "Gran enfrentamiento · ≥25 % Troops · Lords of War permitidos (máx. 33 % pts) · multi-AOP permitido",

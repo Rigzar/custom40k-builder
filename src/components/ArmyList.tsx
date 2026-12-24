@@ -2,6 +2,7 @@ import { isAlliedEntry } from '../types/army';
 import { useState } from 'react';
 import { useArmyStore } from '../store/army';
 import { UnitCard } from './UnitCard';
+import { ErrorBoundary } from './ErrorBoundary';
 import { SLOT_ORDER } from '../engine/engagements';
 import { getArchetypeRule, getEffectiveSlotFor } from '../engine/archetypes';
 import { applyVariantSlotOverride } from '../engine/slotOverrides';
@@ -69,7 +70,7 @@ function MissingUnitCard({ item, faction }: { item: RosterEntry; faction: string
  */
 export function ArmyList({ scope = 'primary' }: { scope?: 'primary' | 'allied' }) {
   const t = useT();
-  const { army, data, archetype, alliedFaction, alliedArchetype, pointLimit, legacy, legacy2, alliedLegacy, swapUnits } = useArmyStore();
+  const { army, data, archetype, alliedFaction, alliedArchetype, pointLimit, legacy, legacy2, alliedLegacy, swapUnits, removeUnit } = useArmyStore();
   // Declared BEFORE the early return below: a hook under a `return null` is what took the whole
   // app down on 2026-09-21 (React #310). `npm run lint` catches it; so does putting it here.
   const [collapseSignal, setCollapseSignal] = useState(0);
@@ -151,7 +152,9 @@ export function ArmyList({ scope = 'primary' }: { scope?: 'primary' | 'allied' }
                 )}
                 <div className="flex-1 min-w-0">
                   {resolveUnit(item, data)
-                    ? <UnitCard item={item} collapseSignal={collapseSignal} collapseAll={collapseAll} />
+                    ? <ErrorBoundary variant="inline" label={item.unitName} resetKey={item} onRemove={() => removeUnit(item.id)}>
+                        <UnitCard item={item} collapseSignal={collapseSignal} collapseAll={collapseAll} />
+                      </ErrorBoundary>
                     : <MissingUnitCard item={item} faction={data.faction} />}
                 </div>
               </div>))}

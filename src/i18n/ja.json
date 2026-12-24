@@ -1363,5 +1363,15 @@
  "experimentalBadge": "実験的",
  "experimentalArmyToggle": "このコデックスの実験的ルールを使用する",
  "experimentalArmyNote": "この軍はテスト中の実験的ルールを使用しています。",
- "experimentalRulesHeading": "実験的ルール"
+ "experimentalRulesHeading": "実験的ルール",
+ "errReport": "レポートを送信",
+ "errReportSent": "送信しました。ありがとうございます",
+ "errReportNote": "レポートはGitHubで公開されます。エラー、アプリのバージョン、このリストが含まれます。リスト名とアカウントは含まれません。",
+ "errInlineBody": "この部分を表示できませんでした。リストの残りは問題ありません。",
+ "errPageBody": "アプリを表示できませんでした。リストはこのブラウザに残っています。やり直す前にコピーを保存してください。",
+ "errRetry": "再試行",
+ "errDownloadList": "リストのコピーを保存",
+ "errStartClean": "空のリストで始める",
+ "errStartCleanConfirm": "開いているリストを閉じます。保存済みのアーミーは変わりません。続けますか？",
+ "errReload": "再読み込み"
 }
