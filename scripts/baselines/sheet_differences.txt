@@ -12,6 +12,7 @@ adeptus_sororitas > Acts of Faith > Ressurection > power not in the app
 adeptus_sororitas > Acts of Faith > Spirit of the Martyr > power not in the app
 adeptus_sororitas > Acts of Faith > The Passion > power not in the app
 adeptus_sororitas > Celestian Squad > ability not matched: Upgrades:
+adeptus_sororitas > Celestian Squad > rule line not in the app > For every 5 models, two Celestians may be eqipped with:
 chaos_space_marines > Armory > Terminator armor > text differs > The model gains +1 Toughness, +1 Attack, a 2+ armor save and the abilities "Deep strike", "Massive(1)", "Unyielding" and "Ward(5+)". Only for infantry.
 chaos_space_marines > Big Mutants > ability not matched: Upgrades:
 chaos_space_marines > Chaos Land Raider > option choice "havoc launcher" not in the ods
@@ -245,10 +246,12 @@ imperial_guard > Hive Gangers > ability not matched: Upgrades:
 imperial_guard > Hive Gangers > option choice "gang sniper rifle" not in the ods
 imperial_guard > Hive Gangers > option choice "gang sniper" missing from production
 imperial_guard > Infantry Squad > option choice "las pistol & close combat weapon" not in the ods
+imperial_guard > Leman Russ Tank Commander > rule line not in the app > Only one Leman Russ Tank Commander or Rogal Dorn Tank Comander per army.
 imperial_guard > Malcador > option choice "demolisher battle cannon" not in the ods
 imperial_guard > Malcador > option choice "demolisher cannon" missing from production
 imperial_guard > Mechanised Infantry > option choice "las pistol & close combat weapon" not in the ods
 imperial_guard > Platoon Command Squad > option choice "las pistol & close combat weapon" not in the ods
+imperial_guard > Rogal Dorn Tank Commander > rule line not in the app > Only one Leman Russ Tank Commander or Rogal Dorn Tank Comander per army.
 imperial_guard > Rough Riders > ability not matched: Upgrades:
 imperial_guard > Special Weapon Squad > option choice "las pistol & close combat weapon" not in the ods
 imperial_guard > Veterans > option choice "las pistol & close combat weapon" not in the ods
@@ -398,17 +401,22 @@ orks > Wazbom Blastajet > option choice "da booma" not in the ods
 orks > Wazbom Blastajet > option choice "more dakka" not in the ods
 orks > Wazbom Blastajet > option choice "press the button" not in the ods
 orks > Wazbom Blastajet > option choice "shokka hull" not in the ods
+space_marines > Apothecary > rule line not in the app > One Apothecary per army May be upgraded to a Chief Apothecary for +15 points.
 space_marines > Assault Squad > option choice "heavy bolt pistol" not in the ods
 space_marines > Assault Squad > option choice "remove jump pack" not in the ods
 space_marines > Blood Claws > option choice "jump pack" not in the ods
+space_marines > Chaplain > rule line not in the app > One Chaplain per army May be upgraded to a Master of Sanctity for +15 points.
 space_marines > Honor Guard or Veterans > ability not matched: Upgrades:
 space_marines > Intercessor Squad > option choice "bolt rifle and grenade launcher" missing from production
 space_marines > Intercessor Squad > option choice "grenade launcher" not in the ods
 space_marines > Ironclad Dreadnought > option choice "hunter-killer missile" not in the ods
 space_marines > Land Speeder > ability not matched: Upgrades:
+space_marines > Librarian > rule line not in the app > One Librarian per army May be upgraded to a Chief Librarian for +15 points.
+space_marines > Lieutenant > rule line not in the app > One Lieutenant per army May be upgraded to a Captain for +15 points.
 space_marines > Space Marine psychic disciplines > Darkness Within > effect differs > Select up to 3 enemy units. Each target must pass a Leadership test or suffer 1 Mortal Wound. The same unit May be targeted multiple times.
 space_marines > Space Marine psychic disciplines > Maw of the World Wolf > effect differs > Draw a straight 1" wide line from the caster in any direction. All creatures touched by the line must pass an initiative test or suffer one Mortal Wound. Vehicles suffer an automatic Hull point loss with not save allowed.
 space_marines > Space Marine psychic disciplines > Wrack and Ruin > effect differs > The enemy unit must make two Dangerous Terrain test.
+space_marines > Techmarine > rule line not in the app > One Techmarine per army May be upgraded to a Master of the Forge for +15 points.
 space_marines > archetypes > 1st Company > text differs > The army may only consist of the following units: - 1x Captain Dreadnought or 1x Lieutenant, 1x Chaplain or 1x Chaplain Dreadnought, 1x Emperor's Champion, 1x Librarian or 1x Librarian Dreadnought - 1x Ancient, 1x Apothecary, Deathwing Knights, Dreadnoughts (including variants), Honor Guard, 1x Judiciar, 1x Company Champion, Terminators, 1x Techmarine - Land Raider (including variants), Repulsor (including variants) - Drop Pods - HQ models must gain their "once per army" upgrade, if possible. - Deathwing Knights, Honor Guard and Terminators may be taken as Troops. - Honor Guard units are not limited to 1x per HQ selection anymore but must have a minimal squad size of 5 models and can never make use of the "Squadron" ability. - All units gain the special rule "Objective secured!".
 space_marines > archetypes > Legion SM > not in the sheet
 space_marines > archetypes > Legion SM draft > not in the sheet
@@ -485,6 +493,8 @@ tau_empire > Hazard Battlesuits > option choice "shield drone" not in the ods
 tau_empire > Hazard Battlesuits > option choice "sniper drone" not in the ods
 tau_empire > Hazard Battlesuits > option choice "stealth drone" not in the ods
 tau_empire > Hazard Battlesuits > option choice "warscaper drone" not in the ods
+tau_empire > Krootox Rampagers > rule line not in the app > For every unit of Kroot Carnivores, one unit of Krootox Rampagers may be taken without using an ELITE slot.
+tau_empire > Krootox Riders > rule line not in the app > For every unit of Kroot Carnivores, one unit of Krootox Riders may be taken without using an ELITE slot.
 tau_empire > Pathfinder Team > option choice "grav inhibitor drone" not in the ods
 tau_empire > Pathfinder Team > option choice "gun drone" not in the ods
 tau_empire > Pathfinder Team > option choice "marker drone" not in the ods
@@ -549,6 +559,7 @@ tau_empire > Tidewall Droneport > option choice "stealth drone" not in the ods
 tau_empire > Tidewall Droneport > option choice "warscaper drone" not in the ods
 tyranids > Genestealer Brood > ability not matched: Upgrades:
 tyranids > Hive Tyrant > ability not matched: Upgrades:
+tyranids > Hive Tyrant > rule line not in the app > One Hive Tyrant per army can be upgraded to a Legendary Hive Tyrant for +56 points.
 tyranids > Lictor Brood > ability not matched: Upgrades:
 tyranids > Norn > ability not matched: Upgrades:
 tyranids > Trygon > ability not matched: Upgrades:

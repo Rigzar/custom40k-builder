@@ -62,7 +62,7 @@
     ],
     "option_groups": [
         {
-            "header": "For every Hive Tyrant, Neurotyrant or Swarmlord selection, the army may include one Tyrant Guard Brood that does not take up an HQ slot.",
+            "header": "For every Hive Tyrant or Neurotyrant selection, the army may include one Tyrant Guard Brood that does not take up an HQ slot.",
             "constraint": {
                 "type": "one"
             },

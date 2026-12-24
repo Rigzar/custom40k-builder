@@ -44,7 +44,7 @@
     ],
     "option_groups": [
         {
-            "header": "Can only be taken by an Overlord. The Overlord must start the game embarked on the Command Barge.",
+            "header": "Can not be selected without having an Overlord in the army. Does not use up an HQ slot.",
             "constraint": {
                 "type": "one"
             },

@@ -3760,5 +3760,10 @@
  "ab.h093x1": "モデルは「Living vehicle」兵器と4+のWSを得ます（すでにWSを持っている場合を除く）。",
  "ab.1gl2egp": "車両は1バトルラウンドに1回祈れます。prayerは3+で成功します。車両はExalted Prayers系統のすべてのprayerを知っています。",
  "ab.1ul0atz": "- 軍はHQスロットを3つ追加で得て（合計5）、少なくとも4つのHQを選ばなければなりません。その4つはそれぞれMark of Chaosを持ち、それらのMarkが異なる必要があります。\n- 「Animosity of the Gods」ルールは軍に適用されません。",
- "ab.1skxvrt": "軍は3つ目の特性を得て、次の特性を選ばなければなりません：Raging Fervour、Rites of Fire、Unshakeable Vengeance。3つ合わせて、キャラクター以外のユニット1つにつき10ポイントです。Skirmishのゲームでは選べません。"
+ "ab.1skxvrt": "軍は3つ目の特性を得て、次の特性を選ばなければなりません：Raging Fervour、Rites of Fire、Unshakeable Vengeance。3つ合わせて、キャラクター以外のユニット1つにつき10ポイントです。Skirmishのゲームでは選べません。",
+ "ab.1wbebeo": "軍に オーバーロード がいなければ選べない。司令部 枠を消費しない。",
+ "ab.7rhoy0": "ゲーム規模500ポイントごと(端数切り上げ)に、プラズマサイト 1体を 精鋭 枠を消費せずに選べる。",
+ "ab.vie4ma": "軍に ビッグ・メク がいなければ選べない。司令部 枠を消費しない。",
+ "ab.2jd6do": "1軍につき Legion of the Damned は1ユニットだけ。",
+ "ab.1pcozuq": "ハイヴ・タイラント または ニューロタイラント の選択1つにつき、タイラント・ガード・ブルード 1つを軍に含められる。これは 司令部 枠を消費しない。"
 }

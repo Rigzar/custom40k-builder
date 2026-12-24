@@ -9,7 +9,7 @@ import type { ArmyState, RosterEntry } from '../types/army';
 import { resolveUnit } from './points';
 import { getArchetypeRule, getEffectiveSlotFor } from './archetypes';
 import { applyVariantSlotOverride } from './slotOverrides';
-import { textLimitsOf, textDriven, anchorCount, pointsCap, exactAnchor } from './textLimits';
+import { textLimitsOf, textDriven, anchorCount, pointsCap, exactAnchor, entryNames } from './textLimits';
 import { getAssassinAccessAlignment } from './keywords';
 import { ASSASSIN_NAMES, cdHeraldRule, countInfantrySelections } from './slotUsage';
 
@@ -226,70 +226,6 @@ export function computeCommissarFreeSlots(
 }
 
 /**
- * Necrons 1.12: the Catacomb Command Barge is listed under HQ and "Can not be selected without having an Overlord in the army. Does not use up
- * an HQ slot." One Barge per Lord in the army is exempted from the HQ slot (the Overlord is a Lord that starts the game inside it).
- */
-export function computeCatacombBargeFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { hq: number; notes: string[] } {
-  if (data.faction !== 'Necrons') return { hq: 0, notes: [] };
-  const barges = army.filter(i => i.unitName === 'Catacomb Command Barge' && !i.factionSource).length;
-  const lords = army.filter(i => i.unitName === 'Lord' && !i.factionSource).length;
-  if (barges === 0) return { hq: 0, notes: [] };
-  const credited = Math.min(barges, lords);
-  const notes = [`Catacomb Command Barge: ${credited} of ${barges} exempted from the HQ slot (needs an Overlord, one per Lord; have ${lords}).`];
-  if (barges > lords) notes.push(`Catacomb Command Barge: ${barges - lords} without a Lord to carry still occupy${barges - lords === 1 ? 's' : ''} a normal HQ slot.`);
-  return { hq: credited, notes };
-}
-
-/**
- * Orks 1.9: the Big Mek Dakkarig is listed under HQ and "Can not be selected without having a Big Mek in the army. Does not use up an HQ slot."
- * Same shape as the Catacomb Command Barge: one Dakkarig per Big Mek is exempted (the Big Mek starts the battle inside it).
- */
-export function computeBigMekDakkarigFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { hq: number; notes: string[] } {
-  if (data.faction !== 'Orks') return { hq: 0, notes: [] };
-  const dakkarigs = army.filter(i => i.unitName === 'Big Mek Dakkarig' && !i.factionSource).length;
-  const meks = army.filter(i => i.unitName === 'Big Mek' && !i.factionSource).length;
-  if (dakkarigs === 0) return { hq: 0, notes: [] };
-  const credited = Math.min(dakkarigs, meks);
-  const notes = [`Big Mek Dakkarig: ${credited} of ${dakkarigs} exempted from the HQ slot (needs a Big Mek, one per Big Mek; have ${meks}).`];
-  if (dakkarigs > meks) notes.push(`Big Mek Dakkarig: ${dakkarigs - meks} without a Big Mek to carry still occupy${dakkarigs - meks === 1 ? 's' : ''} a normal HQ slot.`);
-  return { hq: credited, notes };
-}
-
-/**
- * Necrons Plasmacyte (Necrons 1.1.ods, "Plasmacyte" sheet, verbatim): "For each started 500
- * points game size, one Plasmacyte may be taken without using up an Elite slot."
- *
- * "For each STARTED 500 points" rounds UP, and this used ceil's opposite for two months: at 2750
- * pts a started sixth block gives 6, not the 5 floor produced. It is deliberately NOT the same
- * arithmetic as computeGscEliteFreeSlots, whose sheets all say "For every 500 points of game
- * size" — that one floors. The two wordings sit one sheet apart in different codices and mean
- * different things; check which one a sheet uses before copying either.
- */
-export function computeNecronPlasmacyteFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-  pointLimit: number,
-): { elites: number; notes: string[] } {
-  if (data.faction !== 'Necrons') return { elites: 0, notes: [] };
-  const count = army.filter(i => i.unitName === 'Plasmacyte').length;
-  if (count === 0) return { elites: 0, notes: [] };
-  if (!pointLimit) return { elites: count, notes: [] };
-  const cap = Math.ceil(pointLimit / 500);
-  const credited = Math.min(count, cap);
-  const notes = [`Plasmacyte: ${credited} of ${count} unit${count === 1 ? '' : 's'} exempted from the Elite slot (1 per started 500pts of game size, ${pointLimit}pts → max ${cap}).`];
-  if (count > cap) {
-    notes.push(`Plasmacyte: ${count - cap} extra unit${count - cap === 1 ? '' : 's'} exceed the game-size cap and still occupy a normal Elite slot.`);
-  }
-  return { elites: credited, notes };
-}
-
-/**
  * Necrons Royal Court: Crypteks, Royal Wardens, and Lords can be taken without using an HQ slot
  * when an Overlord (= a Lord that took the Overlord upgrade, option_groups[0] __inline) or a
  * Lord is present.
@@ -502,7 +438,7 @@ export function computeTextDrivenFreeSlots(
       if (have > cap) out.notes.push(`${u.name}: ${have - cap} extra unit${have - cap === 1 ? '' : 's'} exceed the game-size cap and still occupy a normal ${SLOT_NAME[lim.slot]} slot.`);
       continue;
     }
-    const anchors = anchorCount(lim.anchor, army, e => getEffectiveSlotFor(e, rule) === 'HQ', exactAnchor(data.faction, u.name));
+    const anchors = anchorCount(lim.anchor, army, e => getEffectiveSlotFor(e, rule) === 'HQ', exactAnchor(data.faction, u.name), e => entryNames(e, resolveUnit(e, data)));
     const credited = Math.min(have, anchors);
     const label = 'units' in lim.anchor ? lim.anchor.units.join('/') : 'HQ selection';
     const ratio = 'units' in lim.anchor ? `1 per ${label}, have ${anchors}` : `1 per ${label}`;
@@ -532,27 +468,22 @@ export function computeFreeSlotAdjustments(
   const warlock         = computeEldarWarlockFreeSlots(army, data, pts);
   const archetypeHq     = computeArchetypeHqFreeSlots(army, rule, pts);
   const commissar       = computeCommissarFreeSlots(army, data, state);
-  const plasmacyte      = computeNecronPlasmacyteFreeSlots(army, data, pts);
   const royalCourt      = computeRoyalCourtFreeSlots(army, data);
   const hqShared        = computeArchetypeHqSharedSlots(army, rule);
   const retinue         = alliedScope ? { hq: 0, notes: [] as string[] } : computeRetinueFreeSlots(army, data);
   const ringleader      = computeRingleaderFreeSlots(army, data);
-  const barge           = computeCatacombBargeFreeSlots(army, data);
-  const dakkarig        = computeBigMekDakkarigFreeSlots(army, data);
   const textFree        = computeTextDrivenFreeSlots(army, data, rule, pts);
 
   return {
-    hq: textFree.hq + cd.hq + archetypeHq.hq + royalCourt.hq + hqShared.hq + retinue.hq + ringleader.hq + barge.hq + dakkarig.hq,
-    elites: textFree.elites + assassin.elites + warlock.elites + commissar.elites
-      + plasmacyte.elites,
+    hq: textFree.hq + cd.hq + archetypeHq.hq + royalCourt.hq + hqShared.hq + retinue.hq + ringleader.hq,
+    elites: textFree.elites + assassin.elites + warlock.elites + commissar.elites,
     fa: textFree.fa + cd.fa,
     hs: textFree.hs,
     troops: 0,
     notes: [
       ...cd.notes, ...assassin.notes, ...warlock.notes,
       ...archetypeHq.notes, ...commissar.notes,
-      ...plasmacyte.notes,
-      ...royalCourt.notes, ...hqShared.notes, ...retinue.notes, ...ringleader.notes, ...barge.notes, ...dakkarig.notes,
+      ...royalCourt.notes, ...hqShared.notes, ...retinue.notes, ...ringleader.notes,
       ...textFree.notes,
     ],
   };

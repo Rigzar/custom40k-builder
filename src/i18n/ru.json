@@ -690,6 +690,7 @@
  "valLegacyMarkRestricted": "{legacy}: у {unit} есть Mark of {mark} — с этой Legacy допустимы только Undivided или отсутствие Mark.",
  "valChoiceNeedsKeyword": "{unit}: для «{option}» нужно ключевое слово {keyword} — уберите его.",
  "valOnePerArmy": "{unit}: только 1 на армию (сейчас {n}).",
+ "valNeedsInArmy": "{unit}: нельзя выбрать без {needs} в армии.",
  "valOnePerArmyTotal": "{units}: всего только 1 на армию (сейчас {n}).",
  "valUpgradeOncePerArmy": "{unit}: только 1 на армию может взять это улучшение (сейчас {n}): {option}",
  "valChoiceOncePerArmy": "Только 1 «{option}» на армию (сейчас {n}).",

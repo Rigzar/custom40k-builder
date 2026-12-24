@@ -171,7 +171,7 @@ export type TranslationKey =
   | 'viewingCopyOf' | 'editMyCopy'
   | 'filterByEvent' | 'filterAnyEvent' | 'filterClear' | 'noEventArmies'
   | 'valPointsToGo'
-  | 'valOverPointsLimit' | 'valWithinLimit' | 'valSelectionRequired' | 'prOrdersInfantry' | 'prOrdersVehicles' | 'prOrdersLegacy' | 'valSelectionIncomplete' | 'valSelectionOneListOnly' | 'valOnlyOneArmour' | 'valOnlyOneFamily' | 'valAbaddonMarks' | 'valMustSelectMark' | 'valAllyNeedsHqUpgrade' | 'valPointsCapUnit' | 'valPilotScion' | 'valFreebladeSingle' | 'valUnitNeedsLegacy' | 'valUnitNeedsArchetype' | 'valSpecOpsVet' | 'valSpecOpsInfiltrator' | 'valWarbandVet' | 'valWhiteshields' | 'valDaemonkinMark' | 'valDaemonkinHq' | 'valDaemonkinBalance' | 'valDaemonkinAbility' | 'valPerHqCap' | 'valPoxwalkers' | 'valArchetypeNeedsLegacy' | 'valOnlyWithArchetype' | 'valTraitNeedsLegacy' | 'valSecondTraitGate' | 'valTraitSubChoice' | 'valThirdLegacy' | 'valLegacyMarkRestricted' | 'valChoiceNeedsKeyword' | 'valOnePerArmy' | 'valOnePerArmyTotal' | 'valUpgradeOncePerArmy' | 'valChoiceOncePerArmy' | 'valUnitChoiceOncePerArmy' | 'valVariantOncePerArmy' | 'valDeployCap' | 'valEnhancementUnique' | 'valSpecialWeaponNoTeam' | 'valOneCtan' | 'valLegacyExtraSelection' | 'valJoinOtherFaction' | 'valPowersNotPsyker'
+  | 'valOverPointsLimit' | 'valWithinLimit' | 'valSelectionRequired' | 'prOrdersInfantry' | 'prOrdersVehicles' | 'prOrdersLegacy' | 'valSelectionIncomplete' | 'valSelectionOneListOnly' | 'valOnlyOneArmour' | 'valOnlyOneFamily' | 'valAbaddonMarks' | 'valMustSelectMark' | 'valAllyNeedsHqUpgrade' | 'valPointsCapUnit' | 'valPilotScion' | 'valFreebladeSingle' | 'valUnitNeedsLegacy' | 'valUnitNeedsArchetype' | 'valSpecOpsVet' | 'valSpecOpsInfiltrator' | 'valWarbandVet' | 'valWhiteshields' | 'valDaemonkinMark' | 'valDaemonkinHq' | 'valDaemonkinBalance' | 'valDaemonkinAbility' | 'valPerHqCap' | 'valPoxwalkers' | 'valArchetypeNeedsLegacy' | 'valOnlyWithArchetype' | 'valTraitNeedsLegacy' | 'valSecondTraitGate' | 'valTraitSubChoice' | 'valThirdLegacy' | 'valLegacyMarkRestricted' | 'valChoiceNeedsKeyword' | 'valOnePerArmy' | 'valNeedsInArmy' | 'valOnePerArmyTotal' | 'valUpgradeOncePerArmy' | 'valChoiceOncePerArmy' | 'valUnitChoiceOncePerArmy' | 'valVariantOncePerArmy' | 'valDeployCap' | 'valEnhancementUnique' | 'valSpecialWeaponNoTeam' | 'valOneCtan' | 'valLegacyExtraSelection' | 'valJoinOtherFaction' | 'valPowersNotPsyker'
   | 'valOnlyOneCharacterAttached' | 'valArchetypeUnitNotAllowed' | 'valUnitNeedsChaosArchetype' | 'valEnforcerOneExtra' | 'valArchetypeAlliedOnly' | 'valArchetypeNotInAllowedList'
   | 'valArchetypeSlotNotAllowed' | 'valArchetypeRequiresHqUnit' | 'valArchetypeRequiresHqUpgrade'
   | 'valArchetypeTroopsRatioCap' | 'valArchetypeRequiresEscort' | 'valArchetypeTroopsModelRatioCap'
@@ -1315,6 +1315,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valLegacyMarkRestricted: '{legacy}: {unit} has the Mark of {mark} — only Undivided or no mark is allowed with this Legacy.',
     valChoiceNeedsKeyword: '{unit}: "{option}" needs the {keyword} keyword — remove it.',
     valOnePerArmy: '{unit}: only 1 allowed per army (have {n}).',
+    valNeedsInArmy: '{unit}: can not be selected without {needs} in the army.',
     valOnePerArmyTotal: '{units}: only 1 allowed per army in total (have {n}).',
     valUpgradeOncePerArmy: '{unit}: only 1 may take this upgrade per army (have {n}): {option}',
     valChoiceOncePerArmy: 'Only 1 "{option}" is allowed per army (have {n}).',
@@ -2615,6 +2616,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valLegacyMarkRestricted: '{legacy}: {unit} hat die Mark of {mark} — mit dieser Legacy ist nur Undivided oder keine Mark erlaubt.',
     valChoiceNeedsKeyword: '{unit}: „{option}“ benötigt das Keyword {keyword} — entferne es.',
     valOnePerArmy: '{unit}: nur 1 pro Armee erlaubt (hast {n}).',
+    valNeedsInArmy: '{unit}: kann nicht ohne {needs} in der Armee gewählt werden.',
     valOnePerArmyTotal: '{units}: insgesamt nur 1 pro Armee erlaubt (hast {n}).',
     valUpgradeOncePerArmy: '{unit}: Nur 1 darf diese Aufwertung pro Armee nehmen (hast {n}): {option}',
     valChoiceOncePerArmy: 'Nur 1 „{option}“ pro Armee erlaubt (hast {n}).',
@@ -3915,6 +3917,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valLegacyMarkRestricted: '{legacy}: {unit} tiene la Mark of {mark}; con esta Legacy solo se permite Undivided o ninguna.',
     valChoiceNeedsKeyword: '{unit}: «{option}» necesita la keyword {keyword}; quítalo.',
     valOnePerArmy: '{unit}: solo 1 por ejército (tienes {n}).',
+    valNeedsInArmy: '{unit}: no se puede elegir sin {needs} en el ejército.',
     valOnePerArmyTotal: '{units}: solo 1 por ejército en total (tienes {n}).',
     valUpgradeOncePerArmy: '{unit}: solo 1 puede tomar esta mejora por ejército (tienes {n}): {option}',
     valChoiceOncePerArmy: 'Solo se permite 1 «{option}» por ejército (tienes {n}).',

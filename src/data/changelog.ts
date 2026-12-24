@@ -55,6 +55,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       "CHAOS SPACE MARINES, ABADDON'S CHOSEN. Four HQ selections with four different Marks are required; the fifth is free, as the sheet says. Iron Within, Iron Without no longer warns twice about the same unit.",
       "ARMY CHECKS IN YOUR LANGUAGE. About forty messages of the army check were always in English; they are now in German, Spanish, Russian and Japanese too.",
       "WEAPON ABILITIES READ HOWEVER THE SHEET TYPES THEM. A missing comma hid the second ability: the Hekaton Land Fortress' Mountain breaker warhead now has its AT(4) and the Y'vahra's plasma flamer its Sunder(1). \"Ammo (1)\", \"Armour piercing(5+)\" and \"Extra Attacks(2)\" are read as Ammo(1), Piercing(5+) and Extra Attack(2), with their rule text.",
+      "RULES THE SHEETS PRINT AND THE APP HAD LOST: the Catacomb Command Barge needs an Overlord (a Lord with the upgrade) and the Big Mek Dakkarig a Big Mek, or the army check refuses them; an army may have only one Legion of the Damned unit. These lines are now read from the sheet, and a comparison warns when one goes missing. Kill Team Veterans: the Infernus heavy bolter has Combi.",
     ],
   },
   {

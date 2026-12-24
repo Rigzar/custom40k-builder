@@ -82,10 +82,12 @@ DEAD leagues_of_votann | Einhyr Champion | g0 (inline) For every unit of Einhyr 
 DEAD necrons | Ancient Destructor Lord | g0 (inline) Only one Ancient Destructor Lord per army.
 DEAD necrons | C'tan Shard | g0 (inline) Only one C'tan Shard per army.
 DEAD necrons | Canoptek Scarabs | g1 (inline) For each "Warriors" unit, one "Canoptek Scarabs" u
-DEAD necrons | Catacomb Command Barge | g0 (inline) Can only be taken by an Overlord. The Overlord mus
+DEAD necrons | Catacomb Command Barge | g0 (inline) Can not be selected without having an Overlord in 
 DEAD necrons | Cryptothralls | g0 (inline) For every Cryptek you may select a unit of Cryptot
 DEAD necrons | Lychguard | g1 (inline) For every HQ unit, you may pick one Lychguard unit
+DEAD necrons | Plasmacyte | g0 (inline) For each started 500 points game size, one Plasmac
 DEAD orks | Beast Snagga Boyz | g2 (inline) Can get one Kustom job.
+DEAD orks | Big Mek Dakkarig | g1 (inline) Can not be selected without having a Big Mek in th
 DEAD orks | Big Mek | g2 (inline) Can get one Kustom job.
 DEAD orks | Boss | g1 (inline) Can get one Kustom job.
 DEAD orks | Boyz | g5 (inline) Can get one Kustom job.
@@ -113,6 +115,7 @@ DEAD space_marines | Chaplain | g1 (inline) Only one Master of Sanctity or Chapl
 DEAD space_marines | Emperor's Champion | g0 (inline) An army may only contain 1 Emperor's Champion. He 
 DEAD space_marines | Honor Guard | g0 (inline) For every HQ selection, the army may include one H
 DEAD space_marines | Kill Team Veterans | g1 (inline) Up to three models that are equipped with a Power 
+DEAD space_marines | Legion of the Damned | g2 (inline) Only one Legion of the Damned unit per army.
 DEAD space_marines | Librarian Dreadnought | g1 (inline) Only one Chief Librarian or Librarian Dreadnought 
 DEAD space_marines | Librarian | g1 (inline) Only one Chief Librarian or Librarian Dreadnought 
 DEAD tau_empire | Barracuda Air Superiority Fighter | g2 (inline) Can get up to 4 Seeker missiles from the Armory.
@@ -137,5 +140,5 @@ DEAD tau_empire | Sub-Commander | g0 (inline) For every unit of Commander or Eth
 DEAD tau_empire | Support Turrets | g0 (inline) Can only be selected if at least one other "Troops
 DEAD tau_empire | Tetras | g0 (inline) Any model may pick up to two SUPPORT SYSTEMS from 
 DEAD tau_empire | Y'vahra Battlesuit | g0 (inline) Any Y'vahra Shas'vre may pick up to two SUPPORT SY
-DEAD tyranids | Tyrant Guard Brood | g0 (inline) For every Hive Tyrant, Neurotyrant or Swarmlord se
+DEAD tyranids | Tyrant Guard Brood | g0 (inline) For every Hive Tyrant or Neurotyrant selection, th
 DEAD tyranids | Zoanthrope Brood | g1 (inline) For every three models, one Zoanthrope may be upgr

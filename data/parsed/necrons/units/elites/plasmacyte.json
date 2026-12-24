@@ -23,7 +23,18 @@
     "variant_models": [],
     "equipped_with": "A Plasmacyte is a character model and equipped with: -.",
     "weapons": [],
-    "option_groups": [],
+    "option_groups": [
+        {
+            "header": "For each started 500 points game size, one Plasmacyte may be taken without using up an Elite slot.",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
     "abilities": [
         "Command squad",
         "Infused Madness: At the start of any activation, roll 1D6 for each model in the unit that the Plasmacyte has joined. On each 1 or 2, the unit suffers one Mortal Wound. Models killed by this ability are removed from play and Reanimation Protocols cannot be used. All surviving models gain the special rules \"Decimate\", \"Armorbane(1)\" and \"Quick(1)\" for melee attacks until the start of their next activation. A Plasmacyte receives the same movement and deployment rules as the unit it joins. Can only affect <Necron> units. Each Plasmacyte may use this ability once per game.",

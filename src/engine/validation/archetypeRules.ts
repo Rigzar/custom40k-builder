@@ -18,7 +18,7 @@ import { SLOT_ORDER } from '../engagements';
 import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade, deploymentUpgradeCap } from '../deploymentUpgrades';
 import { getArchetypeRule, getEffectiveSlotFor, getEffectiveHqLimits, countsTroops, cleanArchetypeName, unlockingLegacies } from '../archetypes';
 import { applyVariantSlotOverride, hasAllMarksVariant } from '../slotOverrides';
-import { textLimitsOf, textDriven, anchorCount } from '../textLimits';
+import { textLimitsOf, textDriven, anchorCount, entryNames } from '../textLimits';
 import { markArmoryLost } from '../../utils/armoryGuard';
 import { hhLegionKey, hhLegionKeys, hhLegionKeyOfLegacy, HH_LEGION_CHOICE_KEY } from '../codex_horus_heresy/archetypes';
 import { findArmoryItem, isOptionAvailable, resolveUnitProfile } from '../resolver';
@@ -620,6 +620,25 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
       const allowed = anchorCount(lim.anchor, state.army, isHq);
       if (have > allowed) {
         items.push({ type: 'error', text: T('valPerHqCap', { unit: u.name, cap: allowed, n: have }) });
+      }
+    }
+  }
+
+  // "Can not be selected without having an Overlord in the army." Read off any datasheet that prints it, for the primary army and, with
+  // the ally's own units, for an allied detachment.
+  {
+    const done = new Set<string>();
+    for (const item of state.army) {
+      const src = item.factionSource ?? '', key = src + '::' + item.unitName;
+      const d = item.factionSource ? alliedData : data;
+      if (done.has(key) || !d) continue;
+      done.add(key);
+      const u = resolveUnit(item, d);
+      const lim = u ? textLimitsOf(u).find(l => l.kind === 'requires') : undefined;
+      if (!u || !lim || lim.kind !== 'requires' || !('units' in lim.anchor)) continue;
+      const own = state.army.filter(e => (e.factionSource ?? '') === src).map(e => ({ ...e, factionSource: undefined }));
+      if (anchorCount(lim.anchor, own, () => false, true, e => entryNames(e, resolveUnit(e, d))) === 0) {
+        items.push({ type: 'error', text: T('valNeedsInArmy', { unit: u.name, needs: lim.anchor.units.join(' / ') }) });
       }
     }
   }

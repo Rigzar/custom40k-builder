@@ -111,6 +111,15 @@ const free = (d: Any) => { const st: Any = S(); return computeFreeSlotAdjustment
     ok(free(dn).elites === 1, 'Necrons: a Skorpekh Lord frees a Hexmark Destroyer');
     const dc = await load('chaos_space_marines'); fresh(dc); S().addUnit('Eightbound', 'Elites'); S().addUnit('Slaughterbound', 'Elites'); S().addUnit('Slaughterbound', 'Elites');
     ok(free(dc).elites === 1, 'Chaos Space Marines: 1 Eightbound frees 1 of 2 Slaughterbound'); }
+  // Lines the sheets always printed and the import had dropped (2026-12-24): the data must carry them and the engine must obey them.
+  { const d = await load('necrons'); const overlord = () => { const st: Any = S(); const l = st.army.find((e: Any) => e.unitName === 'Lord'); S().updateUnit(l.id, { optionQty: { 0: { __inline: 1 } } } as Any); };
+    fresh(d); S().addUnit('Lord', 'HQ'); S().addUnit('Catacomb Command Barge', 'HQ');
+    ok(errs(d, /Barge: can not be selected without Overlord/).length === 1 && free(d).hq === 0, 'Barge with a plain Lord: refused, no free slot');
+    overlord(); ok(errs(d, /Barge: can not be selected/).length === 0 && free(d).hq === 1, 'the Lord upgraded to an Overlord: allowed, and the Barge takes no HQ slot');
+    fresh(d); S().setPointLimit(2750); for (let i = 0; i < 7; i++) S().addUnit('Plasmacyte', 'Elites');
+    ok(free(d).elites === 6, '7 Plasmacytes at 2750 points: 6 are free'); }
+  { const d = await load('space_marines'); fresh(d); S().addUnit('Legion of the Damned', 'Elites'); ok(errs(d, /Legion of the Damned: only 1/).length === 0, 'one Legion of the Damned unit is fine');
+    S().addUnit('Legion of the Damned', 'Elites'); ok(errs(d, /Legion of the Damned: only 1/).length === 1, 'a second one is an error'); }
   console.log(failures ? `\n${failures} FAILED` : '\nall passed');
   process.exit(failures ? 1 : 0);
 })();

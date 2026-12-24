@@ -4,7 +4,7 @@
  *   npx tsx scripts/check_big_mek_dakkarig.ts
  */
 import { FACTION_LOADERS } from '../src/data/loaders';
-import { computeFreeSlotAdjustments, computeBigMekDakkarigFreeSlots } from '../src/engine/validators';
+import { computeFreeSlotAdjustments, validateArmy } from '../src/engine/validators';
 import { resolveUnitProfile } from '../src/engine/resolver';
 import { getArchetypeRule } from '../src/engine/archetypes';
 type Any = any;
@@ -26,8 +26,9 @@ const eq = (l: string, a: unknown, b: unknown) => { if (JSON.stringify(a) !== JS
   const free = (army: Any[]) => computeFreeSlotAdjustments(army, d, rule, st(army)).hq;
   eq('Big Mek + Dakkarig: one HQ slot is free', free([mk('Big Mek', 0), mk('Big Mek Dakkarig', 1)]), 1);
   eq('Dakkarig without a Big Mek: nothing is free', free([mk('Boss', 0), mk('Big Mek Dakkarig', 1)]), 0);
-  eq('two Dakkarigs, one Big Mek: only one is free', computeBigMekDakkarigFreeSlots([mk('Big Mek', 0), mk('Big Mek Dakkarig', 1), mk('Big Mek Dakkarig', 2)], d).hq, 1);
-  eq('other factions are untouched', computeBigMekDakkarigFreeSlots([mk('Big Mek', 0), mk('Big Mek Dakkarig', 1)], { ...d, faction: 'Necrons' }).hq, 0);
+  eq('two Dakkarigs, one Big Mek: only one is free', free([mk('Big Mek', 0), mk('Big Mek Dakkarig', 1), mk('Big Mek Dakkarig', 2)]), 1);
+  const refused = (army: Any[]) => (validateArmy(st(army), d) as Any[]).some(i => i.type === 'error' && /Dakkarig: can not be selected without Big Mek/.test(i.text));
+  eq('a Dakkarig without a Big Mek is refused, with one it is fine', [refused([mk('Boss', 0), mk('Big Mek Dakkarig', 1)]), refused([mk('Big Mek', 0), mk('Big Mek Dakkarig', 1)])], [true, false]);
 
   const item = mk('Big Mek Dakkarig', 9);
   const r: Any = resolveUnitProfile(item, u, { ...st([item]) }, d);

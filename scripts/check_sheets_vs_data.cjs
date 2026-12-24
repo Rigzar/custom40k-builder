@@ -84,12 +84,34 @@ function texts(fac, file) {
     }));
   }
 }
+/**
+ * Restriction sentences of a datasheet ("Can not be selected without having an Overlord in the army.", "Only one ... unit per army.") that the
+ * app's unit does not carry. ods_audit compares options that have something to pick, so a line with nothing to pick could be dropped by the
+ * import and nobody saw it: three free slots lived in the code for months while the sheets printed them all along (2026-12-24).
+ */
+const RESTRICTION = /\bslots?\b|per army|can ?not be (?:selected|taken)|can only be (?:selected|taken)|without having|for (?:each|every) .*(?:may|can) be/i;
+const letters = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '');
+function ruleLines(fac, file) {
+  const units = {};
+  const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (e.name.endsWith('.json')) { const j = JSON.parse(fs.readFileSync(p, 'utf8')); if (j.name) units[letters(j.name)] = letters(JSON.stringify(j).replace(/\\[nr"]/g, ' ')); } } };
+  if (!fs.existsSync(`data/parsed/${fac}/units`)) return;
+  walk(`data/parsed/${fac}/units`);
+  const wb = X.readFile(file);
+  for (const t of wb.SheetNames) {
+    const have = units[letters(t)];
+    if (!have) continue;
+    for (const r of rows(wb, t)) for (const cell of r) {
+      if (!RESTRICTION.test(cell)) continue;
+      for (const part of cell.replace(/^\W+/, '').split(/(?<=\.)\s+/)) if (part.length > 12 && !have.includes(letters(part))) add(fac, t, 'rule line not in the app', part);
+    }
+  }
+}
 const run = args => new Promise(res => { const p = spawn('node', args); let o = ''; p.stdout.on('data', d => (o += d)); p.stderr.on('data', d => (o += d)); p.on('close', code => res({ code, o })); });
 
 (async () => {
   const missing = sheets.filter(([, f]) => !fs.existsSync(f));
   if (missing.length) { console.log('sheets not here:', missing.map(m => m[1]).join(', ')); process.exit(1); }
-  for (const [fac, f] of sheets) texts(fac, f);
+  for (const [fac, f] of sheets) { texts(fac, f); ruleLines(fac, f); }
   const queue = [...sheets]; const jobs = Math.max(1, Number(process.env.GUARD_JOBS || 4));
   await Promise.all(Array.from({ length: jobs }, async () => {
     for (let s; (s = queue.shift());) {

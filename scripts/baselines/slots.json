@@ -1819,6 +1819,7 @@
    "error: Flyers over maximum (12/8).",
    "error: HQ over maximum (14/8).",
    "error: Heavy Support over maximum (36/12).",
+   "error: Legion of the Damned: only 1 allowed per army (have 2).",
    "error: Librarian Dreadnought: only 1 allowed per army (have 2).",
    "error: Librarian: only 1 allowed per army (have 2).",
    "error: Lords of War are only allowed in Epic Battle (have 6).",
@@ -3150,6 +3151,7 @@
   },
   "msgs": [
    "error: Captain Dreadnought: must pick one weapon from the list (none selected).",
+   "error: Legion of the Damned: only 1 allowed per army (have 2).",
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
    "ok: Within limit (741/3000)."
@@ -7206,32 +7208,31 @@
  },
  "necrons :: kitchen-sink": {
   "free": {
-   "hq": 6,
+   "hq": 4,
    "elites": 6,
    "fa": 0,
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Plasmacyte: 2 of 2 units exempted from the Elite slot (1 per started 500pts of game size, 3000pts → max 6).",
     "Royal Court (Lord): 2 of 2 Crypteks exempted from HQ slot (max 2).",
     "Royal Court (Lord): 2 of 2 Royal Wardens exempted from HQ slot (max 2).",
-    "Catacomb Command Barge: 2 of 2 exempted from the HQ slot (needs an Overlord, one per Lord; have 2).",
     "Cryptothralls: 2 of 2 units exempted from the Elite slot (1 per Cryptek, have 2).",
-    "Hexmark Destroyer: 2 of 2 units exempted from the Elite slot (1 per Lord/Skorpekh Lord, have 4)."
+    "Hexmark Destroyer: 2 of 2 units exempted from the Elite slot (1 per Lord/Skorpekh Lord, have 4).",
+    "Plasmacyte: 2 of 2 units exempted from the Elite slot (1 per started 500pts of game size, 3000pts → max 6)."
    ]
   },
   "msgs": [
    "error: An army can contain only one C'tan Shard, any kind combined (have 2).",
    "error: Ancient Destructor Lord: only 1 allowed per army (have 2).",
+   "error: Catacomb Command Barge: can not be selected without Overlord in the army.",
    "error: Cryptek: \"Must be upgraded to one of the following. Each specialisation is unique per army\" — a selection is required.",
    "error: Cryptek: \"Must be upgraded to one of the following. Each specialisation is unique per army\" — a selection is required.",
    "error: Elites over maximum (16/6).",
    "error: Fast Attack over maximum (10/6).",
-   "error: HQ over maximum (6/4).",
+   "error: HQ over maximum (8/4).",
    "error: Heavy Support over maximum (12/6).",
    "error: Lords of War are only allowed in Epic Battle (have 4).",
    "error: Over points limit (17942/3000).",
-   "ok: Catacomb Command Barge: 2 of 2 exempted from the HQ slot (needs an Overlord, one per Lord; have 2).",
    "ok: Cryptothralls: 2 of 2 units exempted from the Elite slot (1 per Cryptek, have 2).",
    "ok: Hexmark Destroyer: 2 of 2 units exempted from the Elite slot (1 per Lord/Skorpekh Lord, have 4).",
    "ok: Plasmacyte: 2 of 2 units exempted from the Elite slot (1 per started 500pts of game size, 3000pts → max 6).",
@@ -7268,17 +7269,13 @@
    "fa": 0,
    "hs": 0,
    "troops": 0,
-   "notes": [
-    "Catacomb Command Barge: 0 of 2 exempted from the HQ slot (needs an Overlord, one per Lord; have 0).",
-    "Catacomb Command Barge: 2 without a Lord to carry still occupy a normal HQ slot."
-   ]
+   "notes": []
   },
   "msgs": [
+   "error: Catacomb Command Barge: can not be selected without Overlord in the army.",
    "error: HQ over maximum (3/2).",
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Catacomb Command Barge: 0 of 2 exempted from the HQ slot (needs an Overlord, one per Lord; have 0).",
-   "ok: Catacomb Command Barge: 2 without a Lord to carry still occupy a normal HQ slot.",
    "ok: Using 2 AOPs.",
    "ok: Within limit (830/3000).",
    "warn: A second AOP only opens once the whole first one is filled: 2 HQ, 6 Troops, 3 Elites, 3 Fast Attack, 3 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
@@ -7838,7 +7835,7 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Big Mek Dakkarig: 2 of 2 exempted from the HQ slot (needs a Big Mek, one per Big Mek; have 2)."
+    "Big Mek Dakkarig: 2 of 2 units exempted from the HQ slot (1 per Big Mek, have 2)."
    ]
   },
   "msgs": [
@@ -7855,7 +7852,7 @@
    "error: Lords of War are only allowed in Epic Battle (have 6).",
    "error: Over points limit (13128/3000).",
    "error: Troops: 692 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Big Mek Dakkarig: 2 of 2 exempted from the HQ slot (needs a Big Mek, one per Big Mek; have 2).",
+   "ok: Big Mek Dakkarig: 2 of 2 units exempted from the HQ slot (1 per Big Mek, have 2).",
    "ok: Using 7 AOPs.",
    "warn: A second AOP only opens once the whole first one is filled: 4 HQ, 12 Troops, 6 Elites, 6 Fast Attack, 6 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
   ]
@@ -7886,15 +7883,15 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Big Mek Dakkarig: 1 of 2 exempted from the HQ slot (needs a Big Mek, one per Big Mek; have 1).",
-    "Big Mek Dakkarig: 1 without a Big Mek to carry still occupys a normal HQ slot."
+    "Big Mek Dakkarig: 1 of 2 units exempted from the HQ slot (1 per Big Mek, have 1).",
+    "Big Mek Dakkarig: 1 extra unit exceed the Big Mek ratio and still occupy a normal HQ slot."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Big Mek Dakkarig: 1 of 2 exempted from the HQ slot (needs a Big Mek, one per Big Mek; have 1).",
-   "ok: Big Mek Dakkarig: 1 without a Big Mek to carry still occupys a normal HQ slot.",
+   "ok: Big Mek Dakkarig: 1 extra unit exceed the Big Mek ratio and still occupy a normal HQ slot.",
+   "ok: Big Mek Dakkarig: 1 of 2 units exempted from the HQ slot (1 per Big Mek, have 1).",
    "ok: Within limit (561/3000)."
   ]
  },
@@ -10633,7 +10630,7 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Tyrant Guard Brood: 2 of 2 units exempted from the HQ slot (1 per Hive Tyrant/Neurotyrant/Swarmlord, have 4)."
+    "Tyrant Guard Brood: 2 of 2 units exempted from the HQ slot (1 per Hive Tyrant/Neurotyrant, have 4)."
    ]
   },
   "msgs": [
@@ -10653,7 +10650,7 @@
    "error: Spore Mine Cluster: must pick one weapon from the list (none selected).",
    "error: Spore Mine Cluster: must pick one weapon from the list (none selected).",
    "ok: Troops: 972 pts (≥750 required).",
-   "ok: Tyrant Guard Brood: 2 of 2 units exempted from the HQ slot (1 per Hive Tyrant/Neurotyrant/Swarmlord, have 4).",
+   "ok: Tyrant Guard Brood: 2 of 2 units exempted from the HQ slot (1 per Hive Tyrant/Neurotyrant, have 4).",
    "ok: Using 7 AOPs.",
    "warn: A second AOP only opens once the whole first one is filled: 6 HQ, 18 Troops, 9 Elites, 9 Fast Attack, 9 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
   ]
@@ -10756,15 +10753,15 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Tyrant Guard Brood: 1 of 2 units exempted from the HQ slot (1 per Hive Tyrant/Neurotyrant/Swarmlord, have 1).",
-    "Tyrant Guard Brood: 1 extra unit exceed the Hive Tyrant/Neurotyrant/Swarmlord ratio and still occupy a normal HQ slot."
+    "Tyrant Guard Brood: 1 of 2 units exempted from the HQ slot (1 per Hive Tyrant/Neurotyrant, have 1).",
+    "Tyrant Guard Brood: 1 extra unit exceed the Hive Tyrant/Neurotyrant ratio and still occupy a normal HQ slot."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Tyrant Guard Brood: 1 extra unit exceed the Hive Tyrant/Neurotyrant/Swarmlord ratio and still occupy a normal HQ slot.",
-   "ok: Tyrant Guard Brood: 1 of 2 units exempted from the HQ slot (1 per Hive Tyrant/Neurotyrant/Swarmlord, have 1).",
+   "ok: Tyrant Guard Brood: 1 extra unit exceed the Hive Tyrant/Neurotyrant ratio and still occupy a normal HQ slot.",
+   "ok: Tyrant Guard Brood: 1 of 2 units exempted from the HQ slot (1 per Hive Tyrant/Neurotyrant, have 1).",
    "ok: Within limit (366/3000)."
   ]
  },

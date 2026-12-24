@@ -14,6 +14,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     description: "FIXED 2026-12-24. The sheets moved from \"a 5+ ward save\" to \"Ward(5+)\" and only the old wording was checked for a condition. Both now go through one reader, which leaves conditional grants as text (Corsairs, Storm Guardians, Shimmershield, Exorcists, Lancers, T'au Shield Drones).",
   },
   {
+    id: "ki-lost-restriction-lines-01",
+    status: "fixed",
+    title: "Catacomb Command Barge without an Overlord, Big Mek Dakkarig without a Big Mek and two Legion of the Damned units were accepted",
+    description: "FIXED 2026-12-24. The sheets print these limits, but the lines were missing from the app's data. They are back, the army check reads them, and the sheet comparison now reports any restriction line the app does not carry.",
+  },
+  {
     id: "ki-assault-squad-dreadfire-flamer-01",
     status: "fixed",
     title: "Space Marines: the Assault Squad's pistol swaps and Eviscerator, and the Dreadnought's Dreadfire flamer, did not follow sheet 1.22",

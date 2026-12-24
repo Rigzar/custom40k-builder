@@ -690,6 +690,7 @@
  "valLegacyMarkRestricted": "{legacy}：{unit}はMark of {mark}を持っています。このLegacyではUndividedかMarkなしのみ可能です。",
  "valChoiceNeedsKeyword": "{unit}：「{option}」にはキーワード「{keyword}」が必要です。外してください。",
  "valOnePerArmy": "{unit}：軍につき1つまでです（現在{n}）。",
+ "valNeedsInArmy": "{unit}：軍に{needs}がいなければ選べません。",
  "valOnePerArmyTotal": "{units}：合計で軍につき1つまでです（現在{n}）。",
  "valUpgradeOncePerArmy": "{unit}：このアップグレードは軍につき1つまでです（現在{n}）：{option}",
  "valChoiceOncePerArmy": "「{option}」は軍につき1つまでです（現在{n}）。",

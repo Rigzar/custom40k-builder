@@ -3,6 +3,7 @@
  *
  *   unique  "Only one Shield-Captain per army."                                    -> a second copy is an error
  *   cap     "For every Dracon (HQ) selection, the army may include one Kabalite Trueborn unit."  -> at most one per HQ
+ *   requires "Can not be selected without having an Overlord in the army."               -> an error without one (every unit, no opt-in list)
  *   free    "For each HQ selection, one Preacher may be selected that does not occupy an Elite slot."  -> no slot used
  *
  * Until now the engine enforced these four ways, every one written by hand per unit: a flag on the option group
@@ -24,6 +25,7 @@ export type Anchor = { hq: true } | { units: string[] } | { points: number; star
 export type TextLimit =
   | { kind: 'unique'; label: string }
   | { kind: 'cap'; anchor: Anchor }
+  | { kind: 'requires'; anchor: Anchor }
   | { kind: 'free'; anchor: Anchor; slot: 'hq' | 'elites' | 'fa' | 'hs' };
 
 /** faction -> unit names whose text limits this reader enforces (see MIGRATION above). */
@@ -38,7 +40,9 @@ export const TEXT_DRIVEN: Record<string, { unique?: string[]; cap?: string[]; fr
   // "For every 500 points of game size, one X may be included ... that does not take up an Elite slot": a cap by game size, each unit on its own.
   'Genestealer Cults': { free: ['Abominant', 'Benefictus', 'Biophagus', 'Clamavus', 'Kelermorph', 'Locus', 'Nexos', 'Sanctus', 'Reductus Saboteur'] },
   'Chaos Space Marines': { free: ['Cultist Firebrand', 'Slaughterbound'] },
-  'Necrons': { free: ['Cryptothralls', 'Hexmark Destroyer'] },
+  'Necrons': { free: ['Cryptothralls', 'Hexmark Destroyer', 'Catacomb Command Barge', 'Plasmacyte'] },
+  'Orks': { free: ['Big Mek Dakkarig'] },
+  'Space Marines': { unique: ['Legion of the Damned'] },
   'Imperial Guard': { free: ['Preacher'] },
   // Read from the sheet since 2026-12-22. The Concession line on Arco-flagellants is word for word the Crusaders one and was never enforced.
   'Adeptus Sororitas': { free: ['Crusaders', 'Arco-flagellants', 'Geminae Superia'] },
@@ -48,7 +52,7 @@ export const TEXT_DRIVEN: Record<string, { unique?: string[]; cap?: string[]; fr
 };
 
 /** Units whose anchor names are exact unit names: the sheet lists every type ("Lord or Skorpekh Lord"), so the Ancient Destructor Lord is not one of them. */
-export const EXACT_ANCHORS: Record<string, string[]> = { 'Necrons': ['Hexmark Destroyer'] };
+export const EXACT_ANCHORS: Record<string, string[]> = { 'Necrons': ['Hexmark Destroyer', 'Catacomb Command Barge'], 'Orks': ['Big Mek Dakkarig'] };
 export const exactAnchor = (faction: string, unitName: string) => !!EXACT_ANCHORS[faction]?.includes(unitName);
 
 const norm = (s: string) => s.replace(/[“”"']/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -75,10 +79,19 @@ export function textLimitsOf(unit: Unit): TextLimit[] {
   for (const g of unit.option_groups ?? []) {
     if ((g.choices ?? []).length > 0 || g.variant_link) continue;
     const h = String(g.header ?? '').trim();
-    let m = h.match(/^Only (?:one|1) (.+?) per army\.?$/i) ?? h.match(/^An army may only contain (?:a single|1|one) (.+?)\.?$/i);
+    let m = h.match(/^Only (?:one|1) (.+?)(?: unit)? per army\.?$/i) ?? h.match(/^An army may only contain (?:a single|1|one) (.+?)\.?$/i);
     // The sentence names a family ("Shield-Captain"); a unit whose own name starts with it ("Shield-Captain on Jetbike") prints the same
     // sentence and shares ONE cap with the rest of the family, like BattleScribe's `shared` constraints.
     if (m && (norm(m[1]) === me || me.startsWith(norm(m[1]) + ' '))) { out.push({ kind: 'unique', label: m[1].trim() }); continue; }
+    // "Can not be selected without having an Overlord in the army. Does not use up an HQ slot." (Catacomb Command Barge, Big Mek Dakkarig)
+    m = h.match(/^Can ?not be (?:selected|taken) without having an? (.+?) in the army\b/i);
+    if (m) {
+      const anchor = parseAnchor(m[1]);
+      out.push({ kind: 'requires', anchor });
+      const slot = h.match(/\bdoes not (?:use up|take up|occupy) an? (Elite|Fast Attack|Heavy Support|HQ)s?[ -]slot/i);
+      if (slot) out.push({ kind: 'free', anchor, slot: SLOT_WORD[slot[1].toLowerCase()] });
+      continue;
+    }
     // The same exemption is worded four ways across the sheets; every wording names the subject, the anchor and the slot.
     const SLOT = '(Elite|Fast Attack|Heavy Support|HQ)s?[ -]slot';
     const freeForms: Array<[RegExp, number, number, number]> = [
@@ -136,13 +149,26 @@ export function infantryAnchored(unit: Unit): boolean {
   return textLimitsOf(unit).some(l => l.kind === 'free' && 'units' in l.anchor && l.anchor.units.some(n => /^infantry type unit$/i.test(n)));
 }
 
+/**
+ * The names a roster entry answers to: its own, and the rank it bought ("One Lord per army can be upgraded to an Overlord for +15 points."
+ * bought on a Lord makes it an Overlord too), so a sentence that names the rank finds it and a plain Lord does not count as one.
+ */
+export function entryNames(e: RosterEntry, unit: Unit | null | undefined): string[] {
+  const names = [e.unitName];
+  (unit?.option_groups ?? []).forEach((g, gi) => {
+    const m = String(g.header ?? '').match(/^One .+? per army\s+(?:can|may) be upgraded to an? (.+?)(?: for \+.*)?\.?$/i);
+    if (m && e.optionQty?.[gi]?.['__inline']) names.push(m[1]);
+  });
+  return names;
+}
+
 /** How many entries of the army the anchor names. `isHq` is the caller's own test for "occupies an HQ selection". */
-export function anchorCount(anchor: Anchor, army: RosterEntry[], isHq: (e: RosterEntry) => boolean, exact = false): number {
+export function anchorCount(anchor: Anchor, army: RosterEntry[], isHq: (e: RosterEntry) => boolean, exact = false, namesOf: (e: RosterEntry) => string[] = e => [e.unitName]): number {
   if ('points' in anchor) return 0; // counted against the game size by the caller, see pointsCap
   if ('hq' in anchor) return army.filter(e => !e.factionSource && isHq(e)).length;
   const names = anchor.units.map(norm);
   // The sheet may say "Master Shaper" for the unit "Kroot Master Shaper": a trailing word-aligned match counts too.
-  return army.filter(e => !e.factionSource && names.some(n => norm(e.unitName) === n || (!exact && norm(e.unitName).endsWith(' ' + n)))).length;
+  return army.filter(e => !e.factionSource && namesOf(e).map(norm).some(own => names.some(n => own === n || (!exact && own.endsWith(' ' + n))))).length;
 }
 
 /** How many copies a points-based exemption allows at this game size (0 = no limit set, the caller treats every copy as free). */
