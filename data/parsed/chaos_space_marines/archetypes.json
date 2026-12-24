@@ -2,7 +2,7 @@
   "archetypes": [
     {
       "name": "Abaddon's Chosen",
-      "desc": "- The army gains 3 additional HQ slots (5 in total) and must use them to field at least 4 HQ selections. Each of them must have a Mark of Chaos and all Marks must be different.\n- The \"Animosity of the Gods\" rule does not apply for the army."
+      "desc": "- The army gains 3 additional HQ slots (5 in total) and must use them to field at least 4 HQ selections. Each of those 4 must have a Mark of Chaos and their Marks must be different.\n- The \"Animosity of the Gods\" rule does not apply for the army."
     },
     {
       "name": "All is Dust",

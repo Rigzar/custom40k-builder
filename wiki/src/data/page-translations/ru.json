@@ -254,7 +254,7 @@
   "Type": "Тип",
   "¹ One model per unit may use a grenade. In melee, grenades can only target Vehicles or Monstrous Creatures.": "¹ Одна модель на отряд может использовать гранату. В ближнем бою гранаты могут целиться только в технику или Monstrous Creatures.",
   "² If a model has at least one melee weapon AND one pistol, gains +1 Attack in melee.": "² Если у модели есть хотя бы одно оружие ближнего боя И один пистолет, она получает +1 Attack в ближнем бою.",
-  "³ A model can fire up to two pistols, OR other eligible weapons (not both).": "³ Модель может стрелять из двух пистолетов ИЛИ из другого подходящего оружия (не из обоих).",
+  "³ A model can fire up to two pistols, OR other eligible weapons (not both). Vehicles may fire both.": "³ Модель может стрелять из двух пистолетов ИЛИ из другого подходящего оружия (не из обоих). Техника может стрелять и тем, и другим.",
   "⁴ Doubles its attacks against a target within half range. Without a Stand &amp; Shoot order it can only fire at targets within half range.": "⁴ Удваивает атаки по цели в пределах половины дальности. Без приказа Stand &amp; Shoot может стрелять только по целям в пределах половины дальности.",
   "<span>Deep Strike — Arrival</span>": "<span>Deep Strike — Прибытие</span>",
   "<span>Hit icon — the model stays</span><span>Arrow — it moves <strong>2D6&Prime;</strong> that way (shown here: a roll of 7)</span><span>The unit then forms a ring touching the first model</span>": "<span>Значок попадания — модель остаётся</span><span>Стрелка — она двигается на <strong>2D6″</strong> в этом направлении (показано: выпало 7)</span><span>Затем отряд образует кольцо, касающееся первой модели</span>",

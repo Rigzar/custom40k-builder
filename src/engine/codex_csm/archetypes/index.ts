@@ -152,13 +152,13 @@ function _buildCSMArchetypes(): Record<string, ArchetypeRule> {
 
   // SOURCE — Abaddon's Chosen:
   // - The army gains 3 additional HQ slots (5 in total) and must use them to field at least
-  //   4 HQ selections. Each of them must have a Mark of Chaos and all Marks must be different.
+  //   4 HQ selections. Each of those 4 must have a Mark of Chaos and their Marks must be different.
   // - The "Animosity of the Gods" rule does not apply for the army.
   "Abaddon's Chosen": { ...BASE,
     hqOverride: [4, 5], noAnimosity: true,
     notes: [
       '5 HQ slots (minimum 4 must be filled).',
-      'Each HQ must have a different Chaos Mark.',
+      'Four of the HQs must each have a different Chaos Mark.',
       'Animosity of the Gods rule does not apply.',
     ],
   },

@@ -797,7 +797,7 @@
     {
       "name": "Regimental artefact",
       "term_compat": false,
-      "desc": "One weapon of the model gains one of the following:\n- Additional +6\" Range (only for ranged weapons)\n- Additional +1 Strength\n- Additional -1 AP\n- Additional +1 AT\nEvery enhancement is unique per army.",
+      "desc": "One weapon of the model gains one of the following:\n- Additional +6\" Range (only for ranged weapons)\n- Additional +1 Strength\n- Additional -1 AP\n- Additional +1 AT\nEvery enhancement is unique per army. Can be taken multiple times.",
       "p_unit": 20,
       "p_char": null,
       "category": "vehicle"
@@ -845,7 +845,7 @@
     {
       "name": "Vox",
       "term_compat": false,
-      "desc": "If an officer is a passenger in the vehicle, he counts as being equipped with a personal vox. The vehicle itself can receive orders anywhere on the battlefield and, if it is a Tank Commander, can issue orders.",
+      "desc": "If an officer is a passenger in the vehicle, he counts as being equipped with a personal vox. The vehicle itself can receive orders anywhere on the battlefield and, if it is a Tank Commander, can issue orders. Creature units that start inside the vehicle count as being equipped with a Vox (from Equipment) as well.",
       "p_unit": 5,
       "p_char": null,
       "category": "vehicle"

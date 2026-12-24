@@ -46,7 +46,7 @@
    "range": "12\"",
    "target": "Enemy unit",
    "cast_value": "",
-   "effect": "The target suffers one automatic wound with S: D AP: -4 D: 3; AT(4), Sunder(2).",
+   "effect": "The target suffers one automatic wound or armor penetration with S: D AP: -4 D: 3; AT(4), Sunder(2). Roll 1D6 to see if the armor penetration benefits from the additional Critical Damage.",
    "duration": "Immediately",
    "complexity": "Basic"
   },

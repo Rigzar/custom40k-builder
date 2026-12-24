@@ -13,6 +13,7 @@ import { effectiveLegacyFor } from '../engine/points';
 import { armoryDataFor, withArmoryUnlocks } from '../engine/armorySource';
 import { isWeaponTrait, isUniqueItem, isUnwieldyItem, isMultipleAllowed, multiplesPerModel, isPerWeaponPurchase, requiresWeaponTarget, isOrkKustomJob, isEnumerableWeaponChoice, parseEnumerableWeaponChoices, parseNamedChoices, namedWeaponsBlockedBy, allowsMultipleCopies, weaponTargetKind, enhancementsUniquePerArmy, isBiomorph, isAdvancedBiomorph } from '../engine/equipMods';
 import { findArmoryItem, resolveUnitProfile, armoryWeaponTargets } from '../engine/resolver';
+import { boughtFamilies, itemFamily } from '../engine/itemFamilies';
 import { getActiveVariant, gameSizePrice, liveArmoryPoints, vetPoolIsDoctrina } from '../engine/points';
 import { FACTION_LOADERS } from '../data/loaders';
 import {
@@ -466,6 +467,13 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
     .map(k => k.toLowerCase());
   const _effectiveKws = [...unitProfile.keywords, ..._boughtArmourKws];
 
+  // "Can not be taken together with other plagues", "Limit one crest per model": see engine/itemFamilies.ts.
+  function familyBlocked(arm: ArmoryItem, sec: Section): boolean {
+    const family = itemFamily(arm.desc);
+    if (!family || !activeData) return false;
+    return (boughtFamilies(item, activeData).get(family)?.length ?? 0) >= copyCap(arm, sec);
+  }
+
   // T'au support systems stop at the datasheet's cap ("up to two SUPPORT SYSTEMS from the armory", GH#243).
   function supportCapBlocked(arm: ArmoryItem, sec: Section): boolean {
     if (sec !== 'equipment' || !arm.support_system || !activeData) return false;
@@ -513,6 +521,7 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
   function isAddBlocked(arm: ArmoryItem, sec: Section): boolean {
     if (structuralReason(arm, sec)) return true;
     if (oncePerModelBlocked(arm, sec)) return true;
+    if (familyBlocked(arm, sec)) return true;
     if (supportCapBlocked(arm, sec)) return true;
     if (uniqueArmyBlocked(arm, sec)) return true;
     if (kustomJobSlotFull(arm)) return true;
@@ -537,6 +546,7 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
     const structural = structuralReason(arm, sec);
     if (structural) return structural;
     if (oncePerModelBlocked(arm, sec)) return t('armReasonCap').replace('{n}', String(copyCap(arm, sec)));
+    if (familyBlocked(arm, sec)) return t('armReasonFamily').replace('{x}', itemFamily(arm.desc) ?? '');
     if (supportCapBlocked(arm, sec)) return t('armReasonSupport').replace('{n}', String(supportSystemCap(unit, item, activeData!, traitPool) ?? 0));
     if (uniqueArmyBlocked(arm, sec)) return t('armReasonUnique');
     if (kustomJobSlotFull(arm)) return t('armReasonKustom');

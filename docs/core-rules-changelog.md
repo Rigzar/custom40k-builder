@@ -23,3 +23,9 @@ Newest entry last.
 - **Model ability changed: Hunter**
   - before: The unit does not scatter when being set up via Deep Strike. Additionally, it gains Charge benefits normally and doesn't have to make a Disorderly Charge.
   - after: The unit does not scatter when being set up via Deep Strike. Additionally, it doesn’t have to make a Disorderly Charge (therefore gaining Charge benefits as normal).
+
+## 2026-12-24 — Core Rules 1.50 → 1.51
+
+- **Weapon ability changed: Haywire**
+  - before: Each hit causes one automatic penetrating hit against a Vehicle, in addition to any normal damage. Does not work against Creatures.
+  - after: Each hit causes one automatic penetrating hit against a Vehicle, in addition to any normal damage. The penetrating hit is done without any AT from the weapon that caused it. Does not work against Creatures.

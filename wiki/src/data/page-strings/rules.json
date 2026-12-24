@@ -283,7 +283,7 @@
  "<img src=\"/weapon-type-icons/rapid-fire.svg\" class=\"wtype-icon\" alt=\"\"> Rapid Fire⁴",
  "¹ One model per unit may use a grenade. In melee, grenades can only target Vehicles or Monstrous Creatures.",
  "² If a model has at least one melee weapon AND one pistol, gains +1 Attack in melee.",
- "³ A model can fire up to two pistols, OR other eligible weapons (not both).",
+ "³ A model can fire up to two pistols, OR other eligible weapons (not both). Vehicles may fire both.",
  "⁴ Doubles its attacks against a target within half range. Without a Stand &amp; Shoot order it can only fire at targets within half range.",
  "All model special rules from the Core Rules v1.45. Codex rules may add to or override these (FAQ #5).",
  "<span>Deep Strike — Arrival</span>",

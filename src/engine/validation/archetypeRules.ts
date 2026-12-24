@@ -2,6 +2,7 @@
  * Split out of validateArmy() in validators.ts without changing a line of logic: this section only reads the locals it is handed in `ctx`
  * and pushes its findings into `ctx.items`.
  */
+import { localiseAbility } from '../../data/coreRules';
 import type { Engagement } from '../engagements';
 import type { ValidationItem } from '../validators';
 import type { ArchetypeRule } from '../archetypes/base';
@@ -22,8 +23,7 @@ import { markArmoryLost } from '../../utils/armoryGuard';
 import { hhLegionKey, hhLegionKeys, hhLegionKeyOfLegacy, HH_LEGION_CHOICE_KEY } from '../codex_horus_heresy/archetypes';
 import { findArmoryItem, isOptionAvailable, resolveUnitProfile } from '../resolver';
 import { archetypeRequiredLegacy, unitRequiredLegacy, unitRequiredArchetype, archetypeOpensUnit, primarchOpened } from '../../lib/legacyGatedChoices';
-import { parseInvSaveFromAbilities } from '../equipMods';
-import { ownWardAbilities } from '../../lib/wardSave';
+import { ownWardAbilities, wardSave } from '../../lib/wardSave';
 import { enhancementsUniquePerArmy } from '../equipMods';
 import { CSM_LEGACY_ITEM_RESTRICTIONS } from '../codex_csm/legacies';
 import { getAssassinAccessAlignment, entryHasKeyword } from '../keywords';
@@ -75,7 +75,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
     }
     for (const [name, { n, u }] of counts) {
       const cap = Math.floor(state.pointLimit / u.max_per_points!);
-      if (n > cap) items.push({ type: 'error', text: `${name}: only ${cap} allowed at ${state.pointLimit} points (one for each full ${u.max_per_points}); the list has ${n}.` });
+      if (n > cap) items.push({ type: 'error', text: T('valPointsCapUnit', { unit: name, cap, pts: state.pointLimit, step: u.max_per_points, n }) });
     }
   }
 
@@ -91,17 +91,17 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
       if ((u.keywords ?? []).includes('Knight')) knights++;
       if (u.name === 'Scion') scions++;
     }
-    if (knights > scions) items.push({ type: 'error', text: `Pilot: each Knight needs a Scion of its own (${knights} Knight${knights === 1 ? '' : 's'}, ${scions} Scion${scions === 1 ? '' : 's'}).` });
-    if (state.archetype === 'Freeblade' && (knights > 1 || scions > 1)) items.push({ type: 'error', text: `Freeblade: a single Scion and a single Knight (the list has ${scions} and ${knights}).` });
+    if (knights > scions) items.push({ type: 'error', text: T('valPilotScion', { knights, scions }) });
+    if (state.archetype === 'Freeblade' && (knights > 1 || scions > 1)) items.push({ type: 'error', text: T('valFreebladeSingle', { scions, knights }) });
   }
 
   // Horus Heresy datasheets that "can only be selected if the army has the Legacy of X".
   for (const item of state.army) {
     if (item.factionSource) continue;
     const need = unitRequiredLegacy(resolveUnit(item, data));
-    if (need && !unlockingLegacies(state.archetype, state.legacy, state.legacy2, state.legacy3).includes(need)) items.push({ type: 'error', text: `${item.unitName} can only be selected if the army has the ${need}.` });
+    if (need && !unlockingLegacies(state.archetype, state.legacy, state.legacy2, state.legacy3).includes(need)) items.push({ type: 'error', text: T('valUnitNeedsLegacy', { unit: item.unitName, legacy: need }) });
     const needArch = unitRequiredArchetype(resolveUnit(item, data));
-    if (needArch && !archetypeOpensUnit(needArch, state.archetype, state.legacy, data.archetypes)) items.push({ type: 'error', text: `${item.unitName} can only be selected with the ${needArch} archetype.` });
+    if (needArch && !archetypeOpensUnit(needArch, state.archetype, state.legacy, data.archetypes)) items.push({ type: 'error', text: T('valUnitNeedsArchetype', { unit: item.unitName, archetype: needArch }) });
     const needPrimarch = resolveUnit(item, data)?.requires_primarch_legacy;
     if (needPrimarch && !primarchOpened(needPrimarch, state.archetype, state.legacy, data.archetypes)) items.push({ type: 'error', text: `${item.unitName} can only be selected with an archetype of the ${needPrimarch} (or Legion Specialists with it).` });
   }
@@ -404,7 +404,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
         } else if (!lockedMark && hasMarkGroup && !chosenMark) {
           items.push({
             type: 'warn',
-            text: `${cleanArchetypeName(state.archetype)}: ${item.unitName} must select the Mark of ${rule.forcedMark}.`,
+            text: T('valMustSelectMark', { scope: cleanArchetypeName(state.archetype), unit: item.unitName, mark: rule.forcedMark }),
           });
         }
       }
@@ -429,23 +429,20 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
       }
     }
 
-    // Abaddon's Chosen: each HQ must have a different mark
+    // Abaddon's Chosen: at least 4 HQs, and "each of those 4" carries a different Mark. The fifth slot is free of that condition.
     if (state.archetype === "Abaddon's Chosen") {
-      const hqMarks: string[] = [];
+      const hqMarks = new Set<string>();
+      let hqs = 0;
       for (const item of state.army) {
         if (item.factionSource) continue;
         const effSlot = getEffectiveSlotFor(item, rule);
         if (effSlot !== 'HQ') continue;
         const u = resolveUnit(item, data);
         const m = u?.locked_mark ?? item.mark ?? '';
-        if (!m) {
-          items.push({ type: 'warn', text: `Abaddon's Chosen: ${item.unitName} needs a Chaos Mark.` });
-        } else if (hqMarks.includes(m)) {
-          items.push({ type: 'error', text: `Abaddon's Chosen: Mark ${m} repeated (each HQ needs a different mark).` });
-        } else {
-          hqMarks.push(m);
-        }
+        hqs++;
+        if (m) hqMarks.add(m);
       }
+      if (hqs - hqMarks.size > 1 || (hqs >= 4 && hqMarks.size < 4)) items.push({ type: 'error', text: T('valAbaddonMarks', { n: hqMarks.size }) });
     }
 
     // Special Operations: Cultists need 2 vet abilities including Infiltrator
@@ -459,9 +456,9 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
             return found?.category === 'veteran';
           });
           if (vetItems.length < 2) {
-            items.push({ type: 'error', text: `Special Operations: Cultists need 2 veteran abilities (have ${vetItems.length}).` });
+            items.push({ type: 'error', text: T('valSpecOpsVet', { n: vetItems.length }) });
           } else if (!vetItems.some(a => a.itemName.toLowerCase().includes('infiltrator'))) {
-            items.push({ type: 'error', text: 'Special Operations: Cultists must include the "Infiltrator" ability.' });
+            items.push({ type: 'error', text: T('valSpecOpsInfiltrator') });
           }
         }
       }
@@ -479,7 +476,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
           return found?.category === 'veteran';
         }).length;
         if (vetCount < 1) {
-          items.push({ type: 'warn', text: `Legionnaire Warband: ${item.unitName} must have at least 1 veteran ability (Marks of Chaos do not count).` });
+          items.push({ type: 'warn', text: T('valWarbandVet', { unit: item.unitName }) });
         }
       }
     }
@@ -498,7 +495,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
       if (otherTroopsCount > cipCount) {
         items.push({
           type: 'error',
-          text: `Whiteshields: only 1 other Troop selection per Conscript Infantry Platoon (have ${otherTroopsCount} other Troops, ${cipCount} Conscript Infantry Platoon).`,
+          text: T('valWhiteshields', { n: otherTroopsCount, platoons: cipCount }),
         });
       }
     }
@@ -533,7 +530,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
       if (marks.size > 1) {
         items.push({
           type: 'error',
-          text: `Daemonkin: all units must share the same Chaos Mark (found: ${[...marks].join(', ')}).`,
+          text: T('valDaemonkinMark', { marks: [...marks].join(', ') }),
         });
       }
       // At least 1 HQ from each codex (CSM and allied Daemons). The Daemon side has no archetype
@@ -549,7 +546,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
       if (state.army.length > 0 && !(hasMainHq && hasAlliedHq)) {
         items.push({
           type: 'warn',
-          text: 'Daemonkin: requires at least 1 HQ from each Codex (CSM and Daemons).',
+          text: T('valDaemonkinHq'),
         });
       }
       // Codex balance: no more than +1 unit from one codex over the other
@@ -561,7 +558,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
         // The real difference, not the excess over the limit: GitHub #285 had 2 more units and the message said 1.
         items.push({
           type: 'error',
-          text: `Daemonkin: ${more} has ${Math.abs(mainCount - alliedCount)} more unit(s) than ${less} — max difference is 1.`,
+          text: T('valDaemonkinBalance', { more, less, n: Math.abs(mainCount - alliedCount) }),
         });
       }
       // "All units in the army must have or purchase the 'Daemon' or 'Greater Daemon' ability" (GitHub #280). The Chaos Space Marine
@@ -585,7 +582,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
       if (lacksDaemon.size > 0) {
         items.push({
           type: 'error',
-          text: `Daemonkin: every unit must have or buy the "Daemon" or "Greater Daemon" ability — missing on: ${[...lacksDaemon].join(', ')}.`,
+          text: T('valDaemonkinAbility', { units: [...lacksDaemon].join(', ') }),
         });
       }
     }
@@ -600,7 +597,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
     if (chosenCount > hqCount) {
       items.push({
         type: 'error',
-        text: `Chosen: you may include ${hqCount} Chosen unit(s) — one per HQ selection (have ${chosenCount}).`,
+        text: T('valPerHqCap', { unit: 'Chosen', cap: hqCount, n: chosenCount }),
       });
     }
   }
@@ -622,7 +619,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
       const have = state.army.filter(e => !e.factionSource && e.unitName === item.unitName).length;
       const allowed = anchorCount(lim.anchor, state.army, isHq);
       if (have > allowed) {
-        items.push({ type: 'error', text: `${u.name}: you may include ${allowed} ${u.name} unit(s) — one per HQ selection (have ${have}).` });
+        items.push({ type: 'error', text: T('valPerHqCap', { unit: u.name, cap: allowed, n: have }) });
       }
     }
   }
@@ -635,7 +632,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
       if (poxCount > plagueCount) {
         items.push({
           type: 'error',
-          text: `Slaves of Darkness: Poxwalkers units (${poxCount}) cannot exceed Plague Marine units (${plagueCount}).`,
+          text: T('valPoxwalkers', { n: poxCount, cap: plagueCount }),
         });
       }
     }
@@ -644,18 +641,14 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
   // Iron Within, Iron Without: only for creature models without an existing ward save
   const ironWithinActive = state.traitPool.includes('Iron Within, Iron Without');
   if (ironWithinActive) {
-    // Armory items that grant a ward save
-    const INV_SAVE_ARMORY_ITEMS = new Set(['Bionics', 'Daemonic aura', 'Daemonic possession', 'Cataphractii armor', 'Terminator armor']);
     for (const item of state.army) {
       if (item.factionSource && !isSupplItem(item)) continue; // trait applies only to primary army units (+ integrated supplement)
       const u = resolveUnit(item, data) ?? (isSupplItem(item) && alliedData ? resolveUnit(item, alliedData) : null);
       if (!u || u.is_vehicle) continue; // vehicles use the Iron Repair effect, not inv save
-      // Check datasheet abilities for inv save — uses parseInvSaveFromAbilities for consistency
-      // with the InvSv stat display (same source of truth).
-      const hasInvFromDatasheet = parseInvSaveFromAbilities(ownWardAbilities(u, item)) !== null;
-      // Check armory selections for inv-save items
-      const hasInvFromArmory = item.armory.some(a => INV_SAVE_ARMORY_ITEMS.has(a.itemName));
-      if (hasInvFromDatasheet || hasInvFromArmory) {
+      // "...do not already have a ward save from their datasheet or Armory": the same sum the unit card shows, without traits and Marks.
+      const profile = resolveUnitProfile(item, u, state, data);
+      const ward = wardSave({ abilities: ownWardAbilities(u, item), optionAbilities: profile.optionAbilities, equipInvSave: profile.equipMods.invulnSave, equipAbilities: profile.equipMods.grantedAbilities });
+      if (ward !== null) {
         items.push({
           type: 'warn',
           text: T('valIronWithin', { unit: item.unitName }),
@@ -778,22 +771,22 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
   {
     const needLegacy = archetypeRequiredLegacy(data.archetypes.find(a => a.name === state.archetype), data.faction);
     if (needLegacy && needLegacy !== state.legacy) {
-      items.push({ type: 'error', text: `${state.archetype} can only be selected with the ${needLegacy}.` });
+      items.push({ type: 'error', text: T('valArchetypeNeedsLegacy', { archetype: state.archetype, legacy: needLegacy }) });
     }
   }
 
   // A Legacy tied to an archetype (the Legacy of the Sundered: Blackshields only)
   for (const ln of [state.legacy, state.legacy2]) {
     const need = ln ? data.legacies.find(l => l.name === ln)?.requires_archetype : null;
-    if (need && state.archetype !== need) items.push({ type: 'error', text: `${ln} can only be taken with the ${need} archetype.` });
+    if (need && state.archetype !== need) items.push({ type: 'error', text: T('valOnlyWithArchetype', { name: ln, archetype: need }) });
   }
 
   // a third Legacy only with an archetype that has three (Horus Heresy Shattered Legions)
   // "Select one improvement" traits: the effect only applies once the army has picked one (Dominic 2026-11-15).
   for (const tn of state.traitPool ?? []) {
-    if (traitSubOptions(tn).length && !state.traitSubChoices?.[tn]) items.push({ type: 'warn', text: `${tn}: choose its improvement in the army setup (${traitSubOptions(tn).join(', ')}).` });
+    if (traitSubOptions(tn).length && !state.traitSubChoices?.[tn]) items.push({ type: 'warn', text: T('valTraitSubChoice', { trait: tn, options: traitSubOptions(tn).join(', ') }) });
   }
-  if (state.legacy3 && !rule?.threeLegacies) items.push({ type: 'error', text: `A third Legacy (${state.legacy3}) can only be taken with an archetype that allows three Legacies.` });
+  if (state.legacy3 && !rule?.threeLegacies) items.push({ type: 'error', text: T('valThirdLegacy', { legacy: state.legacy3 }) });
   // 2nd legacy requires a "enables_second_legacy" trait to be active
   if (state.legacy2 && !rule?.twoLegacies && !state.traitPool.some(n => data.traits.find(t => t.name === n)?.enables_second_legacy)) {
     items.push({ type: 'error', text: T('val2ndLegacyRequiresTrait') });
@@ -811,7 +804,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
       if (mark && FORBIDDEN_MARKS.has(mark)) {
         items.push({
           type: 'error',
-          text: `${activeMarkRestrictedLegacy}: ${item.unitName} has the Mark of ${mark} — only Undivided or no mark is allowed with this Legacy.`,
+          text: T('valLegacyMarkRestricted', { legacy: activeMarkRestrictedLegacy, unit: item.unitName, mark }),
         });
       }
     }
@@ -1062,7 +1055,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
         if (unitMatchesKeyword(u, c.requires_keyword)) return;
         items.push({
           type: 'error',
-          text: `${item.unitName}: "${c.name}" needs the ${c.requires_keyword} keyword — remove it.`,
+          text: T('valChoiceNeedsKeyword', { unit: item.unitName, option: c.name, keyword: c.requires_keyword }),
         });
       });
     });
@@ -1099,7 +1092,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
     if (count > 1) {
       items.push({
         type: 'error',
-        text: `${name}: only 1 allowed per army (have ${count}).`,
+        text: T('valOnePerArmy', { unit: name, n: count }),
       });
     }
   }
@@ -1110,7 +1103,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
   for (const names of SHARED_UNIQUE) {
     const have = state.army.filter(i => !i.factionSource && names.includes(i.unitName)).length;
     if (have > 1 && names.every(n => (uniqueUnitCounts[n] ?? 0) <= 1)) {
-      items.push({ type: 'error', text: `${names.join(' / ')}: only 1 allowed per army in total (have ${have}).` });
+      items.push({ type: 'error', text: T('valOnePerArmyTotal', { units: names.join(' / '), n: have }) });
     }
   }
 
@@ -1131,7 +1124,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
   for (const [key, count] of Object.entries(uniqueInlineCounts)) {
     if (count > 1) {
       const [unitName, header] = key.split('::');
-      items.push({ type: 'error', text: `${unitName}: only 1 may take this upgrade per army (have ${count}): ${header}` });
+      items.push({ type: 'error', text: T('valUpgradeOncePerArmy', { unit: unitName, n: count, option: localiseAbility(header) }) });
     }
   }
 
@@ -1151,7 +1144,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
     if (count > 1) {
       items.push({
         type: 'error',
-        text: `${variant}: only 1 may be upgraded per army (have ${count}).`,
+        text: T('valVariantOncePerArmy', { unit: variant, n: count }),
       });
     }
   }
@@ -1181,7 +1174,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
       const [unitName, choiceName] = key.split('::');
       items.push({
         type: 'error',
-        text: unitName === '*' ? `Only 1 "${choiceName}" is allowed per army (have ${count}).` : `${unitName}: only 1 may take "${choiceName}" per army (have ${count}).`,
+        text: unitName === '*' ? T('valChoiceOncePerArmy', { option: choiceName, n: count }) : T('valUnitChoiceOncePerArmy', { unit: unitName, option: choiceName, n: count }),
       });
     }
   }
@@ -1202,7 +1195,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
     if (taken > cap) {
       items.push({
         type: 'error',
-        text: `${deployUpRule.name}: only ${cap} unit(s) may be set up this way at ${state.pointLimit} points (have ${taken}).`,
+        text: T('valDeployCap', { rule: deployUpRule.name, cap, pts: state.pointLimit, n: taken }),
       });
     }
   }
@@ -1231,7 +1224,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
       }
     }
     for (const d of dupes) {
-      items.push({ type: 'error', text: `Every enhancement is unique per army: ${d}.` });
+      items.push({ type: 'error', text: T('valEnhancementUnique', { items: d }) });
     }
   }
 
@@ -1257,7 +1250,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
     if (taken(teamIdx) && taken(condIdx)) {
       items.push({
         type: 'error',
-        text: `${it.unitName}: the extra Special weapon is only available if no Heavy weapons team is formed.`,
+        text: T('valSpecialWeaponNoTeam', { unit: it.customName || it.unitName }),
       });
     }
   }
@@ -1270,7 +1263,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
     if (ctanShardCount > 1) {
       items.push({
         type: 'error',
-        text: `An army can contain only one C'tan Shard, any kind combined (have ${ctanShardCount}).`,
+        text: T('valOneCtan', { n: ctanShardCount }),
       });
     }
   }

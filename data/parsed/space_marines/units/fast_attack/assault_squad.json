@@ -178,7 +178,7 @@
             "is_unique_per_army": false
         },
         {
-            "header": "All models may be equipped with Heavy bolt pistols for +1 point each.",
+            "header": "All remaining models may swap their Bolt pistol with a Heavy bolt pistol for +1 point each.",
             "constraint": {
                 "type": "every"
             },
@@ -196,7 +196,7 @@
             ]
         },
         {
-            "header": "Up to two Assault Marines may swap their Astartes chainswords and Bolt pistols",
+            "header": "Up to two Assault Marines may swap their Bolt pistols",
             "constraint": {
                 "type": "fixed_max",
                 "max": 2
@@ -204,14 +204,10 @@
             "choices": [
                 {
                     "name": "Flamer",
-                    "points": 0
+                    "points": 3
                 },
                 {
-                    "name": "Astartes chainsword and Plasma pistol",
-                    "points": 8
-                },
-                {
-                    "name": "Eviscerator and Bolt pistol",
+                    "name": "Plasma pistol",
                     "points": 11
                 }
             ],
@@ -219,7 +215,6 @@
             "variant_link": null,
             "is_unique_per_army": false,
             "replaces": [
-                "Astartes chainsword",
                 "Bolt pistol"
             ]
         },
@@ -232,6 +227,27 @@
             "inline_pts": 10,
             "variant_link": "Veteran Assault Marine Sergeant",
             "is_unique_per_army": false
+        },
+        {
+            "header": "For every five models, one Assault Marine may swap their Astartes Chainsword and Bolt pistol",
+            "constraint": {
+                "type": "per_n",
+                "per_n": 5,
+                "count_per_n": 1
+            },
+            "choices": [
+                {
+                    "name": "Eviscerator",
+                    "points": 11
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Astartes chainsword",
+                "Bolt pistol"
+            ]
         }
     ],
     "abilities": [

@@ -3748,5 +3748,15 @@
  "ab.156h4ax": "Grenade pack: Wann immer die Einheit auf dem Schlachtfeld aufgestellt wird, erhalten ihre Granaten für den Rest der Kampfrunde +6″ Reichweite, Blast(6) und „Seeking“.",
  "ab.shhhc4": "Extra Attack(2), Poison(4+), Soul Burn(5+). Unique.",
  "ab.j9r5ch": "Ammo(1), AT(3), Beam, Blast(4), Extra Attack(1), Limit(1). Nur Forge World Stygies VIII.",
- "ab.cdmndq": "AT(1), Blast(4), Overheating. Nur Mek."
+ "ab.cdmndq": "AT(1), Blast(4), Overheating. Nur Mek.",
+ "ab.67apxi": "Die Armee darf einmal pro Spiel zu Beginn der Command-Phase ein Waaagh! ausrufen. Infanterie und Walker mit der Regel „Waaagh!“ erhalten zusätzlich 1D6″ Bewegung, die nicht berücksichtigt wird, wenn bestimmt wird, welche Waffen sie abfeuern dürfen. Andere Fahrzeuge, Bikes und Jump-Pack-Infanterie erhalten stattdessen die Fähigkeit „Deflect“, wenn sie sich mit der maximal möglichen Bewegung (mindestens 8″) bewegt haben. Die Effekte gelten vom Beginn der Kampfrunde, in der das Waaagh! eingesetzt wurde, bis zum Ende der nächsten Kampfrunde. In einem Skirmish-Spiel enden die Effekte in derselben Kampfrunde, in der das Waaagh! eingesetzt wurde.",
+ "ab.u81gi4": "Alle übrigen Modelle dürfen ihre Bolt pistol für je +1 Punkt durch eine Heavy bolt pistol ersetzen.",
+ "ab.1cjrgp4": "Bis zu zwei Assault Marines dürfen ihre Bolt pistols ersetzen",
+ "ab.vik0uk": "Pro fünf Modelle darf ein Assault Marine sein Astartes Chainsword und seine Bolt pistol ersetzen",
+ "ab.vqpfo": "Ist ein Offizier Passagier im Fahrzeug, gilt er als mit einem persönlichen Vox ausgerüstet. Das Fahrzeug selbst kann überall auf dem Schlachtfeld Befehle erhalten und, wenn es ein Tank Commander ist, Befehle erteilen. Kreatureneinheiten, die im Fahrzeug starten, gelten ebenfalls als mit einem Vox (aus der Ausrüstung) ausgerüstet.",
+ "ab.1a8skt": "Alle Modelle der ersten feindlichen Einheit pro Runde, die innerhalb von 7″ aktiviert wird, müssen einen Toughness-Test bestehen oder erleiden eine Wound mit Strength: 4 AP: 0 D: 1 und der Fähigkeit „Sunder(2)“. Kann nicht zusammen mit anderen Plagues genommen werden.",
+ "ab.w55fov": "Befreundete Modelle innerhalb von 6″ erhalten die Fähigkeit „Fearless“.",
+ "ab.h093x1": "Das Modell erhält die Waffe „Living vehicle“ und einen WS-Wert von 4+, sofern es nicht bereits einen hat.",
+ "ab.1gl2egp": "Das Fahrzeug darf einmal pro Kampfrunde beten. Ein Prayer gelingt bei einem Wurf von 3+. Das Fahrzeug kennt alle Prayers der Disziplin Exalted Prayers.",
+ "ab.1ul0atz": "- Die Armee erhält 3 zusätzliche HQ-Slots (insgesamt 5) und muss sie nutzen, um mindestens 4 HQ-Auswahlen aufzustellen. Jede dieser 4 muss eine Mark of Chaos haben, und ihre Marks müssen verschieden sein.\n- Die Regel „Animosity of the Gods“ gilt für die Armee nicht."
 }

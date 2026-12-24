@@ -156,9 +156,9 @@
         }
     ],
     "abilities": [
-        "-"
+        "Deflect, Parry"
     ],
-    "unit_type": "Deflect, Infantry, Parry",
+    "unit_type": "Infantry",
     "keywords": [
         "Feudal Levy"
     ],

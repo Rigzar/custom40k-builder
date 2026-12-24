@@ -68,7 +68,7 @@ export const CATEGORIES: FactionCategory[] = [
     icon: '/category-icons/imperium.svg',
     pillFg: '#c8b56a', pillFgLight: '#6b5a17', dividerColor: '#3a3520',
     factions: [
-      { key: 'space_marines',      name: 'Space Marines',      available: true, status: 'complete', version: '1.21' },
+      { key: 'space_marines',      name: 'Space Marines',      available: true, status: 'complete', version: '1.22' },
       { key: 'imperial_guard',     name: 'Imperial Guard',     available: true, status: 'complete', version: '1.19' },
       { key: 'adeptus_mechanicus', name: 'Adeptus Mechanicus', available: true, status: 'complete', version: '1.8' },
       { key: 'adeptus_custodes',   name: 'Adeptus Custodes',   available: true, status: 'complete', version: '1.10' },
@@ -76,7 +76,7 @@ export const CATEGORIES: FactionCategory[] = [
       { key: 'grey_knights',       name: 'Grey Knights',       available: true, status: 'complete', version: '1.5' },
       { key: 'inquisition',        name: 'Inquisition',        available: true, status: 'complete', version: '1.6' },
       { key: 'imperial_navy',      name: 'Imperial Navy',      available: true, status: 'complete', version: '1.3' },
-      { key: 'knight_households',  name: 'Knight Households',  available: true, status: 'unreviewed', version: '1.1' },
+      { key: 'knight_households',  name: 'Knight Households',  available: true, status: 'unreviewed', version: '1.2' },
     ],
   },
   {
@@ -86,7 +86,7 @@ export const CATEGORIES: FactionCategory[] = [
     factions: [
       { key: 'tau_empire',        name: 'Tau Empire',        available: true, status: 'complete', version: '1.11' },
       { key: 'necrons',           name: 'Necrons',           available: true, status: 'complete', version: '1.20' },
-      { key: 'orks',              name: 'Orks',              available: true, status: 'complete', version: '1.9' },
+      { key: 'orks',              name: 'Orks',              available: true, status: 'complete', version: '1.10' },
       { key: 'eldar',             name: 'Eldar',             available: true, status: 'complete', version: '1.17' },
       { key: 'dark_eldar',        name: 'Dark Eldar',        available: true, status: 'complete', version: '1.11' },
       { key: 'genestealer_cults', name: 'Genestealer Cults', available: true, status: 'complete', version: '1.8' },

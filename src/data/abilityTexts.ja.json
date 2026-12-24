@@ -3749,5 +3749,15 @@
  "ab.156h4ax": "Grenade pack: ユニットが戦場に配置されるたびに、そのバトルラウンドの残りの間、グレネードは射程 +6″、Blast(6)、「Seeking」を得る。",
  "ab.shhhc4": "Extra Attack(2), Poison(4+), Soul Burn(5+)。Unique。",
  "ab.j9r5ch": "Ammo(1), AT(3), Beam, Blast(4), Extra Attack(1), Limit(1)。Forge World Stygies VIII のみ。",
- "ab.cdmndq": "AT(1), Blast(4), Overheating。Mek のみ。"
+ "ab.cdmndq": "AT(1), Blast(4), Overheating。Mek のみ。",
+ "ab.67apxi": "軍は、ゲームにつき1回、Commandフェイズ開始時にWaaagh!を宣言できます。「Waaagh!」ルールを持つ歩兵とWalkersは、追加で1D6″の移動を得ます。これは撃てる兵器の判断には考慮されません。他の車両、Bikes、Jump pack歩兵は、可能な最大移動（少なくとも8″）で動いた場合、代わりに「Deflect」アビリティを得ます。効果はWaaagh!を使用したバトルラウンドの開始時から次のバトルラウンドの終了時まで続きます。Skirmishゲームでは、効果はWaaagh!を使用したのと同じバトルラウンドに終了します。",
+ "ab.u81gi4": "残りのすべてのモデルは、1体につき +1 ポイントで Bolt pistol を Heavy bolt pistol に交換できる。",
+ "ab.1cjrgp4": "最大2体の Assault Marine は Bolt pistol を交換できる",
+ "ab.vik0uk": "5体ごとに1体の Assault Marine は Astartes Chainsword と Bolt pistol を交換できる",
+ "ab.vqpfo": "将校が車両の乗員である場合、個人用voxを装備しているものとして扱われます。車両自体は戦場のどこでもオーダーを受けられ、Tank Commanderであればオーダーを出せます。車両の中でゲームを開始するクリーチャーユニットも、Vox（Equipment）を装備しているものとして扱われます。",
+ "ab.1a8skt": "毎ラウンド、7″以内で起動する最初の敵ユニットのすべてのモデルは、Toughness判定に合格しなければ、Strength: 4 AP: 0 D: 1と「Sunder(2)」アビリティのウーンドを1回受けます。他のplagueと同時に取ることはできません。",
+ "ab.w55fov": "6″以内の味方モデルは「Fearless」アビリティを得ます。",
+ "ab.h093x1": "モデルは「Living vehicle」兵器と4+のWSを得ます（すでにWSを持っている場合を除く）。",
+ "ab.1gl2egp": "車両は1バトルラウンドに1回祈れます。prayerは3+で成功します。車両はExalted Prayers系統のすべてのprayerを知っています。",
+ "ab.1ul0atz": "- 軍はHQスロットを3つ追加で得て（合計5）、少なくとも4つのHQを選ばなければなりません。その4つはそれぞれMark of Chaosを持ち、それらのMarkが異なる必要があります。\n- 「Animosity of the Gods」ルールは軍に適用されません。"
 }

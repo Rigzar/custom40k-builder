@@ -254,7 +254,7 @@
   "Type": "Tipo",
   "¹ One model per unit may use a grenade. In melee, grenades can only target Vehicles or Monstrous Creatures.": "¹ Un modelo por unidad puede usar una granada. En cuerpo a cuerpo, las granadas solo pueden apuntar a Vehículos o Monstrous Creatures.",
   "² If a model has at least one melee weapon AND one pistol, gains +1 Attack in melee.": "² Si un modelo tiene al menos un arma cuerpo a cuerpo Y una pistola, gana +1 Attack en cuerpo a cuerpo.",
-  "³ A model can fire up to two pistols, OR other eligible weapons (not both).": "³ Un modelo puede disparar hasta dos pistolas, O bien otras armas elegibles (no ambas).",
+  "³ A model can fire up to two pistols, OR other eligible weapons (not both). Vehicles may fire both.": "³ Un modelo puede disparar hasta dos pistolas, O bien otras armas elegibles (no ambas). Los vehículos pueden disparar ambas.",
   "⁴ Doubles its attacks against a target within half range. Without a Stand &amp; Shoot order it can only fire at targets within half range.": "⁴ Dobla sus attacks contra un objetivo a menos de la mitad del alcance. Sin orden Stand &amp; Shoot solo puede disparar a objetivos a menos de la mitad del alcance.",
   "<span>Deep Strike — Arrival</span>": "<span>Deep Strike — Llegada</span>",
   "<span>Hit icon — the model stays</span><span>Arrow — it moves <strong>2D6&Prime;</strong> that way (shown here: a roll of 7)</span><span>The unit then forms a ring touching the first model</span>": "<span>Icono de impacto — el modelo se queda</span><span>Flecha — se mueve <strong>2D6″</strong> en esa dirección (aquí se muestra: una tirada de 7)</span><span>Luego la unidad forma un anillo tocando al primer modelo</span>",

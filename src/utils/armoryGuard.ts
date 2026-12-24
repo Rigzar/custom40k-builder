@@ -70,6 +70,22 @@ export function armoryItemsLostByDeselecting(
 }
 
 /**
+ * A saved list stores an option by its position. When a sheet update removes a choice (the Assault Squad's Eviscerator moved to a group of
+ * its own in Space Marines 1.22) the old quantity points at nothing: no weapon, no price, but still counted against the group's limit. Drop it.
+ */
+export function dropMissingChoices(entry: RosterEntry, unit: Unit): RosterEntry {
+  let out: RosterEntry['optionQty'] | null = null;
+  for (const [gi, picks] of Object.entries(entry.optionQty ?? {})) {
+    const group = unit.option_groups[Number(gi)];
+    const kept = Object.fromEntries(Object.entries(picks ?? {}).filter(([ci]) => !group || !/^\d+$/.test(ci) || group.choices[Number(ci)]));
+    if (Object.keys(kept).length === Object.keys(picks ?? {}).length) continue;
+    out = out ?? { ...entry.optionQty };
+    out[Number(gi)] = kept;
+  }
+  return out ? { ...entry, optionQty: out } : entry;
+}
+
+/**
  * Repair for lists SAVED before the prune existed: the upgrade is off, yet the entry still carries
  * items only the upgrade could have bought — and is still being charged for them. Loading such a
  * list must not silently keep charging, so `importRoster` runs every entry through this.
@@ -78,6 +94,7 @@ export function armoryItemsLostByDeselecting(
  * no-op and object identity is preserved.
  */
 export function repairOrphanedArmory(entry: RosterEntry, unit: Unit, data?: FactionData): RosterEntry {
+  entry = dropMissingChoices(entry, unit);
   if (unitHasArmoryAccess(unit) || !(entry.armory?.length)) return entry;
   const gateGi = unit.option_groups.findIndex(g => isArmoryGateGroup(unit, g));
   if (gateGi < 0) return entry;

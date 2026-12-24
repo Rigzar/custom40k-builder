@@ -74,18 +74,24 @@ export const WARD_SAVE_TEXT = /(\d)\+\s+(?:ward|invulnerab(?:le|ility))\s+sav(?:
  * "a 6+ ward save against ranged attacks" (Cameleoline, Gorgon prow). Read as a flat value they printed a better save than the model has.
  * The sentence's own text is judged, so the NEXT sentence ("Melee hit rolls against vehicles...", Wildork) cannot taint a plain grant.
  */
-const CONDITIONAL_WARD = /\b(?:as long as|while|within \d|against|whenever|when|if|until|during|once per|may (?:gain|activate))\b/i;
+const CONDITIONAL_WARD = /\b(?:as long as|while|within \d|against|in melee|whenever|when|if|until|during|once per|may (?:gain|activate))\b/i;
 /**
  * The ward save a text states WITHOUT a condition: the one reader every "does this give a ward save, and which one" question goes
- * through (the unit card, the Skirmish and archetype rules, the traits that skip a model that already has one).
+ * through (the unit card, the Skirmish and archetype rules, the traits that skip a model that already has one). Both spellings, "a 5+
+ * ward save" and "Ward(5+)", are judged by the same sentence rule; the best value wins.
  */
 export function wardSaveIn(text: string | null | undefined): number | null {
-  for (const sentence of (text ?? '').match(/[^.!?]+[.!?]?/g) ?? []) {
+  let best: number | null = null;
+  // Some lines miss the period: "Necrodermis: The model gains Ward(4+) If it loses its last wound, it explodes...". A capital If / When starts a sentence.
+  const sentences = (text ?? '').replace(/\)\s+(?=(?:If|When|While|Once|Additionally)\b)/g, '). ').match(/[^.!?]+[.!?]?/g) ?? [];
+  for (const sentence of sentences) {
     if (CONDITIONAL_WARD.test(sentence)) continue;
-    const m = sentence.match(WARD_SAVE_TEXT);
-    if (m) return parseInt(m[1] ?? m[2]);
+    for (const m of sentence.matchAll(new RegExp(WARD_SAVE_TEXT.source, 'gi'))) {
+      const v = parseInt(m[1] ?? m[2]);
+      if (best === null || v < best) best = v;
+    }
   }
-  return null;
+  return best;
 }
 /** The first bonus a sentence states: "+1 Strength", "+1" Movement", "a 4+ ward save", "Ward(4+)". */
 const BONUS = /\+\d|\d\+\s+(?:armou?r|ward|invulnerab\w+)\s+sav(?:e|ing throw)|\bgains an? \d\+ save|\bWard\(\d\+\)/i;
@@ -244,7 +250,9 @@ export function parseEquipMods(
       // SET stat: "improves its X value to Y" / "improves its X to Y" (e.g. Living vehicle "WS to 4+")
       // Applied only when the new value is better (lower number for saves/skills).
       // SOURCE patterns: "improves its WS value to 4+, unless it is already better"
-      const setMatch = desc.match(/improves? its\s+(\w+)(?:\s+value)?\s+to\s+([\d+\-]+)/i);
+      // and "gains ... a WS value of 4+, unless it already has one" (Living vehicle, CSM 1.13)
+      const setMatch = desc.match(/improves? its\s+(\w+)(?:\s+value)?\s+to\s+([\d+\-]+)/i)
+        ?? desc.match(/\ban? (WS|BS) value of\s+(\d\+), unless it already has one/i);
       if (setMatch) {
         const statKey = setMatch[1].toUpperCase();
         const setValue = setMatch[2].includes('+') ? setMatch[2] : setMatch[2] + '+';
@@ -887,15 +895,9 @@ export function countWarded(abilities: string[]): number {
 export function parseInvSaveFromAbilities(abilities: string[], includeWarded = true): number | null {
   let best: number | null = null;
   for (const ab of abilities) {
-    // Direct patterns: "X+ ward save" / "X+ ward save"
-    // One sentence at a time, and a ward the sentence grants only in a moment or against some attacks is left out (wardSaveIn).
-    for (const sentence of ab.match(/[^.!?]+[.!?]?/g) ?? []) {
-      if (CONDITIONAL_WARD.test(sentence)) continue;
-      for (const m of sentence.match(/(\d)\+\s+(?:ward|invulnerab(?:le|ility))\s+sav(?:e|ing throw)/gi) ?? []) {
-        const v = parseInt(m);
-        if (!isNaN(v) && (best === null || v < best)) best = v;
-      }
-    }
+    // "X+ ward save" and "Ward(X+)": read by wardSaveIn, which leaves out a ward granted only in a moment or against some attacks.
+    const stated = wardSaveIn(ab);
+    if (stated !== null && (best === null || stated < best)) best = stated;
     // Named ability patterns (canonical from core rules):
     // "Daemon" ability → 5+ inv. The sheets write keyword abilities as ONE comma-separated line
     // ("Deepstrike, Daemon, Daemonic instability, ..."), so a line without a colon is read item by
@@ -909,12 +911,6 @@ export function parseInvSaveFromAbilities(abilities: string[], includeWarded = t
       if (/^Greater Daemon\b/i.test(it.trim())) {
         if (best === null || 4 < best) best = 4;
       }
-    }
-    // "Ward(X+)": the sheets now write the ward save as an ability with a value (Unwise, 2026-10), alone or inside a
-    // comma-joined line ("Battle Focus, Fast, Ward(4+)"). The old sentence form above still works for sheets not moved yet.
-    for (const m of ab.matchAll(/\bWard\((\d)\+\)/gi)) {
-      const v = parseInt(m[1]);
-      if (!isNaN(v) && (best === null || v < best)) best = v;
     }
     // "Berserk(X+)" → X+
     const berserk = ab.match(/\bBerserk\((\d)\+\)/i);

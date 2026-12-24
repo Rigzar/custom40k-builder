@@ -217,9 +217,10 @@
         }
     ],
     "abilities": [
+        "Bodyguard, Deflect, Parry",
         "Heavy armor: The model gains a 4+ armor save."
     ],
-    "unit_type": "Bodyguard, Deflect, Infantry, Parry",
+    "unit_type": "Infantry",
     "keywords": [
         "Feudal Levy"
     ],

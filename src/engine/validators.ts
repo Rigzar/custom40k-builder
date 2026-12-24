@@ -16,6 +16,7 @@ import { removedUnitNote } from './unitRenames';
 import { validateSpaceMarines } from './codex_space_marines/validator';
 import { validateDarkEldar } from './codex_dark_eldar/validator';
 import { findArmoryItem, resolveUnitProfile } from './resolver';
+import { boughtFamilies } from './itemFamilies';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
 import { SM_LEGACY_DISC_MAP } from './codex_space_marines/legacies';
 import { CHAOS_MARKS_GOD_STUBS } from '../types/keywords';
@@ -293,32 +294,6 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
     }
   }
 
-  // ── "If no Heavy weapons team is formed, another Guardsman may take a Special weapon" ──────
-  // (Imperial Guard Infantry Squad/Mechanised Infantry, GH#23) — the 2nd special-weapon slot is
-  // conditional on the Heavy weapons team group being empty; the data has no cross-group
-  // condition primitive for this, so enforce it generically by header text instead.
-  for (const item of state.army) {
-    const u = resolveUnit(item, data);
-    if (!u) continue;
-    const conditionalGi = u.option_groups.findIndex(g => /^If no Heavy weapons team is formed/i.test(g.header));
-    if (conditionalGi < 0) continue;
-    const conditionalHasSelection = u.option_groups[conditionalGi].choices.some(
-      (_, ci) => (item.optionQty?.[conditionalGi]?.[ci] ?? 0) > 0,
-    );
-    if (!conditionalHasSelection) continue;
-    const heavyGi = u.option_groups.findIndex((g, gi) => gi !== conditionalGi && /Heavy weapons team/i.test(g.header));
-    if (heavyGi < 0) continue;
-    const heavyHasSelection = u.option_groups[heavyGi].choices.some(
-      (_, ci) => (item.optionQty?.[heavyGi]?.[ci] ?? 0) > 0,
-    );
-    if (heavyHasSelection) {
-      items.push({
-        type: 'error',
-        text: `${item.customName || u.name}: the second Special weapon requires no Heavy weapons team to be formed.`,
-      });
-    }
-  }
-
   // ── Single-slot armour (one armour per model) ────────────────────────────
   // A model wears at most one armour (Terminator / Cataphractii / …). Selecting two does not
   // stack — it is an invalid build. See _engine.md §10 (single-slot primitive).
@@ -335,6 +310,14 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
         type: 'error',
         text: T('valOnlyOneArmour', { unit: u?.name ?? item.unitName, armours: armours.join(', ') }),
       });
+    }
+  }
+
+  // ── One item of a family per model ("other plagues", "one crest per model") ──
+  for (const item of state.army) {
+    if ((item.armory?.length ?? 0) < 2) continue;
+    for (const [family, names] of boughtFamilies(item, data)) {
+      if (names.length > Math.max(1, item.size)) items.push({ type: 'error', text: T('valOnlyOneFamily', { unit: item.customName || item.unitName, family, items: names.join(', ') }) });
     }
   }
 
@@ -399,7 +382,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
           const targetName = resolveUnit(target, data)?.name ?? target.unitName;
           items.push({
             type: 'error',
-            text: `${joiner.unitName} cannot join ${targetName}: characters may not attach to units from a different faction.`,
+            text: T('valJoinOtherFaction', { unit: joiner.unitName, target: targetName }),
           });
         }
       }
@@ -498,7 +481,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
     // profile resolver is the only place that knows. Checking the raw flag wrongly invalidated
     // every legal Tzeentch character carrying powers (Discord 2026-07-18).
     if (!resolveUnitProfile(entry, u, state, entryData).effectivePsyker) {
-      items.push({ type: 'error', text: `${entry.unitName}: has psychic powers selected but is not a psyker.` });
+      items.push({ type: 'error', text: T('valPowersNotPsyker', { unit: entry.unitName }) });
       continue;
     }
 

@@ -18,7 +18,7 @@ export const CSM_STRUCTURED_NOTES: Record<string, StructuredNote[]> = {
 
   "Abaddon's Chosen": [
     { category: 'requirement', text: '5 HQ slots total — minimum 4 must be filled.' },
-    { category: 'requirement', text: 'Each HQ must carry a different Chaos Mark.' },
+    { category: 'requirement', text: 'Four of the HQs must each carry a different Chaos Mark.' },
     { category: 'restriction', text: 'Animosity of the Gods does not apply.' },
   ],
 

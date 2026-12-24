@@ -937,7 +937,7 @@
       "name": "Dirge Caster",
       "term_compat": false,
       "category": "vehicle",
-      "desc": "Friendly models within 6\" gain the \"Fearless\" ability.",
+      "desc": "Friendly models within 6\" range gain the \"Fearless\" ability.",
       "p_unit": 15
     },
     {
@@ -965,7 +965,7 @@
       "name": "Living vehicle",
       "term_compat": false,
       "category": "vehicle",
-      "desc": "The model gains the \"Living vehicle\" weapon and improves its WS to 4+, unless it is already better.",
+      "desc": "The model gains the \"Living vehicle\" weapon and a WS value of 4+, unless it already has one.",
       "p_unit": 10
     },
     {

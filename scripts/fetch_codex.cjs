@@ -43,11 +43,11 @@ const SHEETS = {
   imperial_guard:     ['1nii7VyPLnNHlRlpJTxsh79P7qo1WT3D-yJM0g88CbZM', 'ImperialGuard1.19.ods'],
   inquisition:        ['1krDncaF0CSf6bDIeA-j20dAo3tqkphkeDd2weq56MN4', 'Inquisition1.6.ods'],
   imperial_navy:      ['1KhzXT4BjwqlpsMr8p90q4VJomAt71NDu2W689R2j14E', 'ImperialNavy1.3.ods'],
-  knight_households:  ['1zG4HN7FmFw8QEswqWHF0I883zurtlGSnH0A1UOE_t7c', 'KnightHouseholds1.1.ods'],
+  knight_households:  ['1zG4HN7FmFw8QEswqWHF0I883zurtlGSnH0A1UOE_t7c', 'KnightHouseholds1.2.ods'],
   leagues_of_votann:  ['1lZ6MxdCM710N-d4ba9RUSdhmeN8iJjzM5hlpVf73iPY', 'LeaguesofVotann1.9.ods'],
   necrons:            ['1hkc7MKcM4NrWr3GWIKcF9lYBx55CfQ9pBI6srKuzwOA', 'Necrons1.20.ods'],
-  orks:               ['1gt2q98cnPczVyaujVWX56r2F_GJXBFp8IW9VpAWZ6qI', 'Orks1.9.ods'],
-  space_marines:      ['16Ri3G9Jx1NAzguMbTKtxsL8uaOq6hik3h7NVuU85mZA', 'SpaceMarines1.21.ods'],
+  orks:               ['1gt2q98cnPczVyaujVWX56r2F_GJXBFp8IW9VpAWZ6qI', 'Orks1.10.ods'],
+  space_marines:      ['16Ri3G9Jx1NAzguMbTKtxsL8uaOq6hik3h7NVuU85mZA', 'SpaceMarines1.22.ods'],
   tau_empire:         ['1S1Uub6VvvlBuxlqh61S5DhZYIKtdRHvkRs1CsIRgu8s', 'TauEmpire1.11.ods'],
   // The Core Rules doc links two Tyranid workbooks. The live one has 46 tabs and a normal Index;
   // the other has 40 and opens with "Designer's notes" — that is the author's test copy, not canon.

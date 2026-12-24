@@ -254,7 +254,7 @@
   "Type": "Typ",
   "¹ One model per unit may use a grenade. In melee, grenades can only target Vehicles or Monstrous Creatures.": "¹ Ein Modell pro Einheit darf eine Granate einsetzen. Im Nahkampf können Granaten nur Fahrzeuge oder Monstrous Creatures als Ziel haben.",
   "² If a model has at least one melee weapon AND one pistol, gains +1 Attack in melee.": "² Hat ein Modell mindestens eine Nahkampfwaffe UND eine Pistole, erhält es im Nahkampf +1 Attack.",
-  "³ A model can fire up to two pistols, OR other eligible weapons (not both).": "³ Ein Modell kann bis zu zwei Pistolen ODER andere zulässige Waffen abfeuern (nicht beides).",
+  "³ A model can fire up to two pistols, OR other eligible weapons (not both). Vehicles may fire both.": "³ Ein Modell kann bis zu zwei Pistolen ODER andere zulässige Waffen abfeuern (nicht beides). Fahrzeuge dürfen beides abfeuern.",
   "⁴ Doubles its attacks against a target within half range. Without a Stand &amp; Shoot order it can only fire at targets within half range.": "⁴ Verdoppelt seine Attacks gegen ein Ziel innerhalb der halben Reichweite. Ohne Stand &amp; Shoot-Befehl kann es nur auf Ziele innerhalb der halben Reichweite feuern.",
   "<span>Deep Strike — Arrival</span>": "<span>Deep Strike — Ankunft</span>",
   "<span>Hit icon — the model stays</span><span>Arrow — it moves <strong>2D6&Prime;</strong> that way (shown here: a roll of 7)</span><span>The unit then forms a ring touching the first model</span>": "<span>Treffer-Symbol — das Modell bleibt</span><span>Pfeil — es bewegt sich <strong>2D6″</strong> in diese Richtung (hier gezeigt: ein Wurf von 7)</span><span>Die Einheit bildet dann einen Ring, der das erste Modell berührt</span>",

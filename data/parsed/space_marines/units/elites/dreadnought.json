@@ -33,6 +33,24 @@
             "abilities": "Piercing(5+)"
         },
         {
+            "name": "Dreadfire flamer - Heavy flamer",
+            "range": "9\"",
+            "type": "Assault 4",
+            "s": "5",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1)"
+        },
+        {
+            "name": "Dreadfire flamer - Melta",
+            "range": "12\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "1",
+            "abilities": "AT(1), Melta"
+        },
+        {
             "name": "Dreadnought claw",
             "range": "-",
             "type": "Melee",
@@ -252,6 +270,10 @@
                 {
                     "name": "Melta",
                     "points": 6
+                },
+                {
+                    "name": "Dreadfire flamer",
+                    "points": 7
                 }
             ],
             "inline_pts": null,

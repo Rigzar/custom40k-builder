@@ -279,7 +279,7 @@
     {
       "name": "Nurgle's decay",
       "term_compat": true,
-      "desc": "All models of the first enemy unit each round activating within 7\" must pass a Toughness test or suffer a wound with Strength: 4 AP: 0 D: 1 and the \"Sunder(2)\" ability.",
+      "desc": "All models of the first enemy unit each round activating within 7\" must pass a Toughness test or suffer a wound with Strength: 4 AP: 0 D: 1 and the \"Sunder(2)\" ability. Can not be taken together with other plagues.",
       "p_unit": null,
       "p_char": 15,
       "armour_compat": [

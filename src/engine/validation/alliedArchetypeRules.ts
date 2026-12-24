@@ -99,7 +99,7 @@ export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCt
           ));
         });
         if (!hasRequiredHqUpgrade) {
-          items.push({ type: 'error', text: `${allyLabel}: requires an HQ "${unitNameContains}" with the "${choiceName}" upgrade.` });
+          items.push({ type: 'error', text: T('valAllyNeedsHqUpgrade', { scope: allyLabel, unit: unitNameContains, option: choiceName }) });
         }
       }
       if (allyRule.requireVetAbilities) {
@@ -132,7 +132,7 @@ export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCt
         } else if (!lockedMark && hasMarkGroup && !chosenMark) {
           items.push({
             type: 'warn',
-            text: `${allyLabel}: ${item.unitName} must select the Mark of ${allyRule.forcedMark}.`,
+            text: T('valMustSelectMark', { scope: allyLabel, unit: item.unitName, mark: allyRule.forcedMark }),
           });
         }
       }

@@ -2,6 +2,24 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-conditional-ward-new-spelling-01",
+    status: "fixed",
+    title: "A ward save \"against ranged attacks\" or \"in melee\" was shown as the model's normal ward save",
+    description: "FIXED 2026-12-24. The sheets moved from \"a 5+ ward save\" to \"Ward(5+)\" and only the old wording was checked for a condition. Both now go through one reader, which leaves conditional grants as text (Corsairs, Storm Guardians, Shimmershield, Exorcists, Lancers, T'au Shield Drones).",
+  },
+  {
+    id: "ki-assault-squad-dreadfire-flamer-01",
+    status: "fixed",
+    title: "Space Marines: the Assault Squad's pistol swaps and Eviscerator, and the Dreadnought's Dreadfire flamer, did not follow sheet 1.22",
+    description: "FIXED 2026-12-24. Both datasheets match the sheet. A saved list that used a choice the sheet no longer prints drops it on load.",
+  },
+  {
+    id: "ki-exclusive-item-families-01",
+    status: "fixed",
+    title: "Two plagues or two crests could be taken by one model",
+    description: "FIXED 2026-12-24. The exclusion is read from the item's own text, in the Armory and in the army check.",
+  },
+  {
     id: "ki-gh349-conditional-ward-01",
     status: "fixed",
     title: "Adeptus Sororitas: the Dogmata showed a 5+ ward save she only has near an objective (GH#349)",

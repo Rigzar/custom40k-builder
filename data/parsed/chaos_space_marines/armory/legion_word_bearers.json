@@ -82,7 +82,7 @@
       "name": "Fell-blessed machine",
       "term_compat": false,
       "category": "vehicle",
-      "desc": "The vehicle may pray once per turn. A prayer is successful at a roll of 3+. The vehicle knows all prayers from the Exalted Prayers discipline.",
+      "desc": "The vehicle may pray once per battle round. A prayer is successful at a roll of 3+. The vehicle knows all prayers from the Exalted Prayers discipline.",
       "p_unit": 20
     },
     {

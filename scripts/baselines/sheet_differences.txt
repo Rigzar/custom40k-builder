@@ -1,0 +1,559 @@
+adeptus_custodes > Shield-Captain > option choice "castellan axe" missing from production
+adeptus_custodes > Shield-Captain > option choice "relic castellan axe" not in the ods
+adeptus_custodes > Shield-Captain > option choice "relic sentinel blade & storm shield" not in the ods
+adeptus_custodes > Shield-Captain > option choice "sentinel blade; storm shield" missing from production
+adeptus_mechanicus > Armory > Stasis field > text differs > The model may use its Stasis field once per game to receive Ward(2+) until its next activation. It can't use any weapons or abilities while the Stasis field is active.
+adeptus_sororitas > Acts of Faith > Devout Grip > power not in the app
+adeptus_sororitas > Acts of Faith > Divine Guidance > power not in the app
+adeptus_sororitas > Acts of Faith > Divine Intervention > power not in the app
+adeptus_sororitas > Acts of Faith > Hand of the Emperor > power not in the app
+adeptus_sororitas > Acts of Faith > Light of the Emperor > power not in the app
+adeptus_sororitas > Acts of Faith > Ressurection > power not in the app
+adeptus_sororitas > Acts of Faith > Spirit of the Martyr > power not in the app
+adeptus_sororitas > Acts of Faith > The Passion > power not in the app
+adeptus_sororitas > Celestian Squad > ability not matched: Upgrades:
+chaos_space_marines > Armory > Terminator armor > text differs > The model gains +1 Toughness, +1 Attack, a 2+ armor save and the abilities "Deep strike", "Massive(1)", "Unyielding" and "Ward(5+)". Only for infantry.
+chaos_space_marines > Big Mutants > ability not matched: Upgrades:
+chaos_space_marines > Chaos Land Raider > option choice "havoc launcher" not in the ods
+chaos_space_marines > Chaos Land Raider Sonic > option choice "havoc launcher" not in the ods
+chaos_space_marines > Chaos Predator > option choice "havoc launcher" not in the ods
+chaos_space_marines > Chaos Predator > option choice "twin entropy cannon (nurgle only)" missing from production
+chaos_space_marines > Chaos Predator > option choice "twin entropy cannon" not in the ods
+chaos_space_marines > Chaos Rhino > option choice "havoc launcher" not in the ods
+chaos_space_marines > Chaos Vindicator > option choice "havoc launcher" not in the ods
+chaos_space_marines > Chosen > ability not matched: Upgrades:
+chaos_space_marines > Daemon Prince > option choice "plague spewer (nurgle only)" missing from production
+chaos_space_marines > Daemon Prince > option choice "plague spewer" not in the ods
+chaos_space_marines > Eightbound > option choice "exalted eightbound" not in the ods
+chaos_space_marines > Eightbound > option choice "per model" missing from production
+chaos_space_marines > Forgefiend > option choice "ectoplasma gun" not in the ods
+chaos_space_marines > Mutants > ability not matched: Upgrades:
+chaos_space_marines > Myphitic Blight-Hauler > option choice "bile spurt" not in the ods
+chaos_space_marines > Possessed > option choice "jump packs" not in the ods
+chaos_space_marines > Scarab Occult Terminators > option choice "hellfyre missile rack" not in the ods
+chaos_space_marines > Traitor Guard > option choice "chainsword & laspistol" not in the ods
+chaos_space_marines > Warpsmith > weapon Flamer tendril abilities "Auto Hit, Extra Attack(4), Limit(4), Sunder(1)" → ods "Auto Hit, Extra Attack(4), Limit(4) Sunder(1)"
+chaos_space_marines > archetypes > Legion CSM > not in the sheet
+chaos_space_marines > archetypes > Legion CSM draft > not in the sheet
+chaos_space_marines > archetypes > Legiones Astartes > not in the app
+dark_eldar > Armory > Shadow fieldᴷ > text differs > The bearer gets Ward(2+). If the saving throw fails once, the Shadow field can't be used for the rest of the game. Unique.
+eldar > Armory > Graceful avoidance > text differs > The model and its unit have Ward(4+) against melee attacks.
+eldar > Crimson Hunter > option choice "bladestorm" not in the ods
+eldar > Crimson Hunter > option choice "burning heat" not in the ods
+eldar > Crimson Hunter > option choice "crack shot" not in the ods
+eldar > Crimson Hunter > option choice "crushing blows" not in the ods
+eldar > Crimson Hunter > option choice "defensive stance" not in the ods
+eldar > Crimson Hunter > option choice "dragon's bite" not in the ods
+eldar > Crimson Hunter > option choice "graceful avoidance" not in the ods
+eldar > Crimson Hunter > option choice "heartstrike" not in the ods
+eldar > Crimson Hunter > option choice "lightning attacks" not in the ods
+eldar > Crimson Hunter > option choice "piercing strike" not in the ods
+eldar > Crimson Hunter > option choice "rapid redeployment" not in the ods
+eldar > Crimson Hunter > option choice "reaper's reach" not in the ods
+eldar > Crimson Hunter > option choice "scorpion's sting" not in the ods
+eldar > Crimson Hunter > option choice "skyhunter" not in the ods
+eldar > Crimson Hunter > option choice "stand firm" not in the ods
+eldar > Crimson Hunter > option choice "surprise assault" not in the ods
+eldar > Dark Reapers > option choice "bladestorm" not in the ods
+eldar > Dark Reapers > option choice "burning heat" not in the ods
+eldar > Dark Reapers > option choice "crack shot" not in the ods
+eldar > Dark Reapers > option choice "crushing blows" not in the ods
+eldar > Dark Reapers > option choice "defensive stance" not in the ods
+eldar > Dark Reapers > option choice "dragon's bite" not in the ods
+eldar > Dark Reapers > option choice "graceful avoidance" not in the ods
+eldar > Dark Reapers > option choice "heartstrike" not in the ods
+eldar > Dark Reapers > option choice "lightning attacks" not in the ods
+eldar > Dark Reapers > option choice "piercing strike" not in the ods
+eldar > Dark Reapers > option choice "rapid redeployment" not in the ods
+eldar > Dark Reapers > option choice "reaper's reach" not in the ods
+eldar > Dark Reapers > option choice "scorpion's sting" not in the ods
+eldar > Dark Reapers > option choice "skyhunter" not in the ods
+eldar > Dark Reapers > option choice "stand firm" not in the ods
+eldar > Dark Reapers > option choice "surprise assault" not in the ods
+eldar > Dire Avengers > option choice "bladestorm" not in the ods
+eldar > Dire Avengers > option choice "burning heat" not in the ods
+eldar > Dire Avengers > option choice "crack shot" not in the ods
+eldar > Dire Avengers > option choice "crushing blows" not in the ods
+eldar > Dire Avengers > option choice "defensive stance" not in the ods
+eldar > Dire Avengers > option choice "dragon's bite" not in the ods
+eldar > Dire Avengers > option choice "graceful avoidance" not in the ods
+eldar > Dire Avengers > option choice "heartstrike" not in the ods
+eldar > Dire Avengers > option choice "lightning attacks" not in the ods
+eldar > Dire Avengers > option choice "piercing strike" not in the ods
+eldar > Dire Avengers > option choice "rapid redeployment" not in the ods
+eldar > Dire Avengers > option choice "reaper's reach" not in the ods
+eldar > Dire Avengers > option choice "scorpion's sting" not in the ods
+eldar > Dire Avengers > option choice "shimmershield" missing from production
+eldar > Dire Avengers > option choice "skyhunter" not in the ods
+eldar > Dire Avengers > option choice "stand firm" not in the ods
+eldar > Dire Avengers > option choice "surprise assault" not in the ods
+eldar > Eldar psychic discipline > Craftsong > power not in the app
+eldar > Fire Dragons > option choice "bladestorm" not in the ods
+eldar > Fire Dragons > option choice "burning heat" not in the ods
+eldar > Fire Dragons > option choice "crack shot" not in the ods
+eldar > Fire Dragons > option choice "crushing blows" not in the ods
+eldar > Fire Dragons > option choice "defensive stance" not in the ods
+eldar > Fire Dragons > option choice "dragon's bite" not in the ods
+eldar > Fire Dragons > option choice "graceful avoidance" not in the ods
+eldar > Fire Dragons > option choice "heartstrike" not in the ods
+eldar > Fire Dragons > option choice "lightning attacks" not in the ods
+eldar > Fire Dragons > option choice "piercing strike" not in the ods
+eldar > Fire Dragons > option choice "rapid redeployment" not in the ods
+eldar > Fire Dragons > option choice "reaper's reach" not in the ods
+eldar > Fire Dragons > option choice "scorpion's sting" not in the ods
+eldar > Fire Dragons > option choice "skyhunter" not in the ods
+eldar > Fire Dragons > option choice "stand firm" not in the ods
+eldar > Fire Dragons > option choice "surprise assault" not in the ods
+eldar > Howling Banshees > option choice "bladestorm" not in the ods
+eldar > Howling Banshees > option choice "burning heat" not in the ods
+eldar > Howling Banshees > option choice "crack shot" not in the ods
+eldar > Howling Banshees > option choice "crushing blows" not in the ods
+eldar > Howling Banshees > option choice "defensive stance" not in the ods
+eldar > Howling Banshees > option choice "dragon's bite" not in the ods
+eldar > Howling Banshees > option choice "graceful avoidance" not in the ods
+eldar > Howling Banshees > option choice "heartstrike" not in the ods
+eldar > Howling Banshees > option choice "lightning attacks" not in the ods
+eldar > Howling Banshees > option choice "piercing strike" not in the ods
+eldar > Howling Banshees > option choice "rapid redeployment" not in the ods
+eldar > Howling Banshees > option choice "reaper's reach" not in the ods
+eldar > Howling Banshees > option choice "scorpion's sting" not in the ods
+eldar > Howling Banshees > option choice "skyhunter" not in the ods
+eldar > Howling Banshees > option choice "stand firm" not in the ods
+eldar > Howling Banshees > option choice "surprise assault" not in the ods
+eldar > Howling Banshees > option choice "triskele - melee" not in the ods
+eldar > Howling Banshees > option choice "triskele" missing from production
+eldar > Shadow Spectres > option choice "bladestorm" not in the ods
+eldar > Shadow Spectres > option choice "burning heat" not in the ods
+eldar > Shadow Spectres > option choice "crack shot" not in the ods
+eldar > Shadow Spectres > option choice "crushing blows" not in the ods
+eldar > Shadow Spectres > option choice "defensive stance" not in the ods
+eldar > Shadow Spectres > option choice "dragon's bite" not in the ods
+eldar > Shadow Spectres > option choice "graceful avoidance" not in the ods
+eldar > Shadow Spectres > option choice "heartstrike" not in the ods
+eldar > Shadow Spectres > option choice "lightning attacks" not in the ods
+eldar > Shadow Spectres > option choice "piercing strike" not in the ods
+eldar > Shadow Spectres > option choice "rapid redeployment" not in the ods
+eldar > Shadow Spectres > option choice "reaper's reach" not in the ods
+eldar > Shadow Spectres > option choice "scorpion's sting" not in the ods
+eldar > Shadow Spectres > option choice "skyhunter" not in the ods
+eldar > Shadow Spectres > option choice "stand firm" not in the ods
+eldar > Shadow Spectres > option choice "surprise assault" not in the ods
+eldar > Shining Spears > option choice "bladestorm" not in the ods
+eldar > Shining Spears > option choice "burning heat" not in the ods
+eldar > Shining Spears > option choice "crack shot" not in the ods
+eldar > Shining Spears > option choice "crushing blows" not in the ods
+eldar > Shining Spears > option choice "defensive stance" not in the ods
+eldar > Shining Spears > option choice "dragon's bite" not in the ods
+eldar > Shining Spears > option choice "graceful avoidance" not in the ods
+eldar > Shining Spears > option choice "heartstrike" not in the ods
+eldar > Shining Spears > option choice "laser lance - melee" not in the ods
+eldar > Shining Spears > option choice "laser lance" missing from production
+eldar > Shining Spears > option choice "lightning attacks" not in the ods
+eldar > Shining Spears > option choice "piercing strike" not in the ods
+eldar > Shining Spears > option choice "rapid redeployment" not in the ods
+eldar > Shining Spears > option choice "reaper's reach" not in the ods
+eldar > Shining Spears > option choice "scorpion's sting" not in the ods
+eldar > Shining Spears > option choice "shimmershield" missing from production
+eldar > Shining Spears > option choice "skyhunter" not in the ods
+eldar > Shining Spears > option choice "stand firm" not in the ods
+eldar > Shining Spears > option choice "star lance - melee" not in the ods
+eldar > Shining Spears > option choice "star lance" missing from production
+eldar > Shining Spears > option choice "surprise assault" not in the ods
+eldar > Striking Scorpions > option choice "bladestorm" not in the ods
+eldar > Striking Scorpions > option choice "burning heat" not in the ods
+eldar > Striking Scorpions > option choice "crack shot" not in the ods
+eldar > Striking Scorpions > option choice "crushing blows" not in the ods
+eldar > Striking Scorpions > option choice "defensive stance" not in the ods
+eldar > Striking Scorpions > option choice "dragon's bite" not in the ods
+eldar > Striking Scorpions > option choice "graceful avoidance" not in the ods
+eldar > Striking Scorpions > option choice "heartstrike" not in the ods
+eldar > Striking Scorpions > option choice "lightning attacks" not in the ods
+eldar > Striking Scorpions > option choice "piercing strike" not in the ods
+eldar > Striking Scorpions > option choice "rapid redeployment" not in the ods
+eldar > Striking Scorpions > option choice "reaper's reach" not in the ods
+eldar > Striking Scorpions > option choice "scorpion claw - melee" not in the ods
+eldar > Striking Scorpions > option choice "scorpion claw" missing from production
+eldar > Striking Scorpions > option choice "scorpion's sting" not in the ods
+eldar > Striking Scorpions > option choice "skyhunter" not in the ods
+eldar > Striking Scorpions > option choice "stand firm" not in the ods
+eldar > Striking Scorpions > option choice "surprise assault" not in the ods
+eldar > Swooping Hawks > option choice "bladestorm" not in the ods
+eldar > Swooping Hawks > option choice "burning heat" not in the ods
+eldar > Swooping Hawks > option choice "crack shot" not in the ods
+eldar > Swooping Hawks > option choice "crushing blows" not in the ods
+eldar > Swooping Hawks > option choice "defensive stance" not in the ods
+eldar > Swooping Hawks > option choice "dragon's bite" not in the ods
+eldar > Swooping Hawks > option choice "graceful avoidance" not in the ods
+eldar > Swooping Hawks > option choice "heartstrike" not in the ods
+eldar > Swooping Hawks > option choice "lightning attacks" not in the ods
+eldar > Swooping Hawks > option choice "piercing strike" not in the ods
+eldar > Swooping Hawks > option choice "rapid redeployment" not in the ods
+eldar > Swooping Hawks > option choice "reaper's reach" not in the ods
+eldar > Swooping Hawks > option choice "scorpion's sting" not in the ods
+eldar > Swooping Hawks > option choice "skyhunter" not in the ods
+eldar > Swooping Hawks > option choice "stand firm" not in the ods
+eldar > Swooping Hawks > option choice "surprise assault" not in the ods
+eldar > Warp Spiders > option choice "bladestorm" not in the ods
+eldar > Warp Spiders > option choice "burning heat" not in the ods
+eldar > Warp Spiders > option choice "crack shot" not in the ods
+eldar > Warp Spiders > option choice "crushing blows" not in the ods
+eldar > Warp Spiders > option choice "defensive stance" not in the ods
+eldar > Warp Spiders > option choice "dragon's bite" not in the ods
+eldar > Warp Spiders > option choice "graceful avoidance" not in the ods
+eldar > Warp Spiders > option choice "heartstrike" not in the ods
+eldar > Warp Spiders > option choice "lightning attacks" not in the ods
+eldar > Warp Spiders > option choice "piercing strike" not in the ods
+eldar > Warp Spiders > option choice "rapid redeployment" not in the ods
+eldar > Warp Spiders > option choice "reaper's reach" not in the ods
+eldar > Warp Spiders > option choice "scorpion's sting" not in the ods
+eldar > Warp Spiders > option choice "skyhunter" not in the ods
+eldar > Warp Spiders > option choice "stand firm" not in the ods
+eldar > Warp Spiders > option choice "surprise assault" not in the ods
+genestealer_cults > Patriarch > ability not matched: Upgrades:
+genestealer_cults > Purestrain Genestealers > ability not matched: Upgrades:
+genestealer_cults > Reductus Saboteur > weapon "Remote explosives" missing from production
+grey_knights > Grey Knight psychic discipline > Fortitude > power not in the app
+imperial_guard > Bullgryns > option choice "grenadier gauntlet" not in the ods
+imperial_guard > Bullgryns > option choice "plate shield" not in the ods
+imperial_guard > Carnodon > option choice "two multilaser" missing from production
+imperial_guard > Carnodon > option choice "two multilasers" not in the ods
+imperial_guard > Company Command Squad > option choice "las pistol & close combat weapon" not in the ods
+imperial_guard > Conscript Infantry Platoon > option choice "las pistol & close combat weapon" not in the ods
+imperial_guard > Guard Orders > Bring it down! > power not in the app
+imperial_guard > Guard Orders > Burn them out! > power not in the app
+imperial_guard > Guard Orders > Fall back! > power not in the app
+imperial_guard > Guard Orders > Fire and fade! > power not in the app
+imperial_guard > Guard Orders > Fire on my command! > power not in the app
+imperial_guard > Guard Orders > First rank, fire! Second rank, fire! > power not in the app
+imperial_guard > Guard Orders > Fix bayonets! > power not in the app
+imperial_guard > Guard Orders > Form firing squad! > power not in the app
+imperial_guard > Guard Orders > Forwards, for the Emperor! > power not in the app
+imperial_guard > Guard Orders > Get around behind them! > power not in the app
+imperial_guard > Guard Orders > Get back in the fight! > power not in the app
+imperial_guard > Guard Orders > Gunners, kill on sight! > power not in the app
+imperial_guard > Guard Orders > Mount off! / Mount up! > power not in the app
+imperial_guard > Guard Orders > Move! Move! Move! > power not in the app
+imperial_guard > Guard Orders > Overcharge batteries! > power not in the app
+imperial_guard > Guard Orders > Scorched earth! > power not in the app
+imperial_guard > Guard Orders > Suppressive fire! > power not in the app
+imperial_guard > Guard Orders > Take cover! > power not in the app
+imperial_guard > Heavy Ordnance Carriage > option choice "earthshaker cannon with he shells" missing from production
+imperial_guard > Heavy Ordnance Carriage > option choice "earthshaker cannon" not in the ods
+imperial_guard > Heavy Ordnance Carriage > option choice "medusa siege cannon with he shells" missing from production
+imperial_guard > Heavy Ordnance Carriage > option choice "medusa siege cannon" not in the ods
+imperial_guard > Heavy Weapon Squad > option choice "las pistol & close combat weapon" not in the ods
+imperial_guard > Hive Gangers > ability not matched: Upgrades:
+imperial_guard > Hive Gangers > option choice "gang sniper rifle" not in the ods
+imperial_guard > Hive Gangers > option choice "gang sniper" missing from production
+imperial_guard > Infantry Squad > option choice "las pistol & close combat weapon" not in the ods
+imperial_guard > Malcador > option choice "demolisher battle cannon" not in the ods
+imperial_guard > Malcador > option choice "demolisher cannon" missing from production
+imperial_guard > Mechanised Infantry > option choice "las pistol & close combat weapon" not in the ods
+imperial_guard > Platoon Command Squad > option choice "las pistol & close combat weapon" not in the ods
+imperial_guard > Rough Riders > ability not matched: Upgrades:
+imperial_guard > Special Weapon Squad > option choice "las pistol & close combat weapon" not in the ods
+imperial_guard > Vendetta > option choice "has access to vehicle equipment from the armory." missing from production
+imperial_guard > Vendetta > option choice "may be equipped with:" missing from production
+imperial_guard > Veterans > option choice "las pistol & close combat weapon" not in the ods
+imperial_guard > Wyvern > option choice "twin heavy stubber" not in the ods
+imperial_guard > Wyvern > option choice "twin-linked heavy stubber" missing from production
+imperial_navy > Armory > Terminator armor > text differs > The model gains +1 Toughness, +1 Attack, 2+ armor save and the abilities "Massive(1)", "Deep strike" and "Unyielding", "Ward(5+)". Infantry only.
+imperial_navy > Breachers > option choice "cat unit" not in the ods
+imperial_navy > Breachers > option choice "demolition charge & gheistskull" not in the ods
+imperial_navy > Impressed Ogryns > option choice "carapace armor" not in the ods
+imperial_navy > Ratings > option choice "flak armor" not in the ods
+imperial_navy > Valkyrie > option choice "2 hellstrike missiles" not in the ods
+imperial_navy > Valkyrie > option choice "multiple rocket pod" not in the ods
+imperial_navy > Valkyrie > option choice "two heavy bolters" missing from production
+imperial_navy > Valkyrie > option choice "two hellstrike missiles" missing from production
+imperial_navy > Valkyrie > option choice "two multiple rocket pods" missing from production
+imperial_navy > Vendetta > option choice "may be equipped with:" missing from production
+imperial_navy > Voidsmen > option choice "carapace armor" not in the ods
+inquisition > Armory > Terminator armor > text differs > The model gains +1 Toughness, +1 Attack, 2+ armor save and the abilities "Massive(1)", "Deep strike", "Unyielding" and "Ward(5+)". Infantry only.
+inquisition > Inquisitor > option choice "priest" missing from production
+inquisition > Inquisitor > option choice "psyker" missing from production
+inquisition > Land Raider Prometheus > option choice "multi-melta" not in the ods
+inquisition > Valkyrie > option choice "2 hellstrike missiles" not in the ods
+inquisition > Valkyrie > option choice "multiple rocket pod" not in the ods
+inquisition > Valkyrie > option choice "two heavy bolters" missing from production
+inquisition > Valkyrie > option choice "two hellstrike missiles" missing from production
+inquisition > Valkyrie > option choice "two multiple rocket pods" missing from production
+knight_households > Lancers > ability not matched: Upgrades:
+knight_households > Mounted Pistoleers > Outrider points 23 → ods 28 (base 18 + OPTIONS +10)
+knight_households > Mounted Pistoleers > QUESTION Outrider: the row says 23 but base 18 + the stated +10 is 28 — the sheet contradicts itself
+leagues_of_votann > Hernkyn Pioneers > ability not matched: Upgrades:
+leagues_of_votann > traits > Frontier Momentum > text differs > The unit is no longer restricted from using "Advance" orders from its "Stady Advance" ability.
+necrons > C'tan Shard > ability not matched: Upgrades:
+necrons > Canoptek Scarabs > ability not matched: Upgrades:
+necrons > Cryptek > ability not matched: Upgrades:
+necrons > Royal Warden > option choice "relic gauss blaster" not in the ods
+necrons > Tomb Blades > ability not matched: Upgrades:
+orks > Battlewagon > option choice "da booma" not in the ods
+orks > Battlewagon > option choice "eavy armour cabin" not in the ods
+orks > Battlewagon > option choice "fortress on wheels" not in the ods
+orks > Battlewagon > option choice "more dakka" not in the ods
+orks > Battlewagon > option choice "press the button" not in the ods
+orks > Battlewagon > option choice "shokka hull" not in the ods
+orks > Battlewagon > option choice "squig-hide tyres" not in the ods
+orks > Big Mek Dakkarig > option choice "da booma" not in the ods
+orks > Big Mek Dakkarig > option choice "more dakka" not in the ods
+orks > Big Mek Dakkarig > option choice "press the button" not in the ods
+orks > Big Mek Dakkarig > option choice "shokka hull" not in the ods
+orks > Big Mek Dakkarig > option choice "stompamatic pistons" not in the ods
+orks > Big'ed Bossbunka > option choice "big shoota" not in the ods
+orks > Big'ed Bossbunka > option choice "da booma" not in the ods
+orks > Big'ed Bossbunka > option choice "eavy armour cabin" not in the ods
+orks > Big'ed Bossbunka > option choice "more dakka" not in the ods
+orks > Big'ed Bossbunka > option choice "press the button" not in the ods
+orks > Big'ed Bossbunka > option choice "shokka hull" not in the ods
+orks > Big'ed Bossbunka > option choice "squig-hide tyres" not in the ods
+orks > Boyz > option choice "be additionally equipped with a shoota" missing from production
+orks > Boyz > option choice "replace their choppa and slugga with a shoota" missing from production
+orks > Boyz > option choice "shoota" not in the ods
+orks > Deff Dreads > option choice "da booma" not in the ods
+orks > Deff Dreads > option choice "more dakka" not in the ods
+orks > Deff Dreads > option choice "press the button" not in the ods
+orks > Deff Dreads > option choice "shokka hull" not in the ods
+orks > Deff Dreads > option choice "stompamatic pistons" not in the ods
+orks > Deffkoptas > option choice "big bomb" not in the ods
+orks > Fighta-Bommer > option choice "da booma" not in the ods
+orks > Fighta-Bommer > option choice "more dakka" not in the ods
+orks > Fighta-Bommer > option choice "press the button" not in the ods
+orks > Fighta-Bommer > option choice "shokka hull" not in the ods
+orks > Grot Cutta > option choice "da booma" not in the ods
+orks > Grot Cutta > option choice "eavy armour cabin" not in the ods
+orks > Grot Cutta > option choice "more dakka" not in the ods
+orks > Grot Cutta > option choice "press the button" not in the ods
+orks > Grot Cutta > option choice "shokka hull" not in the ods
+orks > Grot Cutta > option choice "squig-hide tyres" not in the ods
+orks > Grot Mega Tank > option choice "boom canister" not in the ods
+orks > Grot Mega Tank > option choice "da booma" not in the ods
+orks > Grot Mega Tank > option choice "eavy armour cabin" not in the ods
+orks > Grot Mega Tank > option choice "more dakka" not in the ods
+orks > Grot Mega Tank > option choice "press the button" not in the ods
+orks > Grot Mega Tank > option choice "shokka hull" not in the ods
+orks > Grot Mega Tank > option choice "squig-hide tyres" not in the ods
+orks > Grot Tanks > option choice "da booma" not in the ods
+orks > Grot Tanks > option choice "more dakka" not in the ods
+orks > Grot Tanks > option choice "press the button" not in the ods
+orks > Grot Tanks > option choice "shokka hull" not in the ods
+orks > Grot Tanks > option choice "squig-hide tyres" not in the ods
+orks > Hunta Rig > option choice "da booma" not in the ods
+orks > Hunta Rig > option choice "eavy armour cabin" not in the ods
+orks > Hunta Rig > option choice "more dakka" not in the ods
+orks > Hunta Rig > option choice "press the button" not in the ods
+orks > Hunta Rig > option choice "shokka hull" not in the ods
+orks > Hunta Rig > option choice "squig-hide tyres" not in the ods
+orks > Kill Rig > option choice "da booma" not in the ods
+orks > Kill Rig > option choice "eavy armour cabin" not in the ods
+orks > Kill Rig > option choice "more dakka" not in the ods
+orks > Kill Rig > option choice "press the button" not in the ods
+orks > Kill Rig > option choice "shokka hull" not in the ods
+orks > Kill Rig > option choice "squig-hide tyres" not in the ods
+orks > Killa Kans > option choice "da booma" not in the ods
+orks > Killa Kans > option choice "more dakka" not in the ods
+orks > Killa Kans > option choice "press the button" not in the ods
+orks > Killa Kans > option choice "shokka hull" not in the ods
+orks > Killa Kans > option choice "stompamatic pistons" not in the ods
+orks > Mekboy Junka > option choice "da booma" not in the ods
+orks > Mekboy Junka > option choice "eavy armour cabin" not in the ods
+orks > Mekboy Junka > option choice "enhanced runt-sucker" not in the ods
+orks > Mekboy Junka > option choice "more dakka" not in the ods
+orks > Mekboy Junka > option choice "press the button" not in the ods
+orks > Mekboy Junka > option choice "shokka hull" not in the ods
+orks > Mekboy Junka > option choice "squig-hide tyres" not in the ods
+orks > Ramshackle > Kaboom! > power not in the app
+orks > Ramshackle > Kareen! > power not in the app
+orks > Ramshackle > Kerrunch! > power not in the app
+orks > Tankbustas > option choice "bomb squig" not in the ods
+orks > Trukk > option choice "da booma" not in the ods
+orks > Trukk > option choice "eavy armour cabin" not in the ods
+orks > Trukk > option choice "lugga" not in the ods
+orks > Trukk > option choice "more dakka" not in the ods
+orks > Trukk > option choice "press the button" not in the ods
+orks > Trukk > option choice "shokka hull" not in the ods
+orks > Trukk > option choice "squig-hide tyres" not in the ods
+orks > Wagon > option choice "big lugga" not in the ods
+orks > Wagon > option choice "da booma" not in the ods
+orks > Wagon > option choice "eavy armour cabin" not in the ods
+orks > Wagon > option choice "more dakka" not in the ods
+orks > Wagon > option choice "press the button" not in the ods
+orks > Wagon > option choice "shokka hull" not in the ods
+orks > Wagon > option choice "squig-hide tyres" not in the ods
+orks > Warbuggy > option choice "da booma" not in the ods
+orks > Warbuggy > option choice "gyroscopic whirlygig" not in the ods
+orks > Warbuggy > option choice "more dakka" not in the ods
+orks > Warbuggy > option choice "nitro squigs" not in the ods
+orks > Warbuggy > option choice "press the button" not in the ods
+orks > Warbuggy > option choice "rokkit kannon" not in the ods
+orks > Warbuggy > option choice "rokkit kannon*" missing from production
+orks > Warbuggy > option choice "shokka hull" not in the ods
+orks > Warbuggy > option choice "souped-up speshul" not in the ods
+orks > Warbuggy > option choice "squig launcha" not in the ods
+orks > Warbuggy > option choice "squig launcha*" missing from production
+orks > Warbuggy > option choice "squig-hide tyres" not in the ods
+orks > Warkopta > option choice "da booma" not in the ods
+orks > Warkopta > option choice "eavy armour cabin" not in the ods
+orks > Warkopta > option choice "more dakka" not in the ods
+orks > Warkopta > option choice "press the button" not in the ods
+orks > Warkopta > option choice "shokka hull" not in the ods
+orks > Warkopta > option choice "squig-hide tyres" not in the ods
+orks > Wazbom Blastajet > option choice "da booma" not in the ods
+orks > Wazbom Blastajet > option choice "more dakka" not in the ods
+orks > Wazbom Blastajet > option choice "press the button" not in the ods
+orks > Wazbom Blastajet > option choice "shokka hull" not in the ods
+space_marines > Assault Squad > option choice "heavy bolt pistol" not in the ods
+space_marines > Assault Squad > option choice "remove jump pack" not in the ods
+space_marines > Blood Claws > option choice "jump pack" not in the ods
+space_marines > Honor Guard or Veterans > ability not matched: Upgrades:
+space_marines > Intercessor Squad > option choice "bolt rifle and grenade launcher" missing from production
+space_marines > Intercessor Squad > option choice "grenade launcher" not in the ods
+space_marines > Ironclad Dreadnought > option choice "hunter-killer missile" not in the ods
+space_marines > Land Speeder > ability not matched: Upgrades:
+space_marines > Space Marine psychic disciplines > Darkness Within > effect differs > Select up to 3 enemy units. Each target must pass a Leadership test or suffer 1 Mortal Wound. The same unit May be targeted multiple times.
+space_marines > Space Marine psychic disciplines > Maw of the World Wolf > effect differs > Draw a straight 1" wide line from the caster in any direction. All creatures touched by the line must pass an initiative test or suffer one Mortal Wound. Vehicles suffer an automatic Hull point loss with not save allowed.
+space_marines > Space Marine psychic disciplines > Wrack and Ruin > effect differs > The enemy unit must make two Dangerous Terrain test.
+space_marines > archetypes > 1st Company > text differs > The army may only consist of the following units: - 1x Captain Dreadnought or 1x Lieutenant, 1x Chaplain or 1x Chaplain Dreadnought, 1x Emperor's Champion, 1x Librarian or 1x Librarian Dreadnought - 1x Ancient, 1x Apothecary, Deathwing Knights, Dreadnoughts (including variants), Honor Guard, 1x Judiciar, 1x Company Champion, Terminators, 1x Techmarine - Land Raider (including variants), Repulsor (including variants) - Drop Pods - HQ models must gain their "once per army" upgrade, if possible. - Deathwing Knights, Honor Guard and Terminators may be taken as Troops. - Honor Guard units are not limited to 1x per HQ selection anymore but must have a minimal squad size of 5 models and can never make use of the "Squadron" ability. - All units gain the special rule "Objective secured!".
+space_marines > archetypes > Legion SM > not in the sheet
+space_marines > archetypes > Legion SM draft > not in the sheet
+space_marines > archetypes > Legiones Astartes > not in the app
+tau_empire > Breacher Team > option choice "grav inhibitor drone" not in the ods
+tau_empire > Breacher Team > option choice "gun drone" not in the ods
+tau_empire > Breacher Team > option choice "marker drone" not in the ods
+tau_empire > Breacher Team > option choice "missile drone" not in the ods
+tau_empire > Breacher Team > option choice "pulse accelerator drone" not in the ods
+tau_empire > Breacher Team > option choice "recon drone" not in the ods
+tau_empire > Breacher Team > option choice "shield drone" not in the ods
+tau_empire > Breacher Team > option choice "sniper drone" not in the ods
+tau_empire > Breacher Team > option choice "stealth drone" not in the ods
+tau_empire > Breacher Team > option choice "warscaper drone" not in the ods
+tau_empire > Broadside Battlesuits > option choice "grav inhibitor drone" not in the ods
+tau_empire > Broadside Battlesuits > option choice "gun drone" not in the ods
+tau_empire > Broadside Battlesuits > option choice "marker drone" not in the ods
+tau_empire > Broadside Battlesuits > option choice "missile drone" not in the ods
+tau_empire > Broadside Battlesuits > option choice "pulse accelerator drone" not in the ods
+tau_empire > Broadside Battlesuits > option choice "recon drone" not in the ods
+tau_empire > Broadside Battlesuits > option choice "shield drone" not in the ods
+tau_empire > Broadside Battlesuits > option choice "sniper drone" not in the ods
+tau_empire > Broadside Battlesuits > option choice "stealth drone" not in the ods
+tau_empire > Broadside Battlesuits > option choice "warscaper drone" not in the ods
+tau_empire > Commander > option choice "grav inhibitor drone" not in the ods
+tau_empire > Commander > option choice "gun drone" not in the ods
+tau_empire > Commander > option choice "marker drone" not in the ods
+tau_empire > Commander > option choice "missile drone" not in the ods
+tau_empire > Commander > option choice "pulse accelerator drone" not in the ods
+tau_empire > Commander > option choice "recon drone" not in the ods
+tau_empire > Commander > option choice "shield drone" not in the ods
+tau_empire > Commander > option choice "sniper drone" not in the ods
+tau_empire > Commander > option choice "stealth drone" not in the ods
+tau_empire > Commander > option choice "warscaper drone" not in the ods
+tau_empire > Commander > weapon "ˣ = Experimental weapons are unique" not in the ods
+tau_empire > Crisis Battlesuits > option choice "grav inhibitor drone" not in the ods
+tau_empire > Crisis Battlesuits > option choice "gun drone" not in the ods
+tau_empire > Crisis Battlesuits > option choice "marker drone" not in the ods
+tau_empire > Crisis Battlesuits > option choice "missile drone" not in the ods
+tau_empire > Crisis Battlesuits > option choice "pulse accelerator drone" not in the ods
+tau_empire > Crisis Battlesuits > option choice "recon drone" not in the ods
+tau_empire > Crisis Battlesuits > option choice "shield drone" not in the ods
+tau_empire > Crisis Battlesuits > option choice "sniper drone" not in the ods
+tau_empire > Crisis Battlesuits > option choice "stealth drone" not in the ods
+tau_empire > Crisis Battlesuits > option choice "warscaper drone" not in the ods
+tau_empire > Crisis Honor Guard > ability not matched: Upgrades:
+tau_empire > Crisis Honor Guard > option choice "grav inhibitor drone" not in the ods
+tau_empire > Crisis Honor Guard > option choice "gun drone" not in the ods
+tau_empire > Crisis Honor Guard > option choice "marker drone" not in the ods
+tau_empire > Crisis Honor Guard > option choice "missile drone" not in the ods
+tau_empire > Crisis Honor Guard > option choice "pulse accelerator drone" not in the ods
+tau_empire > Crisis Honor Guard > option choice "recon drone" not in the ods
+tau_empire > Crisis Honor Guard > option choice "shield drone" not in the ods
+tau_empire > Crisis Honor Guard > option choice "sniper drone" not in the ods
+tau_empire > Crisis Honor Guard > option choice "stealth drone" not in the ods
+tau_empire > Crisis Honor Guard > option choice "warscaper drone" not in the ods
+tau_empire > Ethereal > option choice "grav inhibitor drone" not in the ods
+tau_empire > Ethereal > option choice "gun drone" not in the ods
+tau_empire > Ethereal > option choice "marker drone" not in the ods
+tau_empire > Ethereal > option choice "missile drone" not in the ods
+tau_empire > Ethereal > option choice "pulse accelerator drone" not in the ods
+tau_empire > Ethereal > option choice "recon drone" not in the ods
+tau_empire > Ethereal > option choice "shield drone" not in the ods
+tau_empire > Ethereal > option choice "sniper drone" not in the ods
+tau_empire > Ethereal > option choice "stealth drone" not in the ods
+tau_empire > Ethereal > option choice "warscaper drone" not in the ods
+tau_empire > Hazard Battlesuits > option choice "grav inhibitor drone" not in the ods
+tau_empire > Hazard Battlesuits > option choice "gun drone" not in the ods
+tau_empire > Hazard Battlesuits > option choice "marker drone" not in the ods
+tau_empire > Hazard Battlesuits > option choice "missile drone" not in the ods
+tau_empire > Hazard Battlesuits > option choice "pulse accelerator drone" not in the ods
+tau_empire > Hazard Battlesuits > option choice "recon drone" not in the ods
+tau_empire > Hazard Battlesuits > option choice "shield drone" not in the ods
+tau_empire > Hazard Battlesuits > option choice "sniper drone" not in the ods
+tau_empire > Hazard Battlesuits > option choice "stealth drone" not in the ods
+tau_empire > Hazard Battlesuits > option choice "warscaper drone" not in the ods
+tau_empire > Pathfinder Team > option choice "grav inhibitor drone" not in the ods
+tau_empire > Pathfinder Team > option choice "gun drone" not in the ods
+tau_empire > Pathfinder Team > option choice "marker drone" not in the ods
+tau_empire > Pathfinder Team > option choice "missile drone" not in the ods
+tau_empire > Pathfinder Team > option choice "pulse accelerator drone" not in the ods
+tau_empire > Pathfinder Team > option choice "recon drone" not in the ods
+tau_empire > Pathfinder Team > option choice "shield drone" not in the ods
+tau_empire > Pathfinder Team > option choice "sniper drone" not in the ods
+tau_empire > Pathfinder Team > option choice "stealth drone" not in the ods
+tau_empire > Pathfinder Team > option choice "warscaper drone" not in the ods
+tau_empire > Piranha > option choice "seeker missile" not in the ods
+tau_empire > Riptide Battlesuit > option choice "grav inhibitor drone" not in the ods
+tau_empire > Riptide Battlesuit > option choice "gun drone" not in the ods
+tau_empire > Riptide Battlesuit > option choice "marker drone" not in the ods
+tau_empire > Riptide Battlesuit > option choice "missile drone" not in the ods
+tau_empire > Riptide Battlesuit > option choice "pulse accelerator drone" not in the ods
+tau_empire > Riptide Battlesuit > option choice "recon drone" not in the ods
+tau_empire > Riptide Battlesuit > option choice "shield drone" not in the ods
+tau_empire > Riptide Battlesuit > option choice "sniper drone" not in the ods
+tau_empire > Riptide Battlesuit > option choice "stealth drone" not in the ods
+tau_empire > Riptide Battlesuit > option choice "warscaper drone" not in the ods
+tau_empire > Stealth Battlesuits > option choice "grav inhibitor drone" not in the ods
+tau_empire > Stealth Battlesuits > option choice "gun drone" not in the ods
+tau_empire > Stealth Battlesuits > option choice "marker drone" not in the ods
+tau_empire > Stealth Battlesuits > option choice "missile drone" not in the ods
+tau_empire > Stealth Battlesuits > option choice "pulse accelerator drone" not in the ods
+tau_empire > Stealth Battlesuits > option choice "recon drone" not in the ods
+tau_empire > Stealth Battlesuits > option choice "shield drone" not in the ods
+tau_empire > Stealth Battlesuits > option choice "sniper drone" not in the ods
+tau_empire > Stealth Battlesuits > option choice "stealth drone" not in the ods
+tau_empire > Stealth Battlesuits > option choice "warscaper drone" not in the ods
+tau_empire > Strike Team > option choice "grav inhibitor drone" not in the ods
+tau_empire > Strike Team > option choice "gun drone" not in the ods
+tau_empire > Strike Team > option choice "marker drone" not in the ods
+tau_empire > Strike Team > option choice "missile drone" not in the ods
+tau_empire > Strike Team > option choice "pulse accelerator drone" not in the ods
+tau_empire > Strike Team > option choice "recon drone" not in the ods
+tau_empire > Strike Team > option choice "shield drone" not in the ods
+tau_empire > Strike Team > option choice "sniper drone" not in the ods
+tau_empire > Strike Team > option choice "stealth drone" not in the ods
+tau_empire > Strike Team > option choice "warscaper drone" not in the ods
+tau_empire > Sub-Commander > ability not matched: Upgrades:
+tau_empire > Sub-Commander > option choice "grav inhibitor drone" not in the ods
+tau_empire > Sub-Commander > option choice "gun drone" not in the ods
+tau_empire > Sub-Commander > option choice "marker drone" not in the ods
+tau_empire > Sub-Commander > option choice "missile drone" not in the ods
+tau_empire > Sub-Commander > option choice "pulse accelerator drone" not in the ods
+tau_empire > Sub-Commander > option choice "recon drone" not in the ods
+tau_empire > Sub-Commander > option choice "shield drone" not in the ods
+tau_empire > Sub-Commander > option choice "sniper drone" not in the ods
+tau_empire > Sub-Commander > option choice "stealth drone" not in the ods
+tau_empire > Sub-Commander > option choice "warscaper drone" not in the ods
+tau_empire > Tidewall Droneport > option choice "grav inhibitor drone" not in the ods
+tau_empire > Tidewall Droneport > option choice "gun drone" not in the ods
+tau_empire > Tidewall Droneport > option choice "marker drone" not in the ods
+tau_empire > Tidewall Droneport > option choice "missile drone" not in the ods
+tau_empire > Tidewall Droneport > option choice "pulse accelerator drone" not in the ods
+tau_empire > Tidewall Droneport > option choice "recon drone" not in the ods
+tau_empire > Tidewall Droneport > option choice "shield drone" not in the ods
+tau_empire > Tidewall Droneport > option choice "sniper drone" not in the ods
+tau_empire > Tidewall Droneport > option choice "stealth drone" not in the ods
+tau_empire > Tidewall Droneport > option choice "warscaper drone" not in the ods
+tyranids > Genestealer Brood > ability not matched: Upgrades:
+tyranids > Hive Tyrant > ability not matched: Upgrades:
+tyranids > Lictor Brood > ability not matched: Upgrades:
+tyranids > Norn > ability not matched: Upgrades:
+tyranids > Trygon > ability not matched: Upgrades:
+tyranids > Zoanthrope Brood > option choice "resonator" not in the ods

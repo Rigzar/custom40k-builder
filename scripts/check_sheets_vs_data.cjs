@@ -1,0 +1,112 @@
+/**
+ * Every public faction sheet against the data the app ships: units (scripts/ods_audit.cjs), Armory items, prices and gates
+ * (scripts/armory_audit.cjs), Armory wording, Army Customisation texts and trait costs, psychic powers.
+ *
+ * Differences that were read and accepted (a list the app expands, a typo of the sheet, a line the sheet phrases twice) are kept in
+ * scripts/baselines/sheet_differences.txt. A difference that is NOT there fails: either the data is missing something or the sheet changed.
+ * That is how the Dreadnought's Dreadfire flamer stayed out of the app for a week: the audit printed it among 700 known lines.
+ *
+ *   node scripts/check_sheets_vs_data.cjs            Codex/ copies (about 20 s)
+ *   node scripts/check_sheets_vs_data.cjs --live     the copies fetch_codex.cjs just downloaded to .codex-live/
+ *   node scripts/check_sheets_vs_data.cjs --update   accept today's differences (read the diff of the baseline first)
+ * Needs the sheets, which are not in the repository, so CI skips it.
+ */
+const { spawn } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+const X = require('xlsx');
+const root = path.join(__dirname, '..');
+process.chdir(root);
+const live = process.argv.includes('--live'), update = process.argv.includes('--update');
+const BASE = 'scripts/baselines/sheet_differences.txt';
+const NOT_PUBLIC = new Set(['psychic', 'legio_titanicus', 'legion_of_the_damned', 'horus_heresy', 'escalation', 'tyranids_test']);
+const table = fs.readFileSync('scripts/fetch_codex.cjs', 'utf8');
+const sheets = [...table.matchAll(/^\s*([a-z_]+):\s*\['[A-Za-z0-9_-]+',\s*'([^']+)'/gm)].filter(m => !NOT_PUBLIC.has(m[1])).map(m => [m[1], live ? `.codex-live/${m[1]}.ods` : `Codex/${m[2]}`]);
+const found = new Set();
+const squash = s => String(s).replace(/\s+/g, ' ').trim();
+const add = (...parts) => found.add(parts.map(squash).join(' > '));
+
+// "a 5+ ward save" and Ward(5+) are the same rule in two spellings; quotes, case and punctuation are not rules either.
+const norm = s => String(s ?? '').replace(/\ba (\d)\+ (?:ward|invulnerab\w+) sav(?:e|ing throw)/gi, 'Ward($1+)').normalize('NFKD').replace(/[^\x20-\x7e\n]/g, ' ').toLowerCase().replace(/[^a-z0-9()+*]+/g, ' ').trim();
+const nm = s => String(s ?? '').replace(/[^\x20-\x7e]/g, '').replace(/\s*[*]+$/, '').trim().toLowerCase();
+const rows = (wb, n) => X.utils.sheet_to_json(wb.Sheets[n], { header: 1, defval: '', blankrows: false, raw: false }).map(r => r.map(c => String(c).trim()));
+const readDir = d => fs.existsSync(d) ? fs.readdirSync(d).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'))) : [];
+function collect(list, test) { const out = {}; const walk = o => { if (Array.isArray(o)) return o.forEach(walk); if (o && typeof o === 'object') { if (typeof o.name === 'string' && test(o)) (out[nm(o.name)] ??= []).push(o); Object.values(o).forEach(walk); } }; walk(list); return out; }
+
+function texts(fac, file) {
+  const wb = X.readFile(file);
+  // Armory wording
+  const items = collect(readDir(`data/parsed/${fac}/armory`), o => typeof o.desc === 'string' && o.desc);
+  for (const t of wb.SheetNames.filter(s => /armou?ry/i.test(s))) {
+    let on = false;
+    for (const r of rows(wb, t)) {
+      if (/^(EQUIPMENT|WEAPON|VEHICLE UPGRADES|DAEMON WEAPONS|VETERAN)/i.test(r[0])) { on = /^(EQUIPMENT|VETERAN|VEHICLE)/i.test(r[0]); continue; }
+      if (!on || !r[0] || (r[1] ?? '').length < 15 || r[0].startsWith('-')) continue;
+      const hits = items[nm(r[0])];
+      if (hits && !hits.some(h => norm(h.desc) === norm(r[1]))) add(fac, t, r[0], 'text differs', r[1]);
+    }
+  }
+  // Army Customisation
+  const cust = wb.SheetNames.find(n => /army customi/i.test(n)), af = `data/parsed/${fac}/archetypes.json`;
+  if (cust && fs.existsSync(af)) {
+    const p = JSON.parse(fs.readFileSync(af, 'utf8'));
+    const seen = {}; let sec = '';
+    for (const r of rows(wb, cust)) {
+      const h = /^(ARCHETYPES|LEGACIES|TRAITS)/i.exec(r[0]);
+      if (h) { sec = h[1].toLowerCase(); seen[sec] ??= new Set(); continue; }
+      if (!sec || !r[1] || r[0] === '-' || /^normal$/i.test(r[0])) continue;
+      seen[sec].add(nm(r[0]));
+      const x = (p[sec] ?? []).find(y => nm(y.name) === nm(r[0]));
+      if (!x) { add(fac, sec, r[0], 'not in the app'); continue; }
+      if (norm(x.desc) !== norm(r[1])) add(fac, sec, r[0], 'text differs', r[1]);
+      if (sec === 'traits') {
+        const c = v => { const s = String(v ?? '').replace(/\s|\+/g, ''); return s === '' ? '-' : s; };
+        const want = r.slice(2, 5).filter(v => v !== '').map(c), third = c(x.pts_monster) === '-' ? c(x.pts_veh) : c(x.pts_monster);
+        const have = [c(x.pts_unit), c(x.pts_char), third].slice(0, want.length);
+        if (want.join('|') !== have.join('|')) add(fac, 'traits', r[0], `cost ${want.join(' / ')} in the sheet, ${have.join(' / ')} in the app`);
+      }
+    }
+    for (const s of Object.keys(seen)) for (const y of p[s] ?? []) if (!seen[s].has(nm(y.name))) add(fac, s, y.name, 'not in the sheet');
+  }
+  // Psychic powers: blocks of Name: / Range: / ... in any tab
+  const powers = collect(readDir(`data/parsed/${fac}/psychic`), o => o.effect !== undefined);
+  if (Object.keys(powers).length) for (const t of wb.SheetNames) {
+    const R = rows(wb, t);
+    R.forEach((r, i) => r.forEach((cell, k) => {
+      if (cell !== 'Name:' || !r[k + 1]) return;
+      const o = {};
+      for (let q = i + 1; q < i + 9 && R[q] && R[q][k] !== 'Name:'; q++) if (/:$/.test(R[q][k] ?? '')) o[R[q][k].slice(0, -1).toLowerCase().replace(' ', '_')] = R[q][k + 1];
+      if (!o.effect) return;
+      const hits = powers[nm(r[k + 1])];
+      if (!hits) { add(fac, t, r[k + 1], 'power not in the app'); return; }
+      const p = hits.find(h => norm(h.effect) === norm(o.effect)) ?? hits[0];
+      for (const f of ['type', 'range', 'target', 'cast_value', 'effect', 'duration', 'complexity']) if (o[f] !== undefined && p[f] !== undefined && norm(o[f]) !== norm(p[f])) add(fac, t, r[k + 1], `${f} differs`, o[f]);
+    }));
+  }
+}
+const run = args => new Promise(res => { const p = spawn('node', args); let o = ''; p.stdout.on('data', d => (o += d)); p.stderr.on('data', d => (o += d)); p.on('close', code => res({ code, o })); });
+
+(async () => {
+  const missing = sheets.filter(([, f]) => !fs.existsSync(f));
+  if (missing.length) { console.log('sheets not here:', missing.map(m => m[1]).join(', ')); process.exit(1); }
+  for (const [fac, f] of sheets) texts(fac, f);
+  const queue = [...sheets]; const jobs = Math.max(1, Number(process.env.GUARD_JOBS || 4));
+  await Promise.all(Array.from({ length: jobs }, async () => {
+    for (let s; (s = queue.shift());) {
+      const { code, o } = await run(['scripts/ods_audit.cjs', s[1], s[0]]);
+      if (code !== 0 || !/difference\(s\)\. Nothing was written/.test(o)) { add(s[0], 'AUDIT FAILED', o.slice(-200)); continue; }
+      let unit = '';
+      for (const l of o.split(/\r?\n/)) { const u = /^▲ (.+)/.exec(l); if (u) unit = u[1]; else if (/^ {4}\S/.test(l) && unit) add(s[0], unit, l); }
+    }
+  }));
+  if (!live) for (const l of (await run(['scripts/armory_audit.cjs'])).o.split(/\r?\n/)) if (/^ {2}\S/.test(l)) add('armory', l);
+
+  const now = [...found].sort();
+  if (update) { fs.writeFileSync(BASE + '.tmp', now.join('\n') + '\n'); fs.renameSync(BASE + '.tmp', BASE); console.log('accepted', now.length, 'differences'); return; }
+  const old = new Set(fs.readFileSync(BASE, 'utf8').split(/\r?\n/).filter(Boolean));
+  const fresh = now.filter(l => !old.has(l)), gone = [...old].filter(l => !found.has(l));
+  fresh.forEach(l => console.log('NEW ', l.slice(0, 400)));
+  if (gone.length) console.log(`${gone.length} accepted difference(s) no longer there (run --update): ${gone.slice(0, 5).join(' | ').slice(0, 300)}`);
+  console.log(fresh.length ? `FAIL ${fresh.length} new difference(s) between the sheets and the data` : `all pass: ${now.length} known differences, nothing new`);
+  process.exit(fresh.length ? 1 : 0);
+})();

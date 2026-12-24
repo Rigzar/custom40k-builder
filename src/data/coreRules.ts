@@ -680,7 +680,7 @@ export const FACTION_SIGNATURE_RULES: Record<string, RuleEntry> = {
   },
   'waaagh!': {
     name: 'Waaagh!',
-    description: 'The army may declare a Waaagh! once per game at the start of the Command phase, lasting two battle rounds. Infantry and Walkers gain +D6" movement (not counted for weapon choice). Other vehicles, Bikes and Jump pack infantry gain "Deflect" instead if they moved at their maximum possible speed (at least 8"). In a Skirmish game the effect lasts one battle round.',
+    description: 'The army may declare a Waaagh! once per game at the start of the Command phase. Infantry and Walkers gain +D6" movement (not counted for weapon choice). Other vehicles, Bikes and Jump pack infantry gain "Deflect" instead if they moved at their maximum possible speed (at least 8"). The effects last from the beginning of the battle round where Waaagh! was used to the end of the next battle round. In a Skirmish game the effects end on the same battle round where Waaagh! was used.',
   },
   
   // Space Marines

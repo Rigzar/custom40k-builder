@@ -1,5 +1,5 @@
 {
-  "rulesVersion": "1.50",
+  "rulesVersion": "1.51",
   "balanceVersion": "5.05",
   "modelAbilities": {
     "Acute Senses": "Infiltrators always have to stay more than 18” away during deployment, even if there is no direct Line of Sight to this unit. The model is able to use the Acute Senses Meta-Order.",
@@ -72,7 +72,7 @@
     "Graviton": "Creatures that lose a wound by this weapon must pass a Strength test or suffer another wound loss with S: 4 AP: 0 D: 1; Seeking. This is in addition to the actual wound roll. If the target enemy unit is in cover and at least one hit is scored with this weapon, the target counts as being in dangerous terrain until the end of the next activation of the target unit.",
     "Gruesome": "Every wound caused by a weapon with this rule counts as two for combat resolution. Models that are caught while fleeing from close combat suffer an additional automatic wound from this weapon.",
     "Hover Mode": "The model is eligible to use the “Stand & Shoot\" order to land.",
-    "Haywire": "Each hit causes one automatic penetrating hit against a Vehicle, in addition to any normal damage. Does not work against Creatures.",
+    "Haywire": "Each hit causes one automatic penetrating hit against a Vehicle, in addition to any normal damage. The penetrating hit is done without any AT from the weapon that caused it. Does not work against Creatures.",
     "Life Curse": "A single wound roll can be re-rolled against Creatures. If multiple models in a unit have the same weapon with this rule, they can make their wound rolls together. In this case, one wound roll per model may be re-rolled.",
     "Limit(x)": "Only x attacks can be made with this weapon each turn.",
     "Indirect": "The weapon can target enemy units and cause casualties without LOS. Targets only gain a cover bonus if they are in a terrain zone. Weapons can only be fired indirectly using the “Stand & Shoot” command.",

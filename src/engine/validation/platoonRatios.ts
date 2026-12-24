@@ -20,7 +20,6 @@ import { getArchetypeRule, getEffectiveHqLimits, archetypeSlotBonus } from '../a
 import { hasAllMarksVariant } from '../slotOverrides';
 import { findArmoryItem } from '../resolver';
 import { secondTraitGate } from '../../lib/legacyGatedChoices';
-import { wardSaveIn } from '../equipMods';
 import { csmLegacySlotBonus, legacySlotBonusOnly } from '../codex_csm/legacies';
 import { archetypeAllowedInSkirmish, SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX } from '../skirmishRules';
 import { PLATOON_ANCHOR_UNIT, PLATOON_MEMBER_LIMITS } from '../codex_imperial_guard/platoon';
@@ -122,7 +121,7 @@ export function validatePlatoonRatios(ctx: ValidatePlatoonRatiosCtx): void {
     const onlyUnit = legacySlotBonusOnly([state.legacy, state.legacy2], slot);
     if (onlyUnit && used <= effMax) {
       const others = Math.max(0, used - state.army.filter(i => i.unitName === onlyUnit && !i.factionSource).length);
-      if (others > cappedMax) items.push({ type: 'error', text: `${slot}: the additional selection of ${state.legacy} can only be used for ${onlyUnit}s (${others} other selections, ${cappedMax} allowed).` });
+      if (others > cappedMax) items.push({ type: 'error', text: T('valLegacyExtraSelection', { slot, legacy: state.legacy, unit: onlyUnit, n: others, cap: cappedMax }) });
     }
   }
   if (eng.multiAop && aopMult > 1) {
@@ -285,12 +284,12 @@ export function validatePlatoonRatios(ctx: ValidatePlatoonRatiosCtx): void {
   );
   for (const tn of state.traitPool) {
     const tr = data.traits.find(t => t.name === tn);
-    if (tr?.requires_archetype && tr.requires_archetype !== state.archetype) items.push({ type: 'error', text: `${tn} can only be taken with the ${tr.requires_archetype} archetype.` });
-    if (tr?.requires_legacy && tr.requires_legacy !== state.legacy && tr.requires_legacy !== state.legacy2) items.push({ type: 'error', text: `${tn} requires the ${tr.requires_legacy} Legacy.` });
+    if (tr?.requires_archetype && tr.requires_archetype !== state.archetype) items.push({ type: 'error', text: T('valOnlyWithArchetype', { name: tn, archetype: tr.requires_archetype }) });
+    if (tr?.requires_legacy && tr.requires_legacy !== state.legacy && tr.requires_legacy !== state.legacy2) items.push({ type: 'error', text: T('valTraitNeedsLegacy', { trait: tn, legacy: tr.requires_legacy }) });
   }
   const traitGate = secondTraitGate(data.archetypes.find(x => x.name === state.archetype));
   if (traitGate && state.traitPool.length > 1 && !traitGate.includes(state.traitPool[0])) {
-    items.push({ type: 'error', text: `${state.archetype} can only take a second trait if the first one is "${traitGate[0]}" or "${traitGate[1]}".` });
+    items.push({ type: 'error', text: T('valSecondTraitGate', { archetype: state.archetype, a: traitGate[0], b: traitGate[1] }) });
   }
   if (state.traitPool.length > maxTraits) {
     items.push({ type: 'error', text: T('valOnlyTwoTraits', { count: state.traitPool.length, max: maxTraits }) });
@@ -337,22 +336,6 @@ export function validatePlatoonRatios(ctx: ValidatePlatoonRatiosCtx): void {
         items.push({
           type: 'error',
           text: T('valUndividedLegacyRestriction', { legacy: restrictingLegacy!, unit: item.unitName, mark: m }),
-        });
-      }
-    }
-  }
-
-  // Iron Within, Iron Without: warn if unit already has a ward save from its datasheet
-  if (data.faction === 'Chaos Space Marines' && state.traitPool.includes('Iron Within, Iron Without')) {
-    const INV_SAVE_PATTERNS = { test: (a: string) => wardSaveIn(a) !== null };
-    for (const entry of state.army) {
-      if (!entry.traits.some(t => t.name === 'Iron Within, Iron Without')) continue;
-      const u = resolveUnit(entry, data);
-      if (!u || u.is_vehicle) continue; // vehicle portion (repair) always applies
-      if (u.abilities.some(a => INV_SAVE_PATTERNS.test(a))) {
-        items.push({
-          type: 'warn',
-          text: `Iron Within, Iron Without: ${entry.unitName} already has a ward save — the 6+ ward save bonus does not apply (rules restriction).`,
         });
       }
     }

@@ -254,7 +254,7 @@
   "Type": "種類",
   "¹ One model per unit may use a grenade. In melee, grenades can only target Vehicles or Monstrous Creatures.": "¹ 部隊内のモデル1体がグレネードを使用できる。近接戦闘では、グレネードは車両または Monstrous Creature のみを目標にできる。",
   "² If a model has at least one melee weapon AND one pistol, gains +1 Attack in melee.": "² モデルが近接武器を1つ以上かつピストルを1つ持つ場合、近接戦闘で +1 アタックを得る。",
-  "³ A model can fire up to two pistols, OR other eligible weapons (not both).": "³ モデルはピストルを最大2丁、または他の使用可能な武器のいずれかを撃てる（両方は不可）。",
+  "³ A model can fire up to two pistols, OR other eligible weapons (not both). Vehicles may fire both.": "³ モデルはピストルを最大2丁、または他の使用可能な武器のいずれかを撃てる（両方は不可）。 車両は両方を撃てる。",
   "⁴ Doubles its attacks against a target within half range. Without a Stand &amp; Shoot order it can only fire at targets within half range.": "⁴ 射程の半分以内の目標に対して、アタックが2倍になる。Stand &amp; Shoot 命令がない場合、射程の半分以内の目標にしか撃てない。",
   "<span>Deep Strike — Arrival</span>": "<span>Deep Strike — 到着</span>",
   "<span>Hit icon — the model stays</span><span>Arrow — it moves <strong>2D6&Prime;</strong> that way (shown here: a roll of 7)</span><span>The unit then forms a ring touching the first model</span>": "<span>ヒットのアイコン — モデルはその場に留まる</span><span>矢印 — その方向へ <strong>2D6″</strong> 移動する（ここでは出目 7 の例）</span><span>その後、部隊は最初のモデルに接する輪を作る</span>",
