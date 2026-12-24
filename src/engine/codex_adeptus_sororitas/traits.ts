@@ -77,12 +77,12 @@ export const SORORITAS_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // SOURCE — Raging Fervour:
   // "Inferno pistols gain 1,5" range, Meltas gain 3" range and Multi-melta gain 6" range."
   // COST: 3 | 0 | 3
-  // NOTE: range bonus — no numeric range-mod effect type exists yet; descriptive only.
+  // NOTE: the range is the reach of the weapon's "Melta" rule, NOT the weapon's own range (the sheet says so): text only.
   'Raging Fervour': [
     {
       type: 'unit_ability',
       name: 'Raging Fervour',
-      desc: 'Inferno pistols gain 1.5" range, Meltas gain 3" range and Multi-melta gain 6" range.',
+      desc: 'Inferno pistols gain 1.5" range for their "Melta" rule, Meltas gain 3" range for their "Melta" rule and Multi-meltas gain 6" range for their "Melta" rule. (Note that this does NOT increase the actual weapon\'s range)',
       applies_to: 'all',
     },
   ],
@@ -90,7 +90,7 @@ export const SORORITAS_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // SOURCE — Rites of Fire:
   // "Hand flamers gain 1,5" range, Flamers gain 3" range and Heavy flamers gain 6" range."
   // COST: 3 | 0 | 3
-  // NOTE: range bonus — no numeric range-mod effect type exists yet; descriptive only.
+  // The range goes onto the weapon rows (GH#348); the sentence stays as the ability line. A Twin / Tempest heavy flamer is a heavy flamer.
   'Rites of Fire': [
     {
       type: 'unit_ability',
@@ -98,6 +98,7 @@ export const SORORITAS_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
       desc: 'Hand flamers gain 1.5" range, Flamers gain 3" range and Heavy flamers gain 6" range.',
       applies_to: 'all',
     },
+    { type: 'weapon_range_by_name', weapons: [{ name: /^hand flamers?$/i, delta: 1.5 }, { name: /^flamers?$/i, delta: 3 }, { name: /heavy flamers?$/i, delta: 6 }], applies_to: 'all' },
   ],
 
   // SOURCE — Shield of Aversion:

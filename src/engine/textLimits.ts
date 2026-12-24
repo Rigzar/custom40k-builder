@@ -123,6 +123,15 @@ export function textDriven(faction: string, unitName: string, kind: 'unique' | '
 }
 
 /** True when the sentence anchors the exemption to "Infantry type unit" selections (Commissar) instead of HQ selections. */
+/**
+ * "They do not pay points for any army traits" (Geminae Superia, Bound by Faith, GH#350): a datasheet that says its models pay nothing for
+ * the army's Traits. The unit still carries them, it is only not charged, so the price comes off at the one place the Traits are priced.
+ * Read from the datasheet's own text, like the limits above: another sheet that prints the sentence gets the same reading with no code.
+ */
+export function paysNoTraitPoints(unit: Unit): boolean {
+  return (unit.abilities ?? []).some(a => /\bdo(?:es)? not pay (?:any )?points for (?:any |the |all )?(?:army )?traits?\b/i.test(a));
+}
+
 export function infantryAnchored(unit: Unit): boolean {
   return textLimitsOf(unit).some(l => l.kind === 'free' && 'units' in l.anchor && l.anchor.units.some(n => /^infantry type unit$/i.test(n)));
 }

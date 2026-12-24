@@ -68,9 +68,24 @@ const POSITIONAL = /\b(?:if|as long as|may choose|can choose|may gain|instead|ro
  * through here, so a new spelling in the sheets cannot silently stop one of them from matching.
  */
 export const WARD_SAVE_TEXT = /(\d)\+\s+(?:ward|invulnerab(?:le|ility))\s+sav(?:e|ing throw)|\bWard\((\d)\+\)/i;
+/**
+ * A ward save a sentence grants only in a moment or against some attacks is not the model's ward save: "gets a 5+ ward saving throw as
+ * long as she is within 3" of a mission objective" (Dogmata, GH#349), "...while within 6" of a unit with Synapse" (Resonator),
+ * "a 6+ ward save against ranged attacks" (Cameleoline, Gorgon prow). Read as a flat value they printed a better save than the model has.
+ * The sentence's own text is judged, so the NEXT sentence ("Melee hit rolls against vehicles...", Wildork) cannot taint a plain grant.
+ */
+const CONDITIONAL_WARD = /\b(?:as long as|while|within \d|against|whenever|when|if|until|during|once per|may (?:gain|activate))\b/i;
+/**
+ * The ward save a text states WITHOUT a condition: the one reader every "does this give a ward save, and which one" question goes
+ * through (the unit card, the Skirmish and archetype rules, the traits that skip a model that already has one).
+ */
 export function wardSaveIn(text: string | null | undefined): number | null {
-  const m = (text ?? '').match(WARD_SAVE_TEXT);
-  return m ? parseInt(m[1] ?? m[2]) : null;
+  for (const sentence of (text ?? '').match(/[^.!?]+[.!?]?/g) ?? []) {
+    if (CONDITIONAL_WARD.test(sentence)) continue;
+    const m = sentence.match(WARD_SAVE_TEXT);
+    if (m) return parseInt(m[1] ?? m[2]);
+  }
+  return null;
 }
 /** The first bonus a sentence states: "+1 Strength", "+1" Movement", "a 4+ ward save", "Ward(4+)". */
 const BONUS = /\+\d|\d\+\s+(?:armou?r|ward|invulnerab\w+)\s+sav(?:e|ing throw)|\bgains an? \d\+ save|\bWard\(\d\+\)/i;
@@ -144,8 +159,8 @@ function baseAbilitySet(baseAbilities: string[]): Set<string> {
 /** Lower save = better. Extract (armorSave, invulnSave) from a description for ranking armour. */
 function readSaves(desc: string): { sv: number; inv: number } {
   const a = desc.match(/(\d)\+\s+armou?r\s+save/i);
-  const i = desc.match(WARD_SAVE_TEXT);
-  return { sv: a ? parseInt(a[1]) : 99, inv: i ? parseInt(i[1] ?? i[2]) : 99 };
+  const i = wardSaveIn(desc);
+  return { sv: a ? parseInt(a[1]) : 99, inv: i ?? 99 };
 }
 
 /** Parse a stat value string to a numeric comparison value (lower = better for saves/skills).
@@ -273,8 +288,8 @@ export function parseEquipMods(
     const armor = permanent.match(/(\d)\+\s+armou?r\s+save/i) ?? permanent.match(/\bgains an? (\d)\+ save\b(?!\s+against)/i);
     if (armor) { const v = parseInt(armor[1]); if (mods.armorSave === null || v < mods.armorSave) mods.armorSave = v; }
     // "Ward(X+)" is the new spelling in the sheets (2026-10); the sentence form still works for sheets not moved yet.
-    const invuln = permanent.match(WARD_SAVE_TEXT);
-    if (invuln) { const v = parseInt(invuln[1] ?? invuln[2]); if (mods.invulnSave === null || v < mods.invulnSave) mods.invulnSave = v; }
+    const invuln = wardSaveIn(permanent);
+    if (invuln !== null) { if (mods.invulnSave === null || invuln < mods.invulnSave) mods.invulnSave = invuln; }
     // "The model gains the "Daemon" ability": Core Rules Daemon = 5+ ward save, Greater Daemon = 4+. The Daemonic possession sheet used to spell
     // the save out ("Note: Ward(5+)"); CSM 1.13 dropped the note, so the ability name itself has to carry it.
     const daemonGrant = permanent.match(/\bgains? the\s+["“”]?(Greater Daemon|Daemon)["“”]?\s+ability/i);
@@ -873,9 +888,10 @@ export function parseInvSaveFromAbilities(abilities: string[], includeWarded = t
   let best: number | null = null;
   for (const ab of abilities) {
     // Direct patterns: "X+ ward save" / "X+ ward save"
-    const direct = ab.match(/(\d)\+\s+(?:ward|invulnerab(?:le|ility))\s+sav(?:e|ing throw)/gi);
-    if (direct) {
-      for (const m of direct) {
+    // One sentence at a time, and a ward the sentence grants only in a moment or against some attacks is left out (wardSaveIn).
+    for (const sentence of ab.match(/[^.!?]+[.!?]?/g) ?? []) {
+      if (CONDITIONAL_WARD.test(sentence)) continue;
+      for (const m of sentence.match(/(\d)\+\s+(?:ward|invulnerab(?:le|ility))\s+sav(?:e|ing throw)/gi) ?? []) {
         const v = parseInt(m);
         if (!isNaN(v) && (best === null || v < best)) best = v;
       }

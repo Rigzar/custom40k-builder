@@ -2,6 +2,36 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-gh349-conditional-ward-01",
+    status: "fixed",
+    title: "Adeptus Sororitas: the Dogmata showed a 5+ ward save she only has near an objective (GH#349)",
+    description: "FIXED 2026-12-24. \"The Dogmata ... gets a 5+ ward saving throw as long as she is within 3\\\" of a mission objective\" was read as her flat save. One reader (wardSaveIn) now leaves conditional grants out, for datasheets and Armory items alike. The same reading changes the Gorgon prow (ranged attacks from the front), the Tyranid Resonator (near Synapse) and the Horus Heresy Heart of the Legion.",
+  },
+  {
+    id: "ki-gh348-rites-of-fire-range-01",
+    status: "fixed",
+    title: "Adeptus Sororitas: Rites of Fire did not lengthen the flamers on the profile (GH#348)",
+    description: "FIXED 2026-12-24. The trait was only a sentence. A per-weapon range effect now changes the weapon rows, and the T'au Blacklight Markers uses it too.",
+  },
+  {
+    id: "ki-gh347-holy-trinity-units-01",
+    status: "fixed",
+    title: "Adeptus Sororitas: The Holy Trinity applied its traits only to the Crusaders (GH#347)",
+    description: "FIXED 2026-12-24. The pricing was gated on has_veteran_abilities, which only the Crusaders have. Every unit now carries the three traits; non-character units pay 10 points.",
+  },
+  {
+    id: "ki-gh350-geminae-no-trait-points-01",
+    status: "fixed",
+    title: "Adeptus Sororitas: Geminae Superia paid for army traits (GH#350)",
+    description: "FIXED 2026-12-24. \"They do not pay points for any army traits\" is now read from the datasheet.",
+  },
+  {
+    id: "ki-holy-trinity-skirmish-open-01",
+    status: "known",
+    title: "The Holy Trinity in Skirmish: three forced traits against \"Only one Trait may be selected\"",
+    description: "OPEN QUESTION. The legacy says the army must take three traits; the Missions say a Skirmish army may select only one. The app keeps all three in effect and shows one trait slot.",
+  },
+  {
     id: "ki-sororitas-arco-flagellants-concession-01",
     status: "fixed",
     title: "Adeptus Sororitas: the Arco-flagellants never got the free Elite slot their sheet gives them",

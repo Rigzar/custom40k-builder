@@ -7,6 +7,7 @@ import type { ArmyState, RosterEntry, EngagementType, ArmorySelection, TraitSele
 import type { FactionData, Trait, Unit, Armory } from '../types/data';
 import { ENGAGEMENTS, maxArmyTraits } from '../engine/engagements';
 import { resolveUnit, perOwnedWeaponCap, inlinePerModelCap } from '../engine/points';
+import { paysNoTraitPoints } from '../engine/textLimits';
 import { getArchetypeRule, currentArchetypeName, currentLegacyName } from '../engine/archetypes';
 import { dataForArchetype } from '../engine/archetypes/dataPatch';
 import { withKnownPowers } from '../engine/knownPowers';
@@ -187,6 +188,24 @@ function applyArmyTraits(
   alliedData?: FactionData | null,
   alliedTraitPool?: string[],
 ): RosterEntry[] {
+  // The datasheets that say "They do not pay points for any army traits" (Geminae Superia) keep the Traits and lose the price, whichever branch below priced them.
+  return assignArmyTraits(army, traitPool, data, archetype, legacy, alliedFaction, alliedData, alliedTraitPool).map(item => {
+    if (!item.traits.some(t => t.points)) return item;
+    const unit = resolveUnit(item, data);
+    return unit && paysNoTraitPoints(unit) ? { ...item, traits: item.traits.map(({ perWound: _pw, ...t }) => ({ ...t, points: 0 })) } : item;
+  });
+}
+
+function assignArmyTraits(
+  army: RosterEntry[],
+  traitPool: string[],
+  data: FactionData,
+  archetype: string,
+  legacy?: string,
+  alliedFaction?: string,
+  alliedData?: FactionData | null,
+  alliedTraitPool?: string[],
+): RosterEntry[] {
   // The rule of the MAIN army: its grantsKeywords (Legion CSM: a Horus Heresy unit with a Mark is a Chaos Space Marine) decide who gets the Traits.
   // Both checks below passed null, so the grant never applied and the unit paid for and got no Trait.
   const mainRule = getArchetypeRule(archetype);
@@ -225,8 +244,9 @@ function applyArmyTraits(
       if (!unit) return { ...item, traits: [] };
 
       if (holyTrinity) {
-        // Holy Trinity forces 3 traits at a combined flat cost of 10 pts per non-character unit
-        if (!unit.has_veteran_abilities) return { ...item, traits: [] };
+        // Holy Trinity forces 3 traits at a combined flat cost of 10 pts per non-character unit ("All traits combined cost 10 points for each
+        // non-character unit", Army Customisation). It was gated on has_veteran_abilities, a Chaos Space Marine test: of the 28 Sororitas
+        // datasheets only the Crusaders have it, so the other 27 got no Trait and paid nothing (GH#347).
         const traits: TraitSelection[] = traitPool.map((name, i) => ({
           name,
           points: unit.is_character ? 0 : i === 0 ? 10 : 0,

@@ -40,6 +40,7 @@ export const TAU_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
       desc: 'All markerlights of the unit increase their range by 12". Only for units with at least one Markerlight.',
       applies_to: 'all',
     },
+    { type: 'weapon_range_by_name', weapons: [{ name: /markerlight/i, delta: 12 }], applies_to: 'all' },
   ],
 
   // SOURCE — Calm under Pressure:

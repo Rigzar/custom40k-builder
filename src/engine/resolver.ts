@@ -159,6 +159,8 @@ export interface ResolvedProfile {
   traitWeaponAbilities: Array<{ traitName: string; name: string; weapon_type?: string; if_ability?: string }>;
   /** Inches added to every ranged weapon by army traits (Necron Solar Fury). */
   traitRangeDelta?: number;
+  /** Inches added to the weapons an army trait names (Sororitas Rites of Fire, Tau Blacklight Markers). */
+  traitRangeByName?: Array<{ name: RegExp; delta: number }>;
 
   /** True when this HQ is the Black Crusade champion bearing all four Chaos god marks. */
   blackCrusadeChampion: boolean;
@@ -1153,6 +1155,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   }
   const traitWeaponAbilities: Array<{ traitName: string; name: string; weapon_type?: string; if_ability?: string }> = [];
   let traitRangeDelta = 0;
+  const traitRangeByName: Array<{ name: RegExp; delta: number }> = [];
   const traitGrantedItems: string[] = [];
   // Dark Eldar traits are sub-faction-gated: a ᴷ/ᶜᵒ/ᶜᵘ trait only applies to a unit whose
   // effective sub-faction (its keyword, or the player's pick for shared multi-keyword units)
@@ -1172,6 +1175,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
         else if (e.type === 'unit_ability')   traitAbilities.push({ traitName: t.name, name: e.name, desc: e.desc });
         else if (e.type === 'weapon_ability') traitWeaponAbilities.push({ traitName: t.name, name: e.name, weapon_type: e.weapon_type, if_ability: e.if_ability });
         else if (e.type === 'weapon_range') traitRangeDelta += e.delta;
+        else if (e.type === 'weapon_range_by_name') traitRangeByName.push(...e.weapons);
         else if (e.type === 'grant_armory_item') traitGrantedItems.push(e.item);
       }
     }
@@ -2014,6 +2018,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     optionStatMods, optionStatSets, optionStatExact, optionAddedUnitTypes, optionSetUnitType, optionAbilities,
     familyBoostKeys,
     traitRangeDelta,
+    traitRangeByName,
     keywords,
   };
 }
@@ -2972,9 +2977,9 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
   const nonEmpty = groups.filter(g => g.weapons.length > 0);
   if (nonEmpty.length <= 1) {
     const g = nonEmpty[0];
-    return applyFlamingVengeance(item, applyStrengthSevenAT(unit, profile, applyDaBoomaBoost(unit, item, applyFamilyBoosts(profile.familyBoostKeys, applyTraitRangeBoost(profile.traitRangeDelta, applyBiomorphRangeBoosts(unit, item, applyExarchAllWeaponsRangeBoost(unit, item, applyChosenWeaponStatBoosts(unit, item, profile, applyNamedWeaponBoosts(unit, item, applyRangedStrengthBoosts(unit, item, [{ label: null, count: g?.count ?? null, weapons: g?.weapons ?? [], traitMap: g?.traitMap ?? profile.weaponTraitMap, countOverrides: g?.countOverrides }]))))))))));
+    return applyFlamingVengeance(item, applyStrengthSevenAT(unit, profile, applyDaBoomaBoost(unit, item, applyFamilyBoosts(profile.familyBoostKeys, applyTraitRangeBoost(profile.traitRangeDelta, profile.traitRangeByName, applyBiomorphRangeBoosts(unit, item, applyExarchAllWeaponsRangeBoost(unit, item, applyChosenWeaponStatBoosts(unit, item, profile, applyNamedWeaponBoosts(unit, item, applyRangedStrengthBoosts(unit, item, [{ label: null, count: g?.count ?? null, weapons: g?.weapons ?? [], traitMap: g?.traitMap ?? profile.weaponTraitMap, countOverrides: g?.countOverrides }]))))))))));
   }
-  return applyFlamingVengeance(item, applyStrengthSevenAT(unit, profile, applyDaBoomaBoost(unit, item, applyFamilyBoosts(profile.familyBoostKeys, applyTraitRangeBoost(profile.traitRangeDelta, applyBiomorphRangeBoosts(unit, item, applyExarchAllWeaponsRangeBoost(unit, item, applyChosenWeaponStatBoosts(unit, item, profile, applyNamedWeaponBoosts(unit, item, applyRangedStrengthBoosts(unit, item, nonEmpty))))))))));
+  return applyFlamingVengeance(item, applyStrengthSevenAT(unit, profile, applyDaBoomaBoost(unit, item, applyFamilyBoosts(profile.familyBoostKeys, applyTraitRangeBoost(profile.traitRangeDelta, profile.traitRangeByName, applyBiomorphRangeBoosts(unit, item, applyExarchAllWeaponsRangeBoost(unit, item, applyChosenWeaponStatBoosts(unit, item, profile, applyNamedWeaponBoosts(unit, item, applyRangedStrengthBoosts(unit, item, nonEmpty))))))))));
 }
 
 /**
@@ -3432,12 +3437,17 @@ const BIOMORPH_ALL_RANGED_RANGE_BOOSTS: Record<string, number> = {
   'Pathogenesis': 3,
 };
 /** Army traits that lengthen every ranged weapon ("The unit's weapons increase their range by 3\"", Necron Solar Fury). */
-function applyTraitRangeBoost(delta: number | undefined, groups: WeaponGroup[]): WeaponGroup[] {
-  if (!delta) return groups;
+function applyTraitRangeBoost(delta: number | undefined, byName: Array<{ name: RegExp; delta: number }> | undefined, groups: WeaponGroup[]): WeaponGroup[] {
+  if (!delta && !byName?.length) return groups;
   const boost = (w: Weapon): Weapon => {
     if (w.range === '-' || /^melee/i.test(w.type ?? '')) return w;
-    const m = (w.range ?? '').match(/^(\d+)"$/);
-    return m ? { ...w, range: `${parseInt(m[1], 10) + delta}"` } : w;
+    const m = (w.range ?? '').match(/^(\d+(?:\.\d+)?)"$/);
+    if (!m) return w;
+    // The weapon's own name: a multi-profile row is "Flamer - Mode" or "Flamer (Mode)", the name before the mode is what the trait names.
+    const base = (w.name ?? '').replace(/[ᴀ-ᶿ⁰-ⁿ]+/g, '').split(/\s+-\s+|\s+\(/)[0].trim();
+    const own = (byName ?? []).filter(b => b.name.test(base)).reduce((n, b) => n + b.delta, 0);
+    const total = parseFloat(m[1]) + (delta ?? 0) + own;
+    return total === parseFloat(m[1]) ? w : { ...w, range: `${Number.isInteger(total) ? total : total.toFixed(1)}"` };
   };
   return groups.map(g => ({ ...g, weapons: g.weapons.map(boost) }));
 }

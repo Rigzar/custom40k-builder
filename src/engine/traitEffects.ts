@@ -26,6 +26,9 @@ export type TraitEffect =
   | { type: 'weapon_ability'; name: string; weapon_type?: 'ranged' | 'melee' | 'bolt'; if_ability?: string; applies_to: AppliesTo }
   /** "The unit's weapons increase their range by 3\"" (Necron Solar Fury): added to every ranged weapon's range. */
   | { type: 'weapon_range'; delta: number; applies_to: AppliesTo }
+  /** A range increase named per weapon: "Hand flamers gain 1.5\" range, Flamers gain 3\" range and Heavy flamers gain 6\" range" (Sororitas Rites of
+   *  Fire), "All markerlights of the unit increase their range by 12\"" (Tau Blacklight Markers). `name` is matched against the weapon's own name. */
+  | { type: 'weapon_range_by_name'; weapons: Array<{ name: RegExp; delta: number }>; applies_to: AppliesTo }
   /**
    * The trait hands the unit an item from its own faction's general Armory, free of charge —
    * e.g. IG "Heavy Infantry": "The unit gains Krak grenades and Plate armor." `item` must match
