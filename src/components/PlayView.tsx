@@ -325,8 +325,9 @@ function PowerBookPanel({ army, data }: { army: RosterEntry[]; data: any }) {
       {e.effect && <div className="text-zinc-500">{e.effect}</div>}
     </li>
   );
-  const Section = ({ title, entries }: { title: string; entries: Array<{ name: string; meta: string; effect: string }> }) => (
-    <details className="group border border-zinc-800 bg-zinc-900/40">
+  // A plain function, not a component: a component declared here is a new one on every render, and an opened section closed itself.
+  const section = (title: string, entries: Array<{ name: string; meta: string; effect: string }>) => (
+    <details key={title} className="group border border-zinc-800 bg-zinc-900/40">
       <summary className="cursor-pointer select-none px-2 py-1.5 flex items-center gap-2 text-[10px] uppercase tracking-widest text-amber-600/90">
         <span>{title}</span><span className="text-zinc-500 tabular-nums">{entries.length}</span>
       </summary>
@@ -336,9 +337,9 @@ function PowerBookPanel({ army, data }: { army: RosterEntry[]; data: any }) {
   return (
     <div className="pt-3 space-y-1.5">
       <p className="text-zinc-600 text-[10px] uppercase tracking-widest">{[book.powers.length ? t('playPowers') : '', book.prayers.length ? t('playPrayers') : '', book.pacts.length ? t('infernalPactsLabel') : ''].filter(Boolean).join(' · ')}</p>
-      {book.powers.map(g => <Section key={g.discipline} title={hhDisciplineLabel(g.discipline)} entries={g.entries} />)}
-      {book.prayers.length > 0 && <Section title={t('playPrayers')} entries={book.prayers} />}
-      {book.pacts.length > 0 && <Section title={t('infernalPactsLabel')} entries={book.pacts} />}
+      {book.powers.map(g => section(hhDisciplineLabel(g.discipline), g.entries))}
+      {book.prayers.length > 0 && section(t('playPrayers'), book.prayers)}
+      {book.pacts.length > 0 && section(t('infernalPactsLabel'), book.pacts)}
     </div>
   );
 }

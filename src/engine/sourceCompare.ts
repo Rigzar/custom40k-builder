@@ -116,7 +116,7 @@ function equipText(csv: string): string {
     // bolter" is an OPTION, and counting it here made the report say a weapon was handed out for
     // free when it is something you pay for.
     .filter(r => /\b(is|are)\s+(additionally\s+)?equipped with\b/i.test(r[0] ?? ''))
-    .filter(r => !/^\s*[•\-]/.test(r[0] ?? ''))
+    .filter(r => !/^\s*[•-]/.test(r[0] ?? ''))
     .map(r => r[0])
     .join(' | ')
     .toLowerCase();

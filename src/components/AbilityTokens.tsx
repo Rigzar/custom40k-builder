@@ -38,7 +38,7 @@ export function AbilityTip({ label, name, description }: { label: string; name: 
       onPointerDown={e => { pointer.current = e.pointerType; }}
       onPointerEnter={e => { if (e.pointerType === 'mouse') open(); }}
       onPointerLeave={e => { if (e.pointerType === 'mouse') setPos(null); }}
-      onClick={e => { e.stopPropagation(); if (pointer.current !== 'mouse') (pos ? setPos(null) : open()); }}
+      onClick={e => { e.stopPropagation(); if (pointer.current === 'mouse') return; if (pos) setPos(null); else open(); }}
     >
       {label}
       {pos && (

@@ -19,6 +19,13 @@ export default defineConfig([
       globals: globals.browser,
     },
     rules: {
+      // Errors are what breaks the app (hooks out of order, a component rebuilt on every render, dead assignments): GitHub rejects them.
+      // These are style or speed advice with many old cases: shown, never blocking.
+      '@typescript-eslint/no-explicit-any': 'warn',
+      'react-hooks/set-state-in-effect': 'warn',
+      'react-hooks/refs': 'warn',
+      'react-hooks/purity': 'warn',
+      'react-refresh/only-export-components': 'warn',
       // A leading underscore is this codebase's way of saying "this parameter exists to satisfy a
       // shared signature and is deliberately unused" — e.g. the per-codex resolver hooks, which all
       // take (item, unit, state, data) whether or not a given codex reads them. Without this the

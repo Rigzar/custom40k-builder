@@ -30,7 +30,7 @@ const startCache = new WeakMap<Unit, boolean>();
 export function skirmishStartsWithBigWeapon(u: Unit, data: FactionData): boolean {
   const hit = startCache.get(u);
   if (hit !== undefined) return hit;
-  let res = false;
+  let res: boolean;
   try {
     const size = (u.models ?? []).reduce((a, m) => a + (m.min ?? 0), 0) || 1;
     const rp = resolveUnitProfile(

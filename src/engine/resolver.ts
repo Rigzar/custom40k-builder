@@ -1775,7 +1775,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
       // The weapon is looked up in the armoury the ITEM comes from first (a Mark armoury sells its own "Coruscating beam"
       // for Lord of the Silver Tower), then in the general one, then anywhere else.
       const pools = armorySources(data);
-      const own = !!ai ? pools.find(p => ((p[sel.section as keyof typeof p] ?? []) as import('../types/data').ArmoryItem[]).includes(ai)) : undefined;
+      const own = ai ? pools.find(p => ((p[sel.section as keyof typeof p] ?? []) as import('../types/data').ArmoryItem[]).includes(ai)) : undefined;
       const find = (p?: (typeof pools)[number]) => ((p?.weapons ?? []) as import('../types/data').ArmoryItem[]).find(w => w.name.toLowerCase() === grantedName.toLowerCase());
       const granted = find(own) ?? find(data.armory_general) ?? pools.map(find).find(Boolean);
       if (granted) pushGrantedWeapon(granted);
@@ -2920,7 +2920,7 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
     const presentSpecialists = new Set(
       unit.models.filter(m => (item.modelSizes?.[m.name] ?? 0) > 0).map(m => m.name));
     const weaponOwners = new Map<string, string[]>(); // baseName(weapon) -> specialist names
-    for (const m of unit.equipped_with.matchAll(/([A-Za-z][A-Za-z '\-]*(?:\/[A-Za-z][A-Za-z '\-]*)*)\s*:\s*([^.]+)\./g)) {
+    for (const m of unit.equipped_with.matchAll(/([A-Za-z][A-Za-z '-]*(?:\/[A-Za-z][A-Za-z '-]*)*)\s*:\s*([^.]+)\./g)) {
       const owners = m[1].split('/').map(s => s.trim());
       for (const wName of m[2].split(',').map(s => s.trim())) {
         // Keyed lower-case: the sheet spells a weapon one way in equipped_with ("Jokaero digital weapons") and another in the
@@ -3368,7 +3368,7 @@ function allWeaponsWargearGrants(unit: Unit, item: RosterEntry): string[] {
  */
 export function parseWeaponAbilityGrant(text: string): { ability: string; scope: 'melee' | 'ranged' | 'both' | 'all' } | null {
   let m = text.match(/\b(?:the|this) (?:unit|model)\b[^.]*?\bgains? the ["“]([^"”]+)["”] abilit(?:y|ies) for (?:all )?(?:(melee|ranged)(?:\s+(?:or|and)\s+(melee|ranged))?\s+)?(attacks|weapons)\b/i);
-  if (!!m) {
+  if (m) {
     const first = m[2]?.toLowerCase() as 'melee' | 'ranged' | undefined;
     if (!first) return { ability: m[1], scope: 'all' };
     return { ability: m[1], scope: m[3] ? 'both' : first };

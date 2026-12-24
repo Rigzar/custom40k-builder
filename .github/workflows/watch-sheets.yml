@@ -1,0 +1,57 @@
+name: Watch the sheets
+
+# Once a day: compares the authors' public sheets and rules documents with what the app has already read
+# (scripts/baselines/sheet_rows.json) and keeps ONE issue, labelled sheet-update, with whatever changed. It never edits data.
+# When the changes are in the app, run `node scripts/watch_sheets.cjs --update <key>` and commit the file: the issue closes itself.
+
+on:
+  schedule:
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: watch-sheets
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Compare the live sheets
+        id: watch
+        run: |
+          set +e
+          node scripts/watch_sheets.cjs --report "$RUNNER_TEMP/changes.md"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Open, refresh or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CODE: ${{ steps.watch.outputs.code }}
+        run: |
+          file="$RUNNER_TEMP/changes.md"
+          test -f "$file" || { echo "The comparison did not finish."; exit 1; }
+          number=$(gh issue list --state open --label sheet-update --json number --jq '.[0].number // empty')
+          if [ -s "$file" ]; then
+            { echo "These public sheets changed after the app last read them. Each line is a new or edited row."; echo; cat "$file"; } > "$RUNNER_TEMP/body.md"
+            gh label create sheet-update --color 0E8A16 --description "An author changed a public sheet" 2>/dev/null || true
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file "$RUNNER_TEMP/body.md"
+            else
+              gh issue create --title "The sheets changed" --label sheet-update --body-file "$RUNNER_TEMP/body.md"
+            fi
+          elif [ "$CODE" = "0" ] && [ -n "$number" ]; then
+            gh issue close "$number" --comment "The app is up to date with every public sheet again."
+          fi
+          # A document that no longer downloads is reported by a failed run.
+          [ "$CODE" != "2" ]

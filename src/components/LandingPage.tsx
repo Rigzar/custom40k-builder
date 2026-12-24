@@ -250,7 +250,7 @@ function CommunityAnnouncement() {
   // plegado, es lo mas sano": fourteen faction headers are a long block at the top of the page). If the reader opens it, that is
   // remembered for THIS announcement only (it stores the key it was opened for), so the next announcement is folded again.
   const [folded, setFolded] = useState(() => { try { return localStorage.getItem('c40k_announcement_open') !== ANNOUNCEMENT_KEY; } catch { return true; } });
-  const toggleFolded = () => setFolded(f => { const n = !f; try { n ? localStorage.removeItem('c40k_announcement_open') : localStorage.setItem('c40k_announcement_open', ANNOUNCEMENT_KEY); } catch { /* private window */ } return n; });
+  const toggleFolded = () => setFolded(f => { const n = !f; try { if (n) localStorage.removeItem('c40k_announcement_open'); else localStorage.setItem('c40k_announcement_open', ANNOUNCEMENT_KEY); } catch { /* private window */ } return n; });
   if (dismissed) return null;
   return (
     <div className="relative mb-6">

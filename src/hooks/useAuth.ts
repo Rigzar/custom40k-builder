@@ -52,7 +52,7 @@ let everFetched = false;
 /** The name this browser last saw logged in. Only a HINT for when /api/auth/me cannot be reached: the cookie is the proof. */
 const HINT_KEY = 'c40k_last_user';
 function readHint(): string | null { try { return localStorage.getItem(HINT_KEY); } catch { return null; } }
-function writeHint(name: string | null) { try { name ? localStorage.setItem(HINT_KEY, name) : localStorage.removeItem(HINT_KEY); } catch { /* private window */ } }
+function writeHint(name: string | null) { try { if (name) localStorage.setItem(HINT_KEY, name); else localStorage.removeItem(HINT_KEY); } catch { /* private window */ } }
 
 /**
  * Asks the server who is signed in.

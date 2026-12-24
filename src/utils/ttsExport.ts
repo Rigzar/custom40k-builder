@@ -479,7 +479,7 @@ export async function downloadTtsExport(state: ArmyState, data: FactionData) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `${(payload.army.name || 'army').replace(/[^\w\-]+/g, '_')}-tts.json`;
+  a.download = `${(payload.army.name || 'army').replace(/[^\w-]+/g, '_')}-tts.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();

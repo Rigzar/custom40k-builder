@@ -2172,8 +2172,8 @@ export function PrintView({ onClose }: { onClose: () => void }) {
         {(() => {
           const book = collectPowerBook(army, data);
           if (powerBookIsEmpty(book)) return null;
-          const Block = ({ title, entries }: { title: string; entries: Array<{ name: string; meta: string; effect: string }> }) => (
-            <div style={{ marginBottom: 8 }}>
+          const block = (title: string, entries: Array<{ name: string; meta: string; effect: string }>) => (
+            <div key={title} style={{ marginBottom: 8 }}>
               <div style={{ fontFamily: CONDUIT, fontSize: '.7em', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.08em', color: primaryColor, borderBottom: `1px solid ${primaryColor}55`, marginBottom: 3 }}>{title}</div>
               <div style={{ columnCount: 2, columnGap: 20 }}>
                 {entries.map(e => (
@@ -2192,9 +2192,9 @@ export function PrintView({ onClose }: { onClose: () => void }) {
                 {[book.powers.length ? tFn(rootLang, 'prPsychicPowers') : '', book.prayers.length ? tFn(rootLang, 'prPrayers') : '', book.pacts.length ? tFn(rootLang, 'infernalPactsLabel') : ''].filter(Boolean).join(' · ')}
               </div>
               <div style={{ padding: '6px 14px', background: PARCHMENT }}>
-                {book.powers.map(g => <Block key={g.discipline} title={nm(hhDisciplineLabel(g.discipline))} entries={g.entries} />)}
-                {book.prayers.length > 0 && <Block title={tFn(rootLang, 'prPrayers')} entries={book.prayers} />}
-                {book.pacts.length > 0 && <Block title={tFn(rootLang, 'infernalPactsLabel')} entries={book.pacts} />}
+                {book.powers.map(g => block(nm(hhDisciplineLabel(g.discipline)), g.entries))}
+                {book.prayers.length > 0 && block(tFn(rootLang, 'prPrayers'), book.prayers)}
+                {book.pacts.length > 0 && block(tFn(rootLang, 'infernalPactsLabel'), book.pacts)}
               </div>
             </div>
           );

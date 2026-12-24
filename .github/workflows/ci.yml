@@ -18,6 +18,8 @@ jobs:
           cache-dependency-path: package-lock.json
       - name: Install dependencies
         run: npm ci
+      - name: Lint (errors only, see eslint.config.js)
+        run: npx eslint src --quiet
       - name: Build (TypeScript + Vite)
         run: npm run build
       - name: Guards (every scripts/check_* script; a failure not in scripts/guards.baseline.json blocks the merge)

@@ -70,7 +70,7 @@ function B({ text }: { text: string }): ReactNode {
     nodes.push(m[1] !== undefined ? <strong key={i++}>{m[1]}</strong> : <em key={i++}>{m[2]}</em>);
     last = re.lastIndex;
   }
-  if (last < text.length) nodes.push(<Fragment key={i++}>{text.slice(last)}</Fragment>);
+  if (last < text.length) nodes.push(<Fragment key={i}>{text.slice(last)}</Fragment>);
   return <>{nodes}</>;
 }
 

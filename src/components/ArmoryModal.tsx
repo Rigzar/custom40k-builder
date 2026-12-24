@@ -200,10 +200,15 @@ const ArmoryCountsContext = createContext<{
   targetsTakenOf: (armName: string) => string[];
 } | null>(null);
 
-export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasVetAbilities }: Props) {
+/** Waits for the codex, so everything below runs its hooks in the same order on every render. */
+export function ArmoryModal(props: Props) {
+  const data = useArmyStore(s => s.data);
+  return data ? <ArmoryModalBody {...props} data={data} /> : null;
+}
+
+function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetAbilities, data }: Props & { data: FactionData }) {
   // Retrieve army store and resolve unit profile
-  const { data, alliedData, alliedFaction, supplementData, legacy, legacy2, alliedLegacy, archetype, alliedArchetype, traitPool, alliedTraitPool, addArmoryItem, removeArmoryItem, setLegacyArmoryLock, army, pointLimit } = useArmyStore();
-  if (!data) return null;
+  const { alliedData, alliedFaction, supplementData, legacy, legacy2, alliedLegacy, archetype, alliedArchetype, traitPool, alliedTraitPool, addArmoryItem, removeArmoryItem, setLegacyArmoryLock, army, pointLimit } = useArmyStore();
   const unitProfile = resolveUnitProfile(item, unit, useArmyStore.getState(), data);
 
   const t = useT();
@@ -952,7 +957,7 @@ export function ArmoryModal({ item, unit, onClose, filterCategory, effectiveHasV
     if (tab === 'legion') return null;
     // See inheritsHostArmory: the host's own General armory, kept as its own tab rather than
     // merged into the supplement's.
-    if (tab === 'hostGeneral') return !!data ? data.armory_general : null;
+    if (tab === 'hostGeneral') return data ? data.armory_general : null;
     // The Veteran Ability picker (filterCategory='veteran') has no tab bar of its own — the whole
     // block above is hidden behind `!filterCategory` — so it can never reach the "hostGeneral" tab
     // a Horus Heresy/Legio Titanicus unit would otherwise need. Its OWN armory_general never

@@ -251,7 +251,7 @@ export function parseEquipMods(
       // Applied only when the new value is better (lower number for saves/skills).
       // SOURCE patterns: "improves its WS value to 4+, unless it is already better"
       // and "gains ... a WS value of 4+, unless it already has one" (Living vehicle, CSM 1.13)
-      const setMatch = desc.match(/improves? its\s+(\w+)(?:\s+value)?\s+to\s+([\d+\-]+)/i)
+      const setMatch = desc.match(/improves? its\s+(\w+)(?:\s+value)?\s+to\s+([\d+-]+)/i)
         ?? desc.match(/\ban? (WS|BS) value of\s+(\d\+), unless it already has one/i);
       if (setMatch) {
         const statKey = setMatch[1].toUpperCase();
