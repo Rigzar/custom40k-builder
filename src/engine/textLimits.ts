@@ -21,12 +21,18 @@ import type { RosterEntry } from '../types/army';
 import type { Unit } from '../types/data';
 
 /** `points`: "For every 500 points of game size" floors, "For each STARTED 500 points" rounds up (the two wordings mean different things). */
-export type Anchor = { hq: true } | { units: string[] } | { points: number; started: boolean };
+/** `mark`: only the HQ units with that Mark of Chaos ("For every HQ unit with a Mark of Khorne"). */
+export type Anchor = { hq: true; mark?: string } | { units: string[] } | { points: number; started: boolean };
+type SlotKey = 'hq' | 'elites' | 'fa' | 'hs';
 export type TextLimit =
   | { kind: 'unique'; label: string }
   | { kind: 'cap'; anchor: Anchor }
   | { kind: 'requires'; anchor: Anchor }
-  | { kind: 'free'; anchor: Anchor; slot: 'hq' | 'elites' | 'fa' | 'hs' };
+  | { kind: 'free'; anchor: Anchor; slot: SlotKey }
+  /** "If an Overlord is present, up to four Crypteks can be chosen that do not occupy an HQ slot. If a Lord is present, up to two ..." */
+  | { kind: 'court'; steps: Array<{ present: string; upTo: number }>; slot: SlotKey }
+  /** "You may select up to two units with this ability for a single HQ slot. Each unit may only be taken once." */
+  | { kind: 'share'; ability: string; per: number; slot: SlotKey };
 
 /** faction -> unit names whose text limits this reader enforces (see MIGRATION above). */
 export const TEXT_DRIVEN: Record<string, { unique?: string[]; cap?: string[]; free?: string[] }> = {
@@ -36,7 +42,8 @@ export const TEXT_DRIVEN: Record<string, { unique?: string[]; cap?: string[]; fr
   // Same exemption, anchored to units instead of HQ (the old per-unit functions counted exactly these names).
   'Adeptus Mechanicus': { free: ['Servitors'] },
   'Tau Empire': { free: ['Sub-Commander', 'Ethereal Guard', 'Kroot Lone-Spear', 'Krootox Riders', 'Krootox Rampagers', 'Kroot Hounds', 'Kroot Shaper'] },
-  'Eldar': { free: ['Spiritseer'] },
+  'Eldar': { free: ['Spiritseer', 'Warlocks'] },
+  'Chaos Daemons': { free: ['Slaughterbrute'] },
   // "For every 500 points of game size, one X may be included ... that does not take up an Elite slot": a cap by game size, each unit on its own.
   'Genestealer Cults': { free: ['Abominant', 'Benefictus', 'Biophagus', 'Clamavus', 'Kelermorph', 'Locus', 'Nexos', 'Sanctus', 'Reductus Saboteur'] },
   'Chaos Space Marines': { free: ['Cultist Firebrand', 'Slaughterbound'] },
@@ -57,13 +64,18 @@ export const exactAnchor = (faction: string, unitName: string) => !!EXACT_ANCHOR
 
 const norm = (s: string) => s.replace(/[“”"']/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 
-const SLOT_WORD: Record<string, 'hq' | 'elites' | 'fa' | 'hs'> = { hq: 'hq', elite: 'elites', 'fast attack': 'fa', 'heavy support': 'hs' };
+const NUMBER: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+const count = (w: string) => NUMBER[w.toLowerCase()] ?? Number(w);
+
+const SLOT_WORD: Record<string, SlotKey> = { hq: 'hq', elite: 'elites', 'fast attack': 'fa', 'heavy support': 'hs' };
 
 /** "Servitor squad" is the unit "Servitors": compare the names without the plural and the word squad / unit. */
 const stem = (n: string) => norm(n).replace(/\b(unit of|squad|unit|brood)\b/g, '').replace(/s\b/g, '').replace(/[^a-z0-9]/g, '');
 function sameUnit(a: string, b: string): boolean { return norm(a) === norm(b) || stem(a) === stem(b); }
 
 function parseAnchor(raw: string): Anchor {
+  const marked = raw.match(/^HQ units? with an? Mark of (\w+)$/i);
+  if (marked) return { hq: true, mark: marked[1] };
   const hqMarked = /\(\s*HQ\s*\)/i.test(raw);
   const text = raw.replace(/\(\s*HQ\s*\)/i, '').replace(/\s+in the army$/i, '').replace(/\s+taken in an? [\w ]+ slot$/i, '').trim();
   // "Archon" is the Dark Eldar leader title; the sheet means any HQ selection by it and by "Dracon (HQ)".
@@ -109,7 +121,7 @@ export function textLimitsOf(unit: Unit): TextLimit[] {
     }
     if (hit) continue;
     // "For every 500 points of game size, one Abominant may be included in the army that does not take up an Elite slot."
-    m = h.match(new RegExp('^For (?:every|each)( started)? (\\d+) points(?: of)?(?: game size)?,? one (.+?) (?:unit )?may be (?:included in the army|selected|taken) (?:that does not take up|that does not occupy|without using up|without using) an? ' + SLOT, 'i'));
+    m = h.match(new RegExp('^For (?:every|each)( started)? (\\d+) points(?: of)?(?: game size)?,? (?:one|a single) (.+?) (?:unit )?may be (?:included in the army|selected|taken) (?:that does not take up|that does not occupy|without using up|without using) an? ' + SLOT, 'i'));
     if (m && sameUnit(m[3], unit.name)) { out.push({ kind: 'free', anchor: { points: Number(m[2]), started: !!m[1] }, slot: SLOT_WORD[m[4].toLowerCase()] }); continue; }
     m = h.match(/^For (?:every|each) (.+?) selection,? the army may include one (.+?) unit\b/i);
     if (m && norm(m[2]) === me) out.push({ kind: 'cap', anchor: parseAnchor(m[1]) });
@@ -124,6 +136,11 @@ export function textLimitsOf(unit: Unit): TextLimit[] {
     // "For each Lord or Skorpekh Lord, a Hexmark Destroyer can be chosen that does not occupy an elite slot." (Royal Assassin)
     m = body.match(new RegExp('^For (?:every|each) (.+?)(?: in the army)?, (?:one|an?|a single) (.+?) (?:unit |squad )?(?:may|can) be (?:selected|taken|chosen) that does not occupy an? ' + SLOT_A, 'i'));
     if (m && sameUnit(m[2], unit.name)) { out.push({ kind: 'free', anchor: parseAnchor(m[1]), slot: SLOT_WORD[m[3].toLowerCase()] }); continue; }
+    // Royal Court (Necrons) and Ringleader (Genestealer Cults): see the two kinds above.
+    const steps = [...body.matchAll(new RegExp('\\bIf an? (.+?) is present, up to (\\w+) (.+?) (?:can|may) be chosen that do not occupy an? ' + SLOT_A, 'gi'))].filter(s => sameUnit(s[3], unit.name));
+    if (steps.length) { out.push({ kind: 'court', steps: steps.map(s => ({ present: s[1], upTo: count(s[2]) })), slot: SLOT_WORD[steps[0][4].toLowerCase()] }); continue; }
+    m = String(raw).trim().match(new RegExp('^([A-Za-z\' -]{2,40}):\\s*You may select up to (\\w+) units with this ability for a single ' + SLOT_A, 'i'));
+    if (m) { out.push({ kind: 'share', ability: m[1].trim(), per: count(m[2]), slot: SLOT_WORD[m[3].toLowerCase()] }); continue; }
     // "For every \"Eightbound\" unit, you may select one Slaughterbound without using up an Elite slot." (Possessed Lord)
     m = body.match(new RegExp('^For (?:every|each) ["“]?(.+?)["”]?(?: unit)?, you may select one (.+?) without using up an? ' + SLOT_A, 'i'));
     if (m && sameUnit(m[2], unit.name)) out.push({ kind: 'free', anchor: parseAnchor(m[1]), slot: SLOT_WORD[m[3].toLowerCase()] });
@@ -163,9 +180,9 @@ export function entryNames(e: RosterEntry, unit: Unit | null | undefined): strin
 }
 
 /** How many entries of the army the anchor names. `isHq` is the caller's own test for "occupies an HQ selection". */
-export function anchorCount(anchor: Anchor, army: RosterEntry[], isHq: (e: RosterEntry) => boolean, exact = false, namesOf: (e: RosterEntry) => string[] = e => [e.unitName]): number {
+export function anchorCount(anchor: Anchor, army: RosterEntry[], isHq: (e: RosterEntry) => boolean, exact = false, namesOf: (e: RosterEntry) => string[] = e => [e.unitName], markOf: (e: RosterEntry) => string | null | undefined = e => e.mark): number {
   if ('points' in anchor) return 0; // counted against the game size by the caller, see pointsCap
-  if ('hq' in anchor) return army.filter(e => !e.factionSource && isHq(e)).length;
+  if ('hq' in anchor) return army.filter(e => !e.factionSource && isHq(e) && (!anchor.mark || markOf(e) === anchor.mark)).length;
   const names = anchor.units.map(norm);
   // The sheet may say "Master Shaper" for the unit "Kroot Master Shaper": a trailing word-aligned match counts too.
   return army.filter(e => !e.factionSource && namesOf(e).map(norm).some(own => names.some(n => own === n || (!exact && own.endsWith(' ' + n))))).length;

@@ -1,11 +1,11 @@
 /** GH#261: Ringleader units share one HQ slot, and Synaptic Resonance is psyker-only. */
 import { FACTION_LOADERS } from '../src/data/loaders';
-import { computeRingleaderFreeSlots } from '../src/engine/validators';
+import { computeTextDrivenFreeSlots } from '../src/engine/validators';
 import { isPsykerOnlyTrait } from '../src/engine/traitEffects';
 (async () => {
   const d: any = await (FACTION_LOADERS as any)['genestealer_cults']();
   const mk = (id: string, n: string): any => ({ id, unitName: n, slot: 'HQ', size: 1, optionQty: {}, armory: [], traits: [], powers: [], prayers: [], pacts: [] });
-  const credit = (...n: string[]) => computeRingleaderFreeSlots(n.map((x, i) => mk('u' + i, x)), d).hq;
+  const credit = (...n: string[]) => computeTextDrivenFreeSlots(n.map((x, i) => mk('u' + i, x)), d, undefined as any).hq;
   const fails: string[] = [];
   if (credit('Magus', 'Primus') !== 1) fails.push('Magus + Primus must share one HQ slot');
   if (credit('Magus', 'Primus', 'Acolyte Iconward') !== 1) fails.push('three Ringleaders fill two slots (credit 1)');

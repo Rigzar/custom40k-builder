@@ -16,34 +16,28 @@ import { ASSASSIN_NAMES, cdHeraldRule, countInfantrySelections } from './slotUsa
 type Rule = ReturnType<typeof getArchetypeRule>;
 
 /**
- * CD-only: compute HQ and FA slots freed by the three special rules.
+ * CD-only: compute the HQ slots freed by Entourage and Herald (Bound Beast is read from its own sentence, see textLimits.ts).
  *   Entourage  — per-god: each Greater Daemon frees the number of Heralds of the same god that the sheet's Entourage line names (one, or up to two).
  *   Herald     — remaining heralds pair up, every 2 sharing 1 HQ slot (save = floor(n/2)).
- *   Bound Beast— each HQ unit with Mark of Khorne frees 1 Slaughterbrute from the FA slot count.
  *
- * Subtract .hq / .fa from getSlotUsage() before comparing to limits.
+ * Subtract .hq from getSlotUsage() before comparing to limits.
  * .notes can be surfaced as 'ok' validation messages.
  */
 export function computeCdFreeSlots(
   army: RosterEntry[],
   data: FactionData,
-  rule: Rule,
-): { hq: number; fa: number; notes: string[] } {
-  if (data.faction !== 'Chaos Daemons') return { hq: 0, fa: 0, notes: [] };
+): { hq: number; notes: string[] } {
+  if (data.faction !== 'Chaos Daemons') return { hq: 0, notes: [] };
 
   const greaterDaemonsByGod: Record<string, number> = {};
   const heraldsByGod: Record<string, number> = {};
   const perGreaterByGod: Record<string, number> = {};
   const pairableByGod: Record<string, number> = {};
-  let khorneHqCount = 0;
-  let slaughterbruteCount = 0;
 
   for (const item of army) {
     if (item.factionSource) continue;
     const u = resolveUnit(item, data);
     if (!u) continue;
-    const abilities = u.abilities ?? [];
-
     // A Herald is NOT a Greater Daemon, however much its rules text talks about one. Entourage
     // reads "For each Greater Daemon of the same Chaos god...", so searching the ability text for
     // "greater daemon" matched every Herald and let each one count as a Greater Daemon of its own
@@ -62,14 +56,6 @@ export function computeCdFreeSlots(
       perGreaterByGod[u.locked_mark] = Math.max(perGreaterByGod[u.locked_mark] ?? 0, heraldRule.perGreater);
       if (heraldRule.pairs) pairableByGod[u.locked_mark] = (pairableByGod[u.locked_mark] ?? 0) + 1;
     }
-    // Khorne HQ count — for Bound Beast
-    const effSlot = applyVariantSlotOverride(item, u, getEffectiveSlotFor(item, rule), rule);
-    if (effSlot === 'HQ') {
-      const mark = u.locked_mark ?? item.mark;
-      if (mark === 'Khorne') khorneHqCount++;
-    }
-    // Bound Beast bearers (Slaughterbrutes)
-    if (abilities.some(a => /\bbound beast\b/i.test(a))) slaughterbruteCount++;
   }
 
   const notes: string[] = [];
@@ -96,13 +82,7 @@ export function computeCdFreeSlots(
     );
   }
 
-  // ── Bound Beast: each Khorne HQ frees 1 Slaughterbrute from the FA slot ────────
-  const faFree = Math.min(slaughterbruteCount, khorneHqCount);
-  if (faFree > 0) {
-    notes.push(`Bound Beast: ${faFree} Slaughterbrute(s) occupy no Fast Attack slot.`);
-  }
-
-  return { hq: entourageFree + heraldSaving, fa: faFree, notes };
+  return { hq: entourageFree + heraldSaving, notes };
 }
 
 
@@ -143,40 +123,6 @@ export function computeAssassinFreeSlots(
     elites: 0,
     notes: [`"Cults Abominatioe"/"Execution Force": Assassin selection (${total} unit${total === 1 ? '' : 's'}) occupies a single Elite slot.`],
   };
-}
-
-/**
- * Eldar Warlocks: "For every 500 points of game size, a single Warlock may be included in
- * the army that does not take up an Elite slot." (Warlocks.ods) — a composition rule, not a
- * wargear purchase: the option itself costs 0 (see warlocks.ts's inline_pts), and how many
- * Warlock entries can claim the exemption is capped by the army's configured game size
- * (`state.pointLimit`), not by anything purchasable. Mirrors computeAssassinFreeSlots' pattern
- * (collapse N flagged entries → a slot credit), but the credit is additionally capped at
- * floor(pointLimit / 500) rather than unconditional.
- */
-export function computeEldarWarlockFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-  pointLimit: number,
-): { elites: number; notes: string[] } {
-  if (data.faction !== 'Eldar') return { elites: 0, notes: [] };
-  let flagged = 0;
-  for (const item of army) {
-    const u = resolveUnit(item, data);
-    if (!u || u.name !== 'Warlocks') continue;
-    const gi = u.option_groups.findIndex(g => /does not take up an Elite slot/i.test(g.header));
-    if (gi < 0) continue;
-    if (item.optionQty?.[gi]?.['__inline']) flagged++;
-  }
-  if (flagged === 0) return { elites: 0, notes: [] };
-  if (!pointLimit) return { elites: flagged, notes: [] };
-  const cap = Math.floor(pointLimit / 500);
-  const credited = Math.min(flagged, cap);
-  const notes = [`Warlocks: ${credited} of ${flagged} "no Elite slot" pick${flagged === 1 ? '' : 's'} credited (1 per 500pts of game size, ${pointLimit}pts → max ${cap}).`];
-  if (flagged > cap) {
-    notes.push(`Warlocks: ${flagged - cap} extra "no Elite slot" pick${flagged - cap === 1 ? '' : 's'} exceed the game-size cap and still occupy a normal Elite slot.`);
-  }
-  return { elites: credited, notes };
 }
 
 /**
@@ -223,59 +169,6 @@ export function computeCommissarFreeSlots(
   // the anchor means giving that function the army state it does not currently receive; logged
   // rather than bolted on, since erring strict cannot make an illegal list look legal.
   return { elites: 0, notes };
-}
-
-/**
- * Necrons Royal Court: Crypteks, Royal Wardens, and Lords can be taken without using an HQ slot
- * when an Overlord (= a Lord that took the Overlord upgrade, option_groups[0] __inline) or a
- * Lord is present.
- *   • Overlord present → up to 4 Crypteks free + up to 4 Royal Wardens free + up to 4 extra Lords free
- *   • Lord present (no Overlord) → up to 2 Crypteks free + up to 2 Royal Wardens free
- * Source: ability text on Cryptek, Royal Warden, and Lord datasheets.
- */
-export function computeRoyalCourtFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-): { hq: number; notes: string[] } {
-  if (data.faction !== 'Necrons') return { hq: 0, notes: [] };
-  const hasAnyLord = army.some(i => i.unitName === 'Lord' && !i.factionSource);
-  if (!hasAnyLord) return { hq: 0, notes: [] };
-  // Overlord = a Lord that activated its Overlord upgrade (option_groups[0], __inline)
-  const hasOverlord = army.some(i => i.unitName === 'Lord' && !i.factionSource && !!i.optionQty?.[0]?.['__inline']);
-  const label = hasOverlord ? 'Overlord' : 'Lord';
-  const cap = hasOverlord ? 4 : 2;
-  const notes: string[] = [];
-  let hq = 0;
-
-  const cryptekCount = army.filter(i => i.unitName === 'Cryptek' && !i.factionSource).length;
-  if (cryptekCount > 0) {
-    const free = Math.min(cryptekCount, cap);
-    hq += free;
-    notes.push(`Royal Court (${label}): ${free} of ${cryptekCount} Cryptek${cryptekCount === 1 ? '' : 's'} exempted from HQ slot (max ${cap}).`);
-    if (cryptekCount > cap) notes.push(`Royal Court: ${cryptekCount - cap} extra Cryptek${cryptekCount - cap === 1 ? '' : 's'} exceed the cap and still occupy a normal HQ slot.`);
-  }
-
-  const wardenCount = army.filter(i => i.unitName === 'Royal Warden' && !i.factionSource).length;
-  if (wardenCount > 0) {
-    const free = Math.min(wardenCount, cap);
-    hq += free;
-    notes.push(`Royal Court (${label}): ${free} of ${wardenCount} Royal Warden${wardenCount === 1 ? '' : 's'} exempted from HQ slot (max ${cap}).`);
-    if (wardenCount > cap) notes.push(`Royal Court: ${wardenCount - cap} extra Royal Warden${wardenCount - cap === 1 ? '' : 's'} exceed the cap and still occupy a normal HQ slot.`);
-  }
-
-  // Lords: if Overlord present, up to 4 other Lords (non-Overlord) are free
-  if (hasOverlord) {
-    const extraLords = army.filter(i => i.unitName === 'Lord' && !i.factionSource && !i.optionQty?.[0]?.['__inline']).length;
-    if (extraLords > 0) {
-      const lordCap = 4;
-      const free = Math.min(extraLords, lordCap);
-      hq += free;
-      notes.push(`Royal Court (Overlord): ${free} of ${extraLords} extra Lord${extraLords === 1 ? '' : 's'} exempted from HQ slot (max ${lordCap}).`);
-      if (extraLords > lordCap) notes.push(`Royal Court: ${extraLords - lordCap} extra Lord${extraLords - lordCap === 1 ? '' : 's'} exceed the cap and still occupy a normal HQ slot.`);
-    }
-  }
-
-  return { hq, notes };
 }
 
 /**
@@ -389,23 +282,6 @@ export interface FreeSlotAdjustments {
  * otherwise", so both callers zero the whole adjustment in Skirmish — see their `slotAdj`.
  */
 /**
- * Genestealer Cults RINGLEADER (Magus, Primus, Acolyte Iconward): "You may select up to two units with this ability for a single HQ
- * slot. Each unit may only be taken once." Two different Ringleader units share one HQ slot, so each pair hands one slot back.
- * (GitHub #261: a Magus and a Primus counted as two HQ slots.)
- */
-export function computeRingleaderFreeSlots(army: RosterEntry[], data: FactionData): { hq: number; notes: string[] } {
-  if (data.faction !== 'Genestealer Cults') return { hq: 0, notes: [] };
-  const names = new Set<string>();
-  for (const item of army) {
-    if (item.factionSource) continue;
-    const u = resolveUnit(item, data);
-    if (u && (u.abilities ?? []).some(a => /^Ringleader:/i.test(String(a).trim()))) names.add(u.name);
-  }
-  const pairs = Math.floor(names.size / 2);
-  return pairs ? { hq: pairs, notes: [`Ringleader: ${[...names].join(', ')} — ${pairs} pair${pairs === 1 ? '' : 's'} share one HQ slot.`] } : { hq: 0, notes: [] };
-}
-
-/**
  * The "does not occupy an Elite slot" sentences read straight off the datasheet (see textLimits.ts), for the units that
  * had no function of their own. Imperial Guard Preacher: "For each HQ selection, one Preacher may be selected that does
  * not occupy an Elite slot." The credit is the smaller of the units taken and the selections that anchor them.
@@ -419,10 +295,31 @@ export function computeTextDrivenFreeSlots(
   const out = { hq: 0, elites: 0, fa: 0, hs: 0, notes: [] as string[] };
   const seen = new Set<string>();
   const SLOT_NAME = { hq: 'HQ', elites: 'Elite', fa: 'Fast Attack', hs: 'Heavy Support' } as const;
+  const isHq = (e: RosterEntry) => { const eu = resolveUnit(e, data), slot = getEffectiveSlotFor(e, rule); return (eu ? applyVariantSlotOverride(e, eu, slot, rule) : slot) === 'HQ'; };
+  const names = (e: RosterEntry) => entryNames(e, resolveUnit(e, data));
+  const shared = new Map<string, { per: number; slot: keyof typeof SLOT_NAME; units: Set<string> }>();
   for (const item of army) {
     if (item.factionSource || seen.has(item.unitName)) continue;
     const u = resolveUnit(item, data);
-    if (!u || !textDriven(data.faction, u.name, 'free')) continue;
+    if (!u) continue;
+    for (const l of textLimitsOf(u)) {
+      if (l.kind === 'share') {
+        const s = shared.get(l.ability) ?? { per: l.per, slot: l.slot, units: new Set<string>() };
+        shared.set(l.ability, { ...s, units: s.units.add(u.name) });
+      } else if (l.kind === 'court') {
+        seen.add(item.unitName);
+        const present = l.steps.filter(s => army.some(e => !e.factionSource && names(e).includes(s.present)));
+        if (!present.length) continue;
+        const top = present.reduce((a, b) => (b.upTo > a.upTo ? b : a));
+        // The unit that IS the Overlord is the one that opens the court: it keeps its own slot.
+        const have = army.filter(e => !e.factionSource && e.unitName === item.unitName && !e.declineFreeSlot && !(top.present !== e.unitName && names(e).includes(top.present))).length;
+        const got = Math.min(have, top.upTo);
+        out[l.slot] += got;
+        if (have) out.notes.push(`${u.name}: ${got} of ${have} exempted from the ${SLOT_NAME[l.slot]} slot (${top.present} present, up to ${top.upTo}).`);
+        if (have > got) out.notes.push(`${u.name}: ${have - got} extra exceed the cap and still occupy a normal ${SLOT_NAME[l.slot]} slot.`);
+      }
+    }
+    if (seen.has(item.unitName) || !textDriven(data.faction, u.name, 'free')) continue;
     seen.add(item.unitName);
     const lim = textLimitsOf(u).find(l => l.kind === 'free');
     if (!lim || lim.kind !== 'free') continue;
@@ -438,16 +335,23 @@ export function computeTextDrivenFreeSlots(
       if (have > cap) out.notes.push(`${u.name}: ${have - cap} extra unit${have - cap === 1 ? '' : 's'} exceed the game-size cap and still occupy a normal ${SLOT_NAME[lim.slot]} slot.`);
       continue;
     }
-    const anchors = anchorCount(lim.anchor, army, e => getEffectiveSlotFor(e, rule) === 'HQ', exactAnchor(data.faction, u.name), e => entryNames(e, resolveUnit(e, data)));
+    const anchors = anchorCount(lim.anchor, army, e => isHq(e), exactAnchor(data.faction, u.name), names, e => resolveUnit(e, data)?.locked_mark ?? e.mark);
     const credited = Math.min(have, anchors);
-    const label = 'units' in lim.anchor ? lim.anchor.units.join('/') : 'HQ selection';
+    const label = 'units' in lim.anchor ? lim.anchor.units.join('/') : lim.anchor.mark ? `HQ unit with a Mark of ${lim.anchor.mark}` : 'HQ selection';
     const ratio = 'units' in lim.anchor ? `1 per ${label}, have ${anchors}` : `1 per ${label}`;
     if (credited > 0) {
       out[lim.slot] += credited;
       out.notes.push(`${u.name}: ${credited} of ${have} unit${have === 1 ? '' : 's'} exempted from the ${SLOT_NAME[lim.slot]} slot (${ratio}).`);
     }
     // A unit-anchored exemption with no anchor in the army stays silent, as the old per-unit functions did.
-    if (have > credited && (credited > 0 || !('units' in lim.anchor))) out.notes.push(`${u.name}: ${have - credited} extra unit${have - credited === 1 ? '' : 's'} exceed the ${'units' in lim.anchor ? label : 'HQ-selection'} ratio and still occupy a normal ${SLOT_NAME[lim.slot]} slot.`);
+    if (have > credited && (credited > 0 || !('units' in lim.anchor))) out.notes.push(`${u.name}: ${have - credited} extra unit${have - credited === 1 ? '' : 's'} exceed the ${'units' in lim.anchor || lim.anchor.mark ? label : 'HQ-selection'} ratio and still occupy a normal ${SLOT_NAME[lim.slot]} slot.`);
+  }
+  // Two different units with the ability share a slot, so each full group hands back all but one.
+  for (const [ability, g] of shared) {
+    const groups = Math.floor(g.units.size / g.per);
+    if (!groups) continue;
+    out[g.slot] += groups * (g.per - 1);
+    out.notes.push(`${ability}: ${[...g.units].join(', ')} — ${g.per} of them share one ${SLOT_NAME[g.slot]} slot.`);
   }
   return out;
 }
@@ -463,27 +367,24 @@ export function computeFreeSlotAdjustments(
   const pts = state.pointLimit;
   // In an allied detachment the Daemons' Entourage / Herald are already counted by getSlotUsage (alliedCdFreeHeraldIds), by id,
   // and the Legendary Retinue is a primary-army mechanism: leaving it out stops it being subtracted twice.
-  const cd              = alliedScope ? { hq: 0, fa: 0, notes: [] as string[] } : computeCdFreeSlots(army, data, rule);
+  const cd              = alliedScope ? { hq: 0, notes: [] as string[] } : computeCdFreeSlots(army, data);
   const assassin        = computeAssassinFreeSlots(army, data);
-  const warlock         = computeEldarWarlockFreeSlots(army, data, pts);
   const archetypeHq     = computeArchetypeHqFreeSlots(army, rule, pts);
   const commissar       = computeCommissarFreeSlots(army, data, state);
-  const royalCourt      = computeRoyalCourtFreeSlots(army, data);
   const hqShared        = computeArchetypeHqSharedSlots(army, rule);
   const retinue         = alliedScope ? { hq: 0, notes: [] as string[] } : computeRetinueFreeSlots(army, data);
-  const ringleader      = computeRingleaderFreeSlots(army, data);
   const textFree        = computeTextDrivenFreeSlots(army, data, rule, pts);
 
   return {
-    hq: textFree.hq + cd.hq + archetypeHq.hq + royalCourt.hq + hqShared.hq + retinue.hq + ringleader.hq,
-    elites: textFree.elites + assassin.elites + warlock.elites + commissar.elites,
-    fa: textFree.fa + cd.fa,
+    hq: textFree.hq + cd.hq + archetypeHq.hq + hqShared.hq + retinue.hq,
+    elites: textFree.elites + assassin.elites + commissar.elites,
+    fa: textFree.fa,
     hs: textFree.hs,
     troops: 0,
     notes: [
-      ...cd.notes, ...assassin.notes, ...warlock.notes,
+      ...cd.notes, ...assassin.notes,
       ...archetypeHq.notes, ...commissar.notes,
-      ...royalCourt.notes, ...hqShared.notes, ...retinue.notes, ...ringleader.notes,
+      ...hqShared.notes, ...retinue.notes,
       ...textFree.notes,
     ],
   };
