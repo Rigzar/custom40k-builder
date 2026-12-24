@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = '';
+export const REVISION = 'a';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -49,7 +49,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       "ADEPTUS SORORITAS, RITES OF FIRE (GH#348). The range increase now appears on the weapon profiles (Flamer 12\", Heavy flamer 15\", Hand flamer 7.5\"). The T'au trait Blacklight Markers had the same problem and now lengthens the Markerlights.",
       "ADEPTUS SORORITAS, THE HOLY TRINITY (GH#347). Its three traits were only applied and charged to the Crusaders. Every unit now carries them, and each non-character unit pays 10 points for the three. The Legacy names them, so they can no longer be swapped or lost by changing the battle type, and an allied Sororitas detachment gets them too. It is not available in Skirmish, where an army has one trait.",
       "ADEPTUS SORORITAS, GEMINAE SUPERIA (GH#350). Bound by Faith: they no longer pay points for army traits.",
-      "SHEETS OF DECEMBER 24 (Space Marines 1.22, Orks 1.10, Knight Households 1.2, Core Rules 1.51). Assault Squad: any model may take a Flamer (+3) or a Plasma pistol (+11) instead of its Bolt pistol, and one in five an Eviscerator (+11). Dreadnought: the Dreadfire flamer (+7). Eldar Swooping Hawks: the Exarch's own row says 62 points. Item texts of the Imperial Guard, Inquisition, Chaos Space Marines and Necrons follow the sheets.",
+      "SHEETS OF DECEMBER 24 (Space Marines 1.22, Adeptus Sororitas 1.5, Orks 1.10, Knight Households 1.2, Core Rules 1.51). Assault Squad: any model may take a Flamer (+3) or a Plasma pistol (+11) instead of its Bolt pistol, and one in five an Eviscerator (+11). Dreadnought: the Dreadfire flamer (+7). Eldar Swooping Hawks: the Exarch's own row says 62 points. Item texts of the Imperial Guard, Inquisition, Chaos Space Marines and Necrons follow the sheets.",
       "WARD SAVES THAT ONLY HOLD SOMETIMES. \"Ward(5+) against ranged attacks\" or \"in melee\" was printed as the model's normal ward save once the sheets moved to the new spelling. It now stays as text: Corsair Voidreavers and Voidscarred, Storm Guardians, Dire Avengers and Shining Spears, Exorcists, Knight Households Lancers, and T'au Shield Drones.",
       "ONE PLAGUE, ONE CREST. Armory items that exclude each other (\"Can not be taken together with other plagues\", \"Limit one crest per model\") are now blocked in the Armory with the reason, and reported in lists that already have two.",
       "CHAOS SPACE MARINES, ABADDON'S CHOSEN. Four HQ selections with four different Marks are required; the fifth is free, as the sheet says. Iron Within, Iron Without no longer warns twice about the same unit.",

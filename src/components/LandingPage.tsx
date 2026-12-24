@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v198_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v198a_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,106 +56,166 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: Apparitions, Freeblade allies and free Elite slots read from the sheets",
-    intro: "Three things that read as rules now work: the Apparitions ward save, a Freeblade allied detachment and the free Elite slot of the Arco-flagellants.",
+    title: "{v}: Adeptus Sororitas fixes and the sheets of December 24",
+    intro: "The Holy Trinity, Rites of Fire and the Sororitas ward saves now follow their rules, and Space Marines, Orks and Knight Households are on their latest sheets.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Ward saves with a condition", "\"Ward(5+) against ranged attacks\" or \"in melee\" stays as text instead of showing as the normal ward save (Corsairs, Storm Guardians, Exorcists, T'au Shield Drones...)."],
+        ["Weapon abilities", "A missing comma in a sheet no longer hides the second ability: Hekaton Land Fortress AT(4), Y'vahra Sunder(1)."],
+        ["Army check in your language", "About forty messages that were always in English are now translated."],
         ["Army limits", "The free-slot sentences of the Crusaders, Arco-flagellants, Geminae Superia, Einhyr Champion, Tyrant Guard Brood and Voidmaster are read from the sheet itself."],
         ["Options that need a Mark", "A weapon marked \"(Nurgle only)\" now says it is only available with that Mark, instead of the opposite."],
       ] },
       { label: "Space Marines", rows: [
+        ["Sheet 1.22", "Assault Squad: Flamer, Plasma pistol and Eviscerator options. Dreadnought: Dreadfire flamer."],
         ["Apparitions (GH#346)", "The Warded it gives now shows a 6+ ward save, or improves the one the unit already has."],
       ] },
       { label: "Knight Households", rows: [
         ["Freeblade as an ally (GH#344)", "It is no longer reported as missing Troops and its Knight is accepted."],
       ] },
       { label: "Adeptus Sororitas", rows: [
+        ["The Holy Trinity (GH#347)", "Its three traits apply to every unit and are fixed by the Legacy. Not available in Skirmish, as the author confirmed."],
+        ["Rites of Fire (GH#348)", "The longer range now shows on the weapon profiles."],
+        ["Dogmata (GH#349)", "Shows her 6+ ward save; the 5+ only holds near an objective."],
+        ["Geminae Superia (GH#350)", "They no longer pay points for army traits."],
         ["Arco-flagellants", "One unit for each Missionary or Preacher no longer takes an Elite slot, like the Crusaders."],
+      ] },
+      { label: "Chaos Space Marines", rows: [
+        ["Armory", "A model can carry only one plague; the second is blocked with the reason."],
+        ["Abaddon's Chosen", "Four HQs with four different Marks; the fifth is free."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Apparitions, Freeblade als Verbündete und freie Elite-Slots aus den Datenblättern",
-    intro: "Drei Dinge, die als Regel dastanden, funktionieren jetzt: der Ward-Save von Apparitions, ein Verbündeten-Kontingent mit Freeblade und der freie Elite-Slot der Arco-flagellants.",
+    title: "{v}: Korrekturen für Adeptus Sororitas und die Sheets vom 24. Dezember",
+    intro: "The Holy Trinity, Rites of Fire und die Ward-Saves der Sororitas folgen jetzt ihren Regeln, und Space Marines, Orks und Knight Households sind auf dem neuesten Stand.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
+        ["Ward-Saves mit Bedingung", "\"Ward(5+) against ranged attacks\" oder \"in melee\" bleibt Text und wird nicht mehr als normaler Ward-Save gezeigt (Corsairs, Storm Guardians, Exorcists, T'au Shield Drones ...)."],
+        ["Waffenfähigkeiten", "Ein fehlendes Komma im Sheet verbirgt nicht mehr die zweite Fähigkeit: Hekaton Land Fortress AT(4), Y'vahra Sunder(1)."],
+        ["Armeeprüfung in deiner Sprache", "Rund vierzig Meldungen, die immer auf Englisch waren, sind jetzt übersetzt."],
         ["Armeelimits", "Die Sätze zum freien Slot von Crusaders, Arco-flagellants, Geminae Superia, Einhyr Champion, Tyrant Guard Brood und Voidmaster werden direkt aus dem Datenblatt gelesen."],
         ["Optionen, die ein Mal brauchen", "Eine Waffe mit \"(Nurgle only)\" sagt jetzt, dass sie nur mit diesem Mal verfügbar ist, statt des Gegenteils."],
       ] },
       { label: "Space Marines", rows: [
+        ["Sheet 1.22", "Assault Squad: Optionen für Flamer, Plasma pistol und Eviscerator. Dreadnought: Dreadfire flamer."],
         ["Apparitions (GH#346)", "Das Warded, das es gibt, zeigt jetzt einen 6+-Ward-Save oder verbessert den, den die Einheit schon hat."],
       ] },
       { label: "Knight Households", rows: [
         ["Freeblade als Verbündete (GH#344)", "Es wird nicht mehr als fehlende Troops gemeldet und sein Knight wird akzeptiert."],
       ] },
       { label: "Adeptus Sororitas", rows: [
+        ["The Holy Trinity (GH#347)", "Die drei Traits gelten für jede Einheit und sind durch die Legacy festgelegt. In Skirmish nicht verfügbar, wie der Autor bestätigt hat."],
+        ["Rites of Fire (GH#348)", "Die größere Reichweite steht jetzt in den Waffenprofilen."],
+        ["Dogmata (GH#349)", "Zeigt ihren 6+-Ward-Save; die 5+ gilt nur nahe einem Missionsziel."],
+        ["Geminae Superia (GH#350)", "Sie zahlen keine Punkte mehr für Armee-Traits."],
         ["Arco-flagellants", "Eine Einheit je Missionary oder Preacher belegt keinen Elite-Slot mehr, wie die Crusaders."],
+      ] },
+      { label: "Chaos Space Marines", rows: [
+        ["Armory", "Ein Modell kann nur eine Plague tragen; die zweite ist mit Begründung gesperrt."],
+        ["Abaddon's Chosen", "Vier HQs mit vier verschiedenen Marks; das fünfte ist frei."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: Apparitions, Freeblade como aliado y huecos de Elite gratis leídos de las hojas",
-    intro: "Tres cosas que estaban escritas como regla ya funcionan: la salvación de ward de Apparitions, un destacamento aliado Freeblade y el hueco de Elite gratis de las Arco-flagellants.",
+    title: "{v}: arreglos de Adeptus Sororitas y las hojas del 24 de diciembre",
+    intro: "The Holy Trinity, Rites of Fire y las salvaciones de ward de las Sororitas ya siguen sus reglas, y Space Marines, Orks y Knight Households están en su última hoja.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Salvaciones de ward con condición", "\"Ward(5+) against ranged attacks\" o \"in melee\" se queda como texto y ya no sale como la salvación normal (Corsairs, Storm Guardians, Exorcists, Shield Drones de T'au...)."],
+        ["Habilidades de arma", "Una coma olvidada en la hoja ya no esconde la segunda habilidad: Hekaton Land Fortress AT(4), Y'vahra Sunder(1)."],
+        ["Avisos del ejército en tu idioma", "Unos cuarenta mensajes que salían siempre en inglés ya están traducidos."],
         ["Límites del ejército", "Las frases de hueco gratis de Crusaders, Arco-flagellants, Geminae Superia, Einhyr Champion, Tyrant Guard Brood y Voidmaster se leen de la propia hoja."],
         ["Opciones que piden una Marca", "Un arma marcada \"(Nurgle only)\" ahora dice que solo está disponible con esa Marca, en lugar de lo contrario."],
       ] },
       { label: "Space Marines", rows: [
+        ["Hoja 1.22", "Assault Squad: opciones de Flamer, Plasma pistol y Eviscerator. Dreadnought: Dreadfire flamer."],
         ["Apparitions (GH#346)", "El Warded que da ahora muestra una salvación de ward 6+, o mejora la que la unidad ya tiene."],
       ] },
       { label: "Knight Households", rows: [
         ["Freeblade como aliado (GH#344)", "Ya no se avisa de que faltan Troops y se acepta su Knight."],
       ] },
       { label: "Adeptus Sororitas", rows: [
+        ["The Holy Trinity (GH#347)", "Sus tres traits se aplican a todas las unidades y los fija la Legacy. No está disponible en Skirmish, como confirmó el autor."],
+        ["Rites of Fire (GH#348)", "El alcance extra ya aparece en los perfiles de arma."],
+        ["Dogmata (GH#349)", "Muestra su salvación de ward 6+; la de 5+ solo vale cerca de un objetivo."],
+        ["Geminae Superia (GH#350)", "Ya no pagan puntos por los traits del ejército."],
         ["Arco-flagellants", "Una unidad por cada Missionary o Preacher ya no ocupa un hueco de Elite, como las Crusaders."],
+      ] },
+      { label: "Chaos Space Marines", rows: [
+        ["Armería", "Un modelo solo puede llevar una plague; la segunda se bloquea con su motivo."],
+        ["Abaddon's Chosen", "Cuatro HQ con cuatro Marks distintas; la quinta es libre."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: Apparitions, Freeblade в союзниках и бесплатные слоты Элиты из таблиц",
-    intro: "Три вещи, которые были записаны как правило, теперь работают: ward-спасбросок Apparitions, союзный отряд Freeblade и бесплатный слот Элиты у Arco-flagellants.",
+    title: "{v}: исправления Adeptus Sororitas и таблицы от 24 декабря",
+    intro: "The Holy Trinity, Rites of Fire и ward-спасброски Sororitas теперь следуют своим правилам, а Space Marines, Orks и Knight Households обновлены до последних таблиц.",
     install: "",
     sections: [
       { label: "Общее", rows: [
+        ["Ward-спасброски с условием", "\"Ward(5+) against ranged attacks\" или \"in melee\" остаётся текстом и больше не показывается как обычный ward-спасбросок (Corsairs, Storm Guardians, Exorcists, Shield Drones T'au...)."],
+        ["Способности оружия", "Пропущенная в таблице запятая больше не скрывает вторую способность: Hekaton Land Fortress AT(4), Y'vahra Sunder(1)."],
+        ["Проверка армии на вашем языке", "Около сорока сообщений, которые всегда были на английском, теперь переведены."],
         ["Лимиты армии", "Фразы о бесплатном слоте у Crusaders, Arco-flagellants, Geminae Superia, Einhyr Champion, Tyrant Guard Brood и Voidmaster теперь читаются прямо из таблицы."],
         ["Опции, требующие Метку", "Оружие с пометкой \"(Nurgle only)\" теперь сообщает, что доступно только с этой Меткой, а не наоборот."],
       ] },
       { label: "Space Marines", rows: [
+        ["Таблица 1.22", "Assault Squad: опции Flamer, Plasma pistol и Eviscerator. Dreadnought: Dreadfire flamer."],
         ["Apparitions (GH#346)", "Выдаваемый ими Warded теперь даёт ward-спасбросок 6+ или улучшает уже имеющийся."],
       ] },
       { label: "Knight Households", rows: [
         ["Freeblade как союзник (GH#344)", "Больше не сообщается о нехватке Troops, его Knight принимается."],
       ] },
       { label: "Adeptus Sororitas", rows: [
+        ["The Holy Trinity (GH#347)", "Три её черты действуют на каждый отряд и заданы самой Legacy. Недоступна в Skirmish, как подтвердил автор."],
+        ["Rites of Fire (GH#348)", "Увеличенная дальность теперь видна в профилях оружия."],
+        ["Dogmata (GH#349)", "Показан её ward-спасбросок 6+; 5+ действует только рядом с целью миссии."],
+        ["Geminae Superia (GH#350)", "Больше не платят очки за черты армии."],
         ["Arco-flagellants", "Один отряд на каждого Missionary или Preacher больше не занимает слот Элиты, как и Crusaders."],
+      ] },
+      { label: "Chaos Space Marines", rows: [
+        ["Armory", "Модель может нести только одну plague; вторая блокируется с указанием причины."],
+        ["Abaddon's Chosen", "Четыре HQ с четырьмя разными Marks; пятый свободный."],
       ] },
     ],
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: Apparitions、同盟軍のFreeblade、シートから読むエリート枠の無料化",
-    intro: "ルールとして書かれていた3つが動くようになりました:Apparitionsのウォードセーブ、同盟分遣隊のFreeblade、Arco-flagellantsの無料エリート枠。",
+    title: "{v}: Adeptus Sororitasの修正と12月24日のシート",
+    intro: "The Holy Trinity、Rites of Fire、Sororitasのウォードセーブがルールどおりになり、Space Marines、Orks、Knight Householdsが最新のシートになりました。",
     install: "",
     sections: [
       { label: "全般", rows: [
+        ["条件つきのウォードセーブ", "\"Ward(5+) against ranged attacks\" や \"in melee\" は文章のままとなり、通常のウォードセーブとして表示されません(Corsairs、Storm Guardians、Exorcists、T'auのShield Dronesなど)。"],
+        ["武器アビリティ", "シートのカンマ抜けで2つ目のアビリティが隠れなくなりました:Hekaton Land FortressのAT(4)、Y'vahraのSunder(1)。"],
+        ["あなたの言語での軍勢チェック", "常に英語だった約40のメッセージを翻訳しました。"],
         ["軍勢の上限", "Crusaders、Arco-flagellants、Geminae Superia、Einhyr Champion、Tyrant Guard Brood、Voidmasterの無料枠の文を、シート自体から読み取ります。"],
         ["印が必要なオプション", "\"(Nurgle only)\" と書かれた武器は、その印がある時だけ使えると表示します(これまでは逆でした)。"],
       ] },
       { label: "Space Marines", rows: [
+        ["シート 1.22", "Assault Squad:Flamer、Plasma pistol、Evisceratorのオプション。Dreadnought:Dreadfire flamer。"],
         ["Apparitions (GH#346)", "付与されるWardedが6+のウォードセーブとして表示され、すでに持っている場合は1段階改善されます。"],
       ] },
       { label: "Knight Households", rows: [
         ["同盟のFreeblade (GH#344)", "Troops不足と報告されなくなり、そのKnightが受け入れられます。"],
       ] },
       { label: "Adeptus Sororitas", rows: [
+        ["The Holy Trinity (GH#347)", "3つの特性がすべてのユニットに適用され、Legacyによって固定されます。作者の確認により、Skirmishでは使用できません。"],
+        ["Rites of Fire (GH#348)", "延長された射程が武器プロフィールに表示されます。"],
+        ["Dogmata (GH#349)", "6+のウォードセーブを表示します。5+はミッション目標の近くでのみ有効です。"],
+        ["Geminae Superia (GH#350)", "軍勢の特性のポイントを払わなくなりました。"],
         ["Arco-flagellants", "Missionary または Preacher 1人につき1ユニットは、Crusadersと同様にエリート枠を使いません。"],
+      ] },
+      { label: "Chaos Space Marines", rows: [
+        ["Armory", "1体が持てるplagueは1つだけです。2つ目は理由つきで選べません。"],
+        ["Abaddon's Chosen", "異なる4つのMarkを持つHQが4つ必要で、5つ目は自由です。"],
       ] },
     ],
     contrib: "👁️ 間違いを見つけましたか？アプリ内の不具合報告フォームをご利用ください — 部隊、交戦規模、アーキタイプ、画像を添えられます。",
