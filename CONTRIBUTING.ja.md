@@ -778,6 +778,19 @@ npx tsx scripts/check_unit_types.ts
 - **武器アビリティの一覧**は `normaliseAbilityList`（`src/data/coreRules.ts`）が読みます。勢力の読み込み時にすべての武器へ適用され、wiki でも使われます。カンマの抜け、値の前の空白、名前の別表記はデータを直す必要がありません。`ABILITY_SPELLINGS` への追加は、Core Rules から同じルールだと確実に分かる場合だけにしてください。
 - 確認：`npx tsx scripts/check_sororitas_gh347_350.ts`。
 
+### 何かがクラッシュしたとき(`ErrorBoundary.tsx`、`src/lib/crashReport.ts`)
+
+各ユニットカード、検証欄、大きなモーダル、ページ全体は `ErrorBoundary` の中にあります。ページ全体のものは、まず `index.html` の自己修復に古いビルドの削除と一度だけの再読み込みを任せ、同じエラーが再び起きた場合だけパネルを表示します。「レポートを送信」はクラッシュごとに公開の GitHub issue を1つ開き(ラベル `crash`)、以降のリストはコメントとして届きます。アーミー名、アカウント情報、下書きの本は決して含めないでください。`scripts/check_crash_report.ts` が全勢力で確認します。
+
+### Lint とシートの毎日の監視
+
+- `npx eslint src --quiet` は CI で実行され、本当のエラー(フックの順序違反、レンダーごとに作り直されるコンポーネント)を止めます。スタイルの助言は警告です(`eslint.config.js` を参照)。
+- `watch-sheets.yml` は毎日 `scripts/watch_sheets.cjs` を公開シートとルール文書に対して実行し、ラベル `sheet-update` の issue を1つ維持します。シートの変更がアプリに入り、`Codex/` に新しいコピーがあれば、`node scripts/watch_sheets.cjs --update <勢力>` を実行して `scripts/baselines/sheet_rows.json` をコミットしてください。issue は自動で閉じます。
+
+### 大きなファイルの移動先
+
+`resolver.ts` にはユニットのプロファイルが残ります。`loadout.ts` はユニットが持つ武器を決め、`weaponGroups.ts` は武器表を作り、`weaponBoosts.ts` はその行を変更します。`ArmoryModal.tsx` は `ArmoryRows.tsx` と `armoryPrices.ts` を、`UnitCard.tsx` は `UnitCardTables.tsx` と `unitCardIcons.ts` を、`PrintView.tsx` は `PrintCards.tsx`、`PrintPages.tsx`、`printTheme.ts`(勢力のシンボルと色)を使います。`resolver.ts` がエクスポートしていたものは、引き続きそこからインポートできます。
+
 ### データシートが印字する制限文(`src/engine/textLimits.ts`)
 
 選ぶものがないデータシートのオプション行は、制限であることがあります："Only one Shield-Captain per army."(`unique`)、"For every Dracon (HQ) selection, the army may include one Kabalite Trueborn unit."(`cap`)、"For each HQ selection, one Preacher may be selected that does not occupy an Elite slot."(`free`)。これらは1つのモジュールが読むので、情報源はシートだけです。以前はユニットごとに手書きの関数で、新しい文は誰かが気づくまでただのテキストのままでした。同じ `unique` の文を印字する2つのユニット(Custodes の2つの Shield-Captain)は1つの上限を共有します。そのファイルの `TEXT_DRIVEN` が、今リーダーが適用するユニット(Shield-Captain の2つ、Court of the Archon、Kabalite Trueborn、Preacher、そして名前付きユニットまたはゲームサイズに結び付いた無料スロットのユニット:Servitors、Sub-Commander、Ethereal Guard、Cryptothralls、Kroot の護衛と Shaper、Spiritseer、Cultist Firebrand、Genestealer Cults のエリート9種、Crusaders、Arco-flagellants、Geminae Superia、Einhyr Champion、Tyrant Guard Brood、Voidmaster、Hexmark Destroyer、Slaughterbound("For each Lord or Skorpekh Lord, a Hexmark Destroyer can be chosen that does not occupy an elite slot."、"For every \"Eightbound\" unit, you may select one Slaughterbound without using up an Elite slot."。Hexmark のアンカー名は正確なユニット名です。`EXACT_ANCHORS` を参照)。最後の書式は "Concession: One unit of Crusaders can be selected for each Missionary or Preacher ..." のような能力行からも読みます)。ゲームサイズの文は丸め方を保ちます。"For every 500 points of game size" は切り捨て、"For each started 500 points" は切り上げですを並べており、Commissar は歩兵の選択に結び付いています(`infantryAnchored`)。`src/engine/freeSlots.ts` の古い `compute...FreeSlots` 関数は、他のユニットのためにまだ動いています。ユニットを `TEXT_DRIVEN` に移して(その関数を削除して)よいのは、`npx tsx scripts/check_text_limits_shadow.ts` でリーダーがそれを再現していると示され、全ユニットのスロット使用のスナップショットが前後で同一のときだけです。古い関数が既にカバーしているユニットは絶対に入れないでください。二重に数えられます。別の言い回しで制限を書いたシートは読まれません。いつもの文を作者に頼んでください。

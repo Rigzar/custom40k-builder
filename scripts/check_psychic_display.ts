@@ -22,6 +22,7 @@
  *
  *   npx tsx scripts/check_psychic_display.ts
  */
+import { source } from './_sources';
 import * as fs from 'fs';
 import { GENERAL_DISCIPLINES } from '../src/data/generalDisciplines';
 import { findPowerByName, powerMetaLine } from '../src/utils/psychicFormat';
@@ -36,7 +37,7 @@ const fail = (msg: string) => { failures++; console.log('  WRONG ' + msg); };
 
 /** Strip // and block comments so a guard cannot pass on the strength of a comment. */
 function code(path: string): string {
-  return fs.readFileSync(path, 'utf8')
+  return source(path)
     .replace(/\/\*[\s\S]*?\*\//g, ' ')
     .replace(/(^|[^:])\/\/[^\n]*/g, '$1 ');
 }

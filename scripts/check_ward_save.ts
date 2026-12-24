@@ -14,6 +14,7 @@
  *
  *   npx tsx scripts/check_ward_save.ts
  */
+import { source } from './_sources';
 import { wardSources } from '../src/lib/wardSave';
 import { parseInvSaveFromAbilities } from '../src/engine/equipMods';
 
@@ -71,7 +72,7 @@ async function main() {
     ['src/components/PrintView.tsx', 'the printed datacard'],
     ['src/components/PlayView.tsx', 'the Battle View'],
   ] as const) {
-    const code = readFileSync(file, 'utf8');
+    const code = source(file);
     check(`${label} imports lib/wardSave`, /from '\.\.\/lib\/wardSave'/.test(code), true);
     check(`${label} calls it`, /\bward(Save|Sources)\s*\(/.test(code), true);
     // The exact regression: taking the ward save STRAIGHT off equipment. Passing equipment into

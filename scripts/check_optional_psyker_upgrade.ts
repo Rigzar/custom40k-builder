@@ -16,6 +16,7 @@
  *
  *   npx tsx scripts/check_optional_psyker_upgrade.ts
  */
+import { source } from './_sources';
 import * as fs from 'fs';
 import { FACTION_LOADERS } from '../src/data/loaders';
 import { resolveUnitProfile } from '../src/engine/resolver';
@@ -27,7 +28,7 @@ let failures = 0;
 const fail = (m: string) => { failures++; console.log('  WRONG ' + m); };
 
 /** Comments stripped: this file's own prose names what it greps for. */
-const code = (p: string) => fs.readFileSync(p, 'utf8')
+const code = (p: string) => source(p)
   .replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:])\/\/[^\n]*/g, '$1 ');
 
 (async () => {

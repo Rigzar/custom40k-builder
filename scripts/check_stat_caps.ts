@@ -16,6 +16,7 @@
  *
  *   npx tsx scripts/check_stat_caps.ts
  */
+import { source } from './_sources';
 import { capStat, resolveStatValue } from '../src/lib/statPipeline';
 import { resolveUnit } from '../src/engine/points';
 import { resolveUnitProfile } from '../src/engine/resolver';
@@ -77,7 +78,7 @@ async function main() {
   check('and the trait is still credited for it', shown.source.trait, true);
 
   console.log('\nThe printed datacard caps too');
-  const print = (await import('fs')).readFileSync('src/components/PrintView.tsx', 'utf8');
+  const print = source('src/components/PrintView.tsx');
   check('StatRow routes its value through capStat', /capStat\(k,/.test(print), true);
 
   console.log(ok ? '\nAll checks passed.' : '\nSOME CHECKS FAILED.');

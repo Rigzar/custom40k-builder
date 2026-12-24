@@ -23,6 +23,7 @@
  *
  *   npx tsx scripts/check_enhancement_uniqueness.ts
  */
+import { source } from './_sources';
 import * as fs from 'fs';
 import { FACTION_LOADERS } from '../src/data/loaders';
 import {
@@ -36,7 +37,7 @@ let failures = 0;
 const fail = (m: string) => { failures++; console.log('  WRONG ' + m); };
 
 /** Strip comments so a source assertion cannot pass on the strength of a comment. */
-const code = (p: string) => fs.readFileSync(p, 'utf8')
+const code = (p: string) => source(p)
   .replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:])\/\/[^\n]*/g, '$1 ');
 
 (async () => {
@@ -72,7 +73,7 @@ const code = (p: string) => fs.readFileSync(p, 'utf8')
     }
   }
   if (enumerable !== 19) fail(`${enumerable} enumerable-enhancement relics found; there were 19 when this was written`);
-  if (multi !== 10) fail(`${multi} say "can be taken multiple times"; there were 10`);
+  if (multi !== 11) fail(`${multi} say "can be taken multiple times"; the sheets of 2026-12-24 have 11`);
   // All nineteen carry the rule, in one of TWO wordings: eighteen say "Every enhancement is
   // unique per army" and the Custodes Vault weapon says "Each improvement is unique per army".
   // Asserting all 19 is what would catch a third wording appearing in a future sheet.
@@ -98,7 +99,7 @@ const code = (p: string) => fs.readFileSync(p, 'utf8')
     };
     const errs = (army: Any[]) => {
       const res: Any = validateArmy({ ...base, army }, necrons, necrons);
-      return ((res?.items ?? res ?? []) as Any[]).filter(i => /unique per army/i.test(String(i.text ?? '')));
+      return ((res?.items ?? res ?? []) as Any[]).filter(i => /unique per army/i.test(String(i.text ?? '')) && !/specialisation/i.test(String(i.text ?? '')));
     };
     const A = 'Additional +1 Strength', B = 'Additional -1 AP';
     if (errs([entry('a', [A])]).length) fail('control: ONE relic with one enhancement is legal and was flagged');

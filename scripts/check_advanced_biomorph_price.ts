@@ -1,6 +1,7 @@
 // Advanced Biomorph price follows the buyer's own bioform tier (Discord, tick 2026-12-04: Acid Blood cost a Trygon +1 instead of +5).
 // The price is picked in ArmoryModal.getItemPts from `_effectiveKws`, which is the LOWER-CASED effectiveKeywords() list. This guard
 // pins both halves: the keyword list a Trygon / Neurogaunt really gets, and that the modal compares against the lower-case name.
+import { source } from './_sources';
 import { readFileSync } from 'fs';
 import { FACTION_LOADERS } from '../src/data/loaders';
 import { effectiveKeywords } from '../src/engine/keywords';
@@ -16,7 +17,7 @@ const ok = (c: boolean, m: string) => { if (!c) { bad++; console.log('FAIL', m);
   ok(trygon.includes('advanced bioform'), 'Trygon lacks "advanced bioform"');
   ok(!trygon.includes('Advanced Bioform'), 'effectiveKeywords is expected to be lower case');
   ok(neuro.includes('basic bioform') && !neuro.includes('advanced bioform'), 'Neurogaunt Brood tier wrong');
-  const src = readFileSync('src/components/ArmoryModal.tsx', 'utf8');
+  const src = source('src/components/ArmoryModal.tsx');
   ok(/isAdvancedBiomorph\(arm\.desc\)\) return _effectiveKws\.includes\('advanced bioform'\) \? cp : up/.test(src), 'getItemPts must compare _effectiveKws against the lower-case "advanced bioform"');
   // Real resolver: the tiered grants must also read the lower-case keyword (they never matched, so every buyer got the Basic text).
   const { resolveUnitProfile } = await import('../src/engine/resolver');

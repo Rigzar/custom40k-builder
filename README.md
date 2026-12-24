@@ -54,11 +54,11 @@ custom40k-builder/
 │   │   ├── UnitCard.tsx        # Individual unit card (options, armory, traits)
 │   │   ├── ArmyConfig.tsx      # Archetype / Legacy / Traits panel
 │   │   ├── ArmoryModal.tsx     # Armory item picker
-│   │   └── PrintView.tsx       # Printable army sheet
+│   │   └── PrintView.tsx       # Printable army sheet (cards and pages in PrintCards.tsx / PrintPages.tsx)
 │   │
 │   ├── engine/             # Game logic (points, validation, rules)
 │   │   ├── points.ts           # Points calculation — base cost + options + traits + armory
-│   │   ├── resolver.ts         # Unit profile resolution — marks, variants, archetypes, FACTION_RESOLVERS dispatch
+│   │   ├── resolver.ts         # Unit profile resolution (weapons in loadout / weaponGroups / weaponBoosts.ts) — marks, variants, archetypes, FACTION_RESOLVERS dispatch
 │   │   ├── validators.ts       # Army-wide validation — slot limits, archetype constraints, engagement limits
 │   │   ├── keywords.ts         # Keyword-derivation seam — armour/mark gating, Ordo/Legacy unlock helpers
 │   │   ├── equipMods.ts        # Parses stat/ability text out of an armory item's description
