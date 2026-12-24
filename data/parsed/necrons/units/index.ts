@@ -53,6 +53,7 @@ export const faction = "Necrons";
 export const slot_to_units: Record<string, string[]> = {
   "HQ": [
     "Ancient Destructor Lord",
+    "Catacomb Command Barge",
     "Cryptek",
     "Lord",
     "Royal Warden",
@@ -92,8 +93,7 @@ export const slot_to_units: Record<string, string[]> = {
     "Monolith"
   ],
   "Dedicated Transport": [
-    "Ghost Ark",
-    "Catacomb Command Barge"
+    "Ghost Ark"
   ],
   "Fortifications": [
     "Convergence of Dominion"

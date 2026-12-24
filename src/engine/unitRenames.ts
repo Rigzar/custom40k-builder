@@ -354,6 +354,8 @@ export function applyArmoryRenames<T extends { armory?: { itemName: string; sect
  */
 export const MOVED_UNITS: Record<string, Record<string, { from: string; to: string }>> = {
   'Tyranids': { 'Trygon': { from: 'Fast Attack', to: 'Heavy Support' } },
+  // The datasheet moved to HQ on 2026-11-18, the faction's slot list only on 2026-12-24, so lists saved in between have it as a transport.
+  'Necrons': { 'Catacomb Command Barge': { from: 'Dedicated Transport', to: 'HQ' } },
 };
 
 /** The current name for a unit, for armies saved before a rename. */
