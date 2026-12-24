@@ -17,7 +17,7 @@
       "name": "Vorax Battle-Automata",
       "min": 1,
       "max": 6,
-      "points": 100
+      "points": 95
     }
   ],
   "variant_models": [],
@@ -63,7 +63,7 @@
       "name": "Rotor cannon",
       "range": "30\"",
       "type": "Assault 4",
-      "s": "5",
+      "s": "3",
       "ap": "0",
       "d": "1",
       "abilities": "Suppression(3)"
@@ -145,5 +145,5 @@
   "advisor": false,
   "slot": "Fast Attack",
   "default_size": 1,
-  "min_cost": 100
+  "min_cost": 95
 }

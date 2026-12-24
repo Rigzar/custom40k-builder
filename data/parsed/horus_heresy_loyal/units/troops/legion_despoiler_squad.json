@@ -131,6 +131,15 @@
             "ap": "-3",
             "d": "2",
             "abilities": "AT(2), Slow(-2)"
+        },
+        {
+            "name": "Heavy chainsword",
+            "range": "-",
+            "type": "Melee",
+            "s": "+2",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Slow(-1)"
         }
     ],
     "option_groups": [
@@ -152,6 +161,28 @@
                 "Astartes chainsword"
             ],
             "per_model": false
+        },
+        {
+            "header": "Any model may swap their Astartes chainsword for",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "Bolt pistol",
+                    "points": 0
+                },
+                {
+                    "name": "Heavy chainsword",
+                    "points": 2
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Astartes chainsword"
+            ]
         },
         {
             "header": "For each 5 models, one Legionary may swap their Astartes chainsword",

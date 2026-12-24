@@ -94,6 +94,15 @@
             "ap": "-4",
             "d": "2",
             "abilities": "AT(2), Tank hunter, Unwieldy"
+        },
+        {
+            "name": "Power blade array",
+            "range": "-",
+            "type": "Melee",
+            "s": "U",
+            "ap": "-2",
+            "d": "1",
+            "abilities": "AT(1), Piercing(5+)"
         }
     ],
     "option_groups": [
@@ -117,6 +126,29 @@
             "is_unique_per_army": false,
             "replaces": [
                 "Mauler bolt cannon"
+            ]
+        },
+        {
+            "header": "Any model may swap both Shock-chargers for",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
+                {
+                    "name": "2 Power blade arrays",
+                    "points": -1,
+                    "effect": {
+                        "grants_weapons": [
+                            "Power blade array"
+                        ]
+                    }
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Shock-charger"
             ]
         },
         {
@@ -181,7 +213,7 @@
     "abilities": [
         "Cybernetica, Massive(2)",
         "Atomantic Deflector: This model gains Ward(5+).",
-        "If a Castellax Battle-Automata has 2 Shock chargers it gains +1 Attack."
+        "If a Castellax Battle-Automata has 2 Shock chargers or 2 Power blade arrays, it gains +1 Attack."
     ],
     "unit_type": "Monstrous Infantry",
     "keywords": [

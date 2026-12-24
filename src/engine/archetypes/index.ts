@@ -828,6 +828,7 @@ export function isUnitAllowed(
   if (unit.requires_archetype_unlock && !(rule?.unlocksUnits ?? []).includes(unitName)) return false;
   if (!rule) return true;
   if (rule.bannedUnits.includes(unitName)) return false;
+  if (rule.bannedKeywords?.some(k => (unit.keywords ?? []).includes(k))) return false;
   // "No other Troop units may be selected" (Necrons Obeisance Phalanx). Checked against the
   // PRINTED slot, like `bannedSlots` just below, so it is read before any remap moves the unit.
   if (rule.banOtherTroops && originalSlot === 'Troops' && !rule.troopsRemap.includes(unitName)) return false;

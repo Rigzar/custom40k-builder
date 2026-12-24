@@ -134,8 +134,8 @@
         },
         {
             "name": "Legion volkite culverin",
-            "range": "48\"",
-            "type": "Heavy 3",
+            "range": "45\"",
+            "type": "Heavy 5",
             "s": "6",
             "ap": "-1",
             "d": "1",
@@ -187,6 +187,10 @@
                 {
                     "name": "Hand flamer",
                     "points": 0
+                },
+                {
+                    "name": "Legion volkite serpenta",
+                    "points": 2
                 }
             ],
             "inline_pts": null,

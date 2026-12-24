@@ -190,7 +190,7 @@
   ],
   "abilities": [
     "Fury of the Legion: When performing a Stand and Shoot Order, every model may increase the number of shots of its Boltgun by 1 (this does not benefit from an additional shot at half-range).",
-    "Heart of the Legion: The unit gains a 5+ ward saving throw while within 6\" of a mission objective."
+    "Heart of the Legion: The unit gains Ward(5+) while within 6\" of a mission objective."
   ],
   "unit_type": "Infantry",
   "keywords": [],

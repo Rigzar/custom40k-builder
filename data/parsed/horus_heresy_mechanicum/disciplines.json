@@ -117,7 +117,7 @@
       "complexity": "Complex"
     }
   ],
-  "Ephemera Lacyraemarta": [
+  "Ephemera Lacyraemarta (Lacyraemarta upgrade)": [
     {
       "name": "Ephemera Instigare",
       "type": "Augmentation",
@@ -139,7 +139,7 @@
       "complexity": "Normal"
     }
   ],
-  "Artificia Reductor": [
+  "Artificia Reductor (Reductor upgrade)": [
     {
       "name": "Porta Fractis",
       "type": "Malediction",
@@ -161,7 +161,7 @@
       "complexity": "Normal"
     }
   ],
-  "Machina Malifica": [
+  "Machina Malifica (Malefikite upgrade)": [
     {
       "name": "Indicium Malefica",
       "type": "Malediction",
@@ -183,7 +183,7 @@
       "complexity": "Normal"
     }
   ],
-  "Ephemera Nekrotek": [
+  "Ephemera Nekrotek (Nekrotek upgrade)": [
     {
       "name": "Viteum Adficio",
       "type": "Augmentation",
@@ -205,7 +205,7 @@
       "complexity": "Normal"
     }
   ],
-  "Anima Malifica": [
+  "Anima Malifica (Aethertek upgrade)": [
     {
       "name": "Animatus Malevolence",
       "type": "Augmentation",

@@ -213,7 +213,7 @@
         }
     ],
     "abilities": [
-        "Bitter Duty: Characters may not attach to this unit, unless they also have the Bitter Duty special rule."
+        "Bitter Duty: Units with this ability may not attach or be attached to other units, unless they also have the Bitter Duty special rule."
     ],
     "unit_type": "Infantry",
     "keywords": [],

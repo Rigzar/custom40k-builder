@@ -177,7 +177,8 @@
         "Ward(5+)",
         "Assassin of the Magisterium: Only one unit of Arcuitor Magisterium may be taken per army.",
         "Hunter Killer: May be joined by either a single Arlatax or Vorax model as part of this unit's AOP slot. These models may not detach. The joined model loses the \"Cybernetica\" ability and <Cybernetica> keyword, and gains the Bodyguard ability. The joined model may receive any upgrade they would otherwise have access to, except the Paragon of Metal upgrade.",
-        "Machinator Array: A model with a Machinator Array gains +1 to Battlesmith rolls."
+        "Machinator Array: A model with a Machinator Array gains +1 to Battlesmith rolls.",
+        "Cortex Controller: <Cybernetica> models within 12\" of this model count as within Cybernetica range."
     ],
     "unit_type": "Character model, Infantry",
     "keywords": [],

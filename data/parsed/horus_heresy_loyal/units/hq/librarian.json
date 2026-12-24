@@ -163,7 +163,7 @@
             }
         },
         {
-            "header": "One Librarian may be upgraded to a Primus Nullifactor for +72 points.",
+            "header": "One Librarian may take one of the following Consul upgrades",
             "constraint": {
                 "type": "one"
             },
@@ -254,7 +254,9 @@
         "Psyker: The model may cast 1 power and deny 1 power per battle round. It knows Smite and all powers from a chosen discipline."
     ],
     "unit_type": "Character model, Infantry",
-    "keywords": [],
+    "keywords": [
+        "Consul"
+    ],
     "is_vehicle": false,
     "is_character": true,
     "is_monster": false,

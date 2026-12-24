@@ -54,6 +54,8 @@ export interface ArchetypeRule {
   forcedMark: string | null;
   requireForcedMarkOnly: boolean;
   bannedUnits: string[];
+  /** "May not take <Ordo Reductor> units": every unit of the army's own book that carries one of these keywords is out (catalogue and saved lists). */
+  bannedKeywords?: string[];
   /**
    * Units a datasheet marks `requires_archetype_unlock` that THIS archetype makes available. The Escalation War Dog is a Chaos
    * Elite choice: Chaos Space Marines carry it natively, and the archetypes that make another army Chaos (Traitor Guard, Renegades,

@@ -9,7 +9,7 @@
       "s": "U",
       "ap": "-2",
       "d": "1",
-      "abilities": "Extra Attack(1), Piercing(5+), Unwieldy",
+      "abilities": "Extra Attack(1), Piercing(5+), Unwieldy. +1 To-Hit against units under Starting Strength.",
       "p_unit": null,
       "p_char": null
     },
@@ -176,6 +176,18 @@
       "abilities": "Deadly(5+)",
       "p_unit": 1,
       "p_char": 1
+    },
+    {
+      "name": "Prehensile Dataspike",
+      "term_compat": false,
+      "range": "-",
+      "type": "Melee",
+      "s": "5",
+      "ap": "-2",
+      "d": "1",
+      "abilities": "Extra Attack(1), Limit(1), Quick(2)",
+      "p_unit": null,
+      "p_char": null
     }
   ],
   "equipment": [
@@ -189,7 +201,7 @@
     {
       "name": "Bionics",
       "term_compat": false,
-      "desc": "The model gains a 6+ ward save.",
+      "desc": "The model gains Ward(6+).",
       "p_unit": null,
       "p_char": 14
     },
@@ -203,7 +215,7 @@
     {
       "name": "Conversion fieldᵐ",
       "term_compat": false,
-      "desc": "The model receives Ward(4+).",
+      "desc": "The model gains Ward(4+).",
       "p_unit": 10,
       "p_char": 26
     },
@@ -231,8 +243,8 @@
     {
       "name": "Incunabulan Jet pack",
       "term_compat": false,
-      "desc": "The model gains +6\" movement and the \"Jump Pack\" unit type. Only for infantry.",
-      "p_unit": 9,
+      "desc": "The model gains +6\" movement and the \"Jump Pack\" rule. Only for infantry.",
+      "p_unit": null,
       "p_char": 24
     },
     {
@@ -259,7 +271,7 @@
     {
       "name": "Refractor field",
       "term_compat": false,
-      "desc": "The model gains a 5+ ward save.",
+      "desc": "The model gains Ward(5+).",
       "p_unit": 5,
       "p_char": 20
     },
@@ -274,7 +286,7 @@
       "name": "Utan Jump Booster",
       "term_compat": false,
       "desc": "The model's movement is 12\". It gains Anti-grav and Unyielding.",
-      "p_unit": 12,
+      "p_unit": null,
       "p_char": 19
     },
     {

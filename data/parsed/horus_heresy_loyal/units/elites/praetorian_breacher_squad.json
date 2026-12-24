@@ -49,7 +49,7 @@
         }
     ],
     "variant_models": [],
-    "equipped_with": "Every model is equipped with: Power sword; Bolt pistol; Frag grenades; Krak grenades.",
+    "equipped_with": "Every model is equipped with: Power sword; Bolt pistol; Frag grenades; Krak grenades; Boarding Shield",
     "weapons": [
         {
             "name": "Bolt pistol",
@@ -120,7 +120,8 @@
         }
     ],
     "abilities": [
-        "Combat squads, Ward(5+)"
+        "Combat squads, Ward(5+)",
+        "Boarding shield: The model gains the \"Deflect\", \"Parry\" and \"Unyielding\" abilities. All melee weapons carried by the model gain the \"Unwieldy\" ability. Additionally, the model always benefits from the \"Hold Your Ground\" effect."
     ],
     "unit_type": "Infantry",
     "keywords": [

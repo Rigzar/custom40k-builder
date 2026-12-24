@@ -58,7 +58,7 @@
             "points": 50
         }
     ],
-    "equipped_with": "An Tech-Priest is equipped with: Omnissiah power axe; Servo arm. Every Servitor is equipped with: -",
+    "equipped_with": "An Tech-Priest is equipped with: Omnissiah power axe; Servo arm. Every Servo-Automata is equipped with: -",
     "weapons": [
         {
             "name": "Conversion beamer - Short range",
@@ -90,7 +90,7 @@
         {
             "name": "Flamer",
             "range": "9\"",
-            "type": "Assault 1",
+            "type": "Assault 4",
             "s": "4",
             "ap": "0",
             "d": "1",
@@ -163,7 +163,7 @@
             "name": "Rotor cannon",
             "range": "30\"",
             "type": "Assault 4",
-            "s": "5",
+            "s": "3",
             "ap": "0",
             "d": "1",
             "abilities": "Suppression(3)"
@@ -314,7 +314,7 @@
         "Enginseer: While the unit contains any number of Servo-automata, the unit improves all Battlesmith rolls by +1.",
         "Lachrimallus: Tech Priests, Magos Auxilia and Servo-automata gain Warded. Tech-thralls within 6\" of this unit also gain Warded.",
         "Reductor: All models in this unit gain Tank hunter.",
-        "Servitor: As long as the Engineseer is alive, Servitors get +1 to hit rolls."
+        "Servo-Automata: As long as the Engineseer is alive, the Servo-Automata in the unit get +1 to hit rolls."
     ],
     "unit_type": "Infantry",
     "keywords": [],

@@ -21,7 +21,7 @@
         }
     ],
     "variant_models": [],
-    "equipped_with": "Every model is equipped with: Bionics; Pair of lightning claws; Volkite Incinerator",
+    "equipped_with": "Every model is equipped with: Bionics; Pair of lightning claws; Volkite Incinerator; Utan Jump Booster",
     "weapons": [
         {
             "name": "Pair of lightning claws",
@@ -85,6 +85,7 @@
     "abilities": [
         "Massive(1), Unyielding, Anti-grav",
         "Lorica Thallax: May not pursue fleeing units during combat resolution.",
+        "Utan Jump Booster: The model's movement is 12\". It gains Anti-grav and Unyielding.",
         "Prisoned: When using the melee profile of the Volkite Incinerator, the model may only make 1 attack regardless of their Attack stat and Extra Attack weapons. This attack may not target vehicles or Monstrous Creatures."
     ],
     "unit_type": "Infantry",

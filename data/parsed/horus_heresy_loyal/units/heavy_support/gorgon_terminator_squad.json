@@ -139,7 +139,7 @@
             "s": "5",
             "ap": "-2",
             "d": "2",
-            "abilities": "Blast(4), Graviton, Sunder(2)"
+            "abilities": "Blast(4), Graviton, Sunder(2), Haywire"
         },
         {
             "name": "Heavy flamer",
@@ -309,7 +309,7 @@
                 },
                 {
                     "name": "Graviton gun",
-                    "points": 26
+                    "points": 31
                 },
                 {
                     "name": "Reaper autocannon",
@@ -339,8 +339,8 @@
         }
     ],
     "abilities": [
-        "Deep strike, Massive(1), Unyielding, Vanguard",
-        "Gorgon Terminator armor: The model gains a 5+ ward save and the \"Warded\" ability."
+        "Massive(1), Unyielding, Vanguard",
+        "Gorgon Terminator armor: The unit gains gains Ward(5+). When passing a Ward save, roll a D6. On a 4+ all enemy units within 6\" of this model can only perform a Disorderly Charge until the end of the battle round. Units with this equipment are immune to this effect."
     ],
     "unit_type": "Infantry",
     "keywords": [

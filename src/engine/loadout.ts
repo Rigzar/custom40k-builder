@@ -461,7 +461,7 @@ const optionalWeapons = new Map<string, Set<string>>();
         const granted = [...(g.effect?.grants_weapons ?? []), ...(c.effect?.grants_weapons ?? [])];
         if (granted.length === 0) continue;
         const esc = String(c.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const clause = unit.equipped_with.match(new RegExp(`\\bAn?\\s+${esc}\\s+is equipped with:\\s*([^.]+)\\.`, 'i'))?.[1];
+        const clause = unit.equipped_with.match(new RegExp(`\\bAn?\\s+${esc}\\s+is equipped with:\\s*([^.]+)(?:\\.|$)`, 'i'))?.[1];   // the last sentence may have no full stop
         if (!clause) continue;
         for (const gw of granted) {
           if (!unit.weapons.some(w => baseName(w.name) === baseName(gw))) continue;

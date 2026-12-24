@@ -48,7 +48,8 @@ export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCt
 
     if (allyRule) {
       for (const item of allyItems) {
-        if (allyRule.bannedUnits.includes(item.unitName)) {
+        if (allyRule.bannedUnits.includes(item.unitName)
+          || allyRule.bannedKeywords?.some(k => (resolveUnit(item, data)?.keywords ?? []).includes(k))) {
           items.push({ type: 'error', text: T('valAllyArchetypeUnitNotAllowed', { archetype: allyLabel, unit: item.unitName }) });
         }
       }

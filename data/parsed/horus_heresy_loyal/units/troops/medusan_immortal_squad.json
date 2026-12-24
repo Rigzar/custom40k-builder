@@ -103,7 +103,7 @@
             "s": "5",
             "ap": "-2",
             "d": "2",
-            "abilities": "Blast(4), Graviton, Sunder(2)"
+            "abilities": "Blast(4), Graviton, Sunder(2), Haywire"
         },
         {
             "name": "Graviton shredder",
@@ -157,11 +157,11 @@
                 },
                 {
                     "name": "Graviton gun",
-                    "points": 31
+                    "points": 37
                 },
                 {
                     "name": "Graviton shredder",
-                    "points": 7
+                    "points": 37
                 },
                 {
                     "name": "Meltagun",

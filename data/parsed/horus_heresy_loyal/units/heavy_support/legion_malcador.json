@@ -75,7 +75,7 @@
             "s": "9",
             "ap": "-4",
             "d": "3",
-            "abilities": "AT(3)"
+            "abilities": "AT(2)"
         },
         {
             "name": "Twin lascannon",
@@ -84,7 +84,7 @@
             "s": "9",
             "ap": "-4",
             "d": "3",
-            "abilities": "AT(3)"
+            "abilities": "AT(2)"
         },
         {
             "name": "Vanquisher battle cannon",

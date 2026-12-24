@@ -207,7 +207,7 @@
             "name": "Legion rotor cannon",
             "range": "30\"",
             "type": "Assault 4",
-            "s": "5",
+            "s": "3",
             "ap": "0",
             "d": "1",
             "abilities": "Suppression(3)"

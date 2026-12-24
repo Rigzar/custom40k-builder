@@ -96,7 +96,7 @@
     {
       "name": "Sonic shrieker",
       "term_compat": true,
-      "desc": "If model and its attached the unit uses a Charge order or gets charged by an enemy unit, enemies suffer -1 to melee hit rolls until the end of the current battle round.",
+      "desc": "If model and its attached the unit uses a Charge order or gets charged by an enemy unit, enemies suffer -1 to melee hit rolls until the end of the current battle round. May not be taken by a unit with a Sub-sonic pulser, or a Legion sonic lance.",
       "p_unit": 10,
       "p_char": 10,
       "armour_compat": [
@@ -106,7 +106,7 @@
     {
       "name": "Sub-sonic pulser",
       "term_compat": true,
-      "desc": "The model and its attached unit always gain the benefit of the \"Hold Your Ground\" Defensive Reaction.",
+      "desc": "The model and its attached unit always gain the benefit of the \"Hold Your Ground\" Defensive Reaction. May not be taken by a unit with a Sonic shrieker, or a Legion sonic lance.",
       "p_unit": 5,
       "p_char": 5,
       "armour_compat": [

@@ -52,8 +52,8 @@
         },
         {
             "name": "Legion volkite culverin",
-            "range": "48\"",
-            "type": "Heavy 3",
+            "range": "45\"",
+            "type": "Heavy 5",
             "s": "6",
             "ap": "-1",
             "d": "1",
@@ -66,7 +66,7 @@
             "s": "5",
             "ap": "-2",
             "d": "2",
-            "abilities": "Blast(4), Graviton, Sunder(2)"
+            "abilities": "Blast(4), Graviton, Sunder(2), Haywire"
         },
         {
             "name": "Havoc launcher",
@@ -134,7 +134,7 @@
                 },
                 {
                     "name": "Graviton gun",
-                    "points": 15
+                    "points": 21
                 }
             ],
             "inline_pts": null,

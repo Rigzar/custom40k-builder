@@ -9,7 +9,7 @@
       "s": "5",
       "ap": "-2",
       "d": "1",
-      "abilities": "Grav, Haywire",
+      "abilities": "Grav, Graviton, Haywire",
       "p_unit": null,
       "p_char": null
     },
@@ -20,39 +20,50 @@
       "type": "Assault 2",
       "s": "5",
       "ap": "-2",
-      "d": "1",
-      "abilities": "Grav, Haywire",
+      "d": "2",
+      "abilities": "Grav, Graviton, Haywire",
       "p_unit": null,
       "p_char": null
     },
     {
-      "name": "Medusan power axe",
-      "term_compat": true,
-      "range": "-",
-      "type": "Melee",
-      "s": "+4",
-      "ap": "-2",
-      "d": "1",
-      "abilities": "AT(2), Unwieldy",
-      "p_unit": 7,
-      "p_char": 8,
-      "armour_compat": [
-        "Terminator"
-      ]
-    },
-    {
-      "name": "Artificer power axe",
-      "term_compat": true,
-      "range": "-",
-      "type": "Melee",
-      "s": "+2",
-      "ap": "-2",
-      "d": "1",
-      "abilities": "-",
-      "p_unit": 6,
-      "p_char": 6,
-      "armour_compat": [
-        "Terminator"
+      "name": "Machinator Array",
+      "term_compat": false,
+      "range": "",
+      "type": "",
+      "s": "",
+      "ap": "",
+      "d": "",
+      "abilities": "",
+      "p_unit": null,
+      "p_char": 41,
+      "profiles": [
+        {
+          "name": "Melee",
+          "range": "-",
+          "type": "Melee",
+          "s": "+1",
+          "ap": "-3",
+          "d": "1",
+          "abilities": "Armourbane(1), Shred, Extra Attack(2), Limit(2)"
+        },
+        {
+          "name": "Flamer",
+          "range": "9\"",
+          "type": "Assault 1",
+          "s": "4",
+          "ap": "0",
+          "d": "1",
+          "abilities": "Auto Hit, Sunder(1), Combi"
+        },
+        {
+          "name": "Meltagun",
+          "range": "12\"",
+          "type": "Assault 1",
+          "s": "8",
+          "ap": "-5",
+          "d": "1",
+          "abilities": "AT(1), Melta, Combi"
+        }
       ]
     }
   ],
@@ -60,18 +71,40 @@
     {
       "name": "Gorgon Terminator armor",
       "term_compat": true,
-      "desc": "Only for characters in Terminator armor. The model gains the \"Warded\" ability.",
+      "desc": "Only for characters in Terminator armor. The model gains Ward(5+). When passing a Ward save, roll a D6. On a 4+ all enemy units within 6\" of this model can only perform a Disorderly Charge until the end of the battle round. Units with this equipment are immune to this effect.",
       "p_unit": null,
-      "p_char": 14,
+      "p_char": 17,
       "armour_compat": [
         "Terminator"
       ]
     },
     {
+      "name": "Iron-Father",
+      "term_compat": false,
+      "desc": "The unit gains Battlesmith(3+). The unit also gains a Cyber familiar and Machinator array. Praetor only. May not take a Legion Scimitar Jetbike or a Jump pack.",
+      "p_unit": null,
+      "p_char": 50
+    },
+    {
+      "name": "Cyber familiar",
+      "term_compat": false,
+      "desc": "The model may re-roll one ward save per battle round.",
+      "p_unit": 5,
+      "p_char": 5
+    },
+    {
       "name": "Armatus Necrotechnika",
       "term_compat": false,
-      "desc": "At the start of each Rally phase, roll a D6 for the vehicle: on a 5+ it repairs one Engine Damage or Weapon Damage result (on a 4+ if any model was removed as a casualty within 6\" of it during the battle round). Not for Flyers.",
+      "desc": "At the start of each Rally phase, roll a D6 for the vehicle: on a 5+ it repairs one Engine Damage or Weapon Damage result (on a 4+ if any model was removed as a casualty within 6\" of it during the battle round). Not for Flyers. Unique.",
       "p_unit": 10,
+      "p_char": null,
+      "category": "vehicle"
+    },
+    {
+      "name": "Blessed Autosimulacra",
+      "term_compat": false,
+      "desc": "Vehicles repair either one Engine Damage or Weapon Damage on themselves during each Rally phase. (This cannot restore weapons with the \"Ammo\" ability).",
+      "p_unit": 5,
       "p_char": null,
       "category": "vehicle"
     }

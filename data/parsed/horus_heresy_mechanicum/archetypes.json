@@ -18,7 +18,11 @@
     },
     {
       "name": "Magii of the Macrotek",
-      "desc": "- Must include a Magos Prime or Archmagos Prime with the Macrotek upgrade.\n- Tech-Priest Auxilia become Troops choices.\n- May not take <Cybernetica> units."
+      "desc": "- Must include a Magos Prime or Archmagos Prime with the Macrotek upgrade.\n- Tech-Priest Auxilia become Troops choices but must take the Enginseer upgrade.\n- This army has one additional Fortification slot.\n- May not take <Cybernetica> units."
+    },
+    {
+      "name": "Cult of the Myrmidon",
+      "desc": "- Must include a Magos Prime or Archmagos Prime with the Myrmidax upgrade.\n- Myrmidon Secutors become Troops choices.\n- Myrmidon Destructors become Elites choices.\n- A single Thanatar Siege-Automata may be taken as a HQ choice. This unit must take the Thanatar Calix Siege-Automata upgrade. Myrmidon Secutors and Myrmidon Destructors within 6\" of this model gain +1 to Combat Resolutions in melee.\n- May not take <Ordo Reductor> units or units with the Flyer type."
     },
     {
       "name": "Stataraga",

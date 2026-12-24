@@ -94,7 +94,7 @@
             "s": "5",
             "ap": "-2",
             "d": "2",
-            "abilities": "Blast(4), Graviton, Sunder(2)"
+            "abilities": "Blast(4), Graviton, Sunder(2), Haywire"
         },
         {
             "name": "Krak grenade",
@@ -144,7 +144,7 @@
     ],
     "option_groups": [
         {
-            "header": "For every 5 models, two Legionaries may swap their Bolt gun",
+            "header": "For every 5 models, two Legionaries may swap their Boltgun",
             "constraint": {
                 "type": "per_n",
                 "per_n": 5,
@@ -165,7 +165,7 @@
                 },
                 {
                     "name": "Graviton gun",
-                    "points": 31
+                    "points": 37
                 },
                 {
                     "name": "Lascutter",

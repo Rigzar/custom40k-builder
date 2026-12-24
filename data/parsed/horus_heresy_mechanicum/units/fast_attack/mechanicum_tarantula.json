@@ -71,7 +71,7 @@
         {
             "name": "Twin volkite culverin",
             "range": "45\"",
-            "type": "Heavy 6",
+            "type": "Heavy 10",
             "s": "6",
             "ap": "-1",
             "d": "1",
@@ -89,7 +89,7 @@
         {
             "name": "Twin rotor cannon",
             "range": "30\"",
-            "type": "Assault 4",
+            "type": "Assault 8",
             "s": "5",
             "ap": "0",
             "d": "1",
@@ -122,7 +122,7 @@
                 },
                 {
                     "name": "2 Twin rotor cannon",
-                    "points": 1,
+                    "points": -14,
                     "effect": {
                         "grants_weapons": [
                             "Twin rotor cannon"
@@ -135,7 +135,7 @@
                 },
                 {
                     "name": "Twin volkite culverin",
-                    "points": 11
+                    "points": 40
                 },
                 {
                     "name": "Twin photon thruster",
@@ -144,7 +144,21 @@
                 {
                     "name": "Twin lascannon",
                     "points": 112
-                },
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "replaces": [
+                "Twin heavy bolter"
+            ]
+        },
+        {
+            "header": "All models may swap their Twin heavy bolter for",
+            "constraint": {
+                "type": "every"
+            },
+            "choices": [
                 {
                     "name": "Hyperios air defense missile launcher",
                     "points": 20

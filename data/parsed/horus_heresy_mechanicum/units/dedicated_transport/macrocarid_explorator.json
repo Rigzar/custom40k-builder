@@ -152,7 +152,7 @@
         {
             "name": "Volkite culverin",
             "range": "45\"",
-            "type": "Heavy 3",
+            "type": "Heavy 5",
             "s": "6",
             "ap": "-1",
             "d": "1",
@@ -168,7 +168,7 @@
             "choices": [
                 {
                     "name": "Volkite culverin",
-                    "points": 4
+                    "points": 18
                 },
                 {
                     "name": "Multi-melta",

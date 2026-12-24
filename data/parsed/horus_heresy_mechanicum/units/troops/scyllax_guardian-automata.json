@@ -48,7 +48,7 @@
             "s": "5",
             "ap": "-2",
             "d": "2",
-            "abilities": "Blast(4), Graviton, Sunder(2)"
+            "abilities": "Blast(4), Graviton, Sunder(2), Haywire"
         },
         {
             "name": "Rad-cleanser",
@@ -99,7 +99,7 @@
             "name": "Rotor cannon",
             "range": "30\"",
             "type": "Assault 4",
-            "s": "5",
+            "s": "3",
             "ap": "0",
             "d": "1",
             "abilities": "Suppression(3)"
@@ -148,12 +148,12 @@
                     "points": 0
                 },
                 {
-                    "name": "Rotor cannon",
-                    "points": 10
-                },
-                {
                     "name": "Volkite charger",
                     "points": 1
+                },
+                {
+                    "name": "Rotor cannon",
+                    "points": 5
                 }
             ],
             "inline_pts": null,
@@ -185,7 +185,7 @@
                 },
                 {
                     "name": "Graviton gun",
-                    "points": 27
+                    "points": 37
                 }
             ],
             "inline_pts": null,

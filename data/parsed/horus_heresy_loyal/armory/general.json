@@ -360,30 +360,6 @@
       ]
     },
     {
-      "name": "Grav gun",
-      "term_compat": false,
-      "range": "24\"",
-      "type": "Rapid Fire 1",
-      "s": "5",
-      "ap": "-3",
-      "d": "1",
-      "abilities": "Grav",
-      "p_unit": 11,
-      "p_char": null
-    },
-    {
-      "name": "Grav pistol",
-      "term_compat": false,
-      "range": "12\"",
-      "type": "Pistol 1",
-      "s": "5",
-      "ap": "-3",
-      "d": "1",
-      "abilities": "Grav",
-      "p_unit": 5,
-      "p_char": null
-    },
-    {
       "name": "Hand flamer",
       "term_compat": false,
       "range": "6\"",
@@ -779,12 +755,12 @@
     {
       "name": "Legion Scimitar Jetbike (Heavy bolter)",
       "term_compat": false,
-      "desc": "The model gains +6\" movement, +1 Toughness, +1 Wound, a Heavy bolter and the \"Jet Bike\" type. Only for infantry.",
+      "desc": "The model gains +6\" movement, +1 Toughness, +1 Wound, a Heavy bolter and the \"Jet Bike\" type. Only for infantry. This model cannot take a Pair of lightning claws.",
       "p_unit": 55,
       "p_char": 60
     },
     {
-      "name": "Legion vexilla",
+      "name": "Legion Vexilla",
       "term_compat": false,
       "desc": "The unit gains +1 to their combat resolution in melee.",
       "p_unit": 5,
@@ -841,7 +817,7 @@
     {
       "name": "Cognis-signum",
       "term_compat": true,
-      "desc": "Instead of using their own ranged weapons, the model may grant a friendly creature model within 6\" range +1 to hit rolls this round.",
+      "desc": "Instead of using their own ranged weapons, the model may grant a friendly unit attached or within 6\" range +1 to ranged To-Hit rolls this round.",
       "p_unit": 5,
       "p_char": 5,
       "armour_compat": [

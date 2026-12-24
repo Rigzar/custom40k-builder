@@ -45,15 +45,19 @@ export const HH_ARCHETYPES: Record<string, ArchetypeRule> = {
   'Sons of Horus': r({}),
   // The Mechanicum book (alpha): what the rule table can carry; the ratio lines (more Cybernetica than not, more Castellax/Vorax than other Troops) stay as the sheet's text.
   // "Dark Mechanicum (HH)" carries the suffix because the Adeptus Mechanicus archetype of the same name already exists.
-  'Dark Mechanicum (HH)': r({}),   // the four W Orders are no longer Armory items (the sheet moved them to the Magos Prime): they are gated by the Servants of the Warmaster Legacy, see build_mech_options.cjs
+  'Dark Mechanicum (HH)': r({ bannedKeywords: ['Ordo Reductor'] }),   // the four W Orders are no longer Armory items (the sheet moved them to the Magos Prime): they are gated by the Servants of the Warmaster Legacy, see build_mech_options.cjs
   // Sheet (TeCrisis draft, 2026-12-10): "Ursarax Cohort units become Troops choices. Only Thallax Cohort and Ursarax Cohort units count towards the 25% Troops limitation."
   'Ordo Reductor War Covenant': r({ requiresHqUnit: 'Magos Reductor', troopsRemap: ['Ursarax Cohort', 'Thallax Cohort'], troopsCount: 'remap' }),
-  'Legio Cybernetica Battle Cohort': r({ requiresHqUnit: 'Magos Dominus' }),
+  'Legio Cybernetica Battle Cohort': r({ requiresHqUnit: 'Magos Dominus', bannedKeywords: ['Ordo Reductor'] }),
   'Mandate of the Archmandrite': r({}),
   // "Only <Skitarii> or <Secutarii> units count towards the 25% Troops limitation": the three Troops units with those keywords.
-  'Magii of the Autokratoris': r({ troopsRemap: ['Secutarii Hoplites', 'Secutarii Peltasts', 'Skitarii Battle-Pilgrym Corpus'], troopsCount: 'remap' }),
+  'Magii of the Autokratoris': r({ requiresHqUpgrade: { unitNameContains: 'Magos Prime', choiceName: 'Ordinator' }, bannedKeywords: ['Cybernetica'], troopsRemap: ['Secutarii Hoplites', 'Secutarii Peltasts', 'Skitarii Battle-Pilgrym Corpus'], troopsCount: 'remap' }),
   // "Vorax Battle-Automata may be taken as Troops ... May take only one Heavy Support." (the Castellax/Vorax majority stays the sheet's text)
-  'Stataraga': r({ troopsRemap: ['Vorax Battle-Automata'], slotCaps: [{ slot: 'Heavy Support', max: 1 }] }),
+  // Tech-Priest Auxilia as Troops "must take the Enginseer upgrade" stays the sheet's text.
+  'Magii of the Macrotek': r({ requiresHqUpgrade: { unitNameContains: 'Magos Prime', choiceName: 'Makrotek' }, bannedKeywords: ['Cybernetica'], troopsRemap: ['Tech-Priest Auxilia'], slotBonus: [{ slot: 'Fortification', add: 1 }] }),
+  // "A single Thanatar Siege-Automata may be taken as a HQ choice. This unit must take the Thanatar Calix Siege-Automata upgrade."
+  'Cult of the Myrmidon': r({ requiresHqUpgrade: { unitNameContains: 'Magos Prime', choiceName: 'Myrmidax' }, bannedKeywords: ['Ordo Reductor'], bannedSlots: ['Flyers'], troopsRemap: ['Myrmidon Secutor Host'], elitesRemap: ['Myrmidon Destructor Host'], hqPromotion: { unitNameContains: 'Thanatar', requiresChoice: 'Thanatar Calix Siege-Automata' } }),
+  'Stataraga': r({ bannedKeywords: ['Ordo Reductor'], troopsRemap: ['Vorax Battle-Automata'], slotCaps: [{ slot: 'Heavy Support', max: 1 }] }),
   // Shattered Legions: three Legacies and ONE Trait ("The army has access to one Trait only, instead of the usual two"); Blackshields: the Legacy of the Sundered plus the Armory of one Legion (second Legacy, only its Armory)
   'Shattered Legions': r({ twoLegacies: true, threeLegacies: true, archetypeTraitBonus: -1 }),
   'Blackshields': r({ twoLegacies: true, legacy2ArmoryOnly: true, archetypeTraitBonus: -1, troopsRemap: ['Legion Veteran Squad'], troopsCount: 'remap' }),

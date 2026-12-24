@@ -21,7 +21,7 @@
         }
     ],
     "variant_models": [],
-    "equipped_with": "Every model is equipped with: Bionics; Lightning gun; Frag grenades.",
+    "equipped_with": "Every model is equipped with: Bionics; Lightning gun; Frag grenades; Incunabulan Jet pack.",
     "weapons": [
         {
             "name": "Chain bayonet",
@@ -153,9 +153,9 @@
             ]
         },
         {
-            "header": "Any model armed with a Lightning gun may be equipped with one of the following",
+            "header": "Any model equipped with a Lightning gun may take",
             "constraint": {
-                "type": "every"
+                "type": "one"
             },
             "choices": [
                 {
@@ -216,7 +216,7 @@
         "Acute Senses, Massive(1), Unyielding",
         "Djinn Sight: Ranged weapons of this unit ignore the -1 penalty to ranged hit rolls against models in cover.",
         "Lorica Thallax: May not pursue fleeing units during combat resolution.",
-        "Upgrades:",
+        "Incunabulan Jet pack: The model gains +6\" movement and the \"Jump Pack\" unit type. This is already applied for this unit.",
         "Destructor: The model gains the \"Tank hunter\" ability.",
         "Empyrite: Enemy ranged attacks against this model reduce their AP value by 1.",
         "Icarian: When resolving a Stand & Shoot Order, the model gains the \"Anti-Air\" ability for all ranged attacks.",

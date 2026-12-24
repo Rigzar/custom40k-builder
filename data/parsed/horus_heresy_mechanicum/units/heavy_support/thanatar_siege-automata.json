@@ -20,8 +20,27 @@
             "points": 379
         }
     ],
-    "variant_models": [],
-    "equipped_with": "A Thanatar Siege-Automata is equipped with: Plasma mortar; 2 Shock charger; Twin mauler bolt cannon",
+    "variant_models": [
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "4+",
+                "BS": "3+",
+                "S": "6",
+                "FRONT": "13",
+                "SIDE": "13",
+                "REAR": "10",
+                "I": "3",
+                "A": "3",
+                "HP": "3"
+            },
+            "name": "Thanatar Calix Siege-Automata",
+            "min": 0,
+            "max": 1,
+            "points": 485
+        }
+    ],
+    "equipped_with": "A Thanatar Siege-Automata is equipped with: Plasma mortar; 2 Shock charger; Twin mauler bolt cannon. A Thanatar Calix Siege-Automata is equipped with: Sollex heavy-las; Graviton ram; Twin mauler bolt cannon",
     "weapons": [
         {
             "name": "Graviton ram - Melee",
@@ -80,40 +99,30 @@
     ],
     "option_groups": [
         {
-            "header": "May swap a Shock charger",
+            "header": "May be upgraded to a Thanatar Calix Siege-Automata for +106 points.",
             "constraint": {
                 "type": "one"
             },
             "choices": [
                 {
-                    "name": "Graviton ram",
-                    "points": 30
+                    "name": "Thanatar Calix Siege-Automata",
+                    "points": 106,
+                    "effect": {
+                        "grants_weapons": [
+                            "Sollex heavy-las",
+                            "Graviton ram"
+                        ],
+                        "removes_weapons": [
+                            "Plasma mortar",
+                            "Shock charger"
+                        ]
+                    },
+                    "variant_link": "Thanatar Calix Siege-Automata"
                 }
             ],
             "inline_pts": null,
             "variant_link": null,
-            "is_unique_per_army": false,
-            "replaces": [
-                "Shock charger"
-            ]
-        },
-        {
-            "header": "May swap the Plasma mortar",
-            "constraint": {
-                "type": "one"
-            },
-            "choices": [
-                {
-                    "name": "Sollex heavy-las",
-                    "points": 76
-                }
-            ],
-            "inline_pts": null,
-            "variant_link": null,
-            "is_unique_per_army": false,
-            "replaces": [
-                "Plasma mortar"
-            ]
+            "is_unique_per_army": false
         },
         {
             "header": "May take Paragon of Metal for 15pts.",

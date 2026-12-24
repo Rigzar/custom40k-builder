@@ -12,6 +12,18 @@
       "abilities": "AT(2), Unique",
       "p_unit": null,
       "p_char": 18
+    },
+    {
+      "name": "Legatine axe",
+      "term_compat": false,
+      "range": "-",
+      "type": "Melee",
+      "s": "U",
+      "ap": "-4",
+      "d": "1",
+      "abilities": "Precision(4+)",
+      "p_unit": null,
+      "p_char": null
     }
   ],
   "equipment": [
@@ -28,7 +40,7 @@
     {
       "name": "Argyrum-pattern boarding shield",
       "term_compat": false,
-      "desc": "The model gains the \"Deflect\", \"Parry\", \"Unyielding\" and \"Warded\" abilities. All melee weapons carried by the model gain the \"Unwieldy\" ability. Additionally, the model always benefits from the \"Hold Your Ground\" effect.",
+      "desc": "The model gains the \"Deflect\", \"Parry\", \"Unyielding\". While in melee, the model gains the \"Warded\" ability. All melee weapons carried by the model gain the \"Unwieldy\" ability. Additionally, the model always benefits from the \"Hold Your Ground\" effect.",
       "p_unit": null,
       "p_char": 12
     },
@@ -55,9 +67,9 @@
     {
       "name": "Mantles of Ultramar",
       "term_compat": false,
-      "desc": "The model gains a 2+ armor save and +1 Toughness. Not combinable with other armors. Unique.",
+      "desc": "The model gains a 2+ armor save and reduces the Damage of incoming attacks by -1 (to a minimum of 1). Not combinable with other armors. Unique.",
       "p_unit": null,
-      "p_char": 25
+      "p_char": 40
     },
     {
       "name": "Tarentian Cloak",
@@ -75,6 +87,13 @@
       "desc": "One Power axe of the model gains the \"Precision(4+)\" ability.",
       "p_unit": null,
       "p_char": 7
+    },
+    {
+      "name": "Logos Lectora Command",
+      "term_compat": false,
+      "desc": "While this model is on the battlefield or embarked within a Damocles Command Rhino, at the start of each turn choose one of the following army-wide benefits which lasts until end of the battle round. A unit must begin the turn on the battlefield in order to benefit:\n        - All Infantry units gain +2\" Movement, but suffer -2 to their BS and WS (to a minimum of 6+).\n        - All Infantry units gain +1 Leadership and may re-roll To-Hit rolls of 1. But may not perform Advance or Move and Shoot Orders.\n        - All Infantry units gain +1 to their WS (to a maximum of 2+) and gain Frenzy(1\"), but suffer -1 to their BS (to a minimum of 6+)\n        - All Infantry units may re-roll Leadership tests and Reserve rolls.",
+      "p_unit": null,
+      "p_char": 100
     },
     {
       "name": "Supply Vehicle",

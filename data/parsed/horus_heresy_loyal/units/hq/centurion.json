@@ -56,9 +56,27 @@
             "min": 0,
             "max": 1,
             "points": 85
+        },
+        {
+            "stats": {
+                "M": "6\"",
+                "WS": "3+",
+                "BS": "3+",
+                "S": "4",
+                "T": "4",
+                "W": "4",
+                "I": "5",
+                "A": "3",
+                "LD": "9",
+                "SV": "3+"
+            },
+            "name": "Primus Medicae",
+            "min": 0,
+            "max": 1,
+            "points": 65
         }
     ],
-    "equipped_with": "A Centurion is equipped with: Frag grenades; Krak grenades. A Master of Signals is equipped with: Cognis-signum; Vox disruptor array; Auspex scanner; Nuncio-vox; Frag grenades; Krak grenades. A Delegatus is equipped with: Frag grenades; Krak grenades. A Vigilator is equipped with: Master-crafted Nemesis-Bolter; Frag grenades; Krak grenades; Melta bombs. A Pathfinder is equipped with: Master-crafted astartes shotgun; Frag grenades; Krak grenades. A Legion Herald is equipped with: Legion Standard; Frag grenades; Krak grenades. A Siege Breaker is equipped with: Nuncio vox; 3 Phosphex bomb; Frag grenades; Krak grenades. A Moritat is equipped with: 2 Bolt pistol; Frag grenades; Krak grenades; Rad grenades An Armistos is equipped with: Master-crafted heavy bolter; Frag grenades; Krak grenades. A Warmonger is equipped with: Frag grenades; Krak grenades.",
+    "equipped_with": "A Centurion is equipped with: Frag grenades; Krak grenades. A Master of Signals is equipped with: Cognis-signum; Vox disruptor array; Auspex scanner; Nuncio-vox; Frag grenades; Krak grenades. A Delegatus is equipped with: Frag grenades; Krak grenades. A Vigilator is equipped with: Master-crafted Nemesis-Bolter; Frag grenades; Krak grenades; Melta bombs. A Pathfinder is equipped with: Master-crafted astartes shotgun; Frag grenades; Krak grenades. A Legion Herald is equipped with: Legion Standard; Frag grenades; Krak grenades. A Siege Breaker is equipped with: Nuncio vox; 3 Phosphex bomb; Frag grenades; Krak grenades. A Moritat is equipped with: 2 Bolt pistol; Frag grenades; Krak grenades; Rad grenades. An Armistos is equipped with: Master-crafted heavy bolter; Frag grenades; Krak grenades. A Warmonger is equipped with: Frag grenades; Krak grenades. A Forge Lord is equipped with: Machinator array; Frag grenades; Krak grenades. A Mortifactor is equipped with: Corposant stave; Servo arm; Frag grenades; Krak grenades. A Primus Medicae is equipped with: Frag grenades; Krak grenades; Narthecium.",
     "weapons": [
         {
             "name": "Frag grenades",
@@ -266,6 +284,42 @@
             "ap": "-4",
             "d": "2",
             "abilities": "AT(2), Overheating"
+        },
+        {
+            "name": "Servo arm",
+            "range": "-",
+            "type": "Melee",
+            "s": "x2",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(2), Extra Attack(1), Limit(1), Slow(-5)"
+        },
+        {
+            "name": "Machinator Array - Melee",
+            "range": "-",
+            "type": "Melee",
+            "s": "+1",
+            "ap": "-3",
+            "d": "1",
+            "abilities": "Armourbane(1), Shred, Extra Attack(2), Limit(2)"
+        },
+        {
+            "name": "Machinator Array - Flamer",
+            "range": "9\"",
+            "type": "Assault 1",
+            "s": "4",
+            "ap": "0",
+            "d": "1",
+            "abilities": "Auto Hit, Sunder(1), Combi"
+        },
+        {
+            "name": "Machinator Array - Meltagun",
+            "range": "12\"",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-5",
+            "d": "1",
+            "abilities": "AT(1), Melta, Combi"
         }
     ],
     "option_groups": [
@@ -326,6 +380,9 @@
                     "effect": {
                         "grants_abilities": [
                             "Pathfinder: This model gains Infiltrate, Move through Cover and Use Cover."
+                        ],
+                        "grants_weapons": [
+                            "Master-crafted astartes shotgun"
                         ]
                     },
                     "variant_link": "Pathfinder"
@@ -360,6 +417,7 @@
                     "points": 7,
                     "effect": {
                         "grants_abilities": [
+                            "Bitter Duty: Units with this ability may not attach or be attached to other units, unless they also have the Bitter Duty special rule.",
                             "Chain Fire: When given a Stand & Shoot order, the model may fire 2 Pistol weapons 3 times each. Roll the To-Hit rolls for each weapon individually one-at-a-time. If an unmodified 1 is rolled, the respective weapon stops shooting as part of this ability for this activation (Re-rolls may still allow the hit to resolve if its re-roll result is not another 1, but the weapon still counts as rolling a 1 for the purpose of htis ability and cannot fire subsequent hits as part of this ability during this activation)",
                             "Wargear: 2 Bolt pistol."
                         ],
@@ -380,6 +438,53 @@
                             "Master-crafted heavy bolter"
                         ]
                     }
+                },
+                {
+                    "name": "Warmonger",
+                    "points": 10,
+                    "effect": {
+                        "grants_abilities": [
+                            "Warmonger: This model and any attached unit gain the Deep Strike ability. They may enter automatically on the first Reinforcement Phase without requiring a Reserves roll."
+                        ]
+                    }
+                },
+                {
+                    "name": "Forge Lord",
+                    "points": 15,
+                    "effect": {
+                        "grants_abilities": [
+                            "Forge Lord: A Forge Lord counts as a HQ selections and fills up a slot, respectively.",
+                            "Battlesmith(4+)",
+                            "Legiones Thallaxes: An army may include 1-3 Thallax Cohorts from the Horus Heresy Mechanicum Codex as Elites slots in this army. They gain the Support Unit ability, and benefit from this army's Army Traits (including their associate costs). Thallax Cohorts cannot use Dedicated Transports from this Codex, and can only be joined or join a Forge Lord."
+                        ],
+                        "grants_weapons": [
+                            "Machinator Array"
+                        ]
+                    }
+                },
+                {
+                    "name": "Mortifactor",
+                    "points": 15,
+                    "effect": {
+                        "grants_abilities": [
+                            "Mortifactor: A Mortifactor counts as a HQ selection and fills up a slot respectively. A Mortifactor may begin the game attached to a Legion Contemptor Dreadnought (Unit size must be One). This attached unit shares its AOP slot and gains regenerate(1). A Mortifactor may not attach or be attached to by any other unit.",
+                            "Wargear: Corposant stave."
+                        ],
+                        "grants_weapons": [
+                            "Servo arm"
+                        ]
+                    }
+                },
+                {
+                    "name": "Primus Medicae",
+                    "points": -12,
+                    "effect": {
+                        "grants_abilities": [
+                            "Primus Medicae: A Primus Medicae has the \"Narthecium\" ability and may use \"Narthecium\" two times per battle round.",
+                            "Wargear: Narthecium."
+                        ]
+                    },
+                    "variant_link": "Primus Medicae"
                 }
             ],
             "inline_pts": null,
@@ -495,6 +600,40 @@
             "requires_choice": [
                 "Moritat"
             ]
+        },
+        {
+            "header": "A Forge Lord may take any of the following",
+            "constraint": {
+                "type": "fixed_max",
+                "max": 2,
+                "max_per_choice": 1
+            },
+            "choices": [
+                {
+                    "name": "Cyber-familiar",
+                    "points": 5,
+                    "effect": {
+                        "grants_abilities": [
+                            "Cyber-Familiar: The model may re-roll one ward save per battle round."
+                        ]
+                    }
+                },
+                {
+                    "name": "Cortex controller",
+                    "points": 15,
+                    "effect": {
+                        "grants_abilities": [
+                            "Cortex Controller: <Cybernetica> models within 12\" of this model count as within Cybernetica range."
+                        ]
+                    }
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false,
+            "requires_choice": [
+                "Forge Lord"
+            ]
         }
     ],
     "abilities": [
@@ -502,7 +641,9 @@
         "Restriction: Only one Praetor or Delegatus per army."
     ],
     "unit_type": "Character model, Infantry",
-    "keywords": [],
+    "keywords": [
+        "Consul (if a Consul upgrade is taken)"
+    ],
     "is_vehicle": false,
     "is_character": true,
     "is_monster": false,

@@ -184,7 +184,8 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
   if (rule) {
     // Banned units
     for (const item of state.army) {
-      if (!item.factionSource && rule.bannedUnits.includes(item.unitName)) {
+      const bannedByKeyword = !item.factionSource && !!rule.bannedKeywords?.some(k => (resolveUnit(item, data)?.keywords ?? []).includes(k));
+      if (!item.factionSource && (rule.bannedUnits.includes(item.unitName) || bannedByKeyword)) {
         items.push({
           type: 'error',
           text: T('valArchetypeUnitNotAllowed', { archetype: cleanArchetypeName(state.archetype), unit: item.unitName }),
@@ -248,9 +249,9 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
         const u = resolveUnit(item, data);
         if (!u) continue;
         if ((u.keywords ?? []).includes('Cybernetica')) cybernetica++;
-        const picked = (u.option_groups ?? []).some((g, gi) => g.choices.some((c, ci) => c.name === 'Cortex Controller' && (item.optionQty?.[gi]?.[ci] ?? 0) > 0));
+        const picked = (u.option_groups ?? []).some((g, gi) => g.choices.some((c, ci) => /^cortex controller$/i.test(c.name) && (item.optionQty?.[gi]?.[ci] ?? 0) > 0));
         const rp = resolveUnitProfile(item, u, state, data);
-        if (picked || /Cortex Controller/i.test(rp.equippedWith ?? '') || (item.armory ?? []).some(a => a.itemName === 'Cortex Controller')) controllers++;
+        if (picked || /Cortex Controller/i.test(rp.equippedWith ?? '') || (item.armory ?? []).some(a => /^cortex controller$/i.test(a.itemName))) controllers++;
       }
       const need = Math.floor(cybernetica / rule.cortexPerCybernetica);
       if (controllers < need) items.push({ type: 'error', text: `${cleanArchetypeName(state.archetype)}: ${cybernetica} Cybernetica units need ${need} model${need === 1 ? '' : 's'} with a Cortex Controller (1 for every ${rule.cortexPerCybernetica}), the army has ${controllers}.` });
@@ -1132,6 +1133,14 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
     const u = resolveUnit(item, data);
     if (!u) continue;
     u.option_groups.forEach((g, gi) => {
+      // "One Techmarine per army may take one of the following ...": ONE unit of the army picks from the list, whichever choice it is.
+      if (g.is_unique_per_army && g.choices.length > 0 && /\bper army\b/i.test(g.header)) {
+        if (g.choices.some((_, ci) => (item.optionQty?.[gi]?.[ci] ?? 0) > 0)) {
+          const key = `${item.unitName}::${g.header}`;
+          uniqueInlineCounts[key] = (uniqueInlineCounts[key] ?? 0) + 1;
+        }
+        return;
+      }
       if (!g.is_unique_per_army || g.variant_link || g.constraint.type !== 'unique_upgrade') return;
       if (!(g.inline_pts != null && g.choices.length === 0)) return;
       if (item.optionQty?.[gi]?.['__inline']) {
