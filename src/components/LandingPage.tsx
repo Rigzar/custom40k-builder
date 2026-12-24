@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v198a_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v198b_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,18 +56,31 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: Adeptus Sororitas fixes and the sheets of December 24",
-    intro: "The Holy Trinity, Rites of Fire and the Sororitas ward saves now follow their rules, and Space Marines, Orks and Knight Households are on their latest sheets.",
+    title: "{v}: your list survives an error, and lost rules are back",
+    intro: "If one unit breaks, the rest of the list keeps working and you can send us the error in one click. The Barge, the Dakkarig and the Legion of the Damned follow their sheet limits again.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["If something breaks", "Only that unit's card shows the error. \"Send report\" sends it with your list, without its name or your account; the report is public on GitHub."],
+        ["Battle view", "An opened section of psychic powers, prayers or pacts no longer closes on its own."],
         ["Ward saves with a condition", "\"Ward(5+) against ranged attacks\" or \"in melee\" stays as text instead of showing as the normal ward save (Corsairs, Storm Guardians, Exorcists, T'au Shield Drones...)."],
         ["Weapon abilities", "A missing comma in a sheet no longer hides the second ability: Hekaton Land Fortress AT(4), Y'vahra Sunder(1)."],
         ["Army check in your language", "About forty messages that were always in English are now translated."],
         ["Army limits", "The free-slot sentences of the Crusaders, Arco-flagellants, Geminae Superia, Einhyr Champion, Tyrant Guard Brood and Voidmaster are read from the sheet itself."],
         ["Options that need a Mark", "A weapon marked \"(Nurgle only)\" now says it is only available with that Mark, instead of the opposite."],
       ] },
+      { label: "Necrons", rows: [
+        ["Catacomb Command Barge", "Listed under HQ, and it needs an Overlord (a Lord with the upgrade)."],
+      ] },
+      { label: "Orks", rows: [
+        ["Big Mek Dakkarig", "It needs a Big Mek in the army."],
+      ] },
+      { label: "Eldar", rows: [
+        ["Warlocks", "The free Elite slot (one for every 500 points of game size) is given without ticking a box."],
+      ] },
       { label: "Space Marines", rows: [
+        ["Legion of the Damned", "Only one unit per army, as the sheet says."],
+        ["Kill Team Veterans", "The Infernus heavy bolter has Combi."],
         ["Sheet 1.22", "Assault Squad: Flamer, Plasma pistol and Eviscerator options. Dreadnought: Dreadfire flamer."],
         ["Apparitions (GH#346)", "The Warded it gives now shows a 6+ ward save, or improves the one the unit already has."],
       ] },
@@ -89,18 +102,31 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Korrekturen für Adeptus Sororitas und die Sheets vom 24. Dezember",
-    intro: "The Holy Trinity, Rites of Fire und die Ward-Saves der Sororitas folgen jetzt ihren Regeln, und Space Marines, Orks und Knight Households sind auf dem neuesten Stand.",
+    title: "{v}: Deine Liste übersteht einen Fehler, und verlorene Regeln sind zurück",
+    intro: "Geht eine Einheit kaputt, funktioniert der Rest der Liste weiter, und du kannst uns den Fehler mit einem Klick schicken. Barge, Dakkarig und Legion of the Damned folgen wieder den Limits ihrer Sheets.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
+        ["Wenn etwas kaputtgeht", "Nur die Karte dieser Einheit zeigt den Fehler. „Bericht senden“ schickt ihn mit deiner Liste, ohne ihren Namen und ohne dein Konto; der Bericht ist öffentlich auf GitHub."],
+        ["Gefechtsansicht", "Ein geöffneter Abschnitt mit Psikräften, Gebeten oder Pakten schließt sich nicht mehr von selbst."],
         ["Ward-Saves mit Bedingung", "\"Ward(5+) against ranged attacks\" oder \"in melee\" bleibt Text und wird nicht mehr als normaler Ward-Save gezeigt (Corsairs, Storm Guardians, Exorcists, T'au Shield Drones ...)."],
         ["Waffenfähigkeiten", "Ein fehlendes Komma im Sheet verbirgt nicht mehr die zweite Fähigkeit: Hekaton Land Fortress AT(4), Y'vahra Sunder(1)."],
         ["Armeeprüfung in deiner Sprache", "Rund vierzig Meldungen, die immer auf Englisch waren, sind jetzt übersetzt."],
         ["Armeelimits", "Die Sätze zum freien Slot von Crusaders, Arco-flagellants, Geminae Superia, Einhyr Champion, Tyrant Guard Brood und Voidmaster werden direkt aus dem Datenblatt gelesen."],
         ["Optionen, die ein Mal brauchen", "Eine Waffe mit \"(Nurgle only)\" sagt jetzt, dass sie nur mit diesem Mal verfügbar ist, statt des Gegenteils."],
       ] },
+      { label: "Necrons", rows: [
+        ["Catacomb Command Barge", "Steht unter HQ und braucht einen Overlord (einen Lord mit der Aufwertung)."],
+      ] },
+      { label: "Orks", rows: [
+        ["Big Mek Dakkarig", "Er braucht einen Big Mek in der Armee."],
+      ] },
+      { label: "Eldar", rows: [
+        ["Warlocks", "Der freie Elite-Slot (einer je 500 Punkte Spielgröße) wird ohne Kästchen vergeben."],
+      ] },
       { label: "Space Marines", rows: [
+        ["Legion of the Damned", "Nur eine Einheit pro Armee, wie im Sheet."],
+        ["Kill Team Veterans", "Der Infernus heavy bolter hat Combi."],
         ["Sheet 1.22", "Assault Squad: Optionen für Flamer, Plasma pistol und Eviscerator. Dreadnought: Dreadfire flamer."],
         ["Apparitions (GH#346)", "Das Warded, das es gibt, zeigt jetzt einen 6+-Ward-Save oder verbessert den, den die Einheit schon hat."],
       ] },
@@ -122,18 +148,31 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: arreglos de Adeptus Sororitas y las hojas del 24 de diciembre",
-    intro: "The Holy Trinity, Rites of Fire y las salvaciones de ward de las Sororitas ya siguen sus reglas, y Space Marines, Orks y Knight Households están en su última hoja.",
+    title: "{v}: tu lista sobrevive a un error y vuelven reglas perdidas",
+    intro: "Si una unidad falla, el resto de la lista sigue funcionando y puedes mandarnos el error con un clic. La Barge, el Dakkarig y la Legion of the Damned vuelven a seguir los límites de su hoja.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Si algo falla", "Solo la ficha de esa unidad muestra el error. «Enviar informe» lo manda con tu lista, sin su nombre ni tu cuenta; el informe es público en GitHub."],
+        ["Vista de batalla", "Una sección abierta de poderes psíquicos, plegarias o pactos ya no se cierra sola."],
         ["Salvaciones de ward con condición", "\"Ward(5+) against ranged attacks\" o \"in melee\" se queda como texto y ya no sale como la salvación normal (Corsairs, Storm Guardians, Exorcists, Shield Drones de T'au...)."],
         ["Habilidades de arma", "Una coma olvidada en la hoja ya no esconde la segunda habilidad: Hekaton Land Fortress AT(4), Y'vahra Sunder(1)."],
         ["Avisos del ejército en tu idioma", "Unos cuarenta mensajes que salían siempre en inglés ya están traducidos."],
         ["Límites del ejército", "Las frases de hueco gratis de Crusaders, Arco-flagellants, Geminae Superia, Einhyr Champion, Tyrant Guard Brood y Voidmaster se leen de la propia hoja."],
         ["Opciones que piden una Marca", "Un arma marcada \"(Nurgle only)\" ahora dice que solo está disponible con esa Marca, en lugar de lo contrario."],
       ] },
+      { label: "Necrons", rows: [
+        ["Catacomb Command Barge", "Sale en HQ y necesita un Overlord (un Lord con la mejora)."],
+      ] },
+      { label: "Orks", rows: [
+        ["Big Mek Dakkarig", "Necesita un Big Mek en el ejército."],
+      ] },
+      { label: "Eldar", rows: [
+        ["Warlocks", "El hueco de Elite gratis (uno por cada 500 puntos de partida) se da sin marcar ninguna casilla."],
+      ] },
       { label: "Space Marines", rows: [
+        ["Legion of the Damned", "Solo una unidad por ejército, como dice la hoja."],
+        ["Kill Team Veterans", "El Infernus heavy bolter tiene Combi."],
         ["Hoja 1.22", "Assault Squad: opciones de Flamer, Plasma pistol y Eviscerator. Dreadnought: Dreadfire flamer."],
         ["Apparitions (GH#346)", "El Warded que da ahora muestra una salvación de ward 6+, o mejora la que la unidad ya tiene."],
       ] },
@@ -155,18 +194,31 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: исправления Adeptus Sororitas и таблицы от 24 декабря",
-    intro: "The Holy Trinity, Rites of Fire и ward-спасброски Sororitas теперь следуют своим правилам, а Space Marines, Orks и Knight Households обновлены до последних таблиц.",
+    title: "{v}: список переживает ошибку, а потерянные правила вернулись",
+    intro: "Если один отряд сломался, остальной список работает, а ошибку можно отправить нам одним нажатием. Barge, Dakkarig и Legion of the Damned снова следуют ограничениям своих таблиц.",
     install: "",
     sections: [
       { label: "Общее", rows: [
+        ["Если что-то сломалось", "Ошибку показывает только карточка этого отряда. «Отправить отчёт» присылает её вместе со списком, без его названия и вашего аккаунта; отчёт публикуется на GitHub."],
+        ["Режим боя", "Открытый раздел с психосилами, молитвами или пактами больше не закрывается сам."],
         ["Ward-спасброски с условием", "\"Ward(5+) against ranged attacks\" или \"in melee\" остаётся текстом и больше не показывается как обычный ward-спасбросок (Corsairs, Storm Guardians, Exorcists, Shield Drones T'au...)."],
         ["Способности оружия", "Пропущенная в таблице запятая больше не скрывает вторую способность: Hekaton Land Fortress AT(4), Y'vahra Sunder(1)."],
         ["Проверка армии на вашем языке", "Около сорока сообщений, которые всегда были на английском, теперь переведены."],
         ["Лимиты армии", "Фразы о бесплатном слоте у Crusaders, Arco-flagellants, Geminae Superia, Einhyr Champion, Tyrant Guard Brood и Voidmaster теперь читаются прямо из таблицы."],
         ["Опции, требующие Метку", "Оружие с пометкой \"(Nurgle only)\" теперь сообщает, что доступно только с этой Меткой, а не наоборот."],
       ] },
+      { label: "Necrons", rows: [
+        ["Catacomb Command Barge", "Находится в разделе HQ и требует Overlord (Lord с улучшением)."],
+      ] },
+      { label: "Orks", rows: [
+        ["Big Mek Dakkarig", "Требует Big Mek в армии."],
+      ] },
+      { label: "Eldar", rows: [
+        ["Warlocks", "Бесплатный слот Элиты (один на каждые 500 очков размера игры) даётся без отметки."],
+      ] },
       { label: "Space Marines", rows: [
+        ["Legion of the Damned", "Только один отряд на армию, как в таблице."],
+        ["Kill Team Veterans", "У Infernus heavy bolter есть Combi."],
         ["Таблица 1.22", "Assault Squad: опции Flamer, Plasma pistol и Eviscerator. Dreadnought: Dreadfire flamer."],
         ["Apparitions (GH#346)", "Выдаваемый ими Warded теперь даёт ward-спасбросок 6+ или улучшает уже имеющийся."],
       ] },
@@ -188,18 +240,31 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: Adeptus Sororitasの修正と12月24日のシート",
-    intro: "The Holy Trinity、Rites of Fire、Sororitasのウォードセーブがルールどおりになり、Space Marines、Orks、Knight Householdsが最新のシートになりました。",
+    title: "{v}: エラーが起きてもリストは無事、抜けていたルールも復活",
+    intro: "1つのユニットが壊れても残りのリストは使え、エラーはワンクリックで送れます。Barge、Dakkarig、Legion of the Damnedは再びシートの制限に従います。",
     install: "",
     sections: [
       { label: "全般", rows: [
+        ["不具合が起きたとき", "そのユニットのカードだけにエラーが表示されます。「レポートを送信」は、リスト名とアカウントを含めずにリストと一緒に送ります。レポートはGitHubで公開されます。"],
+        ["バトルビュー", "開いたサイキックパワー、祈り、契約の欄が勝手に閉じなくなりました。"],
         ["条件つきのウォードセーブ", "\"Ward(5+) against ranged attacks\" や \"in melee\" は文章のままとなり、通常のウォードセーブとして表示されません(Corsairs、Storm Guardians、Exorcists、T'auのShield Dronesなど)。"],
         ["武器アビリティ", "シートのカンマ抜けで2つ目のアビリティが隠れなくなりました:Hekaton Land FortressのAT(4)、Y'vahraのSunder(1)。"],
         ["あなたの言語での軍勢チェック", "常に英語だった約40のメッセージを翻訳しました。"],
         ["軍勢の上限", "Crusaders、Arco-flagellants、Geminae Superia、Einhyr Champion、Tyrant Guard Brood、Voidmasterの無料枠の文を、シート自体から読み取ります。"],
         ["印が必要なオプション", "\"(Nurgle only)\" と書かれた武器は、その印がある時だけ使えると表示します(これまでは逆でした)。"],
       ] },
+      { label: "Necrons", rows: [
+        ["Catacomb Command Barge", "HQに表示され、Overlord（アップグレードしたLord）が必要です。"],
+      ] },
+      { label: "Orks", rows: [
+        ["Big Mek Dakkarig", "軍勢にBig Mekが必要です。"],
+      ] },
+      { label: "Eldar", rows: [
+        ["Warlocks", "無料のエリート枠（ゲームサイズ500ポイントごとに1つ）は、チェックなしで適用されます。"],
+      ] },
       { label: "Space Marines", rows: [
+        ["Legion of the Damned", "シートどおり、1軍に1ユニットだけです。"],
+        ["Kill Team Veterans", "Infernus heavy bolterにCombiが付きます。"],
         ["シート 1.22", "Assault Squad:Flamer、Plasma pistol、Evisceratorのオプション。Dreadnought:Dreadfire flamer。"],
         ["Apparitions (GH#346)", "付与されるWardedが6+のウォードセーブとして表示され、すでに持っている場合は1段階改善されます。"],
       ] },
