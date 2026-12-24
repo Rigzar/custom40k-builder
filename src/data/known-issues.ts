@@ -17,7 +17,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     id: "ki-gh347-holy-trinity-units-01",
     status: "fixed",
     title: "Adeptus Sororitas: The Holy Trinity applied its traits only to the Crusaders (GH#347)",
-    description: "FIXED 2026-12-24. The pricing was gated on has_veteran_abilities, which only the Crusaders have. Every unit now carries the three traits; non-character units pay 10 points.",
+    description: "FIXED 2026-12-24. The pricing was gated on has_veteran_abilities, which only the Crusaders have. Every unit now carries the three traits; non-character units pay 10 points. The traits are fixed by the Legacy (engine/forcedTraits.ts): no hand edit, battle type or archetype change alters them, and an allied detachment gets the same.",
   },
   {
     id: "ki-gh350-geminae-no-trait-points-01",
@@ -29,7 +29,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     id: "ki-holy-trinity-skirmish-open-01",
     status: "known",
     title: "The Holy Trinity in Skirmish: three forced traits against \"Only one Trait may be selected\"",
-    description: "OPEN QUESTION. The legacy says the army must take three traits; the Missions say a Skirmish army may select only one. The app keeps all three in effect and shows one trait slot.",
+    description: "OPEN QUESTION. The legacy says the army must take three traits; the Missions say a Skirmish army may select only one. Until the author answers, the app keeps all three and the validator reports the trait limit.",
   },
   {
     id: "ki-sororitas-arco-flagellants-concession-01",

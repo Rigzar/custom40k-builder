@@ -1044,6 +1044,7 @@ Drei Werkzeuge fangen eine Regression ab, bevor ein Spieler sie sieht. Keines ve
 - **Ward-Save.** `wardSaveIn` (`src/engine/equipMods.ts`) ist der einzige Leser. Ein Ward, der nur in einem Moment oder gegen bestimmte Angriffe gilt ("as long as", "while within 3\"", "against ranged attacks", "once per game"), ist nicht der Ward des Modells und bleibt Text.
 - **Reichweitenbonus eines Traits.** `weapon_range` (alle Fernkampfwaffen) oder `weapon_range_by_name` (die vom Datenblatt genannten Waffen, verglichen mit dem Waffennamen) verwenden. Eine Reichweitenerhöhung nicht nur als `unit_ability`-Satz stehen lassen.
 - **"They do not pay points for any army traits".** `paysNoTraitPoints` (`src/engine/textLimits.ts`) liest den Satz vom Datenblatt; die Einheit behält die Traits und zahlt sie nicht.
+- **Eine Legacy, die ihre Traits nennt** (The Holy Trinity). In `src/engine/forcedTraits.ts` eintragen (Namen und Pauschalpreis); Store, Auswahl und verbündetes Kontingent lesen es von dort.
 - Prüfung: `npx tsx scripts/check_sororitas_gh347_350.ts`.
 
 ### Limit-Sätze, die ein Datenblatt druckt (`src/engine/textLimits.ts`)

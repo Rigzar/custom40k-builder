@@ -284,6 +284,7 @@
  "legaciesNotAvailableWithArchetype": "次のアーキタイプではレガシーを使用できません：",
  "secondLegacyNone": "— 第2レガシー（なし） —",
  "secondLegacyUnlockedByTrait": "第2レガシーは第二レギオン特性で解放されます。",
+ "traitsForcedByLegacy": "このレガシーは軍の特性を指定します。変更できません。",
  "chooseUpToTraitsPrefix": "最大",
  "chooseUpToTraitsSuffix": "まで選択。主勢力の全部隊が選んだ特性を得ます。",
  "csmTraitsKeywordNote": "ケイオス・スペースマリーンのみ：軍の特性には「Chaos Space Marine」キーワードが必要です。カルティスト系の補助部隊（カルティスト、トレイター・ガード、ミュータントなど）や下位勢力の印を持つ部隊（ワールド・イーターズ、デス・ガード、エンペラーズ・チルドレン、サウザンド・サンズ）は対象外です。",

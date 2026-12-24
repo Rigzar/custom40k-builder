@@ -8,6 +8,7 @@ import type { FactionData, Trait, Unit, Armory } from '../types/data';
 import { ENGAGEMENTS, maxArmyTraits } from '../engine/engagements';
 import { resolveUnit, perOwnedWeaponCap, inlinePerModelCap } from '../engine/points';
 import { paysNoTraitPoints } from '../engine/textLimits';
+import { forcedTraits, forcedTraitsPrice, pinnedPool } from '../engine/forcedTraits';
 import { getArchetypeRule, currentArchetypeName, currentLegacyName } from '../engine/archetypes';
 import { dataForArchetype } from '../engine/archetypes/dataPatch';
 import { withKnownPowers } from '../engine/knownPowers';
@@ -174,9 +175,8 @@ function computeTraitSelections(
  * Rule: "If a Trait is taken, all models/units in the army must be upgraded
  * with it, unless stated otherwise." (Army Customisation, CSM codex)
  *
- * Allied traits use the generic cost-table path only — Holy Trinity / Black Crusade are
- * primary-only signature Legacy mechanics (CSM-specific auto-behaviour), not modelled for an
- * allied detachment.
+ * Allied traits use the generic cost-table path, except under a Legacy that names its Traits and their price
+ * (engine/forcedTraits.ts), which works for both. Black Crusade is a primary-only mechanic, not modelled for an ally.
  */
 function applyArmyTraits(
   army: RosterEntry[],
@@ -187,9 +187,13 @@ function applyArmyTraits(
   alliedFaction?: string,
   alliedData?: FactionData | null,
   alliedTraitPool?: string[],
+  alliedLegacy?: string,
 ): RosterEntry[] {
   // The datasheets that say "They do not pay points for any army traits" (Geminae Superia) keep the Traits and lose the price, whichever branch below priced them.
-  return assignArmyTraits(army, traitPool, data, archetype, legacy, alliedFaction, alliedData, alliedTraitPool).map(item => {
+  // Pinned here too, so a list persisted before the Legacy kept its own Traits is priced right whichever action touches it first.
+  traitPool = pinnedPool(legacy, traitPool);
+  alliedTraitPool = pinnedPool(alliedLegacy, alliedTraitPool ?? []);
+  return assignArmyTraits(army, traitPool, data, archetype, legacy, alliedFaction, alliedData, alliedTraitPool, alliedLegacy).map(item => {
     if (!item.traits.some(t => t.points)) return item;
     const unit = resolveUnit(item, data);
     return unit && paysNoTraitPoints(unit) ? { ...item, traits: item.traits.map(({ perWound: _pw, ...t }) => ({ ...t, points: 0 })) } : item;
@@ -205,11 +209,15 @@ function assignArmyTraits(
   alliedFaction?: string,
   alliedData?: FactionData | null,
   alliedTraitPool?: string[],
+  alliedLegacy?: string,
 ): RosterEntry[] {
   // The rule of the MAIN army: its grantsKeywords (Legion CSM: a Horus Heresy unit with a Mark is a Chaos Space Marine) decide who gets the Traits.
   // Both checks below passed null, so the grant never applied and the unit paid for and got no Trait.
   const mainRule = getArchetypeRule(archetype);
-  const holyTrinity = legacy === 'The Holy Trinity';
+  const flatPrice = forcedTraitsPrice(legacy);
+  // A Legacy that names its Traits and one price for all of them: the price sits on the first, a character pays nothing.
+  const flatSelections = (unit: Unit, pool: string[], price: number): TraitSelection[] =>
+    pool.map((name, i) => ({ name, points: unit.is_character || i > 0 ? 0 : price }));
   // See computeTraitSelections: Ministorum World makes the army's THIRD Trait cost nothing. Held
   // by NAME rather than by index because `unitTraitNames` below is the pool with army-only traits
   // filtered out, so positions there do not line up with the pool the player actually picked.
@@ -230,6 +238,8 @@ function assignArmyTraits(
     // the isMainFaction branch and incorrectly receive the primary trait pool.
     if (alliedFaction && alliedData && isAlliedEntry(item, alliedFaction)) {
       const unit = resolveUnit(item, data); // data.allied[factionSource] was merged in by setAlliedFaction
+      const allyFlat = forcedTraitsPrice(alliedLegacy);
+      if (unit && allyFlat !== null) return { ...item, traits: flatSelections(unit, alliedTraitPool ?? [], allyFlat) };
       if (!unit || !allyTraitNames.length) return { ...item, traits: [] };
       if (alliedData.faction === 'Chaos Space Marines' && !unit.keywords.includes('Chaos Space Marine')) {
         return { ...item, traits: [] };
@@ -243,16 +253,9 @@ function assignArmyTraits(
       const unit = resolveUnit(item, data);
       if (!unit) return { ...item, traits: [] };
 
-      if (holyTrinity) {
-        // Holy Trinity forces 3 traits at a combined flat cost of 10 pts per non-character unit ("All traits combined cost 10 points for each
-        // non-character unit", Army Customisation). It was gated on has_veteran_abilities, a Chaos Space Marine test: of the 28 Sororitas
-        // datasheets only the Crusaders have it, so the other 27 got no Trait and paid nothing (GH#347).
-        const traits: TraitSelection[] = traitPool.map((name, i) => ({
-          name,
-          points: unit.is_character ? 0 : i === 0 ? 10 : 0,
-        }));
-        return { ...item, traits };
-      }
+      // The Holy Trinity: "All traits combined cost 10 points for each non-character unit". It was gated on has_veteran_abilities, a Chaos
+      // Space Marine test, so of the 28 Sororitas datasheets only the Crusaders got the Traits and paid (GH#347).
+      if (flatPrice !== null) return { ...item, traits: flatSelections(unit, traitPool, flatPrice) };
 
       if (!unitTraitNames.length) return { ...item, traits: [] };
 
@@ -480,7 +483,7 @@ export const useArmyStore = create<ArmyStore>()(
         // units with no data and they lost their Traits while the Configuration page still showed the picks (Sophtym, 2026-12-02:
         // "reselecting either trait fixes the issue"). Cost them again now that the data is here.
         if (d && s.alliedFaction && (s.alliedTraitPool?.length ?? 0) > 0) {
-          return { alliedData: d, data, army: applyArmyTraits(s.army, s.traitPool, data, s.archetype, s.legacy, s.alliedFaction, d, s.alliedTraitPool) };
+          return { alliedData: d, data, traitPool: pinnedPool(s.legacy, s.traitPool), alliedTraitPool: pinnedPool(s.alliedLegacy, s.alliedTraitPool), army: applyArmyTraits(s.army, s.traitPool, data, s.archetype, s.legacy, s.alliedFaction, d, s.alliedTraitPool, s.alliedLegacy) };
         }
         return { alliedData: d, data };
       }),
@@ -523,9 +526,10 @@ export const useArmyStore = create<ArmyStore>()(
           s.campaignTraitBonus ?? 0,
           s.data?.faction,
         );
-        const clipped = s.traitPool.length > traitCap ? s.traitPool.slice(0, traitCap) : s.traitPool;
+        // A Legacy that names its Traits keeps all of them; over the cap, the validator says so instead of dropping one.
+        const clipped = forcedTraits(s.legacy) ? s.traitPool : s.traitPool.length > traitCap ? s.traitPool.slice(0, traitCap) : s.traitPool;
         const retrait = (army: RosterEntry[]) => (s.data && clipped !== s.traitPool)
-          ? applyArmyTraits(army, clipped, s.data, s.archetype, s.legacy, s.alliedFaction, s.alliedData, s.alliedTraitPool)
+          ? applyArmyTraits(army, clipped, s.data, s.archetype, s.legacy, s.alliedFaction, s.alliedData, s.alliedTraitPool, s.alliedLegacy)
           : army;
 
         // Skirmish allows allies now (Missions, Allies), so the allied detachment stays; the validator checks its shape.
@@ -559,7 +563,7 @@ export const useArmyStore = create<ArmyStore>()(
         pool = applySecondTraitGate(pool, secondTraitGate(s.data?.archetypes.find(x => x.name === a)));
         const keepLegacy2 = !!newRule?.twoLegacies || pool.some((n: string) => s.data?.traits.find(t => t.name === n)?.enables_second_legacy);
         const army = s.data
-          ? applyArmyTraits(baseArmy, pool, s.data, a, s.legacy, s.alliedFaction, s.alliedData, s.alliedTraitPool)
+          ? applyArmyTraits(baseArmy, pool, s.data, a, s.legacy, s.alliedFaction, s.alliedData, s.alliedTraitPool, s.alliedLegacy)
           : baseArmy;
         /*
          * An archetype's HQ promotion belongs to THAT archetype, so switching away always drops
@@ -572,26 +576,20 @@ export const useArmyStore = create<ArmyStore>()(
           e.archetypeHqUpgrade ? (getArchetypeRule(s.archetype)?.hqPromotion?.grantsArmoryAccess && s.data ? dropLegacyArmory({ ...e, archetypeHqUpgrade: false }, s.data) : { ...e, archetypeHqUpgrade: false }) : e);
         // A Legacy tied to an archetype (the Legacy of the Sundered: Blackshields) does not outlive it.
         const legacyNow = (() => { const l = s.data?.legacies.find(x => x.name === s.legacy); return l?.requires_archetype && l.requires_archetype !== a ? '' : s.legacy; })();
-        return { archetype: a, traitPool: pool, legacy: legacyNow, legacy2: keepLegacy2 ? s.legacy2 : '', legacy3: newRule?.threeLegacies ? s.legacy3 : '', data: s.data ? dataForArchetype(s.data, a) : s.data, army: ((arr: RosterEntry[]) => s.data ? arr.map((e: RosterEntry) => { const u = resolveUnit(e, s.data!); return u ? withKnownPowers(e, u, s.data!, a) : e; }) : arr)(clearYngir ? cleared.map((e: RosterEntry) =>
+        return { archetype: a, traitPool: pinnedPool(legacyNow, pool), legacy: legacyNow, legacy2: keepLegacy2 ? s.legacy2 : '', legacy3: newRule?.threeLegacies ? s.legacy3 : '', data: s.data ? dataForArchetype(s.data, a) : s.data, army: ((arr: RosterEntry[]) => s.data ? arr.map((e: RosterEntry) => { const u = resolveUnit(e, s.data!); return u ? withKnownPowers(e, u, s.data!, a) : e; }) : arr)(clearYngir ? cleared.map((e: RosterEntry) =>
           e.ctanYngirUpgrade ? { ...e, ctanYngirUpgrade: false } : e)
           : cleared.map((e: RosterEntry) => !e.factionSource && /^C'tan Shard/.test(e.unitName) && !e.ctanYngirUpgrade ? { ...e, ctanYngirUpgrade: true } : e)) };
       }),
 
       setLegacy: (l: string) => set((s: S) => {
-        if (l === 'The Holy Trinity' && s.data) {
-          const holyTrioNames = ['Raging Fervour', 'Rites of Fire', 'Unshakable Vengeance'];
+        const named = forcedTraits(l);
+        if (s.data && (named || forcedTraits(s.legacy))) {
+          // Taking a Legacy that names its Traits sets them; leaving it clears what it had set.
+          const pool = named ?? [];
           return {
             legacy: l,
-            traitPool: holyTrioNames,
-            army: applyArmyTraits(s.army, holyTrioNames, s.data, s.archetype, l, s.alliedFaction, s.alliedData, s.alliedTraitPool),
-          };
-        }
-        if (s.legacy === 'The Holy Trinity' && s.data) {
-          // Deselecting Holy Trinity: clear the auto-set trait pool
-          return {
-            legacy: l,
-            traitPool: [],
-            army: applyArmyTraits(s.army, [], s.data, s.archetype, l, s.alliedFaction, s.alliedData, s.alliedTraitPool),
+            traitPool: pool,
+            army: applyArmyTraits(s.army, pool, s.data, s.archetype, l, s.alliedFaction, s.alliedData, s.alliedTraitPool, s.alliedLegacy),
           };
         }
         // Re-clip the trait pool if the new legacy grants fewer bonus slots than the old one
@@ -610,7 +608,7 @@ export const useArmyStore = create<ArmyStore>()(
             legacy: l,
             traitPool: newPool,
             army: s.data
-              ? applyArmyTraits(s.army, newPool, s.data, s.archetype, l, s.alliedFaction, s.alliedData, s.alliedTraitPool)
+              ? applyArmyTraits(s.army, newPool, s.data, s.archetype, l, s.alliedFaction, s.alliedData, s.alliedTraitPool, s.alliedLegacy)
               : s.army,
           };
         }
@@ -637,12 +635,12 @@ export const useArmyStore = create<ArmyStore>()(
           s.campaignTraitBonus ?? 0,
           s.data?.faction,
         );
-        const newPool = applySecondTraitGate(pool.slice(0, maxTraits), secondTraitGate(s.data?.archetypes.find(x => x.name === s.archetype)));
+        const newPool = forcedTraits(s.legacy) ?? applySecondTraitGate(pool.slice(0, maxTraits), secondTraitGate(s.data?.archetypes.find(x => x.name === s.archetype)));
         const hadBC = s.traitPool.includes('Black Crusade');
         const hasBC = newPool.includes('Black Crusade');
 
         let army = s.data
-          ? applyArmyTraits(s.army, newPool, s.data, s.archetype, s.legacy, s.alliedFaction, s.alliedData, s.alliedTraitPool)
+          ? applyArmyTraits(s.army, newPool, s.data, s.archetype, s.legacy, s.alliedFaction, s.alliedData, s.alliedTraitPool, s.alliedLegacy)
           : s.army;
 
         // If Black Crusade was removed, clear any champion designations
@@ -664,7 +662,7 @@ export const useArmyStore = create<ArmyStore>()(
           e.id === id ? { ...e, traitChoice: choices } : e,
         );
         const army = s.data
-          ? applyArmyTraits(withChoice, s.traitPool, s.data, s.archetype, s.legacy, s.alliedFaction, s.alliedData, s.alliedTraitPool)
+          ? applyArmyTraits(withChoice, s.traitPool, s.data, s.archetype, s.legacy, s.alliedFaction, s.alliedData, s.alliedTraitPool, s.alliedLegacy)
           : withChoice;
         return { army };
       }),
@@ -675,12 +673,21 @@ export const useArmyStore = create<ArmyStore>()(
         army: s.army.map((e: RosterEntry) => !!e.factionSource && !e.ownArmy && e.factionSource === s.alliedFaction && /^C'tan Shard/.test(e.unitName) && !!e.ctanYngirUpgrade !== (a === 'Yngir') ? { ...e, ctanYngirUpgrade: a === 'Yngir' } : e),
       })),
 
-      setAlliedLegacy: (l: string) => set({ alliedLegacy: l }),
+      setAlliedLegacy: (l: string) => set((s: S) => {
+        const named = forcedTraits(l);
+        if (!named && !forcedTraits(s.alliedLegacy)) return { alliedLegacy: l };
+        const pool = named ?? [];
+        return {
+          alliedLegacy: l,
+          alliedTraitPool: pool,
+          army: s.data ? applyArmyTraits(s.army, s.traitPool, s.data, s.archetype, s.legacy, s.alliedFaction, s.alliedData, pool, l) : s.army,
+        };
+      }),
 
       setAlliedTraitPool: (pool: string[]) => set((s: S) => {
-        const newPool = pool.slice(0, 2); // enforce max 2
+        const newPool = forcedTraits(s.alliedLegacy) ?? pool.slice(0, 2); // enforce max 2
         const army = s.data
-          ? applyArmyTraits(s.army, s.traitPool, s.data, s.archetype, s.legacy, s.alliedFaction, s.alliedData, newPool)
+          ? applyArmyTraits(s.army, s.traitPool, s.data, s.archetype, s.legacy, s.alliedFaction, s.alliedData, newPool, s.alliedLegacy)
           : s.army;
         return { alliedTraitPool: newPool, army };
       }),
@@ -786,7 +793,7 @@ export const useArmyStore = create<ArmyStore>()(
         }
         // A psyker that knows every power of its disciplines (Paladin Squad) starts with them.
         const newArmy = [...s.army, withKnownPowers(entry, u, s.data, s.archetype)];
-        const army = applyArmyTraits(newArmy, s.traitPool, s.data, s.archetype, s.legacy, s.alliedFaction, s.alliedData, s.alliedTraitPool);
+        const army = applyArmyTraits(newArmy, s.traitPool, s.data, s.archetype, s.legacy, s.alliedFaction, s.alliedData, s.alliedTraitPool, s.alliedLegacy);
         set({ army });
       },
 
@@ -827,7 +834,7 @@ export const useArmyStore = create<ArmyStore>()(
           blackCrusadeHQ: false,
         };
         const newArmy = [...s.army, copy];
-        const army = applyArmyTraits(newArmy, s.traitPool, s.data, s.archetype, s.legacy, s.alliedFaction, s.alliedData, s.alliedTraitPool);
+        const army = applyArmyTraits(newArmy, s.traitPool, s.data, s.archetype, s.legacy, s.alliedFaction, s.alliedData, s.alliedTraitPool, s.alliedLegacy);
         set({ army });
       },
 
@@ -842,7 +849,7 @@ export const useArmyStore = create<ArmyStore>()(
         // Re-sync traits when the mark changes (mark uses a veteran slot) OR when a Dark Eldar
         // unit's sub-faction pick changes — the pick gates which traits it pays for.
         const army = (('mark' in patch) || ('subfaction' in patch) || ('optInTraits' in patch)) && s.data
-          ? applyArmyTraits(newArmy, s.traitPool, s.data, s.archetype, s.legacy, s.alliedFaction, s.alliedData, s.alliedTraitPool)
+          ? applyArmyTraits(newArmy, s.traitPool, s.data, s.archetype, s.legacy, s.alliedFaction, s.alliedData, s.alliedTraitPool, s.alliedLegacy)
           : newArmy;
         // Sync hqMark when an HQ unit's mark changes (not for multi-mark archetypes). Scoped: an
         // allied HQ's mark syncs alliedHqMark, never the primary's hqMark, and vice versa — this
@@ -1112,6 +1119,8 @@ export const useArmyStore = create<ArmyStore>()(
             if (legacyTyranid)
               newState.army = applyOptionGroupRemovals(newState.faction, newState.army as RosterEntry[]);
           }
+          newState.traitPool = pinnedPool(newState.legacy, newState.traitPool ?? []);
+          newState.alliedTraitPool = pinnedPool(newState.alliedLegacy, newState.alliedTraitPool ?? []);
           // Migrate existing saves: apply forcedMark to non-locked units when archetype requires it.
           const importedRule = getArchetypeRule(newState.archetype);
           const migratedArmy = importedRule?.forcedMark
@@ -1130,7 +1139,7 @@ export const useArmyStore = create<ArmyStore>()(
               })
             : migratedArmy;
           const army = s.data
-            ? applyArmyTraits(repairedArmy, newState.traitPool, s.data, newState.archetype, newState.legacy, newState.alliedFaction, s.alliedData, newState.alliedTraitPool)
+            ? applyArmyTraits(repairedArmy, newState.traitPool, s.data, newState.archetype, newState.legacy, newState.alliedFaction, s.alliedData, newState.alliedTraitPool, newState.alliedLegacy)
             : repairedArmy;
           set({ ...newState, army });
         } catch { /* ignore malformed */ }

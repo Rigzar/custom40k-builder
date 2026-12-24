@@ -17,6 +17,7 @@ import { resolveUnitProfile } from '../src/engine/resolver';
 import { wardSave } from '../src/lib/wardSave';
 import { wardSaveIn } from '../src/engine/equipMods';
 import { paysNoTraitPoints } from '../src/engine/textLimits';
+import { validateArmy } from '../src/engine/validators';
 type Any = any;
 let fails = 0;
 const ok = (c: boolean, m: string) => { if (!c) { fails++; console.log('FAIL', m); } else console.log('ok  ', m); };
@@ -72,6 +73,30 @@ const ok = (c: boolean, m: string) => { if (!c) { fails++; console.log('FAIL', m
   ok(p['Living Saint'] === none['Living Saint'], 'Holy Trinity: a character pays nothing');
   ok(p['Geminae Superia'] === none['Geminae Superia'], 'Holy Trinity: Geminae Superia still pay nothing (Bound by Faith)');
   ok(s.army.find((e: Any) => e.unitName === 'Battle Sisters Squad').traits.length === 3, 'Holy Trinity: the squad carries all three traits');
+
+  // The Legacy names the Traits, so no action may change them: battle type, hand edit, archetype (the pool used to depend on the order of the clicks)
+  const pool = () => (useArmyStore.getState() as Any).traitPool as string[];
+  const act = () => useArmyStore.getState() as Any;
+  act().setTraitPool(['Shield of Aversion']); ok(pool().length === 3 && !pool().includes('Shield of Aversion'), 'Holy Trinity: a hand edit does not change the three traits');
+  act().setEngagement('skirmish'); ok(pool().length === 3, 'Holy Trinity: Skirmish does not silently drop two of them');
+  ok((validateArmy(act(), sor) as Any[]).some(i => i.type === 'error' && /3/.test(i.text) && /trait/i.test(i.text)), 'Holy Trinity in Skirmish: the validator says the trait limit is exceeded');
+  act().setEngagement('pitched'); ok(pool().length === 3, 'Holy Trinity: three traits again in Pitched Battle');
+  act().setArchetype(sor.archetypes[0].name); ok(pool().length === 3, `Holy Trinity: changing archetype (${sor.archetypes[0].name}) keeps them`);
+  act().setArchetype(''); act().setLegacy(''); ok(pool().length === 0, 'leaving the Holy Trinity clears what it set');
+
+  // an ALLIED Sororitas detachment with the Legacy: the same three traits and the same price
+  const ig: Any = await L['imperial_guard']();
+  act().clearArmy(); act().setData(ig); act().setEngagement('pitched'); act().setPointLimit(3000);
+  act().setAlliedFaction('adeptus_sororitas'); act().setAlliedData(sor);
+  for (const n of ['Battle Sisters Squad', 'Geminae Superia']) act().addUnit(n, sor.units[n].slot, 'adeptus_sororitas');
+  const allied = (n: string) => act().army.find((e: Any) => e.unitName === n).traits as Any[];
+  const sum = (n: string) => allied(n).reduce((t: number, x: Any) => t + x.points, 0);
+  act().setAlliedLegacy('The Holy Trinity');
+  ok(act().alliedTraitPool.length === 3 && allied('Battle Sisters Squad').length === 3 && sum('Battle Sisters Squad') === 10, 'allied Holy Trinity: three traits, 10 points on the squad');
+  ok(sum('Geminae Superia') === 0, 'allied Holy Trinity: Geminae Superia pay nothing');
+  ok(act().traitPool.length === 0, "allied Holy Trinity does not touch the main army's traits");
+  act().setAlliedTraitPool(['Shield of Aversion']); ok(act().alliedTraitPool.length === 3, 'allied Holy Trinity: a hand edit does not change them');
+  act().setAlliedLegacy(''); ok(act().alliedTraitPool.length === 0 && allied('Battle Sisters Squad').length === 0, 'leaving it clears the allied traits');
 
   // the reader finds exactly the one datasheet that says it
   const holders: string[] = [];

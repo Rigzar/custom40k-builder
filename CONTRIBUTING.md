@@ -879,6 +879,7 @@ Three tools catch a regression before a player does. All of them are read-only a
 - **Ward save.** `wardSaveIn` (`src/engine/equipMods.ts`) is the one reader. A ward granted only in a moment or against some attacks ("as long as", "while within 3\"", "against ranged attacks", "once per game") is not the model's ward save and is left as text.
 - **Range bonus from a trait.** Use `weapon_range` (every ranged weapon) or `weapon_range_by_name` (the weapons the sheet names, matched against the weapon's own name). Do not leave a range increase as a `unit_ability` sentence only.
 - **"They do not pay points for any army traits".** `paysNoTraitPoints` (`src/engine/textLimits.ts`) reads the sentence from the datasheet; the unit keeps the traits and is not charged.
+- **A Legacy that names its Traits** (The Holy Trinity). Add it to `src/engine/forcedTraits.ts` (names and flat price); the store, the picker and the allied detachment all read it from there.
 - Check: `npx tsx scripts/check_sororitas_gh347_350.ts`.
 
 ### Limit sentences a datasheet prints (`src/engine/textLimits.ts`)

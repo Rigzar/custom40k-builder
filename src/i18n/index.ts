@@ -83,6 +83,7 @@ export type TranslationKey =
   | 'reaverLordPickLabel' | 'reaverLordChosenLabel' | 'reaverLordSearch' | 'iouPickLabel' | 'iouChosenLabel'
   | 'noCustomisationOptions' | 'battleSetup' | 'armyDoctrine' | 'notAvailableInSkirmish' | 'onlyForArmiesWithMarkOf' | 'alliedNoObjectiveSecured' | 'deploymentUpgradeLabel' | 'deploymentUpgradeFull' | 'takenLabel'
   | 'legaciesNotAvailableWithArchetype' | 'secondLegacyNone' | 'secondLegacyUnlockedByTrait'
+  | 'traitsForcedByLegacy'
   | 'chooseUpToTraitsPrefix' | 'chooseUpToTraitsSuffix' | 'csmTraitsKeywordNote' | 'traitSlotPrefix' | 'traitSlotSuffix'
   | 'campaignTraitBonusLabel'
   | 'blackCrusadeChampionRequired' | 'championLabel' | 'paysCombinedMarkCost'
@@ -904,6 +905,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     legaciesNotAvailableWithArchetype: 'Legacies not available with archetype',
     secondLegacyNone: '— 2nd Legacy (none) —',
     secondLegacyUnlockedByTrait: '2nd Legacy unlocked by the second-legion trait.',
+    traitsForcedByLegacy: 'This Legacy names the army\'s traits: they cannot be changed.',
     chooseUpToTraitsPrefix: 'Choose up to',
     chooseUpToTraitsSuffix: '. All main-faction units receive the selected traits.',
     csmTraitsKeywordNote: 'Chaos Space Marines only: Army Traits need the "Chaos Space Marine" keyword — Cultist-type auxiliaries (Cultists, Traitor Guard, Mutants, ...) and subfaction-marked units (World Eaters, Death Guard, Emperor\'s Children, Thousand Sons) don\'t receive them.',
@@ -2166,6 +2168,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     legaciesNotAvailableWithArchetype: 'Vermächtnisse nicht verfügbar mit Archetyp',
     secondLegacyNone: '— 2. Vermächtnis (keines) —',
     secondLegacyUnlockedByTrait: '2. Vermächtnis wird durch die Zweite-Legion-Eigenschaft freigeschaltet.',
+    traitsForcedByLegacy: 'Diese Legacy gibt die Traits der Armee vor: sie können nicht geändert werden.',
     chooseUpToTraitsPrefix: 'Wähle bis zu',
     chooseUpToTraitsSuffix: '. Alle Haupteinheiten erhalten die gewählten Eigenschaften.',
     csmTraitsKeywordNote: 'Nur Chaos Space Marines: Army Traits benötigen das Schlüsselwort „Chaos Space Marine" — Cultist-Hilfstruppen (Cultists, Traitor Guard, Mutants, ...) und Sub-Legion-Einheiten (World Eaters, Death Guard, Emperor\'s Children, Thousand Sons) erhalten sie nicht.',
@@ -3426,6 +3429,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     legaciesNotAvailableWithArchetype: 'Legados no disponibles con el arquetipo',
     secondLegacyNone: '— 2º Legado (ninguno) —',
     secondLegacyUnlockedByTrait: '2º Legado desbloqueado por el rasgo de segunda legión.',
+    traitsForcedByLegacy: 'Esta Legacy fija los traits del ejército: no se pueden cambiar.',
     chooseUpToTraitsPrefix: 'Elige hasta',
     chooseUpToTraitsSuffix: '. Todas las unidades principales reciben los rasgos seleccionados.',
     csmTraitsKeywordNote: 'Solo Chaos Space Marines: los Army Traits necesitan la keyword "Chaos Space Marine" — las unidades auxiliares tipo Cultist (Cultists, Traitor Guard, Mutants, ...) y las unidades de subfacción (World Eaters, Death Guard, Emperor\'s Children, Thousand Sons) no los reciben.',

@@ -874,6 +874,7 @@ npx tsx scripts/check_unit_types.ts
 - **Ward save.** Единственный читатель: `wardSaveIn` (`src/engine/equipMods.ts`). Ward, действующий только в определённый момент или против некоторых атак ("as long as", "while within 3\"", "against ranged attacks", "once per game"), не является ward модели и остаётся текстом.
 - **Бонус дальности от трейта.** Используйте `weapon_range` (всё дальнобойное оружие) или `weapon_range_by_name` (оружие, названное в таблице, сравнивается по названию). Не оставляйте увеличение дальности только фразой `unit_ability`.
 - **"They do not pay points for any army traits".** `paysNoTraitPoints` (`src/engine/textLimits.ts`) читает эту фразу из карточки; отряд сохраняет трейты и не платит за них.
+- **Наследие, которое само называет трейты** (The Holy Trinity). Добавьте его в `src/engine/forcedTraits.ts` (названия и общая цена); хранилище, окно выбора и союзный отряд читают данные оттуда.
 - Проверка: `npx tsx scripts/check_sororitas_gh347_350.ts`.
 
 ### Предложения-ограничения в карточке отряда (`src/engine/textLimits.ts`)

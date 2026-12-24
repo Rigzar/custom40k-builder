@@ -1031,6 +1031,7 @@ Tres herramientas detectan una regresión antes que un jugador. Ninguna modifica
 - **Ward save.** `wardSaveIn` (`src/engine/equipMods.ts`) es el único lector. Un ward que solo vale en un momento o contra ciertos ataques ("as long as", "while within 3\"", "against ranged attacks", "once per game") no es el ward de la miniatura y queda como texto.
 - **Bonus de alcance de un trait.** Usa `weapon_range` (todas las armas a distancia) o `weapon_range_by_name` (las armas que nombra la hoja, comparadas con el nombre del arma). No dejes un aumento de alcance solo como frase `unit_ability`.
 - **"They do not pay points for any army traits".** `paysNoTraitPoints` (`src/engine/textLimits.ts`) lee la frase de la ficha; la unidad conserva los traits y no los paga.
+- **Una Legacy que nombra sus Traits** (The Holy Trinity). Se añade en `src/engine/forcedTraits.ts` (nombres y precio fijo); la store, el selector y el destacamento aliado lo leen de ahí.
 - Comprobación: `npx tsx scripts/check_sororitas_gh347_350.ts`.
 
 ### Frases de límite que imprime una ficha (`src/engine/textLimits.ts`)

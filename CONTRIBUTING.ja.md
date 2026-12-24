@@ -770,6 +770,7 @@ npx tsx scripts/check_unit_types.ts
 - **Ward save。** 読み取りは `wardSaveIn`（`src/engine/equipMods.ts`）の一か所です。特定のタイミングや一部の攻撃にしか効かないward（"as long as"、"while within 3\""、"against ranged attacks"、"once per game"）はモデルのward saveではなく、文章のまま残します。
 - **特性による射程ボーナス。** `weapon_range`（すべての射撃武器）か `weapon_range_by_name`（シートが名指しする武器を武器名で照合）を使います。射程の増加を `unit_ability` の文章だけにしないでください。
 - **"They do not pay points for any army traits"。** `paysNoTraitPoints`（`src/engine/textLimits.ts`）がデータシートの文を読みます。ユニットは特性を持ったまま、ポイントは払いません。
+- **特性を指定するレガシー**（The Holy Trinity）。`src/engine/forcedTraits.ts` に特性名と一括価格を追加します。ストア、選択画面、同盟軍はすべてここを読みます。
 - 確認：`npx tsx scripts/check_sororitas_gh347_350.ts`。
 
 ### データシートが印字する制限文(`src/engine/textLimits.ts`)

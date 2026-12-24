@@ -47,7 +47,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       "OPTIONS THAT NEED A MARK SAY SO. A weapon printed as \"(Nurgle only)\", like the Daemon Prince's Plague spewer, told you it was \"not available with Mark of Nurgle\" when you took it without the Mark, which is the opposite of what the rule means. It now says it is only available with that Mark.",
       "ADEPTUS SORORITAS, WARD SAVES (GH#349). The Dogmata showed Ward 5+, which she only has within 3\" of a mission objective; her profile now shows the 6+ of Shield of Faith. The same reading applies everywhere: a ward save that only holds at certain moments or against certain attacks stays as text and is not printed as the model's save.",
       "ADEPTUS SORORITAS, RITES OF FIRE (GH#348). The range increase now appears on the weapon profiles (Flamer 12\", Heavy flamer 15\", Hand flamer 7.5\"). The T'au trait Blacklight Markers had the same problem and now lengthens the Markerlights.",
-      "ADEPTUS SORORITAS, THE HOLY TRINITY (GH#347). Its three traits were only applied and charged to the Crusaders. Every unit now carries them, and each non-character unit pays 10 points for the three.",
+      "ADEPTUS SORORITAS, THE HOLY TRINITY (GH#347). Its three traits were only applied and charged to the Crusaders. Every unit now carries them, and each non-character unit pays 10 points for the three. The Legacy names them, so they can no longer be swapped or lost by changing the battle type, and an allied Sororitas detachment gets them too.",
       "ADEPTUS SORORITAS, GEMINAE SUPERIA (GH#350). Bound by Faith: they no longer pay points for army traits.",
     ],
   },

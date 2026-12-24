@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { localiseAbility } from '../data/coreRules';
 import { useArmyStore } from '../store/army';
 import { ENGAGEMENTS, maxArmyTraits } from '../engine/engagements';
+import { forcedTraits } from '../engine/forcedTraits';
 import { getArchetypeRule, getEffectiveSlotFor, cleanArchetypeName } from '../engine/archetypes';
 import { archetypeRequiredLegacy, secondTraitGate } from '../lib/legacyGatedChoices';
 import { hhMarkFor, HH_LEGION_CHOICE_KEY } from '../engine/codex_horus_heresy/archetypes';
@@ -151,7 +152,9 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
   // "The army can only take a second trait if the first one is A or B" (the HH Legion archetypes): one slot that offers only those two; the rest open once one is taken.
   const traitGate = secondTraitGate(data.archetypes.find(x => x.name === archetype));
   const visibleTraitSlots = traitGate && !(traitPool[0] && traitGate.includes(traitPool[0])) ? Math.min(1, traitSlotCount) : traitSlotCount;
-  const traitSlots = Array.from({ length: visibleTraitSlots }, (_, i) => i);
+  // A Legacy that names its Traits (The Holy Trinity): all of them are shown, whatever the slot count, and none can be picked by hand.
+  const namedTraits = forcedTraits(legacy);
+  const traitSlots = Array.from({ length: namedTraits ? namedTraits.length : visibleTraitSlots }, (_, i) => i);
 
   const ARCHETYPE_MARK: Record<string, ChaosMark> = {...MARK_GLYPHS, 'ᵀ': 'Tzeentch'}
   function getArchetypeMark(name: string): string | null {
@@ -443,7 +446,7 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                 ) : (
                   <>
                     <div className="text-[10px] text-zinc-500 leading-relaxed">
-                      {t('chooseUpToTraitsPrefix')} {traitSlots.length}{t('chooseUpToTraitsSuffix')}
+                      {namedTraits ? t('traitsForcedByLegacy') : <>{t('chooseUpToTraitsPrefix')} {traitSlots.length}{t('chooseUpToTraitsSuffix')}</>}
                     </div>
                     {data.faction === 'Chaos Space Marines' && (
                       <div className="text-[10px] text-zinc-500 leading-relaxed border-l-2 border-zinc-700 pl-2">
@@ -477,6 +480,7 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                     )}
 
                     {traitSlots.map(slot => {
+                      if (namedTraits) return <div key={slot} className={`${selectClass} text-zinc-100`}>{namedTraits[slot]}</div>;
                       const currentName = traitPool[slot] ?? '';
                       return (
                         <button
