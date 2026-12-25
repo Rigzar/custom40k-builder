@@ -8,6 +8,8 @@ import { usePaperSize, PaperSizeCss, PaperSizeToggle } from './PaperSize';
 import { useArmyStore } from '../store/army';
 import { resolveUnit } from '../engine/points';
 import { getArchetypeRule } from '../engine/archetypes';
+import { detachmentsOf, type Detachment } from '../engine/detachment';
+import { armoryDataFor } from '../engine/armorySource';
 import { SLOT_ORDER } from '../engine/engagements';
 import { collectPowerBook, powerBookIsEmpty, armyHasGeneralDisciplines } from '../utils/powerBook';
 import { downloadTtsExport } from '../utils/ttsExport';
@@ -26,7 +28,7 @@ import { hhDisciplineLabel } from '../utils/hhDisciplineLabel';
 import type { ChaosMark } from '../types/keywords';
 import { getCardSymbol, getThemeColor, NON_RULE_TOKENS, findArmoryItem, HDR_BG, PARCHMENT, CONDUIT } from './printTheme';
 import { UnitPrintCard, SimpleUnitCard } from './PrintCards';
-import { SummaryPage, CoverPage, SlotDivider, DetachmentHeader, CompactList } from './PrintPages';
+import { SummaryPage, CoverPage, SlotDivider, DetachmentHeader, RulesBox, CompactList } from './PrintPages';
 
 
 // ── Print View root ───────────────────────────────────────────────────────────
@@ -51,16 +53,17 @@ export function PrintView({ onClose }: { onClose: () => void }) {
   // The FULL FactionData (WITH armory) an item's armory items should be looked up in. `data.allied`
   // only carries stripped unit data, so allied/supplement items need the real allied/supplement
   // FactionData or their descriptions never print.
-  const armoryDataFor = (factionSource?: string): FactionData => {
-    if (!factionSource) return data;
-    if (factionSource === alliedFaction && alliedData) return alliedData;
-    return supplementData[factionSource] ?? data;
-  };
+  const armoryOf = (item: RosterEntry): FactionData => armoryDataFor(item, data, alliedFaction, alliedData, supplementData) ?? data;
   // True allied-detachment unit (not an integrated supplement like Assassins/Horus Heresy) — these
   // print in their own "Allied Detachment" section.
   const isAlliedDetachmentItem = (i: RosterEntry) =>
     !!(alliedFaction && isAlliedEntry(i, alliedFaction));
   const alliedFactionName = alliedData?.faction ?? alliedFaction ?? 'Allied Detachment';
+
+  // The printed rules come once for each detachment that has units: the ally's archetype, Traits and codex rules are as much needed at the table.
+  const detachments = detachmentsOf(useArmyStore.getState(), data).filter(d => !d.ally || d.state.army.length > 0);
+  const ally = detachments.find(d => d.ally);
+  const boxTitle = (key: Parameters<typeof tFn>[1], d: Detachment) => tFn(rootLang, key) + (d.ally ? ` — ${nm(d.codex.faction)}` : '');
 
   const rule         = getArchetypeRule(archetype);
   const forcedMark   = rule?.forcedMark ? rule.forcedMark as ChaosMark : null;
@@ -149,7 +152,7 @@ export function PrintView({ onClose }: { onClose: () => void }) {
       for (const list of (m ? [...m.values()] : [])) for (const ab of list) parseGeneric(ab);
     // Veteran abilities / traits are printed on the card by NAME; their rule text belongs in the
     // Special Rules section too (Discord: "descriptions of Veteran abilities do not show in Print").
-    const traitSource = armoryDataFor(item.factionSource);
+    const traitSource = armoryOf(item);
     for (const tr of item.traits) {
       const def = traitSource.traits.find(d => d.name === tr.name) ?? data.traits.find(d => d.name === tr.name);
       if (def?.desc) addRule(tr.name, def.desc);
@@ -165,7 +168,7 @@ export function PrintView({ onClose }: { onClose: () => void }) {
     }
 
     for (const sel of item.armory) {
-      const arm = findArmoryItem(armoryDataFor(item.factionSource), sel.itemName, data);
+      const arm = findArmoryItem(armoryOf(item), sel.itemName, data);
       if (!arm) continue;
       if (sel.section === 'daemon_weapons') {
         if (isWeaponTrait(arm.desc)) {
@@ -265,7 +268,7 @@ export function PrintView({ onClose }: { onClose: () => void }) {
           <CoverPage army={army} color={primaryColor} factionName={data.faction}
             armyName={armyName} engagement={engagement} archetype={archetype}
             legacy={legacy} legacy2={legacy2} traits={traitPool} totalPts={totalPts} pointLimit={pointLimit}
-            symbolUrl={symbolUrl} slotMap={slotMap} />
+            symbolUrl={symbolUrl} slotMap={slotMap} ally={ally && { faction: ally.codex.faction, archetype: ally.state.archetype, legacy: ally.state.legacy, legacy2: ally.state.legacy2, traits: ally.state.traitPool }} />
         )}
 
         {army.length > 0 && (
@@ -295,8 +298,8 @@ export function PrintView({ onClose }: { onClose: () => void }) {
                 <Fragment key={item.id}>
                   {showDivider && <SlotDivider slot={eff} color={primaryColor} />}
                   {mode === 'cards'
-                    ? <UnitPrintCard item={item} data={data} armoryData={armoryDataFor(item.factionSource)} />
-                    : <SimpleUnitCard item={item} data={data} armoryData={armoryDataFor(item.factionSource)} />}
+                    ? <UnitPrintCard item={item} data={data} armoryData={armoryOf(item)} />
+                    : <SimpleUnitCard item={item} data={data} armoryData={armoryOf(item)} />}
                 </Fragment>
               );
             });
@@ -306,7 +309,7 @@ export function PrintView({ onClose }: { onClose: () => void }) {
               {renderGroup(primaryUnits)}
               {alliedUnits.length > 0 && (
                 <>
-                  <DetachmentHeader label={`Allied Detachment — ${alliedFactionName}`} color={primaryColor} />
+                  <DetachmentHeader label={`${tFn(rootLang, 'alliedDetachmentPanelTitle')} — ${nm(alliedFactionName)}`} color={primaryColor} />
                   {renderGroup(alliedUnits)}
                 </>
               )}
@@ -323,28 +326,13 @@ export function PrintView({ onClose }: { onClose: () => void }) {
             of that page blank. The one thing here that ISN'T shown anywhere else is `rule.notes`
             (archetype-specific play notes) — kept, but the block now only exists when there's
             actually a note to show, instead of unconditionally repeating the cover page. */}
-        {rule?.notes && rule.notes.length > 0 && (
-          <div style={{
-            marginBottom: 20, pageBreakInside: 'avoid', breakInside: 'avoid',
-            border: `1px solid ${primaryColor}55`, overflow: 'hidden',
-            ['--ac' as string]: primaryColor,
-          }}>
-            <div style={{
-              background: HDR_BG, color: '#fff',
-              padding: '6px 14px', borderTop: `3px solid ${primaryColor}`,
-              fontFamily: CONDUIT, fontWeight: 800, textTransform: 'uppercase',
-              letterSpacing: '.08em', fontSize: '.85em', position: 'relative', overflow: 'hidden',
-            }}>
-              <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(135deg, ${primaryColor}44 0%, transparent 55%)`, pointerEvents: 'none' }} />
-              <span style={{ position: 'relative', zIndex: 1 }}>{tFn(rootLang, 'prArchetypeRules')}</span>
-            </div>
-            <div style={{ padding: '8px 14px', background: PARCHMENT }}>
-              {rule.notes.map((note, ni) => (
-                <div key={ni} style={{ fontSize: '.82em', color: '#111', lineHeight: 1.45, marginBottom: 3 }}>{note}</div>
-              ))}
-            </div>
-          </div>
-        )}
+        {detachments.map(d => { const notes = getArchetypeRule(d.state.archetype)?.notes; return !!notes?.length && (
+          <RulesBox key={String(d.ally)} title={boxTitle('prArchetypeRules', d)} color={primaryColor} body={{ padding: '8px 14px', background: PARCHMENT }}>
+            {notes.map((note, ni) => (
+              <div key={ni} style={{ fontSize: '.82em', color: '#111', lineHeight: 1.45, marginBottom: 3 }}>{note}</div>
+            ))}
+          </RulesBox>
+        ); })}
 
         {/* Imperial Guard's own "Officer Orders" mechanic — the player-survey request this was
             actually about ("having a cheat sheet for all the imperial guard officer orders you
@@ -358,27 +346,10 @@ export function PrintView({ onClose }: { onClose: () => void }) {
             always available to any IG army; only 1 of the 6 Legacy Orders is ever actually
             unlocked (whichever Legacy the army took), so — same lesson as the Cryptek fix earlier
             this session — only THAT one is shown, not all 6. */}
-        {data.faction === 'Imperial Guard' && (() => {
-          const activeLegacyOrders = IG_LEGACY_ORDERS.filter(o => o.legacyGrant === legacy || o.legacyGrant === legacy2);
+        {detachments.filter(d => d.codex.faction === 'Imperial Guard').map(d => {
+          const activeLegacyOrders = IG_LEGACY_ORDERS.filter(o => o.legacyGrant === d.state.legacy || o.legacyGrant === d.state.legacy2);
           return (
-            <div style={{
-              marginBottom: 20, pageBreakInside: 'avoid', breakInside: 'avoid',
-              border: `1px solid ${primaryColor}55`, overflow: 'hidden',
-              ['--ac' as string]: primaryColor,
-            }}>
-              <div style={{
-                background: HDR_BG, color: '#fff',
-                padding: '6px 14px', borderTop: `3px solid ${primaryColor}`,
-                fontFamily: CONDUIT, fontWeight: 800, textTransform: 'uppercase',
-                letterSpacing: '.08em', fontSize: '.85em', position: 'relative', overflow: 'hidden',
-              }}>
-                <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(135deg, ${primaryColor}44 0%, transparent 55%)`, pointerEvents: 'none' }} />
-                <span style={{ position: 'relative', zIndex: 1 }}>{tFn(rootLang, 'prOfficerOrders')}</span>
-              </div>
-              <div style={{
-                padding: '6px 14px', background: PARCHMENT,
-                columnCount: 2, columnGap: 20,
-              }}>
+            <RulesBox key={String(d.ally)} title={boxTitle('prOfficerOrders', d)} color={primaryColor} body={{ padding: '6px 14px', background: PARCHMENT, columnCount: 2, columnGap: 20 }}>
                 {([
                   [tFn(rootLang, 'prOrdersInfantry'), IG_INFANTRY_ORDERS],
                   [tFn(rootLang, 'prOrdersVehicles'), IG_VEHICLE_ORDERS],
@@ -407,10 +378,9 @@ export function PrintView({ onClose }: { onClose: () => void }) {
                   </div>
                   )),
                 ])}
-              </div>
-            </div>
+            </RulesBox>
           );
-        })()}
+        })}
 
         {/* Note: the universal Command Phase Orders (Advance/Charge/etc) deliberately do NOT get
             their own section here — Rigzar: "las command phase orders solo deben aparecer en la
@@ -420,40 +390,25 @@ export function PrintView({ onClose }: { onClose: () => void }) {
             Core Rules reference material that belongs in the standalone Field Manual instead. */}
 
         {/* The army-wide rules of the codex (its Index "Special rules": Tyranids' Shadow in the Warp, Orks' Waaagh!...). They are not on any unit card, so a printed list never showed them. */}
-        {(FACTION_INDEX_RULES[data.faction] ?? []).length > 0 && (
-          <div style={{
-            marginBottom: 20, pageBreakInside: 'avoid', breakInside: 'avoid',
-            border: `1px solid ${primaryColor}55`, overflow: 'hidden',
-            ['--ac' as string]: primaryColor,
-          }}>
-            <div style={{
-              background: HDR_BG, color: '#fff',
-              padding: '6px 14px', borderTop: `3px solid ${primaryColor}`,
-              fontFamily: CONDUIT, fontWeight: 800, textTransform: 'uppercase',
-              letterSpacing: '.08em', fontSize: '.85em', position: 'relative', overflow: 'hidden',
-            }}>
-              <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(135deg, ${primaryColor}44 0%, transparent 55%)`, pointerEvents: 'none' }} />
-              <span style={{ position: 'relative', zIndex: 1 }}>{tFn(rootLang, 'prArmyRules')}</span>
-            </div>
-            <div style={{ padding: '6px 14px', background: PARCHMENT, columnCount: 2, columnGap: 20 }}>
-              {(FACTION_INDEX_RULES[data.faction] ?? []).map(r => (
+        {detachments.filter(d => FACTION_INDEX_RULES[d.codex.faction]?.length).map(d => (
+          <RulesBox key={String(d.ally)} title={boxTitle('prArmyRules', d)} color={primaryColor} body={{ padding: '6px 14px', background: PARCHMENT, columnCount: 2, columnGap: 20 }}>
+              {FACTION_INDEX_RULES[d.codex.faction].map(r => (
                 <div key={r.name} style={{ breakInside: 'avoid', fontSize: '.77em', lineHeight: 1.3, color: '#222', marginBottom: 7, paddingLeft: 6, borderLeft: `2px solid ${primaryColor}55` }}>
                   <div style={{ fontWeight: 700 }}>{nm(r.name)}</div>
                   <div style={{ color: '#555' }}>{localiseAbility(r.text)}</div>
                 </div>
               ))}
-            </div>
-          </div>
-        )}
+          </RulesBox>
+        ))}
 
         {/* The codex's experimental rules, only for an army labelled Experimental (the player's preference was on). They are optional and still being playtested. */}
-        {experimental && experimentalRulesFor(data.faction).length > 0 && (
-          <div style={{ marginBottom: 20, pageBreakInside: 'avoid', breakInside: 'avoid', border: '1px dashed #a21caf', overflow: 'hidden' }}>
+        {experimental && detachments.filter(d => experimentalRulesFor(d.codex.faction).length > 0).map(d => (
+          <div key={String(d.ally)} style={{ marginBottom: 20, pageBreakInside: 'avoid', breakInside: 'avoid', border: '1px dashed #a21caf', overflow: 'hidden' }}>
             <div style={{ background: '#701a75', color: '#fff', padding: '6px 14px', fontFamily: CONDUIT, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.08em', fontSize: '.85em' }}>
-              {tFn(rootLang, 'experimentalRulesHeading')}
+              {boxTitle('experimentalRulesHeading', d)}
             </div>
             <div style={{ padding: '6px 14px', background: PARCHMENT }}>
-              {experimentalRulesFor(data.faction).map(r => (
+              {experimentalRulesFor(d.codex.faction).map(r => (
                 <div key={r.name} style={{ fontSize: '.77em', lineHeight: 1.3, color: '#222', marginBottom: 7 }}>
                   <div style={{ fontWeight: 700 }}>{nm(r.name)}</div>
                   <div style={{ color: '#555' }}>{localiseAbility(r.text)}</div>
@@ -461,24 +416,11 @@ export function PrintView({ onClose }: { onClose: () => void }) {
               ))}
             </div>
           </div>
-        )}
+        ))}
 
         {/* The General psychic disciplines: hard to find in the builder, and a printed list had no trace of them (Discord, Dave, 2026-11-13). Shown whenever the army has a psyker. */}
         {armyHasGeneralDisciplines(army, data) && (
-          <div style={{
-            marginBottom: 20, border: `1px solid ${primaryColor}55`, overflow: 'hidden',
-            ['--ac' as string]: primaryColor,
-          }}>
-            <div style={{
-              background: HDR_BG, color: '#fff',
-              padding: '6px 14px', borderTop: `3px solid ${primaryColor}`,
-              fontFamily: CONDUIT, fontWeight: 800, textTransform: 'uppercase',
-              letterSpacing: '.08em', fontSize: '.85em', position: 'relative', overflow: 'hidden',
-            }}>
-              <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(135deg, ${primaryColor}44 0%, transparent 55%)`, pointerEvents: 'none' }} />
-              <span style={{ position: 'relative', zIndex: 1 }}>{tFn(rootLang, 'prGeneralPsychic')}</span>
-            </div>
-            <div style={{ padding: '6px 14px', background: PARCHMENT, columnCount: 2, columnGap: 20 }}>
+          <RulesBox title={tFn(rootLang, 'prGeneralPsychic')} color={primaryColor} splits body={{ padding: '6px 14px', background: PARCHMENT, columnCount: 2, columnGap: 20 }}>
               {Object.entries(GENERAL_DISCIPLINES).flatMap(([disc, powers]) => [
                 <div key={'gd-' + disc} style={{
                   breakInside: 'avoid', breakAfter: 'avoid', fontFamily: CONDUIT, fontWeight: 800,
@@ -492,27 +434,12 @@ export function PrintView({ onClose }: { onClose: () => void }) {
                   </div>
                 )),
               ])}
-            </div>
-          </div>
+          </RulesBox>
         )}
 
         {/* Special rules reference */}
         {allSpecialRules.size > 0 && (
-          <div style={{
-            marginBottom: 20, pageBreakInside: 'avoid', breakInside: 'avoid',
-            border: `1px solid ${primaryColor}55`, overflow: 'hidden',
-            ['--ac' as string]: primaryColor,
-          }}>
-            <div style={{
-              background: HDR_BG, color: '#fff',
-              padding: '6px 14px', borderTop: `3px solid ${primaryColor}`,
-              fontFamily: CONDUIT, fontWeight: 800, textTransform: 'uppercase',
-              letterSpacing: '.08em', fontSize: '.85em', position: 'relative', overflow: 'hidden',
-            }}>
-              <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(135deg, ${primaryColor}44 0%, transparent 55%)`, pointerEvents: 'none' }} />
-              <span style={{ position: 'relative', zIndex: 1 }}>{tFn(rootLang, 'specialRules')}</span>
-            </div>
-            <div style={{
+          <RulesBox title={tFn(rootLang, 'specialRules')} color={primaryColor} body={{
               padding: '6px 14px', background: PARCHMENT,
               // Multi-column (not grid): items flow and pack to their own height, so a short rule
               // next to a tall one isn't stretched to match row height (which left big uneven gaps).
@@ -533,13 +460,12 @@ export function PrintView({ onClose }: { onClose: () => void }) {
                   </div>
                 ))
               }
-            </div>
-          </div>
+          </RulesBox>
         )}
 
         {/* Psychic powers, prayers and pacts: the full text, once each */}
         {(() => {
-          const book = collectPowerBook(army, data);
+          const book = collectPowerBook(army, data, alliedFaction);
           if (powerBookIsEmpty(book)) return null;
           const block = (title: string, entries: Array<{ name: string; meta: string; effect: string }>) => (
             <div key={title} style={{ marginBottom: 8 }}>

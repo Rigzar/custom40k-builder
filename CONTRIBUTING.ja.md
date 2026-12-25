@@ -795,6 +795,8 @@ npx tsx scripts/check_unit_types.ts
 
 メインアーミーと同盟部隊は、それぞれ独自のコデックスとカスタマイズを持ちます。ユニットがどちらに属するかは `src/engine/detachment.ts` が答えます(`codexFor`、`stateFor`、`broughtFrom`)。`factionSource` を手で比較しないでください。`src/engine/catalogue.ts` は部隊が選べるユニットの一覧、`src/engine/validation/detachmentRules.ts` は1つの部隊の検証(部隊ごとに1回実行)、`src/hooks/useSupportCodices.ts` はアーキタイプやLegacyが開くコデックスの読み込みです。チェック: `check_allied_parity.ts`、`check_allied_same_rules.ts`。
 
+画面も同じルールに従います。`UnitCard`、`ArmoryModal`、`PsychicModal`、印刷リスト、バトルビューは、最初に一度だけユニットのコデックスとカスタマイズを問い合わせ、ユニットのために `store.archetype` やメインのコデックスを直接読みません。`datasheetCodex` はデータシートが載っているコデックス(パワー、Drones)、`hostCodex` はユニットが所属する軍(「if the squad is part of a Space Marine army」)で、印刷されるルールは `detachmentsOf` から部隊ごとに1回出力します。チェック: `npx tsx scripts/check_allied_screens.ts` は同じユニットをメインアーミーと同盟の両方で描画し、プレイヤーに見える内容を比較します。
+
 **ルールは本文から読み取ります。** 新しいアイテム、トレイト、アーキタイプが何もしないときは、まずここを確認してください:
 
 - `src/engine/traitScope.ts`: トレイトがどのユニットに届くか("Only for creature models and Walkers that do not already have a 4+ armor save")。`traits.ts` の効果は `applies_to: 'all'` とし、制限は本文から読みます。ポイントはアーミーが変わるたびに `src/store/army.ts` の `set` 1か所で再計算されます。チェック: `check_trait_scope.ts` は、シートに読めない書き方があると失敗します。

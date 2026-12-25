@@ -2,7 +2,7 @@ import type { ArmyState, RosterEntry } from '../types/army';
 import type { FactionData, Unit } from '../types/data';
 import { cleanArchetypeName, getEffectiveSlot, isUnitAllowed, unlockingLegacies, type ArchetypeRule } from './archetypes';
 import { SLOT_ORDER } from './engagements';
-import { assassinAccessGroupLabel, chamberMilitantOrdo, getAssassinAccessAlignment, inquisitionLegacyOrdoUnlocks, isArmyItemGateBlocked } from './keywords';
+import { assassinAccessGroupLabel, chamberMilitantOrdo, getAssassinAccessAlignment, isArmyItemGateBlocked, openedOrdos } from './keywords';
 import { ctanShardCapBlockReason, engagementGateBlockReason, pointCapBlockReason } from './freeSlots';
 import { movementBlockReason } from './transportGate';
 import { archetypeOpensUnit, primarchOpened, unitRequiredArchetype, unitRequiredLegacy } from '../lib/legacyGatedChoices';
@@ -42,8 +42,7 @@ export function detachmentUnits(codex: FactionData, state: ArmyState, rule: Arch
   // Item names across the whole roster (ArmoryItem.requires_army_item: an "Ordo Xenos" Inquisitor opens the gated units), plus the Ordos that
   // the Legacy or the "Chamber Militant" archetype opens by itself.
   const militant = chamberMilitantOrdo(codex.faction, archetype);
-  const ordos = [...state.army.flatMap(e => e.armory.map(a => a.itemName)), ...inquisitionLegacyOrdoUnlocks(legacy), ...inquisitionLegacyOrdoUnlocks(state.alliedLegacy),
-    ...(militant ? inquisitionLegacyOrdoUnlocks(militant) : [])];
+  const ordos = openedOrdos(state.army, codex.faction, state);
 
   each(codex, (name, slot, u) => {
     if (!isUnitAllowed(name, u, rule, slot) || isArmyItemGateBlocked(u, ordos)) return;

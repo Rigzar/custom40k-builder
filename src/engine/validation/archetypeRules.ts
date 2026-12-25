@@ -2,7 +2,7 @@
  * Split out of validateArmy() in validators.ts without changing a line of logic: this section only reads the locals it is handed in `ctx`
  * and pushes its findings into `ctx.items`.
  */
-import { broughtFrom, codexFor, stateFor, takesSecondLegacy } from '../detachment';
+import { broughtFrom, codexFor, hostCodex, stateFor, takesSecondLegacy } from '../detachment';
 import { localiseAbility } from '../../data/coreRules';
 import type { Engagement } from '../engagements';
 import type { ValidationItem } from '../validators';
@@ -150,7 +150,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
     u.option_groups.forEach((g, gi) => {
       if (!g.available_if) return;
       const selected = Object.entries(item.optionQty?.[gi] ?? {}).some(([, v]) => (v ?? 0) > 0);
-      if (selected && !isOptionAvailable(g.available_if, mark, u.keywords, data.faction, effectiveArchetypeFor(item, state), !!item.blackCrusadeHQ || hasAllMarksVariant(item, u))) {
+      if (selected && !isOptionAvailable(g.available_if, mark, u.keywords, hostCodex(item, state.alliedFaction, data).faction, effectiveArchetypeFor(item, state), !!item.blackCrusadeHQ || hasAllMarksVariant(item, u))) {
         const reason = g.available_if.scope === 'unit'
           // "(Nurgle only)" is an instanceOf: the option NEEDS the mark. Only a notInstanceOf ("if no Mark of Khorne is taken") is "not available with" it.
           ? T(g.available_if.type === 'instanceOf' ? 'valOptionRequiresMark' : 'valOptionNotAvailableMark', { unit: item.unitName, header: g.header, mark: g.available_if.keyword })

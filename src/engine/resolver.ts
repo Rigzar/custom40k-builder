@@ -69,7 +69,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // The four god marks count as a veteran ability. Mark of Chaos Undivided does NOT (rule omits the clause).
   // Locked-mark units (e.g. Plague Marines) use veteran_max:1 in their data instead.
   // Horus Heresy: the mark of the Legion counts as a veteran ability too (the Index: "Counts as a veteran ability"); a special unit's own locked mark does not take the slot.
-  const hhMarkUsesVet = data.faction.startsWith('Horus Heresy:') && !item.factionSource && !unit.requires_legacy && !!hhMarkFor(effectiveLegacyFor(item, state), data.faction, unit);
+  const hhMarkUsesVet = data.faction.startsWith('Horus Heresy:') && !broughtFrom(item, state.alliedFaction) && !unit.requires_legacy && !!hhMarkFor(effectiveLegacyFor(item, state), data.faction, unit);
   const markUsesVetSlot = ((hasMarkGroup && !unit.locked_mark && !!effectiveMark && effectiveMark !== 'Undivided') || hhMarkUsesVet) && !vetPoolIsDoctrina(unit);
   // AdMech "Veteran Maniple": "Any unit with the option to purchase a Doctrina Imperitive may
   // purchase a second one" — only for units with an explicit veteran_max (the Doctrina-eligible

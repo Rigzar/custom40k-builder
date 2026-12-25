@@ -899,6 +899,8 @@ npx tsx scripts/check_unit_types.ts
 
 У основной армии и у союзного отряда свой кодекс и свои настройки. `src/engine/detachment.ts` говорит, к чему относится юнит (`codexFor`, `stateFor`, `broughtFrom`); спрашивайте его, а не сравнивайте `factionSource` вручную. `src/engine/catalogue.ts` даёт список доступных юнитов, `src/engine/validation/detachmentRules.ts` проверяет один отряд (запускается для каждого), `src/hooks/useSupportCodices.ts` загружает кодексы, которые открывает архетип или Legacy. Проверки: `check_allied_parity.ts`, `check_allied_same_rules.ts`.
 
+Экраны следуют тому же правилу: `UnitCard`, `ArmoryModal`, `PsychicModal`, распечатка и боевой вид один раз, в самом начале, запрашивают кодекс и настройки юнита и никогда не читают для юнита `store.archetype` или основной кодекс. `datasheetCodex` — кодекс, в котором напечатана карточка (психосилы, Drones), `hostCodex` — армия, в которой юнит служит («if the squad is part of a Space Marine army»), а правила в распечатке берутся из `detachmentsOf`, по разу на отряд. Проверка: `npx tsx scripts/check_allied_screens.ts` рисует одни и те же юниты как основную армию и как союзников и сравнивает то, что видит игрок.
+
 **Правила читаются из их текста.** Если новый предмет, черта или архетип ничего не делает, сначала смотрите сюда:
 
 - `src/engine/traitScope.ts`: каким юнитам достаётся черта ("Only for creature models and Walkers that do not already have a 4+ armor save"). Эффекты в файлах `traits.ts` пишутся с `applies_to: 'all'`; ограничение берётся из текста. Цена черт пересчитывается в одном месте, в `set` файла `src/store/army.ts`, после каждого изменения армии. Проверка: `check_trait_scope.ts` падает, если в таблице появилась незнакомая формулировка.

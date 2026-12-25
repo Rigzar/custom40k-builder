@@ -109,12 +109,16 @@ export function effectiveArchetypeFor(item: { factionSource?: string }, state: P
 }
 
 /** Same scoping as {@link effectiveArchetypeFor}, for the first Legacy (the second is `stateFor(...).legacy2`). */
-export function effectiveLegacyFor(item: { factionSource?: string; unitLegacy?: string }, state: Pick<ArmyState, 'legacy' | 'alliedLegacy' | 'alliedFaction'> & { archetype?: string; legacy2?: string; legacy3?: string }): string {
-  const isAlliedItem = !!item.factionSource && isAlliedEntry(item, state.alliedFaction);
-  if (isAlliedItem) return state.alliedLegacy ?? '';
-  // Shattered Legions / Blackshields: the unit belongs to the one of the two Legacies it was given
-  if (item.unitLegacy && getArchetypeRule(state.archetype ?? '')?.twoLegacies && !getArchetypeRule(state.archetype ?? '')?.legacy2ArmoryOnly && (item.unitLegacy === state.legacy || item.unitLegacy === state.legacy2 || (!!state.legacy3 && getArchetypeRule(state.archetype ?? '')?.threeLegacies && item.unitLegacy === state.legacy3))) return item.unitLegacy;
-  return state.legacy;
+export function effectiveLegacyFor(
+  item: { factionSource?: string; unitLegacy?: string },
+  state: Pick<ArmyState, 'legacy' | 'alliedLegacy' | 'alliedFaction'> & { archetype?: string; legacy2?: string; legacy3?: string; alliedArchetype?: string; alliedLegacy2?: string },
+): string {
+  const own = item.factionSource && isAlliedEntry(item, state.alliedFaction)
+    ? { archetype: state.alliedArchetype, legacy: state.alliedLegacy ?? '', legacy2: state.alliedLegacy2, legacy3: '' } : state;
+  // Shattered Legions / Blackshields: the unit belongs to the one of its detachment's Legacies it was given
+  const rule = getArchetypeRule(own.archetype ?? '');
+  if (item.unitLegacy && rule?.twoLegacies && !rule.legacy2ArmoryOnly && [own.legacy, own.legacy2, rule.threeLegacies ? own.legacy3 : ''].includes(item.unitLegacy)) return item.unitLegacy;
+  return own.legacy;
 }
 
 /**

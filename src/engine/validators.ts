@@ -473,9 +473,8 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
   for (const entry of state.army) {
     if (!entry.powers.length) continue;
     // The unit's own detachment, and the disciplines of the codex its datasheet is from (a Changecaster's are Chaos Daemons'), as the psychic
-    // picker reads them; a supplement that rides on its host's Armory keeps the host's.
-    const codex = codexFor(entry, state.alliedFaction, data), own = stateFor(entry, state, data), sheet = datasheetCodex(entry, state.alliedFaction, data);
-    const entryData = sheet.inherits_parent_armory ? codex : sheet;
+    // picker reads them.
+    const own = stateFor(entry, state, data), entryData = datasheetCodex(entry, state.alliedFaction, data);
     const u = resolveUnit(entry, data);
     if (!u) continue;
 

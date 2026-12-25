@@ -1,6 +1,5 @@
-﻿import { isAlliedEntry } from '../types/army';
-import { numberOf } from '../utils/numberWords';
-import { datasheetCodex } from '../engine/detachment';
+﻿import { numberOf } from '../utils/numberWords';
+import { datasheetCodex, stateFor } from '../engine/detachment';
 import { useState } from 'react';
 import { nm } from '../utils/localName';
 import { localiseAbility } from '../data/coreRules';
@@ -42,24 +41,13 @@ export function PsychicModal({ item, unit, onClose }: Props) {
   const t = useT();
   const store = useArmyStore();
   const {
-    data: primaryData, alliedData, archetype: primaryArchetype, legacy: primaryLegacy, legacy2: primaryLegacy2,
+    data: primaryData,
     addPower, removePower, addPrayer, removePrayer, addPact, removePact,
   } = store;
-  // An Allied Detachment's psyker/priest/cultist sees ITS OWN faction's disciplines/prayers/
-  // pacts and its OWN archetype/legacy — this used to always read the PRIMARY's, so e.g. an
-  // Eldar Allied Detachment's psyker would be shown Chaos Space Marines' psychic disciplines.
-  const isAllied = !!item.factionSource && isAlliedEntry(item, store.alliedFaction);
-  // A unit an archetype brought in from another codex (Daemonkin's Chaos Daemons) reads THAT codex's disciplines, not the primary's: a Changecaster
-  // in a CSM army was shown Chaos Space Marines' disciplines and none of the Daemon restrictions applied (GH#321, Sophtym).
-  // The supplements that ride on their host's armoury (Horus Heresy) keep the host's data, as before.
-  const injectedFrom = !isAllied && item.factionSource ? store.supplementData[item.factionSource] : undefined;
-  const injectedData = injectedFrom && !injectedFrom.inherits_parent_armory ? injectedFrom : undefined;
-  // ...and one the ALLY's archetype brings (an allied Plaguehost's Daemons) reads its own codex too.
-  const alliedSheet = isAllied && primaryData ? datasheetCodex(item, store.alliedFaction, primaryData) : null;
-  const data = isAllied ? (alliedSheet && !alliedSheet.inherits_parent_armory ? alliedSheet : alliedData) : (injectedData ?? primaryData);
-  const archetype = isAllied ? (store.alliedArchetype ?? '') : primaryArchetype;
-  const legacy = isAllied ? (store.alliedLegacy ?? '') : primaryLegacy;
-  const legacy2 = isAllied ? (store.alliedLegacy2 ?? '') : primaryLegacy2;
+  // The disciplines, prayers and pacts of the codex the unit's datasheet is from (a Changecaster's are Chaos Daemons', in a Chaos Space Marines
+  // army or in the ally's), and the archetype and Legacies of its own detachment.
+  const data = primaryData && datasheetCodex(item, store.alliedFaction, primaryData);
+  const { archetype, legacy, legacy2, legacy3 } = primaryData ? stateFor(item, store, primaryData) : store;
 
   // Above the `!data` guard on purpose: React matches state to the ORDER hooks are called in,
   // so a render that returns early must not skip one. The default tab can only be worked out
@@ -164,7 +152,7 @@ export function PsychicModal({ item, unit, onClose }: Props) {
         }
         if (legion === 'Anathemata') return true;                          // the Esoterist's own discipline is open to any psyker
         if (legion === unit.name) return archetype === 'Thousand Sons';    // Numerology: the Legion Tactical Squad leader of the Thousand Sons archetype
-        const opened = unlockingLegacies(archetype, legacy, legacy2, isAllied ? '' : useArmyStore.getState().legacy3).map(l => { const x = (data.legacies ?? []).find(y => y.name === l) as any; return x?.legion || x?.armory_key; }).filter(Boolean);
+        const opened = unlockingLegacies(archetype, legacy, legacy2, legacy3).map(l => { const x = (data.legacies ?? []).find(y => y.name === l) as any; return x?.legion || x?.armory_key; }).filter(Boolean);
         return opened.includes(legion) || archetype === legion;
       }
     }

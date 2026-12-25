@@ -77,8 +77,8 @@ function WeaponTable({ rows, title }: { rows: Weapon[]; title: string }) {
   );
 }
 
-function PlayCard({ item, data, armoryData, defaultOpen }: {
-  item: RosterEntry; data: FactionData; armoryData?: FactionData; defaultOpen: boolean;
+function PlayCard({ item, data, defaultOpen }: {
+  item: RosterEntry; data: FactionData; defaultOpen: boolean;
 }) {
   const t = useT();
   const { language: uiLang } = useLanguage();
@@ -90,11 +90,11 @@ function PlayCard({ item, data, armoryData, defaultOpen }: {
   if (!u) return null;
 
   const store = useArmyStore.getState();
-  const rp: any = resolveUnitProfile(item, u, store, armoryData ?? data);
+  const rp: any = resolveUnitProfile(item, u, store, data);
   const abilities = selectedAbilities(u, item, rp);
   const groups = battleWeapons(rp);
   const extras = selectedExtras(item);
-  const psy = unitPowerSummary(item, data);
+  const psy = unitPowerSummary(item, data, useArmyStore.getState().alliedFaction);
   const models = rp.modelsToShow ?? [];
   const statKeys = u.is_vehicle ? STAT_VEH : STAT_INF;
   // A ward save is the other number you roll at the table, and this view showed none at
@@ -272,7 +272,7 @@ function PlayCard({ item, data, armoryData, defaultOpen }: {
 
 export function PlayView({ onClose }: { onClose: () => void }) {
   const t = useT();
-  const { data, army, alliedData } = useArmyStore() as any;
+  const { data, army } = useArmyStore() as any;
   const [allOpen, setAllOpen] = useState(false);
   if (!data) return null;
 
@@ -304,7 +304,6 @@ export function PlayView({ onClose }: { onClose: () => void }) {
             item={item}
             data={data}
             defaultOpen={allOpen}
-            armoryData={item.factionSource && alliedData ? alliedData : undefined}
           />
         ))}
         <PowerBookPanel army={army} data={data} />
@@ -316,7 +315,7 @@ export function PlayView({ onClose }: { onClose: () => void }) {
 /** The end of the battle view: every power, prayer and pact of the list, once, with its full text. Closed until opened. */
 function PowerBookPanel({ army, data }: { army: RosterEntry[]; data: any }) {
   const t = useT();
-  const book = collectPowerBook(army, data);
+  const book = collectPowerBook(army, data, useArmyStore.getState().alliedFaction);
   if (powerBookIsEmpty(book)) return null;
   const Entry = ({ e }: { e: { name: string; meta: string; effect: string } }) => (
     <li className="text-[11px] leading-snug">

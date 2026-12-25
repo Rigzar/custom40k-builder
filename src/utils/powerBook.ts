@@ -3,6 +3,7 @@ import type { RosterEntry } from '../types/army';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
 import { findPowerByName, powerMetaLine } from './psychicFormat';
 import { factionForEntry, resolveUnit } from '../engine/points';
+import { datasheetCodex } from '../engine/detachment';
 
 /**
  * The "book" at the end of a list: every psychic power, prayer and pact the army uses, ONCE, with its full text.
@@ -36,9 +37,10 @@ export function disciplinePowers(discipline: string, data: FactionData | null | 
 const entryOf = (p: Power | undefined, name: string, keywords: string[] = []): BookEntry => ({ name, meta: powerMetaLine(p, keywords), effect: p?.effect ?? '' });
 
 /** What a unit card says about its powers: names, and whole disciplines it knows entirely ("Biomancy (all)"). */
-export function unitPowerSummary(item: RosterEntry, data: FactionData | null | undefined): {
+export function unitPowerSummary(item: RosterEntry, armyData: FactionData | null | undefined, alliedFaction?: string | null): {
   wholeDisciplines: string[]; names: string[]; prayers: string[]; pacts: string[];
 } {
+  const data = armyData ? datasheetCodex(item, alliedFaction, armyData) : armyData;
   const whole = new Set<string>();
   const byDisc = new Map<string, string[]>();
   for (const p of item.powers ?? []) {
@@ -54,21 +56,23 @@ export function unitPowerSummary(item: RosterEntry, data: FactionData | null | u
   return { wholeDisciplines: [...whole], names, prayers: [...(item.prayers ?? [])], pacts: [...(item.pacts ?? [])] };
 }
 
-export function collectPowerBook(army: RosterEntry[], data: FactionData | null | undefined): PowerBook {
+export function collectPowerBook(army: RosterEntry[], armyData: FactionData | null | undefined, alliedFaction?: string | null): PowerBook {
   const powers = new Map<string, Map<string, BookEntry>>();
   const prayers = new Map<string, BookEntry>();
   const pacts = new Map<string, BookEntry>();
-  const addPower = (disc: string, name: string, p?: Power, kws: string[] = []) => {
+  const addPower = (disc: string, name: string, data: FactionData | null | undefined, p?: Power, kws: string[] = []) => {
     if (!powers.has(disc)) powers.set(disc, new Map());
     const m = powers.get(disc)!;
     if (!m.has(name)) m.set(name, entryOf(p ?? findPowerByName(name, data), name, kws));
   };
   for (const item of army) {
+    // A unit's powers are read in the codex its datasheet was printed in: an allied C'tan Shard's are in the Necron one.
+    const data = armyData ? datasheetCodex(item, alliedFaction, armyData) : armyData;
     // Yngir: the range of every C'tan power is +6" (the flag is set automatically on the Shard while the army is Yngir).
     const kws = item.ctanYngirUpgrade ? ['yngir'] : [];
     for (const p of item.powers ?? []) {
-      if (p.powerName === '__discipline__') for (const pw of disciplinePowers(p.disciplineName, data)) addPower(p.disciplineName, pw.name, pw, kws);
-      else addPower(p.disciplineName, p.powerName, undefined, kws);
+      if (p.powerName === '__discipline__') for (const pw of disciplinePowers(p.disciplineName, data)) addPower(p.disciplineName, pw.name, data, pw, kws);
+      else addPower(p.disciplineName, p.powerName, data, undefined, kws);
     }
     for (const n of item.prayers ?? []) if (!prayers.has(n)) prayers.set(n, entryOf(findPowerByName(n, data), n));
     for (const n of item.pacts ?? []) if (!pacts.has(n)) pacts.set(n, entryOf(findPowerByName(n, data), n));

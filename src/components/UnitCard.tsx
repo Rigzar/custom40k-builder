@@ -1,4 +1,4 @@
-import { stateFor } from '../engine/detachment';
+import { broughtFrom, codexFor, datasheetCodex, hostCodex, stateFor } from '../engine/detachment';
 import { isAlliedEntry } from '../types/army';
 import type { RosterEntry, ArmorySelection, TraitSelection } from '../types/army';
 import { useState, useEffect, useRef } from 'react';
@@ -102,7 +102,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   const t = useT();
   const { language: uiLang } = useLanguage();
   const store: ArmyStore = useArmyStore();
-  const { data, alliedData, alliedFaction, supplementData, traitPool, alliedTraitPool, removeUnit, duplicateUnit, updateUnit, updateModelSize, setOptionQty, setUnitCustomName, setPlatoonLink, army, legacy, legacy2, archetype, addArmoryItem, removeArmoryItem } = store;
+  const { data: armyData, alliedData, alliedFaction, supplementData, removeUnit, duplicateUnit, updateUnit, updateModelSize, setOptionQty, setUnitCustomName, setPlatoonLink, army, addArmoryItem, removeArmoryItem } = store;
   const [armoryOpen, setArmoryOpen] = useState(false);
   const [vetOpen, setVetOpen] = useState(false);
   const [vehOpen, setVehOpen] = useState(false);
@@ -120,8 +120,17 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [collapseSignal]);
 
-  if (!data) return null;
-  const uPlain = resolveUnit(item, data);
+  if (!armyData) return null;
+  // The codex and the Army Customisation of the unit's OWN detachment: everything the card shows or offers is read from these. `armyData`, the
+  // main army's codex, is only for what works on the whole army (resolving, and the host of a supplement).
+  const data = codexFor(item, alliedFaction, armyData);
+  const { archetype, legacy, legacy2, traitPool } = stateFor(item, store, armyData);
+  /** Where the datasheet was printed, for what a unit has by itself: powers, prayers, pacts, Canticles. */
+  const sheetData = datasheetCodex(item, alliedFaction, armyData);
+  /** A unit of the detachment's own codex, not one its archetype or Legacy brought. */
+  const ofOwnCodex = !broughtFrom(item, alliedFaction);
+  const host = hostCodex(item, alliedFaction, armyData);
+  const uPlain = resolveUnit(item, armyData);
   if (!uPlain) return null;
   // An archetype HQ promotion that grants Armory access (Tyranids Megafauna / Subterranean Assault: "The model gains access to the
   // Hive Fleet Armory") is priced and offered like a Character: the Hive Fleet items are Character-only (p_char), and the Carnifex already reaches the Armory through champion_has_armory.
@@ -139,7 +148,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   // equipment" and left out of the Vehicle upgrades list on its own card.
   const findArmoryItemData = (d: FactionData, sel: ArmorySelection): ArmoryItem | undefined => findArmoryItem(d, sel, !!u.is_vehicle);
 
-  const rp = resolveUnitProfile(item, u, store, data);
+  const rp = resolveUnitProfile(item, u, store, armyData);
   const {
     pts, effectiveSlot,
     effectiveMark, markIsForced, statModMark, markUsesVetSlot, vetMax,
@@ -229,21 +238,18 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   // group (available_if: Chaos Space Marines force) must not show under a Space Marine host.
   // scope 'archetype' conditions must check the archetype governing THIS item's own detachment
   // (ally archetype for allied-scope units — e.g. Kroot Master Shaper's "Kroot Hunting Pack"
-  // option when Tau is the ALLY); scope 'force' stays on the PRIMARY faction by design (its only
-  // data user is the integrated HH supplement, whose host is the primary army).
+  // option when Tau is the ALLY), and scope 'force' the army it serves in (hostCodex).
   const itemArchetype = effectiveArchetypeFor(item, store);
-  const hhLegionMark = data.faction.startsWith('Horus Heresy:') && !item.factionSource ? hhMarkFor(effectiveLegacyFor(item, store), data.faction, u) : null;
-  const itemLegacies = [effectiveLegacyFor(item, store), getArchetypeRule(itemArchetype ?? '')?.legacy2ArmoryOnly ? '' : data ? stateFor(item, store, data).legacy2 : store.legacy2].filter(Boolean) as string[];
+  const hhLegionMark = data.faction.startsWith('Horus Heresy:') && ofOwnCodex ? hhMarkFor(effectiveLegacyFor(item, store), data.faction, u) : null;
+  const itemLegacies = [effectiveLegacyFor(item, store), getArchetypeRule(itemArchetype ?? '')?.legacy2ArmoryOnly ? '' : legacy2].filter(Boolean) as string[];
   const hasMarkGroup = u.option_groups.some(g =>
     g.constraint.type === 'mark' &&
-    isOptionAvailable(g.available_if, effectiveMark ?? null, keywords, data.faction, itemArchetype, !!item.blackCrusadeHQ || hasAllMarksVariant(item, u)));
+    isOptionAvailable(g.available_if, effectiveMark ?? null, keywords, host.faction, itemArchetype, !!item.blackCrusadeHQ || hasAllMarksVariant(item, u)));
   // Whether this unit may be given a Mark, and which ones. NOT `data.animosity` alone: that
   // table exists only for CSM and Chaos Daemons, so the two archetypes whose whole point is
   // letting a non-Chaos army buy Marks could never show a button. See lib/markAccess.ts.
-  // An ALLIED Chaos Space Marines unit asks whether ITS OWN faction fields Marks (its animosity table), not the primary's: under a
-  // Space Marines or Imperial Guard host `data.animosity` is empty, so no allied CSM unit could ever take a Mark (Stu, Discord 2026-10-22).
-  const markData = (alliedFaction && isAlliedEntry(item, alliedFaction) && alliedData) ? alliedData : data;
-  const markPick = markAccess(u, markData, getArchetypeRule(itemArchetype), effectiveSlot, markIsForced, hasMarkGroup);
+  // Asked of the unit's own detachment: a Space Marines host has no animosity table, and no allied CSM unit could take a Mark (Stu, Discord 2026-10-22).
+  const markPick = markAccess(u, data, getArchetypeRule(itemArchetype), effectiveSlot, markIsForced, hasMarkGroup);
   // A built-in champion/leader model (e.g. Plague Champion: min===1, max===1 in models[1]) with
   // its own Armory access gets a dedicated profile+Armory block (see squad-size section below)
   // instead of the generic bottom Armory button.
@@ -268,24 +274,39 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   // against every faction's variant_models units: zero genuinely need it — Eldar Exarchs/Klaivex
   // etc. have their own fixed-cost option_groups for wargear, no Armory mechanic. Removed; if a
   // promoted variant genuinely needs Armory, set champion_has_armory/has_armory_access explicitly.
+  // For allied units, use their own faction's armory for capability checks.
+  // alliedData = user-selected allied detachment; supplementData = primary faction supplementals.
+  // A genuine, user-picked Allied Detachment only — NOT a same-army supplement injection (Horus
+  // Heresy, Legio Titanicus, Daemonkin, ...), which stays scoped to the primary's own trait pool.
+  // Mirrors ArmoryModal.tsx's isTrueAllyUnit / resolver.ts's isAlliedDetachmentUnit.
+  const isTrueAllyUnit = !!(alliedFaction && isAlliedEntry(item, alliedFaction));
+  const effectiveArmData = armoryDataFor(item, armyData, alliedFaction, alliedData, supplementData);
+  // A Horus Heresy/Legio Titanicus-sourced unit's own `armory_general` never carries Veteran
+  // Ability items (armoryDataFor/armorySource.ts keeps it deliberately un-merged with the host's,
+  // so the two render as separate tabs instead of one mixed list) — only the HOST codex's General
+  // armory has them. Mirrors ArmoryModal.tsx's `inheritsHostArmory`/`ownArmoryGenerals`: without
+  // this, the ★ Veteran button never appeared for ANY HH/Legio unit with `veteran_max` set (found
+  // 2026-08-26 while testing the veteran-remove fix, on Legion Terminator Cataphractii Squad).
+  const inheritsHostArmory = !!item.factionSource && !!effectiveArmData.inherits_parent_armory;
+  const allArmories = [
+    effectiveArmData.armory_general,
+    ...(inheritsHostArmory ? [host.armory_general] : []),
+    ...Object.values(effectiveArmData.armory_marks),
+    ...Object.values(effectiveArmData.armory_legions),
+  ];
   // Uncategorized ("regular") equipment is always personal wargear (relics, armor, banners…) —
   // every faction's regular list has zero p_veh pricing, so a non-character vehicle never has
   // anything to do there. Used below to hide the generic Armory button for those units instead
   // of leaving a dead-end that duplicates "Vehicle equipment"/"Veteran" (GitHub #15 follow-up).
   // Vehicle-bodied characters (is_character: true) keep access, since relics are priced via p_char.
-  // Reads all faction data sources (primary, allied detachment, all supplements) since this only
-  // needs to know whether ANY regular item exists anywhere in the faction, allied or not.
   // What a non-character VEHICLE can still find in the general sections. Nothing, in every faction
   // but Orks: 178 vehicle datasheets across the live sheets grant "vehicle equipment from the
   // Armory" and none grants general access, and the general sections carry no vehicle price column.
   // Ork Kustom jobs are the exception — their own section, flat-priced, and 13 Ork vehicle
   // datasheets say "Can get one Kustom job". Mirrors the filter in ArmoryModal; without this the
   // button would open an empty window for every other faction's tanks.
-  const vehicleHasGeneralItems = [data, alliedData, ...Object.values(supplementData)].filter(Boolean).some(d =>
-    [d!.armory_general, ...Object.values(d!.armory_marks), ...Object.values(d!.armory_legions)]
-      .some(src => [...(src.weapons as ArmoryItem[]), ...(src.equipment as ArmoryItem[])]
-        .some(a => !a.category && isOrkKustomJob(a.name)))
-  );
+  const vehicleHasGeneralItems = allArmories.some(src =>
+    [...(src.weapons as ArmoryItem[]), ...(src.equipment as ArmoryItem[])].some(a => !a.category && isOrkKustomJob(a.name)));
   // Armory access that belongs to a model TYPE of a mixed unit (the Sslyth of a Court of the Archon): the button shows
   // while at least one model of that type is in the unit.
   const hasArmoryTypeHolder = armoryTypeHolders(u, item.modelSizes) > 0;
@@ -308,13 +329,6 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
     ? item.armory.find(a => a.itemName === 'Special ammunition')
     : undefined;
 
-  // For allied units, use their own faction's armory for capability checks.
-  // alliedData = user-selected allied detachment; supplementData = primary faction supplementals.
-  // A genuine, user-picked Allied Detachment only — NOT a same-army supplement injection (Horus
-  // Heresy, Legio Titanicus, Daemonkin, ...), which stays scoped to the primary's own trait pool.
-  // Mirrors ArmoryModal.tsx's isTrueAllyUnit / resolver.ts's isAlliedDetachmentUnit.
-  const isTrueAllyUnit = !!(alliedFaction && isAlliedEntry(item, alliedFaction));
-  const effectiveArmData = armoryDataFor(item, data, alliedFaction, alliedData, supplementData);
   // The rule text of an option choice that has no weapon of its own (an upgrade like Magos "Manipulus",
   // a piece of gear like "Omnispex"): the unit's own ability that opens with the choice's name, else
   // the Armory item of that name. Without it the picker showed a bare name (Discord, 2026-10-24).
@@ -336,23 +350,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   };
   // "Swarm Controllers" Army Trait (ki-tau-swarmcontrollers-unmodelled-01): "Models with access to
   // drones may buy up to three drones in any combination instead of two" — raises the Drone
-  // controller option_group's fixed_max by +1. Uses the allied trait pool for an allied Tau unit.
-  const effectiveTraitPool = (isTrueAllyUnit && alliedData) ? alliedTraitPool : traitPool;
-  // A Horus Heresy/Legio Titanicus-sourced unit's own `armory_general` never carries Veteran
-  // Ability items (armoryDataFor/armorySource.ts keeps it deliberately un-merged with the host's,
-  // so the two render as separate tabs instead of one mixed list) — only the HOST codex's General
-  // armory has them. Mirrors ArmoryModal.tsx's `inheritsHostArmory`/`ownArmoryGenerals`: without
-  // this, the ★ Veteran button never appeared for ANY HH/Legio unit with `veteran_max` set (found
-  // 2026-08-26 while testing the veteran-remove fix, on Legion Terminator Cataphractii Squad).
-  const inheritsHostArmory = !!item.factionSource && !!(isTrueAllyUnit
-    ? alliedData?.inherits_parent_armory
-    : supplementData[item.factionSource]?.inherits_parent_armory);
-  const allArmories = [
-    effectiveArmData.armory_general,
-    ...(inheritsHostArmory ? [data.armory_general] : []),
-    ...Object.values(effectiveArmData.armory_marks),
-    ...Object.values(effectiveArmData.armory_legions),
-  ];
+  // controller option_group's fixed_max by +1.
   const hasFactionVeteranItems = effectiveHasVetAbilities &&
     allArmories.some(src => (src.equipment as ArmoryItem[]).some(a => a.category === 'veteran'));
   const hasFactionVehicleItems = u.is_vehicle &&
@@ -363,8 +361,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   const vehItemsCount = armoryItemData.filter(d => d?.category === 'vehicle').length;
   const armoryCount = armoryItemData.filter(d => !['veteran','vehicle'].includes(d?.category??'')).length;
 
-  const isMainFaction = item.unitName in data.units;
-  const showTraits = isMainFaction && item.traits.length > 0;
+  const showTraits = item.traits.length > 0;
   const hasTraitConflict = false;
 
   const hasEquipEffects = Object.keys(equipMods.statDeltas).length > 0 || equipMods.armorSave !== null || equipMods.invulnSave !== null
@@ -537,7 +534,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
            Infantry Squad / Conscript Infantry Platoon / Special Weapon Squad / Heavy Weapon
            Squad linked to a live Platoon Command Squad fold into that PCS's single Troops
            slot instead of each costing their own. */}
-      {(item.factionSource ? item.factionSource === 'imperial_guard' : data?.faction === 'Imperial Guard')
+      {sheetData.faction === 'Imperial Guard'
         && isPlatoonMemberUnit(item.unitName) && !item.broughtBy && (() => {
         // The entry's OWN detachment, not the army's primary faction: an allied Guard detachment
         // builds its platoon the same way, folded into one of its own 1-2 Troops slots.
@@ -579,39 +576,6 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
         ) : null;
       })()}
 
-      {/* ── Traitor Guard Mark of Chaos (IG units have no native mark group of their own) ──
-           ods-verbatim "point cost per model and per Wound": Khorne/Slaanesh +1, Nurgle/Tzeentch
-           +2 per model per Wound; vehicles flat +10 any mark. Counts as the unit's veteran
-           ability (rules owner, 2026-06-20) — already wired via grantsMarkPurchase in
-           resolver.ts/ArmoryModal.tsx's hasMarkGroup, no extra UI needed for that part. */}
-      {data?.faction === 'Imperial Guard' && archetype === 'Traitor Guard' && !item.factionSource && !u.locked_mark && (
-        <div className="px-3 py-1.5 bg-zinc-900 border-b border-zinc-700 flex items-center gap-2">
-          <span className="text-[10px] text-zinc-500 uppercase tracking-widest shrink-0">{t('markOfChaosLabel')}</span>
-          <select
-            value={item.mark ?? ''}
-            onChange={e => updateUnit(item.id, { mark: (e.target.value || null) as typeof item.mark })}
-            className="flex-1 bg-zinc-800 border border-zinc-600 text-zinc-300 text-[11px] px-1.5 py-0.5 focus:outline-none focus:border-amber-700"
-          >
-            <option value="">{t('noneOption')}</option>
-            {u.is_vehicle ? (
-              <>
-                <option value="Khorne">Khorne {t('costFlat10Suffix')}</option>
-                <option value="Slaanesh">Slaanesh {t('costFlat10Suffix')}</option>
-                <option value="Nurgle">Nurgle {t('costFlat10Suffix')}</option>
-                <option value="Tzeentch">Tzeentch {t('costFlat10Suffix')}</option>
-              </>
-            ) : (
-              <>
-                <option value="Khorne">Khorne {t('costPerWound1Suffix')}</option>
-                <option value="Slaanesh">Slaanesh {t('costPerWound1Suffix')}</option>
-                <option value="Nurgle">Nurgle {t('costPerWound2Suffix')}</option>
-                <option value="Tzeentch">Tzeentch {t('costPerWound2Suffix')}</option>
-              </>
-            )}
-          </select>
-        </div>
-      )}
-
       {/* ── The faction's deployment rule: Webway strike / Webway raid / Lightning strike /
            Tellyporta. "For each STARTED 1000 points of game size, one ... unit may be set up
            using the rules for Infiltrators / Deep Strike for +1 point per Wound." Only shown for
@@ -624,7 +588,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
         if (!up || !unitMayTakeDeploymentUpgrade(u, up)) return null;
         const checked = !!item.deploymentUpgrade;
         const cap = deploymentUpgradeCap((store as any).pointLimit ?? 0, up);
-        const taken = army.filter(e => e.deploymentUpgrade).length;
+        const taken = army.filter(e => e.deploymentUpgrade && isAlliedEntry(e, alliedFaction) === isTrueAllyUnit).length;
         const atCap = !checked && taken >= cap;
         const pts = deploymentUpgradeCost(u, item.size, up);
         return (
@@ -646,7 +610,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
       })()}
 
       {/* An opt-in trait (Purity above All) is paid for and applies only on the units that use it. */}
-      {isMainFaction && !item.factionSource && [...OPT_IN_TRAITS].filter(tn => traitPool.includes(tn) && optInTraitApplies(tn, u)).map(tn => {
+      {ofOwnCodex && [...OPT_IN_TRAITS].filter(tn => traitPool.includes(tn) && optInTraitApplies(tn, u)).map(tn => {
         const def = data.traits.find(x => x.name === tn); const pts = parseInt(String(def?.pts_unit ?? ''), 10); const on = (item.optInTraits ?? []).includes(tn);
         return (
           <div key={tn} className="px-3 py-1.5 bg-zinc-900 border-b border-zinc-700">
@@ -680,7 +644,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
         return (
           <div className="px-3 py-1.5 bg-zinc-900 border-b border-zinc-700 flex items-center gap-2">
             <label
-              onClick={() => { if ((!otherActive && !tooBig) || checked) updateUnit(item.id, promo.grantsArmoryAccess && checked && data ? { ...dropLegacyArmory(item, data), archetypeHqUpgrade: false } : { archetypeHqUpgrade: !checked }); }}
+              onClick={() => { if ((!otherActive && !tooBig) || checked) updateUnit(item.id, promo.grantsArmoryAccess && checked ? { ...dropLegacyArmory(item, data), archetypeHqUpgrade: false } : { archetypeHqUpgrade: !checked }); }}
               className={`flex items-center gap-2 text-[11px] ${(otherActive || tooBig) && !checked ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}
             >
               <div className={`w-3.5 h-3.5 border flex-shrink-0 flex items-center justify-center transition-colors ${checked ? 'bg-amber-700 border-amber-600' : 'bg-zinc-900 border-zinc-600'}`}>
@@ -702,7 +666,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
       })()}
 
       {/* ── Gue'vesa Lasgun/Hot-shot lasgun → Pulse rifle swap (per model, ods-verbatim) ── */}
-      {(item.factionSource ? item.factionSource === 'imperial_guard' : data?.faction === 'Imperial Guard') && itemArchetype === 'Gue\'vesa' && !u.is_vehicle && (() => {
+      {sheetData.faction === 'Imperial Guard' && itemArchetype === 'Gue\'vesa' && !u.is_vehicle && (() => {
         const hasLasgun = (u.equipped_with ?? '').includes('Lasgun');
         const hasHotshot = (u.equipped_with ?? '').includes('Hot-shot lasgun');
         if (!hasLasgun && !hasHotshot) return null;
@@ -738,7 +702,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
            vehicles/flyers (all three keywords) and the mercenary "-" units with no sub-faction of
            their own (Incubi, Mandrakes, Scourges). A unit locked to a single sub-faction keyword
            shows no picker. Narrows which sub-faction's traits apply (codex_dark_eldar/subfaction). ── */}
-      {data?.faction === 'Dark Eldar' && !item.factionSource && (() => {
+      {data.faction === 'Dark Eldar' && ofOwnCodex && (() => {
         const subs = unitSubfactions(u.keywords);   // the DATASHEET's own: the picked one is added to `keywords` and must not hide the picker
         if (subs.length === 1) return null;                    // fixed sub-faction — no choice
         const options = subs.length > 1 ? subs : [...DE_SUBFACTIONS]; // no keyword → offer all three
@@ -848,7 +812,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
       {!collapsed && (
         <div className="space-y-0 md:grid md:grid-cols-2 md:items-start">
           {/* Horus Heresy Shattered Legions / Blackshields: which of the army's two Legacies (Legions) this unit belongs to. */}
-          {!item.factionSource && getArchetypeRule(archetype ?? '')?.twoLegacies && !getArchetypeRule(archetype ?? '')?.legacy2ArmoryOnly && (
+          {ofOwnCodex && getArchetypeRule(archetype ?? '')?.twoLegacies && !getArchetypeRule(archetype ?? '')?.legacy2ArmoryOnly && (
             <div className="md:col-span-2 px-3 py-1.5 bg-zinc-900 border-b border-zinc-700 flex items-center gap-2">
               <span className="text-[10px] text-zinc-500 uppercase tracking-widest shrink-0">{t('hhLegionLabel')}</span>
               <select
@@ -856,7 +820,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                 onChange={e => updateUnit(item.id, { unitLegacy: e.target.value || undefined })}
                 className="flex-1 bg-zinc-800 border border-zinc-600 text-zinc-300 text-[11px] px-1.5 py-0.5 focus:outline-none focus:border-amber-700"
               >
-                {[store.legacy, store.legacy2, getArchetypeRule(archetype ?? '')?.threeLegacies ? store.legacy3 : ''].filter(Boolean).map(l => {
+                {[legacy, legacy2, getArchetypeRule(archetype ?? '')?.threeLegacies ? store.legacy3 : ''].filter(Boolean).map(l => {
                   // the unit takes the Legion of this Legacy and pays its Legion Army Trait (once per unit)
                   const lm = hhMarkFor(l, data.faction, u); const lt = lm?.legionTerm;
                   const cost = !lt ? '' : (u.is_vehicle || (u.is_monster && !u.is_character)) ? lt.vehicleFlat : u.is_character ? lt.perCharacter : lt.perModel;
@@ -1331,6 +1295,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                                 style={{ width: 18, height: 18, filter: active ? st.filter : 'var(--icon-tint) opacity(0.3)' }} />
                             )}
                             <span className="font-cinzel text-[9px] uppercase tracking-wide leading-none">{m}</span>
+                            {markPick.granted && <span className="text-[9px] text-zinc-500 leading-none">{t(u.is_vehicle ? 'costFlat10Suffix' : m === 'Nurgle' || m === 'Tzeentch' ? 'costPerWound2Suffix' : 'costPerWound1Suffix')}</span>}
                           </button>
                         );
                       })}
@@ -1387,7 +1352,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
             // A group the datasheet only has because an army TRAIT grants it (IG Close Combat
             // Specialists). `realGi` below is an index into the unfiltered array, so hiding it
             // here moves nothing.
-            && (!g.requires_trait || effectiveTraitPool?.includes(g.requires_trait))
+            && (!g.requires_trait || traitPool.includes(g.requires_trait))
             // A Legion option (Horus Heresy) is only shown with its own archetype.
             && (!g.requires_archetype || g.requires_archetype === (effectiveArchetypeFor(item, store) ?? ''))
             && (!g.requires_legacy || itemLegacies.includes(g.requires_legacy))).map((g) => {
@@ -1397,7 +1362,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
             // "if part of a Space Marine army" option is hidden under a Chaos Space Marine host.
             // Unit-scope conditions stay visible-but-disabled below (validated UX); force-scope is hidden.
             if ((g.available_if?.scope === 'force' || g.available_if?.scope === 'archetype') &&
-                !isOptionAvailable(g.available_if, effectiveMark ?? null, keywords, data.faction, itemArchetype, !!item.blackCrusadeHQ || hasAllMarksVariant(item, u))) return null;
+                !isOptionAvailable(g.available_if, effectiveMark ?? null, keywords, host.faction, itemArchetype, !!item.blackCrusadeHQ || hasAllMarksVariant(item, u))) return null;
 
             // A swap for a weapon the model does not start with: hidden until something you picked
             // actually gives you one (see OptionGroup.requires_choice).
@@ -1446,7 +1411,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
               // variant active, block picking it here instead of only flagging a validation error.
               const uniqueTakenElsewhere = !!g.is_unique_per_army && !active && army.some(e => {
                 if (e.id === item.id) return false;
-                const eu = resolveUnit(e, data);
+                const eu = resolveUnit(e, armyData);
                 if (!eu) return false;
                 return eu.option_groups.some((og, ogi) =>
                   og.is_unique_per_army && og.variant_link === g.variant_link && !!e.optionQty?.[ogi]?.['__inline']);
@@ -1545,7 +1510,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
               const active = !!(item.optionQty?.[realGi]?.['__inline']);
               // Keyword-gated availability (BSData condition primitive). effectiveMark is the
               // resolver output — covers locked mark, archetype-forced mark, and chosen mark.
-              const blocked = !isOptionAvailable(g.available_if, effectiveMark ?? null, keywords, data.faction, itemArchetype, !!item.blackCrusadeHQ || hasAllMarksVariant(item, u));
+              const blocked = !isOptionAvailable(g.available_if, effectiveMark ?? null, keywords, host.faction, itemArchetype, !!item.blackCrusadeHQ || hasAllMarksVariant(item, u));
               // "One Guardsman PER Heavy Weapons Team may take a Vox": a count, not a tick-box.
               // "Can be equipped with a Staff of change" on a unit of two: each model may take it, so it is a count too (GH#313/#318).
               const perModelCap = inlinePerModelCap(u, g, item.size);
@@ -1600,7 +1565,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
             const isFixedMax = gc.type === 'fixed_max';
             // Drone controller groups (their choices are all named Tau Drones, see computeAttachedDrones) get +1 to their fixed_max when
             // "Swarm Controllers" is active. Everything else about the limit lives in optionCaps.ts / swapPool.ts, shared with the army check.
-            const swarmControllersBonus = isFixedMax ? swarmControllersBonusFor(g, effectiveArmData.drones, effectiveTraitPool ?? []) : 0;
+            const swarmControllersBonus = isFixedMax ? swarmControllersBonusFor(g, effectiveArmData.drones, traitPool) : 0;
             const supportGroup = isSupportSystemGroup(g) && !!data;
             const groupMax = optionGroupCap(u, item, g, data, traitPool, swarmControllersBonus);
             // "every"/"fixed_max" groups (not just per_n) share a combined budget across all their
@@ -1977,11 +1942,11 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
               // Divination disciplines" -- and Tau have no faction discipline at all, so the +10
               // points were charged, `effectivePsyker` went true, and no power picker ever opened.
               // Measured: it is the only unit in the game in that position.
-              const hasDiscs = Object.keys(data.disciplines ?? {}).length > 0
+              const hasDiscs = Object.keys(sheetData.disciplines ?? {}).length > 0
                 || Object.keys(GENERAL_DISCIPLINES).length > 0;
               const hasPowers = effectivePsyker && hasDiscs;
-              const hasPrayers = u.is_priest && (data.prayers ?? []).length > 0;
-              const hasPacts = u.uses_pacts && (data.pacts ?? []).length > 0;
+              const hasPrayers = u.is_priest && (sheetData.prayers ?? []).length > 0;
+              const hasPacts = u.uses_pacts && (sheetData.pacts ?? []).length > 0;
               if (!hasPowers && !hasPrayers && !hasPacts) return null;
               const pactCount = (item.pacts ?? []).length;
               const realPowers = item.powers.filter(p => p.powerName !== '__discipline__').length;
@@ -2172,8 +2137,8 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                   power's range, cast value, target or duration — the same complaint v1.70 fixed,
                   on the one kind of entry it missed. Same formatter as the modal and Print View. */}
               {item.powers.filter(p => p.powerName !== '__discipline__').map((p, i) => {
-                const meta = powerMetaByName(p.powerName, data, keywords);
-                const eff = powerEffectByName(p.powerName, data);
+                const meta = powerMetaByName(p.powerName, sheetData, keywords);
+                const eff = powerEffectByName(p.powerName, sheetData);
                 return (
                   <div key={i} className="flex justify-between items-start gap-2 bg-zinc-900 border border-zinc-700 px-2 py-1 text-[11px]">
                     <div className="min-w-0">
@@ -2216,8 +2181,8 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                   range, target or duration — the reported v1.70 bug. Full line now, via the shared
                   formatter so the modal and Print View can't drift from this. */}
               {item.prayers.map((prayer, i) => {
-                const meta = powerMetaByName(prayer, data, keywords);
-                const eff = powerEffectByName(prayer, data);
+                const meta = powerMetaByName(prayer, sheetData, keywords);
+                const eff = powerEffectByName(prayer, sheetData);
                 return (
                   <div key={i} className="flex justify-between items-start gap-2 bg-zinc-900 border border-zinc-700 px-2 py-1 text-[11px]">
                     <div className="min-w-0">
@@ -2242,8 +2207,8 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
             <div className="space-y-1">
               <div className="text-[10px] text-amber-700 uppercase tracking-widest">{t('infernalPactsLabel')}</div>
               {(item.pacts ?? []).map((pact, i) => {
-                const meta = powerMetaByName(pact, data, keywords);
-                const eff = powerEffectByName(pact, data);
+                const meta = powerMetaByName(pact, sheetData, keywords);
+                const eff = powerEffectByName(pact, sheetData);
                 return (
                   <div key={i} className="flex justify-between items-start gap-2 bg-zinc-900 border border-zinc-700 px-2 py-1 text-[11px]">
                     <div className="min-w-0">
@@ -2364,7 +2329,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                     // 6 base Canticles' verbatim name+effect as reference text instead, so the
                     // player knows their options at the table (ki-admech-canticles-unwired-01).
                     const baseCanticles = part.displayName.toLowerCase() === 'canticles of the omnissiah'
-                      ? (data.canticles ?? []).filter(c => c.type === 'base')
+                      ? (sheetData.canticles ?? []).filter(c => c.type === 'base')
                       : [];
                     return (
                       <div key={`n-${i}-${j}`} className="border-b border-zinc-700/40 pb-1.5">

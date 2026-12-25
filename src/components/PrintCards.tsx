@@ -325,7 +325,7 @@ export function UnitPrintCard({ item, data, armoryData }: { item: RosterEntry; d
   const abilitiesList = selectedAbilities(u, item, rp as any);
   const traitList  = item.traits.map(t => t.name);
   // Names only on the card; the full text of every power and prayer is in the book at the end of the list (utils/powerBook.ts).
-  const psy = unitPowerSummary(item, data);
+  const psy = unitPowerSummary(item, data, useArmyStore.getState().alliedFaction);
   const powerList  = [...psy.wholeDisciplines.map(d => `${nm(hhDisciplineLabel(d))} (${tFn(lang, 'bookAll')})`), ...psy.names.map(n => nm(n))];
   const prayerList = [...psy.prayers, ...psy.pacts];
   const hasAbilities = abilitiesList.length > 0 || traitList.length > 0 || powerList.length > 0 || prayerList.length > 0;

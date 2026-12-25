@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-allied-unit-screens-01",
+    status: "fixed",
+    title: "The screens of allied units left things out",
+    description: "FIXED 2026-12-25, after barney's report on Discord that army traits did not appear in allied detachments. The rules were applied, but several screens asked the main army instead of the unit's own detachment. The unit card did not show the ally's Army Traits, Webway strike, Tellyporta or Lightning strike, the Kabal, Coven or Cult, the officer orders, the Black Crusade champion or the Pacts button; an allied Heretic or Iconoclast Inquisitor saw the wrong Authority list in the Armory; units an ally's archetype takes from another codex could not take their Mark or \"They Shall Know No Fear\"; and the printed list and the battle view left out the ally's archetype, Legacy, Traits, army rules and some power texts. Every screen now asks the unit's own detachment, and a check draws more than 8,000 screens of the same units as main army and as ally and compares them.",
+  },
+  {
     id: "ki-archetype-text-unchecked-01",
     status: "fixed",
     title: "Some archetypes did not check everything their text asks for",

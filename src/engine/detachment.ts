@@ -36,11 +36,20 @@ export function codexFor(item: Entry, alliedFaction: string | null | undefined, 
   return view;
 }
 
-/** The codex the entry's DATASHEET was printed in: its detachment's, or the brought unit's own (a Legendary Retinue Commander's is Tau Empire). For what a unit has by itself, like Drones or powers. */
+/** The codex the entry's DATASHEET was printed in: its detachment's, or the brought unit's own (a Legendary Retinue Commander's is Tau Empire). For what a unit has by itself, like Drones or powers. A supplement that rides on its host's Armory (Horus Heresy) keeps the host's. */
 export function datasheetCodex(item: Entry, alliedFaction: string | null | undefined, data: FactionData): FactionData {
   const codex = codexFor(item, alliedFaction, data), brought = broughtFrom(item, alliedFaction);
   const own = brought ? codex.allied?.[brought] : codex;
-  return own?.disciplines ? own as FactionData : codex;
+  return own?.disciplines && !own.inherits_parent_armory ? own as FactionData : codex;
+}
+
+/**
+ * The codex whose army the entry serves in: what "if the squad is part of a Space Marine army" asks, and whose General Armory a supplement
+ * without one of its own buys from. The entry's detachment, or the main army when the ally is itself such a supplement (Horus Heresy picked as the ally).
+ */
+export function hostCodex(item: Entry, alliedFaction: string | null | undefined, data: FactionData): FactionData {
+  const codex = codexFor(item, alliedFaction, data);
+  return codex.inherits_parent_armory ? data : codex;
 }
 
 /** The army state as the entry's own detachment sees it: for an allied unit the ally's archetype, Legacies, Traits and army Mark stand in the main army's places. */

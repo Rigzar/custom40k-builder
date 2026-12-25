@@ -3,7 +3,7 @@
  * Split out of PrintView.tsx without changing a line of logic.
  */
 import { Fragment } from 'react';
-import type { ReactElement } from 'react';
+import type { CSSProperties, ReactElement, ReactNode } from 'react';
 import type { RosterEntry } from '../types/army';
 import type { Unit, FactionData } from '../types/data';
 import { useLanguage, t as tFn } from '../i18n';
@@ -277,11 +277,13 @@ export function SummaryPage({ army, data, color, factionName, symbolUrl, slotMap
 }
 
 // ── Cover / muster sheet (pure CSS — no background image) ────────────────────
-export function CoverPage({ army, color, factionName, armyName, engagement, archetype, legacy, legacy2, traits, totalPts, pointLimit, symbolUrl, slotMap }: {
+export function CoverPage({ army, color, factionName, armyName, engagement, archetype, legacy, legacy2, traits, totalPts, pointLimit, symbolUrl, slotMap, ally }: {
   army: RosterEntry[]; color: string; factionName: string;
   armyName: string; engagement: string; archetype: string | null;
   legacy: string | null; legacy2: string | null; traits: string[]; totalPts: number; pointLimit: number;
   symbolUrl: string; slotMap: Map<string, string>;
+  /** The allied detachment's own Army Customisation. */
+  ally?: { faction: string; archetype: string; legacy: string; legacy2: string; traits: string[] };
 }) {
   const { language: lang } = useLanguage();
   const compCounts = COMP_SLOTS.map(slot => {
@@ -294,6 +296,7 @@ export function CoverPage({ army, color, factionName, armyName, engagement, arch
     ...(archetype ? [[tFn(lang, 'archetype'), nm(archetype)] as [string, string]] : []),
     ...(legacy ? [[tFn(lang, 'legacy'), nm(legacy) + (legacy2 ? ` / ${nm(legacy2)}` : '')] as [string, string]] : []),
     ...(traits.length > 0 ? [[tFn(lang, 'prTraits'), traits.map(nm).join(', ')] as [string, string]] : []),
+    ...(ally ? [[tFn(lang, 'alliedDetachmentPanelTitle'), [ally.faction, ally.archetype, ally.legacy, ally.legacy2, ...ally.traits].filter(Boolean).map(nm).join(', ')] as [string, string]] : []),
   ];
   const fillIn = [tFn(lang, 'prPlayer'), tFn(lang, 'prWarlord')];
 
@@ -433,6 +436,28 @@ export function SlotDivider({ slot, color }: { slot: string; color: string }) {
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', paddingLeft: 0 }}>
         <div style={{ flex: 1, height: 1, background: `linear-gradient(90deg, ${color}55, transparent)` }} />
       </div>
+    </div>
+  );
+}
+
+// ── A box of rules with its title: archetype notes, orders, army rules, special rules ──
+export function RulesBox({ title, color, body, splits, children }: { title: string; color: string; body: CSSProperties; /** May run over to the next page. */ splits?: boolean; children: ReactNode }) {
+  return (
+    <div style={{
+      marginBottom: 20, ...(splits ? {} : { pageBreakInside: 'avoid', breakInside: 'avoid' }),
+      border: `1px solid ${color}55`, overflow: 'hidden',
+      ['--ac' as string]: color,
+    }}>
+      <div style={{
+        background: HDR_BG, color: '#fff',
+        padding: '6px 14px', borderTop: `3px solid ${color}`,
+        fontFamily: CONDUIT, fontWeight: 800, textTransform: 'uppercase',
+        letterSpacing: '.08em', fontSize: '.85em', position: 'relative', overflow: 'hidden',
+      }}>
+        <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(135deg, ${color}44 0%, transparent 55%)`, pointerEvents: 'none' }} />
+        <span style={{ position: 'relative', zIndex: 1 }}>{title}</span>
+      </div>
+      <div style={body}>{children}</div>
     </div>
   );
 }

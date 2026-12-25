@@ -24,7 +24,7 @@ export function markAccess(
   slot: string,
   markIsForced: boolean,
   hasMarkGroup: boolean,
-): { show: boolean; marks: ChaosMark[] } {
+): { show: boolean; marks: ChaosMark[]; /** Bought through the archetype, at its own price per model and Wound: the picker says it. */ granted?: boolean } {
   // A locked mark is part of the datasheet and a forced one comes from the archetype; neither is
   // the player's to change.
   if (unit.locked_mark || markIsForced) return { show: false, marks: [] };
@@ -45,5 +45,5 @@ export function markAccess(
 
   const group = unit.option_groups.find(g => g.constraint.type === 'mark');
   if (group) return { show: true, marks: group.choices.map(c => c.name as ChaosMark) };
-  return { show: true, marks: granted ? CHAOS_MARKS_GOD : CHAOS_MARKS };
+  return { show: true, marks: granted ? CHAOS_MARKS_GOD : CHAOS_MARKS, granted };
 }

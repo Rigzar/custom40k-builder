@@ -377,6 +377,15 @@ export function chamberMilitantOrdo(faction: string, archetype: string | null | 
 }
 
 /**
+ * The army-wide item names that open Ordo-gated units and Armory items (ArmoryItem.requires_army_item): what the roster carries ("Ordo Xenos"
+ * on any Inquisitor), plus the Ordos the detachment's own Legacy or its "Chamber Militant" archetype opens by itself.
+ */
+export function openedOrdos(army: { armory: { itemName: string }[] }[], faction: string, own: { archetype: string; legacy: string }): string[] {
+  const militant = chamberMilitantOrdo(faction, own.archetype);
+  return [...army.flatMap(e => e.armory.map(a => a.itemName)), ...inquisitionLegacyOrdoUnlocks(own.legacy), ...(militant ? inquisitionLegacyOrdoUnlocks(militant) : [])];
+}
+
+/**
  * Does this item pass the Terminator-class armour gate (ᵀ)?
  *
  * Phase 1: checks `item.armour_compat` (keyword model — migrated factions).

@@ -1,4 +1,3 @@
-import { isAlliedEntry } from '../types/army';
 import type { RosterEntry } from '../types/army';
 import { buyerRoleNames, roleMatches, ownsItem, ownsOption } from '../data/textGates';
 import { useState, useEffect } from 'react';
@@ -7,6 +6,7 @@ import { usesReputations } from '../utils/factionLabel';
 import { useArmyStore } from '../store/army';
 import { weaponBaseName } from '../utils/weaponName';
 import { getArchetypeRule } from '../engine/archetypes';
+import { codexFor, stateFor, broughtFrom, hostCodex } from '../engine/detachment';
 import { hhMarkFor } from '../engine/codex_horus_heresy/archetypes';
 import { effectiveLegacyFor, getActiveVariant, gameSizePrice, liveArmoryPoints, vetPoolIsDoctrina } from '../engine/points';
 import { armoryDataFor, withArmoryUnlocks } from '../engine/armorySource';
@@ -14,7 +14,7 @@ import { isUniqueItem, isUnwieldyItem, isMultipleAllowed, multiplesPerModel, isP
 import { findArmoryItem, resolveUnitProfile, armoryWeaponTargets } from '../engine/resolver';
 import { boughtFamilies, itemFamily } from '../engine/itemFamilies';
 import { FACTION_LOADERS } from '../data/loaders';
-import { stripMarkGlyph, isTerminatorArmourName, modelRestrictsToTermSubset, modelRestrictsToGravisSubset, isItemMarkBlocked, isItemRequirementsBlocked, isArmyItemGateBlocked, isItemTermCompat, isItemGravisCompat, inquisitionLegacyOrdoUnlocks, chamberMilitantOrdo, glyphArmourRestriction } from '../engine/keywords';
+import { stripMarkGlyph, isTerminatorArmourName, modelRestrictsToTermSubset, modelRestrictsToGravisSubset, isItemMarkBlocked, isItemRequirementsBlocked, isArmyItemGateBlocked, isItemTermCompat, isItemGravisCompat, openedOrdos, glyphArmourRestriction } from '../engine/keywords';
 import { legacyItemAllowed } from '../lib/legacyGate';
 import { useT } from '../i18n';
 import { nm } from '../utils/localName';
@@ -117,8 +117,12 @@ export function ArmoryModal(props: Props) {
 
 function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetAbilities, data }: Props & { data: FactionData }) {
   // Retrieve army store and resolve unit profile
-  const { alliedData, alliedFaction, supplementData, legacy, legacy2, alliedLegacy, alliedLegacy2, archetype, alliedArchetype, traitPool, alliedTraitPool, addArmoryItem, removeArmoryItem, setLegacyArmoryLock, army, pointLimit } = useArmyStore();
-  const unitProfile = resolveUnitProfile(item, unit, useArmyStore.getState(), data);
+  const store = useArmyStore();
+  const { alliedData, alliedFaction, supplementData, addArmoryItem, removeArmoryItem, setLegacyArmoryLock, army, pointLimit } = store;
+  // The Army Customisation of the unit's OWN detachment: an ally buys by its archetype, Legacies and Traits, never by the main army's.
+  const { archetype, legacy, legacy2, legacy3, traitPool } = stateFor(item, store, data);
+  const codex = codexFor(item, alliedFaction, data);
+  const unitProfile = resolveUnitProfile(item, unit, store, data);
 
   const t = useT();
   const [tab, setTab] = useState<ArmoryTab>('general');
@@ -146,10 +150,10 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   // once per archetype the same way.
   // An allied detachment that is ITSELF Traitor Guard / Dark Mechanicum gets the same grant from its own archetype (Truesight, 2026-11-29).
   const isAllied = !!item.factionSource;
-  const isTrueAllyUnit = !!(alliedFaction && isAlliedEntry(item, alliedFaction));
-  const archetypeRuleForArmory = getArchetypeRule(isTrueAllyUnit ? (alliedArchetype ?? '') : archetype);
-  /** The foreign armoury is reachable: by the primary army's units, and by a true allied detachment's own units. */
-  const foreignArmoryApplies = !isAllied || isTrueAllyUnit;
+  const archetypeRuleForArmory = getArchetypeRule(archetype);
+  /** The foreign armoury is reachable by the units of the detachment's own codex, not by the ones another codex lends it. */
+  const brought = broughtFrom(item, alliedFaction);
+  const foreignArmoryApplies = !brought;
   const [archetypeArmoryData, setArchetypeArmoryData] = useState<FactionData | null>(null);
   const [archetypeArmoryLoading, setArchetypeArmoryLoading] = useState(false);
   useEffect(() => {
@@ -163,7 +167,6 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   // For allied units use their own faction's armory data.
   // alliedData = user-selected allied detachment; supplementData = primary faction's
   // supplemental/native-ally factions (Assassins, Inquisition, HH, Daemonkin, etc.).
-  // (isAllied / isTrueAllyUnit are declared above, next to the archetype rule they decide.)
   // A genuine, user-picked Allied Detachment — NOT a same-army supplement injection (Horus
   // Heresy via 'Legion'/'Legion (Space Marines)', Legio Titanicus via 'Taghmata', Daemonkin,
   // cult archetypes, etc. all carry their own factionSource without being an "ally" in the
@@ -180,15 +183,15 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   // tiene que ver como se ve ahi [Scout Squad] no la armeria general mezclada con la de hh" — a
   // native unit already shows its host Armory and an archetype-granted foreign Armory as two
   // clean separate tabs; an HH-sourced unit should look the same, not one flattened list).
-  const inheritsHostArmory = isAllied && !!(isTrueAllyUnit ? alliedData?.inherits_parent_armory
-    : supplementData[item.factionSource!]?.inherits_parent_armory);
+  const inheritsHostArmory = isAllied && !!activeData.inherits_parent_armory;
+  const host = hostCodex(item, alliedFaction, data);
   // Every armory_general this unit can actually buy from, for LOOKUPS (Terminator-armour
   // conflict, veteran-slot counting, Daemon-weapon gateway pool) — not for display, where the
   // host's General stays its own separate "hostGeneral" tab (inheritsHostArmory above). Without
   // both entries here, an item bought from that tab would be invisible to these checks even
   // though it's genuinely in the unit's Armoury.
   const ownArmoryGenerals = inheritsHostArmory
-    ? [activeData.armory_general, data.armory_general]
+    ? [activeData.armory_general, host.armory_general]
     : [activeData.armory_general];
 
   // Always read armory from the live store so Unique checks stay current after additions
@@ -204,8 +207,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   // (Imperial Navy 1.1 dropped the single-item pick from the Warrant of Trade: only the Inquisition keeps this tab.)
   // Inquisition 1.4: Heretic and Iconoclast "Does not apply to Legendary Retinue" - a retinue keeps the Imperial list.
   // Adeptus Mechanicus sheet 1.7, archetype "Xenarites": the same single-item pick, from any XENOS faction.
-  const unitArchetype = activeData === alliedData ? alliedArchetype : archetype;
-  const isXenarite = activeData.faction === 'Adeptus Mechanicus' && unitArchetype === 'Xenarites';
+  const isXenarite = activeData.faction === 'Adeptus Mechanicus' && archetype === 'Xenarites';
   const hasAuthorityTab = isInquisition || isXenarite;
   const authorityCapReached = currentArmory.some(a => a.source === AUTHORITY_SOURCE);
   const authorityFactions = isXenarite ? XENOS_AUTHORITY_FACTIONS : item.retinue ? IMPERIAL_AUTHORITY_FACTIONS
@@ -222,8 +224,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   // item.size so vehicle squadrons can equip each vehicle individually (ki-armory-champion-cap-01).
   // "Waaagh! Coast Kustoms" Army Trait (ki-orks-waaaghcoastkustoms-unmodelled-01): "Each Kustom
   // job can be taken one additional time" — raises the per-vehicle cap on the 16 named Kustom Job
-  // items by +1. Uses the allied trait pool when this item belongs to an allied Orks detachment.
-  const effectiveTraitPool = (isTrueAllyUnit && alliedData) ? alliedTraitPool : traitPool;
+  // items by +1.
   /** How many copies of this item the unit may hold (Infinity when the item says it can be taken multiple times). */
   function copyCap(arm: ArmoryItem, _sec: Section): number {
     if (isMultipleAllowed(arm.desc)) return Infinity;
@@ -242,7 +243,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
             (unitHasArmoryAccess(unit) || (unit.option_groups ?? []).some(g => isSupportSystemGroup(g))) ? 
                 armoryAccessorCount(unit, item.size) : 
                 championArmoryBuyers(unit, item.modelSizes);
-    const cap = (isOrkKustomJob(arm.name) && effectiveTraitPool?.includes('Waaagh! Coast Kustoms'))
+    const cap = (isOrkKustomJob(arm.name) && traitPool?.includes('Waaagh! Coast Kustoms'))
       ? accessorCount + 1
       // "Must be purchased separately for each weapon" (Master-crafted weapon, Forgewrought
       // weapon): the cap is one purchase per WEAPON the model can point it at, not one per model.
@@ -302,7 +303,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
       if (a.itemName === arm.name && a.section === sec) return false; // same item — oncePerModelBlocked already covers it
       // Falls back to the host's own data when this item came from the "hostGeneral" tab
       // (ownArmoryGenerals doc above) — activeData alone no longer carries the host's items.
-      const found = findArmoryItem(activeData, a) ?? (inheritsHostArmory && !!data ? findArmoryItem(data, a) : undefined);
+      const found = findArmoryItem(activeData, a) ?? (inheritsHostArmory ? findArmoryItem(host, a) : undefined);
       return !!found && isUnwieldyItem(found.desc);
     });
   }
@@ -514,7 +515,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   const ascendedDaemonPrince = unit.option_groups.some((g, gi) =>
     g.variant_link === 'Ascended Daemon Prince'
     && !!(army.find(e => e.id === item.id) ?? item).optionQty?.[gi]?.['__inline']);
-  const itemRule = isTrueAllyUnit && !!alliedArchetype ? getArchetypeRule(alliedArchetype) : getArchetypeRule(archetype);
+  const itemRule = archetypeRuleForArmory;
   const effectiveMark = unit.locked_mark ?? itemRule?.forcedMark ?? item.mark;
   // "Has access to gear from the Armory like a Character model" (Sororitas Canoness in Paragon
   // Warsuit, Dogmata on Throne of Condemnation): grants Character-tier armory pricing/items
@@ -541,7 +542,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   // HOST's own items, not the supplement's, so its markless-ness is the host's too: a Legion
   // Tactical Squad's General tab is genuinely Chaos Space Marines gear and must gate on Marks
   // like any native CSM unit, not fall back to Horus Heresy's own mark-less ᵀ-only reading.
-  const isMarklessFaction = !MARK_FACTIONS.has(tab === 'hostGeneral' ? data.faction : activeData.faction);
+  const isMarklessFaction = !MARK_FACTIONS.has(tab === 'hostGeneral' ? host.faction : activeData.faction);
   /** True when the given legion-armory key is the archetype-granted supplement (e.g. Horus Heresy). */
   const legMarkless = (legName: string): boolean =>
     isMarklessFaction || legName === itemRule?.sharedSupplementArmory;
@@ -658,7 +659,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   // detachment (ally rule for a genuine allied-detachment unit only; a same-army supplement
   // item like Horus Heresy/Legio Titanicus stays governed by the primary archetype).
   const hasMarkGroup = unit.option_groups.some(g => g.constraint.type === 'mark') || !!itemRule?.grantsMarkPurchase;
-  const hhMarkUsesVet = !!data?.faction.startsWith('Horus Heresy:') && !item.factionSource && !unit.requires_legacy && !!hhMarkFor(effectiveLegacyFor(item, { legacy, legacy2, alliedLegacy, alliedFaction, archetype } as never), data.faction, unit);
+  const hhMarkUsesVet = codex.faction.startsWith('Horus Heresy:') && !brought && !unit.requires_legacy && !!hhMarkFor(effectiveLegacyFor(item, store), codex.faction, unit);
   const markUsesVetSlot = (!!(hasMarkGroup && !unit.locked_mark && effectiveMark) || hhMarkUsesVet) && !vetPoolIsDoctrina(unit);
   // Henchman Warband: every specialist sheet grants "one Veteran ability" PER SPECIALIST TYPE
   // present in the unit, not a flat per-unit pool — count distinct model types with count > 0.
@@ -798,40 +799,27 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
     });
   }
 
-  // Allied units don't have access to the main army's legacy armories
+  // The Legacy armouries of the unit's own detachment. A unit its archetype brought (Horus Heresy, Legio Titanicus, Daemonkin) shops there
+  // too (ki-hh-legacy-armory-ungated-01).
   const twoLegaciesRule = getArchetypeRule(archetype)?.twoLegacies && !getArchetypeRule(archetype)?.legacy2ArmoryOnly;   // Blackshields: the second Legacy is the Armory of one Legion only
-  const unitOwnLegacy = twoLegaciesRule ? (item.unitLegacy && [legacy, legacy2, useArmyStore.getState().legacy3].includes(item.unitLegacy) ? item.unitLegacy : legacy) : null;
+  const unitOwnLegacy = twoLegaciesRule ? (item.unitLegacy && [legacy, legacy2, legacy3].includes(item.unitLegacy) ? item.unitLegacy : legacy) : null;
   const legacyLegionKeys = (unitOwnLegacy ? [unitOwnLegacy] : [legacy, legacy2])
     .filter(Boolean)
-    .map(name => data.legacies.find(l => l.name === name)?.armory_key)
-    .filter((k): k is string => !!k && k in data.armory_legions);
+    .map(name => codex.legacies.find(l => l.name === name)?.armory_key)
+    .filter((k): k is string => !!k && k in codex.armory_legions);
   // A supplement-granting archetype (e.g. Legion → 'Horus Heresy') exposes its armory to the
   // whole army as a legion tab — gated by access only, no mark. Mirrors a Legacy grant.
   const archetypeArmoryKey = itemRule?.sharedSupplementArmory;
-  const grantedArchetypeKeys = archetypeArmoryKey && archetypeArmoryKey in data.armory_legions
+  const grantedArchetypeKeys = archetypeArmoryKey && archetypeArmoryKey in codex.armory_legions
     ? [archetypeArmoryKey] : [];
-  // Allied units' OWN legacy armory (from the ally's selected alliedLegacy) — separate from the
-  // primary's legacyLegionKeys. A same-army supplement unit (Horus Heresy, Legio Titanicus,
-  // Daemonkin, ...) is NOT in ally scope (isTrueAllyUnit false), so it falls through to the
-  // primary's own legacyLegionKeys/grantedArchetypeKeys below, same as any other primary unit
-  // (ki-hh-legacy-armory-ungated-01 — these units were previously always routed here and always
-  // got [], losing all Legacy armory access regardless of the primary army's own Legacy).
-  const allyLegacyLegionKeys = (isTrueAllyUnit && alliedData)
-    ? [alliedLegacy ?? '', alliedLegacy2 ?? '']
-        .filter(Boolean)
-        .map(name => alliedData.legacies.find(l => l.name === name)?.armory_key)
-        .filter((k): k is string => !!k && k in alliedData.armory_legions)
-    : [];
-  const activeLegionKeys = isTrueAllyUnit ? allyLegacyLegionKeys : [...legacyLegionKeys, ...grantedArchetypeKeys];
+  const activeLegionKeys = [...legacyLegionKeys, ...grantedArchetypeKeys];
   const hasLegion = activeLegionKeys.length > 0;
   // Eight factions keep every Legacy armoury in ONE file and separate the items with a line in
   // the item's own text ("Alaitoc only.", "Ymyr Conglomerate only."). Nothing enforced it, so
   // picking any Legacy handed you all of them. The mapping comes from each Legacy's own
   // description, and only gates naming one of THIS faction's Legacy armouries are enforced --
   // "Psyker only." and "One use only." are different restrictions and must pass through.
-  const legacySource = isTrueAllyUnit && alliedData ? alliedData : data;
-  const activeLegacyNames = (isTrueAllyUnit ? [alliedLegacy ?? '', alliedLegacy2 ?? ''] : [legacy, legacy2]).filter(Boolean) as string[];
-  const allowedByLegacy = legacyItemAllowed(legacySource.legacies ?? [], activeLegacyNames);
+  const allowedByLegacy = legacyItemAllowed(codex.legacies ?? [], [legacy, legacy2].filter(Boolean));
 
   // Mixed Warband: when 2 legacy armories are active, each unit may only use ONE.
   // Scoped to the item's OWN detachment — an allied unit reads its ally trait pool + faction data,
@@ -839,14 +827,13 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   // Warband state, or an allied CSM unit miss its own). Deliberately NOT activeData: for a same-army
   // supplement-injected unit (Legion → Horus Heresy, Taghmata → Legio Titanicus, ...), activeData is
   // the supplement's OWN FactionData (armoryDataFor), which has no traits of its own (HH's `traits`
-  // is []) — "Mixed Warband" lives on the PRIMARY army's trait list, same list effectiveTraitPool's
+  // is []) — "Mixed Warband" lives on the PRIMARY army's trait list, same list traitPool's
   // names were drawn from. Looking it up in activeData.traits always missed, so isMixedWarband was
   // always false for these units: the "pick one Legacy armory" lock never appeared, and both active
   // Legacies' items rendered together under a tab labelled with only the first Legacy's name — read
   // as "the second Legacy never got added" (Rigzar, live: Legion archetype + Hydra + Warmaster).
-  const traitPoolData = (isTrueAllyUnit && alliedData) ? alliedData : data;
-  const isMixedWarband = !!twoLegaciesRule || effectiveTraitPool?.some(n =>
-    traitPoolData.traits.find(t => t.name === n)?.enables_second_legacy
+  const isMixedWarband = !!twoLegaciesRule || traitPool?.some(n =>
+    codex.traits.find(t => t.name === n)?.enables_second_legacy
   );
   const hasTwoLegacies = activeLegionKeys.length >= 2;
   const mixedWarbandActive = isMixedWarband && hasTwoLegacies;
@@ -866,7 +853,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
     if (tab === 'legion') return null;
     // See inheritsHostArmory: the host's own General armory, kept as its own tab rather than
     // merged into the supplement's.
-    if (tab === 'hostGeneral') return data ? data.armory_general : null;
+    if (tab === 'hostGeneral') return host.armory_general;
     // The Veteran Ability picker (filterCategory='veteran') has no tab bar of its own — the whole
     // block above is hidden behind `!filterCategory` — so it can never reach the "hostGeneral" tab
     // a Horus Heresy/Legio Titanicus unit would otherwise need. Its OWN armory_general never
@@ -879,8 +866,8 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
     if (filterCategory === 'veteran' && inheritsHostArmory) {
       return {
         ...activeData.armory_general,
-        weapons: [...activeData.armory_general.weapons, ...data?.armory_general.weapons ?? []],
-        equipment: [...activeData.armory_general.equipment, ...data?.armory_general.equipment ?? []],
+        weapons: [...activeData.armory_general.weapons, ...host.armory_general.weapons],
+        equipment: [...activeData.armory_general.equipment, ...host.armory_general.equipment],
       };
     }
     return activeData.armory_general;
@@ -1007,13 +994,13 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
       const items = [...usable(arm?.weapons as ArmoryItem[]), ...usable(arm?.equipment as ArmoryItem[])];
       if (items.length) pools[label] = items;
     };
-    addPool(`${data.faction} — General`, data.armory_general);
-    for (const [k, v] of Object.entries(data.armory_legions ?? {})) addPool(`${data.faction} — ${k}`, v);
+    addPool(`${codex.faction} — General`, codex.armory_general);
+    for (const [k, v] of Object.entries(codex.armory_legions ?? {})) addPool(`${codex.faction} — ${k}`, v);
     // The Reaver Lord's sheet text limits the pool to Space Marine and Chaos Space Marine armouries.
     // `borrowable_armories` is a shared parking spot (the Blood Ravens I.O.U parks EVERY codex
     // there), so a stale or foreign pool must never widen it. I.O.U keeps the full pool.
     const reaverOnly = reaverSel.itemName === 'Reaver Lord';
-    for (const [k, v] of Object.entries(data.borrowable_armories ?? {})) {
+    for (const [k, v] of Object.entries(codex.borrowable_armories ?? {})) {
       if (reaverOnly && !/^(Chaos )?Space Marines — /.test(k)) continue;
       addPool(k, v);
     }
@@ -1049,22 +1036,8 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
     };
   })();
 
-  // Flattened item names across the WHOLE roster — backs the army-wide gate (requires_army_item):
-  // e.g. picking "Ordo Xenos" on any Inquisitor unlocks Ordo Xenos equipment for every model.
-  // Plus any "Ordo X" names unlocked by the selected Army Customisation Legacy (Inquisition),
-  // or by the "Chamber Militant" archetype's fixed Ordo Legacy-equivalent unlock.
-  const chamberMilitantOrdoName = chamberMilitantOrdo(data.faction, archetype);
-  const rosterArmoryItemNames = [
-    ...army.flatMap(e => e.armory.map(a => a.itemName)),
-    ...inquisitionLegacyOrdoUnlocks(legacy),
-    // Allied Inquisition uses its OWN Army Customisation Legacy (alliedLegacy), not the primary
-    // army's — so its Ordo Hereticus/Malleus/Xenos wargear (Purified weapon etc.) is unlocked from
-    // there. Without this, an allied Inquisition never saw any Ordo-gated armory item (reported:
-    // IG + Inquisition ally, "Purified weapon not selectable"). Only Inquisition units carry
-    // Ordo-gated items, so adding these army-wide names is harmless to the primary faction.
-    ...inquisitionLegacyOrdoUnlocks(alliedLegacy),
-    ...(chamberMilitantOrdoName ? inquisitionLegacyOrdoUnlocks(chamberMilitantOrdoName) : []),
-  ];
+  // What opens an item with an army-wide gate (requires_army_item): the Ordos on the roster, in the Legacy or in the archetype.
+  const rosterArmoryItemNames = openedOrdos(army, codex.faction, { archetype, legacy });
 
   const isWeaponsOnly = unit.armory_weapons_only === true;
   const isGearOnly = unit.armory_gear_only === true;
@@ -1174,7 +1147,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
           .map(a => { if (!legionVehicleSource.has(a.name)) legionVehicleSource.set(a.name, k); return a; }))
     : [];
   const foreignVehicleNames = new Set(foreignVehicleEquip.map(a => a.name));
-  const foreignSourceLabel = `${isTrueAllyUnit ? alliedArchetype : archetype} — ${archetypeArmoryData?.faction ?? ''} Armoury`;
+  const foreignSourceLabel = `${archetype} — ${archetypeArmoryData?.faction ?? ''} Armoury`;
   const vehicleEquipMarked = markVehicleEquip.length
     ? [...vehicleEquip, ...markVehicleEquip.filter(a => !vehicleEquip.some(v => v.name === a.name))]
     : vehicleEquip;
@@ -1221,7 +1194,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
         <div className="flex justify-between items-center px-4 py-3 bg-zinc-800 border-b border-amber-800">
           <h3 className="text-amber-400 uppercase tracking-widest text-sm">
             {filterCategory === 'veteran'
-              ? `${usesReputations(data.faction) ? t('reputationsLabel') : t('veteranAbilities')} — ${nm(unit.name)}`
+              ? `${usesReputations(codex.faction) ? t('reputationsLabel') : t('veteranAbilities')} — ${nm(unit.name)}`
               : filterCategory === 'vehicle'
                 ? `${t('armoryTitleVehicle')} — ${nm(unit.name)}`
                 : `${t('armourySuffix')} — ${nm(unit.name)}`
@@ -1244,7 +1217,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
             <span className="ml-auto flex items-center gap-2">
               {armoryVetMax !== null && (
                 <span className={`text-[10px] font-bold px-1.5 py-0.5 border ${veteranSlotsFull ? 'bg-red-900/40 border-red-700 text-red-400' : 'bg-amber-900/30 border-amber-700 text-amber-400'}`}>
-                  {usesReputations(data.faction) ? t('reputationsLabel') : t('veteranAbilities')} {veteranItemsUsed}/{armoryVetMax}
+                  {usesReputations(codex.faction) ? t('reputationsLabel') : t('veteranAbilities')} {veteranItemsUsed}/{armoryVetMax}
                 </span>
               )}
               <span className="text-[11px] font-bold text-amber-400">{carriedTotal >= 0 ? '+' : ''}{carriedTotal} pts</span>
@@ -1278,7 +1251,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                   : 'border-transparent text-zinc-500 hover:text-zinc-300'
                 }`}
             >
-              {isAllied && (!isTrueAllyUnit || inheritsHostArmory) ? `${activeData.faction} ${t('armourySuffix')}` : t('generalLabel')}
+              {brought || inheritsHostArmory ? `${activeData.faction} ${t('armourySuffix')}` : t('generalLabel')}
             </button>
           ))}
           {/* Host General tab — Horus Heresy/Legio Titanicus units only. The host codex's own basic
@@ -1403,7 +1376,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                         profileAbilityNames={profileAbilityNames}
                         armoryVetMax={armoryVetMax} veteranItemsUsed={veteranItemsUsed} veteranSlotsFull={veteranSlotsFull}
                         filterCategory={filterCategory}
-                        vetHeading={usesReputations(data.faction) ? t('reputationsLabel') : undefined}
+                        vetHeading={usesReputations(codex.faction) ? t('reputationsLabel') : undefined}
                         lastAdded={lastAdded}
                         takenEnhancements={takenEnhancementsFor} isUniqueSelected={arm => isAddBlocked(arm, 'equipment')} reasonFor={arm => blockReason(arm, 'equipment')}
                         getSelId={name => getSelId(name, 'equipment')}
@@ -1505,7 +1478,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                         profileAbilityNames={profileAbilityNames}
                         armoryVetMax={armoryVetMax} veteranItemsUsed={veteranItemsUsed} veteranSlotsFull={veteranSlotsFull}
                         filterCategory={filterCategory}
-                        vetHeading={usesReputations(data.faction) ? t('reputationsLabel') : undefined}
+                        vetHeading={usesReputations(codex.faction) ? t('reputationsLabel') : undefined}
                         lastAdded={lastAdded}
                         markless={legMarkless(legName)}
                         takenEnhancements={takenEnhancementsFor} isUniqueSelected={arm => isAddBlocked(arm, 'equipment')} reasonFor={arm => blockReason(arm, 'equipment')}
@@ -1607,7 +1580,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                         profileAbilityNames={profileAbilityNames}
                         armoryVetMax={armoryVetMax} veteranItemsUsed={veteranItemsUsed} veteranSlotsFull={veteranSlotsFull}
                         filterCategory={filterCategory}
-                        vetHeading={usesReputations(data.faction) ? t('reputationsLabel') : undefined}
+                        vetHeading={usesReputations(codex.faction) ? t('reputationsLabel') : undefined}
                         lastAdded={lastAdded}
                         markless
                         getPts={getItemPts}
@@ -1674,7 +1647,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                     ? ((archetypeArmoryData.armory_marks[effectiveMark].daemon_weapons ?? []) as ArmoryItem[])
                     : []),
                 ];
-                const foreignSrcLabel = `${isTrueAllyUnit ? alliedArchetype : archetype} — ${archetypeArmoryData.faction} Armoury`;
+                const foreignSrcLabel = `${archetype} — ${archetypeArmoryData.faction} Armoury`;
                 // Respect the WEAPONS/EQUIPMENT sub-tab like every other armoury source does —
                 // this used to render both sections stacked regardless of which sub-tab was
                 // active (Discord: "en la app se ven todos los items da igual cual [tab]").

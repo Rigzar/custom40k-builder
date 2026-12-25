@@ -904,6 +904,8 @@ Each unit card, the validation box, the big modals and the whole page sit inside
 
 The main army and the allied detachment each have a codex and a customisation of their own. `src/engine/detachment.ts` answers which one a unit belongs to (`codexFor`, `stateFor`, `broughtFrom`); ask it instead of comparing `factionSource` by hand. `src/engine/catalogue.ts` lists the units a detachment may choose, `src/engine/validation/detachmentRules.ts` checks one detachment (it runs once for each) and `src/hooks/useSupportCodices.ts` loads the codices an archetype or Legacy opens. Guards: `check_allied_parity.ts`, `check_allied_same_rules.ts`.
 
+Screens follow the same rule: `UnitCard`, `ArmoryModal`, `PsychicModal`, the printed list and the battle view ask once, at the top, for the unit's codex and customisation, and never read `store.archetype` or the main codex for a unit. `datasheetCodex` is the codex the datasheet was printed in (powers, Drones), `hostCodex` the army the unit serves in ("if the squad is part of a Space Marine army"), and the printed rules come from `detachmentsOf`, once per detachment. Guard: `npx tsx scripts/check_allied_screens.ts` draws the same units as main army and as ally and compares what the player sees.
+
 **Rules are read from their text.** When a new item, Trait or archetype does nothing, look here first:
 
 - `src/engine/traitScope.ts`: which units a Trait reaches ("Only for creature models and Walkers that do not already have a 4+ armor save"). A Trait's effects in the `traits.ts` files say `applies_to: 'all'`; the limit comes from the text. Traits are priced again in one place, the `set` of `src/store/army.ts`, after every change to the army. Guard: `check_trait_scope.ts` fails when a sheet brings a wording it cannot read.
