@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v198b_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v198c_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,11 +56,13 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: your list survives an error, and lost rules are back",
-    intro: "If one unit breaks, the rest of the list keeps working and you can send us the error in one click. The Barge, the Dakkarig and the Legion of the Damned follow their sheet limits again.",
+    title: "{v}: weapon swaps count right, and items that improve weapons work",
+    intro: "Storm Guardians can mix Power swords, flamers and fusion guns without an error again, and Holy promethium improves the Immolator's flamer instead of the tank.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Weapon swaps", "A \"can swap\" option counts only the models that carry that weapon, in the price, the profiles and the army check. A saved list that went over the limit may now show an error."],
+        ["Items that improve a weapon", "Their effect is read from the item's own text, so it lands on the weapon it names."],
         ["If something breaks", "Only that unit's card shows the error. \"Send report\" sends it with your list, without its name or your account; the report is public on GitHub."],
         ["Battle view", "An opened section of psychic powers, prayers or pacts no longer closes on its own."],
         ["Ward saves with a condition", "\"Ward(5+) against ranged attacks\" or \"in melee\" stays as text instead of showing as the normal ward save (Corsairs, Storm Guardians, Exorcists, T'au Shield Drones...)."],
@@ -76,6 +78,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Big Mek Dakkarig", "It needs a Big Mek in the army."],
       ] },
       { label: "Eldar", rows: [
+        ["Storm Guardians", "\"All remaining Guardians can swap\" works together with flamers and fusion guns, and you pay only for the models that swap."],
         ["Warlocks", "The free Elite slot (one for every 500 points of game size) is given without ticking a box."],
       ] },
       { label: "Space Marines", rows: [
@@ -88,6 +91,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Freeblade as an ally (GH#344)", "It is no longer reported as missing Troops and its Knight is accepted."],
       ] },
       { label: "Adeptus Sororitas", rows: [
+        ["Holy promethium (GH#351)", "The Immolator's Twin heavy flamer gets +1 Strength and Suppression(3); the tank's own Strength no longer changes."],
         ["The Holy Trinity (GH#347)", "Its three traits apply to every unit and are fixed by the Legacy. Not available in Skirmish, as the author confirmed."],
         ["Rites of Fire (GH#348)", "The longer range now shows on the weapon profiles."],
         ["Dogmata (GH#349)", "Shows her 6+ ward save; the 5+ only holds near an objective."],
@@ -98,15 +102,23 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Armory", "A model can carry only one plague; the second is blocked with the reason."],
         ["Abaddon's Chosen", "Four HQs with four different Marks; the fifth is free."],
       ] },
+      { label: "Adeptus Mechanicus", rows: [
+        ["Overloaded systems", "It was paid for and did nothing; arc weapons now gain AT(1)."],
+      ] },
+      { label: "T'au Empire", rows: [
+        ["Overdrive Power Systems (Bork'an)", "It was paid for and did nothing; ranged weapons now gain +1 Strength."],
+      ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Deine Liste übersteht einen Fehler, und verlorene Regeln sind zurück",
-    intro: "Geht eine Einheit kaputt, funktioniert der Rest der Liste weiter, und du kannst uns den Fehler mit einem Klick schicken. Barge, Dakkarig und Legion of the Damned folgen wieder den Limits ihrer Sheets.",
+    title: "{v}: Waffentausch zählt richtig, und waffenverbessernde Gegenstände wirken",
+    intro: "Storm Guardians können Power swords, Flammenwerfer und Fusionsstrahler wieder ohne Fehler mischen, und Holy promethium verbessert den Flammenwerfer des Immolator statt den Panzer.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
+        ["Waffentausch", "Eine Tauschoption zählt nur die Modelle, die diese Waffe tragen: beim Preis, bei den Profilen und in der Armeeprüfung. Eine gespeicherte Liste über dem Limit kann jetzt einen Fehler zeigen."],
+        ["Gegenstände, die eine Waffe verbessern", "Ihre Wirkung wird aus dem Text des Gegenstands gelesen und trifft die Waffe, die er nennt."],
         ["Wenn etwas kaputtgeht", "Nur die Karte dieser Einheit zeigt den Fehler. „Bericht senden“ schickt ihn mit deiner Liste, ohne ihren Namen und ohne dein Konto; der Bericht ist öffentlich auf GitHub."],
         ["Gefechtsansicht", "Ein geöffneter Abschnitt mit Psikräften, Gebeten oder Pakten schließt sich nicht mehr von selbst."],
         ["Ward-Saves mit Bedingung", "\"Ward(5+) against ranged attacks\" oder \"in melee\" bleibt Text und wird nicht mehr als normaler Ward-Save gezeigt (Corsairs, Storm Guardians, Exorcists, T'au Shield Drones ...)."],
@@ -122,6 +134,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Big Mek Dakkarig", "Er braucht einen Big Mek in der Armee."],
       ] },
       { label: "Eldar", rows: [
+        ["Storm Guardians", "\"All remaining Guardians can swap\" funktioniert zusammen mit Flammenwerfern und Fusionsstrahlern, und du zahlst nur für die Modelle, die tauschen."],
         ["Warlocks", "Der freie Elite-Slot (einer je 500 Punkte Spielgröße) wird ohne Kästchen vergeben."],
       ] },
       { label: "Space Marines", rows: [
@@ -134,6 +147,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Freeblade als Verbündete (GH#344)", "Es wird nicht mehr als fehlende Troops gemeldet und sein Knight wird akzeptiert."],
       ] },
       { label: "Adeptus Sororitas", rows: [
+        ["Holy promethium (GH#351)", "Der Twin heavy flamer des Immolator bekommt +1 Stärke und Suppression(3); die Stärke des Panzers ändert sich nicht mehr."],
         ["The Holy Trinity (GH#347)", "Die drei Traits gelten für jede Einheit und sind durch die Legacy festgelegt. In Skirmish nicht verfügbar, wie der Autor bestätigt hat."],
         ["Rites of Fire (GH#348)", "Die größere Reichweite steht jetzt in den Waffenprofilen."],
         ["Dogmata (GH#349)", "Zeigt ihren 6+-Ward-Save; die 5+ gilt nur nahe einem Missionsziel."],
@@ -144,15 +158,23 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Armory", "Ein Modell kann nur eine Plague tragen; die zweite ist mit Begründung gesperrt."],
         ["Abaddon's Chosen", "Vier HQs mit vier verschiedenen Marks; das fünfte ist frei."],
       ] },
+      { label: "Adeptus Mechanicus", rows: [
+        ["Overloaded systems", "Kostete Punkte und tat nichts; Arc-Waffen erhalten jetzt AT(1)."],
+      ] },
+      { label: "T'au Empire", rows: [
+        ["Overdrive Power Systems (Bork'an)", "Kostete Punkte und tat nichts; Fernkampfwaffen erhalten jetzt +1 Stärke."],
+      ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: tu lista sobrevive a un error y vuelven reglas perdidas",
-    intro: "Si una unidad falla, el resto de la lista sigue funcionando y puedes mandarnos el error con un clic. La Barge, el Dakkarig y la Legion of the Damned vuelven a seguir los límites de su hoja.",
+    title: "{v}: los cambios de arma cuentan bien y los objetos que mejoran armas funcionan",
+    intro: "Los Storm Guardians vuelven a poder mezclar Power swords, lanzallamas y fusiles de fusión sin error, y Holy promethium mejora el lanzallamas del Immolator en vez del tanque.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Cambios de arma", "Una opción de cambiar arma cuenta solo los modelos que la llevan: en el precio, en los perfiles y en la revisión del ejército. Una lista guardada que se pasaba del límite puede dar error ahora."],
+        ["Objetos que mejoran un arma", "Su efecto se lee del propio texto del objeto y se aplica al arma que nombra."],
         ["Si algo falla", "Solo la ficha de esa unidad muestra el error. «Enviar informe» lo manda con tu lista, sin su nombre ni tu cuenta; el informe es público en GitHub."],
         ["Vista de batalla", "Una sección abierta de poderes psíquicos, plegarias o pactos ya no se cierra sola."],
         ["Salvaciones de ward con condición", "\"Ward(5+) against ranged attacks\" o \"in melee\" se queda como texto y ya no sale como la salvación normal (Corsairs, Storm Guardians, Exorcists, Shield Drones de T'au...)."],
@@ -168,6 +190,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Big Mek Dakkarig", "Necesita un Big Mek en el ejército."],
       ] },
       { label: "Eldar", rows: [
+        ["Storm Guardians", "\"All remaining Guardians can swap\" funciona junto con lanzallamas y fusiles de fusión, y pagas solo por los modelos que cambian."],
         ["Warlocks", "El hueco de Elite gratis (uno por cada 500 puntos de partida) se da sin marcar ninguna casilla."],
       ] },
       { label: "Space Marines", rows: [
@@ -180,6 +203,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Freeblade como aliado (GH#344)", "Ya no se avisa de que faltan Troops y se acepta su Knight."],
       ] },
       { label: "Adeptus Sororitas", rows: [
+        ["Holy promethium (GH#351)", "El Twin heavy flamer del Immolator recibe +1 Fuerza y Suppression(3); la Fuerza del tanque ya no cambia."],
         ["The Holy Trinity (GH#347)", "Sus tres traits se aplican a todas las unidades y los fija la Legacy. No está disponible en Skirmish, como confirmó el autor."],
         ["Rites of Fire (GH#348)", "El alcance extra ya aparece en los perfiles de arma."],
         ["Dogmata (GH#349)", "Muestra su salvación de ward 6+; la de 5+ solo vale cerca de un objetivo."],
@@ -190,15 +214,23 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Armería", "Un modelo solo puede llevar una plague; la segunda se bloquea con su motivo."],
         ["Abaddon's Chosen", "Cuatro HQ con cuatro Marks distintas; la quinta es libre."],
       ] },
+      { label: "Adeptus Mechanicus", rows: [
+        ["Overloaded systems", "Se pagaba y no hacía nada; ahora las armas arc ganan AT(1)."],
+      ] },
+      { label: "T'au Empire", rows: [
+        ["Overdrive Power Systems (Bork'an)", "Se pagaba y no hacía nada; ahora las armas a distancia ganan +1 Fuerza."],
+      ] },
     ],
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: список переживает ошибку, а потерянные правила вернулись",
-    intro: "Если один отряд сломался, остальной список работает, а ошибку можно отправить нам одним нажатием. Barge, Dakkarig и Legion of the Damned снова следуют ограничениям своих таблиц.",
+    title: "{v}: замена оружия считается верно, а улучшающие оружие предметы работают",
+    intro: "Storm Guardians снова могут сочетать Power swords, огнемёты и термоядерные ружья без ошибки, а Holy promethium улучшает огнемёт Immolator, а не сам танк.",
     install: "",
     sections: [
       { label: "Общее", rows: [
+        ["Замена оружия", "Опция замены считает только модели, у которых есть это оружие: в цене, профилях и проверке армии. Сохранённый список сверх предела теперь может показать ошибку."],
+        ["Предметы, улучшающие оружие", "Их действие читается из текста самого предмета и применяется к названному в нём оружию."],
         ["Если что-то сломалось", "Ошибку показывает только карточка этого отряда. «Отправить отчёт» присылает её вместе со списком, без его названия и вашего аккаунта; отчёт публикуется на GitHub."],
         ["Режим боя", "Открытый раздел с психосилами, молитвами или пактами больше не закрывается сам."],
         ["Ward-спасброски с условием", "\"Ward(5+) against ranged attacks\" или \"in melee\" остаётся текстом и больше не показывается как обычный ward-спасбросок (Corsairs, Storm Guardians, Exorcists, Shield Drones T'au...)."],
@@ -214,6 +246,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Big Mek Dakkarig", "Требует Big Mek в армии."],
       ] },
       { label: "Eldar", rows: [
+        ["Storm Guardians", "\"All remaining Guardians can swap\" работает вместе с огнемётами и термоядерными ружьями, и вы платите только за модели, которые меняют оружие."],
         ["Warlocks", "Бесплатный слот Элиты (один на каждые 500 очков размера игры) даётся без отметки."],
       ] },
       { label: "Space Marines", rows: [
@@ -226,6 +259,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Freeblade как союзник (GH#344)", "Больше не сообщается о нехватке Troops, его Knight принимается."],
       ] },
       { label: "Adeptus Sororitas", rows: [
+        ["Holy promethium (GH#351)", "Twin heavy flamer машины Immolator получает +1 к Силе и Suppression(3); Сила самого танка больше не меняется."],
         ["The Holy Trinity (GH#347)", "Три её черты действуют на каждый отряд и заданы самой Legacy. Недоступна в Skirmish, как подтвердил автор."],
         ["Rites of Fire (GH#348)", "Увеличенная дальность теперь видна в профилях оружия."],
         ["Dogmata (GH#349)", "Показан её ward-спасбросок 6+; 5+ действует только рядом с целью миссии."],
@@ -236,15 +270,23 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Armory", "Модель может нести только одну plague; вторая блокируется с указанием причины."],
         ["Abaddon's Chosen", "Четыре HQ с четырьмя разными Marks; пятый свободный."],
       ] },
+      { label: "Adeptus Mechanicus", rows: [
+        ["Overloaded systems", "Стоил очков и ничего не делал; теперь arc-оружие получает AT(1)."],
+      ] },
+      { label: "T'au Empire", rows: [
+        ["Overdrive Power Systems (Bork'an)", "Стоил очков и ничего не делал; теперь стрелковое оружие получает +1 к Силе."],
+      ] },
     ],
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: エラーが起きてもリストは無事、抜けていたルールも復活",
-    intro: "1つのユニットが壊れても残りのリストは使え、エラーはワンクリックで送れます。Barge、Dakkarig、Legion of the Damnedは再びシートの制限に従います。",
+    title: "{v}: 武器の交換が正しく数えられ、武器強化アイテムが機能します",
+    intro: "Storm GuardiansはPower sword、火炎放射器、フュージョンガンを再びエラーなしで組み合わせられます。Holy promethiumは戦車ではなくImmolatorの火炎放射器を強化します。",
     install: "",
     sections: [
       { label: "全般", rows: [
+        ["武器の交換", "交換オプションは、その武器を持つモデルだけを数えます(ポイント、プロファイル、アーミーチェック)。上限を超えていた保存済みリストにはエラーが出ることがあります。"],
+        ["武器を強化するアイテム", "効果はアイテム自身の文章から読み取り、そこに書かれた武器に適用します。"],
         ["不具合が起きたとき", "そのユニットのカードだけにエラーが表示されます。「レポートを送信」は、リスト名とアカウントを含めずにリストと一緒に送ります。レポートはGitHubで公開されます。"],
         ["バトルビュー", "開いたサイキックパワー、祈り、契約の欄が勝手に閉じなくなりました。"],
         ["条件つきのウォードセーブ", "\"Ward(5+) against ranged attacks\" や \"in melee\" は文章のままとなり、通常のウォードセーブとして表示されません(Corsairs、Storm Guardians、Exorcists、T'auのShield Dronesなど)。"],
@@ -260,6 +302,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Big Mek Dakkarig", "軍勢にBig Mekが必要です。"],
       ] },
       { label: "Eldar", rows: [
+        ["Storm Guardians", "「All remaining Guardians can swap」は火炎放射器やフュージョンガンと併用でき、ポイントは交換するモデルの分だけです。"],
         ["Warlocks", "無料のエリート枠（ゲームサイズ500ポイントごとに1つ）は、チェックなしで適用されます。"],
       ] },
       { label: "Space Marines", rows: [
@@ -272,6 +315,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["同盟のFreeblade (GH#344)", "Troops不足と報告されなくなり、そのKnightが受け入れられます。"],
       ] },
       { label: "Adeptus Sororitas", rows: [
+        ["Holy promethium (GH#351)", "ImmolatorのTwin heavy flamerが+1筋力とSuppression(3)を得ます。戦車自体の筋力は変わりません。"],
         ["The Holy Trinity (GH#347)", "3つの特性がすべてのユニットに適用され、Legacyによって固定されます。作者の確認により、Skirmishでは使用できません。"],
         ["Rites of Fire (GH#348)", "延長された射程が武器プロフィールに表示されます。"],
         ["Dogmata (GH#349)", "6+のウォードセーブを表示します。5+はミッション目標の近くでのみ有効です。"],
@@ -281,6 +325,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Chaos Space Marines", rows: [
         ["Armory", "1体が持てるplagueは1つだけです。2つ目は理由つきで選べません。"],
         ["Abaddon's Chosen", "異なる4つのMarkを持つHQが4つ必要で、5つ目は自由です。"],
+      ] },
+      { label: "Adeptus Mechanicus", rows: [
+        ["Overloaded systems", "ポイントを払っても効果がありませんでしたが、arc武器がAT(1)を得るようになりました。"],
+      ] },
+      { label: "T'au Empire", rows: [
+        ["Overdrive Power Systems (Bork'an)", "ポイントを払っても効果がありませんでしたが、射撃武器が+1筋力を得るようになりました。"],
       ] },
     ],
     contrib: "👁️ 間違いを見つけましたか？アプリ内の不具合報告フォームをご利用ください — 部隊、交戦規模、アーキタイプ、画像を添えられます。",
