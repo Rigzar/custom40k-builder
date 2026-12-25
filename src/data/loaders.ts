@@ -664,6 +664,13 @@ export const abilityListCorrections = (data: FactionData) => abilityListFixes.ge
  * normaliseAbilityList, so the rule that reads "AT(4)" or "Ammo(1)" finds it even when the sheet forgot the comma before it.
  */
 function normaliseWeaponAbilities(data: FactionData): void {
+  // A footnote of the weapon table ("ˣ = Experimental weapons are unique") is not a weapon; a cell left out reads as "-". A row without its
+  // range or type used to crash whatever improved it.
+  for (const u of Object.values(data.units)) {
+    if (!u.weapons?.length) continue;
+    u.weapons = u.weapons.filter(w => w.range !== undefined || w.type !== undefined || w.s !== undefined);
+    for (const w of u.weapons) for (const k of ['range', 'type', 's', 'ap', 'd', 'abilities'] as const) w[k] ??= '-';
+  }
   const fixes: Array<{ where: string; written: string; read: string }> = [];
   abilityListFixes.set(data, fixes);
   const seen = new Set<object>();

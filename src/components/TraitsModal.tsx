@@ -6,8 +6,7 @@ import { localiseAbility } from '../data/coreRules';
 import type { RosterEntry } from '../types/army';
 import type { Unit } from '../types/data';
 import { useArmyStore } from '../store/army';
-import { isPsykerOnlyTrait, traitExcludesUnit } from '../engine/traitEffects';
-import { wardSaveIn } from '../engine/equipMods';
+import { traitReaches } from '../engine/traitScope';
 
 interface Props {
   item: RosterEntry;
@@ -43,19 +42,8 @@ export function TraitsModal({ item, unit, markUsesSlot = false, onClose }: Props
   // Only show unit traits (those with per-unit costs)
   const unitTraitDefs = data.traits.filter(t => {
     if (!traitPool.includes(t.name)) return false;
-    // "Only for Psykers" — hide for non-psyker units. Asked for again on Eldar's "Children of
-    // Prophecy"; this used to name that one trait, so Space Marines' "Knowledge is Power" (same
-    // wording, same `applies_to: 'psyker'`) stayed selectable and chargeable on units that can
-    // never manifest a power. Driven by the effect registry now, so a future psyker-only trait is
-    // gated the day it is wired.
-    if (isPsykerOnlyTrait(t.name) && !unit.is_psyker) return false;
-    if (traitExcludesUnit(t.name, unit)) return false;
-    // Iron Within, Iron Without (CSM): "Only for creature models that do not already have an
-    // ward save" — hide for creature units whose datasheet already grants one
-    if (t.name === 'Iron Within, Iron Without' && !unit.is_vehicle) {
-      const hasInvSave = (unit.abilities ?? []).some(a => wardSaveIn(a) !== null);
-      if (hasInvSave) return false;
-    }
+    // A unit the Trait's text leaves out ("Only for Psykers", "Only for Jump Pack units") is not offered it.
+    if (!traitReaches(t.desc, unit, item, data)) return false;
     // `pts_monster` must be in this list: every faction .ods prices the third column as
     // "MONSTROUS CREATURES & VEHICLES" (verified across all 12 codices that have the table), and
     // production stores that shared column in pts_monster with pts_veh usually null. Omitting it

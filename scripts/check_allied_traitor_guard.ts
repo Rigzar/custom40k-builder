@@ -24,7 +24,7 @@ const eq = (l: string, a: unknown, b: unknown) => { if (JSON.stringify(a) !== JS
   st.setData(sm);
   st.setAlliedFaction('imperial_guard');
   st.setAlliedData(ig);
-  st.injectAlliedArchetypeArmory(csm, true);
+  st.injectArchetypeArmory(csm, true, 'ally');
   let s = useArmyStore.getState() as Any;
   eq('alliedData carries the CSM grant', [!!s.alliedData.archetype_armory, s.alliedData.archetype_armory?.grantsMarks], [true, true]);
   eq('data.allied[imperial_guard] carries it for the resolver', !!s.data.allied?.imperial_guard?.archetype_armory, true);
@@ -43,7 +43,7 @@ const eq = (l: string, a: unknown, b: unknown) => { if (JSON.stringify(a) !== JS
   eq('while IG itself has no Tzeentch discipline (so the grant is what opens it)', Object.keys(ig.disciplines).some(d => /tzeentch/i.test(d)), false);
 
   // switching the ally's archetype away clears it
-  st.injectAlliedArchetypeArmory(null);
+  st.injectArchetypeArmory(null, false, 'ally');
   s = useArmyStore.getState() as Any;
   eq('clearing removes it from alliedData and from data.allied', [s.alliedData.archetype_armory, s.data.allied?.imperial_guard?.archetype_armory], [undefined, undefined]);
 

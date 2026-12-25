@@ -895,6 +895,19 @@ npx tsx scripts/check_unit_types.ts
 
 В `resolver.ts` остался профиль отряда; `loadout.ts` определяет, какое оружие несёт отряд, `weaponGroups.ts` строит таблицу оружия, `weaponBoosts.ts` меняет её строки. `ArmoryModal.tsx` использует `ArmoryRows.tsx` и `armoryPrices.ts`; `UnitCard.tsx` использует `UnitCardTables.tsx` и `unitCardIcons.ts`; `PrintView.tsx` использует `PrintCards.tsx`, `PrintPages.tsx` и `printTheme.ts` (символы и цвета фракций). Всё, что экспортировал `resolver.ts`, по-прежнему можно импортировать из него.
 
+### Два отряда армии, одни правила
+
+У основной армии и у союзного отряда свой кодекс и свои настройки. `src/engine/detachment.ts` говорит, к чему относится юнит (`codexFor`, `stateFor`, `broughtFrom`); спрашивайте его, а не сравнивайте `factionSource` вручную. `src/engine/catalogue.ts` даёт список доступных юнитов, `src/engine/validation/detachmentRules.ts` проверяет один отряд (запускается для каждого), `src/hooks/useSupportCodices.ts` загружает кодексы, которые открывает архетип или Legacy. Проверки: `check_allied_parity.ts`, `check_allied_same_rules.ts`.
+
+**Правила читаются из их текста.** Если новый предмет, черта или архетип ничего не делает, сначала смотрите сюда:
+
+- `src/engine/traitScope.ts`: каким юнитам достаётся черта ("Only for creature models and Walkers that do not already have a 4+ armor save"). Эффекты в файлах `traits.ts` пишутся с `applies_to: 'all'`; ограничение берётся из текста. Цена черт пересчитывается в одном месте, в `set` файла `src/store/army.ts`, после каждого изменения армии. Проверка: `check_trait_scope.ts` падает, если в таблице появилась незнакомая формулировка.
+- `src/engine/chosenWeaponText.ts`: предметы, улучшающие одно выбранное оружие, спрашивают, какое. Проверка: `check_weapon_target_items.ts`.
+- `src/engine/equipMods.ts` (`armourSaveIn`, `parseOptionText`): спасброски, броня и характеристики в тексте предметов и опций. Проверка: `check_item_text_effects.ts`.
+- `src/utils/numberWords.ts`: числа словами ("up to three"). Не заводите ещё один список.
+- Архетипы (`src/engine/archetypes/`): описывайте фразу, а не юнит в движке. `requiresHqUnits` (обязательные HQ), `requiresItems` (снаряжение, без которого юнит брать нельзя), `grants` (даваемые способности), `maxMovement`, `lowMoveMustEmbark`, `troopsCount: 'supplement'` (считаются только Troops дополнения), `grantsAssassin`, `choiceBeside`. Проверка: `check_archetype_text_effects.ts`; для каждого нового архетипа добавьте строку.
+- Никаких lookbehind (`(?<=`, `(?<!`) в регулярных выражениях внутри `src/`: iOS до 16.4 показывает пустую страницу. Проверка: `check_no_lookbehind.cjs`.
+
 ### Опции замены и предметы, улучшающие оружие
 
 - `src/engine/swapPool.ts` отвечает, сколько моделей ещё могут сделать замену: по фразе снаряжения определяет, у кого есть оружие, делит запас между опциями, меняющими одно и то же оружие, и вычисляет "All remaining models may swap..." по остатку (число никогда не хранится). `src/engine/optionCaps.ts` даёт максимум каждого счётчика. Карточка, store, цена, таблица оружия и проверка армии спрашивают эти два модуля; нигде больше модели не считайте. Проверка: `npx tsx scripts/check_swap_pools.ts`.

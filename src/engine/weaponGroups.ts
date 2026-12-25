@@ -2,6 +2,7 @@
  * The weapon table of a unit: one row per weapon, with how many models carry it and what changes its profile.
  * Split out of resolver.ts without changing a line of logic.
  */
+import { leadingCount, numberOf, withoutCount } from '../utils/numberWords';
 import type { Unit, Weapon } from '../types/data';
 import type { RosterEntry } from '../types/army';
 import { getActiveVariant, getPromotedModel } from './points';
@@ -392,7 +393,7 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
         for (const part of (parts.length > 1 ? [choice.name, ...parts] : [choice.name])) {
           // "2 Avenger shuriken catapults" names the weapon behind a count word and a plural: the Dire Avenger Exarch's
           // swap handed its row nothing for that choice, only the plain "Avenger shuriken catapult" one worked.
-          const bareChoice = part.toLowerCase().replace(/^(?:a pair of|a|an|two|three|four|five|six|\d+)\s+/, '').replace(/s$/, '');
+          const bareChoice = withoutCount(part.toLowerCase()).replace(/s$/, '');
           // every firing mode of it: a Dark Reaper Exarch's Aeldari missile launcher has Sunburst AND Starshot
           for (const w of remaining.filter(x => bareWeapon(x.name) === bareWeapon(part) || bareWeapon(x.name).replace(/s$/, '') === bareChoice)) {
             if (!target.weapons.some(x => x.name === w.name)) target.weapons.push(w);
@@ -608,7 +609,7 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
           // raw strings let the Knight Castellan's swap count its returned missiles twice — once
           // as returned and once as granted — and its four became seven.
           if (parts.length > 1) {
-            const pb = part.replace(/^(?:a pair of|a|an|two|three|four|five|six|\d+)\s+/i, '').replace(/s$/, '').trim().toLowerCase();
+            const pb = withoutCount(part).replace(/s$/, '').trim().toLowerCase();
             if ((g.replaces ?? []).some(r => r.replace(/s$/, '').toLowerCase() === pb)) continue;
           }
           // A choice can print its OWN multiplier in the name ("2 Heavy flamers", "4 Heavy
@@ -620,10 +621,8 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
           // weapon itself was never hidden — but nothing re-applied the count as a multiplier on
           // the granted quantity, so it always landed at the group's plain model count (1, for a
           // single-model vehicle) instead of model count × the choice's own multiplier.
-          const countMatch = part.match(/^(?:(\d+)|(two|three|four|five|six))\s+/i);
-          const wordCounts: Record<string, number> = { two: 2, three: 3, four: 4, five: 5, six: 6 };
-          const partCopies = countMatch ? (countMatch[1] ? parseInt(countMatch[1], 10) : wordCounts[countMatch[2].toLowerCase()]) : 1;
-          const partBare = part.replace(/^(?:a pair of|a|an|two|three|four|five|six|\d+)\s+/i, '').replace(/s$/, '').trim().toLowerCase();
+          const partCopies = leadingCount(part);
+          const partBare = withoutCount(part).replace(/s$/, '').trim().toLowerCase();
           // The choice can carry the profile mode in its name ("Scorpion claw - Melee"); the weapon is then listed as "Scorpion claw - Melee"
           // and "Scorpion claw - Shooting", whose base name is the same. Without this the grant matched nothing and the Exarch's claw counted for the whole squad.
           // Only for a weapon the unit does NOT already carry: when it does (the Shining Spears' Exarch swaps his sabre for a Laser lance,
@@ -672,9 +671,9 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
         // PAIR, and the card said "1x" (Valkyrie x3, Stormraven x2, HH Krios: TeCrisis). Read the number word in front of the weapon name.
         const copiesIn = (name: string): number => {
           const wb = baseName(name).replace(/\s*\([^)]*\)\s*$/, '').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          // "up to two ... +5 points EACH" is a per-copy count, not a pair, hence the lookbehind.
-          const m = header.match(new RegExp(`(?<!\\bup\\s+to\\s+)\\b(two|three|2|3)\\s+${wb}s?\\b`, 'i'));
-          return m ? ({ two: 2, three: 3, '2': 2, '3': 3 } as Record<string, number>)[m[1].toLowerCase()] : 1;
+          // "up to two ... +5 points EACH" is a per-copy count, not a pair.
+          const m = [...header.matchAll(new RegExp(`\\b(up\\s+to\\s+)?(two|three|2|3)\\s+${wb}s?\\b`, 'gi'))].find(x => !x[1]);
+          return m ? numberOf(m[2]) ?? 1 : 1;
         };
         if (extra) {
           const k = baseName(extra.name);
@@ -721,10 +720,9 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
           const parts = choice.name.split(/\s*(?:&|\band\b)\s*/i).map(s => s.trim());
           if (parts.length < 2) continue;
           for (const p of parts) {
-            const mult = p.match(/^(?:(\d+)|(two|three|four))\s+/i);
-            const bare = p.replace(/^(?:a pair of|a|an|two|three|four|\d+)\s+/i, '').replace(/s$/, '').trim();
+            const bare = withoutCount(p).replace(/s$/, '').trim();
             if (bare.toLowerCase() !== replaced.toLowerCase().replace(/s$/, '')) continue;
-            const copiesBack = mult ? (mult[1] ? parseInt(mult[1], 10) : { two: 2, three: 3, four: 4 }[mult[2].toLowerCase()]!) : 1;
+            const copiesBack = leadingCount(p);
             returnedQty.set(replaced, (returnedQty.get(replaced) ?? 0) + copiesBack * Number(qty));
           }
         }

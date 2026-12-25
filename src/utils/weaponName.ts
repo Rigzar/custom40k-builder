@@ -1,3 +1,4 @@
+import { withoutCount } from './numberWords';
 /**
  * Splitting a weapon name into its base weapon and its firing mode.
  *
@@ -71,10 +72,7 @@ export function isModeRow(weapons: { name: string }[], i: number): boolean {
  * "Grot bomm" on the sheet).
  */
 export function weaponKey(name: string): string {
-  return weaponBaseName(name)
-    .toLowerCase()
-    .replace(/^(?:a pair of|a|an|two|three|four|five|six|\d+)\s+/, '')
-    .replace(/s$/, '');
+  return withoutCount(weaponBaseName(name).toLowerCase()).replace(/s$/, '');
 }
 
 /**

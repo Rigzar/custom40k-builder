@@ -258,6 +258,8 @@ export interface ArmyState {
    */
   alliedArchetype?: string;
   alliedLegacy?: string;
+  /** The ally's second Legacy, when one of its Traits asks for it (Mixed Warband, Expanded Armory...). */
+  alliedLegacy2?: string;
   alliedTraitPool?: string[];
   /**
    * The Allied Detachment's OWN "army mark" for Animosity of the Gods (mirrors `hqMark`, which is

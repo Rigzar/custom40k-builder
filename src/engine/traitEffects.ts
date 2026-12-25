@@ -23,7 +23,9 @@ export type TraitEffect =
   | { type: 'unit_ability';   name: string; desc?: string;                                applies_to: AppliesTo }
   /** `if_ability`: only weapons whose own abilities already name it (AdMech Scarifying Weaponry: "Radiation weapons (any weapon with
    *  the 'Rad' ability) gain Deadly(6+)"). */
-  | { type: 'weapon_ability'; name: string; weapon_type?: 'ranged' | 'melee' | 'bolt'; if_ability?: string; applies_to: AppliesTo }
+  | { type: 'weapon_ability'; name: string; weapon_type?: 'ranged' | 'melee' | 'bolt'; if_ability?: string;
+      /** Only weapons whose NAME matches, and none of this type: "with Las weapons. Does not apply to 'Heavy' weapons." */
+      weapon_name?: RegExp; not_type?: string; applies_to: AppliesTo }
   /** "The unit's weapons increase their range by 3\"" (Necron Solar Fury): added to every ranged weapon's range. */
   | { type: 'weapon_range'; delta: number; applies_to: AppliesTo }
   /** A range increase named per weapon: "Hand flamers gain 1.5\" range, Flamers gain 3\" range and Heavy flamers gain 6\" range" (Sororitas Rites of
@@ -66,9 +68,6 @@ function effectApplies(effect: TraitEffect, unit: Unit): boolean {
   }
 }
 
-/** Traits whose text limits them to a keyword ("Only for <Necron> units."). A unit without it neither gets the effect nor pays for the trait. */
-const KEYWORD_ONLY_TRAITS: Record<string, string> = { 'Eternal Conquerors': 'Necron', 'Signature Evolutionary Adaption': 'Kroot' };
-
 /**
  * Traits that say "Select one improvement/Adaptation": the army picks ONE of the listed options (Dominic 2026-11-15: Cursed
  * Founding applies it to the whole army, Abhuman Auxiliaries to the creature units that take the trait). The pick lives in
@@ -99,7 +98,7 @@ export const TRAIT_SUB_EFFECTS: Record<string, Record<string, TraitEffect[]>> = 
     'Nightsiders': [{ type: 'unit_ability', name: 'Acute Senses', applies_to: 'creature' }],
     'Slave Levies': [{ type: 'unit_ability', name: 'Unyielding', applies_to: 'creature' }],
   },
-  // T'au Empire (Kroot units only, see KEYWORD_ONLY_TRAITS)
+  // T'au Empire (Kroot units only: traitScope.ts reads it from the text)
   'Signature Evolutionary Adaption': {
     'Bold': [{ type: 'stat_mod', stat: 'LD', delta: 1, applies_to: 'all' }],
     'Chameleon': [{ type: 'unit_ability', name: 'Deflect', applies_to: 'all' }],
@@ -115,36 +114,11 @@ export function traitSubOptions(traitName: string): string[] {
   return Object.keys(TRAIT_SUB_EFFECTS[traitName] ?? {});
 }
 
-export function traitExcludesUnit(traitName: string, unit: Unit): boolean {
-  // Necron "Warrior Nobles" (GH#298): "Only for HQ units", priced 0 for characters and "-" for
-  // monsters. A unit that is BOTH character and monster (Ancient Destructor Lord) hit the character
-  // column and got it free; DemonGyro's reading, which Rigzar accepted: HQ character infantry only,
-  // so a monster never takes it, whatever else it is flagged as.
-  if (traitName === 'Warrior Nobles' && (unit.is_monster || unit.is_vehicle)) return true;
-  const kw = KEYWORD_ONLY_TRAITS[traitName];
-  return !!kw && !(unit.keywords ?? []).some(k => k.toLowerCase() === kw.toLowerCase());
-}
-
 /** Returns all TraitEffect entries for the given trait that apply to the given unit. */
 export function getTraitEffects(traitName: string, unit: Unit, subChoice?: string): TraitEffect[] {
   const effects = (subChoice && TRAIT_SUB_EFFECTS[traitName]?.[subChoice]) || TRAIT_EFFECTS[traitName];
-  if (!effects || traitExcludesUnit(traitName, unit)) return [];
+  if (!effects) return [];
   return effects.filter(e => effectApplies(e, unit));
-}
-
-/**
- * Is this trait usable ONLY by Psykers? True when it has effects defined and every one of them is
- * psyker-scoped ("Only for Psykers." in the codex) - the Eldar "Children of Prophecy" and the
- * Space Marine "Knowledge is Power".
- *
- * The Trait Picker uses it to stop offering such a trait to a unit that can never manifest a
- * power. It used to hide ONE of them, by name, so the other was selectable and chargeable and did
- * nothing. A trait with no entry here at all returns false and keeps showing: plenty are not wired
- * yet, and hiding those would empty the picker.
- */
-export function isPsykerOnlyTrait(traitName: string): boolean {
-  const effects = TRAIT_EFFECTS[traitName];
-  return !!effects?.length && effects.every(e => e.applies_to === 'psyker');
 }
 
 /**

@@ -2,6 +2,18 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-archetype-text-unchecked-01",
+    status: "fixed",
+    title: "Some archetypes did not check everything their text asks for",
+    description: "FIXED 2026-12-25. Every archetype was read beside the rule the app applies. The Swift Blade, Artillery Company, Krumpa Kompany, Destroyer Cult, Obeisance Phalanx, The Heroes Path, Taghmata, Servitor Maniple, LIIVI and Jungle Fighters had a sentence that was only shown as text; Einhyr Guard refused legal HQs; and the archetypes that give \"Objective secured!\" did not show it. A check now builds an army for each of these sentences, as the main army and as an ally.",
+  },
+  {
+    id: "ki-trait-reach-01",
+    status: "fixed",
+    title: "Army Traits were given to, and paid by, units their text leaves out",
+    description: "FIXED 2026-12-25. Who a Trait reaches was decided by hand for a few names. The app now reads the restriction from the Trait's own text (\"Only for Jump Pack units\", \"creature models and Walkers\", \"that do not already have a 4+ armor save\") and prices it again after every change to the army. Dreadnoughts and other Walkers now have, and pay for, the Traits that name them. Four Traits that give an ability to some weapons, and the Movement of Turbo Jets, were only text.",
+  },
+  {
     id: "ki-shield-of-faith-card-01",
     status: "fixed",
     title: "Shield of Faith did not show its 6+ ward save on the unit card (GH#355)",
@@ -2602,5 +2614,29 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     status: "fixed",
     title: "A weapon with Strength U ignored +1 Strength enhancements such as the Regimental relic",
     description: "FIXED 2026-11-07. Reported by TeCrisis on a Lord Commissar with different S:U melee weapons. addStrength() left U untouched on the argument that U resolves against the model, so the enhancement did nothing on those weapons. The Core Rules define U as the wielder's base Strength and a +N modifier as that Strength plus N, so U with +1 is now written +1, which the rest of the engine (the Strength 7 AT(1) rule included) already reads. x2, D and T are still left alone: additive bonuses apply before multiplicative ones, so +1 on x2 cannot be written on the profile. Guard: scripts/check_strength_modifier_boost.ts.",
+  },
+  {
+    id: "ki-allied-detachment-own-codex-01",
+    status: "fixed",
+    title: "Allied detachments: archetype units, Marks and traits missing, or applied to the main army",
+    description: "FIXED 2026-12-25 (reported by barney on Discord). The allied detachment borrowed parts of the main army's codex and customisation, so an archetype could leave its units out of the allied catalogue, its traits off the cards, or change the main army instead. Each detachment now has its own codex and customisation, and every rule asks which detachment a unit belongs to in one place.",
+  },
+  {
+    id: "ki-one-weapon-items-no-target-01",
+    status: "fixed",
+    title: "Items that improve one weapon could not be given to a weapon (GH#356)",
+    description: "FIXED 2026-12-25. Master-crafted weapon in four codices did not ask for a weapon and did nothing. The items are now recognised by their text instead of by a list of names, and a check goes through every codex.",
+  },
+  {
+    id: "ki-option-upgrades-without-stats-01",
+    status: "fixed",
+    title: "Datasheet upgrades paid for that did not change the profile",
+    description: "FIXED 2026-12-25. Carapace Armor and Flak Armor (Imperial Navy), Eavy armor (Cybork Slashas), 'Eavy plates (Mekboy Junka) and the Sentinel chainsaw now change the profile as their text says.",
+  },
+  {
+    id: "ki-blank-page-old-ios-01",
+    status: "fixed",
+    title: "Blank page on iOS versions before 16.4",
+    description: "FIXED 2026-12-25. The app used a text-search feature those browsers do not have, which stopped the whole page from loading.",
   },
 ];

@@ -5,7 +5,7 @@
 import type { FactionData, Unit, Weapon } from '../types/data';
 import type { RosterEntry } from '../types/army';
 import { getActiveVariant } from './points';
-import { CHOSEN_WEAPON_GRANT_ITEMS, parseEnhancementDelta, CRUSADE_WEAPON_EFFECTS, EXARCH_POWER_EFFECTS } from './equipMods';
+import { parseEnhancementDelta, CRUSADE_WEAPON_EFFECTS, EXARCH_POWER_EFFECTS } from './equipMods';
 import type { ChosenWeaponEffect } from './equipMods';
 import { mergeWeaponAbilities } from './abilityMerge';
 import { weaponBaseName } from '../utils/weaponName';
@@ -62,7 +62,11 @@ function improve(w: Weapon, b: WeaponBoost): Weapon {
   const out = { ...w };
   // "ranged weapon" bonuses touch printed numbers only: there is no wielder's Strength to add to.
   if (b.s && (!('kind' in b.target) || b.target.kind === 'melee' || /^\d+$/.test(w.s))) out.s = addStrength(w.s, b.s);
-  if (b.ap && /^-?\d+$/.test(w.ap)) out.ap = String(parseInt(w.ap, 10) + b.ap);
+  if (b.ap && /^-?\d+$/.test(w.ap)) {
+    const had = parseInt(w.ap, 10);
+    out.ap = String(b.apBest === undefined ? had + b.ap : Math.min(had, Math.max(had + b.ap, b.apBest)));
+  }
+  if (b.rangeTimes) out.range = w.range.replace(/^(\d+)"$/, (_, n) => `${parseInt(n, 10) * b.rangeTimes!}"`);
   if (b.d && /^\d+$/.test(w.d)) out.d = String(parseInt(w.d, 10) + b.d);
   if (b.at) out.abilities = addAT(out.abilities, b.at);
   if (b.abilities.length) out.abilities = mergeWeaponAbilities(out.abilities === '-' ? '' : out.abilities, b.abilities).merged;
@@ -76,7 +80,7 @@ export function applyWeaponBoosts(boosts: WeaponBoost[], groups: WeaponGroup[]):
   const rules = boosts.map(b => {
     const t = b.target;
     const hits = 'weapon' in t ? namedRows(everything, t.weapon) : 'family' in t ? (w: Weapon) => inFamily(w, t.family)
-      : (w: Weapon) => isMelee(w) === (t.kind === 'melee');
+      : (w: Weapon) => t.kind === 'all' || isMelee(w) === (t.kind === 'melee');
     // The Strength limit asks for the printed weapon, so two boosts cannot push each other out of it.
     return { b, hits: (w: Weapon) => hits(w) && (b.maxS === undefined || (/^\d+$/.test(w.s) && parseInt(w.s, 10) <= b.maxS)) };
   });
@@ -202,10 +206,10 @@ export function applyStrengthSevenAT(
 /**
  * Legion of the Damned supplement, special rule "Flaming Vengeance" (ods-verbatim): "All melee and ranged attacks
  * made by units from this codex gain cumulative -1 AP and +1 AT." The supplement's units are the roster entries
- * whose factionSource is the supplement; AP "-" counts as 0, and an AT(x) the weapon already has becomes AT(x+1).
+ * brought from it, by the main army or by an allied Space Marines detachment; AP "-" counts as 0, and an AT(x) the weapon already has becomes AT(x+1).
  */
 export function applyFlamingVengeance(item: RosterEntry, groups: WeaponGroup[]): WeaponGroup[] {
-  if (item.factionSource !== 'legion_of_the_damned') return groups;
+  if ((item.nestedFaction ?? item.factionSource) !== 'legion_of_the_damned') return groups;
   const bump = (w: Weapon): Weapon => {
     const ap = String(w.ap ?? '').trim();
     const apNum = ap === '-' || ap === '' ? 0 : parseInt(ap, 10);
@@ -423,7 +427,7 @@ export function applyBiomorphRangeBoosts(unit: Unit, item: RosterEntry, groups: 
 
 /**
  * Numeric stat deltas (Strength/AP/Damage/Range) from a chosen-weapon Armory item. Three sources:
- * (1) CHOSEN_WEAPON_GRANT_ITEMS — Relic blade, Holy weapon, Cursed blade (+1 Damage), Maelstrom/
+ * (1) readChosenWeaponEffect (chosenWeaponText.ts), from the item's own text — Relic blade, Holy weapon, Cursed blade (+1 Damage), Maelstrom/
  *     Reaver Weapon (+1 Strength), the numeric half of Fire blade (-2 AP) and Sorrow blade (+1
  *     Strength).
  * (2) The ~18 enumerable-choice relics (Relic of the Chapter, Chaos artefact, ...) — the player's
@@ -440,7 +444,7 @@ export function applyBiomorphRangeBoosts(unit: Unit, item: RosterEntry, groups: 
  */
 export function applyChosenWeaponStatBoosts(unit: Unit, item: RosterEntry, profile: ResolvedProfile, groups: WeaponGroup[]): WeaponGroup[] {
   const effectFor = (a: (typeof item.armory)[number]): ChosenWeaponEffect | null => {
-    const fixed = CHOSEN_WEAPON_GRANT_ITEMS[a.itemName];
+    const fixed = profile.chosenWeaponEffects?.get(a.id);
     if (fixed) return fixed;
     if (!a.chosenPower) return null;
     if (a.itemName === 'Crusade weapon') return CRUSADE_WEAPON_EFFECTS[a.chosenPower] ?? null;

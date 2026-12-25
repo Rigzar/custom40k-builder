@@ -74,11 +74,13 @@ export interface ArchetypeRule {
   /** Extra selections of a slot that the archetype grants once (Horus Heresy Legion Specialists: 0-4 Elites in the first AOP instead of 0-3). */
   slotBonus?: { slot: string; add: number }[];
   hqAllowed: string[];
-  requiresHqUnit: string | null;
+  /** HQ selections the army must have: one unit of every list (exact datasheet names). [['Kâhl']] asks for a Kâhl and leaves the other HQs alone, unlike `hqAllowed`. */
+  requiresHqUnits?: string[][];
   noAnimosity: boolean;
   noLegacy: boolean;
   noTraits: boolean;
-  troopsCount: 'all' | 'locked' | 'remap';
+  /** Which Troops count towards the 25%: all, those with the locked Mark, the units of `troopsRemap`, or only what the archetype brings from its supplement. */
+  troopsCount: 'all' | 'locked' | 'remap' | 'supplement';
   requireVetAbilities: boolean;
   /** Units listed here gain veteran ability access even if has_veteran_abilities is false in data. */
   grantVetAbilities: string[];
@@ -168,7 +170,7 @@ export interface ArchetypeRule {
    * `creatureOnly: true` restricts the grant to non-vehicles (Brood Brothers' wording is "All
    * CREATURE units"; Gue'vesa's is "All units" — broader, vehicles pay pointsPerHull instead).
    */
-  forcedAbility?: { name: string; pointsPerWound: number; pointsPerHull?: number; creatureOnly?: boolean } | null;
+  forcedAbility?: { name: string; /** The codex whose units it is for. */ faction: string; pointsPerWound: number; pointsPerHull?: number; creatureOnly?: boolean } | null;
   /**
    * Units with Movement <12" must start embarked in a transport — blocked from selection
    * entirely if they have no transport option (rules-owner clarification 2026-06-20, re:
@@ -184,6 +186,14 @@ export interface ArchetypeRule {
    * gate — and correctly do not use this field.
    */
   lowMoveMustEmbark?: { creatureOnly?: boolean } | null;
+  /** "No unit in the army may have more than 6\" Movement in their profile" (Artillery Company). */
+  maxMovement?: number;
+  /** Wargear these units may only be taken with: "Crypteks with Skorpekh body" (Destroyer Cult), "must be equipped with Mega armor" (Krumpa Kompany). */
+  requiresItems?: { item: string; units: string[] }[];
+  /** One Assassin of this temple is open to an army that has no access to them (Eldar LIIVI: "access to a single Vindicare assassin"). */
+  grantsAssassin?: string;
+  /** A choice offered beside another one on the creature units that have it: "may select a Heavy Flamer for +5 points in its place" (Jungle Fighters). */
+  choiceBeside?: { beside: string; name: string; points: number };
   /**
    * "All units must start the game as passengers inside a Drop Pod / Tyrannocyte / Dreadclaw Drop Pod" (SM Drop Pod Assault, Tyranid Tyrannocyte
    * Assault, CSM Dreadclaw Assault). Every unit of the army needs a pod, so the Dedicated Transport cap of Pitched and Epic ("one per Infantry
@@ -251,7 +261,7 @@ export interface ArchetypeRule {
   /** More than one slot capped at once (Horus Heresy Pride of the Legion: a single Heavy Support and a single Fast Attack choice). */
   slotCaps?: { slot: string; max: number }[];
   /**
-   * Stricter than `requiresHqUnit`: the army must field at least one HQ unit (name match, same
+   * Stricter than `requiresHqUnits`: the army must field at least one HQ unit (name match, same
    * substring convention) that ALSO has a specific option-group choice selected — e.g. AdMech
    * Cybernetica Cohort's "must take at least one Magos or Archmagos WITH the Datasmith upgrade"
    * (Archmagos is a variant promotion of Magos, same RosterEntry/unitName, so the unit-name match
@@ -295,12 +305,12 @@ export interface ArchetypeRule {
     grantsAbilities?: string[];
   } | null;
   /**
-   * An ability every listed unit gains while this archetype is active, shown on the profile like
+   * Abilities the archetype gives: to every unit, or only to those listed, with a keyword or in a slot. Shown on the profile like
    * Objective secured!: Swarming Masses' "Barbgaunt, Gargoyle, Hormagaunt, Neurogaunt, Ripper
    * Swarm and Termagant Broods gain the 'Combat Squad' ability". Unit names are checked by
    * dataHealth, like every other list in this file.
    */
-  grantsAbility?: { ability: string; units: string[] } | null;
+  grants?: { abilities: string[]; units?: string[]; keyword?: string; slot?: string }[];
   /** An ability the MAIN army's archetype puts on every unit of its integrated supplement that has this unit type (Space Marines, draft Legiones Astartes: "all Infantry squads gain They Shall Know No Fear"). */
   grantsAbilityToSupplement?: { ability: string; unitType: string };
   /** Removes models and abilities from named units while the archetype is active (see dataPatch.ts). Gretchin Revolutionary Committee: no Runtherds, no Cowardly. */
@@ -436,7 +446,7 @@ export interface ArchetypeRule {
 export const BASE: ArchetypeRule = {
   troopsRemap: [], forcedMark: null, requireForcedMarkOnly: false,
   bannedUnits: [], bannedSlots: [], hqOverride: null, hqAllowed: [],
-  requiresHqUnit: null, noAnimosity: false, noLegacy: false, noTraits: false,
+  noAnimosity: false, noLegacy: false, noTraits: false,
   troopsCount: 'all', requireVetAbilities: false, grantVetAbilities: [], grantVetAbilitiesToAll: false, grantsCommandSquad: [], demoteOtherTroops: false, banOtherTroops: false,
   alliedFaction: null, alliedMarkFilter: 'all', allowedUnitsOnly: [], allowedKeywords: [], notes: [],
 };

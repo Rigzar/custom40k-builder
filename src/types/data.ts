@@ -750,46 +750,14 @@ export interface Canticle {
   grantedByLegacy?: string;
 }
 
-export interface AlliedFaction {
-  /** This faction's own display name (e.g. "Grey Knights") — needed when this AlliedFaction is
-   * itself picked as the Allied Detachment, so faction-keyed checks (Assassins universal grant,
-   * ctanShardCapBlockReason) still resolve correctly one level removed from FactionData. */
-  faction?: string;
+/**
+ * Another faction inside this one's data: the allied detachment, or a codex that an archetype, a Legacy or a rule brings. A loaded one is the
+ * WHOLE codex, so its Armory, Traits, Drones and disciplines are there for its own units; only the small slices written in the data files
+ * themselves are partial.
+ */
+export interface AlliedFaction extends Partial<Omit<FactionData, 'slot_to_units' | 'units'>> {
   slot_to_units: Record<string, string[]>;
   units: Record<string, Unit>;
-  /** This ally's OWN intrinsic ally data (e.g. Chaos Space Marines' chaos_daemons), one level deep. */
-  allied?: Record<string, AlliedFaction>;
-  /** This faction's own base_allied grant (e.g. Grey Knights + Inquisition) — carries over when
-   * this faction is picked AS the Allied Detachment, not just when it's the primary army. */
-  base_allied?: string[];
-  /**
-   * This faction's OWN Armory, carried across so items bought on its units actually resolve.
-   *
-   * Without it the engine looked the purchase up in the PARENT faction's armouries, found nothing,
-   * and granted nothing — while still charging the points, because the price is stored on the
-   * selection itself. A Legio Titanicus Secutarii Axiarch could buy an Arc lance and a
-   * Mag-inverter shield, pay for both, and get neither the weapon nor Deflect/Parry
-   * (user report 2026-08-11).
-   */
-  armory_general?: Armory;
-  armory_marks?: Record<string, Armory>;
-  armory_legions?: Record<string, Armory>;
-  /** The foreign armory this ally's OWN archetype grants (an allied Traitor Guard detachment -> the Chaos Space Marines armouries); see FactionData.archetype_armory. */
-  archetype_armory?: FactionData['archetype_armory'];
-  /**
-   * This faction's units also reach the PARENT codex's Armory. Set only where the supplement says
-   * so: Forces of the Machine God opens with "The following rules can only be used in conjunction
-   * with the Adeptus Mechanicus Codex", and its datasheets rely on that — the Secutarii "may select
-   * one Doctrina Imperative" (an Adeptus Mechanicus veteran item) and the Triaros and Macrocarid
-   * "have access to vehicle equipment from the Armory" (Adeptus Mechanicus vehicle items). Neither
-   * category exists in the supplement's own three-weapon Armory, so without this the Veteran and
-   * Vehicle Equipment buttons never appear and the tanks are offered an Arc lance instead
-   * (user report 2026-08-13).
-   *
-   * NOT a default. A supplement with a codex of its own — Assassins, Inquisition, the Legiones
-   * Astartes — must keep its own Armory and nothing else.
-   */
-  inherits_parent_armory?: boolean;
 }
 
 export interface FactionData {
@@ -815,7 +783,11 @@ export interface FactionData {
   pacts: Power[];
   prayers: Power[];
   daemonkin: Record<string, DaemonkinGod>;
-  /** See AlliedFaction.inherits_parent_armory — same meaning, for a supplement loaded as FactionData. */
+  /**
+   * A supplement whose units also reach the PARENT codex's Armory. Only where it says so: Forces of the Machine God, "The following rules can only
+   * be used in conjunction with the Adeptus Mechanicus Codex", whose datasheets rely on the Doctrina Imperatives and vehicle items of that Armory.
+   * Not a default: a supplement with a codex of its own (Assassins, Inquisition, the Legiones Astartes) keeps its own Armory and nothing else.
+   */
   inherits_parent_armory?: boolean;
   /** Allied faction data keyed by faction slug (e.g. 'chaos_daemons') */
   allied?: Record<string, AlliedFaction>;

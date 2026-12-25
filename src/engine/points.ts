@@ -108,9 +108,7 @@ export function effectiveArchetypeFor(item: { factionSource?: string }, state: P
   return isAlliedItem ? (state.alliedArchetype ?? '') : state.archetype;
 }
 
-/** Same scoping as {@link effectiveArchetypeFor}, for the active Legacy. An Allied Detachment
- *  only ever has one Legacy slot (no 2nd-legacy-via-trait unlock — see ArmyState.alliedLegacy
- *  doc), so there is no allied equivalent of `legacy2`. */
+/** Same scoping as {@link effectiveArchetypeFor}, for the first Legacy (the second is `stateFor(...).legacy2`). */
 export function effectiveLegacyFor(item: { factionSource?: string; unitLegacy?: string }, state: Pick<ArmyState, 'legacy' | 'alliedLegacy' | 'alliedFaction'> & { archetype?: string; legacy2?: string; legacy3?: string }): string {
   const isAlliedItem = !!item.factionSource && isAlliedEntry(item, state.alliedFaction);
   if (isAlliedItem) return state.alliedLegacy ?? '';
@@ -129,6 +127,16 @@ export function effectiveLegacyFor(item: { factionSource?: string; unitLegacy?: 
  */
 export function effectiveRuleFor(item: { factionSource?: string }, state: Pick<ArmyState, 'archetype' | 'alliedArchetype' | 'alliedFaction'>) {
   return getArchetypeRule(effectiveArchetypeFor(item, state));
+}
+
+/**
+ * The ability an archetype puts on every unit of its OWN codex, with its price and no opt-out: Brood Brothers' Ambush ("All creature units must gain
+ * ... for 1 point per Wound"), Gue'vesa's Supporting Fire ("1 point per Wound or 2 points per Hull point"). `faction` is the unit's codex: an
+ * Assassin in the same army neither pays nor has it, and an allied detachment with the archetype does.
+ */
+export function forcedAbilityOf(rule: ReturnType<typeof getArchetypeRule>, unit: Unit, faction: string) {
+  const fa = rule?.forcedAbility;
+  return fa && fa.faction === faction && !(fa.creatureOnly && unit.is_vehicle) ? fa : null;
 }
 
 function isMarkGroup(g: { constraint: { type: string } }) {
@@ -453,19 +461,10 @@ export function computeUnitPoints(item: RosterEntry, unit: Unit, archetype: stri
 
   total += computeVehicleCombiSurcharge(item, unit, archetype);
 
-  // Archetype-forced mandatory ability, no opt-out (Brood Brothers' Ambush, Gue'vesa's
-  // Supporting Fire — both ods-verbatim "All [creature] units must gain... for X pt/Wound [or
-  // Y pt/Hull point]"). Main-faction units only — allied/injected units don't pay it.
-  if (!item.factionSource) {
-    const rule = getArchetypeRule(archetype);
-    const fa = rule?.forcedAbility;
-    if (fa && !(fa.creatureOnly && unit.is_vehicle)) {
-      const wStatKey = unit.is_vehicle ? 'HP' : 'W';
-      const wStat = unit.models[0]?.stats[wStatKey];
-      const woundsPerModel = parseInt(wStat ?? '1', 10) || 1;
-      const rate = unit.is_vehicle ? (fa.pointsPerHull ?? fa.pointsPerWound) : fa.pointsPerWound;
-      total += rate * woundsPerModel * item.size;
-    }
+  const fa = forcedAbilityOf(getArchetypeRule(archetype), unit, faction);
+  if (fa) {
+    const wounds = parseInt(unit.models[0]?.stats[unit.is_vehicle ? 'HP' : 'W'] ?? '1', 10) || 1;
+    total += (unit.is_vehicle ? fa.pointsPerHull ?? fa.pointsPerWound : fa.pointsPerWound) * wounds * item.size;
   }
 
   // Gue'vesa: optional per-model Lasgun/Hot-shot lasgun → Pulse rifle swap (ods-verbatim

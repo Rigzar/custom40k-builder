@@ -125,6 +125,7 @@ function _buildCSMArchetypes(): Record<string, ArchetypeRule> {
   // - Units that have no transport option and less than 12" Movement cannot be taken at all.
   'The Swift Blade': { ...BASE,
     troopsRemap: ['Chaos Bikers'],
+    lowMoveMustEmbark: {},
     notes: [
       'Chaos Bikers count as Troops.',
       'Outflanking units may deploy on turn 1.',
@@ -241,8 +242,7 @@ function _buildCSMArchetypes(): Record<string, ArchetypeRule> {
   // DRAFT (admins and Servitors only): the same supplement, but the new single Horus Heresy Legiones Astartes codex (Index, "Allied Supplements"):
   // all its units may take Marks of Chaos, the Legions of Khorne, Slaanesh, Tzeentch and Nurgle must have theirs, units with <Loyalist> may not be taken.
   'Legion CSM draft': { ...BASE,
-    troopsRemap: ['Legion Breacher Squad', 'Legion Tactical Squad', 'Legion Tactical Support Squad'],
-    troopsCount: 'remap',
+    troopsCount: 'supplement',
     alliedFaction: 'horus_heresy_loyal', alliedMarkFilter: 'all',
     grantsKeywords: [{keyword: 'Chaos Space Marine', factions: ['horus_heresy_loyal'], ifKeywords: CHAOS_MARKS}],
     armoryOnlyFaction: 'horus_heresy_loyal',
@@ -254,8 +254,7 @@ function _buildCSMArchetypes(): Record<string, ArchetypeRule> {
   },
 
   'Legion CSM': { ...BASE,
-    troopsRemap: ['Legion Breacher Squad', 'Legion Tactical Squad', 'Legion Tactical Support Squad'],
-    troopsCount: 'remap',
+    troopsCount: 'supplement',
     alliedFaction: 'horus_heresy', alliedMarkFilter: 'all',
     grantsKeywords: [{keyword: 'Chaos Space Marine', factions: ['horus_heresy'], ifKeywords: CHAOS_MARKS}],
     // "Access to the Horus Heresy Armory for the whole army" needs its own ArmoryModal tab, same

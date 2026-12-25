@@ -16,7 +16,7 @@ export const HH_ARCHETYPES: Record<string, ArchetypeRule> = {
   // TeCrisis's draft of 2026-12-13 replaced Death from Above with these three. Only structure is modelled; the transport / embark / reserve / Allied Detachment lines stay as the sheet's text.
   "Angel's Wrath": r({ requiresLegacy: true, transportRemap: ['Storm Eagle'], everyUnitFliesOrEmbarks: true }),   // "Storm Eagle Gunships may be taken as Dedicated Transports"; the embark lines stay as the sheet's text
   'Skyhunter Phalanx': r({ requiresLegacy: true, troopsRemap: ['Legion Sky-hunter Squadron', 'Proteus Land Speeder Squadron'], onlyAntiGravVehicles: true }),   // "Sky-hunter Squadrons and Proteus Land speeder squadrons become Troops"
-  'Fury of the Ancients': r({ requiresLegacy: true, requiresHqUnit: 'Contemptor Dreadnought', unitPatch: { units: ['Legion Contemptor Dreadnought', 'Castra Ferrum Dreadnought'], maxModels: 3 }, hqPromotion: { unitNameContains: 'Contemptor Dreadnought', grantsAbilities: ['Ward(4+)'] }, slotCaps: [{ slot: 'Heavy Support', max: 1 }, { slot: 'Fast Attack', max: 1 }] }),   // "Only a single Heavy Support choice and a single Fast Attack choice"
+  'Fury of the Ancients': r({ requiresLegacy: true, requiresHqUnits: [['Legion Contemptor Dreadnought']], unitPatch: { units: ['Legion Contemptor Dreadnought', 'Castra Ferrum Dreadnought'], maxModels: 3 }, hqPromotion: { unitNameContains: 'Contemptor Dreadnought', grantsAbilities: ['Ward(4+)'] }, slotCaps: [{ slot: 'Heavy Support', max: 1 }, { slot: 'Fast Attack', max: 1 }] }),   // "Only a single Heavy Support choice and a single Fast Attack choice"
   'Drop Pod Assault (HH)': { ...dropPodArchetype('Legion Drop Pod'), requiresLegacy: true },
   'Legion Specialists': r({ requiresLegacy: true, hqOverride: [1, 3] }),   // 1-3 HQ in the first AOP (the extra Elite is gone, 13 Nov)
   'Outrider Phalanx': r({ requiresLegacy: true, troopsRemap: ['Outrider Squadron', 'Legion Sky-hunter Squadron'], lowMoveMustEmbark: {} }),
@@ -47,8 +47,8 @@ export const HH_ARCHETYPES: Record<string, ArchetypeRule> = {
   // "Dark Mechanicum (HH)" carries the suffix because the Adeptus Mechanicus archetype of the same name already exists.
   'Dark Mechanicum (HH)': r({ bannedKeywords: ['Ordo Reductor'] }),   // the four W Orders are no longer Armory items (the sheet moved them to the Magos Prime): they are gated by the Servants of the Warmaster Legacy, see build_mech_options.cjs
   // Sheet (TeCrisis draft, 2026-12-10): "Ursarax Cohort units become Troops choices. Only Thallax Cohort and Ursarax Cohort units count towards the 25% Troops limitation."
-  'Ordo Reductor War Covenant': r({ requiresHqUnit: 'Magos Reductor', troopsRemap: ['Ursarax Cohort', 'Thallax Cohort'], troopsCount: 'remap' }),
-  'Legio Cybernetica Battle Cohort': r({ requiresHqUnit: 'Magos Dominus', bannedKeywords: ['Ordo Reductor'] }),
+  'Ordo Reductor War Covenant': r({ requiresHqUnits: [['Magos Reductor']], troopsRemap: ['Ursarax Cohort', 'Thallax Cohort'], troopsCount: 'remap' }),
+  'Legio Cybernetica Battle Cohort': r({ requiresHqUnits: [['Magos Dominus']], bannedKeywords: ['Ordo Reductor'] }),
   'Mandate of the Archmandrite': r({}),
   // "Only <Skitarii> or <Secutarii> units count towards the 25% Troops limitation": the three Troops units with those keywords.
   'Magii of the Autokratoris': r({ requiresHqUpgrade: { unitNameContains: 'Magos Prime', choiceName: 'Ordinator' }, bannedKeywords: ['Cybernetica'], troopsRemap: ['Secutarii Hoplites', 'Secutarii Peltasts', 'Skitarii Battle-Pilgrym Corpus'], troopsCount: 'remap' }),

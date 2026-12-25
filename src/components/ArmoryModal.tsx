@@ -117,7 +117,7 @@ export function ArmoryModal(props: Props) {
 
 function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetAbilities, data }: Props & { data: FactionData }) {
   // Retrieve army store and resolve unit profile
-  const { alliedData, alliedFaction, supplementData, legacy, legacy2, alliedLegacy, archetype, alliedArchetype, traitPool, alliedTraitPool, addArmoryItem, removeArmoryItem, setLegacyArmoryLock, army, pointLimit } = useArmyStore();
+  const { alliedData, alliedFaction, supplementData, legacy, legacy2, alliedLegacy, alliedLegacy2, archetype, alliedArchetype, traitPool, alliedTraitPool, addArmoryItem, removeArmoryItem, setLegacyArmoryLock, army, pointLimit } = useArmyStore();
   const unitProfile = resolveUnitProfile(item, unit, useArmyStore.getState(), data);
 
   const t = useT();
@@ -817,7 +817,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   // (ki-hh-legacy-armory-ungated-01 — these units were previously always routed here and always
   // got [], losing all Legacy armory access regardless of the primary army's own Legacy).
   const allyLegacyLegionKeys = (isTrueAllyUnit && alliedData)
-    ? [alliedLegacy ?? '']
+    ? [alliedLegacy ?? '', alliedLegacy2 ?? '']
         .filter(Boolean)
         .map(name => alliedData.legacies.find(l => l.name === name)?.armory_key)
         .filter((k): k is string => !!k && k in alliedData.armory_legions)
@@ -830,7 +830,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   // description, and only gates naming one of THIS faction's Legacy armouries are enforced --
   // "Psyker only." and "One use only." are different restrictions and must pass through.
   const legacySource = isTrueAllyUnit && alliedData ? alliedData : data;
-  const activeLegacyNames = (isTrueAllyUnit ? [alliedLegacy ?? ''] : [legacy, legacy2]).filter(Boolean) as string[];
+  const activeLegacyNames = (isTrueAllyUnit ? [alliedLegacy ?? '', alliedLegacy2 ?? ''] : [legacy, legacy2]).filter(Boolean) as string[];
   const allowedByLegacy = legacyItemAllowed(legacySource.legacies ?? [], activeLegacyNames);
 
   // Mixed Warband: when 2 legacy armories are active, each unit may only use ONE.

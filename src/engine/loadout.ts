@@ -2,6 +2,7 @@
  * Which weapons a unit really carries: Armory lookup, the "is equipped with" sentence and the weapons left after the chosen options.
  * Split out of resolver.ts without changing a line of logic.
  */
+import { withoutCount } from '../utils/numberWords';
 import type { Unit, Model, Weapon, ArmoryItem, FactionData, OptionCondition } from '../types/data';
 import type { RosterEntry, ArmorySelection } from '../types/army';
 import { getActiveVariant, getPromotedModel } from './points';
@@ -253,12 +254,7 @@ export function computeWeaponsToShow(weapons: Weapon[], unit: Unit, item: Roster
   // parentheses ("Plasma gun (Standard)") and count-phrased swap choices ("two Entropy cannons"
   // -> weapon "Entropy cannon") never match their choice, so the weapon is treated as a fixed
   // default and rendered in the live profile even when it was never bought (phantom weapon).
-  const wkey = (n: string) => baseName(n)
-    .replace(/\s*\([^)]*\)\s*$/, '')
-    .trim()
-    .toLowerCase()
-    .replace(/^(?:a pair of|a|an|two|three|four|five|six|\d+)\s+/, '')
-    .replace(/s$/, '');
+  const wkey = (n: string) => withoutCount(baseName(n).replace(/\s*\([^)]*\)\s*$/, '').trim().toLowerCase()).replace(/s$/, '');
 
   // Map each weapon (by normalised key) granted by an option choice to the choice name(s) that
   // unlock it. Compound choices ("Chainsword & Laspistol") are split so both weapons are
@@ -601,7 +597,7 @@ const optionalWeapons = new Map<string, Set<string>>();
         // "replaced" and nothing asked whether the player had since bought two more (GH#152). The
         // choice's own multiplier and plural are stripped so "two Heavy bolters" reaches the
         // weapon row "Heavy bolter".
-        const bare = part.replace(/^(?:a pair of|a|an|two|three|four|five|six|\d+)\s+/i, '').trim().toLowerCase();
+        const bare = withoutCount(part).trim().toLowerCase();
         const hit = unit.weapons.find(w => {
           const b = baseName(w.name).toLowerCase();
           return b === bare || b + 's' === bare;

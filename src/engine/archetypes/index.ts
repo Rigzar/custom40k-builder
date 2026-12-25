@@ -88,9 +88,11 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
   'Servitor Maniple': { ...BASE,
     troopsRemap: ['Servitors'],
     requiresEscortPerTroopsUnit: { troopsUnit: 'Servitors', escortUnit: 'Tech-Priest' },
+    troopsCountExclude: ['Skitarii Rangers', 'Skitarii Vanguard'],
     notes: [
       'Servitors count as Troops.',
       'Each Servitor Troops unit must be accompanied by a Tech-priest (does not use an Elite slot).',
+      'Skitarii units do not count towards the 25% Troops requirement.',
     ],
   },
 
@@ -99,7 +101,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
   // Troops — it opens the supplement, whose own Troops are the ones that count. Saved armies
   // that still carry the old name are mapped onto this rule by getArchetypeRule.
   'Taghmata': { ...BASE,
-    alliedFaction: 'legio_titanicus', alliedMarkFilter: 'all',
+    alliedFaction: 'legio_titanicus', alliedMarkFilter: 'all', troopsCount: 'supplement',
     // Same alliedFaction-key-doubling as CSM/SM's "Legion" -> horus_heresy (see that archetype's
     // comment): without this, native Adeptus Mechanicus units under Taghmata had NO tab at all
     // for the Legio Titanicus armory this archetype's own notes promise — only Taghmata-injected
@@ -146,6 +148,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
   // ── Dark Eldar ────────────────────────────────────────────────────────────
   'Coordinated Raid': { ...BASE,
     hqOverride: [1, 3],
+    requiresHqUnits: [['Dracon'], ['Haemonculus'], ['Succubus']],
     archetypeTraitBonus: 1,
     notes: [
       'The army gets a third HQ slot and must feature one Dracon, one Haemonculus, and one Succubus (or their upgraded variants).',
@@ -192,12 +195,13 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
   // "The army gains an additional HQ slot (3 in total) and must use them to field at least 1 of each: Shadowseer, Death Jester,
   //  Solitaire. These characters may not join any units. Each HQ selection gains the Infiltrate, Hunter, Stealth and Use Cover
   //  abilities. Great Harlequin becomes Elite Choice." The three named characters are Elites on their datasheets and fill the HQ
-  //  slots here (hqRemap), so the Great Harlequin goes the other way (elitesRemap). The one-of-each requirement and the granted
-  //  abilities are shown as notes; the engine does not check or apply them.
+  //  slots here (hqRemap), so the Great Harlequin goes the other way (elitesRemap).
   'The Heroes Path': { ...BASE,
     hqOverride: [3, 3],
     hqRemap: ['Shadowseer', 'Death Jester', 'Solitaire'],
     elitesRemap: ['Great Harlequin'],
+    requiresHqUnits: [['Shadowseer'], ['Death Jester'], ['Solitaire']],
+    grants: [{ abilities: ['Infiltrate', 'Hunter', 'Stealth', 'Use cover'], slot: 'HQ' }],
     notes: [
       'The army gets a third HQ slot and must field at least one Shadowseer, one Death Jester and one Solitaire in them.',
       'These characters may not join any units.',
@@ -234,7 +238,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
   },
 
   'LIIVI': { ...BASE,
-    requiresHqUnit: 'Farseer',
+    requiresHqUnits: [['Farseer']], grantsAssassin: 'Vindicare',
     notes: [
       'The army has access to a single Vindicare Assassin.',
       'One HQ selection must be a Farseer.',
@@ -282,7 +286,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
   // ── Genestealer Cults ─────────────────────────────────────────────────────
   'The First Curse': { ...BASE,
     troopsRemap: ['Purestrain Genestealers'], troopsCount: 'remap',
-    requiresHqUnit: 'Patriarch',
+    requiresHqUnits: [['Patriarch']],
     notes: [
       'Purestrain Genestealers count as Troops.',
       'Only Purestrain Genestealers count towards the 25% Troops requirement.',
@@ -348,6 +352,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
   'Tempestus Scions': { ...BASE,
     troopsRemap: ['Stormtroopers'],
     allowedUnitsOnly: ['Captain', 'Lord Commissar', 'Commissar', 'Stormtrooper Command Squad', 'Stormtroopers', 'Taurox', 'Valkyrie'],
+    grants: [{ abilities: ['Objective secured!'] }],
     notes: [
       'Only: Captains, Lord Commissars, Commissars, Stormtroopers, Stormtrooper Command Squads, Taurox and Valkyries may be selected.',
       'Stormtroopers count as Troops.',
@@ -373,9 +378,8 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
   },
 
   // SOURCE — Artillery Company (Imperial Guard 1.19, Army Customisation, not available in Skirmish).
-  // Spotters and the +1 hit on Blast weapons are battle rules, and "no unit above 6\" Movement" has
-  // no hook in the engine yet, so this archetype only shows its text.
-  'Artillery Company': { ...BASE,
+  // Spotters and the +1 hit on Blast weapons are battle rules, shown as text.
+  'Artillery Company': { ...BASE, maxMovement: 6,
     notes: [
       'Infantry units become "spotters".',
       'Weapons with Blast(x) cause +1 hit to enemy targets within 18" of at least one friendly spotter unit.',
@@ -416,16 +420,21 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
     ],
   },
 
+  // Imperial Guard sheet: a save is stored as its printed number, so "reduce their armor save by -1" is +1.
   'Jungle Fighters': { ...BASE,
+    grants: [{ abilities: ['Infiltrator', 'Move through cover', 'Use cover'] }],
+    statMods: [{ stat: 'SV', delta: 1, creatureOnly: true }],
+    choiceBeside: { beside: 'Lascannon', name: 'Heavy flamer', points: 5 },
     notes: [
       'All units gain Infiltrator, Move through Cover and Use Cover.',
       'All creature units have their armor save reduced by -1.',
+      'Creature units that have access to Lascannons may select a Heavy flamer for +5 points in its place.',
     ],
   },
 
   // IG sheet: "May not select a Legacy." (GH#324: the picker was still offered, the flag was missing.)
   'Brood Brothers': { ...BASE, noLegacy: true,
-    forcedAbility: { name: 'Ambush', pointsPerWound: 1, creatureOnly: true },
+    forcedAbility: { name: 'Ambush', faction: 'Imperial Guard', pointsPerWound: 1, creatureOnly: true },
     armoryOnlyFaction: 'genestealer_cults',
     // ods-verbatim: "Brood Brothers are treated like \"Genestealer Cults\" in the Ally matrix."
     // GSC<->GSC is G, so this is Battle Brothers -- the old note said Allies of Convenience, which
@@ -441,7 +450,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
 
   // IG sheet: "May not select a Legacy." (GH#324)
   'Gue\'vesa': { ...BASE, noLegacy: true,
-    forcedAbility: { name: 'Supporting Fire', pointsPerWound: 1, pointsPerHull: 2 },
+    forcedAbility: { name: 'Supporting Fire', faction: 'Imperial Guard', pointsPerWound: 1, pointsPerHull: 2 },
     armoryOnlyFaction: 'tau_empire',
     // ods-verbatim: "Gue'vesa are treated like \"Tau\" in the Ally matrix." Tau<->Tau is G.
     alliedMatrixAs: 'tau_empire',
@@ -487,7 +496,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
 
   'Einhyr Guard': { ...BASE,
     troopsRemap: ['Einhyr Hearthguard'], demoteOtherTroops: true,
-    hqAllowed: ['Kâhl', 'High Kâhl'],
+    requiresHqUnits: [['Kâhl']],   // the High Kâhl is an upgrade of the Kâhl's datasheet
     notes: [
       'Einhyr Hearthguard count as Troops.',
       'A Kâhl or High Kâhl must be taken as HQ.',
@@ -513,6 +522,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
   'Canoptek Court': { ...BASE,
     hqAllowed: ['Cryptek'],
     hqUnitsPerSlot: { unitName: 'Cryptek', per: 2 },
+    grants: [{ abilities: ['Objective secured!'], keyword: 'Canoptek' }],
     notes: [
       'Only Crypteks may be taken as HQ. Up to 2 Crypteks may be taken per HQ slot.',
       'Canoptek units gain the "Objective secured!" ability.',
@@ -528,6 +538,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
       'Hexmark Destroyer', 'Lokhust Destroyers', 'Lord', 'Ophydian Destroyers', 'Plasmacyte',
       'Skorpekh Destroyers', 'Skorpekh Lord',
     ],
+    requiresItems: [{ item: 'Skorpekh body', units: ['Cryptek'] }, { item: 'Destroyer body', units: ['Lord'] }],
     notes: [
       'Restricted unit list — only: Crypteks/Lords with Destroyer bodies, Skorpekh Lords, Flayed Ones, Canoptek units, C\'tan Shards, Hexmark Destroyer, Plasmacytes, Skorpekh Destroyers, Lokhust Destroyers, Ophydian Destroyers.',
       'Skorpekh Destroyers count as Troops.',
@@ -538,7 +549,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
     // The sheet is explicit and it is a BAN, not a demotion: "- Lychguard and Triarch
     // Praetorians can be taken as Troops. - No other Troop units may be selected."
     troopsRemap: ['Lychguard', 'Triarch Praetorians'], banOtherTroops: true,
-    requiresHqUnit: 'Lord',
+    requiresHqUnits: [['Lord']],
     notes: [
       'Lychguard and Triarch Praetorians count as Troops. No other Troops may be selected.',
       'A Lord or Overlord must be taken as HQ.',
@@ -551,7 +562,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
     troopsRemap: ['Pariahs'],
     // Sheet 1.9: "It loses the "Mindless" ability and gains the "Fearless" ability."
     unitPatch: { units: ["C'tan Shard"], dropAbilityNames: ['Mindless'] },
-    grantsAbility: { ability: 'Fearless', units: ["C'tan Shard"] },
+    grants: [{ abilities: ['Fearless'], units: ["C'tan Shard"] }],
     notes: [
       "The C'tan Shard counts as an HQ selection and may select up to five upgrades (three otherwise). It loses \"Mindless\" and gains \"Fearless\"; its powers gain +6\" range and it knows \"Time's Arrow\". Costs +30 pts.",
       'Pariahs count as Troops.',
@@ -563,6 +574,8 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
   'Krumpa Kompany': { ...BASE,
     troopsRemap: ['Nobz'],
     allowedUnitsOnly: ['Boss', 'Big Mek', 'Mekboyz', 'Mekboy Junka', 'Painboyz', 'Nobz', 'Battlewagon', 'Deff Dreads'],
+    requiresItems: [{ item: 'Mega armor', units: ['Boss', 'Big Mek', 'Mekboyz', 'Painboyz', 'Nobz'] }],
+    grants: [{ abilities: ['Objective secured!'] }],
     notes: [
       'Restricted unit list — only: Boss, Big Mek, Mekboyz, Painboyz, Nobz, Battlewagon, Deff Dreads.',
       'Nobz count as Troops. All models that can must be equipped with Mega armor.',
@@ -578,7 +591,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
     allowedKeywords: ['Grot', 'Vehicle'],
     allowedKeywordUnits: ['Gretchins', 'Snotlings'],
     troopsMinRatio: 0.15,
-    grantsAbility: { ability: 'Mob', units: ['Gretchins', 'Snotlings'] },
+    grants: [{ abilities: ['Mob'], units: ['Gretchins', 'Snotlings'], keyword: 'Grot' }],
     unitPatch: { units: ['Gretchins', 'Snotlings'], dropModels: ['Runtherd'], dropAbilityPrefixes: ['Cowardly:', 'Squig hound:'] },
     notes: [
       'Only Grot and Vehicle units may be taken.',
@@ -608,6 +621,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
     // moved every Kroot Elite, Fast Attack and Heavy Support into Troops (Troops 10/6 on the list below).
     troopsRemap: ['Kroot Carnivores'],
     troopsCount: 'remap',
+    grants: [{ abilities: ['Objective secured!'], units: ['Kroot Farstalkers'] }],
     // Tau 1.4 dropped "Only Kroot units count towards mandatory unit minimums in the AOP" (and moved the Shaman to the
     // Master Shaper's own list), so `minimumsOnlyKeyword` is gone: every unit counts towards the minimums again.
     notes: [
@@ -687,7 +701,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
     // "Genestealer Broods and Tyranid Warrior Broods become Elite choices." NAMED, so the gaunt
     // broods stay Troops — the same sentence grants them Combat Squad.
     elitesRemap: ['Genestealer Brood', 'Tyranid Warrior Brood'],
-    grantsAbility: { ability: 'Combat squads', units: ['Barbgaunt Brood', 'Gargoyle Brood', 'Hormagaunt Brood', 'Neurogaunt Brood', 'Ripper Swarms', 'Termagant Brood'] },
+    grants: [{ abilities: ['Combat squads'], units: ['Barbgaunt Brood', 'Gargoyle Brood', 'Hormagaunt Brood', 'Neurogaunt Brood', 'Ripper Swarms', 'Termagant Brood'] }],
     notes: [
       'Barbgaunt, Gargoyle, Hormagaunt, Neurogaunt, Ripper Swarm and Termagant Broods gain "Combat Squad".',
       'Genestealer Broods and Tyranid Warrior Broods become Elite choices.',
@@ -698,7 +712,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
     troopsRemap: ["Von Ryan's Leaper Brood"], troopsCount: 'remap',
     // "One Deathleaper must be taken and it becomes a HQ selection."
     hqPromotion: { unitNameContains: 'Deathleaper' },
-    requiresHqUnit: 'Deathleaper',
+    requiresHqUnits: [['Deathleaper']],
     notes: [
       'One Deathleaper must be taken, and it becomes an HQ selection.',
       "Von Ryan's Leaper Broods count as Troops.",
@@ -866,8 +880,11 @@ export function countsTroops(
   unitName: string,
   lockedMark: string | null,
   rule: ArchetypeRule | null,
+  /** The supplement the archetype brought this unit from, if any. */
+  brought?: string,
 ): boolean {
   if (!rule) return true;
+  if (rule.troopsCount === 'supplement') return !!brought && brought === rule.alliedFaction;
   if (rule.troopsCountExclude?.includes(unitName)) return false;
   if (rule.troopsCount === 'all') return true;
   if (rule.troopsCount === 'locked') {

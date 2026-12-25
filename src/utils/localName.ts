@@ -137,7 +137,7 @@ function who(lang: Lang, subject: string, everyIn: boolean, extra: boolean): str
 export function localEquipped(text: string, lang: Lang = useLanguage.getState().language): string {
   if (!text || lang === 'en') return text;
   if (lang === 'ja' && !TABLE) ensureLoaded();
-  const sentences = text.split(/(?<=\.)\s+(?=[A-Z])/).map(x => x.trim()).filter(Boolean);
+  const sentences = text.replace(/\.\s+(?=[A-Z])/g, '.\u0000').split('\u0000').map(x => x.trim()).filter(Boolean);
   const out: string[] = [];
   for (const sent of sentences) {
     const m = sent.match(FRAME);

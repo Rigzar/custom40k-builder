@@ -1,3 +1,4 @@
+import { numberOf } from '../utils/numberWords';
 import type { FactionData, Unit } from '../types/data';
 
 /**
@@ -15,8 +16,7 @@ import type { FactionData, Unit } from '../types/data';
  * and is reported by scripts/check_model_ratios.ts (the Storm Guardians' "Serpent shield platform" against the row "Serpent scale platform").
  */
 
-const WORDS: Record<string, number> = { a: 1, an: 1, one: 1, single: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12 };
-const num = (s: string): number | undefined => (/^\d+$/.test(s) ? Number(s) : WORDS[s.toLowerCase()]);
+const num = numberOf;
 
 /** lowercase, no "model(s)", no apostrophes, a plural "s" dropped: "Guardian Defenders" and "Guardian Defender" are the same name. */
 export const ratioName = (s: string): string =>

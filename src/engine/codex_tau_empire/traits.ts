@@ -126,14 +126,8 @@ export const TAU_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // SOURCE — Fire Caste Marksman:
   // "The unit gains the 'Deflagrate(5+)' ability with Pulse weapons. Does not apply to 'Heavy' weapons."
   // COST: 5 | 0 | 5 | 5
-  // NOTE: targets weapons by NAME ("Pulse") not the engine's ranged/melee/bolt filter; descriptive only.
   'Fire Caste Marksman': [
-    {
-      type: 'unit_ability',
-      name: 'Fire Caste Marksman',
-      desc: 'The unit gains the "Deflagrate(5+)" ability with Pulse weapons. Does not apply to "Heavy" weapons.',
-      applies_to: 'all',
-    },
+    { type: 'weapon_ability', name: 'Deflagrate(5+)', weapon_type: 'ranged', weapon_name: /\bpulse\b/i, not_type: 'Heavy', applies_to: 'all' },
   ],
 
   // SOURCE — Fire Saturation:
@@ -199,12 +193,7 @@ export const TAU_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // "The unit gains +2\" Movement. Only for Jump Pack units."
   // COST: 5 | 0 | 5 | 5
   'Turbo Jets': [
-    {
-      type: 'unit_ability',
-      name: 'Turbo Jets',
-      desc: 'The unit gains +2" Movement. Only for Jump Pack units.',
-      applies_to: 'all',
-    },
+    { type: 'stat_mod', stat: 'M', delta: 2, applies_to: 'all' },
   ],
 
 };

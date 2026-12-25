@@ -1052,6 +1052,19 @@ Cada ficha de unidad, el cuadro de validación, las ventanas grandes y la págin
 
 `resolver.ts` conserva el perfil de la unidad; `loadout.ts` dice qué armas lleva, `weaponGroups.ts` monta la tabla de armas y `weaponBoosts.ts` cambia sus filas. `ArmoryModal.tsx` usa `ArmoryRows.tsx` y `armoryPrices.ts`; `UnitCard.tsx` usa `UnitCardTables.tsx` y `unitCardIcons.ts`; `PrintView.tsx` usa `PrintCards.tsx`, `PrintPages.tsx` y `printTheme.ts` (símbolos y colores de facción). Lo que exportaba `resolver.ts` se puede seguir importando desde ahí.
 
+### Dos destacamentos, un solo juego de reglas
+
+El ejército principal y el destacamento aliado tienen cada uno su códice y su personalización. `src/engine/detachment.ts` dice a cuál pertenece una unidad (`codexFor`, `stateFor`, `broughtFrom`); pregúntale a él en vez de comparar `factionSource` a mano. `src/engine/catalogue.ts` da las unidades que puede elegir un destacamento, `src/engine/validation/detachmentRules.ts` valida un destacamento (se ejecuta una vez por cada uno) y `src/hooks/useSupportCodices.ts` carga los códices que abre un arquetipo o Legacy. Comprobaciones: `check_allied_parity.ts`, `check_allied_same_rules.ts`.
+
+**Las reglas se leen de su texto.** Si un objeto, rasgo o arquetipo nuevo no hace nada, mira primero aquí:
+
+- `src/engine/traitScope.ts`: a qué unidades llega un rasgo ("Only for creature models and Walkers that do not already have a 4+ armor save"). Los efectos en los `traits.ts` llevan `applies_to: 'all'`; el límite sale del texto. Los rasgos se vuelven a cobrar en un solo sitio, el `set` de `src/store/army.ts`, tras cada cambio del ejército. Comprobación: `check_trait_scope.ts` falla si una hoja trae una frase que no sabe leer.
+- `src/engine/chosenWeaponText.ts`: los objetos que mejoran un arma elegida preguntan cuál. Comprobación: `check_weapon_target_items.ts`.
+- `src/engine/equipMods.ts` (`armourSaveIn`, `parseOptionText`): salvaciones, blindaje y atributos en el texto de objetos y opciones. Comprobación: `check_item_text_effects.ts`.
+- `src/utils/numberWords.ts`: números escritos ("up to three"). No añadas otra lista de números en palabras.
+- Arquetipos (`src/engine/archetypes/`): declara la frase, nunca la unidad en el motor. `requiresHqUnits` (HQ obligatorios), `requiresItems` (equipo sin el que la unidad no puede ir), `grants` (habilidades que da), `maxMovement`, `lowMoveMustEmbark`, `troopsCount: 'supplement'` (solo cuentan las Troops del suplemento), `grantsAssassin`, `choiceBeside`. Comprobación: `check_archetype_text_effects.ts`; añade una línea por cada arquetipo nuevo.
+- Nada de lookbehind (`(?<=`, `(?<!`) en expresiones regulares dentro de `src/`: iOS anterior a 16.4 deja la página en blanco. Comprobación: `check_no_lookbehind.cjs`.
+
 ### Opciones de cambio y objetos que mejoran armas
 
 - `src/engine/swapPool.ts` responde "cuántos modelos pueden hacer todavía este cambio": lee en la frase de equipo quién lleva el arma, reparte el cupo entre las opciones que cambian la misma arma y calcula "All remaining models may swap..." con lo que dejan las demás (nunca se guarda como número). `src/engine/optionCaps.ts` da el máximo de cada contador. La tarjeta, el store, el precio, la tabla de armas y la comprobación del ejército preguntan a estos dos; no cuentes modelos en ningún otro sitio. Comprobación: `npx tsx scripts/check_swap_pools.ts`.

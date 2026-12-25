@@ -122,23 +122,13 @@ export const DARK_ELDAR_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // SOURCE — Masters of Mutagensᶜᵒ:
   // "The unit gains the 'Precision(5+)' ability with Poison weapons. Does not apply to 'Heavy' weapons."
   'Masters of Mutagensᶜᵒ': [
-    {
-      type: 'unit_ability',
-      name: 'Masters of Mutagens',
-      desc: 'The unit gains the "Precision(5+)" ability with Poison weapons. Does not apply to "Heavy" weapons.',
-      applies_to: 'all',
-    },
+    { type: 'weapon_ability', name: 'Precision(5+)', if_ability: 'Poison', not_type: 'Heavy', applies_to: 'all' },
   ],
 
   // SOURCE — Merciless Razorkinᴷ:
   // "The unit gains the 'Deflagrate(5+)' ability with Splinter weapons. Does not apply to 'Heavy' weapons."
   'Merciless Razorkinᴷ': [
-    {
-      type: 'unit_ability',
-      name: 'Merciless Razorkin',
-      desc: 'The unit gains the "Deflagrate(5+)" ability with Splinter weapons. Does not apply to "Heavy" weapons.',
-      applies_to: 'all',
-    },
+    { type: 'weapon_ability', name: 'Deflagrate(5+)', weapon_name: /\bsplinter/i, not_type: 'Heavy', applies_to: 'all' },
   ],
 
   // SOURCE — Obsessive Collectorsᶜᵒ:

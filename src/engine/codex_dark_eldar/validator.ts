@@ -19,19 +19,6 @@ export function validateDarkEldar(
 
   if (state.archetype !== 'Coordinated Raid') return items;
 
-  // ── HQ composition ───────────────────────────────────────────────────────
-  // "must feature one Dracon, one Haemonculus and one Succubus (or their upgraded variants)"
-  // Variant upgrades are inline option_groups on the same unit (variant_link), so unitName
-  // stays "Dracon"/"Haemonculus"/"Succubus" regardless of whether the upgrade is taken.
-  const hq = state.army.filter(e => !e.factionSource);
-  const hasDracon      = hq.some(e => e.unitName === 'Dracon');
-  const hasHaemonculus = hq.some(e => e.unitName === 'Haemonculus');
-  const hasSuccubus    = hq.some(e => e.unitName === 'Succubus');
-
-  if (!hasDracon)      items.push({ type: 'error', text: T('valDeCoordRaidNoDracon') });
-  if (!hasHaemonculus) items.push({ type: 'error', text: T('valDeCoordRaidNoHaemonculus') });
-  if (!hasSuccubus)    items.push({ type: 'error', text: T('valDeCoordRaidNoSuccubus') });
-
   // ── Trait sub-faction distribution ───────────────────────────────────────
   // "must pick one trait each for <Coven>, <Kabal>, and <Wyches>"
   const pool = state.traitPool;

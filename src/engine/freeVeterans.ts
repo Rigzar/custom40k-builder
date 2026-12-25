@@ -11,9 +11,9 @@
  * the card, the print and the battle view as granted abilities, exactly like a bought Veteran ability. The friendly unit that
  * gets the same abilities is not modelled: the player gives it the ones shown here.
  */
+import { numberOf } from '../utils/numberWords';
 import type { Armory, ArmoryItem } from '../types/data';
 
-const WORD_TO_NUMBER: Record<string, number> = { a: 1, an: 1, one: 1, two: 2, three: 3 };
 
 /** How many free Veteran abilities the unit's own rules let it assign (0 when it has no such rule). */
 export function freeVeteranCap(abilities: string[] | undefined, variantName?: string | null): number {
@@ -22,7 +22,7 @@ export function freeVeteranCap(abilities: string[] | undefined, variantName?: st
     const m = a.match(/\b(?:can|may) assign (a|an|one|two|three|\d+) free Veteran abilit(?:y|ies)\b/i);
     if (!m) continue;
     const w = m[1].toLowerCase();
-    cap = WORD_TO_NUMBER[w] ?? (parseInt(w, 10) || 0);
+    cap = numberOf(w) ?? 0;
     break;
   }
   // A promoted model can add to it: "Chaos Lord: A Chaos Lord may use Veterans of the Long War a second time." gives the Chaos Lord

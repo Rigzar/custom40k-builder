@@ -47,7 +47,7 @@ function ArmiesTab({ onClose, activeRosterId, onActiveRosterIdChange, onLoadClou
   const {
     army, engagement, hqMark, archetype, legacy, legacy2, legacy3, traitPool, traitSubChoices, campaignTraitBonus,
     faction, pointLimit, armyName,
-    alliedFaction, alliedArchetype, alliedLegacy, alliedTraitPool, alliedHqMark,
+    alliedFaction, alliedArchetype, alliedLegacy, alliedLegacy2, alliedTraitPool, alliedHqMark,
   } = useArmyStore();
 
   const t = useT();
@@ -74,7 +74,7 @@ function ArmiesTab({ onClose, activeRosterId, onActiveRosterIdChange, onLoadClou
   const stateSnapshot = {
     armyName, faction: factionLabel(faction) || faction, engagement, pointLimit, hqMark,
     archetype, legacy, legacy2, legacy3, traitPool, traitSubChoices, campaignTraitBonus, army,
-    alliedFaction, alliedArchetype, alliedLegacy, alliedTraitPool, alliedHqMark, totalPts,
+    alliedFaction, alliedArchetype, alliedLegacy, alliedLegacy2, alliedTraitPool, alliedHqMark, totalPts,
   };
 
   async function refresh() {

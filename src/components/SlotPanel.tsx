@@ -1,5 +1,7 @@
 import { Fragment, useState } from 'react';
-import { unitRequiredLegacy, unitRequiredArchetype, archetypeOpensUnit, primarchOpened } from '../lib/legacyGatedChoices';
+import { detachmentUnits, type SlotEntry } from '../engine/catalogue';
+import { stateFor } from '../engine/detachment';
+import { isAlliedEntry } from '../types/army';
 import { useArmyStore, type ArmyStore } from '../store/army';
 import { SLOT_ORDER, ALLIED_AOP, engagementFor } from '../engine/engagements';
 import { skirmishStartsWithBigWeapon } from '../engine/skirmishDamage';
@@ -8,10 +10,8 @@ import { alliedSlotFactor } from '../engine/navyRules';
 import { retinueFactionKeys, retinueEligible, RETINUE_MAX_MODELS } from '../engine/legendaryRetinue';
 import { bringers, bringerWithRoom, broughtEligibleNames } from '../engine/broughtUnits';
 import { ironLordGuardKeys, ironLordGuardEligible } from '../engine/ironLordGuard';
-import { getArchetypeRule, getEffectiveSlot, isUnitAllowed, getEffectiveHqLimits, archetypeSlotBonus, unlockingLegacies } from '../engine/archetypes';
-import { lowMoveEmbarkBlockReason, mobilityEmbarkBlockReason } from '../engine/transportGate';
-import { computeFreeSlotAdjustments, computeAlliedFreeSlotAdjustments, freeSlotsFor, ctanShardCapBlockReason, pointCapBlockReason, engagementGateBlockReason, countEmbarkableSelections, dedicatedTransportCap, getSlotUsage, getAopState } from '../engine/validators';
-import { isArmyItemGateBlocked, getAssassinAccessAlignment, assassinAccessGroupLabel, inquisitionLegacyOrdoUnlocks, chamberMilitantOrdo } from '../engine/keywords';
+import { getArchetypeRule, getEffectiveHqLimits, archetypeSlotBonus } from '../engine/archetypes';
+import { computeFreeSlotAdjustments, computeAlliedFreeSlotAdjustments, freeSlotsFor, countEmbarkableSelections, dedicatedTransportCap, getSlotUsage, getAopState } from '../engine/validators';
 import type { FactionData, Unit } from '../types/data';
 import { SLOT_ICONS } from '../assets/slotIcons';
 import { useT, type TranslationKey } from '../i18n';
@@ -121,37 +121,6 @@ function CatalogueFilterBar({ filter, onChange, options, hidden, shown }: {
   );
 }
 
-interface SlotEntry {
-  name: string;
-  factionSource?: string;
-  /** A Legendary Retinue model (Imperial Navy / Inquisition HQ): added flagged so the validator shares one HQ slot among them. */
-  retinue?: boolean;
-  /** The Imperial Guard vehicle Heavy Support choice of Legacy of the Iron Lord (CSM 1.11). */
-  ironLordGuard?: boolean;
-  /** Id of the unit that brings this one (engine/broughtUnits.ts). */
-  broughtBy?: string;
-  /**
-   * True when the unit is injected by the active archetype (e.g. Horus Heresy via Legion,
-   * daemons via Daemonkin/Plaguehost/cult archetypes). These are OWN units of the army, not
-   * an allied detachment — they share the AOP and carry no "[Allied]" badge. Distinguishes
-   * rule.alliedFaction injection from a true allied source (base_allied / manual detachment).
-   */
-  injected?: boolean;
-  /**
-   * Optional sub-section label rendered as a header above this entry when it differs from
-   * the previous entry's label (e.g. "Cults Abominatioe"/"Execution Force" grouping the
-   * Assassins inside Elites — see getAssassinAccessAlignment). Mirrors how every other
-   * unit's special rules display: a visible, named group, not a generic [Allied]-style badge.
-   */
-  groupLabel?: string;
-  minCost: number;
-  /** Set when this unit can never be added under the active archetype (e.g. Movement <12" with
-   * no transport option) — rendered greyed-out with this text as a tooltip instead of removed,
-   * so the player can see *why* it's blocked (rules-owner: "grey it out... mouse over tooltip"). */
-  disabledReason?: string;
-}
-
-
 /**
  * Shared unit catalogue for BOTH the primary army and an Allied Detachment —
  * `scope="allied"` reads from `data.allied[alliedFactionKey]` instead of `data` directly, uses
@@ -162,11 +131,12 @@ interface SlotEntry {
  * independent of which archetype it picked) — but the PRIMARY-only mechanics below (Chamber
  * Militant, legacy-granted factions, CD/Assassin free-slot adjustments, multi-AOP scaling) are
  * genuinely primary-army-only concepts and stay skipped for the allied-detachment scope.
+ * WHICH units a detachment may choose is one answer for both: engine/catalogue.ts.
  */
 export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'primary' | 'allied'; alliedFactionKey?: string }) {
   const store: ArmyStore = useArmyStore();
   const isAllied = scope === 'allied';
-  const { army, engagement, hqMark, addUnit, alliedFaction, legacy, legacy2, alliedLegacy } = store;
+  const { army, engagement, addUnit, alliedFaction } = store;
   const [openState, setOpen] = useState<Record<string, boolean>>({});
   const [catFilter, setCatFilter] = useState<CatalogueFilter>(EMPTY_CATALOGUE_FILTER);
   const filterActive = catalogueFilterActive(catFilter);
@@ -184,80 +154,13 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
     return <div className="text-[11px] text-zinc-700 px-1 py-1.5 italic">{t('noUnitsAvailable')}</div>;
   }
   const eng = engagementFor(engagement, isAllied ? null : data.faction);
-  const rule = getArchetypeRule(archetype, isAllied ? alliedLegacy : legacy, isAllied ? undefined : legacy2, isAllied ? undefined : store.legacy3);
+  // The detachment this panel is for, as a codex and its own choices (engine/detachment.ts).
+  const asEntry = { factionSource: isAllied ? alliedFactionKey : undefined };
+  const own = stateFor(asEntry, store, store.data!);
+  const rule = getArchetypeRule(archetype, own.legacy, own.legacy2, own.legacy3);
+  const effectiveSlotUnits = detachmentUnits(data as FactionData, own, rule, army.filter(e => isAlliedEntry(e, alliedFaction) === isAllied));
 
   if (isAllied) {
-    // Allied scope: the ally's own nested-ally injection (e.g. CSM "Plaguehost" granting Chaos
-    // Daemons units), its own base_allied grant, and the Assassins universal grant all apply —
-    // none of the genuinely primary-only mechanics (Chamber Militant, legacy-granted factions,
-    // CD/Assassin free-slot adjustments, multi-AOP scaling).
-    const effectiveSlotUnits: Record<string, SlotEntry[]> = {};
-    for (const slot of SLOT_ORDER) effectiveSlotUnits[slot] = [];
-    for (const [originalSlot, names] of Object.entries(data.slot_to_units)) {
-      for (const name of names) {
-        const u = data.units[name];
-        if (!u) continue;
-        if (!isUnitAllowed(name, u, rule, originalSlot)) continue;
-        const effSlot = getEffectiveSlot(name, originalSlot, rule);
-        if (effectiveSlotUnits[effSlot]) {
-          const disabledReason = lowMoveEmbarkBlockReason(u, rule) ?? mobilityEmbarkBlockReason(u, rule) ?? engagementGateBlockReason(u, engagement) ?? undefined;
-          effectiveSlotUnits[effSlot].push({ name, minCost: u.min_cost, disabledReason });
-        }
-      }
-    }
-    if (rule?.alliedFaction && data.allied?.[rule.alliedFaction]) {
-      const nestedData = data.allied[rule.alliedFaction];
-      for (const [originalSlot, names] of Object.entries(nestedData.slot_to_units)) {
-        for (const name of names) {
-          const u = nestedData.units[name];
-          if (!u) continue;
-          if (rule.alliedUnitsOnly && rule.alliedUnitsOnly.length > 0 && !rule.alliedUnitsOnly.includes(name)) continue;
-          if (rule.alliedMarkFilter === 'forced') {
-            if (!u.locked_mark || u.locked_mark !== rule.forcedMark) continue;
-          }
-          const effSlot = getEffectiveSlot(name, originalSlot, rule);
-          if (effectiveSlotUnits[effSlot]) {
-            effectiveSlotUnits[effSlot].push({ name, factionSource: rule.alliedFaction, injected: true, minCost: u.min_cost });
-          }
-        }
-      }
-    }
-
-    // The ally's own base_allied grant (e.g. Grey Knights + Inquisition) — always available
-    // regardless of the ally's own archetype, same as the primary-scope version below.
-    for (const baseKey of data.base_allied ?? []) {
-      if (rule?.alliedFaction === baseKey) continue; // already handled above
-      const baseData = data.allied?.[baseKey];
-      if (!baseData) continue;
-      for (const [originalSlot, names] of Object.entries(baseData.slot_to_units)) {
-        for (const name of names) {
-          const u = baseData.units[name];
-          if (!u) continue;
-          const effSlot = getEffectiveSlot(name, originalSlot, rule);
-          if (effectiveSlotUnits[effSlot]) {
-            effectiveSlotUnits[effSlot].push({ name, factionSource: baseKey, minCost: u.min_cost });
-          }
-        }
-      }
-    }
-
-    // Assassins' OWN universal grant, same as the primary-scope version below — applies when
-    // the ALLY's own faction is Chaos or Imperial (e.g. an allied Grey Knights detachment also
-    // gets the "Execution Force" Assassin access).
-    const allyAssassinAlignment = data.faction ? getAssassinAccessAlignment(data.faction) : null;
-    if (allyAssassinAlignment && data.allied?.['assassins']) {
-      const adata = data.allied['assassins'];
-      const groupLabel = assassinAccessGroupLabel(allyAssassinAlignment);
-      for (const name of adata.slot_to_units['Elites'] ?? []) {
-        const u = adata.units[name];
-        if (!u) continue;
-        const effSlot = getEffectiveSlot(name, 'Elites', rule);
-        if (effectiveSlotUnits[effSlot]) {
-          effectiveSlotUnits[effSlot].push({ name, factionSource: 'assassins', injected: true, groupLabel, minCost: u.min_cost });
-        }
-      }
-    }
-
     /*
      * The ALLIED counts go through getSlotUsage, the same function the validator uses, for the
      * same reason the primary branch already does: this branch used to filter the army by hand,
@@ -385,142 +288,6 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
 
   const primaryData = data as FactionData;
 
-  // "Chamber Militant" (GK/Sororitas/SM, 2026-06-14 .ods Army Customisation): the army gains
-  // Inquisition as its own units (no [Allied] badge) plus a fixed Ordo Legacy-equivalent
-  // Armory unlock, independent of the army's own selected Legacy. See chamberMilitantOrdo().
-  const chamberMilitantOrdoName = chamberMilitantOrdo(primaryData.faction, archetype);
-
-  // A Legacy can grant the army its own units of another faction (e.g. Legacy of the Alien
-  // Hunters → Inquisition), and some factions grant this via the "Chamber Militant" archetype
-  // (e.g. GK/Sororitas/SM → Inquisition, "as if they were part of their own army"). Both share
-  // the same own-army injection path (no [Allied] badge, shares AOP/slots) — mirrors
-  // rule.alliedFaction injection.
-  const legacyGrantedFaction = [legacy, legacy2]
-    .map(name => primaryData.legacies.find(l => l.name === name)?.grants_faction)
-    .find((k): k is string => !!k && k !== rule?.alliedFaction);
-  const ownGrantedFaction = legacyGrantedFaction
-    ?? (primaryData.intrinsic_allies ?? []).find(k => k !== rule?.alliedFaction)
-    ?? (chamberMilitantOrdoName ? 'inquisition' : undefined);
-
-  // Flattened item names across the WHOLE roster — backs the army-wide item gate
-  // (ArmoryItem.requires_army_item): e.g. picking "Ordo Xenos" on any Inquisitor unlocks the
-  // gated Ordo Xenos armory items for the army. Mirrors ArmoryModal's rosterArmoryItemNames.
-  // Plus any "Ordo X" names unlocked by the selected Army Customisation Legacy (Inquisition),
-  // or by the "Chamber Militant" archetype's fixed Ordo Legacy-equivalent unlock.
-  // (v0.66: no Unit carries requires_army_item anymore — "Henchman Warband" replaced the
-  // Ordo-gated Warbands and is available to any Inquisitor.)
-  const rosterArmoryItemNames = [
-    ...army.flatMap(e => e.armory.map(a => a.itemName)),
-    ...inquisitionLegacyOrdoUnlocks(legacy),
-    // Allied Inquisition unlocks its Ordo armory/units from its OWN Legacy (alliedLegacy), mirroring
-    // ArmoryModal — without this an allied Inquisition's Ordo-gated content stays hidden.
-    ...inquisitionLegacyOrdoUnlocks(alliedLegacy),
-    ...(chamberMilitantOrdoName ? inquisitionLegacyOrdoUnlocks(chamberMilitantOrdoName) : []),
-  ];
-
-  // Build effective slot→units map: filter banned units, remap slots
-  const effectiveSlotUnits: Record<string, SlotEntry[]> = {};
-  for (const slot of SLOT_ORDER) effectiveSlotUnits[slot] = [];
-
-  // Primary faction units
-  for (const [originalSlot, names] of Object.entries(primaryData.slot_to_units)) {
-    for (const name of names) {
-      const u = primaryData.units[name];
-      if (!u) continue;
-      if (!isUnitAllowed(name, u, rule, originalSlot)) continue;
-      if (isArmyItemGateBlocked(u, rosterArmoryItemNames)) continue;
-      { const need = unitRequiredLegacy(u); if (need && !unlockingLegacies(archetype, legacy, legacy2, store.legacy3).includes(need)) continue; }
-      { const needArch = unitRequiredArchetype(u); if (needArch && !archetypeOpensUnit(needArch, archetype, legacy, primaryData.archetypes)) continue; }
-      { const needPrimarch = u.requires_primarch_legacy; if (needPrimarch && !primarchOpened(needPrimarch, archetype, legacy, primaryData.archetypes)) continue; }
-      const effSlot = getEffectiveSlot(name, originalSlot, rule);
-      if (effectiveSlotUnits[effSlot]) {
-        const disabledReason = lowMoveEmbarkBlockReason(u, rule) ?? mobilityEmbarkBlockReason(u, rule) ?? ctanShardCapBlockReason(name, primaryData.faction, army) ?? pointCapBlockReason(u, store.pointLimit, army) ?? engagementGateBlockReason(u, engagement) ?? undefined;
-        effectiveSlotUnits[effSlot].push({ name, minCost: u.min_cost, disabledReason });
-      }
-    }
-  }
-
-  // Allied faction units (unlocked by archetype)
-  if (rule?.alliedFaction && primaryData.allied?.[rule.alliedFaction]) {
-    const alliedData = primaryData.allied[rule.alliedFaction];
-    for (const [originalSlot, names] of Object.entries(alliedData.slot_to_units)) {
-      for (const name of names) {
-        const u = alliedData.units[name];
-        if (!u) continue;
-        if (rule.alliedUnitsOnly && rule.alliedUnitsOnly.length > 0 && !rule.alliedUnitsOnly.includes(name)) continue;
-
-        if (rule.alliedMarkFilter === 'forced') {
-          if (!u.locked_mark || u.locked_mark !== rule.forcedMark) continue;
-        } else if (rule.alliedMarkFilter === 'hq_mark') {
-          // Until an HQ carries a Mark, hqMark is the default 'Undivided' and would hide every Mark-locked Daemon
-          // (Daemonkin: "not selectable", GH#271). The validator already demands one shared Mark, so show them all then.
-          if (u.locked_mark && hqMark !== 'Undivided' && u.locked_mark !== hqMark) continue;
-        }
-
-        const effSlot = getEffectiveSlot(name, originalSlot, rule);
-        if (effectiveSlotUnits[effSlot]) {
-          effectiveSlotUnits[effSlot].push({ name, factionSource: rule.alliedFaction, injected: true, minCost: u.min_cost });
-        }
-      }
-    }
-  }
-
-  // Own-army granted faction units — via selected Legacy (e.g. Legacy of the Alien Hunters →
-  // Inquisition) or always-on intrinsic codex rule (e.g. GK Demon Hunters / Sororitas Witch
-  // hunters → Inquisition). Either way: own units, not allied (no [Allied] badge).
-  if (ownGrantedFaction && primaryData.allied?.[ownGrantedFaction]) {
-    const grantedData = primaryData.allied[ownGrantedFaction];
-    for (const [originalSlot, names] of Object.entries(grantedData.slot_to_units)) {
-      for (const name of names) {
-        const u = grantedData.units[name];
-        if (!u) continue;
-        const effSlot = getEffectiveSlot(name, originalSlot, rule);
-        if (effectiveSlotUnits[effSlot]) {
-          effectiveSlotUnits[effSlot].push({ name, factionSource: ownGrantedFaction, injected: true, minCost: u.min_cost });
-        }
-      }
-    }
-  }
-
-  // Base allied factions — always available regardless of archetype (e.g. GK + Inquisition)
-  for (const alliedKey of primaryData.base_allied ?? []) {
-    if (rule?.alliedFaction === alliedKey || ownGrantedFaction === alliedKey) continue; // already handled above
-    const alliedData = primaryData.allied?.[alliedKey];
-    if (!alliedData) continue;
-    for (const [originalSlot, names] of Object.entries(alliedData.slot_to_units)) {
-      for (const name of names) {
-        const u = alliedData.units[name];
-        if (!u) continue;
-        const effSlot = getEffectiveSlot(name, originalSlot, rule);
-        if (effectiveSlotUnits[effSlot]) {
-          effectiveSlotUnits[effSlot].push({ name, factionSource: alliedKey, minCost: u.min_cost });
-        }
-      }
-    }
-  }
-
-  // Assassins' OWN universal grant — "Cults Abominatioe" (any Chaos army) / "Execution
-  // Force" (any Imperial army), verbatim from data/source/Assassins ENG/Index.html (see
-  // getAssassinAccessAlignment for full grounding/citation, confirmed against the user
-  // 2026-06-07 — Inquisition counts as Imperial, HH/Escalation supplements do not). Own
-  // units (no [Allied] badge), injected into Elites from the single shared catalog
-  // `data.allied['assassins']` — NOT copied natively per faction (avoids ~9-faction data
-  // duplication; corrects the earlier GK/Sororitas-only native-copy design).
-  const assassinAlignment = getAssassinAccessAlignment(primaryData.faction);
-  if (assassinAlignment && primaryData.allied?.['assassins']) {
-    const adata = primaryData.allied['assassins'];
-    const groupLabel = assassinAccessGroupLabel(assassinAlignment);
-    for (const name of adata.slot_to_units['Elites'] ?? []) {
-      const u = adata.units[name];
-      if (!u) continue;
-      const effSlot = getEffectiveSlot(name, 'Elites', rule);
-      if (effectiveSlotUnits[effSlot]) {
-        effectiveSlotUnits[effSlot].push({ name, factionSource: 'assassins', injected: true, groupLabel, minCost: u.min_cost });
-      }
-    }
-  }
-
-
   // Legendary Retinue (Imperial Navy / Inquisition HQ): up to 4 Infantry HQ models of other codices, one per
   // codex, none unique per army. They are listed under their own header in the HQ slot and added flagged, so
   // the validator can make them share one HQ slot (engine/legendaryRetinue.ts).
@@ -624,7 +391,7 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
         const capOv = rule?.slotCapOverride?.slot === slot ? rule.slotCapOverride.max : (rule?.slotCaps ?? []).find(c => c.slot === slot)?.max;
         const cappedMax = capOv != null ? Math.min(rawScaledMax, capOv) : rawScaledMax;
         // Legacy extras, per AOP (CSM Hydra: +1 Elite, Night Haunter: +1 Fast Attack).
-        const max = cappedMax + csmLegacySlotBonus(isAllied ? [store.alliedLegacy] : [store.legacy, store.legacy2], slot) * (eng.multiAop ? aopMult : 1) + archetypeSlotBonus(rule, slot);
+        const max = cappedMax + csmLegacySlotBonus([own.legacy, own.legacy2], slot) * (eng.multiAop ? aopMult : 1) + archetypeSlotBonus(rule, slot);
 
         const units = effectiveSlotUnits[slot] ?? [];
         if (rule?.bannedSlots.includes(slot)) return null;

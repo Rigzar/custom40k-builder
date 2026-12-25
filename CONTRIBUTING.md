@@ -900,6 +900,19 @@ Each unit card, the validation box, the big modals and the whole page sit inside
 
 `resolver.ts` keeps the unit profile; `loadout.ts` says which weapons a unit carries, `weaponGroups.ts` builds the weapon table and `weaponBoosts.ts` changes its rows. `ArmoryModal.tsx` uses `ArmoryRows.tsx` and `armoryPrices.ts`; `UnitCard.tsx` uses `UnitCardTables.tsx` and `unitCardIcons.ts`; `PrintView.tsx` uses `PrintCards.tsx`, `PrintPages.tsx` and `printTheme.ts` (faction symbols and colours). What `resolver.ts` exported can still be imported from it.
 
+### Two detachments, one set of rules
+
+The main army and the allied detachment each have a codex and a customisation of their own. `src/engine/detachment.ts` answers which one a unit belongs to (`codexFor`, `stateFor`, `broughtFrom`); ask it instead of comparing `factionSource` by hand. `src/engine/catalogue.ts` lists the units a detachment may choose, `src/engine/validation/detachmentRules.ts` checks one detachment (it runs once for each) and `src/hooks/useSupportCodices.ts` loads the codices an archetype or Legacy opens. Guards: `check_allied_parity.ts`, `check_allied_same_rules.ts`.
+
+**Rules are read from their text.** When a new item, Trait or archetype does nothing, look here first:
+
+- `src/engine/traitScope.ts`: which units a Trait reaches ("Only for creature models and Walkers that do not already have a 4+ armor save"). A Trait's effects in the `traits.ts` files say `applies_to: 'all'`; the limit comes from the text. Traits are priced again in one place, the `set` of `src/store/army.ts`, after every change to the army. Guard: `check_trait_scope.ts` fails when a sheet brings a wording it cannot read.
+- `src/engine/chosenWeaponText.ts`: items that improve one chosen weapon ask for it. Guard: `check_weapon_target_items.ts`.
+- `src/engine/equipMods.ts` (`armourSaveIn`, `parseOptionText`): saves, armour values and stats in the text of items and options. Guard: `check_item_text_effects.ts`.
+- `src/utils/numberWords.ts`: written numbers ("up to three"). Do not add another list of number words.
+- Archetypes (`src/engine/archetypes/`): declare the sentence, never the unit in the engine. `requiresHqUnits` (HQs it must have), `requiresItems` (wargear a unit may only be taken with), `grants` (abilities given), `maxMovement`, `lowMoveMustEmbark`, `troopsCount: 'supplement'` (only the supplement's Troops count), `grantsAssassin`, `choiceBeside`. Guard: `check_archetype_text_effects.ts`; add a line there for every new archetype.
+- No lookbehind (`(?<=`, `(?<!`) in regular expressions under `src/`: iOS before 16.4 shows a blank page. Guard: `check_no_lookbehind.cjs`.
+
 ### Swap options and weapon-improving items
 
 - `src/engine/swapPool.ts` answers "how many models can still make this swap": it reads who carries the weapon from the loadout sentence, shares the pool between options that trade the same weapon, and works out "All remaining models may swap..." from what the others left (never stored as a number). `src/engine/optionCaps.ts` gives the maximum of every option counter. The unit card, the store, the price, the weapon table and the army check all ask these two; do not count models anywhere else. Guard: `npx tsx scripts/check_swap_pools.ts`.

@@ -46,7 +46,7 @@ function withParentArmory(supp: FactionData, data: FactionData): FactionData {
  * left exactly as it was — a supplement keeps its own units, disciplines and archetypes.
  */
 export function armoryDataFor(
-  item: { factionSource?: string },
+  item: { factionSource?: string; nestedFaction?: string },
   data: FactionData,
   alliedFaction: string | undefined | null,
   alliedData: FactionData | null | undefined,
@@ -59,7 +59,11 @@ export function armoryDataFor(
   // `inherits_parent_armory` flag means the same thing here as it does below — access to a host
   // codex's basic Armory (shown as its own separate tab by ArmoryModal, see withParentArmory's
   // doc comment), and that host is the PRIMARY faction, same as the archetype path.
-  if (isAlliedEntry(item, alliedFaction) && alliedData) return withParentArmory(alliedData, data);
+  if (isAlliedEntry(item, alliedFaction) && alliedData) {
+    // A unit the ally's archetype brings (Plaguehost's Daemons) buys from its own codex, like one the main army's archetype brings.
+    const brought = item.nestedFaction ? alliedData.allied?.[item.nestedFaction] : undefined;
+    return brought?.armory_general && brought.traits ? withParentArmory(brought as FactionData, alliedData) : withParentArmory(alliedData, data);
+  }
 
   const supp = supplementData[item.factionSource];
   if (!supp) return data;

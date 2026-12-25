@@ -5,13 +5,13 @@
  * counter and the Armory never counted anything towards it. This reads the cap from that line and counts the bought
  * items flagged `support_system`, so the card shows n/2 and the Armory stops at the cap.
  */
+import { numberOf } from '../utils/numberWords';
 import type { FactionData, Unit, ArmoryItem } from '../types/data';
 import type { RosterEntry } from '../types/army';
 import { findArmoryItem } from '../engine/resolver';
 
 type Group = Unit['option_groups'][number];
 
-const WORDS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4 };
 
 /** The datasheet line that caps support systems: no choices of its own, names SUPPORT SYSTEMS and the armory. */
 export function isSupportSystemGroup(g: Group): boolean {
@@ -22,7 +22,7 @@ export function isSupportSystemGroup(g: Group): boolean {
 function perModelCap(g: Group): number {
   const m = (g.header ?? '').match(/up to (\d+|one|two|three|four)\b/i);
   if (!m) return 1;
-  return WORDS[m[1].toLowerCase()] ?? (parseInt(m[1], 10) || 1);
+  return numberOf(m[1]) || 1;
 }
 
 /**

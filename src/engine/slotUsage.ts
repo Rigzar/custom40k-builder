@@ -2,6 +2,7 @@
  * How many slots of each role a roster occupies, and the Army Organisation Plans that follow from it. Split out of validators.ts without
  * changing a line of logic; validators.ts re-exports everything here, so every existing import keeps working.
  */
+import { numberOf } from '../utils/numberWords';
 import { isAlliedEntry } from '../types/army';
 import type { FactionData } from '../types/data';
 import type { ArmyState, RosterEntry } from '../types/army';
@@ -41,8 +42,8 @@ export function cdHeraldRule(u: { abilities?: string[] } | null | undefined): { 
   const ent = lines.find(a => /^entourage:/i.test(a));
   const pairs = lines.some(a => /^herald:/i.test(a));
   if (!ent && !pairs) return { isHerald: false, perGreater: 0, pairs: false };
-  const n = ent?.match(/\b(one|two|three)\s+units?\b/i)?.[1]?.toLowerCase();
-  return { isHerald: true, perGreater: n === 'one' ? 1 : n === 'three' ? 3 : 2, pairs };
+  const n = ent?.match(/\b(one|two|three)\s+units?\b/i)?.[1];
+  return { isHerald: true, perGreater: (n && numberOf(n)) || 2, pairs };
 }
 
 export function alliedCdFreeHeraldIds(army: RosterEntry[], data: FactionData, alliedFaction?: string, ownArmyScope = false, nested = false): Set<string> {

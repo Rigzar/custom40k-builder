@@ -109,7 +109,8 @@ export function resolveStatValue(
   const step = (delta: number, flag: keyof StatSource) => {
     if (!delta) return;
     const r = applyStatDelta(display, delta);
-    if (r.modified) { display = r.display; src[flag] = true; }
+    // Worse than 6+ is no save at all.
+    if (r.modified) { display = k === 'SV' && /^([7-9]|\d\d)\+$/.test(r.display) ? '-' : r.display; src[flag] = true; }
   };
   const floorSave = (value: number | null, flag: keyof StatSource) => {
     if (k !== 'SV' || value == null) return;
@@ -152,6 +153,8 @@ export function resolveStatValue(
     const cur = display.match(/^(\d+)\+/)?.[1];
     const set = setVal.match(/^(\d+)\+/)?.[1];
     if (cur && set && parseInt(set, 10) < parseInt(cur, 10)) { display = setVal; src.equip = true; }
+    // Leadership prints as a plain number, where higher is better.
+    else if (/^\d+$/.test(setVal) && /^\d+$/.test(display)) { if (+setVal > +display) { display = setVal; src.equip = true; } }
     else if (!cur || display === '-') { display = setVal; src.equip = true; }
   }
   // 7 — Options (Toxin Sacs +1 Strength, Daemon Prince wings +6" Movement) and the C'tan floor
@@ -163,6 +166,8 @@ export function resolveStatValue(
     const cur = display.match(/^(\d+)\+/)?.[1];
     const set = optSet.match(/^(\d+)\+/)?.[1];
     if (cur && set && parseInt(set, 10) < parseInt(cur, 10)) { display = optSet; src.option = true; }
+    // Armour values print as plain numbers, where higher is better.
+    else if (/^\d+$/.test(optSet) && /^\d+$/.test(display)) { if (+optSet > +display) { display = optSet; src.option = true; } }
     else if (!cur || display === '-') { display = optSet; src.option = true; }
   }
   // "Changes its BS and WS to 4+": the value IS 4+, even when it was better before.

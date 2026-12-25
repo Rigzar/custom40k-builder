@@ -108,7 +108,7 @@ export const IG_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
       type: 'unit_ability',
       name: 'Close Order Drill',
       desc: 'While every model of the unit is in base-to-base contact it gains +1 Initiative and +1 Leadership — but weapons with "Blast(4)" or "Auto Hit" score +1 additional hit against it, "Blast(6)" +2 and "Blast(8)" +3. Infantry without "Massive(x)" only. The Initiative bonus does not stack with "Fix bayonets!".',
-      applies_to: 'infantry',
+      applies_to: 'all',
     },
   ],
 
@@ -197,15 +197,9 @@ export const IG_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // SOURCE — Las Fusilade:
   // "The unit gains the 'Deflagrate(5+)' ability with Las weapons. Does not apply to 'Heavy' weapons."
   // COST: 5 | 0 | 5 | 5
-  // NOTE: targets weapons by NAME ("Las") not by the engine's ranged/melee/bolt weapon_type
-  // filter — no generic match available; descriptive only.
+  // Las pistol, Lasgun, Hot-shot lasgun, Lasgun array; not Lascannons or Multilasers, which are Heavy.
   'Las Fusilade': [
-    {
-      type: 'unit_ability',
-      name: 'Las Fusilade',
-      desc: 'The unit gains the "Deflagrate(5+)" ability with Las weapons. Does not apply to "Heavy" weapons.',
-      applies_to: 'all',
-    },
+    { type: 'weapon_ability', name: 'Deflagrate(5+)', weapon_type: 'ranged', weapon_name: /\blas(?![ht])|multilaser/i, not_type: 'Heavy', applies_to: 'all' },
   ],
 
   // SOURCE — Rapid Assault:

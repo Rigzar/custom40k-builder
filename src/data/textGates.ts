@@ -66,7 +66,7 @@ const ROLE_ALIASES: Record<string, string[]> = {
 export function normRole(s: string): string {
   let t = s.toLowerCase().replace(/[’`]/g, "'").replace(/[-‐]/g, ' ').replace(/<|>/g, '').replace(/\s+/g, ' ').trim();
   t = t.replace(/^legion /, '').replace(/ (?:units?|models?)$/, '');
-  return t.split(' ').map(w => w.length > 3 ? w.replace(/ies$/, 'y').replace(/(?<!s)[sz]$/, '') : w).join(' ');
+  return t.split(' ').map(w => w.length > 3 ? w.replace(/ies$/, 'y').replace(/([^s])[sz]$/, '$1') : w).join(' ');
 }
 
 /** The names a buyer answers to: the unit, its models, and its active promotion. */
@@ -98,7 +98,7 @@ export function ownsOption(unit: Unit, optionQty: Record<string, Record<string, 
 }
 
 function sentencesOf(desc: string): string[] {
-  return desc.split(/(?<=[.!])["”]?\s+/).map(s => s.replace(/["”]/g, '').replace(/[.!]\s*$/, '').trim()).filter(Boolean);
+  return desc.replace(/([.!])["”]?\s+/g, '$1\u0000').split('\u0000').map(s => s.replace(/["”]/g, '').replace(/[.!]\s*$/, '').trim()).filter(Boolean);
 }
 
 export function applyTextGates(data: FactionData): void {

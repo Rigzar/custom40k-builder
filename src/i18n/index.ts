@@ -172,18 +172,18 @@ export type TranslationKey =
   | 'viewingCopyOf' | 'editMyCopy'
   | 'filterByEvent' | 'filterAnyEvent' | 'filterClear' | 'noEventArmies'
   | 'valPointsToGo'
-  | 'valOverPointsLimit' | 'valWithinLimit' | 'valSelectionRequired' | 'prOrdersInfantry' | 'prOrdersVehicles' | 'prOrdersLegacy' | 'valSelectionIncomplete' | 'valSelectionOneListOnly' | 'valOnlyOneArmour' | 'valOnlyOneFamily' | 'valAbaddonMarks' | 'valMustSelectMark' | 'valAllyNeedsHqUpgrade' | 'valPointsCapUnit' | 'valPilotScion' | 'valFreebladeSingle' | 'valUnitNeedsLegacy' | 'valUnitNeedsArchetype' | 'valSpecOpsVet' | 'valSpecOpsInfiltrator' | 'valWarbandVet' | 'valWhiteshields' | 'valDaemonkinMark' | 'valDaemonkinHq' | 'valDaemonkinBalance' | 'valDaemonkinAbility' | 'valPerHqCap' | 'valPoxwalkers' | 'valArchetypeNeedsLegacy' | 'valOnlyWithArchetype' | 'valTraitNeedsLegacy' | 'valSecondTraitGate' | 'valTraitSubChoice' | 'valThirdLegacy' | 'valLegacyMarkRestricted' | 'valChoiceNeedsKeyword' | 'valOnePerArmy' | 'valNeedsInArmy' | 'valOnePerArmyTotal' | 'valUpgradeOncePerArmy' | 'valChoiceOncePerArmy' | 'valUnitChoiceOncePerArmy' | 'valVariantOncePerArmy' | 'valDeployCap' | 'valEnhancementUnique' | 'valSpecialWeaponNoTeam' | 'valOneCtan' | 'valLegacyExtraSelection' | 'valJoinOtherFaction' | 'valPowersNotPsyker'
+  | 'valOverPointsLimit' | 'valWithinLimit' | 'valSelectionRequired' | 'prOrdersInfantry' | 'prOrdersVehicles' | 'prOrdersLegacy' | 'valSelectionIncomplete' | 'valSelectionOneListOnly' | 'valOnlyOneArmour' | 'valOnlyOneFamily' | 'valAbaddonMarks' | 'valMustSelectMark' | 'valPointsCapUnit' | 'valPilotScion' | 'valFreebladeSingle' | 'valUnitNeedsLegacy' | 'valUnitNeedsArchetype' | 'valSpecOpsVet' | 'valSpecOpsInfiltrator' | 'valWarbandVet' | 'valWhiteshields' | 'valDaemonkinMark' | 'valDaemonkinHq' | 'valDaemonkinBalance' | 'valDaemonkinAbility' | 'valPerHqCap' | 'valPoxwalkers' | 'valArchetypeNeedsLegacy' | 'valOnlyWithArchetype' | 'valTraitNeedsLegacy' | 'valSecondTraitGate' | 'valTraitSubChoice' | 'valThirdLegacy' | 'valLegacyMarkRestricted' | 'valChoiceNeedsKeyword' | 'valOnePerArmy' | 'valNeedsInArmy' | 'valOnePerArmyTotal' | 'valUpgradeOncePerArmy' | 'valChoiceOncePerArmy' | 'valUnitChoiceOncePerArmy' | 'valVariantOncePerArmy' | 'valDeployCap' | 'valEnhancementUnique' | 'valSpecialWeaponNoTeam' | 'valOneCtan' | 'valLegacyExtraSelection' | 'valJoinOtherFaction' | 'valPowersNotPsyker'
   | 'valOnlyOneCharacterAttached' | 'valArchetypeUnitNotAllowed' | 'valUnitNeedsChaosArchetype' | 'valEnforcerOneExtra' | 'valArchetypeAlliedOnly' | 'valArchetypeNotInAllowedList'
-  | 'valArchetypeSlotNotAllowed' | 'valArchetypeRequiresHqUnit' | 'valArchetypeRequiresHqUpgrade'
+  | 'valArchetypeSlotNotAllowed' | 'valArchetypeMovement' | 'valArchetypeRequiresItem' | 'valArchetypeOneAssassin' | 'valArchetypeRequiresHqUnit' | 'valArchetypeRequiresHqUpgrade'
   | 'valArchetypeTroopsRatioCap' | 'valArchetypeRequiresEscort' | 'valArchetypeTroopsModelRatioCap'
   | 'valArchetypeNoVetAbilities' | 'valArchetypeHqNotAllowed' | 'valArchetypeForcedMarkConflict'
   | 'valNoLegacyAllowed' | 'valNoTraitsAllowed' | 'valChoiceMarkRestriction' | 'valOptionNotAvailableMark' | 'valOptionRequiresMark'
   | 'valOptionRequiresArchetype' | 'valOptionRequiresChoice' | 'valInquisitorOneUpgrade' | 'valOptionOnlyInArmy' | 'val2ndLegacyRequiresTrait' | 'valAssassinSelectionRule'
-  | 'valNeedAtLeastSlot' | 'valSummoningNoMandatoryAop' | 'valSkirmishHqOncePerArmy' | 'valTroopsRatioFail' | 'valTroopsRatioOk' | 'valAllyArchetypeUnitNotAllowed'
+  | 'valNeedAtLeastSlot' | 'valSummoningNoMandatoryAop' | 'valSkirmishHqOncePerArmy' | 'valTroopsRatioFail' | 'valTroopsRatioOk'
   | 'valSkirmishNoFreeSlots'
-  | 'valAllyArchetypeNotInAllowedList' | 'valAllyArchetypeSlotNotAllowed' | 'valAllyArchetypeRequiresHqUnit'
-  | 'valAllyArchetypeHqNotAllowed' | 'valAllyArchetypeNoVetAbilities' | 'valAllyArchetypeForcedMarkConflict'
-  | 'valAllyNoLegacy' | 'valAllyNoTraits' | 'valAllyTroopsRatioFail' | 'valAllyTroopsRatioOk'
+ 
+ 
+  | 'valOfTheAlly' | 'valAllyTroopsRatioFail' | 'valAllyTroopsRatioOk'
   | 'valExtraAttackOneArmory' | 'valSkirmishUniqueLimit' | 'valSkirmishHqExceeds' | 'valSkirmishUnitExceeds' | 'valSkirmishSquadronMax'
   | 'valSkirmishCombinedArmourOver' | 'valSkirmishToughnessOver' | 'valSkirmishCombinedArmour' | 'valSkirmishArmourSaveGain' | 'valSkirmishInvSaveGain' | 'valSkirmishToughnessGain'
   | 'valSkirmishArmourSaveBase' | 'valSkirmishInvSaveBase' | 'valSkirmishToughnessBase'
@@ -191,9 +191,9 @@ export type TranslationKey =
   | 'valRatioPerNExceeded' | 'valCrossGroupPoolExceeded' | 'valMustPickWeapon' | 'valLowEpicOnly' | 'valLowExceeds33' | 'valLowOk'
   | 'valPlatoonLinkedCount' | 'valPlatoonUnlinkedInfantry' | 'valSlotOverMax' | 'valUsingAops' | 'valSecondAopNeedsFull' | 'valAlliedNeedAtLeast'
   | 'valAlliedDetachmentPrefix' | 'valAlliedTransportOverMax' | 'valAlliedSlotNotAllowed' | 'valAlliedSlotOverMax' | 'valAlliedRatioExceedsTroops'
-  | 'valMarkNotAllowedHq' | 'valLockedMarkIncompatibleHq' | 'valMarkNotAllowedAllyHq'
-  | 'valLockedMarkIncompatibleAllyHq' | 'valOnlyTwoTraits' | 'valSectorLordAcolytes' | 'valScarabsAsTroopsCap' | 'valUnitNotInCodex' | 'valUnitRemovedFromCodex' | 'valMinistorumThirdTraitPerUnit'
-  | 'unitNotInCodexTitle' | 'unitNotInCodexBody' | 'removeFromList' | 'moveUnitUp' | 'moveUnitDown' | 'valVeteranRequired' | 'valUndividedLegacyRestriction'
+  | 'valMarkNotAllowedHq' | 'valLockedMarkIncompatibleHq'
+  | 'valOnlyTwoTraits' | 'valSectorLordAcolytes' | 'valScarabsAsTroopsCap' | 'valUnitNotInCodex' | 'valUnitRemovedFromCodex' | 'valMinistorumThirdTraitPerUnit'
+  | 'unitNotInCodexTitle' | 'unitNotInCodexBody' | 'removeFromList' | 'moveUnitUp' | 'moveUnitDown' | 'valVeteranRequired'
   | 'valSkirmishArchetypeNotAllowed' | 'valSkirmishLegacyNotAllowed' | 'valSkirmishAllyTroops' | 'valSkirmishAllyExtras' | 'valArmyValid'
   | 'valIronWithin'
   | 'valBlackCrusadeNoChampion' | 'valBlackCrusadeTooMany' | 'valBlackCrusadeLockedMark' | 'valBlackCrusadeChampionOk'
@@ -204,7 +204,6 @@ export type TranslationKey =
   | 'valCsmLegacyKhorne' | 'valCsmLegacyUnitRestrict'
   | 'valSm1stCompanyHonorGuardMin' | 'valSm1stCompanyHonorGuardSquadron' | 'valSm1stCompanyForbidden' | 'valSmForlornBrothers' | 'valSmExpandedArmory'
   | 'valSmOneCaptain' | 'valSmOneMasterOfSanctity' | 'valSmOneChiefLibrarian'
-  | 'valDeCoordRaidNoDracon' | 'valDeCoordRaidNoHaemonculus' | 'valDeCoordRaidNoSuccubus'
   | 'valDeCoordRaidTraitCoven' | 'valDeCoordRaidTraitKabal' | 'valDeCoordRaidTraitCult'
   // Social modal tabs
   | 'tabMyArmies' | 'tabCommunity' | 'tabFriends' | 'tabPrefs' | 'tabAccount'
@@ -1301,7 +1300,6 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valOnlyOneFamily: '{unit}: only one {family} per model ({items}).',
     valAbaddonMarks: 'Abaddon\'s Chosen: four HQ selections must each have a different Mark of Chaos ({n} different so far).',
     valMustSelectMark: '{scope}: {unit} must select the Mark of {mark}.',
-    valAllyNeedsHqUpgrade: '{scope}: requires an HQ "{unit}" with the "{option}" upgrade.',
     valPointsCapUnit: '{unit}: only {cap} allowed at {pts} points (one for each full {step}); the list has {n}.',
     valPilotScion: 'Pilot: each Knight needs a Scion of its own (Knights: {knights}, Scions: {scions}).',
     valFreebladeSingle: 'Freeblade: a single Scion and a single Knight (the list has {scions} and {knights}).',
@@ -1346,6 +1344,9 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valUnitNeedsChaosArchetype: '{unit}: only Chaos armies may take it, and this army is not Chaos (Traitor Guard, Renegades and Dark Mechanicum make it one).',
     valArchetypeNotInAllowedList: 'Archetype "{archetype}": {unit} is not in the allowed unit list.',
     valArchetypeSlotNotAllowed: 'Archetype "{archetype}": {slot} units are not allowed ({unit}).',
+    valArchetypeMovement: 'Archetype "{archetype}": {unit} is not allowed because of its Movement (see the archetype\'s rules).',
+    valArchetypeRequiresItem: 'Archetype "{archetype}": {unit} must be equipped with {item}.',
+    valArchetypeOneAssassin: 'Archetype "{archetype}": only a single {unit} assassin may be taken.',
     valArchetypeRequiresHqUnit: 'Archetype "{archetype}": requires at least 1 {hqUnit} as HQ.',
     valArchetypeRequiresHqUpgrade: 'Archetype "{archetype}": requires at least 1 {hqUnit} with the {upgrade} upgrade as HQ.',
     valArchetypeTroopsRatioCap: 'Archetype "{archetype}": only {allowed} other Troop selection(s) allowed (have {have}) for {anchorCount} {anchorUnit}.',
@@ -1371,15 +1372,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSkirmishHqOncePerArmy: 'Skirmish: {unit} may not take a "once per army" upgrade — {upgrade}.',
     valTroopsRatioFail: '{label}: {havePts} of the {needPts} pts required ({pct}% of the {limit} pt limit).',
     valTroopsRatioOk: '{label}: {havePts} pts (≥{needPts} required).',
-    valAllyArchetypeUnitNotAllowed: 'Allied archetype "{archetype}": {unit} is not allowed.',
-    valAllyArchetypeNotInAllowedList: 'Allied archetype "{archetype}": {unit} is not in the allowed unit list.',
-    valAllyArchetypeSlotNotAllowed: 'Allied archetype "{archetype}": {slot} units are not allowed ({unit}).',
-    valAllyArchetypeRequiresHqUnit: 'Allied archetype "{archetype}": requires at least 1 {hqUnit} as HQ.',
-    valAllyArchetypeHqNotAllowed: 'Allied archetype "{archetype}": {unit} cannot be HQ (only {allowed}).',
-    valAllyArchetypeNoVetAbilities: 'Allied archetype "{archetype}": {unit} has no veteran abilities and cannot be included.',
-    valAllyArchetypeForcedMarkConflict: 'Allied archetype "{archetype}": {unit} has a locked mark ({lockedMark}) incompatible with {forcedMark}.',
-    valAllyNoLegacy: 'Allied archetype "{archetype}": no Legacy is allowed.',
-    valAllyNoTraits: 'Allied archetype "{archetype}": no Traits are allowed.',
+    valOfTheAlly: 'Allied: {text}',
     valAllyTroopsRatioFail: 'Allied archetype "{archetype}": {label} must be ≥25% of the ally\'s own total ({pct}%, need {needPts} pts).',
     valAllyTroopsRatioOk: 'Allied archetype "{archetype}": {label} {pct}% (≥25%).',
     valSkirmishUniqueLimit: 'Skirmish: only 1 Unique armory item allowed per army (have {count}: {names}).',
@@ -1420,11 +1413,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valAlliedRatioExceedsTroops: 'Allied: {slot} ({used}) exceeds Troops ({troops}) — 1 {slot} per Troop unit.',
     valMarkNotAllowedHq: '{unit}: Mark {mark} not allowed (HQ is {hqMark}).',
     valLockedMarkIncompatibleHq: '{unit}: Locked mark {mark} incompatible with HQ {hqMark}.',
-    valMarkNotAllowedAllyHq: "{unit}: Mark {mark} not allowed (Allied detachment's HQ is {hqMark}).",
-    valLockedMarkIncompatibleAllyHq: "{unit}: Locked mark {mark} incompatible with Allied detachment's HQ {hqMark}.",
     valOnlyTwoTraits: 'Only {max} Army Trait(s) allowed (have {count}).',
     valVeteranRequired: '{unit}: requires at least 1 veteran ability.',
-    valUndividedLegacyRestriction: '{legacy}: {unit} must be Undivided (current: {mark}).',
     valSkirmishArchetypeNotAllowed: 'Skirmish: the archetype "{name}" is not available in Skirmish.',
     valSkirmishLegacyNotAllowed: 'Skirmish: the Legacy "{name}" is not available in Skirmish.',
     valSkirmishAllyTroops: 'Skirmish allies must include exactly {need} Troops unit (have {have}).',
@@ -1470,9 +1460,6 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSmOneCaptain: 'Only one Captain or Captain Dreadnought per army.',
     valSmOneMasterOfSanctity: 'Only one Master of Sanctity or Chaplain Dreadnought per army.',
     valSmOneChiefLibrarian: 'Only one Chief Librarian or Librarian Dreadnought per army.',
-    valDeCoordRaidNoDracon: 'Coordinated Raid: must include one Dracon (or Archon).',
-    valDeCoordRaidNoHaemonculus: 'Coordinated Raid: must include one Haemonculus (or Master Haemonculus).',
-    valDeCoordRaidNoSuccubus: 'Coordinated Raid: must include one Succubus (or Master Succubus).',
     valDeCoordRaidTraitCoven: 'Coordinated Raid: must pick one <Coven> trait (ᶜᵒ).',
     valDeCoordRaidTraitKabal: 'Coordinated Raid: must pick one <Kabal> trait (ᴷ).',
     valDeCoordRaidTraitCult: 'Coordinated Raid: must pick one <Wyches> trait (ᶜᵘ).',
@@ -2612,7 +2599,6 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valOnlyOneFamily: '{unit}: nur ein(e) {family} pro Modell ({items}).',
     valAbaddonMarks: 'Abaddon\'s Chosen: Vier HQ-Auswahlen müssen jeweils eine andere Mark of Chaos haben (bisher {n} verschiedene).',
     valMustSelectMark: '{scope}: {unit} muss die Mark of {mark} wählen.',
-    valAllyNeedsHqUpgrade: '{scope}: benötigt ein HQ „{unit}“ mit der Aufwertung „{option}“.',
     valPointsCapUnit: '{unit}: nur {cap} bei {pts} Punkten erlaubt (eine je volle {step}); die Liste hat {n}.',
     valPilotScion: 'Pilot: Jeder Knight braucht einen eigenen Scion (Knights: {knights}, Scions: {scions}).',
     valFreebladeSingle: 'Freeblade: ein einziger Scion und ein einziger Knight (die Liste hat {scions} und {knights}).',
@@ -2657,6 +2643,9 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valUnitNeedsChaosArchetype: '{unit}: nur Chaos-Armeen dürfen sie nehmen, und diese Armee ist nicht Chaos (Traitor Guard, Renegades und Dark Mechanicum machen sie dazu).',
     valArchetypeNotInAllowedList: 'Archetyp „{archetype}": {unit} steht nicht auf der erlaubten Einheitenliste.',
     valArchetypeSlotNotAllowed: 'Archetyp „{archetype}": {slot}-Einheiten sind nicht erlaubt ({unit}).',
+    valArchetypeMovement: 'Archetyp „{archetype}": {unit} ist wegen seiner Bewegung nicht erlaubt (siehe Regeln des Archetyps).',
+    valArchetypeRequiresItem: 'Archetyp „{archetype}": {unit} muss mit {item} ausgerüstet sein.',
+    valArchetypeOneAssassin: 'Archetyp „{archetype}": Es darf nur ein einziger {unit}-Assassine gewählt werden.',
     valArchetypeRequiresHqUnit: 'Archetyp „{archetype}": benötigt mindestens 1 {hqUnit} als HQ.',
     valArchetypeRequiresHqUpgrade: 'Archetyp „{archetype}": benötigt mindestens 1 {hqUnit} mit dem Upgrade {upgrade} als HQ.',
     valArchetypeTroopsRatioCap: 'Archetyp „{archetype}": nur {allowed} weitere Truppen-Auswahl(en) erlaubt (haben {have}) für {anchorCount} {anchorUnit}.',
@@ -2682,15 +2671,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSkirmishHqOncePerArmy: 'Skirmish: {unit} darf kein „einmal pro Armee“-Upgrade nehmen — {upgrade}.',
     valTroopsRatioFail: '{label}: {havePts} von {needPts} benötigten Pkt ({pct}% der {limit}-Punkte-Grenze).',
     valTroopsRatioOk: '{label}: {havePts} Pkt (≥{needPts} benötigt).',
-    valAllyArchetypeUnitNotAllowed: 'Verbündeter Archetyp „{archetype}": {unit} ist nicht erlaubt.',
-    valAllyArchetypeNotInAllowedList: 'Verbündeter Archetyp „{archetype}": {unit} steht nicht auf der erlaubten Einheitenliste.',
-    valAllyArchetypeSlotNotAllowed: 'Verbündeter Archetyp „{archetype}": {slot}-Einheiten sind nicht erlaubt ({unit}).',
-    valAllyArchetypeRequiresHqUnit: 'Verbündeter Archetyp „{archetype}": benötigt mindestens 1 {hqUnit} als HQ.',
-    valAllyArchetypeHqNotAllowed: 'Verbündeter Archetyp „{archetype}": {unit} darf nicht HQ sein (nur {allowed}).',
-    valAllyArchetypeNoVetAbilities: 'Verbündeter Archetyp „{archetype}": {unit} hat keine Veteranenfähigkeiten und kann nicht aufgenommen werden.',
-    valAllyArchetypeForcedMarkConflict: 'Verbündeter Archetyp „{archetype}": {unit} hat ein gesperrtes Mal ({lockedMark}), unvereinbar mit {forcedMark}.',
-    valAllyNoLegacy: 'Verbündeter Archetyp „{archetype}": kein Legacy erlaubt.',
-    valAllyNoTraits: 'Verbündeter Archetyp „{archetype}": keine Eigenschaften erlaubt.',
+    valOfTheAlly: 'Verbündete: {text}',
     valAllyTroopsRatioFail: 'Verbündeter Archetyp „{archetype}": {label} muss ≥25% der eigenen Gesamtpunkte des Verbündeten sein ({pct}%, benötigt {needPts} Pkt).',
     valAllyTroopsRatioOk: 'Verbündeter Archetyp „{archetype}": {label} {pct}% (≥25%).',
     valSkirmishUniqueLimit: 'Skirmish: nur 1 einzigartiges Rüstkammer-Item pro Armee erlaubt (haben {count}: {names}).',
@@ -2731,11 +2712,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valAlliedRatioExceedsTroops: 'Verbündete: {slot} ({used}) überschreitet Truppen ({troops}) — 1 {slot} pro Truppen-Einheit.',
     valMarkNotAllowedHq: '{unit}: Mal {mark} nicht erlaubt (HQ ist {hqMark}).',
     valLockedMarkIncompatibleHq: '{unit}: gesperrtes Mal {mark} unvereinbar mit HQ {hqMark}.',
-    valMarkNotAllowedAllyHq: '{unit}: Mal {mark} nicht erlaubt (HQ der verbündeten Abteilung ist {hqMark}).',
-    valLockedMarkIncompatibleAllyHq: '{unit}: gesperrtes Mal {mark} unvereinbar mit dem HQ der verbündeten Abteilung {hqMark}.',
     valOnlyTwoTraits: 'Nur {max} Armee-Eigenschaft(en) erlaubt (haben {count}).',
     valVeteranRequired: '{unit}: erfordert mindestens 1 Veteranenfähigkeit.',
-    valUndividedLegacyRestriction: '{legacy}: {unit} muss Ungeteilt sein (aktuell: {mark}).',
     valSkirmishArchetypeNotAllowed: 'Skirmish: Der Archetyp „{name}“ ist in Skirmish nicht verfügbar.',
     valSkirmishLegacyNotAllowed: 'Skirmish: Die Legacy „{name}“ ist in Skirmish nicht verfügbar.',
     valSkirmishAllyTroops: 'Skirmish-Verbündete müssen genau {need} Troops-Einheit enthalten (vorhanden: {have}).',
@@ -2781,9 +2759,6 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSmOneCaptain: 'Nur ein Captain oder Dreadnought-Captain pro Armee.',
     valSmOneMasterOfSanctity: 'Nur ein Meister der Heiligkeit oder Kaplan-Dreadnought pro Armee.',
     valSmOneChiefLibrarian: 'Nur ein Oberbibliothekar oder Bibliothekar-Dreadnought pro Armee.',
-    valDeCoordRaidNoDracon: 'Koordinierter Überfall: muss einen Dracon (oder Archon) enthalten.',
-    valDeCoordRaidNoHaemonculus: 'Koordinierter Überfall: muss einen Haemonculus (oder Meister-Haemonculus) enthalten.',
-    valDeCoordRaidNoSuccubus: 'Koordinierter Überfall: muss eine Succubus (oder Meister-Succubus) enthalten.',
     valDeCoordRaidTraitCoven: 'Koordinierter Überfall: muss ein <Coven>-Merkmal (ᶜᵒ) wählen.',
     valDeCoordRaidTraitKabal: 'Koordinierter Überfall: muss ein <Kabal>-Merkmal (ᴷ) wählen.',
     valDeCoordRaidTraitCult: 'Koordinierter Überfall: muss ein <Wyches>-Merkmal (ᶜᵘ) wählen.',
@@ -3923,7 +3898,6 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valOnlyOneFamily: '{unit}: solo un {family} por modelo ({items}).',
     valAbaddonMarks: 'Abaddon\'s Chosen: cuatro selecciones de HQ deben tener cada una una Mark of Chaos distinta (de momento {n} distintas).',
     valMustSelectMark: '{scope}: {unit} debe elegir la Mark of {mark}.',
-    valAllyNeedsHqUpgrade: '{scope}: requiere un HQ «{unit}» con la mejora «{option}».',
     valPointsCapUnit: '{unit}: solo se permiten {cap} a {pts} puntos (una por cada {step} completos); la lista tiene {n}.',
     valPilotScion: 'Pilot: cada Knight necesita su propio Scion (Knights: {knights}, Scions: {scions}).',
     valFreebladeSingle: 'Freeblade: un solo Scion y un solo Knight (la lista tiene {scions} y {knights}).',
@@ -3968,6 +3942,9 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valUnitNeedsChaosArchetype: '{unit}: solo los ejércitos del Caos pueden tomarla, y este ejército no lo es (Traitor Guard, Renegades y Dark Mechanicum lo convierten en uno).',
     valArchetypeNotInAllowedList: 'Arquetipo "{archetype}": {unit} no está en la lista de unidades permitidas.',
     valArchetypeSlotNotAllowed: 'Arquetipo "{archetype}": las unidades de {slot} no están permitidas ({unit}).',
+    valArchetypeMovement: 'Arquetipo "{archetype}": {unit} no está permitida por su Movimiento (mira las reglas del arquetipo).',
+    valArchetypeRequiresItem: 'Arquetipo "{archetype}": {unit} debe llevar {item}.',
+    valArchetypeOneAssassin: 'Arquetipo "{archetype}": solo se puede llevar un asesino {unit}.',
     valArchetypeRequiresHqUnit: 'Arquetipo "{archetype}": requiere al menos 1 {hqUnit} como HQ.',
     valArchetypeRequiresHqUpgrade: 'Arquetipo "{archetype}": requiere al menos 1 {hqUnit} con la mejora {upgrade} como HQ.',
     valArchetypeTroopsRatioCap: 'Arquetipo "{archetype}": solo {allowed} selección(es) de Tropas adicionales permitidas (tienes {have}) por {anchorCount} {anchorUnit}.',
@@ -3993,15 +3970,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSkirmishHqOncePerArmy: 'Skirmish: {unit} no puede coger una mejora “una vez por ejército” — {upgrade}.',
     valTroopsRatioFail: '{label}: {havePts} de los {needPts} pts necesarios ({pct}% del límite de {limit} pts).',
     valTroopsRatioOk: '{label}: {havePts} pts (≥{needPts} necesarios).',
-    valAllyArchetypeUnitNotAllowed: 'Arquetipo aliado "{archetype}": {unit} no está permitido.',
-    valAllyArchetypeNotInAllowedList: 'Arquetipo aliado "{archetype}": {unit} no está en la lista de unidades permitidas.',
-    valAllyArchetypeSlotNotAllowed: 'Arquetipo aliado "{archetype}": las unidades de {slot} no están permitidas ({unit}).',
-    valAllyArchetypeRequiresHqUnit: 'Arquetipo aliado "{archetype}": requiere al menos 1 {hqUnit} como HQ.',
-    valAllyArchetypeHqNotAllowed: 'Arquetipo aliado "{archetype}": {unit} no puede ser HQ (solo {allowed}).',
-    valAllyArchetypeNoVetAbilities: 'Arquetipo aliado "{archetype}": {unit} no tiene habilidades veteranas y no puede incluirse.',
-    valAllyArchetypeForcedMarkConflict: 'Arquetipo aliado "{archetype}": {unit} tiene una marca bloqueada ({lockedMark}) incompatible con {forcedMark}.',
-    valAllyNoLegacy: 'Arquetipo aliado "{archetype}": no se permite ningún Legado.',
-    valAllyNoTraits: 'Arquetipo aliado "{archetype}": no se permiten Rasgos.',
+    valOfTheAlly: 'Aliados: {text}',
     valAllyTroopsRatioFail: 'Arquetipo aliado "{archetype}": {label} debe ser ≥25% del total propio del aliado ({pct}%, se necesitan {needPts} pts).',
     valAllyTroopsRatioOk: 'Arquetipo aliado "{archetype}": {label} {pct}% (≥25%).',
     valSkirmishUniqueLimit: 'Skirmish: solo se permite 1 objeto Único de armería por ejército (tienes {count}: {names}).',
@@ -4042,11 +4011,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valAlliedRatioExceedsTroops: 'Aliado: {slot} ({used}) excede las Tropas ({troops}) — 1 {slot} por unidad de Tropas.',
     valMarkNotAllowedHq: '{unit}: Marca {mark} no permitida (el HQ es {hqMark}).',
     valLockedMarkIncompatibleHq: '{unit}: Marca bloqueada {mark} incompatible con el HQ {hqMark}.',
-    valMarkNotAllowedAllyHq: '{unit}: Marca {mark} no permitida (el HQ del destacamento aliado es {hqMark}).',
-    valLockedMarkIncompatibleAllyHq: '{unit}: Marca bloqueada {mark} incompatible con el HQ del destacamento aliado {hqMark}.',
     valOnlyTwoTraits: 'Solo se permiten {max} Rasgo(s) de Ejército (tienes {count}).',
     valVeteranRequired: '{unit}: requiere al menos 1 habilidad veterana.',
-    valUndividedLegacyRestriction: '{legacy}: {unit} debe ser Indiviso (actual: {mark}).',
     valSkirmishArchetypeNotAllowed: 'Skirmish: el arquetipo «{name}» no está disponible en Skirmish.',
     valSkirmishLegacyNotAllowed: 'Skirmish: la Legacy «{name}» no está disponible en Skirmish.',
     valSkirmishAllyTroops: 'Los aliados en Skirmish deben incluir exactamente {need} unidad de Troops (hay {have}).',
@@ -4092,9 +4058,6 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSmOneCaptain: 'Solo un Captain o Captain Dreadnought por ejército.',
     valSmOneMasterOfSanctity: 'Solo un Master of Sanctity o Chaplain Dreadnought por ejército.',
     valSmOneChiefLibrarian: 'Solo un Chief Librarian o Librarian Dreadnought por ejército.',
-    valDeCoordRaidNoDracon: 'Incursión Coordinada: debe incluir un Dracon (o Archon).',
-    valDeCoordRaidNoHaemonculus: 'Incursión Coordinada: debe incluir un Haemonculus (o Maestro Haemonculus).',
-    valDeCoordRaidNoSuccubus: 'Incursión Coordinada: debe incluir una Succubus (o Maestra Succubus).',
     valDeCoordRaidTraitCoven: 'Incursión Coordinada: debe elegir un rasgo de <Coven> (ᶜᵒ).',
     valDeCoordRaidTraitKabal: 'Incursión Coordinada: debe elegir un rasgo de <Kabal> (ᴷ).',
     valDeCoordRaidTraitCult: 'Incursión Coordinada: debe elegir un rasgo de <Wyches> (ᶜᵘ).',

@@ -1,3 +1,4 @@
+import { codexFor, datasheetCodex, detachmentsOf, stateFor } from './detachment';
 import { validatePlatoonRatios } from './validation/platoonRatios';
 import { validateAlliedArchetypeRules } from './validation/alliedArchetypeRules';
 import { validateArchetypeRules } from './validation/archetypeRules';
@@ -13,6 +14,7 @@ import { engagementFor } from './engagements';
 import { getArchetypeRule, getEffectiveSlotFor } from './archetypes';
 import { applyVariantSlotOverride, hasSlotOptIn } from './slotOverrides';
 import { removedUnitNote } from './unitRenames';
+import { validateDetachmentRules } from './validation/detachmentRules';
 import { validateSpaceMarines } from './codex_space_marines/validator';
 import { validateDarkEldar } from './codex_dark_eldar/validator';
 import { findArmoryItem, resolveUnitProfile } from './resolver';
@@ -66,8 +68,7 @@ function _getAllowedDiscKeys(
   const isSMFaction = data.faction === 'Space Marines';
 
   // Mirrors PsychicModal: a "counts as Chaos" archetype (Traitor Guard, Dark Mechanicum) REPLACES
-  // this faction's disciplines with the granting faction's. `data` is the allied faction's own
-  // FactionData for allied entries, which never carries archetype_armory — so allies keep theirs.
+  // this faction's disciplines with the granting faction's.
   const chaosGrant = data.archetype_armory?.grantsMarks ? data.archetype_armory : null;
 
   const factionDiscs = Object.entries(chaosGrant ? chaosGrant.disciplines : (data.disciplines ?? {})).filter(([name]) => {
@@ -299,7 +300,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
   // stack — it is an invalid build. See _engine.md §10 (single-slot primitive).
   for (const item of state.army) {
     const armours = item.armory
-      .map(a => findArmoryItem(data, a)?.armourKeyword)
+      .map(a => findArmoryItem(codexFor(item, state.alliedFaction, data), a)?.armourKeyword)
       .filter((k): k is string => !!k);
     // The rule is one armour PER MODEL, but each purchase is one model's, so a five-model squad
     // legitimately holds five. Counting selections against 1 called a Chosen squad with five
@@ -390,7 +391,16 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
   }
 
   // ── validateArchetypeRules: see src/engine/validation/archetypeRules.ts ──
-  const { summoningExcl, freeSlots, aopState, aopMult, blackCrusadeActive } = validateArchetypeRules({ rule, items, T, state, data, isSupplItem, alliedData, eng, alliesShareAop, total });
+  const { summoningExcl, freeSlots, aopState, aopMult } = validateArchetypeRules({ rule, items, T, state, data, isSupplItem, alliedData, eng, alliesShareAop, total });
+
+  // ── The rules of one detachment, asked for the main army and for the allied one: see src/engine/validation/detachmentRules.ts ──
+  for (const d of detachmentsOf(state, data, isIntegratedSuppl)) {
+    const own: ValidationItem[] = [];
+    validateDetachmentRules({ rule: getArchetypeRule(d.state.archetype, d.state.legacy, d.state.legacy2, d.state.legacy3), items: own, T, state: d.state, data: d.codex, isSupplItem: i => !d.ally && isSupplItem(i) });
+    if (d.codex.faction === 'Space Marines') own.push(...validateSpaceMarines(d.state, d.codex, language));
+    if (d.codex.faction === 'Dark Eldar') own.push(...validateDarkEldar(d.state, d.codex, language));
+    items.push(...(d.ally ? own.map(i => ({ ...i, text: T('valOfTheAlly', { text: i.text }) })) : own));
+  }
 
   // ── validateAlliedArchetypeRules: see src/engine/validation/alliedArchetypeRules.ts ──
   validateAlliedArchetypeRules({ state, items, T, data, eng });
@@ -455,37 +465,30 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
   }
 
   // ── validatePlatoonRatios: see src/engine/validation/platoonRatios.ts ──
-  validatePlatoonRatios({ state, items, T, rule, eng, data, alliesShareAop, summoningExcl, freeSlots, isIntegratedSuppl, aopState, aopMult, language, alliedData, blackCrusadeActive });
+  validatePlatoonRatios({ state, items, T, rule, eng, data, alliesShareAop, summoningExcl, freeSlots, isIntegratedSuppl, aopState, aopMult, language, alliedData });
 
   // ── F1: Psychic discipline-scope validation ───────────────────────────────
   // Guards against pasted/imported JSON with powers on non-psykers or from
   // disciplines the unit cannot access (scope mirrors PsychicModal filtering).
   for (const entry of state.army) {
     if (!entry.powers.length) continue;
-    // A genuine, user-picked Allied Detachment only — NOT a same-army supplement injection
-    // (Horus Heresy, Legio Titanicus, Daemonkin, ...), which stays scoped to the primary's own
-    // data/archetype/legacy (its units already live in data.allied[factionSource], merged in by
-    // injectArchetypeFaction — see effectiveArchetypeFor/effectiveLegacyFor in points.ts for the
-    // same distinction, and ArmoryModal.tsx's isTrueAllyUnit for the identical fix there).
-    const isTrueAllyEntry = !!(state.alliedFaction && isAlliedEntry(entry, state.alliedFaction));
-    const entryData = isTrueAllyEntry ? (alliedData ?? data) : data;
-    const entryArchetype = effectiveArchetypeFor(entry, state);
-    const entryLegacy = effectiveLegacyFor(entry, state);
-    const entryLegacy2 = isTrueAllyEntry ? '' : state.legacy2;
-
-    const u = resolveUnit(entry, entryData);
+    // The unit's own detachment, and the disciplines of the codex its datasheet is from (a Changecaster's are Chaos Daemons'), as the psychic
+    // picker reads them; a supplement that rides on its host's Armory keeps the host's.
+    const codex = codexFor(entry, state.alliedFaction, data), own = stateFor(entry, state, data), sheet = datasheetCodex(entry, state.alliedFaction, data);
+    const entryData = sheet.inherits_parent_armory ? codex : sheet;
+    const u = resolveUnit(entry, data);
     if (!u) continue;
 
     // `u.is_psyker` is the raw datasheet flag — a unit can BECOME a psyker at roster time
     // (Mark of Tzeentch on a Character, or a paid "may be a psyker" option group), and the
     // profile resolver is the only place that knows. Checking the raw flag wrongly invalidated
     // every legal Tzeentch character carrying powers (Discord 2026-07-18).
-    if (!resolveUnitProfile(entry, u, state, entryData).effectivePsyker) {
+    if (!resolveUnitProfile(entry, u, state, data).effectivePsyker) {
       items.push({ type: 'error', text: T('valPowersNotPsyker', { unit: entry.unitName }) });
       continue;
     }
 
-    const allowedKeys = _getAllowedDiscKeys(u, entry, entryData, entryArchetype, entryLegacy, entryLegacy2);
+    const allowedKeys = _getAllowedDiscKeys(u, entry, entryData, own.archetype, effectiveLegacyFor(entry, state), own.legacy2);
     for (const pw of entry.powers) {
       if (!allowedKeys.has(pw.disciplineName)) {
         items.push({
@@ -496,14 +499,6 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
         });
       }
     }
-  }
-
-  // ── Faction-specific validators ──────────────────────────────────────────
-  if (state.faction === 'Space Marines') {
-    items.push(...validateSpaceMarines(state, data, language));
-  }
-  if (state.faction === 'Dark Eldar') {
-    items.push(...validateDarkEldar(state, data, language));
   }
 
   if (items.length === 0) items.push({ type: 'ok', text: T('valArmyValid') });

@@ -47,6 +47,16 @@ export function lowMoveEmbarkBlockReason(unit: Unit, rule: ArchetypeRule | null)
   return `Movement ${m}" (<12") and no transport option — this archetype requires units with M<12" to start embarked.`;
 }
 
+/** Why an archetype with a Movement limit does not allow this unit (Artillery Company), or null. */
+function tooFastBlockReason(unit: Unit, rule: ArchetypeRule | null): string | null {
+  const max = rule?.maxMovement, m = unitMovementInches(unit);
+  return max !== undefined && m !== null && m > max ? `Movement ${m}" - this archetype allows no unit with more than ${max}" Movement.` : null;
+}
+
+/** Why the archetype does not allow this unit because of how it moves, or null. The catalogue greys it out, the validator names it in the list. */
+export const movementBlockReason = (unit: Unit, rule: ArchetypeRule | null): string | null =>
+  lowMoveEmbarkBlockReason(unit, rule) ?? tooFastBlockReason(unit, rule) ?? mobilityEmbarkBlockReason(unit, rule);
+
 const abilityTokens = (unit: Unit): string[] => (unit.abilities ?? []).flatMap(a => String(a).includes(':') ? [] : String(a).split(',')).map(t => t.trim().toLowerCase());
 /** Anti-Grav on the datasheet's plain ability line, or a Flyer unit type. */
 export function hasAntiGravOrIsFlyer(unit: Unit): boolean {

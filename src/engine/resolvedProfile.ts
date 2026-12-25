@@ -3,7 +3,7 @@
  * Split out of resolver.ts without changing a line of logic.
  */
 import type { Model, Weapon, DroneType } from '../types/data';
-import type { EquipMods } from './equipMods';
+import type { ChosenWeaponEffect, EquipMods } from './equipMods';
 import type { WeaponBoost } from './weaponBoostText';
 import type { ChaosMark } from '../types/keywords';
 
@@ -113,6 +113,8 @@ export interface ResolvedProfile {
   /** Ids of the Armory selections whose numeric weapon boost (+Strength, +shots, +range...) was bought by the squad's
    *  Champion/Sergeant: they change only his own copy of the weapon, never every copy in the squad (Flash Gitz "More Boom!"). */
   championBoostSelIds?: string[];
+  /** What each Armory purchase aimed at one weapon gives it, by the purchase's id (chosenWeaponText.ts). */
+  chosenWeaponEffects?: Map<string, ChosenWeaponEffect>;
   /** Mark-derived ability injections (e.g. Warded, Warpflamer) — shown with "Mark" badge. */
   injectedAbilities: string[];
   /**

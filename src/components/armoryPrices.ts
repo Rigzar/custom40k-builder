@@ -4,7 +4,7 @@
  */
 import type { Unit, ArmoryItem } from '../types/data';
 import { weaponBaseName } from '../utils/weaponName';
-import { namedWeaponsBlockedBy, weaponTargetKind } from '../engine/equipMods';
+import { givesMasterCrafted, namedWeaponsBlockedBy, weaponTargetKind } from '../engine/equipMods';
 
 
 /** Horus Heresy "Crusade weapon" (ᵀ, +10 pts): the item's own desc names 5 mutually-exclusive
@@ -83,7 +83,7 @@ export function targetsFor(arm: ArmoryItem, all0: string[], melee: string[], not
   // "Can not be applied to named weapons: ..." (the Crusade weapon of the Horus Heresy books): those weapons are not offered.
   const blocked = namedWeaponsBlockedBy(arm.desc);
   // An item that hands out "Master-crafted" is never offered a grenade or an Ammo(x) weapon (Core Rules, Master-crafted).
-  if (/master-crafted/i.test(arm.desc ?? '')) for (const n of notMasterCraftable) blocked.add(weaponBaseName(n).toLowerCase());
+  if (givesMasterCrafted(arm)) for (const n of notMasterCraftable) blocked.add(weaponBaseName(n).toLowerCase());
   const all = blocked.size ? all0.filter(w => !blocked.has(weaponBaseName(w).toLowerCase())) : all0;
   const kind = weaponTargetKind(arm.desc);
   if (kind === 'all') return all;

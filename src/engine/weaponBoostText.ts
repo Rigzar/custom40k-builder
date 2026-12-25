@@ -11,12 +11,19 @@
  * Not read here: the Eldar Exarch Powers, which belong to one model of the squad (EXARCH_POWER_EFFECTS); "One weapon of the model ..." (the player points at it) and "All melee weapons gain the "X" ability" with no number in it,
  * which parseWeaponAbilityGrant already covers.
  */
+import { numberOf } from '../utils/numberWords';
+import { splitSentences } from '../utils/sentences';
+
 export interface WeaponBoost {
-  target: { kind: 'ranged' | 'melee' } | { family: string } | { weapon: string };
+  target: { kind: 'ranged' | 'melee' | 'all' } | { family: string } | { weapon: string };
   s: number; ap: number; d: number; at: number;
   abilities: string[];
   /** "changes its type to "Assault 2"". */
   type?: string;
+  /** "have four times the range" */
+  rangeTimes?: number;
+  /** "improve the AP of all your weapons by 1 to a maximum of -4": the best AP it may reach. */
+  apBest?: number;
   /** "Only works on weapons with Strength 4 or below." */
   maxS?: number;
 }
@@ -28,7 +35,12 @@ const DEPENDS = /\b(?:against|within|if|when|while|until|during|once|one of the 
 
 export function readWeaponBoost(text: string | null | undefined): WeaponBoost | null {
   const desc = text ?? '';
-  for (const sentence of desc.split(/(?<=[.!])\s+|\n/)) {
+  const blank = { s: 0, ap: 0, d: 0, at: 0, abilities: [] };
+  const times = /\ball (\w+?)s? of the model have (two|three|four) times the range/i.exec(desc);
+  if (times) return { ...blank, target: { family: times[1] + 's?' }, rangeTimes: numberOf(times[2]) };
+  const allAp = /\bimprove the AP of all your weapons by (\d+)(?: to a maximum of (-\d+))?/i.exec(desc);
+  if (allAp) return { ...blank, target: { kind: 'all' }, ap: -parseInt(allAp[1], 10), apBest: allAp[2] ? parseInt(allAp[2], 10) : undefined };
+  for (const sentence of splitSentences(desc)) {
     const m = SUBJECT.exec(sentence.replace(/[.\s]+$/, ''));
     if (!m || DEPENDS.test(sentence)) continue;
     const target = targetOf(m[1], sentence);
@@ -48,6 +60,36 @@ export function readWeaponBoost(text: string | null | undefined): WeaponBoost | 
     if (numbers || ('weapon' in target && boost.abilities.length)) return boost;
   }
   return null;
+}
+
+const STAT_WORD = /^(?:Strength|Toughness|Wounds?|Initiative|Attacks?|Leadership|Movement|Damage|AP|AT|AV|WS|BS|Weapon Skill|Ballistic Skill|Ward|Armou?r)\b(?!\s*\()/i;
+/**
+ * The abilities a "gains ..." clause names, in quotes or bare: 'the "Shred" ability', "Precision(5+) and cumulative -2 AP", "+1 Strength and Decimate".
+ * The sheets write both, and an ability without its quotes used to be missed.
+ */
+export function abilitiesGranted(clause: string): string[] {
+  const quoted = [...clause.matchAll(/["“]([^"”]+)["”]/g)].map(m => m[1].replace(/[,.;:]+$/, '').trim());
+  if (quoted.length) return quoted;
+  return clause.replace(/[+-]\d+"?\s+[A-Za-z]+/g, '').split(/,|\band\b/)
+    .map(x => x.trim().replace(/^(?:(?:an?|the|cumulative|additional|ability|instance of)\s+)+/i, '').replace(/\s+(?:abilit(?:y|ies)|trait|special rule|rule)$/i, '').trim())
+    .filter(x => /^[A-Z][A-Za-z!&' -]*(?:\([^()]*\))?$/.test(x) && !STAT_WORD.test(x) && !/^Ward\(/i.test(x));
+}
+
+/**
+ * "All melee attacks of the model gain Poison(2+)", 'All ranged weapons gain the "Anti-Air" ability', "All ranged attacks by this model and its
+ * attached unit have the Seeking ability": the ability every such weapon of the bearer gets. Null when the text gives none.
+ */
+export function readAllWeaponsAbility(text: string | null | undefined): { which: string; ability: string } | null {
+  const desc = text ?? '';
+  const m = /\bAll\s+(ranged|melee|bolt|arc|rad|heavy)?\s*(weapons?|attacks?)\b.*\b(?:gains?|have)\b(.*)/i.exec(desc);
+  if (!m) return null;
+  const which = (m[1] ?? '').toLowerCase();
+  const quoted = /["']([^"']+)["']/.exec(m[3]);
+  if (quoted && /^weapon/i.test(m[2])) return { which, ability: quoted[1] };
+  const sentence = splitSentences(desc).find(s => /\bAll\s/i.test(s)) ?? desc;
+  if (DEPENDS.test(sentence)) return null;
+  const bare = abilitiesGranted(m[3].split('.')[0]);
+  return bare.length ? { which, ability: bare[0] } : null;
 }
 
 function targetOf(subject: string, sentence: string): WeaponBoost['target'] | null {

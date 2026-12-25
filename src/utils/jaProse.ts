@@ -23,7 +23,7 @@ export function setProseTable(t: Record<string, string> | null) {
   CACHE.clear();
   if (!t) { RE = null; return; }
   const keys = Object.keys(t).filter(k => k.length >= 3 && /[a-z]/.test(k)).sort((a, b) => b.length - a.length);
-  RE = new RegExp(`(?<![A-Za-z0-9'’-])(?:${keys.map(esc).join('|')})(?![A-Za-z0-9'’-])`, 'gi');
+  RE = new RegExp(`(^|[^A-Za-z0-9'’-])(${keys.map(esc).join('|')})(?![A-Za-z0-9'’-])`, 'gi');
 }
 
 /** The text with every name it contains in katakana; the text itself when the table is not there yet. */
@@ -31,7 +31,7 @@ export function jaProse(text: string): string {
   if (!TABLE || !RE || !text) return text;
   const hit = CACHE.get(text);
   if (hit !== undefined) return hit;
-  const out = text.replace(RE, m => TABLE![norm(m)] ?? m);
+  const out = text.replace(RE, (_, before: string, m: string) => before + (TABLE![norm(m)] ?? m));
   CACHE.set(text, out);
   return out;
 }

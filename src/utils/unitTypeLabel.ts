@@ -28,13 +28,13 @@ const TYPES: Row[] = [
   ['only', 'nur', 'solo', 'только', 'のみ'],
 ];
 const COL: Record<string, number> = { de: 1, es: 2, ru: 3, ja: 4 };
-const RES = TYPES.map(r => ({ row: r, re: new RegExp(`(?<![A-Za-z])${r[0].replace(/[-]/g, '[- ]?')}(?![A-Za-z])`, 'gi') }));
+const RES = TYPES.map(r => ({ row: r, re: new RegExp(`(^|[^A-Za-z])${r[0].replace(/[-]/g, '[- ]?')}(?![A-Za-z])`, 'gi') }));
 
 export function unitTypeLabel(language: Language, raw: string): string {
   const c = COL[language];
   if (!c || !raw) return raw;
   let out = raw;
   // longest names first (the table is ordered that way), each only on text not already replaced
-  for (const { row, re } of RES) out = out.replace(re, row[c]);
+  for (const { row, re } of RES) out = out.replace(re, (_, before: string) => before + row[c]);
   return out;
 }

@@ -1,3 +1,4 @@
+import { stateFor } from '../engine/detachment';
 import { isAlliedEntry } from '../types/army';
 import type { RosterEntry, ArmorySelection, TraitSelection } from '../types/army';
 import { useState, useEffect, useRef } from 'react';
@@ -232,7 +233,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   // data user is the integrated HH supplement, whose host is the primary army).
   const itemArchetype = effectiveArchetypeFor(item, store);
   const hhLegionMark = data.faction.startsWith('Horus Heresy:') && !item.factionSource ? hhMarkFor(effectiveLegacyFor(item, store), data.faction, u) : null;
-  const itemLegacies = [effectiveLegacyFor(item, store), item.factionSource && isAlliedEntry(item, store.alliedFaction) ? '' : (getArchetypeRule(store.archetype ?? '')?.legacy2ArmoryOnly ? '' : store.legacy2)].filter(Boolean) as string[];
+  const itemLegacies = [effectiveLegacyFor(item, store), getArchetypeRule(itemArchetype ?? '')?.legacy2ArmoryOnly ? '' : data ? stateFor(item, store, data).legacy2 : store.legacy2].filter(Boolean) as string[];
   const hasMarkGroup = u.option_groups.some(g =>
     g.constraint.type === 'mark' &&
     isOptionAvailable(g.available_if, effectiveMark ?? null, keywords, data.faction, itemArchetype, !!item.blackCrusadeHQ || hasAllMarksVariant(item, u)));

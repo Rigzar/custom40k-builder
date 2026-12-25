@@ -9,7 +9,7 @@ import { ValidationPanel } from './components/ValidationPanel';
 import { ArmyList } from './components/ArmyList';
 import { LandingPage } from './components/LandingPage';
 import { FactionStep } from './components/FactionStep';
-import { isAlphaFaction, canSeeFaction } from './data/factionCatalog';
+import { isAlphaFaction } from './data/factionCatalog';
 import { ReviewStep } from './components/ReviewStep';
 import { StepBar, type Step } from './components/StepBar';
 import { FactionSymbol } from './components/FactionSymbol';
@@ -19,10 +19,7 @@ import { validateArmy } from './engine/validators';
 import { computeUnitPoints, resolveUnit, effectiveArchetypeFor, effectiveLegacyFor } from './engine/points';
 import { getArchetypeRule } from './engine/archetypes';
 import { getArmySymbolPair } from './utils/getArmySymbolUrl';
-import { getAssassinAccessAlignment, chamberMilitantOrdo } from './engine/keywords';
-import { retinueFactionKeys } from './engine/legendaryRetinue';
-import { broughtFactionKeys } from './engine/broughtUnits';
-import { ironLordGuardKeys } from './engine/ironLordGuard';
+import { useSupportCodices } from './hooks/useSupportCodices';
 import type { FactionData } from './types/data';
 import { FACTION_LOADERS } from './data/loaders';
 import { useSavedArmies, type SavedArmy, AUTOSAVE_ID, AUTOSAVE_DISMISSED_KEY } from './hooks/useSavedArmies';
@@ -177,8 +174,8 @@ export default function App() {
   const store = useArmyStore();
   const { setData, data, army, armyName, setArmyName, faction, engagement, pointLimit, setEngagement, setPointLimit,
           hqMark, archetype, legacy, legacy2, traitPool, importRoster,
-          alliedFaction, alliedData, alliedArchetype, alliedLegacy, alliedTraitPool, alliedHqMark, setAlliedData,
-          injectArchetypeFaction, injectAlliedArchetypeFaction } = store;
+          alliedFaction, alliedArchetype, alliedLegacy, alliedTraitPool, alliedHqMark, setAlliedData,
+        } = store;
 
   // Always land on the front door on a fresh page load/reload — never auto-resume straight
   // into the builder, even if a prior session left a faction selected in sessionStorage.
@@ -387,136 +384,9 @@ export default function App() {
     if (alliedFaction) setStep('units');
   }, [alliedFaction]);
 
-  // Archetype / legacy / native-ally faction loader
-  useEffect(() => {
-    if (!data) return;
-    const rule = getArchetypeRule(archetype);
-    const legacyGrant = [legacy, legacy2]
-      .map(name => data.legacies.find(l => l.name === name)?.grants_faction)
-      .find((k): k is string => !!k);
-    const assassinKey = getAssassinAccessAlignment(data.faction) ? 'assassins' : null;
-    const chamberMilitantKey = chamberMilitantOrdo(data.faction, archetype) ? 'inquisition' : null;
-    const keys = [...new Set(
-      [rule?.alliedFaction, legacyGrant, ...(data.intrinsic_allies ?? []), assassinKey, chamberMilitantKey, ...retinueFactionKeys(data.faction, archetype), ...broughtFactionKeys(data), ...ironLordGuardKeys(data.faction, legacy, legacy2)]
-        .filter((k): k is string => !!k)
-    )];
-    for (const key of keys) {
-      if (data.allied?.[key]) continue;
-      const loader = loaders[key];
-      if (!loader) continue;
-      const sharedArmoryLabel = rule?.alliedFaction === key ? rule.sharedSupplementArmory : undefined;
-      loader()
-        .then(m => injectArchetypeFaction(key, m as FactionData, sharedArmoryLabel))
-        .catch(e => console.error('Error loading archetype/legacy/native-ally faction data', e));
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [archetype, legacy, legacy2, data?.faction]);
-
-  // Archetype-granted FOREIGN ARMORY (armory-only, no units): IG "Traitor Guard"/AdMech "Dark
-  // Mechanicum" → CSM, "Brood Brothers" → GSC, "Gue'vesa" → Tau. ArmoryModal loads this faction
-  // for its own tab, but the resolver needs it in the store too, otherwise items bought there
-  // cost points and grant nothing (Discord 2026-07-18: CSM Daemon weapon on Traitor Guard).
-  useEffect(() => {
-    if (!data) return;
-    const archRule = getArchetypeRule(archetype);
-    const fk = archRule?.armoryOnlyFaction;
-    if (!fk || !loaders[fk]) { store.injectArchetypeArmory(null); return; }
-    loaders[fk]()
-      .then(m => store.injectArchetypeArmory(m as FactionData, !!archRule?.grantsMarkPurchase))
-      .catch(e => console.error('Error loading archetype-granted armory faction', e));
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [archetype, data?.faction]);
-
-  // Archetype-granted FOREIGN TRAIT LIST (no units, no armoury): Space Marines' "Renegades" may
-  // take one of its two Traits from the Chaos Space Marines list. The list has to reach the
-  // STORE, not just the picker: `computeTraitSelections` looks every selected trait's definition
-  // up in `data.traits`, and one it cannot find is charged for and does nothing.
-  useEffect(() => {
-    if (!data) return;
-    const fk = getArchetypeRule(archetype)?.foreignTraitFaction;
-    if (!fk || !loaders[fk]) { store.injectForeignTraits(null); return; }
-    loaders[fk]()
-      .then(m => store.injectForeignTraits((m as FactionData).traits, (m as FactionData).faction))
-      .catch(e => console.error('Error loading archetype-granted trait faction', e));
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [archetype, data?.faction]);
-
-  // Red Corsairs "Reaver Lord" (CSM 1.03): "Select a single item from any Space Marine or Chaos
-  // Space Marine Armory for the stated cost." The Chaos armouries are already loaded; the Space
-  // Marine ones are another codex, so they are fetched only when the Legacy that unlocks the Red
-  // Corsairs Armory is actually chosen, and parked as BORROW-ONLY — no tab, nothing purchasable
-  // on its own, just reachable so the borrowed item resolves and prices like any other.
-  // Blood Ravens "I.O.U" (Space Marines, Legacy of Aurelia): "Select one weapon or equipment item
-  // from the (Legacy) Armory of any other army" — same borrow-only parking, but the pool is every
-  // OTHER codex, so they are all fetched (only when that Legacy is chosen).
-  useEffect(() => {
-    if (!data || data.faction !== 'Space Marines' || legacy !== 'Legacy of Aurelia') return;
-    let live = true;
-    Promise.all(Object.entries(loaders).filter(([k]) => k !== 'space_marines' && canSeeFaction(k, canSeeAlpha)).map(([, l]) => l().catch(() => null)))
-      .then(all => {
-        if (!live) return;
-        const out: Record<string, import('./types/data').Armory> = {};
-        for (const m of all) {
-          const fd = m as FactionData | null;
-          if (!fd?.armory_general) continue;
-          out[`${fd.faction} — General`] = fd.armory_general;
-          for (const [k, v] of Object.entries(fd.armory_legions ?? {})) out[`${fd.faction} — ${k}`] = v;
-        }
-        store.injectBorrowableArmories(out);
-      });
-    return () => { live = false; store.injectBorrowableArmories(null); };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [legacy, data?.faction, canSeeAlpha]);
-
-  useEffect(() => {
-    if (!data || data.faction !== 'Chaos Space Marines' || legacy !== 'Legacy of the Tyrant') {
-      if (data?.faction !== 'Space Marines') store.injectBorrowableArmories(null);  // SM's I.O.U effect owns it
-      return;
-    }
-    loaders['space_marines']()
-      .then(m => {
-        const sm = m as FactionData;
-        const out: Record<string, import('./types/data').Armory> = {
-          'Space Marines — General': sm.armory_general,
-        };
-        for (const [k, v] of Object.entries(sm.armory_legions ?? {})) out[`Space Marines — ${k}`] = v;
-        store.injectBorrowableArmories(out);
-      })
-      .catch(e => console.error('Error loading the Space Marine armoury for the Reaver Lord', e));
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [legacy, data?.faction]);
-
-  // Mirrors the effect above, but for the Allied Detachment's OWN archetype-granted intrinsic
-  // ally (e.g. CSM "Plaguehost" chosen as the ally's archetype → Chaos Daemons with Mark of
-  // Nurgle) — the ally's catalogue needs the exact same lazy-load, keyed on the ally's own
-  // archetype instead of the primary's.
-  useEffect(() => {
-    if (!alliedData) return;
-    const rule = getArchetypeRule(alliedArchetype ?? '');
-    const key = rule?.alliedFaction;
-    if (!key || alliedData.allied?.[key]) return;
-    const loader = loaders[key];
-    if (!loader) return;
-    loader()
-      .then(m => injectAlliedArchetypeFaction(key, m as FactionData))
-      .catch(e => console.error('Error loading allied detachment\'s own archetype-granted ally faction data', e));
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [alliedArchetype, alliedData?.faction]);
-
-  // The allied detachment's own foreign-armory grant (an allied IG "Traitor Guard" -> the Chaos Space Marines armouries and
-  // disciplines). The primary's twin is the effect above; the ally's has to reach alliedData, which is what an allied unit reads.
-  useEffect(() => {
-    if (!alliedData) return;
-    const archRule = getArchetypeRule(alliedArchetype ?? '');
-    const fk = archRule?.armoryOnlyFaction;
-    if (!fk || !loaders[fk]) { store.injectAlliedArchetypeArmory(null); return; }
-    let live = true;
-    loaders[fk]()
-      .then(m => { if (live) store.injectAlliedArchetypeArmory(m as FactionData, !!archRule?.grantsMarkPurchase); })
-      .catch(e => console.error('Error loading the allied detachment\'s archetype-granted armory faction', e));
-    return () => { live = false; };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [alliedArchetype, alliedData?.faction]);
+  // What each detachment's archetype, Legacy and codex open from other codices.
+  useSupportCodices('main', canSeeAlpha);
+  useSupportCodices('ally', canSeeAlpha);
 
   // One-time migration: if the old localStorage 'custom40k-army' key has an army (left over
   // from before the sessionStorage switch), rescue it as an autosave so the user doesn't lose
@@ -688,7 +558,7 @@ export default function App() {
     const stateSnapshot = {
       armyName: baseName, faction: savedFaction, engagement, pointLimit, hqMark, archetype, legacy, legacy2, legacy3: store.legacy3, traitSubChoices: store.traitSubChoices, traitPool, army,
       campaignTraitBonus: store.campaignTraitBonus, campaignId: store.campaignId, campaignFaction: store.campaignFaction,
-      alliedFaction, alliedArchetype, alliedLegacy, alliedTraitPool, alliedHqMark,
+      alliedFaction, alliedArchetype, alliedLegacy, alliedLegacy2: store.alliedLegacy2, alliedTraitPool, alliedHqMark,
     };
 
     if (loggedIn) {
@@ -738,7 +608,7 @@ export default function App() {
       savedAt: Date.now(),
       totalPts: total,
       unitCount: army.length,
-      state: getSerializableState({ armyName: name, faction: savedFaction, engagement, pointLimit, hqMark, archetype, legacy, legacy2, legacy3: store.legacy3, traitSubChoices: store.traitSubChoices, traitPool, army, campaignTraitBonus: store.campaignTraitBonus, campaignId: store.campaignId, campaignFaction: store.campaignFaction, alliedFaction, alliedArchetype, alliedLegacy, alliedTraitPool, alliedHqMark, experimental: store.experimental }),
+      state: getSerializableState({ armyName: name, faction: savedFaction, engagement, pointLimit, hqMark, archetype, legacy, legacy2, legacy3: store.legacy3, traitSubChoices: store.traitSubChoices, traitPool, army, campaignTraitBonus: store.campaignTraitBonus, campaignId: store.campaignId, campaignFaction: store.campaignFaction, alliedFaction, alliedArchetype, alliedLegacy, alliedLegacy2: store.alliedLegacy2, alliedTraitPool, alliedHqMark, experimental: store.experimental }),
     };
 
     saveArmy(entry);

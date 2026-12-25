@@ -17,6 +17,7 @@
  * them, and then a unit moves here and its function goes. Do not add a unit that an old function already covers: it would be
  * counted twice.
  */
+import { numberOf } from '../utils/numberWords';
 import type { RosterEntry } from '../types/army';
 import type { Unit } from '../types/data';
 
@@ -64,8 +65,7 @@ export const exactAnchor = (faction: string, unitName: string) => !!EXACT_ANCHOR
 
 const norm = (s: string) => s.replace(/[“”"']/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 
-const NUMBER: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
-const count = (w: string) => NUMBER[w.toLowerCase()] ?? Number(w);
+const count = (w: string) => numberOf(w) ?? Number(w);
 
 const SLOT_WORD: Record<string, SlotKey> = { hq: 'hq', elite: 'elites', 'fast attack': 'fa', 'heavy support': 'hs' };
 
@@ -81,7 +81,7 @@ function parseAnchor(raw: string): Anchor {
   // "Archon" is the Dark Eldar leader title; the sheet means any HQ selection by it and by "Dracon (HQ)".
   if (hqMarked || /^(HQ|Archon)$/i.test(text)) return { hq: true };
   // "Master Shaper or unit of Kroot Carnivores", "Cultists unit": the anchor is the unit name without the filler words.
-  return { units: text.split(/,|\bor\b|\band\b|\//i).map(s => s.trim().replace(/^unit of\s+/i, '').replace(/(?<!type)\s+units?$/i, '').trim()).filter(Boolean) };
+  return { units: text.split(/,|\bor\b|\band\b|\//i).map(s => s.trim().replace(/^unit of\s+/i, '').replace(/(^|type)?\s+units?$/i, (m, before) => (before ? m : '')).trim()).filter(Boolean) };
 }
 
 /** The limit sentences of one datasheet that name THIS unit as their subject. */

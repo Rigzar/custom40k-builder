@@ -179,7 +179,7 @@ export const CSM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
       type: 'unit_ability',
       name: 'Blind Rage',
       desc: 'This unit must move toward the nearest enemy during its activation and must charge if able.',
-      applies_to: 'creature',
+      applies_to: 'all',
     },
   ],
 

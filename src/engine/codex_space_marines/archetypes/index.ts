@@ -35,6 +35,7 @@ export const SM_ARCHETYPES: Record<string, ArchetypeRule> = {
   '1st Company': { ...BASE,
     troopsRemap: ['Honor Guard', 'Terminator Squad'],
     notAdvisors: ['Honor Guard'],
+    grants: [{ abilities: ['Objective secured!'] }],
     notes: [
       'Restricted to: 1x Captain Dreadnought or Lieutenant, 1x Chaplain (or Dreadnought), 1x Emperor\'s Champion, 1x Librarian (or Dreadnought), 1x Ancient, 1x Apothecary, 1x Company Champion, Deathwing Knights, Dreadnoughts, Honor Guard, 1x Judicar, 1x Techmarine, Terminator Squads, Land Raiders, Repulsors, Drop Pods.',
       'Honor Guard and Terminator Squads count as Troops.',
@@ -102,8 +103,7 @@ export const SM_ARCHETYPES: Record<string, ArchetypeRule> = {
   // "- The army has access to everything from the Horus Heresy Legiones Astartes supplement.
   //  - Only Troops from the Horus Heresy Space Marine Supplement count towards the 25%."
   'Legion SM': { ...BASE,
-    troopsRemap: ['Legion Breacher Squad', 'Legion Tactical Squad', 'Legion Tactical Support Squad'],
-    troopsCount: 'remap',
+    troopsCount: 'supplement',
     alliedFaction: 'horus_heresy', alliedMarkFilter: 'all',
     // Gives the Horus Heresy supplement its own ArmoryModal tab (same alliedFaction key doubling
     // as armoryOnlyFaction — see the identical fix + full explanation on codex_csm's 'Legion').
@@ -120,8 +120,7 @@ export const SM_ARCHETYPES: Record<string, ArchetypeRule> = {
   // "When taken as a supplement to Space Marines, all Infantry squads gain the 'They Shall Know No Fear' ability" (resolver) and
   // "only units without <Traitor> may be taken" (validator).
   'Legion SM draft': { ...BASE,
-    troopsRemap: ['Legion Breacher Squad', 'Legion Tactical Squad', 'Legion Tactical Support Squad'],
-    troopsCount: 'remap',
+    troopsCount: 'supplement',
     alliedFaction: 'horus_heresy_loyal', alliedMarkFilter: 'all',
     grantsAbilityToSupplement: { ability: 'They Shall Know No Fear', unitType: 'Infantry' },
     armoryOnlyFaction: 'horus_heresy_loyal',

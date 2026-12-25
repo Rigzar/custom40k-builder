@@ -2,13 +2,14 @@
  * Split out of validateArmy() in validators.ts without changing a line of logic: this section only reads the locals it is handed in `ctx`
  * and pushes its findings into `ctx.items`.
  */
+import { codexFor, stateFor } from '../detachment';
 import type { Engagement } from '../engagements';
 import type { ValidationItem } from '../validators';
 import type { FactionData } from '../../types/data';
 import type { ArmyState } from '../../types/army';
 import { computeUnitPoints, resolveUnit, effectiveArchetypeFor, effectiveLegacyFor, effectiveRuleFor, groupConstraint, swarmControllersBonus, factionForEntry } from '../points';
 import { t } from '../../i18n';
-import { getArchetypeRule, getEffectiveSlotFor, cleanArchetypeName } from '../archetypes';
+import { getEffectiveSlotFor } from '../archetypes';
 import { findArmoryItem, resolveUnitProfile } from '../resolver';
 import { enforcerWeaponBonus, enforcerCount, supportSystemCap, supportSystemsOwned } from '../../lib/supportSystems';
 import { wardSaveIn } from '../equipMods';
@@ -17,7 +18,6 @@ import { choicesTaken, expandWholeUnitChoices, isWholeUnitChoice, overdrawnWeapo
 import { everyCap, perNCap } from '../optionCaps';
 import { skirmishBigWeapons } from '../skirmishDamage';
 import { skirmishPrintedStats } from '../skirmishRules';
-import { validateArchetypeComposition } from './archetypeComposition';
 
 export interface ValidateAlliedArchetypeRulesCtx {
   state: ArmyState;
@@ -29,32 +29,13 @@ export interface ValidateAlliedArchetypeRulesCtx {
 
 export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCtx): void {
   const { state, items, T, data, eng } = ctx;
-  // The allied detachment's own archetype: the same composition check as the main army's, on the ally's units.
-  if (state.alliedFaction && state.alliedArchetype) {
-    const allyRule = getArchetypeRule(state.alliedArchetype);
-    const allyLabel = cleanArchetypeName(state.alliedArchetype);
-    if (allyRule) validateArchetypeComposition(allyRule, true, state, data, T, items);
-
-    if (allyRule?.noLegacy && state.alliedLegacy) {
-      items.push({ type: 'error', text: T('valAllyNoLegacy', { archetype: allyLabel }) });
-    }
-    if (allyRule?.noTraits && state.alliedTraitPool.length > 0) {
-      items.push({ type: 'error', text: T('valAllyNoTraits', { archetype: allyLabel }) });
-    }
-
-    // NOTE: Core Rules L1476 "At least 25% of the played points have to be spent on Troop units"
-    // applies ONLY to the primary army's AOP. The Allied Detachment AOP (L1825-1832) only requires
-    // 1-2 Troop units by count — no percentage minimum. The count minimum is enforced above by the
-    // ALLIED_AOP slot minimum (min=1). No percentage check is applied here.
-  }
-
   // Core Rules 1.39, Extra Attack(x): "A model may only benefit from extra attacks from one Armoury weapon." Buying two such weapons
   // (two Pairs of lightning claws, claws plus a Servo arm) is legal, but only one of them adds attacks, so the second is money for nothing.
   for (const item of state.army) {
     if (item.armory.length < 2) continue;
     const names = item.armory
       .filter(sel => sel.section === 'weapons')
-      .map(sel => findArmoryItem(data, sel))
+      .map(sel => findArmoryItem(codexFor(item, state.alliedFaction, data), sel))
       .filter((ai): ai is NonNullable<typeof ai> => !!ai && /Extra Attack/i.test(String((ai as { abilities?: string }).abilities ?? '')))
       .map(ai => ai.name);
     if (names.length > 1) items.push({ type: 'warn', text: T('valExtraAttackOneArmory', { unit: item.unitName, weapons: names.join(', ') }) });
@@ -67,7 +48,7 @@ export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCt
     const uniqueArmoryCount: Record<string, number> = {};
     for (const item of state.army) {
       for (const sel of item.armory) {
-        const ai = findArmoryItem(data, sel);
+        const ai = findArmoryItem(codexFor(item, state.alliedFaction, data), sel);
         if (ai && isUniqueItem(ai.desc)) {
           uniqueArmoryCount[ai.name] = (uniqueArmoryCount[ai.name] ?? 0) + 1;
         }
@@ -211,7 +192,7 @@ export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCt
             if ((item.optionQty?.[gi]?.[ci] ?? 0) > 0 && (c.effect?.stat_mod ?? []).some(m => m.stat === stat && Math.sign(m.delta) === sign)) names.push(c.name);
           }));
           for (const a of item.armory) {
-            const ai = findArmoryItem(data, a);
+            const ai = findArmoryItem(codexFor(item, state.alliedFaction, data), a);
             if ((ai?.effect?.stat_mod ?? []).some(m => m.stat === stat && Math.sign(m.delta) === sign)) names.push(a.itemName);
           }
           return names.join(', ') || 'an upgrade';
@@ -234,7 +215,7 @@ export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCt
         const equipItems = item.armory
           .filter(a => a.section === 'equipment')
           .map(a => {
-            const found = findArmoryItem(data, a);
+            const found = findArmoryItem(codexFor(item, state.alliedFaction, data), a);
             return { name: a.itemName, desc: found?.desc ?? '', armourKeyword: found?.armourKeyword, typeEffect: found?.effect };
           });
         const mods = parseEquipMods(equipItems, u.armourKeyword);
@@ -242,7 +223,7 @@ export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCt
         // 2+ armour save gained from equipment
         if (mods.armorSave !== null && mods.armorSave <= 2) {
           const culprit = item.armory.find(a => {
-            const ai = findArmoryItem(data, a);
+            const ai = findArmoryItem(codexFor(item, state.alliedFaction, data), a);
             return ai?.desc && /2\+\s+armo/i.test(ai.desc);
           });
           items.push({ type: 'error', text: T('valSkirmishArmourSaveGain', { unit: item.unitName, culprit: culprit?.itemName ?? 'equipment' }) });
@@ -251,7 +232,7 @@ export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCt
         // 4+ or better invuln save gained from equipment
         if (mods.invulnSave !== null && mods.invulnSave <= 4) {
           const culprit = item.armory.find(a => {
-            const ai = findArmoryItem(data, a);
+            const ai = findArmoryItem(codexFor(item, state.alliedFaction, data), a);
             const v = wardSaveIn(ai?.desc);
             return v !== null && v <= 4;
           });
@@ -269,7 +250,7 @@ export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCt
 
         // Weapon Damage 3+ from any bought weapon item
         for (const sel of item.armory.filter(a => a.section === 'weapons')) {
-          const ai = findArmoryItem(data, sel);
+          const ai = findArmoryItem(codexFor(item, state.alliedFaction, data), sel);
           if (!ai) continue;
           const checkD = (d: string | undefined) => d && parseInt(d) >= 3;
           if (checkD(ai.d) || (ai.profiles ?? []).some(p => checkD(p.d))) {
@@ -290,12 +271,13 @@ export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCt
     const n = enforcerCount(u, item);
     if (n === 0) continue;
     const wg = u.option_groups.findIndex(g => enforcerWeaponBonus(u, item, g) > 0);
-    const cap = supportSystemCap(u, item, data, state.traitPool);
+    const codex = codexFor(item, state.alliedFaction, data);
+    const cap = supportSystemCap(u, item, codex, stateFor(item, state, data).traitPool);
     if (wg < 0 || cap === null) continue;
     const g = u.option_groups[wg];
     const baseW = g.constraint.type === 'fixed_max' ? (g.constraint.max ?? 0) : (g.constraint.count_per_n ?? 1) * Math.floor(item.size / (g.constraint.per_n ?? 1));
     const usedW = Object.entries(item.optionQty?.[wg] ?? {}).reduce((s, [k, v]) => (k === '__inline' ? s : s + (Number(v) || 0)), 0);
-    const extraS = Math.max(0, supportSystemsOwned(u, item, data) - (cap - n));
+    const extraS = Math.max(0, supportSystemsOwned(u, item, codex) - (cap - n));
     if (Math.max(0, usedW - baseW) + extraS > n) items.push({ type: 'error', text: T('valEnforcerOneExtra', { unit: item.customName || item.unitName }) });
   }
 
@@ -330,7 +312,7 @@ export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCt
         // An `independent_choices` group caps EVERY choice at 1, `per_model` included: that flag
         // scales the price by headcount, it does not let a second copy be bought.
         const perChoiceCap = (_ci?: string) => 1;
-        const max = (gc.max ?? (g.independent_choices ? 1 : 0)) + swarmControllersBonus(g, data.drones, state.traitPool) + enforcerWeaponBonus(u, item, g);
+        const max = (gc.max ?? (g.independent_choices ? 1 : 0)) + swarmControllersBonus(g, codexFor(item, state.alliedFaction, data).drones, stateFor(item, state, data).traitPool) + enforcerWeaponBonus(u, item, g);
         const qtys = Object.entries(item.optionQty?.[gi] ?? {}).filter(([k]) => k !== '__inline');
         if (g.independent_choices) {
           const over = qtys.find(([k, v]) => (v ?? 0) > perChoiceCap(k));

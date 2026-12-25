@@ -141,7 +141,9 @@ export async function runDataHealth(): Promise<HealthFinding[]> {
       check('hqAllowed', rule.hqAllowed);
       check('grantVetAbilities', rule.grantVetAbilities);
       check('grantsCommandSquad', rule.grantsCommandSquad);
-      check('grantsAbility', rule.grantsAbility?.units);
+      check('grants', rule.grants?.flatMap(g => g.units ?? []));
+      check('requiresHqUnits', rule.requiresHqUnits?.flat());
+      check('requiresItems', rule.requiresItems?.flatMap(x => x.units));
       check('allowedUnitsOnly', rule.allowedUnitsOnly);
       check('troopsCountExclude', rule.troopsCountExclude);
       check('liftsUniqueLimit', rule.liftsUniqueLimit);

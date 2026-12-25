@@ -2,6 +2,7 @@
  * Split out of validateArmy() in validators.ts without changing a line of logic: this section only reads the locals it is handed in `ctx`
  * and pushes its findings into `ctx.items`.
  */
+import { codexFor } from '../detachment';
 import type { AopState } from '../slotUsage';
 import type { FreeSlotAdjustments } from '../freeSlots';
 import type { Engagement } from '../engagements';
@@ -15,18 +16,14 @@ import { ironLordGuardKeys, ironLordGuardEligible } from '../ironLordGuard';
 import type { ArmyState } from '../../types/army';
 import { resolveUnit } from '../points';
 import { t, type Language } from '../../i18n';
-import { SLOT_ORDER, ALLIED_AOP, maxArmyTraits } from '../engagements';
+import { SLOT_ORDER, ALLIED_AOP } from '../engagements';
 import { getArchetypeRule, getEffectiveHqLimits, archetypeSlotBonus } from '../archetypes';
-import { hasAllMarksVariant } from '../slotOverrides';
 import { findArmoryItem } from '../resolver';
-import { secondTraitGate } from '../../lib/legacyGatedChoices';
 import { csmLegacySlotBonus, legacySlotBonusOnly } from '../codex_csm/legacies';
-import { forcedTraits } from '../forcedTraits';
 import { archetypeAllowedInSkirmish, legacyAllowedInSkirmish, SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX } from '../skirmishRules';
 import { PLATOON_ANCHOR_UNIT, PLATOON_MEMBER_LIMITS } from '../codex_imperial_guard/platoon';
 import { getSlotUsage, countEmbarkableSelections, dedicatedTransportCap, AOP_FILL_SLOTS, unitsUnderArchetype, slotUnitsFieldable } from '../slotUsage';
 import { computeAlliedFreeSlotAdjustments, freeSlotsFor } from '../freeSlots';
-import { allowedMarksFor } from '../validators';
 
 export interface ValidatePlatoonRatiosCtx {
   state: ArmyState;
@@ -43,11 +40,10 @@ export interface ValidatePlatoonRatiosCtx {
   aopMult: number;
   language: Language;
   alliedData: FactionData;
-  blackCrusadeActive: boolean;
 }
 
 export function validatePlatoonRatios(ctx: ValidatePlatoonRatiosCtx): void {
-  const { state, items, T, rule, eng, data, alliesShareAop, summoningExcl, freeSlots, isIntegratedSuppl, aopState, aopMult, language, alliedData, blackCrusadeActive } = ctx;
+  const { state, items, T, rule, eng, data, alliesShareAop, summoningExcl, freeSlots, isIntegratedSuppl, aopState, aopMult, language, alliedData } = ctx;
   // ── Imperial Guard "Platoon" grouping ratios (ki-45b) ────────────────────────
   // Rules-owner clarification 2026-06-20: per Platoon Command Squad, 2-5 Infantry Squads,
   // 0-1 Conscript Infantry Platoon, 0-2 Special Weapon Squads, 0-3 Heavy Weapon Teams may be
@@ -213,132 +209,13 @@ export function validatePlatoonRatios(ctx: ValidatePlatoonRatiosCtx): void {
     }
   }
 
-  // Animosity / mark checks — skipped for Black Crusade (it has its own 4-mark validation above).
-  // Animosity of the Gods is a CSM/CD-only mechanic (it only exists where `data.animosity` is
-  // populated) — this used to run unconditionally against EVERY army's `data.animosity` (empty
-  // `{}` for any other faction), which made `allowedMarks` return `[]` and falsely flag every
-  // unit with a mark as "not allowed" — including Imperial Guard's Traitor Guard archetype, which
-  // legitimately grants its own units a Mark of Chaos with no Animosity restriction at all (it's
-  // purely a cost/ability mechanic for IG, never gated by the rivalry table). Guard on the table
-  // actually existing before running this PRIMARY-scoped pass, restricted to primary-scope units.
-  // An Ascended Daemon Prince "always counts as the HQ unit with the highest points value" for Animosity and has
-  // every Mark, so the army's Mark restricts nothing while one is in the list.
-  const ascendedInArmy = state.army.some(i => !i.factionSource && hasAllMarksVariant(i, resolveUnit(i, data)));
-  if (!rule?.noAnimosity && !blackCrusadeActive && !ascendedInArmy && Object.keys(data.animosity).length > 0) {
-    const allowed = allowedMarksFor(state.hqMark, data);
-    for (const item of state.army) {
-      if (item.factionSource) continue;
-      if (item.mark && !allowed.includes(item.mark)) {
-        items.push({
-          type: 'error',
-          text: T('valMarkNotAllowedHq', { unit: item.unitName, mark: item.mark, hqMark: state.hqMark }),
-        });
-      }
-      const u = resolveUnit(item, data);
-      if (u?.locked_mark && !allowed.includes(u.locked_mark)) {
-        if (!rule?.requireForcedMarkOnly) {
-          items.push({
-            type: 'error',
-            text: T('valLockedMarkIncompatibleHq', { unit: item.unitName, mark: u.locked_mark, hqMark: state.hqMark }),
-          });
-        }
-      }
-    }
-  }
-
-  // Same check, scoped to the Allied Detachment's OWN units against ITS OWN army mark — only
-  // meaningful when the ally's own faction is CSM/CD (has its own animosity table). An Allied
-  // Detachment with Black Crusade isn't a thing (that trait is primary-archetype-only), so no
-  // equivalent exemption is needed here.
-  if (state.alliedFaction && alliedData && Object.keys(alliedData.animosity).length > 0) {
-    const allyRuleForAnimosity = getArchetypeRule(state.alliedArchetype);
-    if (!allyRuleForAnimosity?.noAnimosity) {
-      const allyAllowed = allowedMarksFor(state.alliedHqMark ?? 'Undivided', alliedData);
-      for (const item of state.army) {
-        if (!isAlliedEntry(item, state.alliedFaction)) continue;
-        if (item.mark && !allyAllowed.includes(item.mark)) {
-          items.push({
-            type: 'error',
-            text: T('valMarkNotAllowedAllyHq', { unit: item.unitName, mark: item.mark, hqMark: state.alliedHqMark ?? 'Undivided' }),
-          });
-        }
-        const u = resolveUnit(item, data);
-        if (u?.locked_mark && !allyAllowed.includes(u.locked_mark) && !allyRuleForAnimosity?.requireForcedMarkOnly) {
-          items.push({
-            type: 'error',
-            text: T('valLockedMarkIncompatibleAllyHq', { unit: item.unitName, mark: u.locked_mark, hqMark: state.alliedHqMark ?? 'Undivided' }),
-          });
-        }
-      }
-    }
-  }
-
-  // Army trait limit (base 2, plus Legacy/archetype/campaign bonus slots, minus any hard ceiling
-  // the engagement imposes -- Skirmish is capped at 1 Trait). Shared with the store so the picker
-  // and the panel can never disagree about the number.
-  const maxTraits = maxArmyTraits(
-    state.engagement,
-    data.legacies.find(lg => lg.name === state.legacy)?.trait_slot_bonus ?? 0,
-    rule?.archetypeTraitBonus ?? 0,
-    state.campaignTraitBonus ?? 0,
-    data.faction,
-  );
-  for (const tn of state.traitPool) {
-    const tr = data.traits.find(t => t.name === tn);
-    if (tr?.requires_archetype && tr.requires_archetype !== state.archetype) items.push({ type: 'error', text: T('valOnlyWithArchetype', { name: tn, archetype: tr.requires_archetype }) });
-    if (tr?.requires_legacy && tr.requires_legacy !== state.legacy && tr.requires_legacy !== state.legacy2) items.push({ type: 'error', text: T('valTraitNeedsLegacy', { trait: tn, legacy: tr.requires_legacy }) });
-  }
-  const traitGate = secondTraitGate(data.archetypes.find(x => x.name === state.archetype));
-  if (traitGate && state.traitPool.length > 1 && !traitGate.includes(state.traitPool[0])) {
-    items.push({ type: 'error', text: T('valSecondTraitGate', { archetype: state.archetype, a: traitGate[0], b: traitGate[1] }) });
-  }
-  // a Legacy that Skirmish bars for the Traits it names is reported as such below, not as too many Traits
-  if (state.traitPool.length > maxTraits && !(state.engagement === 'skirmish' && forcedTraits(state.legacy))) {
-    items.push({ type: 'error', text: T('valOnlyTwoTraits', { count: state.traitPool.length, max: maxTraits }) });
-  }
-
-  // Imperial Guard "Ministorum World" (codex 1.05): "The army must select two Traits and may then
-  // select a third Trait THAT IS PAID PER UNIT (NOT PER MODEL). That Trait is free." The cost table
-  // marks a per-model Trait with a trailing asterisk ("If point costs are marked with *, then they
-  // must be paid for every Wound or Hull point in the unit"), so the third pick may not carry one.
-  // The store already prices that slot at 0 either way, which is exactly why this needs saying out
-  // loud: without the check a player would get an illegal Trait for free and never be told.
-  if (state.legacy === 'Ministorum World' && state.traitPool.length >= 3) {
-    const third = state.traitPool[2];
-    const def = data.traits.find(t => t.name === third);
-    const perModel = [def?.pts_unit, def?.pts_char, def?.pts_monster, def?.pts_veh]
-      .some(v => typeof v === 'string' && v.trimEnd().endsWith('*'));
-    if (perModel) {
-      items.push({ type: 'error', text: T('valMinistorumThirdTraitPerUnit', { trait: third }) });
-    }
-  }
-
   // veteran_required: unit must have at least 1 veteran ability bought from the armory
   for (const item of state.army) {
     const u = resolveUnit(item, data);
     if (u?.veteran_required) {
-      const hasVetItem = item.armory.some(sel => findArmoryItem(data, sel)?.category === 'veteran');
+      const hasVetItem = item.armory.some(sel => findArmoryItem(codexFor(item, state.alliedFaction, data), sel)?.category === 'veteran');
       if (!hasVetItem) {
         items.push({ type: 'error', text: T('valVeteranRequired', { unit: item.unitName }) });
-      }
-    }
-  }
-
-  // Legacy mark restriction (Hydra, Iron Lord, Night Haunter = Undivided only)
-  const undividedLegacies = ['Legacy of the Hydra', 'Legacy of the Iron Lord', 'Legacy of the Night Haunter', 'Legacy of the Tyrant'];
-  const legacies = [state.legacy, state.legacy2].filter(Boolean);
-  const hasUndividedLegacy = legacies.some(l => undividedLegacies.includes(l));
-  if (hasUndividedLegacy) {
-    for (const item of state.army) {
-      if (item.factionSource) continue; // allied units are not subject to the primary army's legacy mark restriction
-      const u = resolveUnit(item, data);
-      const m = u?.locked_mark ?? item.mark;
-      if (m && m !== 'Undivided') {
-        const restrictingLegacy = legacies.find(l => undividedLegacies.includes(l));
-        items.push({
-          type: 'error',
-          text: T('valUndividedLegacyRestriction', { legacy: restrictingLegacy!, unit: item.unitName, mark: m }),
-        });
       }
     }
   }

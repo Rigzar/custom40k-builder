@@ -3,7 +3,8 @@ import { nm } from '../utils/localName';
 import { useState } from 'react';
 import { localiseAbility } from '../data/coreRules';
 import { useArmyStore } from '../store/army';
-import { ENGAGEMENTS, maxArmyTraits } from '../engine/engagements';
+import { ENGAGEMENTS } from '../engine/engagements';
+import { takesSecondLegacy, traitSlots as traitSlotsOf } from '../engine/detachment';
 import { forcedTraits } from '../engine/forcedTraits';
 import { getArchetypeRule, getEffectiveSlotFor, cleanArchetypeName } from '../engine/archetypes';
 import { archetypeRequiredLegacy, secondTraitGate } from '../lib/legacyGatedChoices';
@@ -49,7 +50,7 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
 
   const data = isAllied ? store.alliedData : store.data;
   const army = store.army;
-  const { engagement, setEngagement, setPointLimit, pointLimit, setHqMark } = store;
+  const { engagement, setEngagement, setPointLimit, pointLimit } = store;
   const [pointDraft, setPointDraft] = useState<string | null>(null);   // typing stays free text; the size is committed on blur / Enter
   const archetype = (isAllied ? store.alliedArchetype : store.archetype) ?? '';
   const legacy = (isAllied ? store.alliedLegacy : store.legacy) ?? '';
@@ -57,7 +58,7 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
   const traitPool = (isAllied ? store.alliedTraitPool : store.traitPool) ?? [];
   const setArchetype = isAllied ? store.setAlliedArchetype : store.setArchetype;
   const setLegacy = isAllied ? store.setAlliedLegacy : store.setLegacy;
-  const setLegacy2 = store.setLegacy2;
+  const setLegacy2 = isAllied ? store.setAlliedLegacy2 : store.setLegacy2;
   const legacy3 = isAllied ? '' : (store.legacy3 ?? '');
   const setLegacy3 = store.setLegacy3;
   const setTraitPool = isAllied ? store.setAlliedTraitPool : store.setTraitPool;
@@ -129,7 +130,7 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
 
   const noLegacy = rule?.noLegacy ?? false;
   const noTraits = rule?.noTraits ?? false;
-  const hasSecondLegacyTrait = !isAllied && (!!rule?.twoLegacies || traitPool.some(n => data.traits.find(t => t.name === n)?.enables_second_legacy));
+  const hasSecondLegacyTrait = takesSecondLegacy(data, archetype, traitPool);
 
   // A trait BORROWED from another codex (Renegades -> Chaos Space Marines) occupies one of the
   // army's normal slots, and only `foreignTraitMax` of them may be borrowed: "Renegades may
@@ -141,14 +142,8 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
   const campaignTraitBonus = isAllied ? 0 : (store.campaignTraitBonus ?? 0);
   // The picker must offer exactly the slots the store will keep and the validator will accept --
   // otherwise Skirmish (capped at 1 Trait) would show two dropdowns and silently discard the
-  // second pick. maxArmyTraits is the one place that number is decided.
-  const traitSlotCount = maxArmyTraits(
-    engagement,
-    data.legacies.find(l => l.name === legacy)?.trait_slot_bonus ?? 0,
-    rule?.archetypeTraitBonus ?? 0,
-    campaignTraitBonus,
-    data.faction,
-  );
+  // second pick. traitSlots is the one place that number is decided.
+  const traitSlotCount = traitSlotsOf(data, { archetype, legacy }, engagement, campaignTraitBonus);
   // "The army can only take a second trait if the first one is A or B" (the HH Legion archetypes): one slot that offers only those two; the rest open once one is taken.
   const traitGate = secondTraitGate(data.archetypes.find(x => x.name === archetype));
   const visibleTraitSlots = traitGate && !(traitPool[0] && traitGate.includes(traitPool[0])) ? Math.min(1, traitSlotCount) : traitSlotCount;
@@ -173,10 +168,6 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
     const need = archetypeRequiredLegacy(data.archetypes.find(x => x.name === a), data.faction);
     if (need && need !== legacy && data.legacies.some(l => l.name === need)) setLegacy(need);
     setArchetype(a);
-    if (!isAllied) {
-      const r = getArchetypeRule(a);
-      if (r?.forcedMark) setHqMark(r.forcedMark as ChaosMark);
-    }
   }
 
   const selectClass = `w-full bg-zinc-950 border border-zinc-700 text-zinc-100 px-3 py-2
@@ -381,8 +372,8 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                         </div>
                       )}
 
-                      {/* 2nd Legacy (primary only — second-legion traits aren't modeled for allies) */}
-                      {!isAllied && (hasSecondLegacyTrait ? (
+                      {/* 2nd Legacy */}
+                      {(hasSecondLegacyTrait ? (
                         <div className="mt-2">
                           <select
                             value={legacy2}

@@ -1,17 +1,19 @@
 import { isAlliedEntry } from '../types/army';
 import type { RosterEntry, ArmyState } from '../types/army';
 import { effectiveKeywords, entryHasKeyword, isSmLegionSupplementEntry } from './keywords';
-import type { Unit, Model, Weapon, FactionData, OptionEffect, DroneType } from '../types/data';
-import { parseEquipMods, isWeaponTrait, extractWeaponGains, isGrantWeapon, extractGrantedWeaponName, weaponCopiesPerModel, requiresWeaponTarget, isEnumerableWeaponChoice, CHOSEN_WEAPON_GRANT_ITEMS, parseEnhancementDelta, CRUSADE_WEAPON_EFFECTS, EXARCH_POWER_EFFECTS, parseOptionText } from './equipMods';
-import type { EquipMods } from './equipMods';
-import { computeUnitPoints, getActiveVariant, getPromotedModel, effectiveArchetypeFor, effectiveLegacyFor, factionForEntry, vetPoolIsDoctrina } from './points';
+import type { Unit, Model, Weapon, FactionData, OptionEffect } from '../types/data';
+import { parseEquipMods, isWeaponTrait, extractWeaponGains, isGrantWeapon, extractGrantedWeaponName, weaponCopiesPerModel, isEnumerableWeaponChoice, parseEnhancementDelta, CRUSADE_WEAPON_EFFECTS, EXARCH_POWER_EFFECTS, parseOptionText } from './equipMods';
+import type { ChosenWeaponEffect, EquipMods } from './equipMods';
+import { computeUnitPoints, getActiveVariant, getPromotedModel, effectiveArchetypeFor, effectiveLegacyFor, factionForEntry, forcedAbilityOf, vetPoolIsDoctrina } from './points';
 import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade } from './deploymentUpgrades';
+import { broughtFrom, codexFor, datasheetCodex, stateFor } from './detachment';
 import { getArchetypeRule, getEffectiveSlot, promotionFragment } from './archetypes';
 import { hhMarkFor } from './codex_horus_heresy/archetypes';
 import { applyPlatoonSlotOverride } from './codex_imperial_guard/platoon';
 import { variantIsHq, hasAllMarksVariant } from './slotOverrides';
 import { weaponBaseName } from '../utils/weaponName';
 import { getTraitEffects } from './traitEffects';
+import { attachedDrones } from './attachedDrones';
 import { effectiveSubfactions, traitRequiredSubfaction } from './codex_dark_eldar/subfaction';
 import { getCombatDrug } from './codex_dark_eldar/combatDrugs';
 import { freeVeteranCap, veteranAbilityItems, veteranAbilityName } from './freeVeterans';
@@ -26,6 +28,8 @@ import type { ChaosMark } from '../types/keywords';
 import type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
 import { armorySources, findArmoryItem, getBuiltInChampion, computeWeaponsToShow } from './loadout';
 import { computeWeaponGroups } from './weaponGroups';
+import { readChosenWeaponEffect } from './chosenWeaponText';
+import { readAllWeaponsAbility, readWeaponBoost } from './weaponBoostText';
 import { boughtWeaponBoosts, isNamedChoiceActive, allWeaponsWargearGrants, parseWeaponAbilityGrant, parseOptionLineGrants, PER_UNIT_OPTION_ALL_WEAPONS_ABILITY_GRANTS, getActiveExarchPowers } from './weaponBoosts';
 export type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
 export { findArmoryItem, isOptionAvailable, splitLoadoutClause, resolveClauseItems, loadoutClauseFor, armoryWeaponTargets, computeWeaponsToShow } from './loadout';
@@ -39,7 +43,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // Allied Detachment units use the allied faction's OWN Army Customisation (Core Rules: "Allies
   // may select their own Army Customisation options"), not the primary faction's archetype.
   const effectiveArchetype = effectiveArchetypeFor(item, state);
-  const rule = getArchetypeRule(effectiveArchetype, effectiveLegacyFor(item, state), item.factionSource && isAlliedEntry(item, state.alliedFaction) ? undefined : state.legacy2);
+  const rule = getArchetypeRule(effectiveArchetype, effectiveLegacyFor(item, state), state.legacy2);
   const keywords = effectiveKeywords(unit, item, rule);
 
   // Points & slot
@@ -71,7 +75,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // purchase a second one" — only for units with an explicit veteran_max (the Doctrina-eligible
   // roster), not units defaulting to the generic fallback of 2.
   const traitVetMaxBonus = unit.veteran_max != null
-    ? state.traitPool.reduce((s, n) => s + ((data.traits ?? []).find(t => t.name === n)?.veteran_max_bonus ?? 0), 0)   // `?? []`: an ally's slice of data.allied has no traits
+    ? state.traitPool.reduce((s, n) => s + ((data.traits ?? []).find(t => t.name === n)?.veteran_max_bonus ?? 0), 0)
     : 0;
   const vetMax = Math.max(0, (unit.veteran_max ?? 2) - (markUsesVetSlot ? 1 : 0) + traitVetMaxBonus);
   const effectiveHasVetAbilities = unit.has_veteran_abilities
@@ -191,12 +195,15 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   const weaponTraitMap = new Map<string, string[]>();
   const championWeaponTraitMap = new Map<string, string[]>();
   const championBoostSelIds: string[] = [];
+  const chosenWeaponEffects = new Map<string, ChosenWeaponEffect>();
   for (const sel of item.armory) {
     if (!sel.targetWeapon || (sel.section !== 'equipment' && sel.section !== 'daemon_weapons')) continue;
     const armItem = findArmoryItem(data, sel, !!unit.is_vehicle);
     if (!armItem) continue;
     const isCharacterScoped = (armItem.p_char != null && armItem.p_unit == null) || championOnlyArmory;
     if (isCharacterScoped && hasCharacterScopedBuyer) championBoostSelIds.push(sel.id);
+    const effect = readChosenWeaponEffect(armItem.desc);
+    if (effect) chosenWeaponEffects.set(sel.id, effect);
   }
   for (const sel of item.armory) {
     if (sel.section !== 'daemon_weapons' || !sel.targetWeapon) continue;
@@ -215,23 +222,13 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // Trait effects — resolved BEFORE the weapon-grant loop and equipMods below, because a trait
   // can hand the unit an Armory item (IG "Heavy Infantry" → Krak grenades + Plate armor) that
   // has to flow through those same two paths to actually reach the profile.
-  // CSM army traits only apply to models with the "Chaos Space Marine" keyword.
-  // Subfaction units (World Eaters, Death Guard, Thousand Sons, Emperor's Children) are excluded.
-  // Allied Detachment units apply their OWN detachment's traits too — item.traits is already
-  // populated from alliedTraitPool by applyArmyTraits, but the old `item.unitName in data.units`
-  // gate silently discarded them for any ally of a DIFFERENT faction (name not in the primary
-  // catalog), so allied trait stat mods/abilities never reached the profile. The CSM-keyword
-  // restriction is evaluated against the item's OWN faction, not the primary's.
-  const isAlliedScopeItem = !!(state.alliedFaction && isAlliedEntry(item, state.alliedFaction));
-  const isMainFaction = !item.factionSource && item.unitName in data.units;
-  // A supplement unit of the army itself (not the allied detachment) that gained the keyword the codex asks for (grantsKeyword).
+  // CSM Traits only apply to models with the "Chaos Space Marine" keyword (not World Eaters, Death Guard, Thousand Sons, Emperor's Children); a unit
+  // brought from a supplement counts once it has the keyword, and a Legiones Astartes unit of a Space Marines army always does.
+  const itemFactionForTraits = data.faction;
+  const brought = broughtFrom(item, state.alliedFaction);
   const hasCSMKeyword = entryHasKeyword(unit, item, 'Chaos Space Marine', rule);
-  const isGrantedSupplementItem = !!item.factionSource && !isAlliedScopeItem && (hasCSMKeyword || isSmLegionSupplementEntry(data.faction, item));
-  const itemFactionForTraits = isAlliedScopeItem
-    ? (FACTION_SLUG_TO_NAME[item.factionSource!] ?? '')
-    : data.faction;
-  const traitsApply = (isMainFaction || isAlliedScopeItem || isGrantedSupplementItem) &&
-    (itemFactionForTraits !== 'Chaos Space Marines' || hasCSMKeyword);
+  const traitsApply = data.faction === 'Chaos Space Marines' ? hasCSMKeyword
+    : (!brought && item.unitName in data.units) || hasCSMKeyword || isSmLegionSupplementEntry(data.faction, { factionSource: brought });
   const traitStatMods: Array<{ stat: string; delta: number }> = [];
   // An archetype can change stats army-wide too (Ratling Company). Same list as the traits,
   // so the card, the print view and the TTS export all honour it with no second code path.
@@ -251,7 +248,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     const infantry = String(unit.unit_type).toLowerCase().includes('infantry');
     for (const ab of unit.is_vehicle ? hhMark.vehicleAbilities : (!hhMark.infantryOnlyAbilities || infantry ? hhMark.creatureAbilities : [])) traitAbilities.push({ traitName: markName, name: ab });
   }
-  const traitWeaponAbilities: Array<{ traitName: string; name: string; weapon_type?: string; if_ability?: string }> = [];
+  const traitWeaponAbilities: Array<{ traitName: string; name: string; weapon_type?: string; if_ability?: string; weapon_name?: RegExp; not_type?: string }> = [];
   let traitRangeDelta = 0;
   const traitRangeByName: Array<{ name: RegExp; delta: number }> = [];
   const traitGrantedItems: string[] = [];
@@ -271,7 +268,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
         if (e.type === 'stat_mod')      traitStatMods.push({ stat: e.stat, delta: e.delta });
         else if (e.type === 'inv_save') traitAbilities.push({ traitName: t.name, name: `${e.value}+ Ward Save` });
         else if (e.type === 'unit_ability')   traitAbilities.push({ traitName: t.name, name: e.name, desc: e.desc });
-        else if (e.type === 'weapon_ability') traitWeaponAbilities.push({ traitName: t.name, name: e.name, weapon_type: e.weapon_type, if_ability: e.if_ability });
+        else if (e.type === 'weapon_ability') traitWeaponAbilities.push({ traitName: t.name, name: e.name, weapon_type: e.weapon_type, if_ability: e.if_ability, weapon_name: e.weapon_name, not_type: e.not_type });
         else if (e.type === 'weapon_range') traitRangeDelta += e.delta;
         else if (e.type === 'weapon_range_by_name') traitRangeByName.push(...e.weapons);
         else if (e.type === 'grant_armory_item') traitGrantedItems.push(e.item);
@@ -542,7 +539,10 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
           (wa.weapon_type === 'ranged'  && !isMelee) ||
           (wa.weapon_type === 'bolt'    && /bolt/i.test(weapon.name));
         const hasRequired = !wa.if_ability || new RegExp(`\\b${wa.if_ability.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(weapon.abilities ?? '');
-        if (applies && hasRequired) {
+        const namedOne = (!wa.weapon_name || wa.weapon_name.test(weapon.name)) && !(wa.not_type && new RegExp(`^${wa.not_type}\\b`, 'i').test(weapon.type ?? ''));
+        // Core Rules: Deflagrate(x+) and Precision(x+) do not work with Blast(x) weapons.
+        const works = !(/^(deflagrate|precision)\b/i.test(wa.name) && /\bblast\(/i.test(weapon.abilities ?? ''));
+        if (applies && hasRequired && namedOne && works) {
           weaponTraitMap.set(weapon.name, [...(weaponTraitMap.get(weapon.name) ?? []), wa.name]);
         }
       }
@@ -568,12 +568,9 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     if (sel.itemName in PER_UNIT_OPTION_ALL_WEAPONS_ABILITY_GRANTS) continue;
     const armItem = findArmoryItem(data, sel, !!unit.is_vehicle);
     if (!armItem?.desc) continue;
-    const desc = armItem.desc;
-    // Match "All [type] weapons ... gain 'X'" or "All [type] weapons ... gain "X""
-    const m = desc.match(/\bAll\s+(ranged|melee|bolt|arc|rad|heavy)?\s*weapons?\b.*\bgain\b.*?["']([^"']+)["']/i);
-    if (!m) continue;
-    const rawType = (m[1] ?? '').toLowerCase();
-    const ability = m[2];
+    const grant = readAllWeaponsAbility(armItem.desc);
+    if (!grant) continue;
+    const { which: rawType, ability } = grant;
     const wtype = rawType === 'ranged' ? 'ranged'
       : rawType === 'melee' ? 'melee'
       : rawType === 'bolt' ? 'bolt'
@@ -612,8 +609,8 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     if (sel.section !== 'equipment' || !sel.targetWeapon) continue;
     const armItem = findArmoryItem(data, sel, !!unit.is_vehicle);
     if (!armItem?.desc) continue;
-    const fixed = CHOSEN_WEAPON_GRANT_ITEMS[sel.itemName];
-    let abilities: string[] = fixed?.abilities ? [...fixed.abilities] : [];
+    const fixed = chosenWeaponEffects.get(sel.id);
+    const abilities: string[] = fixed?.abilities ? [...fixed.abilities] : [];
     const targetW = weapons.find(w => w.name === sel.targetWeapon);
     if (!fixed && sel.itemName === 'Crusade weapon' && sel.chosenPower) {
       // 5 mutually-exclusive named enhancements, each self-contained in the item's own desc —
@@ -637,12 +634,6 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
         const currentAt = targetW?.abilities?.match(/AT\((\d+)\)/i)?.[1];
         abilities.push(`AT(${(currentAt ? parseInt(currentAt, 10) : 0) + atDelta})`);
       }
-    } else if (!fixed && requiresWeaponTarget(armItem.desc)) {
-      // No hardcoded entry — fall back to generic quoted-ability extraction (Foe-smiter
-      // "Shred", Banebolts "Deadly(5+)", Spirit-Sting/Soul-Seeker/Stormshroud/Noctilith weapon
-      // "Soul burn(5+)", Angelsteel weapon "Life curse", Space Marines' own quoted Master-crafted
-      // weapon — every one of these already names its ability in quotes).
-      abilities = extractWeaponGains(armItem.desc);
     }
     if (fixed?.deadlyStack) {
       // SOURCE: "If the weapon already has the rule, increase Deadly(x+) by 1." — a step-up from
@@ -813,9 +804,26 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
       if (granted) pushGrantedWeapon(granted);
     }
   };
+  /** The datasheet's own line for a named upgrade ("Carapace Armor: This model has a 4+ save."). */
+  const lineOf = (name: string) => (unit.abilities ?? []).find(a => { const c = a.indexOf(':'); return c > 0 && _choiceNorm(a.slice(0, c).split(/\r?\n/)[0]) === _choiceNorm(name); });
+  /** Apply what an upgrade's line says it does to the profile. */
+  const applyOptionLine = (line: string, declared: Set<string>, declaresSv: boolean) => {
+    const parsed = parseOptionText(line.slice(line.indexOf(':') + 1), declared);
+    for (const [stat, delta] of Object.entries(parsed.statDeltas)) optionStatMods.push({ stat, delta });
+    if (parsed.armorSave !== null && !declaresSv) {
+      const cur = optionStatSets.SV?.match(/^(\d)\+/)?.[1];
+      if (!cur || parsed.armorSave < parseInt(cur, 10)) optionStatSets.SV = parsed.armorSave + '+';
+    }
+    if (unit.is_vehicle) for (const [side, value] of Object.entries(parsed.armourValues)) optionStatSets[side] = value;
+  };
   for (const [gi, ch] of Object.entries(item.optionQty ?? {})) {
     const g = unit.option_groups[Number(gi)];
     if (!g) continue;
+    // A tick-box of a single vehicle that names its upgrade in the sentence ("May be equipped with 'Eavy plates for +16 points.").
+    if (ch['__inline'] && !g.effect && unit.is_vehicle) {
+      const line = (unit.abilities ?? []).find(a => { const c = a.indexOf(':'); return c > 3 && _choiceNorm(g.header).includes(_choiceNorm(a.slice(0, c))); });
+      if (line) applyOptionLine(line, new Set(), false);
+    }
     const hasAnySelection = Object.entries(ch).some(([ci, qty]) => (ci === '__inline' || !!qty) && !!qty);
     // Group-level effect applies whenever the group has a selection (covers inline toggles).
     // per_copy: a tick-box bought several times (Knight "up to two Construct Shields") adds its stat change once per copy a model carries.
@@ -844,20 +852,21 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
           if (line && !choiceAbilities.includes(line)) choiceAbilities.push(line);
         }
       }
+      // An upgrade of the WHOLE squad that names an Armory item the datasheet does not print ("Eavy armor" of the Cybork Slashas): the Armory's
+      // own line is its rule. One model's item (an icon, a data-tether) is his, and is not written on the squad's row.
+      if (choice && !choice.effect && /\b(?:entire|whole|all models)\b/i.test(g.header) && !lineOf(choice.name)) {
+        const eq = (data.armory_general?.equipment ?? []).find(e => _choiceNorm(e.name) === _choiceNorm(choice.name) && e.desc);
+        if (eq?.desc && !readWeaponBoost(eq.desc)) applyOptionLine(`${eq.name}: ${eq.desc}`, new Set(), false);
+      }
       // The datasheet states the upgrade's stat / save change only as text ("Grasping Pseudopods: The model gains +2 Attacks."): paid for, never shown
       // (found by buying every option and reading the profile). Read it like an Armory item's text, minus the stats the option declares itself.
       if (choice) {
         const declared = new Set((choice.effect?.stat_mod ?? []).map(sm => String(sm.stat).toUpperCase()));
         const declaresSv = (choice.effect?.stat_set ?? []).some(ss => ss.stat === 'SV') || (choice.effect?.stat_exact ?? []).some(se => se.stat === 'SV');
         for (const nm of [choice.name, ...choice.name.split(/\s+&\s+/)]) {
-          const line = (unit.abilities ?? []).find(a => { const c = a.indexOf(':'); return c > 0 && _choiceNorm(a.slice(0, c).split(/\r?\n/)[0]) === _choiceNorm(nm); });
+          const line = lineOf(nm);
           if (!line) continue;
-          const parsed = parseOptionText(line.slice(line.indexOf(':') + 1), declared);
-          for (const [stat, delta] of Object.entries(parsed.statDeltas)) optionStatMods.push({ stat, delta });
-          if (parsed.armorSave !== null && !declaresSv) {
-            const cur = optionStatSets.SV?.match(/^(\d)\+/)?.[1];
-            if (!cur || parsed.armorSave < parseInt(cur, 10)) optionStatSets.SV = parsed.armorSave + '+';
-          }
+          applyOptionLine(line, declared, declaresSv);
           break;
         }
       }
@@ -1042,9 +1051,8 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // detachment (effectiveArchetypeFor above), so an Allied Detachment whose OWN archetype forces
   // an ability shows it too — the old `!item.factionSource` gate wrongly suppressed it for allies
   // (and was redundant for supplement units, whose scoped rule is undefined anyway).
-  if (rule?.forcedAbility && !(rule.forcedAbility.creatureOnly && unit.is_vehicle)) {
-    ruleNotes.push(rule.forcedAbility.name);
-  }
+  const forced = forcedAbilityOf(rule, unit, factionForEntry(item, data));
+  if (forced) ruleNotes.push(forced.name);
   // Horus Heresy Legion term (World Eaters (WE), Death Guard (DG)...): the archetype puts it on every unit; the stat changes
   // came in through `statMods` above, this is the reminder of the whole rule.
   { const mk = data.faction.startsWith('Horus Heresy:') ? hhMarkFor(effectiveLegacyFor(item, state), data.faction, unit) : rule; if (mk?.legionTerm) ruleNotes.push(mk.legionTerm.note); }
@@ -1055,13 +1063,20 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     ruleNotes.push('Command squad');
   }
   // An integrated supplement unit of the right type takes the ability the MAIN army's archetype grants it (draft Legiones Astartes in Space Marines).
-  if (item.factionSource && !item.ownArmy) {
-    const g = getArchetypeRule(state.archetype ?? '')?.grantsAbilityToSupplement;
-    if (g && getArchetypeRule(state.archetype ?? '')?.alliedFaction === item.factionSource && new RegExp('\\b' + g.unitType + '\\b', 'i').test(unit.unit_type ?? '') && !ruleNotes.includes(g.ability)) ruleNotes.push(g.ability);
+  if (brought && !item.ownArmy) {
+    const g = rule?.grantsAbilityToSupplement;
+    if (g && rule?.alliedFaction === brought && new RegExp('\\b' + g.unitType + '\\b', 'i').test(unit.unit_type ?? '') && !ruleNotes.includes(g.ability)) ruleNotes.push(g.ability);
   }
-  // Archetype-granted ability on named units (Swarming Masses -> Combat squads).
-  if (rule?.grantsAbility?.units.includes(item.unitName)) {
-    ruleNotes.push(rule.grantsAbility.ability);
+  // Abilities the archetype gives (Swarming Masses -> Combat squads, 1st Company -> Objective secured!). A unit that prints the ability does not get it twice.
+  const printed = new Set((unit.abilities ?? []).flatMap(a => a.includes(':') ? [] : a.split(',')).map(a => a.trim().toLowerCase()));
+  for (const g of rule?.grants ?? []) {
+    const limited = g.units || g.keyword;
+    if (limited && !g.units?.includes(item.unitName) && !(g.keyword && entryHasKeyword(unit, item, g.keyword, rule))) continue;
+    if (g.slot && effectiveSlot !== g.slot) continue;
+    for (const a of g.abilities) {
+      if (isAlliedDetachmentUnit && /objective secured/i.test(a)) continue;   // the Allies rule, see above
+      if (!ruleNotes.includes(a) && !printed.has(a.toLowerCase())) ruleNotes.push(a);
+    }
   }
   // The promoted model improves an ability value (Megafauna: Regeneration(1) -> Regeneration(2)).
   if (item.archetypeHqUpgrade && rule?.hqPromotion?.grantsAbilities
@@ -1095,7 +1110,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     isTzeentchPsyker, isOptionalPsyker, psykerGroupIdx, effectivePsyker,
     isFavored: false,
     effectiveHasVetAbilities,
-    equippedWith, equippedWithNow: equippedWithAfterSwaps(unit, item), weapons, weaponsToShow: weapons, weaponGroups: [], attachedDrones: [], armoryGrantedWeapons, weaponTraitMap, championWeaponTraitMap, championBoostSelIds,
+    equippedWith, equippedWithNow: equippedWithAfterSwaps(unit, item), weapons, weaponsToShow: weapons, weaponGroups: [], attachedDrones: [], armoryGrantedWeapons, weaponTraitMap, championWeaponTraitMap, championBoostSelIds, chosenWeaponEffects,
     injectedAbilities: choiceAbilities,
     hiddenUpgradeAbilityLabels,
     hiddenUpgradeAbilityLines: hiddenUpgradeLines(unit, item),
@@ -1193,6 +1208,11 @@ export function resolveUnitProfile(
   state: ArmyState,
   data: FactionData,
 ): ResolvedProfile {
+  // From here on `state` and `data` are the unit's OWN detachment: an allied unit sees its codex, archetype, Legacies and Traits in the places
+  // where a unit of the main army sees the main army's. Nothing below has to ask which detachment it is in to read them.
+  const codex = codexFor(item, state.alliedFaction, data);
+  state = stateFor(item, state, data);
+  data = codex;
   // A group the datasheet only has because an ARMY TRAIT grants it (IG "Close Combat Specialists")
   // must resolve to nothing while that trait is not in the pool. Dropped from the SELECTIONS here,
   // once, rather than gated at each of the dozen places that walk `unit.option_groups` — so the
@@ -1201,10 +1221,9 @@ export function resolveUnitProfile(
   // survives in the save (so re-adding the trait restores it) and simply does not apply.
   const gated = unit.option_groups.some(g => g.requires_trait || g.requires_archetype || g.requires_legacy || g.choices.some(c => c.requires_archetype || c.requires_legacy));
   if (gated) {
-    const arch = (item.factionSource && isAlliedEntry(item, state.alliedFaction)) ? state.alliedArchetype : state.archetype;
-    const pool = (item.factionSource && isAlliedEntry(item, state.alliedFaction))
-      ? (state.alliedTraitPool ?? []) : (state.traitPool ?? []);
-    const legs = [effectiveLegacyFor(item, state), item.factionSource && isAlliedEntry(item, state.alliedFaction) ? '' : (getArchetypeRule(state.archetype ?? '')?.legacy2ArmoryOnly ? '' : state.legacy2)].filter(Boolean) as string[];
+    const arch = state.archetype;
+    const pool = state.traitPool ?? [];
+    const legs = [effectiveLegacyFor(item, state), getArchetypeRule(arch ?? '')?.legacy2ArmoryOnly ? '' : state.legacy2].filter(Boolean) as string[];
     const kept: Record<number, Record<string, number>> = {};
     for (const [gi, ch] of Object.entries(item.optionQty ?? {})) {
       const g = unit.option_groups[Number(gi)];
@@ -1223,7 +1242,7 @@ export function resolveUnitProfile(
   // resolve through the NESTED faction's resolver, not factionSource's — the unit's actual rules
   // (CD's Favored size/leader check, say) live there, mirroring resolveUnit's own lookup order
   // (points.ts:25-26 checks nestedFaction before factionSource).
-  const sourceSlug = item.nestedFaction ?? item.factionSource;
+  const sourceSlug = broughtFrom(item, state.alliedFaction);
   const resolverFaction = sourceSlug ? (FACTION_SLUG_TO_NAME[sourceSlug] ?? state.faction) : state.faction;
   const factionFn = FACTION_RESOLVERS[resolverFaction];
   const profile = factionFn ? factionFn(base, item, unit, state, data) : base;
@@ -1256,7 +1275,7 @@ export function resolveUnitProfile(
   fillMissingWeaponCounts(unit, item, profile.weaponGroups);
   applyGueVesaSwaps(item, profile);
   applyFuriosoAttacks(unit, item, profile);
-  profile.attachedDrones = computeAttachedDrones(unit, item, data);
+  profile.attachedDrones = attachedDrones(unit, item, datasheetCodex(item, state.alliedFaction, data));
   return profile;
 }
 
@@ -1352,30 +1371,4 @@ function fillMissingWeaponCounts(unit: Unit, item: RosterEntry, groups: WeaponGr
       }
     }
   }
-}
-
-/** See ResolvedProfile.attachedDrones doc comment. */
-function computeAttachedDrones(unit: Unit, item: RosterEntry, data: FactionData): Array<{ drone: DroneType; count: number }> {
-  if (!data.drones || data.drones.length === 0) return [];
-  const counts = new Map<string, number>();
-  unit.option_groups.forEach((g, gi) => {
-    g.choices.forEach((c, ci) => {
-      const qty = item.optionQty?.[gi]?.[ci];
-      if (!qty) return;
-      if (!data.drones!.some(d => d.name === c.name)) return;
-      counts.set(c.name, (counts.get(c.name) ?? 0) + qty);
-    });
-  });
-  // Drones that come WITH the datasheet ("A Ghostkeel Shas'vre is equipped with: ...; 2 Stealth Drones") are not an option, so the loop above never saw them
-  // (Discord, Dave, 2026-11-13: "Ghostkeels come with 2x stealth drones, which don't show"). Counted here from the loadout sentence.
-  for (const d of data.drones!) {
-    if (counts.has(d.name) || !unit.equipped_with) continue;
-    const esc = d.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const m = unit.equipped_with.match(new RegExp('(?:(\\d+)\\s+)?' + esc + 's?\\b', 'i'));
-    if (m) counts.set(d.name, m[1] ? parseInt(m[1], 10) : 1);
-  }
-  if (counts.size === 0) return [];
-  return [...counts.entries()]
-    .map(([name, count]) => ({ drone: data.drones!.find(d => d.name === name)!, count }))
-    .filter(e => e.count > 0);
 }

@@ -27,10 +27,10 @@ const share = (t: string) => JSON.parse(fs.readFileSync(`scratch_cx/share_${t}.j
     const s1 = share('e35df7943a573567b50b72f463a2bcbd');
     S().clearArmy(); S().setData(ig);
     S().setAlliedFaction(s1.alliedFaction); S().setAlliedData(await L[s1.alliedFaction]());
-    S().injectArchetypeArmory(csm, true); S().injectAlliedArchetypeArmory(csm, true);
+    S().injectArchetypeArmory(csm, true); S().injectArchetypeArmory(csm, true, 'ally');
     S().importRoster(JSON.stringify(s1));
     const slice = S().data!.allied![s1.alliedFaction];
-    ok(!('traits' in (slice as Any)), 'the allied slice has no traits (the shape that crashed)');
+    delete (slice as Any).traits;   // the shape that crashed: the ally is a whole codex since 2026-12-25, and the engine must still not need its traits
     let threw = false;
     try { computeAlliedFreeSlotAdjustments(S().army, slice as Any, s1.alliedFaction, S() as Any); } catch { threw = true; }
     ok(!threw, 'free-slot adjustments over the allied slice do not throw (a Commissar and a Penal Legion Squad in the list)');

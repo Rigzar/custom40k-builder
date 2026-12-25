@@ -1,4 +1,6 @@
 ﻿import { isAlliedEntry } from '../types/army';
+import { numberOf } from '../utils/numberWords';
+import { datasheetCodex } from '../engine/detachment';
 import { useState } from 'react';
 import { nm } from '../utils/localName';
 import { localiseAbility } from '../data/coreRules';
@@ -52,10 +54,12 @@ export function PsychicModal({ item, unit, onClose }: Props) {
   // The supplements that ride on their host's armoury (Horus Heresy) keep the host's data, as before.
   const injectedFrom = !isAllied && item.factionSource ? store.supplementData[item.factionSource] : undefined;
   const injectedData = injectedFrom && !injectedFrom.inherits_parent_armory ? injectedFrom : undefined;
-  const data = isAllied ? alliedData : (injectedData ?? primaryData);
+  // ...and one the ALLY's archetype brings (an allied Plaguehost's Daemons) reads its own codex too.
+  const alliedSheet = isAllied && primaryData ? datasheetCodex(item, store.alliedFaction, primaryData) : null;
+  const data = isAllied ? (alliedSheet && !alliedSheet.inherits_parent_armory ? alliedSheet : alliedData) : (injectedData ?? primaryData);
   const archetype = isAllied ? (store.alliedArchetype ?? '') : primaryArchetype;
   const legacy = isAllied ? (store.alliedLegacy ?? '') : primaryLegacy;
-  const legacy2 = isAllied ? '' : primaryLegacy2; // ally has only one Legacy slot, no legacy2
+  const legacy2 = isAllied ? (store.alliedLegacy2 ?? '') : primaryLegacy2;
 
   // Above the `!data` guard on purpose: React matches state to the ORDER hooks are called in,
   // so a render that returns early must not skip one. The default tab can only be worked out
@@ -274,9 +278,8 @@ export function PsychicModal({ item, unit, onClose }: Props) {
     // "...per Sanctioned Psyker model" scales with the unit and stays unlimited here.
     if (!/per [a-z ]*model/.test(psykerAbilityText)) {
       const w = psykerAbilityText.match(/(?:knows|has|^psyker:[^.]*\.\s*it)\s+(?:smite[^.]*?(?:and|as well as)\s+)?(one|two|three|four|five|six|\d+)\s+(?:psychic\s+)?powers?\s+(?:from|of)\s+(?:a|the)\b/);
-      const words: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
       if (w) {
-        const n = words[w[1]] ?? parseInt(w[1], 10);
+        const n = numberOf(w[1]) ?? 1;
         // "two powers from A chosen discipline" is one discipline (Homicidal Walrus on Discord, reading the Warlocks sheet).
         return n === 1 ? { mode: 'one_from_one', limit: 1, knowsSmite } : { mode: 'n_from_any', limit: n, knowsSmite, oneDiscipline: /from a chosen (psychic )?discipline/.test(psykerAbilityText) };
       }

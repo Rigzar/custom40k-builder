@@ -1,4 +1,5 @@
-import { readWeaponBoost } from './weaponBoostText';
+import { readChosenWeaponEffect } from './chosenWeaponText';
+import { abilitiesGranted, readWeaponBoost } from './weaponBoostText';
 
 // Shared equipment-mod parsing used by both UnitCard (live view) and PrintView.
 
@@ -27,6 +28,10 @@ const EQUIP_STAT_MAP: [RegExp, string, number][] = [
   [/\+(\d+)\s+strength/i,        'S',  1],
   [/\+(\d+)\s+wounds?/i,         'W',  1],
   [/\+(\d+)"\s+movement/i,       'M',  1],
+  [/\bloses (\d+)"\s+movement/i,  'M', -1],
+  // Printed as "3+": worse is a bigger number.
+  [/\bworsen this model['’]s BS by (\d+)/i, 'BS', 1],
+  [/\bworsen this model['’]s WS by (\d+)/i, 'WS', 1],
   [/\+(\d+)\s+initiative/i,      'I',  1],
   [/\+(\d+)\s+(?:to\s+)?leadership/i, 'LD', 1],
   // SOURCE: Marksman honours "The model gains +1 Ballistic skill."
@@ -131,11 +136,20 @@ function bearerSentences(desc: string): string {
 }
 
 /**
+ * The armour save a text gives, or null. The ONE reader of the sheets' wordings: "a 4+ armor save", "gains a 2+ save", "This model has a 4+ save".
+ * "a 4+ save against losing a wound from Overheating" is not an armour save.
+ */
+export function armourSaveIn(text: string): number | null {
+  const m = text.match(/(\d)\+\s+armou?r\s+save/i) ?? text.match(/\b(?:gains|has|have) an? (\d)\+ save\b(?!\s+against)/i);
+  return m ? parseInt(m[1], 10) : null;
+}
+
+/**
  * The stat and armour-save changes an OPTION's own ability line gives its bearer ("Grasping Pseudopods: The model gains +2 Attacks.",
  * "Subcutaneous Armor: The model gains a 5+ armor save."). Same reading as an Armory item's text: only the sentences that are always true,
  * and for an aura ("The model and its attached unit...") the bearer's own part. Stats the option already declares in effect.stat_mod are skipped.
  */
-export function parseOptionText(text: string, declaredStats: Set<string>): { statDeltas: Record<string, number>; armorSave: number | null } {
+export function parseOptionText(text: string, declaredStats: Set<string>): { statDeltas: Record<string, number>; armorSave: number | null; armourValues: Record<string, string> } {
   const src = AURA_PHRASES.test(text) ? bearerSentences(text) : permanentText(text);
   const statDeltas: Record<string, number> = {};
   for (const [re, key, sign] of EQUIP_STAT_MAP) {
@@ -143,8 +157,11 @@ export function parseOptionText(text: string, declaredStats: Set<string>): { sta
     const m = src.match(re);
     if (m) statDeltas[key] = parseInt(m[1]) * sign;
   }
-  const armor = src.match(/(\d)\+\s+armou?r\s+save/i) ?? src.match(/\bgains an? (\d)\+ save\b(?!\s+against)/i);
-  return { statDeltas, armorSave: armor ? parseInt(armor[1]) : null };
+  // "'Eavy plates increases its front and side armor to 12.", "The vehicle's front armour value increases to 13."
+  const armourValues: Record<string, string> = {};
+  const av = src.match(/\b((?:(?:front|side|rear)(?:, | and )?)+) armou?r(?: value)?(?: increases)? to (\d+)/i);
+  if (av) for (const side of av[1].match(/front|side|rear/gi) ?? []) armourValues[side.toUpperCase()] = av[2];
+  return { statDeltas, armorSave: armourSaveIn(src), armourValues };
 }
 
 // Quoted words that name a UNIT TYPE, not an ability. When an item says "gains the unit type 'Bike'"
@@ -166,9 +183,8 @@ function baseAbilitySet(baseAbilities: string[]): Set<string> {
 
 /** Lower save = better. Extract (armorSave, invulnSave) from a description for ranking armour. */
 function readSaves(desc: string): { sv: number; inv: number } {
-  const a = desc.match(/(\d)\+\s+armou?r\s+save/i);
   const i = wardSaveIn(desc);
-  return { sv: a ? parseInt(a[1]) : 99, inv: i ?? 99 };
+  return { sv: armourSaveIn(desc) ?? 99, inv: i ?? 99 };
 }
 
 /** Parse a stat value string to a numeric comparison value (lower = better for saves/skills).
@@ -220,7 +236,8 @@ export function parseEquipMods(
     // save/invuln may change. Suppress the bought armour's stat deltas so they do not double-apply.
     const isArmourSwap = !!it.armourKeyword && !!innateArmour;
     // "The Immolator's Twin heavy flamer gains +1 Strength" is the weapon's Strength, not the tank's.
-    const forWeapons = !!readWeaponBoost(desc);
+    // (the Sightless Helm does both: it worsens the model's BS and improves its weapons).
+    const forWeapons = !!readWeaponBoost(desc) && !/\bworsen this model/i.test(desc);
     // Only the sentences that are always true: "Once per game, the model may gain a 3+ ward save" (Shield Bearer, Bone Shard, Starmist Raiment),
     // "If the model manifested a power, it gains +1 Initiative" (Gyrotemporal vault), "Once per battle ... +2 Attacks" (Moment Shackle) are not part of the profile.
     const permanent = permanentText(desc);
@@ -265,6 +282,10 @@ export function parseEquipMods(
         }
       }
 
+      // "gains a Leadership value of 10", "gains Leadership 10".
+      const leadership = permanent.match(/\bgains (?:a )?Leadership (?:value of )?(\d+)/i)?.[1];
+      if (leadership) mods.statSets.LD = leadership;
+
       // Negative stat deltas: "reduces its X and Y values by N" (e.g. Daemonic possession)
       // SOURCE: Daemonic possession — "reduces its BS and WS values by -1"
       // Every sentence counts: Daemonic possession (CSM 1.13) is now two bullets, "reduces its BS value by 1" and "reduces its WS value by 1
@@ -297,8 +318,8 @@ export function parseEquipMods(
     // session's earlier "paid for, never applied" armory audit). Excludes a save conditioned on
     // something else ("...4+ save against losing a wound from Overheating", Tau's Earth caste pilot
     // array) via the negative lookahead — that isn't a general armor-save upgrade.
-    const armor = permanent.match(/(\d)\+\s+armou?r\s+save/i) ?? permanent.match(/\bgains an? (\d)\+ save\b(?!\s+against)/i);
-    if (armor) { const v = parseInt(armor[1]); if (mods.armorSave === null || v < mods.armorSave) mods.armorSave = v; }
+    const armor = armourSaveIn(permanent);
+    if (armor !== null && (mods.armorSave === null || armor < mods.armorSave)) mods.armorSave = armor;
     // "Ward(X+)" is the new spelling in the sheets (2026-10); the sentence form still works for sheets not moved yet.
     const invuln = wardSaveIn(permanent);
     if (invuln !== null) { if (mods.invulnSave === null || invuln < mods.invulnSave) mods.invulnSave = invuln; }
@@ -316,7 +337,7 @@ export function parseEquipMods(
     }
     // "All [type] weapons gain 'X'" → handled by the weapon table injection in resolver.ts.
     // Don't also add to grantedAbilities — that would duplicate the display.
-    const isGlobalWeaponAbility = /\bAll\s+\w*\s*weapons?\b.*\bgain\b/i.test(desc);
+    const isGlobalWeaponAbility = /\bAll\s+\w*\s*(?:weapons?|attacks)\b.*\b(?:gain|have)\b/i.test(desc);
     if (!isGlobalWeaponAbility) {
       // Ability names appear in quotes, e.g. gains the ability "Deep strike" / 'Feel no pain'.
       // Match double- and single-quoted names SEPARATELY so an opening ' never pairs with a later
@@ -341,6 +362,15 @@ export function parseEquipMods(
         ...Array.from(quotable.matchAll(/"([^"]+)"/g), m => m[1]),
         ...Array.from(quotable.matchAll(/(^|[^A-Za-z0-9])'([^']+?)'(?![A-Za-z0-9])/g), m => m[2]),
       ];
+      // "The model gains Regeneration(1).": the same grant with the quotes left out.
+      if (!quoted.length && !forWeapons && !requiresWeaponTarget(desc)) {
+        // Without quotes only a name with its value, or one followed by the word "ability", is surely a rule: "gains a Heavy stubber" is a weapon.
+        for (const m of permanent.matchAll(/(\bof )?\b(?:the|this) model(?: and (?:its|any) attached unit)? gains? ([^.]*)/gi)) {
+          if (m[1]) continue;   // "Melee attacks OF THE MODEL gain ..." is for the weapons
+          const named = /^(?:the )?([A-Z][\w' -]*?) abilit(?:y|ies)\b/.exec(m[2])?.[1];
+          quoted.push(...abilitiesGranted(m[2]).filter(a => a === named || /\(\d+\+?\)$/.test(a)));
+        }
+      }
       // A quoted type-word is excluded from the granted-abilities list ONLY when THIS item's own
       // effect actually grants it as a type — not whenever the word merely LOOKS like a type name.
       // Some factions' canon phrases the same word as a plain ability instead of a type change (Dark
@@ -476,7 +506,7 @@ export function weaponTargetKind(desc: string | undefined): 'melee' | 'ranged' |
 }
 
 export function requiresWeaponTarget(desc: string | undefined): boolean {
-  return /\b(?:one|a|an) (?:melee |ranged )?weapon of the model (?:gains|increases its)|on one of its weapons|purchased for each weapon/i.test(desc ?? '');
+  return /\b(?:one|a|an) (?:melee |ranged )?weapon of the model (?:gains|increases its)|on one of its weapons/i.test(desc ?? '') || isPerWeaponPurchase(desc);
 }
 
 /** Whether a weapon-target item's benefit is a PICK from an enumerated list ("gains one of the
@@ -718,69 +748,13 @@ export const EXARCH_POWER_EFFECTS: Record<string, ExarchPowerEffect> = {
   'Surprise assault': { unitAbility: 'Extra shots after Shunting (Death spinner) or Sky dive (Hawk\'s talon/Lasblaster)' },
 };
 
-/**
- * Named armory items that grant a FIXED (non-enumerable) effect to a chosen weapon: a numeric
- * stat delta, the Deadly-stacking rule, or an ability whose name isn't quoted in its own desc
- * text (so the generic quoted-name extraction can't find it — see extractWeaponGains). Kept as
- * an explicit table, the same pattern resolver.ts already uses for this class of problem
- * (NAMED_WEAPON_BOOST_ITEMS, RANGED_STRENGTH_BOOST_ITEMS) — each of these 16 items reads its own
- * desc text differently enough that one shared parser would be more fragile than listing them.
- * SOURCE bug (Discord, Rigzar): bought Obsidian blade, targeted a weapon in the Armory's own
- * "Apply to" picker, paid the points — no Deadly(5+) ever appeared anywhere on the weapon. Root
- * cause: the whole "apply this item's effect to the chosen weapon" step was wired on the UI side
- * (the dropdown, the stored targetWeapon) but the resolver never consumed it for anything outside
- * the daemon_weapons section (see the chosen-weapon-grant pass in resolver.ts) — every item below
- * was silently a no-op past the points charge, in every faction that has one.
- * Verified every key here against production data by exact string equality — several carry
- * combining/superscript glyphs (ᴵ, ᴱ, ʸ, the curly apostrophe in "Cegorach's Rose") that a
- * retyped-by-hand string would be one keystroke away from silently failing to match.
- */
-export const CHOSEN_WEAPON_GRANT_ITEMS: Record<string, ChosenWeaponEffect> = {
-  // Generic "may re-roll one to-hit roll per activation, purchased for each weapon separately"
-  // reroll items across the factions that describe it in plain prose rather than quoting the
-  // ability name — Space Marines' own entry already reads `gains the ability "Master-crafted"`
-  // and is picked up by the generic quoted path instead, not listed here.
-  'Master-crafted weapon': { abilities: ['Master-crafted'] },
-  'Master-crafted weaponᴵ': { abilities: ['Master-crafted'] },
-  'Forgewrought weaponᴱ': { abilities: ['Master-crafted'] },
-  'Obsidian blade': { deadlyStack: true },
-  'Cegorach’s Rose': { deadlyStack: true },
-  'Darkstar alloyᴱ': { abilities: ['Deadly(5+)'] },
-  'Quake Multigeneratorᴱ': { abilities: ['Suppression(3)'] },
-  'Relic blade': { dDelta: 1 },
-  'Holy weapon': { dDelta: 1 },
-  'Cursed blade': { dDelta: 1 },
-  'Maelstrom Weapon': { sDelta: 1 },
-  'Reaver Weapon': { sDelta: 1 },
-  'Fire blade': { abilities: ['Precision(5+)'], apDelta: -2 },
-  // "gains cumulative Extra Attack(4)": Core Rules, multiple instances with an explicit cumulative statement = combined, so the 4 are
-  // ADDED to whatever Extra Attack the weapon already has (Biting blade 3 -> 7), never the better of the two (Birdy / MeMegaCreeper, Discord).
-  'Hungering bladeʸ': { extraAttackStack: 4 },
-  'Silent bladeʸ': { abilities: ['Shield breaker(-2)'] },
-  'Sorrow bladeʸ': { abilities: ['Decimate'], sDelta: 1 },
-  // Found via an armory-wide modifier audit (2026-08-31): both paid for and correctly targeted
-  // a weapon (once requiresWeaponTarget recognized their "a/an weapon" wording above), but their
-  // own numeric deltas were never registered here, so the purchase was a silent no-op past the
-  // points charge — same shape as the ~35-item bug fixed earlier this version for `targetWeapon`.
-  'Frost weapon': { sDelta: 1 },
-  'More Zzzap!ᴹ': { apDelta: -1, dDelta: 1, abilities: ['Overheating'] },
-  'More Boom!ᴹ': { sDelta: 2 },
-  'More Dakka!ᴹ': { shotsDelta: 2 },
-  // CSM Daemon Weapons (`section: 'daemon_weapons'`, not 'equipment') — the other quoted-ability
-  // ones in this same list (Bloodied/Entropic/Rotting/Sinful/Alacritous/etc.) already apply via
-  // the separate weaponTraitMap loop that extracts quoted ability text; these 2 are the only ones
-  // with a bare numeric delta instead.
-  'Dark': { sDelta: 1 },
-  'Wrathful': { sDelta: 2 },
-};
-
 /** Whether an equipment item explicitly allows multiple copies per unit.
  *  SOURCE patterns (Armory.html):
  *   "Can be taken multiple times."                        → Chaos artifact, Psychic training
  *   "Must be purchased for each weapon separately."       → Master-crafted weapon
  */
 export function isMultipleAllowed(desc: string | undefined): boolean {
-  return /(?:can|may) be taken multiple times|purchased for each weapon/i.test(desc ?? '');
+  return allowsMultipleCopies(desc) || isPerWeaponPurchase(desc);
 }
 
 /**
@@ -815,6 +789,9 @@ export function multiplesPerModel(desc: string | undefined): number {
  * Whether the item is bought PER WEAPON rather than per model — "Must be purchased separately for
  * each weapon" (the Master-crafted weapon in eleven codices, and the Votann Forgewrought weapon).
  *
+ * The one reader of that sentence: the sheets write it in two orders ("separately for each weapon", "for each weapon separately"), and while
+ * the weapon picker read only the second, the item did nothing in the four codices that print the first (GH#356).
+ *
  * Reported for Imperial Guard: *"I can't select Master Crafted twice ... it says I can hence
  * mentioning it"*. The item's own description says so and the per-model cap never read it, so the
  * second purchase was refused on every faction that offers it.
@@ -844,6 +821,11 @@ const ORK_KUSTOM_JOB_NAMES = new Set([
 
 export function isOrkKustomJob(name: string): boolean {
   return ORK_KUSTOM_JOB_NAMES.has(name);
+}
+
+/** Whether what the item gives its weapon is "Master-crafted", said by name ("gains the ability") or in prose ("may re-roll one to hit roll"). */
+export function givesMasterCrafted(item: { name: string; desc?: string }): boolean {
+  return /master-crafted/i.test(item.desc ?? '') || !!readChosenWeaponEffect(item.desc)?.abilities?.includes('Master-crafted');
 }
 
 /** How many copies of a named weapon each model starts with, parsed from the unit's

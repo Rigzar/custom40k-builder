@@ -21,7 +21,7 @@ export function readStoredArmy(): Record<string, unknown> | null {
 
 /** The fields importRoster reads, so the block in the issue can be pasted into Import. The army's name is left out. */
 const LIST_FIELDS = ['faction', 'engagement', 'pointLimit', 'hqMark', 'archetype', 'legacy', 'legacy2', 'legacy3', 'traitPool', 'traitSubChoices',
-  'campaignTraitBonus', 'army', 'alliedFaction', 'alliedArchetype', 'alliedLegacy', 'alliedTraitPool', 'alliedHqMark'];
+  'campaignTraitBonus', 'army', 'alliedFaction', 'alliedArchetype', 'alliedLegacy', 'alliedLegacy2', 'alliedTraitPool', 'alliedHqMark'];
 
 /** A line of text that cannot close the code block it sits in or ping anybody. */
 const plain = (s: string) => s.replace(/[`@]/g, '');

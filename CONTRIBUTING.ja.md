@@ -791,6 +791,19 @@ npx tsx scripts/check_unit_types.ts
 
 `resolver.ts` にはユニットのプロファイルが残ります。`loadout.ts` はユニットが持つ武器を決め、`weaponGroups.ts` は武器表を作り、`weaponBoosts.ts` はその行を変更します。`ArmoryModal.tsx` は `ArmoryRows.tsx` と `armoryPrices.ts` を、`UnitCard.tsx` は `UnitCardTables.tsx` と `unitCardIcons.ts` を、`PrintView.tsx` は `PrintCards.tsx`、`PrintPages.tsx`、`printTheme.ts`(勢力のシンボルと色)を使います。`resolver.ts` がエクスポートしていたものは、引き続きそこからインポートできます。
 
+### 2つの部隊、1つのルール
+
+メインアーミーと同盟部隊は、それぞれ独自のコデックスとカスタマイズを持ちます。ユニットがどちらに属するかは `src/engine/detachment.ts` が答えます(`codexFor`、`stateFor`、`broughtFrom`)。`factionSource` を手で比較しないでください。`src/engine/catalogue.ts` は部隊が選べるユニットの一覧、`src/engine/validation/detachmentRules.ts` は1つの部隊の検証(部隊ごとに1回実行)、`src/hooks/useSupportCodices.ts` はアーキタイプやLegacyが開くコデックスの読み込みです。チェック: `check_allied_parity.ts`、`check_allied_same_rules.ts`。
+
+**ルールは本文から読み取ります。** 新しいアイテム、トレイト、アーキタイプが何もしないときは、まずここを確認してください:
+
+- `src/engine/traitScope.ts`: トレイトがどのユニットに届くか("Only for creature models and Walkers that do not already have a 4+ armor save")。`traits.ts` の効果は `applies_to: 'all'` とし、制限は本文から読みます。ポイントはアーミーが変わるたびに `src/store/army.ts` の `set` 1か所で再計算されます。チェック: `check_trait_scope.ts` は、シートに読めない書き方があると失敗します。
+- `src/engine/chosenWeaponText.ts`: 選んだ武器1つを強化するアイテムは、どの武器かを尋ねます。チェック: `check_weapon_target_items.ts`。
+- `src/engine/equipMods.ts` (`armourSaveIn`、`parseOptionText`): アイテムとオプションの本文にあるセーブ、装甲値、能力値。チェック: `check_item_text_effects.ts`。
+- `src/utils/numberWords.ts`: 単語で書かれた数("up to three")。数の単語リストを新しく作らないでください。
+- アーキタイプ(`src/engine/archetypes/`): エンジンにユニット名を書かず、文を宣言します。`requiresHqUnits` (必須のHQ)、`requiresItems` (そのユニットに必須の装備)、`grants` (与える能力)、`maxMovement`、`lowMoveMustEmbark`、`troopsCount: 'supplement'` (サプリメントのTroopsだけを数える)、`grantsAssassin`、`choiceBeside`。チェック: `check_archetype_text_effects.ts`。新しいアーキタイプごとに1行追加してください。
+- `src/` の正規表現で後読み(`(?<=`、`(?<!`)は使わないでください。iOS 16.4より前では画面が真っ白になります。チェック: `check_no_lookbehind.cjs`。
+
 ### 交換オプションと武器を強化するアイテム
 
 - `src/engine/swapPool.ts` は「あと何体がこの交換をできるか」に答えます。装備文から武器の持ち主を読み、同じ武器を交換するオプション間で枠を共有し、"All remaining models may swap..." は残りから計算します(数値としては保存しません)。`src/engine/optionCaps.ts` は各カウンターの上限を返します。カード、store、価格、武器表、アーミーチェックはすべてこの2つを使います。他の場所でモデルを数えないでください。確認: `npx tsx scripts/check_swap_pools.ts`。

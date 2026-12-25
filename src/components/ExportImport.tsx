@@ -17,7 +17,7 @@ export function ExportImport({ onPrint, onImported }: { onPrint?: () => void; on
   const {
     army, engagement, hqMark, archetype, legacy, legacy2, legacy3, traitSubChoices,
     traitPool, campaignTraitBonus, faction, pointLimit, armyName, importRoster, clearArmy,
-    alliedFaction, alliedArchetype, alliedLegacy, alliedTraitPool, alliedHqMark,
+    alliedFaction, alliedArchetype, alliedLegacy, alliedLegacy2, alliedTraitPool, alliedHqMark,
   } = useArmyStore();
 
   const [text, setText]     = useState('');
@@ -54,7 +54,7 @@ export function ExportImport({ onPrint, onImported }: { onPrint?: () => void; on
   // parsed JSON straight over defaultState and a missing `alliedFaction` resets it to undefined.
   const stateSnapshot = {
     armyName, faction, engagement, pointLimit, hqMark, archetype, legacy, legacy2, legacy3, traitPool, traitSubChoices, campaignTraitBonus, army,
-    alliedFaction, alliedArchetype, alliedLegacy, alliedTraitPool, alliedHqMark,
+    alliedFaction, alliedArchetype, alliedLegacy, alliedLegacy2, alliedTraitPool, alliedHqMark,
   };
 
   function doExportCode() {

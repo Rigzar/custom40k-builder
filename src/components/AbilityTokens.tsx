@@ -88,12 +88,24 @@ export function WeaponTypeTip({ type }: { type: string }) {
  */
 const BARE_RULES = ['Deep Strike', 'Tank Hunter', 'Reanimation Protocols', 'Acts of Faith', 'Shield of Faith', 'Extra Attack', 'Synapse', 'Infiltrator', 'Seeking', 'Shred', 'Deflagrate'];
 const RULE_TOKEN = new RegExp(
-  '((?<![0-9])["“][^"”\\n]{2,40}["”])'                                                 // 1: a quoted rule name (a quote after a digit is an inch mark: +6" Movement)
+  '(["“][^"”\\n]{2,40}["”])'                                                 // 1: a quoted rule name (ruleTokens drops one after a digit, an inch mark: +6" Movement)
   + "|((?:[A-Z][A-Za-z'’]*(?: [A-Z][A-Za-z'’]*){0,2})\\((?:[0-9Xx]{1,2}\\+?|\\+[0-9]+)\\))"  // 2: Name(value)
-  + `|(?<![A-Za-z])(${BARE_RULES.join('|')})(?![A-Za-z])`                                // 3: a listed bare name
+  + `|(${BARE_RULES.join('|')})(?![A-Za-z])`                                // 3: a listed bare name
   + "|((?:[A-Z][A-Za-z'’]+)(?: [A-Z][A-Za-z'’]+){0,2})(?= \\((?:see|See) [^)]+ (?:psychic )?discipline\\))",  // 4: an unquoted power named before "(see Tzeentch psychic discipline)"
   'g',
 );
+
+/** The matches of RULE_TOKEN, without a quote that is an inch mark or a bare name that is the end of a longer word. */
+function ruleTokens(text: string): RegExpMatchArray[] {
+  const found: RegExpMatchArray[] = [];
+  const re = new RegExp(RULE_TOKEN);
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    const before = text[m.index - 1] ?? '';
+    if ((m[1] && /[0-9]/.test(before)) || (m[3] && /[A-Za-z]/.test(before))) re.lastIndex = m.index + 1;
+    else found.push(m);
+  }
+  return found;
+}
 
 export type RuleSegment = { text: string; tip?: { label: string; name: string; description: string } };
 
@@ -106,7 +118,7 @@ export type RuleSegment = { text: string; tip?: { label: string; name: string; d
 export function ruleTextSegments(text: string, see?: SeeSources): RuleSegment[] {
   const out: RuleSegment[] = [];
   let last = 0;
-  for (const m of text.matchAll(RULE_TOKEN)) {
+  for (const m of ruleTokens(text)) {
     const at = m.index ?? 0;
     let lead = '';
     let label = m[0];
