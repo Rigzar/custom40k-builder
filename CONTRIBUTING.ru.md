@@ -899,6 +899,9 @@ npx tsx scripts/check_unit_types.ts
 
 - `src/engine/swapPool.ts` отвечает, сколько моделей ещё могут сделать замену: по фразе снаряжения определяет, у кого есть оружие, делит запас между опциями, меняющими одно и то же оружие, и вычисляет "All remaining models may swap..." по остатку (число никогда не хранится). `src/engine/optionCaps.ts` даёт максимум каждого счётчика. Карточка, store, цена, таблица оружия и проверка армии спрашивают эти два модуля; нигде больше модели не считайте. Проверка: `npx tsx scripts/check_swap_pools.ts`.
 - `src/engine/weaponBoostText.ts` читает из текста предмета, что он делает с оружием ("All arc weapons of the model gain...", "The Immolator's Twin heavy flamer gains..."); `weaponBoosts.ts` это применяет. Новому предмету с такой формулировкой код не нужен. Проверка: `npx tsx scripts/check_weapon_boost_text.ts`.
+- `ownerModels()` в `swapPool.ts` определяет, какой модели принадлежит опция в таблице оружия: строки из данных или повышенная модель, с которой начинается фраза ("The Exarch can swap..."). Проверка: `npx tsx scripts/check_promoted_model_rows.ts`.
+- `src/engine/validation/archetypeComposition.ts` — единственная проверка того, какие отряды допускает архетип, для основной армии и для союзников. Она судит только собственный кодекс архетипа, а не отряды, которые он приносит из дополнения. Проверка: `npx tsx scripts/check_archetype_composition.ts`.
+- `src/lib/wardSave.ts` — единственный расчёт ward-спасброска (`wardSave()` это `wardSources().value`). Проверка: `npx tsx scripts/check_ward_save.ts`.
 - `src/engine/loadoutText.ts` содержит чтение "Every X is equipped with: ...", которым пользуются оба.
 
 ### Предложения-ограничения в карточке отряда (`src/engine/textLimits.ts`)

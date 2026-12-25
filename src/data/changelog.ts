@@ -61,6 +61,9 @@ export const CHANGELOG: ChangelogEntry[] = [
       "BATTLE VIEW. An opened section of psychic powers, prayers or pacts no longer closes when you touch something else.",
       "WEAPON SWAPS COUNT THE MODELS THAT CARRY THE WEAPON. Eldar Storm Guardians with \"All remaining Guardians can swap...\" ticked can take their flamers and fusion guns again without an army error, and the box is paid only for the models that really swap. The same count now sets the limit in every unit: an Attack Bike's option stops at the Attack Bikes, a Terminator option leaves out the Sergeant who has other weapons, and shrinking a squad drops the swaps that no longer fit.",
       "ITEMS THAT IMPROVE WEAPONS ARE READ FROM THEIR OWN TEXT (GH#351). Holy promethium now gives the Immolator's Twin heavy flamer +1 Strength and Suppression(3) instead of raising the tank's Strength. Overloaded systems (Adeptus Mechanicus) and Overdrive Power Systems (T'au, Bork'an) were paid for and did nothing; both work now.",
+      "ADEPTUS SORORITAS, SHIELD OF FAITH (GH#355). The unit card shows the 6+ ward save it gives; until now only the printed list and the Battle View did. The three screens now share one calculation.",
+      "ELDAR EXARCHS (GH#354). An Exarch who swaps his weapon keeps his own row in the weapon table and the squad keeps theirs: ten Fire Dragons with an Exarch holding a Dragon fusion gun read 9x and 1x. Dark Reapers too, and the Shining Spear Exarch now has his own row with his Paragon sabre.",
+      "LEGION OF THE DAMNED AS AN ALLY (GH#353). An allied Space Marines detachment with that archetype can take its units without an army error. An allied detachment's archetype now goes through the same check as the main army's.",
     ],
   },
   {

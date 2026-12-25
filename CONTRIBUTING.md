@@ -904,6 +904,9 @@ Each unit card, the validation box, the big modals and the whole page sit inside
 
 - `src/engine/swapPool.ts` answers "how many models can still make this swap": it reads who carries the weapon from the loadout sentence, shares the pool between options that trade the same weapon, and works out "All remaining models may swap..." from what the others left (never stored as a number). `src/engine/optionCaps.ts` gives the maximum of every option counter. The unit card, the store, the price, the weapon table and the army check all ask these two; do not count models anywhere else. Guard: `npx tsx scripts/check_swap_pools.ts`.
 - `src/engine/weaponBoostText.ts` reads what an item does to weapons from its own text ("All arc weapons of the model gain...", "The Immolator's Twin heavy flamer gains..."); `weaponBoosts.ts` applies it. A new item in one of those wordings needs no code. Guard: `npx tsx scripts/check_weapon_boost_text.ts`.
+- `ownerModels()` in `swapPool.ts` says which model an option belongs to in the weapon table: the rows in the data, or the promoted model its sentence starts with ("The Exarch can swap..."). Guard: `npx tsx scripts/check_promoted_model_rows.ts`.
+- `src/engine/validation/archetypeComposition.ts` is the one check of which units an archetype lets in, for the main army and for an allied detachment. It judges the archetype's own codex only, never the units it brings from a supplement. Guard: `npx tsx scripts/check_archetype_composition.ts`.
+- `src/lib/wardSave.ts` is the one calculation of the ward save (`wardSave()` is `wardSources().value`). Guard: `npx tsx scripts/check_ward_save.ts`.
 - `src/engine/loadoutText.ts` holds the reading of "Every X is equipped with: ..." used by both.
 
 ### Limit sentences a datasheet prints (`src/engine/textLimits.ts`)

@@ -28,7 +28,7 @@ import { enhancementsUniquePerArmy } from '../equipMods';
 import { CSM_LEGACY_ITEM_RESTRICTIONS } from '../codex_csm/legacies';
 import { getAssassinAccessAlignment, entryHasKeyword } from '../keywords';
 import { FACTION_NAMES } from '../../utils/factionLabel';
-import { mobilityEmbarkBlockReason } from '../transportGate';
+import { validateArchetypeComposition } from './archetypeComposition';
 import { applyPlatoonSlotOverride, countsTowardOwnSlot } from '../codex_imperial_guard/platoon';
 import { CHAOS_MARKS_GOD } from '../../types/keywords';
 import { ASSASSIN_NAMES, getSlotUsage, getAopState } from '../slotUsage';
@@ -182,64 +182,12 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
   }
 
   if (rule) {
-    // Banned units
-    for (const item of state.army) {
-      const bannedByKeyword = !item.factionSource && !!rule.bannedKeywords?.some(k => (resolveUnit(item, data)?.keywords ?? []).includes(k));
-      if (!item.factionSource && (rule.bannedUnits.includes(item.unitName) || bannedByKeyword)) {
-        items.push({
-          type: 'error',
-          text: T('valArchetypeUnitNotAllowed', { archetype: cleanArchetypeName(state.archetype), unit: item.unitName }),
-        });
-      }
-      // "No other Troop units may be selected" (Necrons Obeisance Phalanx). Dropping it from the
-      // CATALOGUE stops anyone adding one, and says nothing to the player who already has one in a
-      // saved list — which is the case that matters, since the archetype can be switched after the
-      // army is built. Read off the PRINTED slot so a remap cannot hide it.
-      const printedSlot = !item.factionSource ? resolveUnit(item, data)?.slot : undefined;
-      if (rule.banOtherTroops && printedSlot === 'Troops' && !rule.troopsRemap.includes(item.unitName)) {
-        items.push({
-          type: 'error',
-          text: T('valArchetypeUnitNotAllowed', { archetype: cleanArchetypeName(state.archetype), unit: item.unitName }),
-        });
-      }
-    }
-
-    // Whitelist — only specific units allowed (e.g. Krumpa Kompany, Tempestus Scions)
-    if (rule.allowedUnitsOnly.length > 0 || rule.closedPrimaryRoster) {
-      for (const item of state.army) {
-        if (!item.factionSource && (rule.closedPrimaryRoster || !rule.allowedUnitsOnly.includes(item.unitName))) {
-          items.push({
-            type: 'error',
-            text: T('valArchetypeNotInAllowedList', { archetype: cleanArchetypeName(state.archetype), unit: item.unitName }),
-          });
-        }
-      }
-    }
-
-    // Banned slots (e.g. War Hawks: no Heavy Support)
-    if (rule.bannedSlots.length > 0) {
-      for (const item of state.army) {
-        if (!item.factionSource && rule.bannedSlots.includes(item.slot)) {
-          items.push({
-            type: 'error',
-            text: T('valArchetypeSlotNotAllowed', { archetype: cleanArchetypeName(state.archetype), slot: item.slot, unit: item.unitName }),
-          });
-        }
-      }
-    }
+    // Which units it lets in, the HQ it needs and the Mark they carry: the same check an allied detachment's archetype gets.
+    validateArchetypeComposition(rule, false, state, data, T, items);
 
     // Horus Heresy general archetypes: the Legion of the army is the Legion of its Legacy, so there must be one
     if (rule.requiresLegacy && !state.legacy) {
       items.push({ type: 'error', text: `${cleanArchetypeName(state.archetype)}: select a Legacy. The Legion of that Legacy is the Legion of the whole army.` });
-    }
-
-    // Horus Heresy Skyhunter Phalanx / Angel's Wrath: a unit already in the list that the archetype does not allow (the archetype can be switched after the army is built)
-    if (rule.onlyAntiGravVehicles || rule.everyUnitFliesOrEmbarks) {
-      for (const item of state.army) {
-        const u = resolveUnit(item, data);
-        const why = u && !item.factionSource ? mobilityEmbarkBlockReason(u, rule) : null;
-        if (why) items.push({ type: 'error', text: `${item.unitName}: ${why}` });
-      }
     }
 
     // Horus Heresy Brethren of Iron: at least one Cortex Controller for every 3 <Cybernetica> units
@@ -255,46 +203,6 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
       }
       const need = Math.floor(cybernetica / rule.cortexPerCybernetica);
       if (controllers < need) items.push({ type: 'error', text: `${cleanArchetypeName(state.archetype)}: ${cybernetica} Cybernetica units need ${need} model${need === 1 ? '' : 's'} with a Cortex Controller (1 for every ${rule.cortexPerCybernetica}), the army has ${controllers}.` });
-    }
-
-    // Required HQ unit type (e.g. LIIVI needs a Farseer, The First Curse needs a Patriarch)
-    if (rule.requiresHqUnit) {
-      const hasRequiredHq = state.army.some(item => {
-        if (item.factionSource) return false;
-        const effSlot = getEffectiveSlotFor(item, rule);
-        return effSlot === 'HQ' && item.unitName.toLowerCase().includes(rule!.requiresHqUnit!.toLowerCase());
-      });
-      if (!hasRequiredHq) {
-        items.push({
-          type: 'error',
-          text: T('valArchetypeRequiresHqUnit', { archetype: cleanArchetypeName(state.archetype), hqUnit: rule.requiresHqUnit! }),
-        });
-      }
-    }
-
-    // Required HQ unit WITH a specific upgrade choice selected (e.g. AdMech Cybernetica Cohort
-    // needs a Magos/Archmagos with the Datasmith upgrade, not just any Magos) OR a specific
-    // Armory item bought (e.g. Tau Stealth Cadre's Commander with an XV22 Stalker battlesuit —
-    // that upgrade is sold through the Armory, not the unit's own option_groups).
-    if (rule.requiresHqUpgrade) {
-      const { unitNameContains, choiceName } = rule.requiresHqUpgrade;
-      const hasRequiredHqUpgrade = state.army.some(item => {
-        if (item.factionSource) return false;
-        const effSlot = getEffectiveSlotFor(item, rule);
-        if (effSlot !== 'HQ' || !item.unitName.toLowerCase().includes(unitNameContains.toLowerCase())) return false;
-        if (item.armory.some(a => a.itemName === choiceName)) return true;
-        const u = resolveUnit(item, data);
-        if (!u) return false;
-        return u.option_groups.some((g, gi) => g.choices.some((c, ci) =>
-          c.name === choiceName && (item.optionQty?.[gi]?.[ci] ?? 0) > 0,
-        ));
-      });
-      if (!hasRequiredHqUpgrade) {
-        items.push({
-          type: 'error',
-          text: T('valArchetypeRequiresHqUpgrade', { archetype: cleanArchetypeName(state.archetype), hqUnit: rule.requiresHqUpgrade.unitNameContains, upgrade: rule.requiresHqUpgrade.choiceName }),
-        });
-      }
     }
 
     // Troops selections OTHER than the anchor unit, capped by how many copies of the anchor are
@@ -366,67 +274,6 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
             sourceUnits: groups.flatMap(g => g.sourceUnits).join('/'), modelsPerUnit: groups.map(g => g.modelsPerUnit).join('/'),
           }),
         });
-      }
-    }
-
-    // Units banned because they have no vet abilities (Legionnaire Warband)
-    if (rule.requireVetAbilities && !rule.grantVetAbilitiesToAll) {
-      for (const item of state.army) {
-        if (item.factionSource) continue;
-        const u = resolveUnit(item, data);
-        if (u && !u.has_veteran_abilities) {
-          items.push({
-            type: 'error',
-            text: T('valArchetypeNoVetAbilities', { unit: item.unitName }),
-          });
-        }
-      }
-    }
-
-    // Forced mark: validate all units have the correct mark
-    if (rule.forcedMark) {
-      for (const item of state.army) {
-        if (item.factionSource) continue;
-        const u = resolveUnit(item, data);
-        if (!u) continue;
-        const lockedMark = u.locked_mark;
-        const chosenMark = item.mark;
-        const hasMarkGroup = u.option_groups.some(g => g.constraint?.type === 'mark');
-        if (lockedMark && lockedMark !== rule.forcedMark) {
-          items.push({
-            type: 'error',
-            text: T('valArchetypeForcedMarkConflict', { archetype: cleanArchetypeName(state.archetype), unit: item.unitName, lockedMark, forcedMark: rule.forcedMark! }),
-          });
-        } else if (!lockedMark && chosenMark && chosenMark !== rule.forcedMark) {
-          items.push({
-            type: 'error',
-            text: T('valArchetypeForcedMarkConflict', { archetype: cleanArchetypeName(state.archetype), unit: item.unitName, lockedMark: chosenMark, forcedMark: rule.forcedMark! }),
-          });
-        } else if (!lockedMark && hasMarkGroup && !chosenMark) {
-          items.push({
-            type: 'warn',
-            text: T('valMustSelectMark', { scope: cleanArchetypeName(state.archetype), unit: item.unitName, mark: rule.forcedMark }),
-          });
-        }
-      }
-    }
-
-    // HQ unit restrictions (Sorcerer Circle)
-    if (rule.hqAllowed.length > 0) {
-      for (const item of state.army) {
-        if (item.factionSource) continue;
-        const effSlot = getEffectiveSlotFor(item, rule);
-        if (effSlot === 'HQ') {
-          const allowed = rule.hqAllowed.some(name =>
-            item.unitName.toLowerCase().includes(name.toLowerCase()),
-          );
-          if (!allowed) {
-            items.push({
-              type: 'error',
-              text: T('valArchetypeHqNotAllowed', { archetype: cleanArchetypeName(state.archetype), unit: item.unitName, allowed: rule.hqAllowed.join(', ') }),
-            });
-          }
-        }
       }
     }
 

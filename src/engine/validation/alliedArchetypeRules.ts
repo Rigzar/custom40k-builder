@@ -4,7 +4,6 @@
  */
 import type { Engagement } from '../engagements';
 import type { ValidationItem } from '../validators';
-import { isAlliedEntry } from '../../types/army';
 import type { FactionData } from '../../types/data';
 import type { ArmyState } from '../../types/army';
 import { computeUnitPoints, resolveUnit, effectiveArchetypeFor, effectiveLegacyFor, effectiveRuleFor, groupConstraint, swarmControllersBonus, factionForEntry } from '../points';
@@ -18,6 +17,7 @@ import { choicesTaken, expandWholeUnitChoices, isWholeUnitChoice, overdrawnWeapo
 import { everyCap, perNCap } from '../optionCaps';
 import { skirmishBigWeapons } from '../skirmishDamage';
 import { skirmishPrintedStats } from '../skirmishRules';
+import { validateArchetypeComposition } from './archetypeComposition';
 
 export interface ValidateAlliedArchetypeRulesCtx {
   state: ArmyState;
@@ -29,117 +29,11 @@ export interface ValidateAlliedArchetypeRulesCtx {
 
 export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCtx): void {
   const { state, items, T, data, eng } = ctx;
-  // ── Allied Detachment's OWN archetype composition rules ──────────────────
-  // The primary army's archetype validation above (forcedMark, Troops 25%, noLegacy/noTraits)
-  // only ever ran against `state.archetype`/`state.army` as a whole, with no equivalent pass for
-  // the ally's OWN `state.alliedArchetype` against its own units (`item.factionSource ===
-  // state.alliedFaction`) — so picking e.g. Plaguehost as the ALLY's archetype never enforced
-  // "all units must carry the Mark of Nurgle" or "only Mark-of-Nurgle units count towards the
-  // ally's own 25% Troops requirement" at all. Mirrors the primary checks, scoped to the ally's
-  // own sub-army and its own points total (the ally is excluded from the PRIMARY's 25% Troops
-  // calculation above, so it needs this separate calculation against its own total, not the
-  // combined one). Reported live 2026-06-23.
-  // FOLLOW-UP (2026-06-23): added the remaining primary-side archetype rule types this block
-  // used to skip — bannedUnits/bannedSlots/allowedUnitsOnly/requiresHqUnit/hqAllowed — mirroring
-  // their primary equivalents above 1:1, scoped to `allyItems`/`allyRule` instead of the whole
-  // army/primary rule.
+  // The allied detachment's own archetype: the same composition check as the main army's, on the ally's units.
   if (state.alliedFaction && state.alliedArchetype) {
     const allyRule = getArchetypeRule(state.alliedArchetype);
-    const allyItems = state.army.filter(i => isAlliedEntry(i, state.alliedFaction));
     const allyLabel = cleanArchetypeName(state.alliedArchetype);
-
-    if (allyRule) {
-      for (const item of allyItems) {
-        if (allyRule.bannedUnits.includes(item.unitName)
-          || allyRule.bannedKeywords?.some(k => (resolveUnit(item, data)?.keywords ?? []).includes(k))) {
-          items.push({ type: 'error', text: T('valAllyArchetypeUnitNotAllowed', { archetype: allyLabel, unit: item.unitName }) });
-        }
-      }
-      if (allyRule.allowedUnitsOnly.length > 0 || allyRule.closedPrimaryRoster) {
-        for (const item of allyItems) {
-          if (allyRule.closedPrimaryRoster || !allyRule.allowedUnitsOnly.includes(item.unitName)) {
-            items.push({ type: 'error', text: T('valAllyArchetypeNotInAllowedList', { archetype: allyLabel, unit: item.unitName }) });
-          }
-        }
-      }
-      if (allyRule.bannedSlots.length > 0) {
-        for (const item of allyItems) {
-          if (allyRule.bannedSlots.includes(item.slot)) {
-            items.push({ type: 'error', text: T('valAllyArchetypeSlotNotAllowed', { archetype: allyLabel, slot: item.slot, unit: item.unitName }) });
-          }
-        }
-      }
-      if (allyRule.requiresHqUnit) {
-        const hasRequiredHq = allyItems.some(item => {
-          const effSlot = getEffectiveSlotFor(item, allyRule);
-          return effSlot === 'HQ' && item.unitName.toLowerCase().includes(allyRule.requiresHqUnit!.toLowerCase());
-        });
-        if (!hasRequiredHq) {
-          items.push({ type: 'error', text: T('valAllyArchetypeRequiresHqUnit', { archetype: allyLabel, hqUnit: allyRule.requiresHqUnit }) });
-        }
-      }
-      if (allyRule.hqAllowed.length > 0) {
-        for (const item of allyItems) {
-          const effSlot = getEffectiveSlotFor(item, allyRule);
-          if (effSlot === 'HQ') {
-            const allowed = allyRule.hqAllowed.some(name => item.unitName.toLowerCase().includes(name.toLowerCase()));
-            if (!allowed) {
-              items.push({ type: 'error', text: T('valAllyArchetypeHqNotAllowed', { archetype: allyLabel, unit: item.unitName, allowed: allyRule.hqAllowed.join(', ') }) });
-            }
-          }
-        }
-      }
-      if (allyRule.requiresHqUpgrade) {
-        const { unitNameContains, choiceName } = allyRule.requiresHqUpgrade;
-        const hasRequiredHqUpgrade = allyItems.some(item => {
-          const effSlot = getEffectiveSlotFor(item, allyRule!);
-          if (effSlot !== 'HQ' || !item.unitName.toLowerCase().includes(unitNameContains.toLowerCase())) return false;
-          if (item.armory.some(a => a.itemName === choiceName)) return true;
-          const u = resolveUnit(item, data);
-          if (!u) return false;
-          return u.option_groups.some((g, gi) => g.choices.some((c, ci) =>
-            c.name === choiceName && (item.optionQty?.[gi]?.[ci] ?? 0) > 0,
-          ));
-        });
-        if (!hasRequiredHqUpgrade) {
-          items.push({ type: 'error', text: T('valAllyNeedsHqUpgrade', { scope: allyLabel, unit: unitNameContains, option: choiceName }) });
-        }
-      }
-      if (allyRule.requireVetAbilities) {
-        for (const item of allyItems) {
-          const u = resolveUnit(item, data);
-          if (u && !u.has_veteran_abilities) {
-            items.push({ type: 'error', text: T('valAllyArchetypeNoVetAbilities', { archetype: allyLabel, unit: item.unitName }) });
-          }
-        }
-      }
-    }
-
-    if (allyRule?.forcedMark) {
-      for (const item of allyItems) {
-        const u = resolveUnit(item, data);
-        if (!u) continue;
-        const lockedMark = u.locked_mark;
-        const chosenMark = item.mark;
-        const hasMarkGroup = u.option_groups.some(g => g.constraint?.type === 'mark');
-        if (lockedMark && lockedMark !== allyRule.forcedMark) {
-          items.push({
-            type: 'error',
-            text: T('valAllyArchetypeForcedMarkConflict', { archetype: allyLabel, unit: item.unitName, lockedMark, forcedMark: allyRule.forcedMark }),
-          });
-        } else if (!lockedMark && chosenMark && chosenMark !== allyRule.forcedMark) {
-          items.push({
-            type: 'error',
-            text: T('valAllyArchetypeForcedMarkConflict', { archetype: allyLabel, unit: item.unitName, lockedMark: chosenMark, forcedMark: allyRule.forcedMark }),
-          });
-        } else if (!lockedMark && hasMarkGroup && !chosenMark) {
-          items.push({
-            type: 'warn',
-            text: T('valMustSelectMark', { scope: allyLabel, unit: item.unitName, mark: allyRule.forcedMark }),
-          });
-        }
-      }
-    }
+    if (allyRule) validateArchetypeComposition(allyRule, true, state, data, T, items);
 
     if (allyRule?.noLegacy && state.alliedLegacy) {
       items.push({ type: 'error', text: T('valAllyNoLegacy', { archetype: allyLabel }) });

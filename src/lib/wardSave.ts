@@ -134,23 +134,19 @@ function wardedInstances(src: WardSources): number {
     + countWarded((src.traitAbilities ?? []).map(t => t.name));
 }
 
-export function wardSave(src: WardSources): number | null {
-  const candidates = [
-    parseInvSaveFromAbilities(src.abilities ?? [], false),
-    fromNamedAbilities(src.abilities),
-    src.equipInvSave ?? null,
-    parseInvSaveFromAbilities(src.optionAbilities ?? [], false),
-    fromNamedAbilities(src.optionAbilities),
-    fromTraitAbilities(src.traitAbilities),
-  ].filter((v): v is number => v !== null);
-  return applyMarkWarded(candidates.length ? Math.min(...candidates) : null, wardedInstances(src));
+/** The save a list of ability lines states, by its number or by a name that means one (Shield of Faith). "Warded" is not in it unless asked for. */
+function statedWard(abilities: string[] | null | undefined, withWarded: boolean): number | null {
+  const values = [parseInvSaveFromAbilities(abilities ?? [], withWarded), fromNamedAbilities(abilities)].filter((v): v is number => v !== null);
+  return values.length ? Math.min(...values) : null;
 }
 
 /**
- * The same answer, plus each source's own value, so a caller can say WHICH one won without
- * re-deriving any of them. The unit card's little source marker has its own tie-breaking rule
- * (equipment wins a tie with the datasheet, a trait does not win a tie with equipment) and that
- * rule is the card's, not this module's — so the values are handed back rather than a verdict.
+ * The ward save, plus what each source gives by itself, so a caller can say WHICH one won without re-deriving any of them. The unit card's little
+ * source marker has its own tie-breaking rule (equipment wins a tie with the datasheet, a trait does not win a tie with equipment) and that rule is
+ * the card's, not this module's, so the values are handed back rather than a verdict.
+ *
+ * The ONE derivation: `wardSave` below is its `value`. They used to be two, and only one of them knew Shield of Faith, so the print and the Battle
+ * View showed the Sisters' 6+ and the unit card showed nothing (GH#355).
  */
 export function wardSources(src: WardSources): {
   value: number | null;
@@ -159,14 +155,18 @@ export function wardSources(src: WardSources): {
   option: number | null;
   trait: number | null;
 } {
-  const datasheet = parseInvSaveFromAbilities(src.abilities ?? []);
   const equipment = src.equipInvSave ?? null;
-  const option = parseInvSaveFromAbilities(src.optionAbilities ?? []);
   const trait = fromTraitAbilities(src.traitAbilities);
-  // The value pools "Warded" across every source (see wardedInstances), so the flat saves it improves are read without it.
-  const flat = [parseInvSaveFromAbilities(src.abilities ?? [], false), equipment, parseInvSaveFromAbilities(src.optionAbilities ?? [], false), trait].filter((v): v is number => v !== null);
-  return { value: applyMarkWarded(flat.length ? Math.min(...flat) : null, wardedInstances(src)), datasheet, equipment, option, trait };
+  // "Warded" is pooled across every source (see wardedInstances), so the flat saves it improves are read without it.
+  const flat = [statedWard(src.abilities, false), equipment, statedWard(src.optionAbilities, false), trait].filter((v): v is number => v !== null);
+  return {
+    value: applyMarkWarded(flat.length ? Math.min(...flat) : null, wardedInstances(src)),
+    datasheet: statedWard(src.abilities, true), equipment, option: statedWard(src.optionAbilities, true), trait,
+  };
 }
+
+/** A unit's effective ward save, or null when it has none. */
+export const wardSave = (src: WardSources): number | null => wardSources(src).value;
 
 /**
  * The datasheet abilities that actually apply to THIS roster entry.

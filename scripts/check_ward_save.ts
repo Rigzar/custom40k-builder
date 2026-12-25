@@ -15,6 +15,7 @@
  *   npx tsx scripts/check_ward_save.ts
  */
 import { source } from './_sources';
+import { FACTION_LOADERS } from '../src/data/loaders';
 import { wardSources } from '../src/lib/wardSave';
 import { parseInvSaveFromAbilities } from '../src/engine/equipMods';
 
@@ -59,6 +60,13 @@ async function main() {
   const tie2 = wardSources({ equipInvSave: 5, traitAbilities: [{ name: '5+ Ward Save' }] });
   const fromTrait = tie2.trait !== null && tie2.trait === tie2.value && tie2.equipment !== tie2.value;
   check('a trait does NOT claim a tie with equipment', fromTrait, false);
+
+  // GH#355: the card asked `wardSources`, the print and the Battle View `wardSave`, and only the second knew Shield of Faith. One derivation now.
+  console.log('\nA ward save given by name (Shield of Faith) reaches the unit card');
+  const sisters = Object.values<Any>((await FACTION_LOADERS.adeptus_sororitas() as Any).units).filter(u => (u.abilities ?? []).some((x: string) => /(^|, )Shield of Faith/.test(x) && !/:/.test(x)));
+  check('every Sister with it has 6+ or better on the card', sisters.filter(u => { const v = wardSources({ abilities: u.abilities }); return v.value === null || v.value > 6 || v.datasheet === null; }).map(u => u.name), []);
+  check('and there are at least twenty of them', sisters.length >= 20, true);
+  check('"Warded" improves it like any other', wardSources({ abilities: ['Acts of Faith, Shield of Faith'], markWarded: 1 }).value, 5);
 
   // THE LIBRARY BEING RIGHT IS NOT THE FIX. The bug was that two of the three views never called
   // it, so a guard over the library alone stays green while the printout goes blank again —

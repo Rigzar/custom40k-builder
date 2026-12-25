@@ -15,7 +15,7 @@ export function loadoutClauseFor(modelName: string, loose = false): RegExp {
   // is equipped with" would satisfy a lookup for the model "Ranger".
   const esc = modelName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(
-    `\\b(?:Every|Each|An|A|The) ${esc}${loose ? '[^.]*?' : ''} is equipped with:\\s*([^.]+)\\.`, 'i');
+    `\\b(?:Every|Each|An|A|The) ${esc}${loose ? '[^.]*?' : ''} is equipped with:\\s*([^.]+)(?:\\.|$)`, 'i');
 }
 
 /**

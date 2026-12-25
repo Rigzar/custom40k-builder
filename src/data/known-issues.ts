@@ -2,6 +2,24 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-shield-of-faith-card-01",
+    status: "fixed",
+    title: "Shield of Faith did not show its 6+ ward save on the unit card (GH#355)",
+    description: "FIXED 2026-12-25. The unit card and the print/Battle View each worked out the ward save, and only the second pair knew Shield of Faith. There is one calculation now and a check covers every Adeptus Sororitas datasheet.",
+  },
+  {
+    id: "ki-exarch-own-weapon-row-01",
+    status: "fixed",
+    title: "A Fire Dragon Exarch with a Dragon fusion gun left \"1x Dragon fusion gun\" for the whole squad (GH#354)",
+    description: "FIXED 2026-12-25. An option written for the promoted model (\"The Exarch can swap...\") was counted on the squad's row. It now changes his row only, on every datasheet where he has equipment of his own; a check takes each of those swaps and compares the rows.",
+  },
+  {
+    id: "ki-allied-legion-of-the-damned-01",
+    status: "fixed",
+    title: "Legion of the Damned units were \"not in the allowed unit list\" in an allied detachment (GH#353)",
+    description: "FIXED 2026-12-25. The allied copy of the archetype check also judged the units the archetype itself brings from its supplement. Main army and allied detachment now share one check, tested with every archetype that brings units from another codex.",
+  },
+  {
     id: "ki-swap-pool-carriers-01",
     status: "fixed",
     title: "Eldar Storm Guardians: \"All remaining Guardians can swap\" together with special weapons gave an army error",

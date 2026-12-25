@@ -10,6 +10,8 @@ import { mergeWeaponAbilities } from './abilityMerge';
 import { weaponBaseName, traitsFor } from '../utils/weaponName';
 import { championHasArmoryAccess } from '../data/armoryAccess';
 import type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
+import { ownerModels } from './swapPool';
+import { loadoutNames } from './loadoutText';
 import { getBuiltInChampion, splitLoadoutClause, resolveClauseItems, loadoutClauseFor } from './loadout';
 import { applyWeaponBoosts, applyDaBoomaBoost, applyStrengthSevenAT, applyFlamingVengeance, applyTraitRangeBoost, applyBiomorphRangeBoosts, applyChosenWeaponStatBoosts, applyExarchAllWeaponsRangeBoost } from './weaponBoosts';
 
@@ -122,7 +124,7 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
     // swaps a weapon or ADDS one ("Up to three Veterans may be equipped with a Special weapon" - his row printed the squad's Flamers, Birdy 2026-11-05).
     const champWord = (builtInChampion.name ?? '').toLowerCase().split(/s+/).pop() ?? '';
     for (const [gi, g] of unit.option_groups.entries()) {
-      if (g.applies_to_model) continue;
+      if (ownerModels(unit, g)) continue;
       if (!g.replaces?.length && (!champWord || String(g.header).toLowerCase().includes(champWord))) continue;
       for (const [ci, qty] of Object.entries(item.optionQty?.[gi] ?? {})) {
         if (ci === '__inline' || !qty) continue;
@@ -195,7 +197,7 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
       return named.length === rows.length ? named.map(r => `Every ${r} is equipped with: ${items}.`).join(' ') : whole;
     });
   const clauses = [...equippedForClauses.matchAll(
-    /(?:Every|Each|The|An?) ([^.]+?) is (?:a single character model and |a single model and |a single model |a single character and |a character model and |a character and |)equipped with:\s*([^.]+)\./g
+    /(?:Every|Each|The|An?) ([^.]+?) is (?:a single character model and |a single model and |a single model |a single character and |a character model and |a character and |)equipped with:(?!\s*-\s*$)\s*([^.]+)(?:\.|$)/g
   )];
   // Ghostkeel Battlesuits has no second clause at all (its 2 Stealth Drones carry no weapons of
   // their own) — it never reaches the >1 threshold above even with the tolerant regex. Its one
@@ -343,19 +345,19 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
     // belongs to THAT model's group: swapping a Guardian Defenders platform's Scatter laser for an
     // Aeldari missile launcher printed the launcher on the Guardian Defender row, so a ten-model
     // squad read as ten missile launchers (GH#89).
+    // Multi-profile weapons come in two spellings — "Missile launcher - Krak" and "Bolt rifle
+    // (Bolt ammo)" — and the choice that grants them may name one mode or none. Strip both suffixes.
+    const bareWeapon = (n: string) => n.split(' - ')[0].replace(/\s*\([^)]*\)\s*$/, '').trim().toLowerCase();
     const ownerOfWeapon = new Map<string, string>();
     for (const g of unit.option_groups) {
-      if (!g.applies_to_model) continue;
-      const owner = Array.isArray(g.applies_to_model) ? g.applies_to_model[0] : g.applies_to_model;
+      const owner = ownerModels(unit, g)?.[0];
+      if (!owner) continue;
       for (const c of g.choices ?? []) {
         for (const part of c.name.split(/\s*(?:&|\band\b)\s*/i).map(s => s.trim()).filter(Boolean)) {
-          ownerOfWeapon.set(part.toLowerCase(), owner);
+          ownerOfWeapon.set(bareWeapon(part), owner);
         }
       }
     }
-    // Multi-profile weapons come in two spellings — "Missile launcher - Krak" and "Bolt rifle
-    // (Bolt ammo)" — and the choice that grants them names neither. Strip both suffixes.
-    const bareWeapon = (n: string) => n.split(' - ')[0].replace(/\s*\([^)]*\)\s*$/, '').trim().toLowerCase();
     const unclaimed = remaining.filter(w => !used.has(w.name));
     if (unclaimed.length > 0 && groups.length > 0) {
       for (const w of unclaimed) {
@@ -376,8 +378,8 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
     // against the row's model SPAN as well as its label, because the clause covering the
     // Voidscarred is written "Every Voidscarred and Felarch is equipped with:".
     for (const [gi, g] of unit.option_groups.entries()) {
-      if (!g.applies_to_model) continue;
-      const targets = Array.isArray(g.applies_to_model) ? g.applies_to_model : [g.applies_to_model];
+      const targets = ownerModels(unit, g);
+      if (!targets) continue;
       const target = groups.find(gr => gr.models
         ? gr.models.some(mn => targets.includes(mn))
         : targets.includes(gr.label as string));
@@ -391,8 +393,10 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
           // "2 Avenger shuriken catapults" names the weapon behind a count word and a plural: the Dire Avenger Exarch's
           // swap handed its row nothing for that choice, only the plain "Avenger shuriken catapult" one worked.
           const bareChoice = part.toLowerCase().replace(/^(?:a pair of|a|an|two|three|four|five|six|\d+)\s+/, '').replace(/s$/, '');
-          const w = remaining.find(x => bareWeapon(x.name) === part.toLowerCase() || bareWeapon(x.name).replace(/s$/, '') === bareChoice);
-          if (w && !target.weapons.some(x => x.name === w.name)) target.weapons.push(w);
+          // every firing mode of it: a Dark Reaper Exarch's Aeldari missile launcher has Sunburst AND Starshot
+          for (const w of remaining.filter(x => bareWeapon(x.name) === bareWeapon(part) || bareWeapon(x.name).replace(/s$/, '') === bareChoice)) {
+            if (!target.weapons.some(x => x.name === w.name)) target.weapons.push(w);
+          }
         }
       }
       // Keep the row in the datasheet's own weapon order rather than "whatever was bought last".
@@ -527,8 +531,11 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
       // (e.g. IG "Another Guardsman may be equipped with a Special weapon: Flamer") were skipped,
       // so the granted weapon fell back to the squad's model count and printed "10x Flamer"
       // instead of the quantity actually bought.
-      if (g.applies_to_model) {
-        const targets = Array.isArray(g.applies_to_model) ? g.applies_to_model : [g.applies_to_model];
+      const owners = ownerModels(unit, g);
+      // The Exarch's swap bought before the Exarch: there is no row for it, so the purchase stays on the squad's row as one copy.
+      const ownerMissing = !!owners && !g.applies_to_model && !groups.some(x => owners.includes(x.label as string));
+      const targets = ownerMissing ? null : owners;
+      if (targets) {
         // `grp.models` is only set for a clause spanning several model rows (3 datasheets), so
         // every other group keeps matching on the label exactly as before.
         const covers = grp.models
@@ -636,7 +643,7 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
               || wb.toLowerCase() === partBare || wbStripped.toLowerCase() === partBare || wl === partBare || wsl === partBare
               || (partBase !== partBare && (wb.toLowerCase() === partBase || wl === partBase));
           });
-          if (matched) {
+          if (matched && !(ownerMissing && loadoutNames(unit.equipped_with, baseName(matched.name)))) {
             const key = baseName(matched.name);
             grantedQty.set(key, (grantedQty.get(key) ?? 0) + n * partCopies);
           }

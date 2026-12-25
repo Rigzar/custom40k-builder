@@ -795,6 +795,9 @@ npx tsx scripts/check_unit_types.ts
 
 - `src/engine/swapPool.ts` は「あと何体がこの交換をできるか」に答えます。装備文から武器の持ち主を読み、同じ武器を交換するオプション間で枠を共有し、"All remaining models may swap..." は残りから計算します(数値としては保存しません)。`src/engine/optionCaps.ts` は各カウンターの上限を返します。カード、store、価格、武器表、アーミーチェックはすべてこの2つを使います。他の場所でモデルを数えないでください。確認: `npx tsx scripts/check_swap_pools.ts`。
 - `src/engine/weaponBoostText.ts` はアイテムの文章から武器への効果を読み("All arc weapons of the model gain..."、"The Immolator's Twin heavy flamer gains...")、`weaponBoosts.ts` が適用します。同じ書き方の新しいアイテムにコードは不要です。確認: `npx tsx scripts/check_weapon_boost_text.ts`。
+- `swapPool.ts` の `ownerModels()` は、武器表でオプションがどのモデルのものかを返します。データで指定された行、または文の主語になっている昇格モデル("The Exarch can swap...")です。チェック: `npx tsx scripts/check_promoted_model_rows.ts`。
+- `src/engine/validation/archetypeComposition.ts` は、アーキタイプが許可するユニットを調べる唯一のチェックで、メインアーミーと同盟分遣隊の両方に使います。対象はアーキタイプ自身のコデックスだけで、サプリメントから持ち込むユニットは対象外です。チェック: `npx tsx scripts/check_archetype_composition.ts`。
+- `src/lib/wardSave.ts` はウォードセーブの唯一の計算です(`wardSave()` は `wardSources().value`)。チェック: `npx tsx scripts/check_ward_save.ts`。
 - `src/engine/loadoutText.ts` は両方が使う "Every X is equipped with: ..." の読み取りです。
 
 ### データシートが印字する制限文(`src/engine/textLimits.ts`)

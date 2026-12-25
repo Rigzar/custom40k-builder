@@ -23,6 +23,20 @@ export function appliesTo(g: OptionGroup): string[] | null {
   return Array.isArray(g.applies_to_model) ? g.applies_to_model : g.applies_to_model ? [g.applies_to_model] : null;
 }
 
+/**
+ * The model an option belongs to when the live profile hands out its weapons: the rows in the data, else the PROMOTED model its sentence starts
+ * with ("The Exarch can swap their Dragon's breath flamer"), when the datasheet gives that model a loadout sentence of its own. Without a sentence
+ * of its own it shares the squad's row and there is nothing to tell apart. Not a count: a promoted model is not in `modelSizes`.
+ */
+export function ownerModels(unit: Unit, g: OptionGroup): string[] | null {
+  const rows = appliesTo(g);
+  if (rows || !g.replaces?.length) return rows;
+  const who = /^(?:the|an?|every)\s+(.+?)\s+(?:can|may)\b/i.exec((g.header ?? '').trim())?.[1].toLowerCase();
+  if (!who || unit.models.some(m => m.name.toLowerCase() === who)) return null;
+  const promoted = (unit.variant_models ?? []).find(v => v.name.toLowerCase() === who || v.name.toLowerCase().endsWith(` ${who}`));
+  return promoted && loadoutClauseFor(promoted.name).test(unit.equipped_with ?? '') ? [promoted.name] : null;
+}
+
 const countOf = (item: RosterEntry, names: string[]) => names.reduce((s, n) => s + (item.modelSizes?.[n] ?? 0), 0);
 
 /** Models taken by a group's choices; the tick-box of an inline option is not a swap. */

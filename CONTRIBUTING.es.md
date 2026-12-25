@@ -1056,6 +1056,9 @@ Cada ficha de unidad, el cuadro de validación, las ventanas grandes y la págin
 
 - `src/engine/swapPool.ts` responde "cuántos modelos pueden hacer todavía este cambio": lee en la frase de equipo quién lleva el arma, reparte el cupo entre las opciones que cambian la misma arma y calcula "All remaining models may swap..." con lo que dejan las demás (nunca se guarda como número). `src/engine/optionCaps.ts` da el máximo de cada contador. La tarjeta, el store, el precio, la tabla de armas y la comprobación del ejército preguntan a estos dos; no cuentes modelos en ningún otro sitio. Comprobación: `npx tsx scripts/check_swap_pools.ts`.
 - `src/engine/weaponBoostText.ts` lee del propio texto del objeto qué hace a las armas ("All arc weapons of the model gain...", "The Immolator's Twin heavy flamer gains..."); `weaponBoosts.ts` lo aplica. Un objeto nuevo con esa redacción no necesita código. Comprobación: `npx tsx scripts/check_weapon_boost_text.ts`.
+- `ownerModels()` en `swapPool.ts` dice de qué modelo es una opción en la tabla de armas: las filas que marcan los datos, o el modelo ascendido con el que empieza su frase ("The Exarch can swap..."). Comprobación: `npx tsx scripts/check_promoted_model_rows.ts`.
+- `src/engine/validation/archetypeComposition.ts` es la única revisión de qué unidades admite un arquetipo, para el ejército principal y para el aliado. Solo juzga el códex propio del arquetipo, nunca las unidades que trae de un suplemento. Comprobación: `npx tsx scripts/check_archetype_composition.ts`.
+- `src/lib/wardSave.ts` es el único cálculo de la salvación de ward (`wardSave()` es `wardSources().value`). Comprobación: `npx tsx scripts/check_ward_save.ts`.
 - `src/engine/loadoutText.ts` contiene la lectura de "Every X is equipped with: ..." que usan ambos.
 
 ### Frases de límite que imprime una ficha (`src/engine/textLimits.ts`)
