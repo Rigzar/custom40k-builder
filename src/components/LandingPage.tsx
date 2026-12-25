@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v198c_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v198d_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,11 +56,16 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: weapon swaps count right, and items that improve weapons work",
-    intro: "Storm Guardians can mix Power swords, flamers and fusion guns without an error again, and Holy promethium improves the Immolator's flamer instead of the tank.",
+    title: "{v}: allied detachments work like the main army",
+    intro: "Army Traits, archetypes and upgrades now show and apply on allied units, on the card, in the Armory and on the printed list.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Allied detachments", "Their cards show their own Army Traits, deployment upgrades, Kabal, Coven or Cult and officer orders, and the print and battle view add their rules and powers."],
+        ["Army Traits", "Each one reaches the units and weapons its text names, and only they pay. Dreadnoughts and other Walkers now have, and pay for, the Traits for \"creature models and Walkers\"."],
+        ["Archetypes", "Everything their text asks for is checked, so a saved list may show a new error (Artillery Company, The Swift Blade, Krumpa Kompany, Destroyer Cult, The Heroes Path...)."],
+        ["Items that improve one weapon (GH#356)", "Master-crafted weapon and similar items ask which weapon they go on, in every codex."],
+        ["Older iPhones and iPads", "The page opens again on iOS versions before 16.4."],
         ["Weapon swaps", "A \"can swap\" option counts only the models that carry that weapon, in the price, the profiles and the army check. A saved list that went over the limit may now show an error."],
         ["Items that improve a weapon", "Their effect is read from the item's own text, so it lands on the weapon it names."],
         ["If something breaks", "Only that unit's card shows the error. \"Send report\" sends it with your list, without its name or your account; the report is public on GitHub."],
@@ -75,13 +80,20 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Catacomb Command Barge", "Listed under HQ, and it needs an Overlord (a Lord with the upgrade)."],
       ] },
       { label: "Orks", rows: [
+        ["Upgrades", "'Eavy armor (Cybork Slashas) and 'Eavy plates (Mekboy Junka) now change the profile."],
         ["Big Mek Dakkarig", "It needs a Big Mek in the army."],
       ] },
       { label: "Eldar", rows: [
+        ["Exarchs (GH#354)", "An Exarch who swaps his weapon keeps his own row in the weapon table."],
         ["Storm Guardians", "\"All remaining Guardians can swap\" works together with flamers and fusion guns, and you pay only for the models that swap."],
         ["Warlocks", "The free Elite slot (one for every 500 points of game size) is given without ticking a box."],
       ] },
+      { label: "Imperial Guard", rows: [
+        ["Upgrades", "Carapace Armor, Flak Armor and the Sentinel chainsaw now change the profile."],
+        ["Traitor Guard", "One Mark picker instead of two."],
+      ] },
       { label: "Space Marines", rows: [
+        ["Legion of the Damned as an ally (GH#353)", "Its units no longer give an army error."],
         ["Legion of the Damned", "Only one unit per army, as the sheet says."],
         ["Kill Team Veterans", "The Infernus heavy bolter has Combi."],
         ["Sheet 1.22", "Assault Squad: Flamer, Plasma pistol and Eviscerator options. Dreadnought: Dreadfire flamer."],
@@ -91,6 +103,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Freeblade as an ally (GH#344)", "It is no longer reported as missing Troops and its Knight is accepted."],
       ] },
       { label: "Adeptus Sororitas", rows: [
+        ["Shield of Faith (GH#355)", "The unit card shows its 6+ ward save."],
         ["Holy promethium (GH#351)", "The Immolator's Twin heavy flamer gets +1 Strength and Suppression(3); the tank's own Strength no longer changes."],
         ["The Holy Trinity (GH#347)", "Its three traits apply to every unit and are fixed by the Legacy. Not available in Skirmish, as the author confirmed."],
         ["Rites of Fire (GH#348)", "The longer range now shows on the weapon profiles."],
@@ -106,17 +119,23 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Overloaded systems", "It was paid for and did nothing; arc weapons now gain AT(1)."],
       ] },
       { label: "T'au Empire", rows: [
+        ["Commander", "Giving a relic to one of his weapons no longer breaks the card."],
         ["Overdrive Power Systems (Bork'an)", "It was paid for and did nothing; ranged weapons now gain +1 Strength."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Waffentausch zählt richtig, und waffenverbessernde Gegenstände wirken",
-    intro: "Storm Guardians können Power swords, Flammenwerfer und Fusionsstrahler wieder ohne Fehler mischen, und Holy promethium verbessert den Flammenwerfer des Immolator statt den Panzer.",
+    title: "{v}: Verbündete Abteilungen funktionieren wie die Hauptarmee",
+    intro: "Army Traits, Archetypen und Upgrades erscheinen und wirken jetzt bei verbündeten Einheiten, auf der Karte, in der Armory und im Ausdruck.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
+        ["Verbündete Abteilungen", "Ihre Karten zeigen eigene Army Traits, Aufstellungs-Upgrades, Kabal, Coven oder Cult und Offiziersbefehle; Ausdruck und Schlachtansicht enthalten ihre Regeln und Kräfte."],
+        ["Army Traits", "Jeder gilt für die Einheiten und Waffen, die sein Text nennt, und nur diese zahlen. Dreadnoughts und andere Walker haben und bezahlen jetzt die Traits für \"creature models and Walkers\"."],
+        ["Archetypen", "Alles, was ihr Text verlangt, wird geprüft; eine gespeicherte Liste kann daher einen neuen Fehler zeigen (Artillery Company, The Swift Blade, Krumpa Kompany, Destroyer Cult, The Heroes Path...)."],
+        ["Gegenstände für eine Waffe (GH#356)", "Master-crafted weapon und ähnliche Gegenstände fragen in jedem Codex, für welche Waffe sie gelten."],
+        ["Ältere iPhones und iPads", "Die Seite öffnet sich wieder auf iOS vor 16.4."],
         ["Waffentausch", "Eine Tauschoption zählt nur die Modelle, die diese Waffe tragen: beim Preis, bei den Profilen und in der Armeeprüfung. Eine gespeicherte Liste über dem Limit kann jetzt einen Fehler zeigen."],
         ["Gegenstände, die eine Waffe verbessern", "Ihre Wirkung wird aus dem Text des Gegenstands gelesen und trifft die Waffe, die er nennt."],
         ["Wenn etwas kaputtgeht", "Nur die Karte dieser Einheit zeigt den Fehler. „Bericht senden“ schickt ihn mit deiner Liste, ohne ihren Namen und ohne dein Konto; der Bericht ist öffentlich auf GitHub."],
@@ -131,13 +150,20 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Catacomb Command Barge", "Steht unter HQ und braucht einen Overlord (einen Lord mit der Aufwertung)."],
       ] },
       { label: "Orks", rows: [
+        ["Upgrades", "'Eavy armor (Cybork Slashas) und 'Eavy plates (Mekboy Junka) ändern jetzt das Profil."],
         ["Big Mek Dakkarig", "Er braucht einen Big Mek in der Armee."],
       ] },
       { label: "Eldar", rows: [
+        ["Exarchs (GH#354)", "Ein Exarch, der seine Waffe tauscht, behält seine eigene Zeile in der Waffentabelle."],
         ["Storm Guardians", "\"All remaining Guardians can swap\" funktioniert zusammen mit Flammenwerfern und Fusionsstrahlern, und du zahlst nur für die Modelle, die tauschen."],
         ["Warlocks", "Der freie Elite-Slot (einer je 500 Punkte Spielgröße) wird ohne Kästchen vergeben."],
       ] },
+      { label: "Imperial Guard", rows: [
+        ["Upgrades", "Carapace Armor, Flak Armor und die Sentinel chainsaw ändern jetzt das Profil."],
+        ["Traitor Guard", "Eine Mark-Auswahl statt zwei."],
+      ] },
       { label: "Space Marines", rows: [
+        ["Legion of the Damned als Verbündete (GH#353)", "Ihre Einheiten lösen keinen Armeefehler mehr aus."],
         ["Legion of the Damned", "Nur eine Einheit pro Armee, wie im Sheet."],
         ["Kill Team Veterans", "Der Infernus heavy bolter hat Combi."],
         ["Sheet 1.22", "Assault Squad: Optionen für Flamer, Plasma pistol und Eviscerator. Dreadnought: Dreadfire flamer."],
@@ -147,6 +173,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Freeblade als Verbündete (GH#344)", "Es wird nicht mehr als fehlende Troops gemeldet und sein Knight wird akzeptiert."],
       ] },
       { label: "Adeptus Sororitas", rows: [
+        ["Shield of Faith (GH#355)", "Die Einheitenkarte zeigt den 6+-Ward-Save."],
         ["Holy promethium (GH#351)", "Der Twin heavy flamer des Immolator bekommt +1 Stärke und Suppression(3); die Stärke des Panzers ändert sich nicht mehr."],
         ["The Holy Trinity (GH#347)", "Die drei Traits gelten für jede Einheit und sind durch die Legacy festgelegt. In Skirmish nicht verfügbar, wie der Autor bestätigt hat."],
         ["Rites of Fire (GH#348)", "Die größere Reichweite steht jetzt in den Waffenprofilen."],
@@ -162,17 +189,23 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Overloaded systems", "Kostete Punkte und tat nichts; Arc-Waffen erhalten jetzt AT(1)."],
       ] },
       { label: "T'au Empire", rows: [
+        ["Commander", "Ein Relikt für eine seiner Waffen bringt die Karte nicht mehr zum Absturz."],
         ["Overdrive Power Systems (Bork'an)", "Kostete Punkte und tat nichts; Fernkampfwaffen erhalten jetzt +1 Stärke."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: los cambios de arma cuentan bien y los objetos que mejoran armas funcionan",
-    intro: "Los Storm Guardians vuelven a poder mezclar Power swords, lanzallamas y fusiles de fusión sin error, y Holy promethium mejora el lanzallamas del Immolator en vez del tanque.",
+    title: "{v}: los destacamentos aliados funcionan como el ejército principal",
+    intro: "Los rasgos de ejército, arquetipos y mejoras ya se ven y se aplican en las unidades aliadas: en la ficha, en la Armería y en la lista impresa.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Destacamentos aliados", "Sus fichas muestran sus propios rasgos, mejoras de despliegue, Kabal, Coven o Cult y órdenes de oficial; la impresión y la vista de batalla añaden sus reglas y poderes."],
+        ["Rasgos de ejército", "Cada uno llega a las unidades y armas que nombra su texto, y solo esas pagan. Los Dreadnoughts y demás Walkers tienen, y pagan, los rasgos para \"creature models and Walkers\"."],
+        ["Arquetipos", "Se comprueba todo lo que pide su texto, así que una lista guardada puede mostrar un error nuevo (Artillery Company, The Swift Blade, Krumpa Kompany, Destroyer Cult, The Heroes Path...)."],
+        ["Objetos que mejoran un arma (GH#356)", "Master-crafted weapon y otros parecidos preguntan a qué arma van, en todos los códices."],
+        ["iPhones y iPads antiguos", "La página vuelve a abrirse en versiones de iOS anteriores a la 16.4."],
         ["Cambios de arma", "Una opción de cambiar arma cuenta solo los modelos que la llevan: en el precio, en los perfiles y en la revisión del ejército. Una lista guardada que se pasaba del límite puede dar error ahora."],
         ["Objetos que mejoran un arma", "Su efecto se lee del propio texto del objeto y se aplica al arma que nombra."],
         ["Si algo falla", "Solo la ficha de esa unidad muestra el error. «Enviar informe» lo manda con tu lista, sin su nombre ni tu cuenta; el informe es público en GitHub."],
@@ -187,13 +220,20 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Catacomb Command Barge", "Sale en HQ y necesita un Overlord (un Lord con la mejora)."],
       ] },
       { label: "Orks", rows: [
+        ["Mejoras", "'Eavy armor (Cybork Slashas) y 'Eavy plates (Mekboy Junka) ya cambian el perfil."],
         ["Big Mek Dakkarig", "Necesita un Big Mek en el ejército."],
       ] },
       { label: "Eldar", rows: [
+        ["Exarchs (GH#354)", "Un Exarch que cambia de arma conserva su propia fila en la tabla de armas."],
         ["Storm Guardians", "\"All remaining Guardians can swap\" funciona junto con lanzallamas y fusiles de fusión, y pagas solo por los modelos que cambian."],
         ["Warlocks", "El hueco de Elite gratis (uno por cada 500 puntos de partida) se da sin marcar ninguna casilla."],
       ] },
+      { label: "Imperial Guard", rows: [
+        ["Mejoras", "Carapace Armor, Flak Armor y la Sentinel chainsaw ya cambian el perfil."],
+        ["Traitor Guard", "Un solo selector de Marca en vez de dos."],
+      ] },
       { label: "Space Marines", rows: [
+        ["Legion of the Damned como aliado (GH#353)", "Sus unidades ya no dan error de ejército."],
         ["Legion of the Damned", "Solo una unidad por ejército, como dice la hoja."],
         ["Kill Team Veterans", "El Infernus heavy bolter tiene Combi."],
         ["Hoja 1.22", "Assault Squad: opciones de Flamer, Plasma pistol y Eviscerator. Dreadnought: Dreadfire flamer."],
@@ -203,6 +243,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Freeblade como aliado (GH#344)", "Ya no se avisa de que faltan Troops y se acepta su Knight."],
       ] },
       { label: "Adeptus Sororitas", rows: [
+        ["Shield of Faith (GH#355)", "La ficha muestra su salvación de ward 6+."],
         ["Holy promethium (GH#351)", "El Twin heavy flamer del Immolator recibe +1 Fuerza y Suppression(3); la Fuerza del tanque ya no cambia."],
         ["The Holy Trinity (GH#347)", "Sus tres traits se aplican a todas las unidades y los fija la Legacy. No está disponible en Skirmish, como confirmó el autor."],
         ["Rites of Fire (GH#348)", "El alcance extra ya aparece en los perfiles de arma."],
@@ -218,17 +259,23 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Overloaded systems", "Se pagaba y no hacía nada; ahora las armas arc ganan AT(1)."],
       ] },
       { label: "T'au Empire", rows: [
+        ["Commander", "Dar una reliquia a una de sus armas ya no rompe la ficha."],
         ["Overdrive Power Systems (Bork'an)", "Se pagaba y no hacía nada; ahora las armas a distancia ganan +1 Fuerza."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: замена оружия считается верно, а улучшающие оружие предметы работают",
-    intro: "Storm Guardians снова могут сочетать Power swords, огнемёты и термоядерные ружья без ошибки, а Holy promethium улучшает огнемёт Immolator, а не сам танк.",
+    title: "{v}: союзные отряды работают как основная армия",
+    intro: "Армейские черты, архетипы и улучшения теперь видны и действуют у союзных отрядов: на карточке, в Armory и в распечатке.",
     install: "",
     sections: [
       { label: "Общее", rows: [
+        ["Союзные отряды", "На карточках видны их собственные армейские черты, улучшения развёртывания, Kabal, Coven или Cult и приказы офицеров; в распечатке и боевом виде есть их правила и психосилы."],
+        ["Армейские черты", "Каждая действует на отряды и оружие, названные в её тексте, и платят только они. Dreadnought и другие Walker теперь получают и оплачивают черты для \"creature models and Walkers\"."],
+        ["Архетипы", "Проверяется всё, чего требует их текст, поэтому в сохранённом списке может появиться новая ошибка (Artillery Company, The Swift Blade, Krumpa Kompany, Destroyer Cult, The Heroes Path...)."],
+        ["Предметы для одного оружия (GH#356)", "Master-crafted weapon и подобные предметы спрашивают, к какому оружию они относятся, во всех кодексах."],
+        ["Старые iPhone и iPad", "Страница снова открывается на iOS до 16.4."],
         ["Замена оружия", "Опция замены считает только модели, у которых есть это оружие: в цене, профилях и проверке армии. Сохранённый список сверх предела теперь может показать ошибку."],
         ["Предметы, улучшающие оружие", "Их действие читается из текста самого предмета и применяется к названному в нём оружию."],
         ["Если что-то сломалось", "Ошибку показывает только карточка этого отряда. «Отправить отчёт» присылает её вместе со списком, без его названия и вашего аккаунта; отчёт публикуется на GitHub."],
@@ -243,13 +290,20 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Catacomb Command Barge", "Находится в разделе HQ и требует Overlord (Lord с улучшением)."],
       ] },
       { label: "Orks", rows: [
+        ["Улучшения", "'Eavy armor (Cybork Slashas) и 'Eavy plates (Mekboy Junka) теперь меняют профиль."],
         ["Big Mek Dakkarig", "Требует Big Mek в армии."],
       ] },
       { label: "Eldar", rows: [
+        ["Exarchs (GH#354)", "Exarch, сменивший оружие, сохраняет свою строку в таблице оружия."],
         ["Storm Guardians", "\"All remaining Guardians can swap\" работает вместе с огнемётами и термоядерными ружьями, и вы платите только за модели, которые меняют оружие."],
         ["Warlocks", "Бесплатный слот Элиты (один на каждые 500 очков размера игры) даётся без отметки."],
       ] },
+      { label: "Imperial Guard", rows: [
+        ["Улучшения", "Carapace Armor, Flak Armor и Sentinel chainsaw теперь меняют профиль."],
+        ["Traitor Guard", "Один выбор Mark вместо двух."],
+      ] },
       { label: "Space Marines", rows: [
+        ["Legion of the Damned в союзниках (GH#353)", "Её отряды больше не вызывают ошибку армии."],
         ["Legion of the Damned", "Только один отряд на армию, как в таблице."],
         ["Kill Team Veterans", "У Infernus heavy bolter есть Combi."],
         ["Таблица 1.22", "Assault Squad: опции Flamer, Plasma pistol и Eviscerator. Dreadnought: Dreadfire flamer."],
@@ -259,6 +313,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Freeblade как союзник (GH#344)", "Больше не сообщается о нехватке Troops, его Knight принимается."],
       ] },
       { label: "Adeptus Sororitas", rows: [
+        ["Shield of Faith (GH#355)", "На карточке виден ward-спасбросок 6+."],
         ["Holy promethium (GH#351)", "Twin heavy flamer машины Immolator получает +1 к Силе и Suppression(3); Сила самого танка больше не меняется."],
         ["The Holy Trinity (GH#347)", "Три её черты действуют на каждый отряд и заданы самой Legacy. Недоступна в Skirmish, как подтвердил автор."],
         ["Rites of Fire (GH#348)", "Увеличенная дальность теперь видна в профилях оружия."],
@@ -274,17 +329,23 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Overloaded systems", "Стоил очков и ничего не делал; теперь arc-оружие получает AT(1)."],
       ] },
       { label: "T'au Empire", rows: [
+        ["Commander", "Реликвия для его оружия больше не ломает карточку."],
         ["Overdrive Power Systems (Bork'an)", "Стоил очков и ничего не делал; теперь стрелковое оружие получает +1 к Силе."],
       ] },
     ],
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: 武器の交換が正しく数えられ、武器強化アイテムが機能します",
-    intro: "Storm GuardiansはPower sword、火炎放射器、フュージョンガンを再びエラーなしで組み合わせられます。Holy promethiumは戦車ではなくImmolatorの火炎放射器を強化します。",
+    title: "{v}: 同盟部隊がメインアーミーと同じように機能します",
+    intro: "アーミートレイト、アーキタイプ、アップグレードが、同盟ユニットのカード、アーマリー、印刷リストに表示され、適用されるようになりました。",
     install: "",
     sections: [
       { label: "全般", rows: [
+        ["同盟部隊", "カードに独自のアーミートレイト、展開アップグレード、Kabal・Coven・Cult、士官の命令が表示され、印刷とバトルビューにルールとパワーが加わりました。"],
+        ["アーミートレイト", "本文が指定するユニットと武器だけに適用され、ポイントを払うのもそのユニットだけです。Dreadnoughtなどのwalkerは「creature models and Walkers」向けのトレイトを得て、その分を支払います。"],
+        ["アーキタイプ", "本文の条件をすべて確認するため、保存済みのリストに新しいエラーが出ることがあります（Artillery Company、The Swift Blade、Krumpa Kompany、Destroyer Cult、The Heroes Pathなど）。"],
+        ["武器を1つ強化するアイテム (GH#356)", "Master-crafted weaponなどのアイテムは、すべてのコデックスで対象の武器を選べます。"],
+        ["古いiPhoneとiPad", "iOS 16.4より前のバージョンでもページが開くようになりました。"],
         ["武器の交換", "交換オプションは、その武器を持つモデルだけを数えます(ポイント、プロファイル、アーミーチェック)。上限を超えていた保存済みリストにはエラーが出ることがあります。"],
         ["武器を強化するアイテム", "効果はアイテム自身の文章から読み取り、そこに書かれた武器に適用します。"],
         ["不具合が起きたとき", "そのユニットのカードだけにエラーが表示されます。「レポートを送信」は、リスト名とアカウントを含めずにリストと一緒に送ります。レポートはGitHubで公開されます。"],
@@ -299,13 +360,20 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Catacomb Command Barge", "HQに表示され、Overlord（アップグレードしたLord）が必要です。"],
       ] },
       { label: "Orks", rows: [
+        ["アップグレード", "'Eavy armor（Cybork Slashas）と'Eavy plates（Mekboy Junka）がプロファイルに反映されます。"],
         ["Big Mek Dakkarig", "軍勢にBig Mekが必要です。"],
       ] },
       { label: "Eldar", rows: [
+        ["Exarchs (GH#354)", "武器を交換したExarchは、武器表で自分の行を保ちます。"],
         ["Storm Guardians", "「All remaining Guardians can swap」は火炎放射器やフュージョンガンと併用でき、ポイントは交換するモデルの分だけです。"],
         ["Warlocks", "無料のエリート枠（ゲームサイズ500ポイントごとに1つ）は、チェックなしで適用されます。"],
       ] },
+      { label: "Imperial Guard", rows: [
+        ["アップグレード", "Carapace Armor、Flak Armor、Sentinel chainsawがプロファイルに反映されます。"],
+        ["Traitor Guard", "Markの選択欄が2つから1つになりました。"],
+      ] },
       { label: "Space Marines", rows: [
+        ["同盟のLegion of the Damned (GH#353)", "ユニットがアーミーエラーを出さなくなりました。"],
         ["Legion of the Damned", "シートどおり、1軍に1ユニットだけです。"],
         ["Kill Team Veterans", "Infernus heavy bolterにCombiが付きます。"],
         ["シート 1.22", "Assault Squad:Flamer、Plasma pistol、Evisceratorのオプション。Dreadnought:Dreadfire flamer。"],
@@ -315,6 +383,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["同盟のFreeblade (GH#344)", "Troops不足と報告されなくなり、そのKnightが受け入れられます。"],
       ] },
       { label: "Adeptus Sororitas", rows: [
+        ["Shield of Faith (GH#355)", "ユニットカードに6+のウォードセーブが表示されます。"],
         ["Holy promethium (GH#351)", "ImmolatorのTwin heavy flamerが+1筋力とSuppression(3)を得ます。戦車自体の筋力は変わりません。"],
         ["The Holy Trinity (GH#347)", "3つの特性がすべてのユニットに適用され、Legacyによって固定されます。作者の確認により、Skirmishでは使用できません。"],
         ["Rites of Fire (GH#348)", "延長された射程が武器プロフィールに表示されます。"],
@@ -330,6 +399,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Overloaded systems", "ポイントを払っても効果がありませんでしたが、arc武器がAT(1)を得るようになりました。"],
       ] },
       { label: "T'au Empire", rows: [
+        ["Commander", "武器にレリックを与えてもカードが壊れなくなりました。"],
         ["Overdrive Power Systems (Bork'an)", "ポイントを払っても効果がありませんでしたが、射撃武器が+1筋力を得るようになりました。"],
       ] },
     ],
