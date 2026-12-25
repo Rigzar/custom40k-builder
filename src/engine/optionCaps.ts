@@ -1,0 +1,46 @@
+/**
+ * The most a counter option may hold. The unit card (its "+" button and the n/max badge), the store (what a smaller squad keeps) and the army
+ * check read it here; each one had its own copy of the sum.
+ */
+import type { Unit, OptionGroup, FactionData } from '../types/data';
+import type { RosterEntry } from '../types/army';
+import { groupConstraint, perOwnedWeaponCap } from './points';
+import { enforcerWeaponBonus, isSupportSystemGroup, supportSystemCap } from '../lib/supportSystems';
+import { appliesTo, headerCopies, modelsForGroup, perNPool } from './swapPool';
+
+/** "For every 5 models, two may ...": the allowance, never more than the models that can take it. */
+export function perNCap(unit: Unit, item: RosterEntry, g: OptionGroup): number {
+  const raw = (g.constraint.count_per_n ?? 1) * Math.floor(perNPool(unit, item, g) / (g.constraint.per_n ?? 1)) + enforcerWeaponBonus(unit, item, g);
+  return appliesTo(g) && item.modelSizes ? Math.min(raw, modelsForGroup(unit, item, g)) : raw;
+}
+
+/** "Every model may ...": one per model that can take it, or one per weapon carried ("For every Helbrute fist ...", "swap each Scatter laser"). */
+export function everyCap(unit: Unit, item: RosterEntry, g: OptionGroup): number {
+  return perOwnedWeaponCap(unit, item, g) ?? modelsForGroup(unit, item, g) * headerCopies(unit, g);
+}
+
+/**
+ * A SWAP CAPPED BY WHAT WAS BOUGHT. A Dreadnought's loadout line is "-": every arm comes from its "must pick two weapons" list, so "may swap
+ * each Storm bolter" is capped by how many Storm bolters were PICKED (author, 2026-09-22). Null when the loadout line names the weapon.
+ */
+function boughtCopies(unit: Unit, item: RosterEntry, g: OptionGroup): number | null {
+  const loadout = (unit.equipped_with ?? '').toLowerCase();
+  if (!g.replaces?.length || g.replaces.some(w => loadout.includes(w.toLowerCase()))) return null;
+  return Math.max(...g.replaces.map(w => unit.option_groups.reduce((sum, og, ogi) => og === g ? sum : sum
+    + Object.entries(item.optionQty?.[ogi] ?? {}).reduce((s, [ci, qty]) =>
+      ci !== '__inline' && og.choices?.[Number(ci)]?.name.toLowerCase().includes(w.toLowerCase()) ? s + (Number(qty) || 0) : s, 0), 0)));
+}
+
+/** The cap of any counter group, or null for a plain pick-one. `extra` is what an army rule adds to a fixed maximum (T'au Swarm Controllers). */
+export function optionGroupCap(
+  unit: Unit, item: RosterEntry, g: OptionGroup, data: FactionData | null, traitPool: string[], extra = 0,
+): number | null {
+  if (data && isSupportSystemGroup(g)) return supportSystemCap(unit, item, data, traitPool);
+  const c = groupConstraint(g, item, unit);
+  if (c.type === 'per_n') return perNCap(unit, item, g);
+  if (c.type === 'every') return everyCap(unit, item, g);
+  if (c.type !== 'fixed_max') return null;
+  const max = (c.max ?? item.size) + extra + enforcerWeaponBonus(unit, item, g);
+  const models = appliesTo(g) && item.modelSizes ? modelsForGroup(unit, item, g) : Infinity;
+  return Math.min(max, models, boughtCopies(unit, item, g) ?? Infinity);
+}

@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { FACTION_LOADERS } from '../src/data/loaders';
 import { useArmyStore } from '../src/store/army';
+import { rowsForGroup } from '../src/engine/swapPool';
 import { validateArmy } from '../src/engine/validators';
 type Any = any;
 const S = () => useArmyStore.getState();
@@ -29,9 +30,11 @@ const mask = (t: string) => t.replace(/\([0-9a-f]{6}\)/g, '(id)').replace(/\d+/g
     let d: Any; try { d = await load(); } catch { continue; }
     for (const [uname, unit] of Object.entries<Any>(d.units)) {
       const groups: Any[] = unit.option_groups ?? [];
-      const run = (q: Any, gate?: () => void) => {
+      const run = (q: Any, gate?: () => void, rows?: string[] | null) => {
         S().clearArmy(); S().setData(d); S().setEngagement('pitched'); S().setPointLimit(4000); if (gate) gate();
         S().addUnit(uname, unit.slot); const e0: Any = S().army[0]; if (!e0) throw new Error('addUnit failed');
+        // An option for the Attack Bike needs an Attack Bike in the squad: the rows it is written for start with one model.
+        for (const row of rows ?? []) if (S().army[0].modelSizes?.[row] === 0) S().updateModelSize(e0.id, row, 1, unit);
         if (q) S().updateUnit(e0.id, { optionQty: q } as Any);
         return new Set((validateArmy(S() as Any, d) as Any[]).filter(i => i.type === 'error').map(i => mask(i.text)));
       };
@@ -50,8 +53,8 @@ const mask = (t: string) => t.replace(/\([0-9a-f]{6}\)/g, '(id)').replace(/\d+/g
           n++;
           try {
             const gate = gateOf(c);
-            const before = run(Object.keys(pre).length ? pre : null, gate);
-            const after = run({ ...pre, ...q }, gate);
+            const before = run(Object.keys(pre).length ? pre : null, gate, rowsForGroup(unit, g));
+            const after = run({ ...pre, ...q }, gate, rowsForGroup(unit, g));
             for (const e of after) if (!before.has(e) && !EXPECTED.test(e)) found.push(`${faction} | ${uname} | g${gi} ${label} :: ${e.slice(0, 160)}`);
           } catch (ex: Any) { found.push(`${faction} | ${uname} | g${gi} ${label} :: THROWS ${String(ex.message).slice(0, 100)}`); }
         }

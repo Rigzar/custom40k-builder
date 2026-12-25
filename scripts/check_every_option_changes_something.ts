@@ -14,6 +14,7 @@ const mem: Record<string, string> = {};
 console.warn = () => {}; console.error = () => {};
 import { FACTION_LOADERS } from '../src/data/loaders';
 import { useArmyStore } from '../src/store/army';
+import { rowsForGroup } from '../src/engine/swapPool';
 import { resolveUnit, computeUnitPoints, effectiveArchetypeFor, factionForEntry, effectiveLegacyFor } from '../src/engine/points';
 import { resolveUnitProfile } from '../src/engine/resolver';
 type Any = any;
@@ -28,9 +29,11 @@ const snap = (p: Any) => JSON.stringify(p, (k, v) => (k === 'pts' ? undefined : 
     let d: Any; try { d = await (FACTION_LOADERS as Any)[faction](); } catch { continue; }
     for (const [uname, unit] of Object.entries<Any>(d.units)) {
       const groups: Any[] = unit.option_groups ?? [];
-      const run = (q: Any, gate?: () => void) => {
+      const run = (q: Any, gate?: () => void, rows?: string[] | null) => {
         S().clearArmy(); S().setData(d); S().setEngagement('pitched'); S().setPointLimit(4000); if (gate) gate();
         S().addUnit(uname, unit.slot); const e0: Any = S().army[0]; if (!e0) throw new Error('addUnit failed');
+        // An option for the Attack Bike needs an Attack Bike in the squad: the rows it is written for start with one model.
+        for (const row of rows ?? []) if (S().army[0].modelSizes?.[row] === 0) S().updateModelSize(e0.id, row, 1, unit);
         if (q) S().updateUnit(e0.id, { optionQty: q } as Any);
         const e: Any = S().army[0]; const u = resolveUnit(e, S().data!)!;
         const st: Any = S(); const pts = computeUnitPoints(e, u, effectiveArchetypeFor(e, st), factionForEntry(e, st.data!), st.pointLimit, effectiveLegacyFor(e, st));
@@ -54,7 +57,7 @@ const snap = (p: Any) => JSON.stringify(p, (k, v) => (k === 'pts' ? undefined : 
           n++;
           try {
             const ci0 = (g.choices ?? []).findIndex((c: Any) => c.name === label); const gate = gateOf(ci0 >= 0 ? g.choices[ci0] : undefined);
-            const b = run(pre[gi] ? q : { ...pre, ...q }, gate); const a = run(pre[gi] ? null : (Object.keys(pre).length ? pre : null), gate);
+            const b = run(pre[gi] ? q : { ...pre, ...q }, gate, rowsForGroup(unit, g)); const a = run(pre[gi] ? null : (Object.keys(pre).length ? pre : null), gate, rowsForGroup(unit, g));
             if (a.pts === b.pts && a.snap === b.snap) dead.push(`${faction} | ${uname} | g${gi} ${label}`);
           } catch (ex: Any) { errs.push(`${faction} | ${uname} | g${gi} ${label}: ${String(ex.message).slice(0, 70)}`); }
         }

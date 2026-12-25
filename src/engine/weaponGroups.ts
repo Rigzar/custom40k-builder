@@ -11,7 +11,7 @@ import { weaponBaseName, traitsFor } from '../utils/weaponName';
 import { championHasArmoryAccess } from '../data/armoryAccess';
 import type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
 import { getBuiltInChampion, splitLoadoutClause, resolveClauseItems, loadoutClauseFor } from './loadout';
-import { applyRangedStrengthBoosts, applyFamilyBoosts, applyDaBoomaBoost, applyStrengthSevenAT, applyFlamingVengeance, applyNamedWeaponBoosts, applyTraitRangeBoost, applyBiomorphRangeBoosts, applyChosenWeaponStatBoosts, applyExarchAllWeaponsRangeBoost } from './weaponBoosts';
+import { applyWeaponBoosts, applyDaBoomaBoost, applyStrengthSevenAT, applyFlamingVengeance, applyTraitRangeBoost, applyBiomorphRangeBoosts, applyChosenWeaponStatBoosts, applyExarchAllWeaponsRangeBoost } from './weaponBoosts';
 
 
 /** The abilities string a weapon would render with, after merging in a trait map's extra
@@ -966,9 +966,16 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
   // Drop groups with nothing to show (e.g. Chaos Ogryn before any are bought) — a group that
   // exists in the data but has no weapons yet shouldn't force the others into labeled tables.
   const nonEmpty = groups.filter(g => g.weapons.length > 0);
-  if (nonEmpty.length <= 1) {
-    const g = nonEmpty[0];
-    return applyFlamingVengeance(item, applyStrengthSevenAT(unit, profile, applyDaBoomaBoost(unit, item, applyFamilyBoosts(profile.familyBoostKeys, applyTraitRangeBoost(profile.traitRangeDelta, profile.traitRangeByName, applyBiomorphRangeBoosts(unit, item, applyExarchAllWeaponsRangeBoost(unit, item, applyChosenWeaponStatBoosts(unit, item, profile, applyNamedWeaponBoosts(unit, item, applyRangedStrengthBoosts(unit, item, [{ label: null, count: g?.count ?? null, weapons: g?.weapons ?? [], traitMap: g?.traitMap ?? profile.weaponTraitMap, countOverrides: g?.countOverrides }]))))))))));
-  }
-  return applyFlamingVengeance(item, applyStrengthSevenAT(unit, profile, applyDaBoomaBoost(unit, item, applyFamilyBoosts(profile.familyBoostKeys, applyTraitRangeBoost(profile.traitRangeDelta, profile.traitRangeByName, applyBiomorphRangeBoosts(unit, item, applyExarchAllWeaponsRangeBoost(unit, item, applyChosenWeaponStatBoosts(unit, item, profile, applyNamedWeaponBoosts(unit, item, applyRangedStrengthBoosts(unit, item, nonEmpty))))))))));
+  const only = nonEmpty[0];
+  let rows: WeaponGroup[] = nonEmpty.length > 1 ? nonEmpty
+    : [{ label: null, count: only?.count ?? null, weapons: only?.weapons ?? [], traitMap: only?.traitMap ?? profile.weaponTraitMap, countOverrides: only?.countOverrides }];
+  // In this order: what is bought and chosen first, then the rule that reads the finished Strength, then the Legion of the Damned's own.
+  rows = applyWeaponBoosts(profile.weaponBoosts, rows);
+  rows = applyChosenWeaponStatBoosts(unit, item, profile, rows);
+  rows = applyExarchAllWeaponsRangeBoost(unit, item, rows);
+  rows = applyBiomorphRangeBoosts(unit, item, rows);
+  rows = applyTraitRangeBoost(profile.traitRangeDelta, profile.traitRangeByName, rows);
+  rows = applyDaBoomaBoost(unit, item, rows);
+  rows = applyStrengthSevenAT(unit, profile, rows);
+  return applyFlamingVengeance(item, rows);
 }

@@ -13,7 +13,9 @@ import { getArchetypeRule, getEffectiveSlotFor, cleanArchetypeName } from '../ar
 import { findArmoryItem, resolveUnitProfile } from '../resolver';
 import { enforcerWeaponBonus, enforcerCount, supportSystemCap, supportSystemsOwned } from '../../lib/supportSystems';
 import { wardSaveIn } from '../equipMods';
-import { parseEquipMods, isUniqueItem, weaponCopiesPerModel } from '../equipMods';
+import { parseEquipMods, isUniqueItem } from '../equipMods';
+import { choicesTaken, expandWholeUnitChoices, isWholeUnitChoice, overdrawnWeapon } from '../swapPool';
+import { everyCap, perNCap } from '../optionCaps';
 import { skirmishBigWeapons } from '../skirmishDamage';
 import { skirmishPrintedStats } from '../skirmishRules';
 
@@ -409,27 +411,20 @@ export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCt
     if (!u) continue;
     u.option_groups.forEach((g, gi) => {
       if (g.constraint?.type === 'per_n') {
-        // Mirrors UnitCard.tsx's groupMax: per_n_pool overrides the divisor to a model-group
-        // subset (e.g. Kroot Farstalkers' "every 5 non-Kroot-hound models" excludes Kroot
-        // Hounds), and applies_to_model caps the numerator to whoever can actually receive it.
-        const poolSize = (g.per_n_pool && item.modelSizes)
-          ? g.per_n_pool.reduce((s, n) => s + (item.modelSizes![n] ?? 0), 0)
-          : item.size;
-        const applyNames = Array.isArray(g.applies_to_model) ? g.applies_to_model : g.applies_to_model ? [g.applies_to_model] : null;
-        const modelCap = (applyNames && item.modelSizes)
-          ? applyNames.reduce((s, n) => s + (item.modelSizes![n] ?? 0), 0)
-          : null;
-        const perNRaw = (g.constraint.count_per_n ?? 1) * Math.floor(poolSize / (g.constraint.per_n ?? 1)) + enforcerWeaponBonus(u, item, g);
-        const max = modelCap !== null ? Math.min(perNRaw, modelCap) : perNRaw;
-        const used = Object.entries(item.optionQty?.[gi] ?? {}).reduce((s, [k, v]) => {
-          return k === '__inline' ? s : s + (v ?? 0);
-        }, 0);
+        const max = perNCap(u, item, g);
+        const used = choicesTaken(item, gi);
         if (used > max) {
           items.push({
             type: 'error',
             text: T('valPerNExceeded', { unit: item.unitName, header: g.header.substring(0, 50), used, max, size: item.size }),
           });
         }
+      }
+      // "Every Attack Bike may swap ..." goes no further than the Attack Bikes: the same limit the card's counter stops at.
+      if (g.constraint?.type === 'every' && !g.independent_choices && !isWholeUnitChoice(g)) {
+        const used = g.per_choice_pool ? Math.max(0, ...Object.entries(item.optionQty?.[gi] ?? {}).map(([k, v]) => (k === '__inline' ? 0 : Number(v) || 0))) : choicesTaken(item, gi);
+        const max = everyCap(u, item, g);
+        if (used > max) items.push({ type: 'error', text: T('valFixedMaxExceeded', { unit: item.unitName, header: g.header.substring(0, 50), used, max }) });
       }
       const gc = groupConstraint(g, item, u);
       if (gc?.type === 'fixed_max') {
@@ -516,58 +511,21 @@ export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCt
     }
   }
 
-  // Cross-group shared pool over-allocation (defense in depth alongside UnitCard's
-  // groupRemaining math) — independent option groups that replace the SAME base weapon on the
-  // SAME scoped model group draw from one shared pool, e.g. Traitor Guard's "every Lasgun may
-  // be replaced" + "for each 10 models, one Lasgun may be replaced by a special weapon" both
-  // consume Lasgun-carrying Traitor Guardsmen and together must not exceed that model count.
-  for (const item of state.army) {
-    const u = resolveUnit(item, data);
+  // Options that trade away the SAME weapon share one pool ("every model's Lasgun may be replaced" and "for each 10 models, one Lasgun may be
+  // replaced by a special weapon" are both Lasgun-carrying Guardsmen). How big it is and what is left is swapPool.ts's, the same the card counts by.
+  for (const entry of state.army) {
+    const u = resolveUnit(entry, data);
     if (!u) continue;
-    // One pool PER REPLACED WEAPON. A group that swaps two weapons at once ("swap their Aeldari chainsword and Shuriken pistol")
-    // draws from the chainsword pool AND the pistol pool, but the two pools are separate: summing every group that shares ANY weapon
-    // read 4 + 6 + 6 = 16 chainsword swaps on a ten-model Storm Guardian squad that had swapped 10 (GH#257).
-    const seen = new Set<string>();
-    u.option_groups.forEach(g => {
-      if (!g.replaces?.length || !['per_n', 'every'].includes(g.constraint.type)) return;
-      const applyNames = Array.isArray(g.applies_to_model) ? g.applies_to_model : g.applies_to_model ? [g.applies_to_model] : null;
-      const sameScope = (other: typeof g) => {
-        const otherNames = Array.isArray(other.applies_to_model) ? other.applies_to_model : other.applies_to_model ? [other.applies_to_model] : null;
-        return (applyNames === null && otherNames === null) ||
-          (applyNames !== null && otherNames !== null && applyNames.length === otherNames.length && applyNames.every(n => otherNames!.includes(n)));
-      };
-      for (const weapon of g.replaces!) {
-        const key = `${weapon}|${(applyNames ?? []).join(',')}`;
-        if (seen.has(key)) continue;
-        const cluster = u.option_groups
-          .map((other, oi) => ({ other, oi }))
-          .filter(({ other }) => ['per_n', 'every'].includes(other.constraint.type) && other.replaces?.includes(weapon) && sameScope(other));
-        if (cluster.length < 2) continue;
-        seen.add(key);
-        const models = (applyNames && item.modelSizes)
-          ? applyNames.reduce((s, n) => s + (item.modelSizes![n] ?? 0), 0)
-          : item.size;
-        // The pool is one SWAP per copy of the weapon, not one per model. A Tyranid Warrior carries
-        // TWO Scything talons and each of its two groups swaps one of them, so a 3-model brood has
-        // six swaps available, not three — the panel called a completely legal loadout an error.
-        // `weaponCopiesPerModel` is the same reader `computeWeaponGroups` uses for the mirror-image
-        // decision (when the replaced weapon disappears from the profile), so the two agree by
-        // construction instead of by coincidence; a weapon with one copy is unchanged.
-        const copies = weaponCopiesPerModel(u.equipped_with, weapon, g.requires_choice);
-        const poolSize = models * copies;
-        const used = cluster.reduce((s, { oi }) => s + Object.entries(item.optionQty?.[oi] ?? {}).reduce(
-          (s2, [k, v]) => k === '__inline' ? s2 : s2 + (v ?? 0), 0
-        ), 0);
-        if (used > poolSize) {
-          items.push({
-            type: 'error',
-            text: T('valCrossGroupPoolExceeded', { unit: item.unitName, used, weapon, pool: poolSize }),
-          });
-        }
-      }
+    const item = expandWholeUnitChoices(entry, u);
+    const flagged = new Set<string>();
+    u.option_groups.forEach((g, gi) => {
+      if (!g.replaces?.length || !['per_n', 'every'].includes(g.constraint.type) || choicesTaken(item, gi) === 0) return;
+      const over = overdrawnWeapon(u, item, gi);
+      if (!over || flagged.has(over.weapon)) return;
+      flagged.add(over.weapon);
+      items.push({ type: 'error', text: T('valCrossGroupPoolExceeded', { unit: item.unitName, ...over }) });
     });
   }
-
   // "Must pick one weapon from this list" is a REQUIREMENT, not an offer: a unit whose datasheet
   // prints it has no weapon of its own until one is chosen (Field Ordnance Battery, Heavy
   // Ordnance Carriage, the Dreadnought patterns). Nothing checked it, so a battery with no gun

@@ -5,7 +5,9 @@
 import type { Unit, Model, Weapon, ArmoryItem, FactionData, OptionCondition } from '../types/data';
 import type { RosterEntry, ArmorySelection } from '../types/army';
 import { getActiveVariant, getPromotedModel } from './points';
-import { weaponCopiesPerModel } from './equipMods';
+import { loadoutClauseFor, loadoutNames } from './loadoutText';
+import { modelsCarrying, swapCopiesPerModel } from './swapPool';
+export { loadoutClauseFor } from './loadoutText';
 import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 import { CHAOS_MARKS_GOD_STUBS } from '../types/keywords';
 import type { ResolvedProfile } from './resolvedProfile';
@@ -200,22 +202,6 @@ export function resolveClauseItems(text: string, weapons: { name: string }[]): s
   });
 }
 
-/**
- * Matches "<article> <model> is equipped with: …" for one model, capturing the item list.
- *
- * `loose` also accepts trailing words before "is equipped with" ("Every Outrider Marine and
- * Sergeant is equipped with:"). Only the shared-weapon rescue wants that: matching MORE clauses
- * there can only put a weapon back on the profile, whereas using it to decide what to HIDE would
- * let one model's clause silence another's gear.
- */
-export function loadoutClauseFor(modelName: string, loose = false): RegExp {
-  // Datasheets introduce a loadout with any of "Every / Each / A / An / The". \b matters: without
-  // it the bare "A" alternative matches the last letter of a preceding word, so "Every Alpha Ranger
-  // is equipped with" would satisfy a lookup for the model "Ranger".
-  const esc = modelName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(
-    `\\b(?:Every|Each|An|A|The) ${esc}${loose ? '[^.]*?' : ''} is equipped with:\\s*([^.]+)\\.`, 'i');
-}
 
 /**
  * The weapons the model that is BUYING from the Armory actually carries -- what a weapon-target item ("One ranged
@@ -279,52 +265,7 @@ export function computeWeaponsToShow(weapons: Weapon[], unit: Unit, item: Roster
   // recognised as optional; the FULL choice name is also kept as a candidate so a weapon whose
   // own name contains "and" ("Shardnet and impaler", "Lash whip and Bonesword") still matches the
   // choice that grants it, instead of the split turning it into a phantom always-shown weapon.
-  /**
- * Does the loadout sentence name this weapon? Compared with punctuation normalised, because the
- * author's own sheets mix the two apostrophes: the Chaos Daemons Plague Drones are "equipped with:
- * Death's heads" in prose and carry a weapon row called "Death’s heads". An exact substring test
- * says no, so a weapon the model always carries was treated as an unowned optional — which looks
- * right on the card and quietly breaks anything that depends on knowing it is a default, such as a
- * swap's replace threshold. Fixed here rather than in the data: the source will keep mixing them.
- */
-const PUNCT = /[‘’ʼ]/g;
-/**
- * The same problem is not limited to apostrophes. The loadout sentence and the weapon row are
- * written by hand in different cells, and they disagree in every way a person can mistype:
- *
- *   Chaos Space Marines Heldrake   "equipped with: Bale flamer"      row "Baleflamer"
- *   Space Marines Techmarine       "Omnissiah-Power axe"             row "Omnissiah power axe"
- *   Inquisition Valkyrie           "equipped with: Multilaser"       row "Multi-laser"
- *   Tau Sky Ray Gunship            "Seeker missiles rack"            row "Seeker missile rack"
- *
- * Every one of those made a weapon the model always carries look like an unbought option, which is
- * the phantom-weapon class. So the comparison drops case, spaces and hyphens, and tries the weapon
- * name without a trailing plural as well. Kept in the engine rather than corrected in the data for
- * the reason the apostrophe rule already gives: the source will keep mixing them.
- */
-const flat = (s: string) => s
-  .replace(PUNCT, "'")
-  .toLowerCase()
-  .split(/[\s\-'"]+/)
-  // Singularise EVERY word, not just the last one: the Tau Sky Ray is "equipped with: Seeker
-  // missiles rack" against a weapon row "Seeker missile rack", where the plural sits in the
-  // middle. Splitting first is what makes that reachable — once the spaces are gone there are no
-  // word ends left to find.
-  .map(w => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w))
-  .join('');
-const loadoutNames = (equipped: string | undefined, name: string): boolean => {
-  const hay = flat(equipped ?? ''), needle = flat(name);
-  // "Twin multilaser" is a different weapon from "Multilaser": a Multilaser found only behind "Twin" is not in the loadout.
-  // The Carnodon carries a Twin multilaser, so its swap for two Multilasers showed a stray Multilaser from the start (GH#260).
-  for (let i = hay.indexOf(needle); i >= 0 && needle; i = hay.indexOf(needle, i + 1)) {
-    if (!needle.startsWith('twin') && (hay.slice(Math.max(0, i - 4), i) === 'twin' || hay.slice(Math.max(0, i - 10), i) === 'twinlinked')) continue;
-    // Same for "Paired shock chargers" (the Servitors' default) against the single "Shock charger" the swap grants.
-    if (!needle.startsWith('paired') && hay.slice(Math.max(0, i - 6), i) === 'paired') continue;
-    return true;
-  }
-  return false;
-};
-
+  
 const optionalWeapons = new Map<string, Set<string>>();
   for (const [gi, g] of unit.option_groups.entries()) {
     // A tick-box option has no choices at all — the weapon it buys is named only in its header
@@ -588,20 +529,8 @@ const optionalWeapons = new Map<string, Set<string>>();
   // never fully remove the old weapon on squads larger than 1. The swap is fully resolved as
   // soon as its own qty (max 1) is taken.
   const replacedWeaponThreshold = new Map<string, number>();
-  // A weapon with N copies/model is only safe to multiply the threshold by N when the
-  // datasheet actually splits the swap into >=N independent per-copy groups (Talos' 2
-  // Macro-scalpels, Carnifex Brood's 2 Monstrous scything talons: 2 separate "swap one of
-  // their..." groups). Far more common is a single group that replaces ALL N copies in one
-  // selection (e.g. Fellblade "may swap their 2 Laser destroyers" -> "2 Quad lascannons",
-  // one choice) — there, item.size is already the correct threshold, and multiplying by N
-  // would make it unreachable (ki-replaces-swap-manual-review-01 regression, found 2026-06-27).
+  const swapsToEmpty = new Map<string, number>();
   const replacedOwners = new Map<string, Set<string>>();
-  const replaceGroupCountByName = new Map<string, number>();
-  for (const g of unit.option_groups) {
-    for (const name of g.replaces ?? []) {
-      replaceGroupCountByName.set(name, (replaceGroupCountByName.get(name) ?? 0) + 1);
-    }
-  }
   for (const [gi, ch] of Object.entries(item.optionQty ?? {})) {
     const g = unit.option_groups[Number(gi)];
     if (!g) continue;
@@ -636,51 +565,10 @@ const optionalWeapons = new Map<string, Set<string>>();
             return s + (item.modelSizes?.[label] ?? m?.min ?? 0);
           }, 0);
           if (owned > 0) replacedWeaponThreshold.set(name, owned);
-        } else if (!replacedWeaponThreshold.has(name)) {
-          // A weapon gated by `requires_choice` (Galatus Contemptor Dreadnought's Infernus
-          // incinerators, only granted by a DIFFERENT group's "Achillus dreadspear & 2 Infernus
-          // incinerators" choice) never appears in `equipped_with` at all — the copy count only
-          // exists in that choice's own name text, so pass it as a fallback source.
-          const copies = weaponCopiesPerModel(unit.equipped_with, name, g.requires_choice);
-          // Either N independent per-copy groups (Talos/Carnifex), or a single group whose header
-          // explicitly swaps just ONE of the N copies ("May replace one Dreadnought close combat
-          // weapon" on a model equipped with 2) — both leave the other copies on the datasheet,
-          // so the weapon must not vanish after the first swap.
-          const singleCopySwap = /\b(one|the other|a)\b/i.test(g.header ?? '');
-          // A single group worded "may swap EACH <weapon>" also swaps the copies one at a time —
-          // UnitCard reads the same signal to offer N swaps per model (v1.59, GH#81), and the
-          // hide-threshold has to agree with it. It did not: an Eldar War Walker carries two
-          // Scatter lasers, swapping ONE reached the default threshold of item.size and both
-          // vanished from the profile (GH#86). Kept separate from `singleCopySwap` because the
-          // wordings mean different things — "each" is every copy individually, "one" is one of
-          // them — but they need the same threshold.
-          // Checked at the GROUP level (any name in `replaces`, not just this one) because a
-          // combo swap like "swap each Telemon caestus with Twin plasma projector" replaces a
-          // WHOLE PAIR per action — "each" only sits next to the first name, "Twin plasma
-          // projector" has no "2 Twin plasma projector" text of its own to parse a copy count
-          // from (it's only implied by trailing "with Twin plasma projector" after "2 Telemon
-          // caestus"). Evaluating each name in isolation left the paired weapon on the default
-          // item.size threshold, hiding it after only ONE arm swap instead of two (GitHub #106)
-          // — UnitCard's own `_perCopyHeader`/`_headerCopies` already work this way for the same
-          // reason, this mirrors it so the hide-threshold agrees with what the UI actually let
-          // the player pick.
-          // "any of the <weapon>" (Ork Mekboy Junka's own .ods wording for its 3 Big shootas) is
-          // the same per-copy shape as "each <weapon>" under a different name — the only unit in
-          // the game worded this way, added alongside "each" rather than replacing it.
-          const perCopySwap = (g.replaces ?? []).some(n => {
-            const esc = n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            return new RegExp(`\\b(?:each|any of the)\\s+${esc}`, 'i').test(g.header ?? '');
-          });
-          const groupCopies = perCopySwap
-            ? Math.max(...(g.replaces ?? []).map(n => weaponCopiesPerModel(unit.equipped_with, n, g.requires_choice)))
-            : copies;
-          // "swap BOTH <weapon>" takes every copy off the model in one action, so the swap is not one-copy-at-a-time even when
-          // two groups (a per-N one and an "all remaining models" one, Mounted Pistoleers) replace the same weapon: the weapon is gone
-          // once every model took a swap, and the default item.size threshold says exactly that.
-          const swapsBoth = /\bboth\b/i.test(g.header ?? '');
-          if (groupCopies > 1 && !swapsBoth && ((replaceGroupCountByName.get(name) ?? 0) >= groupCopies || singleCopySwap || perCopySwap)) {
-            replacedWeaponThreshold.set(name, item.size * groupCopies);
-          }
+        } else {
+          // How many separate swaps empty the squad of this weapon: the models that carry it, times the copies when the datasheet trades them
+          // one at a time. The unit card's limit and the army check ask the same two functions (swapPool.ts), so the three cannot disagree.
+          swapsToEmpty.set(name, Math.max(swapsToEmpty.get(name) ?? 0, modelsCarrying(unit, item, [name]) * swapCopiesPerModel(unit, g, name)));
         }
       }
     }
@@ -724,7 +612,7 @@ const optionalWeapons = new Map<string, Set<string>>();
   }
   const replacedWeaponNames = new Set<string>();
   for (const [name, qty] of replacedWeaponQty) {
-    if (qty >= (replacedWeaponThreshold.get(name) ?? item.size) && !keptByChoice.has(name)) {
+    if (qty >= (replacedWeaponThreshold.get(name) ?? swapsToEmpty.get(name) ?? item.size) && !keptByChoice.has(name)) {
       replacedWeaponNames.add(name);
     }
   }

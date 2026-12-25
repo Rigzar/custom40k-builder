@@ -6,7 +6,9 @@ import { persist, createJSONStorage } from 'zustand/middleware';
 import type { ArmyState, RosterEntry, EngagementType, ArmorySelection, TraitSelection } from '../types/army';
 import type { FactionData, Trait, Unit, Armory } from '../types/data';
 import { ENGAGEMENTS, maxArmyTraits } from '../engine/engagements';
-import { resolveUnit, perOwnedWeaponCap, inlinePerModelCap } from '../engine/points';
+import { resolveUnit, inlinePerModelCap } from '../engine/points';
+import { isWholeUnitChoice } from '../engine/swapPool';
+import { everyCap, perNCap } from '../engine/optionCaps';
 import { paysNoTraitPoints } from '../engine/textLimits';
 import { forcedTraits, forcedTraitsPrice, pinnedPool } from '../engine/forcedTraits';
 import { getArchetypeRule, currentArchetypeName, currentLegacyName } from '../engine/archetypes';
@@ -19,7 +21,6 @@ import { parseInvSaveFromAbilities, wardSaveIn } from '../engine/equipMods';
 import { ownWardAbilities } from '../lib/wardSave';
 import { effectiveSubfactions, traitRequiredSubfaction } from '../engine/codex_dark_eldar/subfaction';
 import { armoryItemsLostByDeselecting, repairOrphanedArmory, dropLegacyArmory, dropMarkArmory } from '../utils/armoryGuard';
-import { enforcerWeaponBonus } from '../lib/supportSystems';
 import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 import type { ChaosMark } from '../types/keywords';
 // TRAIT_EFFECTS import removed — vehicle trait cost now uses canonical pts_veh/pts_monster directly
@@ -883,7 +884,8 @@ export const useArmyStore = create<ArmyStore>()(
           if (!!unit?.max_unit_size && newTotal > unit.max_unit_size) {
             return e
           }
-          return { ...e, modelSizes: newModelSizes, size: newTotal };
+          const sized = { ...e, modelSizes: newModelSizes, size: newTotal };
+          return s.data ? clampOptionsToSize(sized, s.data) : sized;
         }),
       })),
 
@@ -1236,30 +1238,22 @@ export const useArmyStore = create<ArmyStore>()(
 
 /** Shrinking a squad used to leave size-scaled swaps at their old count (15 Gauss reapers on a
  *  10-model Warriors squad, still charged, no warning). Trim "every"/"per_n" groups back to what
- *  the new size allows, taking from the last-ticked choice first. Groups scoped to one model
- *  group (`applies_to_model`) and shared-pool siblings are left alone. */
+ *  the new size allows, taking from the last-ticked choice first. Shared-pool siblings are left alone. */
 function clampOptionsToSize(e: RosterEntry, data: FactionData): RosterEntry {
   const unit = resolveUnit(e, data);
   if (!unit || !e.optionQty) return e;
   let oq = e.optionQty;
   unit.option_groups.forEach((g, gi) => {
-    if (g.applies_to_model || g.independent_choices || !oq[gi]) return;
+    if (g.independent_choices || !oq[gi]) return;
     const c = g.constraint;
-    // "All models may..." is taken by the whole unit or not at all (UnitCard toggles it): follow the size in both directions
-    if (c.type === 'every' && /^(all|the whole)\b/i.test(String(g.header).trim()) && !/\beach\b|any of the/i.test(g.header)) {
-      const group = Object.fromEntries(Object.entries(oq[gi]).map(([k, v]) => [k, k === '__inline' || !v ? v : e.size]));
-      oq = { ...oq, [gi]: group as typeof oq[number] };
-      return;
-    }
+    if (isWholeUnitChoice(g)) return;   // a yes/no whose count follows the unit by itself (swapPool.ts)
     // A "Can be equipped with..." tick-box of a small unit is a count up to the unit size (see inlinePerModelCap): trim it when the unit shrinks.
     if (inlinePerModelCap(unit, g, e.size) !== null) {
       const q = Number(oq[gi]['__inline'] ?? 0);
       if (q > e.size) oq = { ...oq, [gi]: { ...oq[gi], __inline: e.size } };
       return;
     }
-    const max = c.type === 'every' ? (perOwnedWeaponCap(unit, e, g) ?? e.size)
-      : c.type === 'per_n' && c.per_n ? Math.floor(e.size / c.per_n) * (c.count_per_n ?? 1) + enforcerWeaponBonus(unit, e, g)
-      : null;
+    const max = c.type === 'every' ? everyCap(unit, e, g) : c.type === 'per_n' && c.per_n ? perNCap(unit, e, g) : null;
     if (max === null) return;
     const group = { ...oq[gi] };
     let used = Object.entries(group).reduce((n, [k, v]) => k === '__inline' ? n : n + (v ?? 0), 0);

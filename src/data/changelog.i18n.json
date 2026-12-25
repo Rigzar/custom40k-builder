@@ -25,7 +25,9 @@
         "REGELN, DIE IN DEN SHEETS STEHEN UND DER APP FEHLTEN: Die Catacomb Command Barge braucht einen Overlord (einen Lord mit der Aufwertung) und der Big Mek Dakkarig einen Big Mek, sonst lehnt die Armeeprüfung sie ab; eine Armee darf nur eine Einheit Legion of the Damned haben. Diese Zeilen werden jetzt aus dem Sheet gelesen, und ein Vergleich warnt, wenn eine fehlt. Kill Team Veterans: Der Infernus heavy bolter hat Combi. Die Barge steht außerdem wie im Sheet unter HQ statt bei den Transportern.",
         "WENN ETWAS KAPUTTGEHT, BLEIBT DEINE LISTE. Ein Fehler in einer Einheit legt nicht mehr die ganze Seite lahm: Diese Karte zeigt den Fehler, der Rest der Liste bleibt nutzbar. Der neue Knopf „Bericht senden“ schickt uns den Fehler mit der Liste, ohne ihren Namen und ohne dein Konto; der Bericht ist öffentlich auf GitHub.",
         "ELDAR, WARLOCKS. Der freie Elite-Slot (ein Warlock je 500 Punkte Spielgröße) wird jetzt von selbst vergeben, ohne ein Kästchen anzukreuzen.",
-        "GEFECHTSANSICHT. Ein geöffneter Abschnitt mit Psikräften, Gebeten oder Pakten schließt sich nicht mehr, wenn du etwas anderes antippst."
+        "GEFECHTSANSICHT. Ein geöffneter Abschnitt mit Psikräften, Gebeten oder Pakten schließt sich nicht mehr, wenn du etwas anderes antippst.",
+        "WAFFENTAUSCH ZÄHLT DIE MODELLE, DIE DIE WAFFE TRAGEN. Eldar Storm Guardians mit angekreuztem \"All remaining Guardians can swap...\" können ihre Flammenwerfer und Fusionsstrahler wieder ohne Armeefehler nehmen, und das Kästchen kostet nur für die Modelle, die wirklich tauschen. Dieselbe Zählung setzt jetzt in jeder Einheit die Grenze: Die Option eines Attack Bike endet bei den vorhandenen Attack Bikes, eine Terminator-Option lässt den Sergeant mit anderen Waffen aus, und beim Verkleinern eines Trupps fallen die Tausche weg, die nicht mehr passen.",
+        "GEGENSTÄNDE, DIE WAFFEN VERBESSERN, WERDEN AUS IHREM EIGENEN TEXT GELESEN (GH#351). Holy promethium gibt dem Twin heavy flamer des Immolator jetzt +1 Stärke und Suppression(3), statt die Stärke des Panzers zu erhöhen. Overloaded systems (Adeptus Mechanicus) und Overdrive Power Systems (T'au, Bork'an) kosteten Punkte und taten nichts; beide wirken jetzt."
       ],
       "es": [
         "EL WARDED DE UN RASGO DE EJÉRCITO YA MEJORA LA SALVACIÓN DE WARD (GH#346). Space Marines, Cursed Founding > Apparitions daba a cada modelo la habilidad Warded y la ficha no mostraba ninguna salvación; un rasgo que da Warded ahora da una salvación de ward 6+, o mejora en uno la que la unidad ya tiene.",
@@ -45,7 +47,9 @@
         "REGLAS QUE LAS HOJAS IMPRIMEN Y LA APP HABÍA PERDIDO: la Catacomb Command Barge necesita un Overlord (un Lord con la mejora) y el Big Mek Dakkarig un Big Mek, o la revisión del ejército los rechaza; un ejército solo puede tener una unidad de Legion of the Damned. Estas líneas se leen ahora de la hoja, y una comparación avisa si falta alguna. Kill Team Veterans: el Infernus heavy bolter tiene Combi. Además la Barge sale en HQ, como en la hoja, y no como transporte.",
         "SI ALGO FALLA, CONSERVAS TU LISTA. Un error en una unidad ya no tira toda la página: esa ficha muestra el error y el resto de la lista sigue funcionando. El nuevo botón «Enviar informe» nos manda el error con la lista, sin su nombre ni tu cuenta; el informe es público en GitHub.",
         "ELDAR, WARLOCKS. El hueco de Elite gratis (un Warlock por cada 500 puntos de partida) se da ahora solo, sin marcar ninguna casilla.",
-        "VISTA DE BATALLA. Una sección abierta de poderes psíquicos, plegarias o pactos ya no se cierra al tocar otra cosa."
+        "VISTA DE BATALLA. Una sección abierta de poderes psíquicos, plegarias o pactos ya no se cierra al tocar otra cosa.",
+        "LOS CAMBIOS DE ARMA CUENTAN LOS MODELOS QUE LLEVAN EL ARMA. Los Storm Guardians de Eldar con \"All remaining Guardians can swap...\" marcado vuelven a poder llevar lanzallamas y fusiles de fusión sin error de ejército, y la casilla se paga solo por los modelos que cambian de verdad. Esa misma cuenta pone ahora el límite en todas las unidades: la opción de una Attack Bike llega hasta las Attack Bikes que haya, la de los Terminators deja fuera al Sergeant que lleva otras armas, y al reducir una escuadra se quitan los cambios que ya no caben.",
+        "LOS OBJETOS QUE MEJORAN ARMAS SE LEEN DE SU PROPIO TEXTO (GH#351). Holy promethium da ahora +1 Fuerza y Suppression(3) al Twin heavy flamer del Immolator, en vez de subir la Fuerza del tanque. Overloaded systems (Adeptus Mechanicus) y Overdrive Power Systems (T'au, Bork'an) se pagaban y no hacían nada; ya funcionan."
       ],
       "ru": [
         "WARDED ОТ ЧЕРТЫ АРМИИ ТЕПЕРЬ УЛУЧШАЕТ WARD-СПАСБРОСОК (GH#346). Space Marines, Cursed Founding > Apparitions давало каждой модели способность Warded, а на карточке спасброска не было; черта, дающая Warded, теперь даёт ward-спасбросок 6+ или улучшает уже имеющийся на единицу.",
@@ -65,7 +69,9 @@
         "ПРАВИЛА, КОТОРЫЕ ЕСТЬ В ТАБЛИЦАХ, НО ПРОПАЛИ ИЗ ПРИЛОЖЕНИЯ: Catacomb Command Barge требует Overlord (Lord с улучшением), а Big Mek Dakkarig — Big Mek, иначе проверка армии их отклоняет; в армии может быть только один отряд Legion of the Damned. Эти строки теперь читаются из таблицы, а сравнение предупреждает, если какая-то пропала. Kill Team Veterans: у Infernus heavy bolter есть Combi. Кроме того, Barge теперь в разделе HQ, как в таблице, а не среди транспорта.",
         "ЕСЛИ ЧТО-ТО СЛОМАЛОСЬ, СПИСОК ОСТАЁТСЯ. Ошибка в одном отряде больше не роняет всю страницу: эта карточка показывает ошибку, а остальной список работает. Новая кнопка «Отправить отчёт» присылает нам ошибку вместе со списком, без его названия и без вашего аккаунта; отчёт публикуется на GitHub.",
         "ELDAR, WARLOCKS. Бесплатный слот Элиты (один Warlock на каждые 500 очков размера игры) теперь даётся автоматически, без отметки.",
-        "РЕЖИМ БОЯ. Открытый раздел с психосилами, молитвами или пактами больше не закрывается, когда вы касаетесь чего-то другого."
+        "РЕЖИМ БОЯ. Открытый раздел с психосилами, молитвами или пактами больше не закрывается, когда вы касаетесь чего-то другого.",
+        "ЗАМЕНА ОРУЖИЯ СЧИТАЕТ МОДЕЛИ, У КОТОРЫХ ЭТО ОРУЖИЕ ЕСТЬ. Storm Guardians Эльдар с отмеченным пунктом \"All remaining Guardians can swap...\" снова могут брать огнемёты и термоядерные ружья без ошибки армии, а пункт оплачивается только за модели, которые действительно меняют оружие. Тот же подсчёт теперь задаёт предел во всех отрядах: опция Attack Bike ограничена числом Attack Bike, опция терминаторов не считает Sergeant с другим оружием, а при уменьшении отряда лишние замены снимаются.",
+        "ПРЕДМЕТЫ, УЛУЧШАЮЩИЕ ОРУЖИЕ, ЧИТАЮТСЯ ИЗ СОБСТВЕННОГО ТЕКСТА (GH#351). Holy promethium теперь даёт Twin heavy flamer машины Immolator +1 к Силе и Suppression(3), а не повышает Силу самого танка. Overloaded systems (Adeptus Mechanicus) и Overdrive Power Systems (T'au, Bork'an) стоили очков и ничего не делали; теперь оба работают."
       ],
       "ja": [
         "軍勢の特性から得るWardedがウォードセーブを改善するようになりました(GH#346)。Space Marines の Cursed Founding > Apparitions は全モデルに能力 Warded を与えるのにカードにはセーブが出ませんでした。Wardedを与える特性は、6+のウォードセーブを与えるか、すでにあるものを1段階改善します。",
@@ -85,7 +91,9 @@
         "シートに書かれていながらアプリから抜けていたルール：Catacomb Command BargeにはOverlord（アップグレードしたLord）、Big Mek DakkarigにはBig Mekが必要で、いなければ軍勢チェックで拒否されます。Legion of the Damnedは1軍に1ユニットだけです。これらの行はシートから読み取り、抜けがあれば比較で警告します。Kill Team Veterans：Infernus heavy bolterにCombiが付きます。また、Bargeはシートどおり輸送車両ではなくHQに表示されます。",
         "不具合が起きてもリストは残ります。1つのユニットのエラーでページ全体が止まることはなくなり、そのカードだけにエラーが表示され、残りのリストは使えます。新しい「レポートを送信」ボタンは、リスト名とアカウントを含めずにエラーとリストを送ります。レポートはGitHubで公開されます。",
         "ELDAR、WARLOCKS。無料のエリート枠（ゲームサイズ500ポイントごとにWarlock 1体）は、チェックを入れなくても自動で適用されます。",
-        "バトルビュー。開いたサイキックパワー、祈り、契約の欄が、別の場所に触れても閉じなくなりました。"
+        "バトルビュー。開いたサイキックパワー、祈り、契約の欄が、別の場所に触れても閉じなくなりました。",
+        "武器の交換は、その武器を持つモデルを数えるようになりました。Eldar の Storm Guardians で「All remaining Guardians can swap...」を選んでも、火炎放射器やフュージョンガンをアーミーエラーなしで取れます。ポイントも実際に交換するモデルの分だけです。同じ数え方が全ユニットの上限になります。Attack Bike のオプションは Attack Bike の数まで、Terminator のオプションは別の武器を持つ Sergeant を含みません。分隊を減らすと、入らなくなった交換は外れます。",
+        "武器を強化するアイテムは、アイテム自身の文章から読み取ります(GH#351)。Holy promethium は戦車の筋力ではなく、Immolator の Twin heavy flamer に +1 筋力と Suppression(3) を与えます。Overloaded systems(Adeptus Mechanicus)と Overdrive Power Systems(T'au、Bork'an)はポイントを払っても効果がありませんでしたが、機能するようになりました。"
       ]
     }
   }

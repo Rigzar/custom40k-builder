@@ -20,13 +20,13 @@ import { cdResolve } from './codex_chaos_daemons/resolver';
 import { smResolve } from './codex_space_marines/resolver';
 import { admechResolve } from './codex_adeptus_mechanicus/resolver';
 import { hiddenUpgradeLines } from '../lib/upgradeGroups';
-import { expandAllRemaining } from './allRemaining';
+import { expandWholeUnitChoices } from './swapPool';
 import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 import type { ChaosMark } from '../types/keywords';
 import type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
 import { armorySources, findArmoryItem, getBuiltInChampion, computeWeaponsToShow } from './loadout';
 import { computeWeaponGroups } from './weaponGroups';
-import { familyBoostKeyFor, isNamedChoiceActive, allWeaponsWargearGrants, parseWeaponAbilityGrant, parseOptionLineGrants, PER_UNIT_OPTION_ALL_WEAPONS_ABILITY_GRANTS, getActiveExarchPowers } from './weaponBoosts';
+import { boughtWeaponBoosts, isNamedChoiceActive, allWeaponsWargearGrants, parseWeaponAbilityGrant, parseOptionLineGrants, PER_UNIT_OPTION_ALL_WEAPONS_ABILITY_GRANTS, getActiveExarchPowers } from './weaponBoosts';
 export type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
 export { findArmoryItem, isOptionAvailable, splitLoadoutClause, resolveClauseItems, loadoutClauseFor, armoryWeaponTargets, computeWeaponsToShow } from './loadout';
 export { removedAbilityNames, dropRemovedAbilities, computeWeaponGroups } from './weaponGroups';
@@ -1086,15 +1086,6 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     ruleNotes.push(`${deployUp.ability} (${deployUp.name})`);
   }
 
-  // Armory items whose effect targets a whole NAMED WEAPON FAMILY (see FAMILY_BOOST_ITEMS in
-  // computeWeaponGroups) rather than one chosen weapon or every ranged/melee weapon. Resolved
-  // here rather than in computeWeaponGroups because two factions each have their OWN "Special
-  // energy cells" with the same name but different effects, disambiguated only by the bought
-  // item's own desc text — which needs `data`/findArmoryItem, not available where the boost is
-  // actually applied.
-  const familyBoostKeys = item.armory
-    .map(a => { const ai = findArmoryItem(data, a, !!unit.is_vehicle); return ai ? familyBoostKeyFor(a.itemName, ai.desc) : null; })
-    .filter((k): k is string => !!k);
 
   return {
     pts, effectiveSlot,
@@ -1114,7 +1105,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     traitStatMods, traitAbilities, traitWeaponAbilities,
     blackCrusadeChampion,
     optionStatMods, optionStatSets, optionStatExact, optionAddedUnitTypes, optionSetUnitType, optionAbilities,
-    familyBoostKeys,
+    weaponBoosts: boughtWeaponBoosts(unit, item, data),
     traitRangeDelta,
     traitRangeByName,
     keywords,
@@ -1225,7 +1216,7 @@ export function resolveUnitProfile(
     }
     item = { ...item, optionQty: kept };
   }
-  item = expandAllRemaining(item, unit);   // "All remaining models may swap ..." covers every remaining model
+  item = expandWholeUnitChoices(item, unit);   // "All (remaining) models may ..." counts the models it covers
   const base = resolveBase(item, unit, state, data);
   // A second-level nested ally (factionSource = the Allied Detachment's own faction, nestedFaction
   // = a faction IT intrinsically grants, e.g. CSM Plaguehost → Chaos Daemons Plaguebearers) must

@@ -5,9 +5,9 @@ import { armoryDataFor } from '../engine/armorySource';
 import type { Unit, Weapon, Choice, ArmoryItem, FactionData } from '../types/data';
 import { useArmyStore, OPT_IN_TRAITS, optInTraitApplies } from '../store/army';
 import type { ArmyStore } from '../store/army';
-import { resolveUnit, liveArmoryPoints, effectiveArchetypeFor, effectiveLegacyFor, groupConstraint, unitMatchesKeyword, variantPromotionCap, perOwnedWeaponCap, inlinePerModelCap, swarmControllersBonus as swarmControllersBonusFor } from '../engine/points';
+import { resolveUnit, liveArmoryPoints, effectiveArchetypeFor, effectiveLegacyFor, groupConstraint, unitMatchesKeyword, variantPromotionCap, inlinePerModelCap, swarmControllersBonus as swarmControllersBonusFor } from '../engine/points';
 import { localiseAbility, parseAbility } from '../data/coreRules';
-import { isWeaponTrait, extractWeaponGains, weaponCopiesPerModel, isOrkKustomJob } from '../engine/equipMods';
+import { isWeaponTrait, extractWeaponGains, isOrkKustomJob } from '../engine/equipMods';
 import { wardSources, ownWardAbilities, markWardedCount } from '../lib/wardSave';
 import { resolveUnitProfile, isOptionAvailable, loadoutClauseFor, resolveClauseItems, findArmoryItem, removedAbilityNames, dropRemovedAbilities } from '../engine/resolver';
 import { armoryItemsLostByDeselecting, dropLegacyArmory, markArmoryLost } from '../utils/armoryGuard';
@@ -15,7 +15,9 @@ import { usesReputations, factionSymbolFile } from '../utils/factionLabel';
 import { powerMetaByName, powerEffectByName } from '../utils/psychicFormat';
 import { resolveChoiceWeapons } from '../utils/weaponName';
 import { getArchetypeRule, promotionFragment } from '../engine/archetypes';
-import { isSupportSystemGroup, supportSystemCap, supportSystemsOwned, enforcerWeaponBonus } from '../lib/supportSystems';
+import { isSupportSystemGroup, supportSystemsOwned } from '../lib/supportSystems';
+import { choicesTaken, isWholeUnitChoice, swapRoom } from '../engine/swapPool';
+import { optionGroupCap } from '../engine/optionCaps';
 import { markAccess } from '../lib/markAccess';
 import { hasAllMarksVariant, ascendedKeywordLine } from '../engine/slotOverrides';
 import { isAttendantModel, armoryTypeHolders } from '../lib/battleProfile';
@@ -1595,82 +1597,11 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
             const isPerN = gc.type === 'per_n';
             const isEvery = gc.type === 'every';
             const isFixedMax = gc.type === 'fixed_max';
-            const applyModelNames = Array.isArray(g.applies_to_model)
-              ? g.applies_to_model
-              : g.applies_to_model ? [g.applies_to_model] : null;
-            const sumModelGroups = (names: string[] | null) => (names && item.modelSizes)
-              ? names.reduce((s, n) => s + (item.modelSizes![n] ?? 0), 0)
-              : null;
-            // per_n max = slots from the per_n pool (total size, or a named subset of model
-            // groups when the datasheet's "for every N X models" explicitly excludes others —
-            // e.g. Kroot Farstalkers' "every 5 NON-Kroot-hound models"), capped by
-            // applies_to_model count when set. e.g. "2 Dishonored may swap per 8 models" →
-            // max = min(slots×2, dishonored_count)
-            const perNPoolSize = isPerN ? (sumModelGroups(g.per_n_pool ?? null) ?? item.size) : null;
-            const perNRaw = isPerN
-              ? (g.constraint.count_per_n ?? 1) * Math.floor((perNPoolSize ?? 0) / (g.constraint.per_n ?? 1)) + enforcerWeaponBonus(u, item, g)
-              : null;
-            const modelGroupCap = sumModelGroups(applyModelNames);
-            // Drone controller groups (their choices are all named Tau Drones, see
-            // computeAttachedDrones) get +1 to their fixed_max when "Swarm Controllers" is active.
+            // Drone controller groups (their choices are all named Tau Drones, see computeAttachedDrones) get +1 to their fixed_max when
+            // "Swarm Controllers" is active. Everything else about the limit lives in optionCaps.ts / swapPool.ts, shared with the army check.
             const swarmControllersBonus = isFixedMax ? swarmControllersBonusFor(g, effectiveArmData.drones, effectiveTraitPool ?? []) : 0;
-            // A swap group can be PER COPY, and the header is what says so: "may swap EACH Scatter
-            // laser" is one swap per copy carried, while "may swap BOTH Storm bolters" / "their two
-            // Power fists" is a single selection covering all of them. Only the first multiplies
-            // the allowance — the War Walkers carry 2 Scatter lasers each and could only ever
-            // replace one per model (GitHub #81). Checked across the game: 6 groups are worded
-            // "each <weapon>", 54 cover all copies at once and are deliberately left alone.
-            // "any of the <weapon>" (Ork Mekboy Junka's 3 Big shootas) is the same per-copy shape
-            // under different wording — the only unit worded this way, so it's matched alongside
-            // "each" rather than replacing it; mirrors resolver.ts's own perCopySwap check so the
-            // hide-threshold agrees with what this stepper actually lets the player pick.
-            const _perCopyHeader = !!g.replaces?.length && g.replaces.some(w =>
-              new RegExp(`\\b(?:each|any of the)\\s+${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i').test(g.header));
-            // A weapon gated by `requires_choice` (Galatus Contemptor Dreadnought's Infernus
-            // incinerators) never appears in `equipped_with` — the copy count only exists in the
-            // granting choice's own name text, so pass it as a fallback source.
-            const _headerCopies = _perCopyHeader
-              ? Math.max(...g.replaces!.map(w => weaponCopiesPerModel(u.equipped_with, w, g.requires_choice)))
-              : 1;
-            // A SWAP CAPPED BY WHAT YOU ACTUALLY BOUGHT. A Dreadnought's `equipped_with` is "-":
-            // every arm comes from its "must pick two weapons from this list" group, and two of
-            // those entries carry a Storm bolter. So "may swap each Storm bolter" is capped by how
-            // many Storm bolters you PICKED, which no static max can express. Ruled by the author
-            // on Discord, 2026-09-22: "'Can swap a Storm bolter' should mean that it can swap any
-            // Storm bolter it has, not just exactly one. Dreadnoughts of all colours." Only
-            // applies when the replaced weapon is in no loadout line at all — otherwise the
-            // ordinary copies-per-model rule above already has the answer.
-            const _replacedInLoadout = !!g.replaces?.length &&
-              g.replaces.some(w => (u.equipped_with ?? '').toLowerCase().includes(w.toLowerCase()));
-            const ownedFromOtherGroups = (!!g.replaces?.length && !_replacedInLoadout)
-              ? Math.max(...g.replaces!.map(w => {
-                  const needle = w.toLowerCase();
-                  let owned = 0;
-                  (u.option_groups ?? []).forEach((og, ogi) => {
-                    if (og === g) return;
-                    for (const [ci, qty] of Object.entries(item.optionQty?.[ogi] ?? {})) {
-                      if (ci === '__inline' || !qty) continue;
-                      const ch = og.choices?.[parseInt(ci)];
-                      if (ch && ch.name.toLowerCase().includes(needle)) owned += Number(qty);
-                    }
-                  });
-                  return owned;
-                }))
-              : null;
-            // "May pick up to two SUPPORT SYSTEMS from the armory" has no choices of its own: the cap comes from the line and
-            // the count from what the Armory holds (GH#243).
-            const supportCap = isSupportSystemGroup(g) && data ? supportSystemCap(u, item, data, traitPool) : null;
-            const groupMax = supportCap !== null ? supportCap : perNRaw !== null
-              ? (modelGroupCap !== null ? Math.min(perNRaw, modelGroupCap) : perNRaw)
-              : isEvery
-                ? (perOwnedWeaponCap(u, item, g) ?? (modelGroupCap !== null ? modelGroupCap : item.size) * _headerCopies)
-                : isFixedMax
-                  ? Math.min(
-                      modelGroupCap !== null
-                        ? Math.min((gc.max ?? item.size) + swarmControllersBonus + (isFixedMax ? enforcerWeaponBonus(u, item, g) : 0), modelGroupCap)
-                        : (gc.max ?? item.size) + swarmControllersBonus + (isFixedMax ? enforcerWeaponBonus(u, item, g) : 0),
-                      ownedFromOtherGroups ?? Infinity)
-                  : null;
+            const supportGroup = isSupportSystemGroup(g) && !!data;
+            const groupMax = optionGroupCap(u, item, g, data, traitPool, swarmControllersBonus);
             // "every"/"fixed_max" groups (not just per_n) share a combined budget across all their
             // choices — e.g. Kroot Farstalkers' Kroot pistol/Kroot scattergun swap, or Raptors'
             // "two Raptors may swap their chainsword+pistol for Flamer/Meltagun/Plasma gun" can't
@@ -1678,50 +1609,14 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
             // `independent_choices` groups do NOT share one pool — each choice is capped on its
             // own, so a full set of one biomorph cannot lock out every other one. Their per-choice
             // remaining is computed inside qtyControl instead (see there).
-            const groupUsed = supportCap !== null && data ? supportSystemsOwned(u, item, data)
-              : (isPerN || isEvery || isFixedMax) && !g.independent_choices
-              ? Object.entries(item.optionQty?.[realGi] ?? {}).reduce(
-                  (s, [k, v]) => k === '__inline' ? s : s + (v ?? 0), 0
-                )
+            const groupUsed = supportGroup ? supportSystemsOwned(u, item, data!)
+              : (isPerN || isEvery || isFixedMax) && !g.independent_choices ? choicesTaken(item, realGi)
               : null;
-            // Independent sibling groups that replace the SAME base weapon, on the SAME scoped
-            // model group, also draw from one shared pool — e.g. Traitor Guard's "every model's
-            // Lasgun may be replaced" and "for each 10 models, one Lasgun may be replaced by a
-            // special weapon" both consume Lasgun-carrying Traitor Guardsmen; together they must
-            // not exceed that model count, even though each group's OWN max allows it alone.
-            const sameApplyScope = (otherNames: string[] | null) =>
-              (applyModelNames === null && otherNames === null) ||
-              (applyModelNames !== null && otherNames !== null &&
-                applyModelNames.length === otherNames.length &&
-                applyModelNames.every(n => otherNames.includes(n)));
-            const siblingGroups = (g.replaces?.length && (isPerN || isEvery || isFixedMax))
-              ? u.option_groups.filter((other, oi) => oi !== realGi && other.replaces?.some(w => g.replaces!.includes(w)) &&
-                  sameApplyScope(Array.isArray(other.applies_to_model) ? other.applies_to_model : other.applies_to_model ? [other.applies_to_model] : null))
-              : [];
-            const siblingUsed = siblingGroups.reduce((s, other) => {
-              const oi = u.option_groups.indexOf(other);
-              return s + Object.entries(item.optionQty?.[oi] ?? {}).reduce(
-                (s2, [k, v]) => k === '__inline' ? s2 : s2 + (v ?? 0), 0
-              );
-            }, 0);
-            // Mirror resolver's N-copies-per-model threshold: if the replaced weapon appears
-            // N times per model (e.g. "2 Monstrous scything talons") and there are N sibling
-            // groups to cover all copies, each group gets its own full-size pool (not shared).
-            const _siblingCopies = siblingGroups.length > 0 && g.replaces?.length
-              ? Math.max(...g.replaces.map(w => weaponCopiesPerModel(u.equipped_with, w)))
-              : 1;
-            const _totalGroupsForWeapon = 1 + siblingGroups.length;
-            const _copiesMultiplier = _headerCopies > 1
-              ? _headerCopies
-              : (_siblingCopies > 1 && _totalGroupsForWeapon >= _siblingCopies ? _siblingCopies : 1);
-            const sharedPoolSize = modelGroupCap !== null ? modelGroupCap : item.size * _copiesMultiplier;
-            const groupRemainingOwn = groupMax !== null && groupUsed !== null ? groupMax - groupUsed : null;
-            const groupRemainingShared = siblingGroups.length > 0 && groupUsed !== null
-              ? sharedPoolSize - groupUsed - siblingUsed
+            // Options that trade away the same weapon draw from one pool: never more here than the others leave.
+            const room = (isPerN || isEvery || isFixedMax) ? swapRoom(u, item, realGi) : null;
+            const groupRemaining = groupMax !== null && groupUsed !== null
+              ? Math.min(groupMax, room ?? Infinity) - groupUsed
               : null;
-            const groupRemaining = groupRemainingOwn !== null && groupRemainingShared !== null
-              ? Math.min(groupRemainingOwn, groupRemainingShared)
-              : groupRemainingOwn;
 
             // Choices that map to actual weapon profiles get rendered as a weapon-stat
             // table (Range/Type/S/AP/D/Abilities/Pts) instead of a plain chip — lets the
@@ -1745,7 +1640,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
               const qty = item.optionQty?.[realGi]?.[ci] ?? 0;
               // "All models may swap / remove / be equipped with..." is ONE decision for the whole unit: a toggle that takes every model at once, never a count one by one
               // ("Every Terminator may..." keeps its stepper: there each model decides). Taking one entry of such a list drops the others.
-              const allOrNothing = isEvery && /^(all|the whole)\b/i.test(String(g.header).trim()) && groupMax != null && !_perCopyHeader;
+              const allOrNothing = isEvery && isWholeUnitChoice(g) && groupMax != null;
               const canUseQty = ['per_n', 'fixed_max', 'every'].includes(gc.type) && !allOrNothing;
               // Independent choices measure against their own quantity, capped at 1 each — Tyranid
               // Biomorphs are a one-time flat buy per unit ("Point costs are paid per unit," ods

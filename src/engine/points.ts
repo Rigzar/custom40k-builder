@@ -6,7 +6,7 @@ import { getArchetypeRule, promotionFragment } from './archetypes';
 import { hhMarkFor } from './codex_horus_heresy/archetypes';
 import { hasAllMarksVariant } from './slotOverrides';
 import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade, deploymentUpgradeCost } from './deploymentUpgrades';
-import { expandAllRemaining } from './allRemaining';
+import { expandWholeUnitChoices } from './swapPool';
 import { effectiveKeywords } from './keywords';
 import { weaponCopiesPerModel } from './equipMods';
 import { CHAOS_MARKS_GOD } from '../types/keywords';
@@ -300,7 +300,7 @@ function getPromotedModel(unit: Unit, active: ActiveVariant): Model {
  * required means the compiler names every one of the ten places that sum unit points.
  */
 export function computeUnitPoints(item: RosterEntry, unit: Unit, archetype: string, faction: string, pointLimit: number, legacy: string = ''): number {
-  item = expandAllRemaining(item, unit);   // "All remaining models may swap ..." covers every remaining model
+  item = expandWholeUnitChoices(item, unit);   // "All (remaining) models may ..." counts the models it covers
   let total = 0;
   const active = getActiveVariant(item, unit);
 

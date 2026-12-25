@@ -59,6 +59,8 @@ export const CHANGELOG: ChangelogEntry[] = [
       "IF SOMETHING BREAKS, YOU KEEP YOUR LIST. An error in one unit no longer takes the whole page down: that card shows the error and the rest of the list stays usable. The new \"Send report\" button sends us the error with the list, without its name or your account; the report is public on GitHub.",
       "ELDAR, WARLOCKS. The free Elite slot (one Warlock for every 500 points of game size) is now given on its own, with no box to tick.",
       "BATTLE VIEW. An opened section of psychic powers, prayers or pacts no longer closes when you touch something else.",
+      "WEAPON SWAPS COUNT THE MODELS THAT CARRY THE WEAPON. Eldar Storm Guardians with \"All remaining Guardians can swap...\" ticked can take their flamers and fusion guns again without an army error, and the box is paid only for the models that really swap. The same count now sets the limit in every unit: an Attack Bike's option stops at the Attack Bikes, a Terminator option leaves out the Sergeant who has other weapons, and shrinking a squad drops the swaps that no longer fit.",
+      "ITEMS THAT IMPROVE WEAPONS ARE READ FROM THEIR OWN TEXT (GH#351). Holy promethium now gives the Immolator's Twin heavy flamer +1 Strength and Suppression(3) instead of raising the tank's Strength. Overloaded systems (Adeptus Mechanicus) and Overdrive Power Systems (T'au, Bork'an) were paid for and did nothing; both work now.",
     ],
   },
   {

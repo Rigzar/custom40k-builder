@@ -124,7 +124,7 @@
   "Engine Damage": "Engine Damage",
   "Movement reduced by ⅓ permanently. Fully immobilised = can't move at all (Advance and Charge movement included), no melee lock. If can't reduce further → lose 1 HP.": "移動が恒久的に ⅓ 減る。完全に動けなくなった場合 = 一切移動できない（Advance と Charge の移動を含む）、近接の拘束はなし。これ以上減らせない場合 → HP を1失う。",
   "Weapon Damage": "Weapon Damage",
-  "Owner chooses a weapon — permanently destroyed. Can spend 1 HP instead of losing last weapon.": "所有者が武器を1つ選ぶ — 恒久的に破壊される。最後の武器を失う代わりに HP を1消費できる。",
+  "Owner chooses a weapon — permanently destroyed. Can spend 1 HP instead of losing last weapon. No weapons left → lose 1 HP.": "所有者が武器を1つ選ぶ — 恒久的に破壊される。最後の武器を失う代わりに HP を1消費できる。武器が残っていない場合は HP を1失う。",
   "Structural Damage": "Structural Damage",
   "Lose 1 Hull Point.": "ハル・ポイントを1失う。",
   "Critical Damage": "Critical Damage",

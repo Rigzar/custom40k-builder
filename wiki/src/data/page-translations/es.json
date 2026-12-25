@@ -124,7 +124,7 @@
   "Engine Damage": "Engine Damage",
   "Movement reduced by ⅓ permanently. Fully immobilised = can't move at all (Advance and Charge movement included), no melee lock. If can't reduce further → lose 1 HP.": "Movimiento reducido en ⅓ de forma permanente. Totalmente inmovilizado = no puede moverse en absoluto (incluidos los movimientos de Advance y Charge), sin traba en cuerpo a cuerpo. Si no puede reducirse más → pierde 1 HP.",
   "Weapon Damage": "Weapon Damage",
-  "Owner chooses a weapon — permanently destroyed. Can spend 1 HP instead of losing last weapon.": "El propietario elige un arma — destruida permanentemente. Puede gastar 1 HP en lugar de perder la última arma.",
+  "Owner chooses a weapon — permanently destroyed. Can spend 1 HP instead of losing last weapon. No weapons left → lose 1 HP.": "El propietario elige un arma — destruida permanentemente. Puede gastar 1 HP en lugar de perder la última arma. Sin armas → pierde 1 HP.",
   "Structural Damage": "Structural Damage",
   "Lose 1 Hull Point.": "Pierde 1 punto de casco.",
   "Critical Damage": "Critical Damage",

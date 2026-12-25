@@ -4,6 +4,7 @@
  */
 import type { Model, Weapon, DroneType } from '../types/data';
 import type { EquipMods } from './equipMods';
+import type { WeaponBoost } from './weaponBoostText';
 import type { ChaosMark } from '../types/keywords';
 
 
@@ -167,11 +168,7 @@ export interface ResolvedProfile {
    * line item with a price tag.
    */
   attachedDrones: Array<{ drone: DroneType; count: number }>;
-  /** Resolved keys into FAMILY_BOOST_ITEMS (computeWeaponGroups.ts) for any bought Armory item
-   *  that boosts a whole named weapon family rather than one chosen weapon or all ranged/melee
-   *  weapons — resolved here (not in computeWeaponGroups) because disambiguating which of the
-   *  two same-named "Special energy cells" is active needs `data`/findArmoryItem, which
-   *  computeWeaponGroups doesn't receive. */
-  familyBoostKeys: string[];
+  /** What the bought items and options do to weapons by name, family or kind, read from their text (weaponBoostText.ts). */
+  weaponBoosts: WeaponBoost[];
   keywords: string[];
 }

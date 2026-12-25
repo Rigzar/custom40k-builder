@@ -2,6 +2,18 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-swap-pool-carriers-01",
+    status: "fixed",
+    title: "Eldar Storm Guardians: \"All remaining Guardians can swap\" together with special weapons gave an army error",
+    description: "FIXED 2026-12-25. The ticked box counted the whole squad, including the models that had already swapped and the weapon platforms. Every swap option now counts the models that carry the weapon, and the unit card, the price, the weapon table and the army check use the same count.",
+  },
+  {
+    id: "ki-weapon-boost-items-text-01",
+    status: "fixed",
+    title: "Holy promethium, Overloaded systems and Overdrive Power Systems did not improve the weapons they name (GH#351)",
+    description: "FIXED 2026-12-25. The app kept a list of item names with their effect typed by hand, and an item missing from it did nothing. The effect is now read from the item's own text, and a check reports any item of this kind that changes no weapon.",
+  },
+  {
     id: "ki-weapon-ability-list-typing-01",
     status: "fixed",
     title: "A missing comma between two weapon abilities hid the second one",

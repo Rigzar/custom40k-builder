@@ -124,7 +124,7 @@
   "Engine Damage": "Engine Damage",
   "Movement reduced by ⅓ permanently. Fully immobilised = can't move at all (Advance and Charge movement included), no melee lock. If can't reduce further → lose 1 HP.": "Движение постоянно уменьшено на ⅓. Полностью обездвижена = не может двигаться вообще (включая движение Advance и Charge), без блокировки в ближнем бою. Если больше уменьшать нельзя → потеряйте 1 HP.",
   "Weapon Damage": "Weapon Damage",
-  "Owner chooses a weapon — permanently destroyed. Can spend 1 HP instead of losing last weapon.": "Владелец выбирает оружие — оно уничтожено навсегда. Можно потратить 1 HP вместо потери последнего оружия.",
+  "Owner chooses a weapon — permanently destroyed. Can spend 1 HP instead of losing last weapon. No weapons left → lose 1 HP.": "Владелец выбирает оружие — оно уничтожено навсегда. Можно потратить 1 HP вместо потери последнего оружия. Оружия не осталось → теряет 1 HP.",
   "Structural Damage": "Structural Damage",
   "Lose 1 Hull Point.": "Потеряйте 1 Hull Point.",
   "Critical Damage": "Critical Damage",

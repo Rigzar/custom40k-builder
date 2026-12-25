@@ -1,3 +1,5 @@
+import { readWeaponBoost } from './weaponBoostText';
+
 // Shared equipment-mod parsing used by both UnitCard (live view) and PrintView.
 
 export interface EquipMods {
@@ -217,13 +219,15 @@ export function parseEquipMods(
     // the base profile already bakes in the shared armour bonuses (+1 T / +1 A / Sv), so only the
     // save/invuln may change. Suppress the bought armour's stat deltas so they do not double-apply.
     const isArmourSwap = !!it.armourKeyword && !!innateArmour;
+    // "The Immolator's Twin heavy flamer gains +1 Strength" is the weapon's Strength, not the tank's.
+    const forWeapons = !!readWeaponBoost(desc);
     // Only the sentences that are always true: "Once per game, the model may gain a 3+ ward save" (Shield Bearer, Bone Shard, Starmist Raiment),
     // "If the model manifested a power, it gains +1 Initiative" (Gyrotemporal vault), "Once per battle ... +2 Attacks" (Moment Shackle) are not part of the profile.
     const permanent = permanentText(desc);
     // An item with an aura phrase ANYWHERE in its text used to lose every stat bonus it had (Shard of the Monolith: "The model gains +1 Strength and
     // +1 Initiative. It may never use ... the nearest enemy unit"; Banner of the Eagle / Crusade of Wrath / Household banner: "The model and its
     // attached unit gain +1 Strength"). The bearer's own sentences still count: read them one by one, skipping the conditional and aura ones.
-    if (!isArmourSwap && AURA_PHRASES.test(desc)) {
+    if (!isArmourSwap && !forWeapons && AURA_PHRASES.test(desc)) {
       const bearerText = bearerSentences(desc);
       const declared = new Set((it.typeEffect?.stat_mod ?? []).map(sm => String(sm.stat).toUpperCase()));
       for (const [re, key, sign] of EQUIP_STAT_MAP) {
@@ -233,7 +237,7 @@ export function parseEquipMods(
       }
     }
     // Only apply stat deltas when the bonus clearly applies to the bearer, not an aura for other units
-    if (!isArmourSwap && !AURA_PHRASES.test(desc)) {
+    if (!isArmourSwap && !forWeapons && !AURA_PHRASES.test(desc)) {
       // An item that already DECLARES the change in its `effect.stat_mod` is applied through the
       // option-effect pipeline (`optionStatMods`), which covers every model row. Re-deriving it
       // from the same sentence here added it a SECOND time on the row that carries the purchase:

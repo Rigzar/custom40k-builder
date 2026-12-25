@@ -62,7 +62,7 @@
     ],
     "option_groups": [
         {
-            "header": "May swap both Heavy flamers",
+            "header": "May swap the Twin Heavy flamers",
             "constraint": {
                 "type": "one"
             },

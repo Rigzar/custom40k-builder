@@ -2,113 +2,107 @@
  * Purchases, traits and powers that change the profile of weapons already in the table.
  * Split out of resolver.ts without changing a line of logic.
  */
-import type { Unit, Weapon } from '../types/data';
+import type { FactionData, Unit, Weapon } from '../types/data';
 import type { RosterEntry } from '../types/army';
 import { getActiveVariant } from './points';
 import { CHOSEN_WEAPON_GRANT_ITEMS, parseEnhancementDelta, CRUSADE_WEAPON_EFFECTS, EXARCH_POWER_EFFECTS } from './equipMods';
 import type { ChosenWeaponEffect } from './equipMods';
 import { mergeWeaponAbilities } from './abilityMerge';
 import { weaponBaseName } from '../utils/weaponName';
+import { readWeaponBoost } from './weaponBoostText';
+import type { WeaponBoost } from './weaponBoostText';
 import { markStatMods } from '../lib/markMods';
 import type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
-import { getBuiltInChampion } from './loadout';
+import { findArmoryItem, getBuiltInChampion } from './loadout';
 
+
+const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/s$/, '');
+const isMelee = (w: Weapon) => w.range === '-' || /^melee/i.test(w.type ?? '');
 
 /**
- * Armory items worded "All ranged weapon(s) of the model gain +1 Strength" (optionally capped
- * "…4 or below") — Grey Knights/Inquisition "Psy-ammunition"/"Psybolt ammunition", Tau's
- * "Overdrive Power Systems" (Bork'an Sept relic), Tyranids' "Symbiostorm" (Kronos legacy).
- * Reported for Psy-ammunition (GitHub #92): buying it changed nothing, because the general
- * equipMods stat-delta parser read "+1 Strength" as a bump to the model's own S CHARACTERISTIC —
- * invisible on every weapon here, since none of these units' ranged weapons key their printed S
- * off "U" (user's Strength). The bonus is per-WEAPON, not per-model, so it needs its own pass
- * over the resolved weapon table rather than the shared characteristic-delta path (which now
- * ignores this wording instead — see AURA_PHRASES in equipMods.ts).
- * Melee weapons and non-numeric profiles ("U", "x2", "+2") are left untouched — the sheet says
- * "ranged weapon" and a non-numeric S has nothing for a cap to compare against.
+ * A family is what the weapon is called ("Arc rifle", "Servo-arc claw") or the ability it carries ("Rad"). The laser weapons are the Lasgun
+ * line (Lasgun, Las pistol, Hot-shot, Lasgun array); a Lascannon or a Multilaser is not one.
  */
-const RANGED_STRENGTH_BOOST_ITEMS: Record<string, number | null> = {
-  'Psy-ammunition': 4,
-  'Psybolt ammunition': 4,
-  'Overdrive Power Systems': null,
-  'Symbiostorm': null,
-};
-export function applyRangedStrengthBoosts(unit: Unit, item: RosterEntry, groups: WeaponGroup[]): WeaponGroup[] {
-  const fromArmory = item.armory.reduce((best: number | null | undefined, a) => {
-    if (!(a.itemName in RANGED_STRENGTH_BOOST_ITEMS)) return best;
-    const c = RANGED_STRENGTH_BOOST_ITEMS[a.itemName];
-    if (best === undefined) return c;
-    return c === null || best === null ? null : Math.max(best, c);
-  }, undefined);
-  // Grey Knights' 7 Psy-ammunition-carrying squads (Strike/Terminator/Ghost Terminator/Paladin/
-  // Purifier/Interceptor/Purgator) grant it through the unit's OWN inline option group ("Each
-  // model may be equipped with Psy-ammunition for +1 point(s) per model"), not a general Armory
-  // purchase — item.armory never holds it for these, only item.optionQty does.
-  const fromInlineOption = unit.option_groups.reduce((best: number | null | undefined, g, gi) => {
-    const matched = Object.keys(RANGED_STRENGTH_BOOST_ITEMS).find(n => g.header.includes(n));
-    if (!matched || !item.optionQty?.[gi]?.['__inline']) return best;
-    const c = RANGED_STRENGTH_BOOST_ITEMS[matched];
-    if (best === undefined) return c;
-    return c === null || best === null ? null : Math.max(best, c);
-  }, undefined);
-  const cap = fromArmory !== undefined && fromInlineOption !== undefined
-    ? (fromArmory === null || fromInlineOption === null ? null : Math.max(fromArmory, fromInlineOption))
-    : fromArmory !== undefined ? fromArmory : fromInlineOption;
-  if (cap === undefined) return groups;
-  const boost = (w: Weapon): Weapon => {
-    const isMelee = w.range === '-' || /^melee/i.test(w.type ?? '');
-    if (isMelee || !/^\d+$/.test(w.s) || (cap !== null && parseInt(w.s, 10) > cap)) return w;
-    return { ...w, s: String(parseInt(w.s, 10) + 1) };
-  };
-  return groups.map(g => ({ ...g, weapons: g.weapons.map(boost) }));
+function inFamily(w: Weapon, family: string): boolean {
+  if (family === 'laser') return /^(?:Lasgun|Las pistol|Hot-shot las)/i.test(w.name);
+  const word = new RegExp(`\\b${family}\\b`, 'i');
+  return word.test(w.name) || word.test(w.abilities ?? '');
+}
+
+/** The weapon the text names; "Shokk attack gun" also finds the "Junka Shokk Attack Gun" when nothing carries the exact name. */
+function namedRows(weapons: Weapon[], name: string): (w: Weapon) => boolean {
+  const want = plain(name), called = (w: Weapon) => plain(weaponBaseName(w.name));
+  if (weapons.some(w => called(w) === want)) return w => called(w) === want;
+  return w => called(w).endsWith(` ${want}`) && !called(w).startsWith('twin');
+}
+
+/** Add to a printed AT, or give it one: "an additional AT(1)" makes AT(1) an AT(2). */
+export function addAT(abilities: string | undefined, delta: number): string {
+  const had = String(abilities ?? '').trim();
+  if (/\bAT\(\d+\)/i.test(had)) return had.replace(/\bAT\((\d+)\)/i, (_, n) => `AT(${parseInt(n, 10) + delta})`);
+  return !had || had === '-' ? `AT(${delta})` : `AT(${delta}), ${had}`;
 }
 
 /**
- * Armory items that boost every weapon in a NAMED FAMILY, rather than every ranged/melee weapon
- * (which applyRangedStrengthBoosts already covers) or one player-chosen weapon (CHOSEN_WEAPON_
- * GRANT_ITEMS). Found via an armory-wide modifier audit (2026-08-31): these were paid for and
- * printed as ability text, but the actual family they modify never got any per-weapon treatment
- * at all, so the bonus was a silent no-op past the points charge — same shape as GH#92.
- * - Adeptus Mechanicus "Enriched rounds": "-1 AP" to weapons carrying the "Rad" ability keyword
- *   (Radium pistol/serpenta/carbine/jezzail, Rad cleanser) — grounded in the .ods, where "Rad" is
- *   a genuine ability tag in the Abilities column, not a name guess.
- * - Imperial Guard / Inquisition "Special energy cells" (worded slightly differently in each
- *   faction's own .ods, hence 2 separate keys): the "laser weapon" family means specifically
- *   Lasgun/Las pistol/Hot-shot lasgun/Hot-shot las pistol/Lasgun array — matched by name PREFIX,
- *   deliberately excluding Lascannon/Multilaser which share the "las" substring but are a
- *   different weapon class entirely in both fluff and this .ods.
+ * Add a Strength delta to a weapon's printed Strength.
+ *
+ * A melee weapon usually prints a MODIFIER rather than a number: "+2" means two above the wielder's own Strength (GH#134). "U" is the
+ * wielder's own Strength, so "U" with +1 is exactly "+1" (TeCrisis, Discord 2026-11-07). "x2", "D" and "T" are left alone: additive bonuses
+ * apply before multiplicative ones, so a "+1" on "x2" cannot be written on the profile, and "D" has no number to add to.
  */
-const FAMILY_BOOST_ITEMS: Record<string, { match: (w: Weapon) => boolean; apDelta?: number; dDelta?: number; abilities?: string[] }> = {
-  'Enriched rounds': { match: w => /\bRad\b/.test(w.abilities ?? ''), apDelta: -1 },
-  'Special energy cells (Guard)': { match: w => /^(Lasgun|Las pistol|Hot-shot las)/i.test(w.name), apDelta: -1, dDelta: 1, abilities: ['Overheating'] },
-  'Special energy cells (Inquisition)': { match: w => /^(Lasgun|Las pistol|Hot-shot las)/i.test(w.name), dDelta: 1 },
-};
-// Both factions' "Special energy cells" share one printed name — resolved to the right key by
-// which one is actually in this army's own faction armory (findArmoryItem's own p_unit/p_char
-// disambiguates the buy, this just needs to know which effect text applies).
-export function familyBoostKeyFor(itemName: string, factionArmoryDesc: string | undefined): string | null {
-  if (itemName === 'Enriched rounds') return 'Enriched rounds';
-  if (itemName !== 'Special energy cells') return null;
-  return /overheating/i.test(factionArmoryDesc ?? '') ? 'Special energy cells (Guard)' : 'Special energy cells (Inquisition)';
+export function addStrength(s: string, delta: number): string {
+  if (/^\d+$/.test(s)) return String(parseInt(s, 10) + delta);
+  if (/^U$/i.test(s.trim()) && delta > 0) return `+${delta}`;
+  const mod = s.match(/^\+(\d+)$/);
+  if (mod) return `+${parseInt(mod[1], 10) + delta}`;
+  return s;
 }
-export function applyFamilyBoosts(familyBoostKeys: string[], groups: WeaponGroup[]): WeaponGroup[] {
-  const active = familyBoostKeys.map(k => FAMILY_BOOST_ITEMS[k]);
-  if (!active.length) return groups;
-  const boost = (w: Weapon): Weapon => {
-    const matches = active.filter(e => e.match(w));
-    if (!matches.length) return w;
-    let ap = w.ap, d = w.d, abilities = w.abilities;
-    for (const e of matches) {
-      if (e.apDelta && /^-?\d+$/.test(ap)) ap = String(parseInt(ap, 10) + e.apDelta);
-      if (e.dDelta && /^\d+$/.test(d)) d = String(parseInt(d, 10) + e.dDelta);
-      if (e.abilities?.length) {
-        const merged = mergeWeaponAbilities(abilities === '-' ? '' : abilities, e.abilities);
-        abilities = merged.merged;
-      }
+
+function improve(w: Weapon, b: WeaponBoost): Weapon {
+  const out = { ...w };
+  // "ranged weapon" bonuses touch printed numbers only: there is no wielder's Strength to add to.
+  if (b.s && (!('kind' in b.target) || b.target.kind === 'melee' || /^\d+$/.test(w.s))) out.s = addStrength(w.s, b.s);
+  if (b.ap && /^-?\d+$/.test(w.ap)) out.ap = String(parseInt(w.ap, 10) + b.ap);
+  if (b.d && /^\d+$/.test(w.d)) out.d = String(parseInt(w.d, 10) + b.d);
+  if (b.at) out.abilities = addAT(out.abilities, b.at);
+  if (b.abilities.length) out.abilities = mergeWeaponAbilities(out.abilities === '-' ? '' : out.abilities, b.abilities).merged;
+  if (b.type) out.type = b.type;
+  return out;
+}
+
+export function applyWeaponBoosts(boosts: WeaponBoost[], groups: WeaponGroup[]): WeaponGroup[] {
+  if (!boosts.length) return groups;
+  const everything = groups.flatMap(g => g.weapons);
+  const rules = boosts.map(b => {
+    const t = b.target;
+    const hits = 'weapon' in t ? namedRows(everything, t.weapon) : 'family' in t ? (w: Weapon) => inFamily(w, t.family)
+      : (w: Weapon) => isMelee(w) === (t.kind === 'melee');
+    // The Strength limit asks for the printed weapon, so two boosts cannot push each other out of it.
+    return { b, hits: (w: Weapon) => hits(w) && (b.maxS === undefined || (/^\d+$/.test(w.s) && parseInt(w.s, 10) <= b.maxS)) };
+  });
+  return groups.map(g => ({ ...g, weapons: g.weapons.map(w => rules.filter(r => r.hits(w)).reduce((acc, r) => improve(acc, r.b), w)) }));
+}
+
+/**
+ * The boosts a roster entry has paid for: Armory purchases, options that name an Armory item (an Ork Kustom job on a buggy) and tick-boxes
+ * whose sentence does ("Each model may be equipped with Psy-ammunition for +1 point per model"). The same item twice counts once.
+ */
+export function boughtWeaponBoosts(unit: Unit, item: RosterEntry, data: FactionData): WeaponBoost[] {
+  const byName = new Map<string, string>();
+  for (const sel of item.armory) {
+    const found = findArmoryItem(data, sel, !!unit.is_vehicle);
+    if (found?.desc) byName.set(sel.itemName, found.desc);
+  }
+  const shelf = [data.armory_general, ...Object.values(data.armory_legions ?? {})].flatMap(a => a?.equipment ?? []);
+  unit.option_groups.forEach((g, gi) => {
+    for (const [ci, qty] of Object.entries(item.optionQty?.[gi] ?? {})) {
+      if (!qty) continue;
+      const wanted = ci === '__inline' ? null : g.choices[Number(ci)]?.name;
+      const found = shelf.find(a => a.desc && (wanted ? a.name === wanted : ci === '__inline' && g.header.includes(a.name)));
+      if (found) byName.set(found.name, found.desc!);
     }
-    return { ...w, ap, d, abilities };
-  };
-  return groups.map(g => ({ ...g, weapons: g.weapons.map(boost) }));
+  });
+  return [...byName.values()].map(readWeaponBoost).filter((b): b is WeaponBoost => !!b);
 }
 
 /**
@@ -136,51 +130,6 @@ export function applyDaBoomaBoost(unit: Unit, item: RosterEntry, groups: WeaponG
   return groups.map(g => ({ ...g, weapons: g.weapons.map(boost) }));
 }
 
-/**
- * Items/inline options that boost one specific NAMED weapon by text ("All of this model's Squig
- * Launchas receive +1 Strength and -1 AP") rather than the generic "weapon(s) of the model"
- * wording applyRangedStrengthBoosts covers — mirrors NAMED_WEAPON_BOOST_ITEMS in equipMods.ts,
- * which excludes these from the generic model-characteristic stat-delta parse so the two don't
- * double up. Ork "Nitro Squigs" (Warbuggy only): the datasheet's own weapon row is named
- * "Squig launcha" (singular, lowercase) — the item text's plural/capitalized "Squig Launchas" is
- * just descriptive, not a literal weapon name to match against. It's granted through the
- * Warbuggy's own inline "Can get one Kustom job" option group, not a general Armory purchase —
- * same shape as Psy-ammunition's fromInlineOption above, so item.armory never holds it either;
- * checked against unit.option_groups + item.optionQty by matching the choice NAME rather than a
- * hardcoded group/choice index, since those can shift as the sheet changes.
- */
-/**
- * Add a Strength delta to a weapon's printed Strength.
- *
- * A melee weapon usually prints a MODIFIER rather than a number — "+2" means two above the
- * wielder's own Strength — and the old test was `/^\d+$/`, which "+2" fails. So every +1 Strength
- * enhancement silently did nothing on exactly the weapons people buy them for: a Skorpekh Lord's
- * melee weapon stayed at +2 with the Tomb World relic applied (GH#134). 103 weapons in five
- * factions alone print Strength this way.
- *
- * "U" is the wielder's own Strength (Core Rules, Strength: "attacks are resolved using the wielder's base
- * Strength value"), and a "+N" profile is that Strength plus N, so "U" with a +1 Strength enhancement is
- * exactly "+1" (TeCrisis, Discord 2026-11-07: a Lord Commissar's S:U melee weapons ignored the Regimental
- * relic). "x2", "D" and "T" are left alone: additive bonuses apply before multiplicative ones, so a
- * "+1" on "x2" cannot be written on the profile, and "D" has no number to add to.
- */
-export function addStrength(s: string, delta: number): string {
-  if (/^\d+$/.test(s)) return String(parseInt(s, 10) + delta);
-  if (/^U$/i.test(s.trim()) && delta > 0) return `+${delta}`;
-  const mod = s.match(/^\+(\d+)$/);
-  if (mod) return `+${parseInt(mod[1], 10) + delta}`;
-  return s;
-}
-
-const NAMED_WEAPON_BOOST_ITEMS: Record<string, { weaponName: string; sDelta?: number; apDelta?: number; newType?: string }> = {
-  'Nitro Squigs': { weaponName: 'Squig launcha', sDelta: 1, apDelta: -1 },
-  // Ork Kustom Jobs — found via an armory-wide modifier audit (2026-08-31): each names one FIXED
-  // weapon (no player choice) and rewrites its `type` field's shot count wholesale, e.g. "This
-  // model's Kustom mega-blasta changes its type to 'Assault 2'." A flat SET, not a delta — the
-  // weapon's base type is unrelated to the new one (Mek speshul: Assault 9 → 14).
-  'Enhanced Runt-Sucker': { weaponName: 'Junka Shokk Attack Gun', newType: 'Assault 2' },
-  'Souped-up Speshul': { weaponName: 'Mek speshul', newType: 'Assault 14' },
-};
 /**
  * CORE RULES 1.264, Modifying Profile Values -> Modifying Strength:
  *   "If a model's Strength value changes due to abilities, wargear or other means, it will gain a
@@ -261,35 +210,9 @@ export function applyFlamingVengeance(item: RosterEntry, groups: WeaponGroup[]):
     const ap = String(w.ap ?? '').trim();
     const apNum = ap === '-' || ap === '' ? 0 : parseInt(ap, 10);
     const newAp = Number.isFinite(apNum) ? String(apNum - 1) : w.ap;
-    const had = String(w.abilities ?? '').trim();
-    const at = had.match(/\bAT\((\d+)\)/i);
-    const abilities = at
-      ? had.replace(/\bAT\((\d+)\)/i, `AT(${parseInt(at[1], 10) + 1})`)
-      : (!had || had === '-' ? 'AT(1)' : `AT(1), ${had}`);
-    return { ...w, ap: newAp, abilities };
+    return { ...w, ap: newAp, abilities: addAT(w.abilities, 1) };
   };
   return groups.map(g => ({ ...g, weapons: g.weapons.map(bump) }));
-}
-
-export function applyNamedWeaponBoosts(unit: Unit, item: RosterEntry, groups: WeaponGroup[]): WeaponGroup[] {
-  const active = Object.keys(NAMED_WEAPON_BOOST_ITEMS).filter(name => {
-    if (item.armory.some(a => a.itemName === name)) return true;
-    return unit.option_groups.some((g, gi) => {
-      const ci = (g.choices ?? []).findIndex(c => c.name === name);
-      return ci >= 0 && (item.optionQty?.[gi]?.[ci] ?? 0) > 0;
-    });
-  });
-  if (!active.length) return groups;
-  const boosts = active.map(name => NAMED_WEAPON_BOOST_ITEMS[name]);
-  const boost = (w: Weapon): Weapon => {
-    const match = boosts.find(b => b.weaponName.toLowerCase() === w.name.toLowerCase());
-    if (!match) return w;
-    const s = match.sDelta ? addStrength(w.s, match.sDelta) : w.s;
-    const ap = match.apDelta && /^-?\d+$/.test(w.ap) ? String(parseInt(w.ap, 10) + match.apDelta) : w.ap;
-    const type = match.newType ?? w.type;
-    return { ...w, s, ap, type };
-  };
-  return groups.map(g => ({ ...g, weapons: g.weapons.map(boost) }));
 }
 
 /**
