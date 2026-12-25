@@ -1,3 +1,5 @@
+import { canSeeFaction } from './factionCatalog';
+
 export type Relationship = 'G' | 'Y' | 'R';
 
 export const RELATIONSHIP_LABELS: Record<Relationship, string> = {
@@ -136,10 +138,13 @@ const NEVER_A_DETACHMENT = new Set<string>(['assassins']);
 /** Returns all factions with their relationship to the given faction, sorted G → Y → R.
  *  Only THIS army's archetype is known here — the picker runs before an ally, let alone an allied
  *  archetype, has been chosen — so a rewrite that lives on the ally's side (Traitor Guard) cannot
- *  show up in the grouping. `getRelationship` sees both and has the final word once one is picked. */
+ *  show up in the grouping. `getRelationship` sees both and has the final word once one is picked.
+ *  `canSeeAlpha` is required on purpose: draft books are in the matrix (their relationship has to resolve) but only admins and
+ *  Servitors may be offered them. */
 export function getAlliableWith(
   factionKey: string,
-  side?: AllySideRules,
+  side: AllySideRules | undefined,
+  canSeeAlpha: boolean,
 ): Array<{ key: string; relationship: Relationship }> {
   const overrides = side?.overrides;
   const codeA = FACTION_TO_CODE[side?.matrixAs ?? factionKey];
@@ -150,6 +155,7 @@ export function getAlliableWith(
     if (seen.has(key)) continue;
     // Assassins hold a code only so lookups for their units resolve; they are never a detachment of their own (Discord, DemonGyro).
     if (NEVER_A_DETACHMENT.has(key)) continue;
+    if (!canSeeFaction(key, canSeeAlpha)) continue;
     seen.add(key);
     const rel = overrides?.[key] ?? MATRIX[codeA]?.[code];
     if (rel) result.push({ key, relationship: rel });

@@ -30,10 +30,12 @@ function RelationshipBadge({ rel }: { rel: Relationship }) {
 
 function FactionPicker({
   primaryFaction,
+  canSeeAlpha,
   onSelect,
   onCancel,
 }: {
   primaryFaction: string;
+  canSeeAlpha: boolean;
   onSelect: (key: string) => void;
   onCancel: () => void;
 }) {
@@ -41,7 +43,7 @@ function FactionPicker({
   // The active archetype may rewrite the matrix (Votann "Demiurg" → T'au are Battle Brothers),
   // so the picker has to group and colour the options by the relationship THIS army actually has.
   const archetype = useArmyStore(s => s.archetype);
-  const options = getAlliableWith(primaryFaction, allySide(getArchetypeRule(archetype)));
+  const options = getAlliableWith(primaryFaction, allySide(getArchetypeRule(archetype)), canSeeAlpha);
   const groups: Relationship[] = ['G', 'Y', 'R'];
 
   return (
@@ -103,8 +105,10 @@ function FactionPicker({
  * picked on the Units step through the Primary/Allied switch. It used to sit in the builder's
  * left sidebar and send you to a separate "Allied: <faction>" tab.
  */
-export function AlliedDetachmentPanel({ primaryFaction }: {
+export function AlliedDetachmentPanel({ primaryFaction, canSeeAlpha }: {
   primaryFaction: string | null;
+  /** Admin or Servitor: may also pick the draft books. */
+  canSeeAlpha: boolean;
 }) {
   const t = useT();
   const { alliedFaction, setAlliedFaction, archetype } = useArmyStore();
@@ -124,6 +128,7 @@ export function AlliedDetachmentPanel({ primaryFaction }: {
       return (
         <FactionPicker
           primaryFaction={primaryFaction}
+          canSeeAlpha={canSeeAlpha}
           onSelect={key => {
             setAlliedFaction(key);
             setShowPicker(false);

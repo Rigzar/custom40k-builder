@@ -9,7 +9,7 @@ import { ValidationPanel } from './components/ValidationPanel';
 import { ArmyList } from './components/ArmyList';
 import { LandingPage } from './components/LandingPage';
 import { FactionStep } from './components/FactionStep';
-import { isAlphaFaction } from './data/factionCatalog';
+import { isAlphaFaction, canSeeFaction } from './data/factionCatalog';
 import { ReviewStep } from './components/ReviewStep';
 import { StepBar, type Step } from './components/StepBar';
 import { FactionSymbol } from './components/FactionSymbol';
@@ -452,7 +452,7 @@ export default function App() {
   useEffect(() => {
     if (!data || data.faction !== 'Space Marines' || legacy !== 'Legacy of Aurelia') return;
     let live = true;
-    Promise.all(Object.entries(loaders).filter(([k]) => k !== 'space_marines').map(([, l]) => l().catch(() => null)))
+    Promise.all(Object.entries(loaders).filter(([k]) => k !== 'space_marines' && canSeeFaction(k, canSeeAlpha)).map(([, l]) => l().catch(() => null)))
       .then(all => {
         if (!live) return;
         const out: Record<string, import('./types/data').Armory> = {};
@@ -466,7 +466,7 @@ export default function App() {
       });
     return () => { live = false; store.injectBorrowableArmories(null); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [legacy, data?.faction]);
+  }, [legacy, data?.faction, canSeeAlpha]);
 
   useEffect(() => {
     if (!data || data.faction !== 'Chaos Space Marines' || legacy !== 'Legacy of the Tyrant') {
@@ -1145,7 +1145,7 @@ export default function App() {
                   </span>
                 </div>
                 <div className="p-3 space-y-3">
-                  <AlliedDetachmentPanel primaryFaction={selectedFaction} />
+                  <AlliedDetachmentPanel primaryFaction={selectedFaction} canSeeAlpha={canSeeAlpha} />
                   {alliedFaction && (
                     <div className="pt-1 border-t border-zinc-800">
                       <ArmyConfig scope="allied" alliedFactionLabel={alliedFactionLabel} />

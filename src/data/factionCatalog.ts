@@ -112,6 +112,14 @@ export function isAlphaFaction(key: string | null | undefined): boolean {
 }
 
 /**
+ * May THIS player be offered this faction? The one question every list that is not built from `visibleCategories` has to ask: the
+ * allied detachment picker and the "any other army's Armory" pool each kept a list of their own and showed the draft books to everybody.
+ */
+export function canSeeFaction(key: string, canSeeAlpha: boolean): boolean {
+  return canSeeAlpha || !isAlphaFaction(key);
+}
+
+/**
  * The catalogue as THIS player may see it: alpha factions are removed (and a category left with none disappears with them) unless
  * the player is an admin or a Servitor. Every screen that lists factions goes through this, never through CATEGORIES directly.
  */

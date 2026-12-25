@@ -20,8 +20,8 @@ const eq = (l: string, a: unknown, b: unknown) => { if (JSON.stringify(a) !== JS
   const L: Any = FACTION_LOADERS;
 
   for (const f of ['space_marines', 'chaos_space_marines', 'necrons', 'inquisition', 'imperial_guard'])
-    eq(`Assassins are not an ally option for ${f}`, getAlliableWith(f).some(o => o.key === 'assassins'), false);
-  eq('the Inquisition is still an ally option for Necrons', getAlliableWith('necrons').some(o => o.key === 'inquisition'), true);
+    eq(`Assassins are not an ally option for ${f}`, getAlliableWith(f, undefined, false).some(o => o.key === 'assassins'), false);
+  eq('the Inquisition is still an ally option for Necrons', getAlliableWith('necrons', undefined, false).some(o => o.key === 'inquisition'), true);
 
   const adm: Any = await L['adeptus_mechanicus']();
   const shown = (unitName: string, optionQty: Any): string[] => {
