@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v198d_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v198e_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,11 +56,17 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: allied detachments work like the main army",
-    intro: "Army Traits, archetypes and upgrades now show and apply on allied units, on the card, in the Armory and on the printed list.",
+    title: "{v}: what you buy goes on the models you paid for",
+    intro: "One Armory copy improves one model, and army rules, Traits, archetypes and Legacies follow the text of their sheets.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Armory in squads", "One copy of an item improves one model (Chosen, Nobz, Crisis Teams, Tyranid broods and about a hundred more). Saved lists keep their points; press \"all\" next to the item to buy it for the whole squad."],
+        ["Sergeants and champions", "What a squad's leader buys shows on his own row only."],
+        ["Index rules", "The army rules of every codex were compared with the app, and the printed list shows them complete."],
+        ["Archetypes and Traits", "Each one asks for what its sheet says and reaches the units it names, so a saved list may show a new error."],
+        ["Changing Legacy", "A relic you already bought stays on the unit and the army check now marks it in red; nothing is deleted."],
+        ["Texts", "Cards show the sheet's own sentences, and about 210 that were still in English are translated."],
         ["Allied detachments", "Their cards show their own Army Traits, deployment upgrades, Kabal, Coven or Cult and officer orders, and the print and battle view add their rules and powers."],
         ["Army Traits", "Each one reaches the units and weapons its text names, and only they pay. Dreadnoughts and other Walkers now have, and pay for, the Traits for \"creature models and Walkers\"."],
         ["Archetypes", "Everything their text asks for is checked, so a saved list may show a new error (Artillery Company, The Swift Blade, Krumpa Kompany, Destroyer Cult, The Heroes Path...)."],
@@ -80,6 +86,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Catacomb Command Barge", "Listed under HQ, and it needs an Overlord (a Lord with the upgrade)."],
       ] },
       { label: "Orks", rows: [
+        ["Tellyporta", "A squadron pays for it once per vehicle."],
         ["Upgrades", "'Eavy armor (Cybork Slashas) and 'Eavy plates (Mekboy Junka) now change the profile."],
         ["Big Mek Dakkarig", "It needs a Big Mek in the army."],
       ] },
@@ -89,10 +96,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Warlocks", "The free Elite slot (one for every 500 points of game size) is given without ticking a box."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Conscript Infantry Platoon (GH#357)", "The army check asks for its Platoon Command Squad."],
         ["Upgrades", "Carapace Armor, Flak Armor and the Sentinel chainsaw now change the profile."],
         ["Traitor Guard", "One Mark picker instead of two."],
       ] },
       { label: "Space Marines", rows: [
+        ["Legion of the Damned (GH#358, GH#359, GH#360)", "Its Armory and Vehicle equipment open on the Space Marines' items, also as an ally."],
+        ["Bike Squad", "Its Bolt pistol, grenades and Twin boltgun are back on the card."],
+        ["Path of Damnation", "It sells its Daemon weapon and asks for exactly one in the army."],
         ["Legion of the Damned as an ally (GH#353)", "Its units no longer give an army error."],
         ["Legion of the Damned", "Only one unit per army, as the sheet says."],
         ["Kill Team Veterans", "The Infernus heavy bolter has Combi."],
@@ -100,6 +111,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Apparitions (GH#346)", "The Warded it gives now shows a 6+ ward save, or improves the one the unit already has."],
       ] },
       { label: "Knight Households", rows: [
+        ["Freeblade", "It asks for one Scion and one Knight."],
         ["Freeblade as an ally (GH#344)", "It is no longer reported as missing Troops and its Knight is accepted."],
       ] },
       { label: "Adeptus Sororitas", rows: [
@@ -112,13 +124,22 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Arco-flagellants", "One unit for each Missionary or Preacher no longer takes an Elite slot, like the Crusaders."],
       ] },
       { label: "Chaos Space Marines", rows: [
+        ["Cult archetypes", "Chaos Daemons units are limited per slot, as the Index says."],
+        ["All is Dust, Plaguehost", "Inferno weapons and Warpflamers have their own profile and price; Plaguehost exchanges Frag for Blight grenades."],
         ["Armory", "A model can carry only one plague; the second is blocked with the reason."],
         ["Abaddon's Chosen", "Four HQs with four different Marks; the fifth is free."],
+      ] },
+      { label: "Grey Knights, Genestealer Cults", rows: [
+        ["Legacy powers", "The power a Legacy gives to all psykers is on the card and is no longer a discipline to pick. If you had picked one, choose the discipline again."],
+      ] },
+      { label: "Dark Eldar", rows: [
+        ["Ynnari", "The archetype opens the Ynnari Armory of the Eldar codex."],
       ] },
       { label: "Adeptus Mechanicus", rows: [
         ["Overloaded systems", "It was paid for and did nothing; arc weapons now gain AT(1)."],
       ] },
       { label: "T'au Empire", rows: [
+        ["Support Turrets", "The army check asks for the unit their sheet names."],
         ["Commander", "Giving a relic to one of his weapons no longer breaks the card."],
         ["Overdrive Power Systems (Bork'an)", "It was paid for and did nothing; ranged weapons now gain +1 Strength."],
       ] },
@@ -126,11 +147,17 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Verbündete Abteilungen funktionieren wie die Hauptarmee",
-    intro: "Army Traits, Archetypen und Upgrades erscheinen und wirken jetzt bei verbündeten Einheiten, auf der Karte, in der Armory und im Ausdruck.",
+    title: "{v}: Gekauftes bekommen die Modelle, für die du bezahlt hast",
+    intro: "Ein Gegenstand aus der Armory verbessert ein Modell; Armeeregeln, Traits, Archetypen und Legacies folgen dem Text ihrer Sheets.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
+        ["Armory in Trupps", "Ein Exemplar verbessert ein Modell (Chosen, Nobz, Crisis Teams, Tyraniden-Rotten und rund hundert weitere). Gespeicherte Listen behalten ihre Punkte; \"alle\" neben dem Gegenstand kauft ihn für den ganzen Trupp."],
+        ["Sergeants und Champions", "Was der Anführer eines Trupps kauft, steht nur in seiner eigenen Zeile."],
+        ["Index-Regeln", "Die Armeeregeln jedes Codex wurden mit der App verglichen; der Ausdruck zeigt sie vollständig."],
+        ["Archetypen und Traits", "Jeder verlangt, was sein Sheet sagt, und gilt für die Einheiten, die er nennt; eine gespeicherte Liste kann daher einen neuen Fehler zeigen."],
+        ["Legacy wechseln", "Ein schon gekauftes Relikt bleibt bei der Einheit und wird in der Armeeprüfung rot markiert; nichts wird gelöscht."],
+        ["Texte", "Karten zeigen die Sätze des Sheets; rund 210, die noch auf Englisch waren, sind übersetzt."],
         ["Verbündete Abteilungen", "Ihre Karten zeigen eigene Army Traits, Aufstellungs-Upgrades, Kabal, Coven oder Cult und Offiziersbefehle; Ausdruck und Schlachtansicht enthalten ihre Regeln und Kräfte."],
         ["Army Traits", "Jeder gilt für die Einheiten und Waffen, die sein Text nennt, und nur diese zahlen. Dreadnoughts und andere Walker haben und bezahlen jetzt die Traits für \"creature models and Walkers\"."],
         ["Archetypen", "Alles, was ihr Text verlangt, wird geprüft; eine gespeicherte Liste kann daher einen neuen Fehler zeigen (Artillery Company, The Swift Blade, Krumpa Kompany, Destroyer Cult, The Heroes Path...)."],
@@ -150,6 +177,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Catacomb Command Barge", "Steht unter HQ und braucht einen Overlord (einen Lord mit der Aufwertung)."],
       ] },
       { label: "Orks", rows: [
+        ["Tellyporta", "Eine Staffel bezahlt es einmal pro Fahrzeug."],
         ["Upgrades", "'Eavy armor (Cybork Slashas) und 'Eavy plates (Mekboy Junka) ändern jetzt das Profil."],
         ["Big Mek Dakkarig", "Er braucht einen Big Mek in der Armee."],
       ] },
@@ -159,10 +187,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Warlocks", "Der freie Elite-Slot (einer je 500 Punkte Spielgröße) wird ohne Kästchen vergeben."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Conscript Infantry Platoon (GH#357)", "Die Armeeprüfung verlangt den Platoon Command Squad."],
         ["Upgrades", "Carapace Armor, Flak Armor und die Sentinel chainsaw ändern jetzt das Profil."],
         ["Traitor Guard", "Eine Mark-Auswahl statt zwei."],
       ] },
       { label: "Space Marines", rows: [
+        ["Legion of the Damned (GH#358, GH#359, GH#360)", "Armory und Vehicle equipment zeigen die Gegenstände der Space Marines, auch als Verbündete."],
+        ["Bike Squad", "Bolt pistol, Granaten und Twin boltgun stehen wieder auf der Karte."],
+        ["Path of Damnation", "Verkauft jetzt seine Daemon weapon und verlangt genau eine in der Armee."],
         ["Legion of the Damned als Verbündete (GH#353)", "Ihre Einheiten lösen keinen Armeefehler mehr aus."],
         ["Legion of the Damned", "Nur eine Einheit pro Armee, wie im Sheet."],
         ["Kill Team Veterans", "Der Infernus heavy bolter hat Combi."],
@@ -170,6 +202,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Apparitions (GH#346)", "Das Warded, das es gibt, zeigt jetzt einen 6+-Ward-Save oder verbessert den, den die Einheit schon hat."],
       ] },
       { label: "Knight Households", rows: [
+        ["Freeblade", "Verlangt einen Scion und einen Knight."],
         ["Freeblade als Verbündete (GH#344)", "Es wird nicht mehr als fehlende Troops gemeldet und sein Knight wird akzeptiert."],
       ] },
       { label: "Adeptus Sororitas", rows: [
@@ -182,13 +215,22 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Arco-flagellants", "Eine Einheit je Missionary oder Preacher belegt keinen Elite-Slot mehr, wie die Crusaders."],
       ] },
       { label: "Chaos Space Marines", rows: [
+        ["Kult-Archetypen", "Einheiten der Chaos Daemons sind pro Slot begrenzt, wie es der Index sagt."],
+        ["All is Dust, Plaguehost", "Inferno-Waffen und Warpflamer haben eigenes Profil und eigenen Preis; Plaguehost tauscht Frag gegen Blight grenades."],
         ["Armory", "Ein Modell kann nur eine Plague tragen; die zweite ist mit Begründung gesperrt."],
         ["Abaddon's Chosen", "Vier HQs mit vier verschiedenen Marks; das fünfte ist frei."],
+      ] },
+      { label: "Grey Knights, Genestealer Cults", rows: [
+        ["Legacy-Kräfte", "Die Kraft, die eine Legacy allen Psionikern gibt, steht auf der Karte und ist keine wählbare Disziplin mehr. Wer sie gewählt hatte, wählt die Disziplin neu."],
+      ] },
+      { label: "Dark Eldar", rows: [
+        ["Ynnari", "Der Archetyp öffnet die Ynnari Armory des Eldar-Codex."],
       ] },
       { label: "Adeptus Mechanicus", rows: [
         ["Overloaded systems", "Kostete Punkte und tat nichts; Arc-Waffen erhalten jetzt AT(1)."],
       ] },
       { label: "T'au Empire", rows: [
+        ["Support Turrets", "Die Armeeprüfung verlangt die Einheit, die ihr Sheet nennt."],
         ["Commander", "Ein Relikt für eine seiner Waffen bringt die Karte nicht mehr zum Absturz."],
         ["Overdrive Power Systems (Bork'an)", "Kostete Punkte und tat nichts; Fernkampfwaffen erhalten jetzt +1 Stärke."],
       ] },
@@ -196,11 +238,17 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: los destacamentos aliados funcionan como el ejército principal",
-    intro: "Los rasgos de ejército, arquetipos y mejoras ya se ven y se aplican en las unidades aliadas: en la ficha, en la Armería y en la lista impresa.",
+    title: "{v}: lo que compras va a las miniaturas que has pagado",
+    intro: "Una copia de la Armería mejora una miniatura, y las reglas de ejército, rasgos, arquetipos y legados siguen el texto de sus hojas.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Armería en escuadras", "Una copia de un objeto mejora una miniatura (Chosen, Nobz, Crisis Teams, camadas tiránidas y unas cien unidades más). Las listas guardadas conservan sus puntos; pulsa \"todos\" junto al objeto para comprarlo para toda la escuadra."],
+        ["Sargentos y campeones", "Lo que compra el líder de una escuadra sale solo en su fila."],
+        ["Reglas del Index", "Las reglas de ejército de cada códex se compararon con la app, y la lista impresa las muestra completas."],
+        ["Arquetipos y rasgos", "Cada uno pide lo que dice su hoja y llega a las unidades que nombra, así que una lista guardada puede mostrar un error nuevo."],
+        ["Cambiar de legado", "La reliquia que ya compraste se queda en la unidad y la validación la marca en rojo; no se borra nada."],
+        ["Textos", "Las fichas muestran las frases de la hoja, y unas 210 que seguían en inglés están traducidas."],
         ["Destacamentos aliados", "Sus fichas muestran sus propios rasgos, mejoras de despliegue, Kabal, Coven o Cult y órdenes de oficial; la impresión y la vista de batalla añaden sus reglas y poderes."],
         ["Rasgos de ejército", "Cada uno llega a las unidades y armas que nombra su texto, y solo esas pagan. Los Dreadnoughts y demás Walkers tienen, y pagan, los rasgos para \"creature models and Walkers\"."],
         ["Arquetipos", "Se comprueba todo lo que pide su texto, así que una lista guardada puede mostrar un error nuevo (Artillery Company, The Swift Blade, Krumpa Kompany, Destroyer Cult, The Heroes Path...)."],
@@ -220,6 +268,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Catacomb Command Barge", "Sale en HQ y necesita un Overlord (un Lord con la mejora)."],
       ] },
       { label: "Orks", rows: [
+        ["Tellyporta", "Un escuadrón lo paga una vez por vehículo."],
         ["Mejoras", "'Eavy armor (Cybork Slashas) y 'Eavy plates (Mekboy Junka) ya cambian el perfil."],
         ["Big Mek Dakkarig", "Necesita un Big Mek en el ejército."],
       ] },
@@ -229,10 +278,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Warlocks", "El hueco de Elite gratis (uno por cada 500 puntos de partida) se da sin marcar ninguna casilla."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Conscript Infantry Platoon (GH#357)", "La validación pide su Platoon Command Squad."],
         ["Mejoras", "Carapace Armor, Flak Armor y la Sentinel chainsaw ya cambian el perfil."],
         ["Traitor Guard", "Un solo selector de Marca en vez de dos."],
       ] },
       { label: "Space Marines", rows: [
+        ["Legion of the Damned (GH#358, GH#359, GH#360)", "Su Armería y su equipo de vehículo muestran los objetos de Space Marines, también como aliados."],
+        ["Bike Squad", "Su Bolt pistol, sus granadas y su Twin boltgun vuelven a salir en la ficha."],
+        ["Path of Damnation", "Ya vende su Daemon weapon y pide exactamente una en el ejército."],
         ["Legion of the Damned como aliado (GH#353)", "Sus unidades ya no dan error de ejército."],
         ["Legion of the Damned", "Solo una unidad por ejército, como dice la hoja."],
         ["Kill Team Veterans", "El Infernus heavy bolter tiene Combi."],
@@ -240,6 +293,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Apparitions (GH#346)", "El Warded que da ahora muestra una salvación de ward 6+, o mejora la que la unidad ya tiene."],
       ] },
       { label: "Knight Households", rows: [
+        ["Freeblade", "Pide un Scion y un Knight."],
         ["Freeblade como aliado (GH#344)", "Ya no se avisa de que faltan Troops y se acepta su Knight."],
       ] },
       { label: "Adeptus Sororitas", rows: [
@@ -252,13 +306,22 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Arco-flagellants", "Una unidad por cada Missionary o Preacher ya no ocupa un hueco de Elite, como las Crusaders."],
       ] },
       { label: "Chaos Space Marines", rows: [
+        ["Arquetipos de culto", "Las unidades de Chaos Daemons tienen límite por slot, como dice el Index."],
+        ["All is Dust, Plaguehost", "Las armas Inferno y los Warpflamer tienen su propio perfil y precio; Plaguehost cambia Frag por Blight grenades."],
         ["Armería", "Un modelo solo puede llevar una plague; la segunda se bloquea con su motivo."],
         ["Abaddon's Chosen", "Cuatro HQ con cuatro Marks distintas; la quinta es libre."],
+      ] },
+      { label: "Grey Knights, Genestealer Cults", rows: [
+        ["Poderes de legado", "El poder que un legado da a todos los psíquicos sale en la ficha y ya no es una disciplina elegible. Si la tenías elegida, vuelve a elegir disciplina."],
+      ] },
+      { label: "Dark Eldar", rows: [
+        ["Ynnari", "El arquetipo abre la Armería Ynnari del códex Eldar."],
       ] },
       { label: "Adeptus Mechanicus", rows: [
         ["Overloaded systems", "Se pagaba y no hacía nada; ahora las armas arc ganan AT(1)."],
       ] },
       { label: "T'au Empire", rows: [
+        ["Support Turrets", "La validación pide la unidad que nombra su hoja."],
         ["Commander", "Dar una reliquia a una de sus armas ya no rompe la ficha."],
         ["Overdrive Power Systems (Bork'an)", "Se pagaba y no hacía nada; ahora las armas a distancia ganan +1 Fuerza."],
       ] },
@@ -266,11 +329,17 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: союзные отряды работают как основная армия",
-    intro: "Армейские черты, архетипы и улучшения теперь видны и действуют у союзных отрядов: на карточке, в Armory и в распечатке.",
+    title: "{v}: купленное получают те модели, за которые вы заплатили",
+    intro: "Один предмет из Armory улучшает одну модель, а правила армии, черты, архетипы и Legacy следуют тексту своих листов.",
     install: "",
     sections: [
       { label: "Общее", rows: [
+        ["Armory в отрядах", "Один предмет улучшает одну модель (Chosen, Nobz, Crisis Teams, выводки тиранидов и ещё около ста отрядов). Очки сохранённых списков не меняются; кнопка «всем» рядом с предметом покупает его всему отряду."],
+        ["Сержанты и чемпионы", "То, что покупает командир отряда, видно только в его строке."],
+        ["Правила Index", "Армейские правила каждого кодекса сверены с приложением; в распечатке они показаны полностью."],
+        ["Архетипы и черты", "Каждый требует того, что сказано в его листе, и действует на названные отряды, поэтому сохранённый список может показать новую ошибку."],
+        ["Смена Legacy", "Уже купленная реликвия остаётся у отряда, а проверка армии отмечает её красным; ничего не удаляется."],
+        ["Тексты", "Карточки показывают предложения самого листа; около 210 фраз, остававшихся на английском, переведены."],
         ["Союзные отряды", "На карточках видны их собственные армейские черты, улучшения развёртывания, Kabal, Coven или Cult и приказы офицеров; в распечатке и боевом виде есть их правила и психосилы."],
         ["Армейские черты", "Каждая действует на отряды и оружие, названные в её тексте, и платят только они. Dreadnought и другие Walker теперь получают и оплачивают черты для \"creature models and Walkers\"."],
         ["Архетипы", "Проверяется всё, чего требует их текст, поэтому в сохранённом списке может появиться новая ошибка (Artillery Company, The Swift Blade, Krumpa Kompany, Destroyer Cult, The Heroes Path...)."],
@@ -290,6 +359,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Catacomb Command Barge", "Находится в разделе HQ и требует Overlord (Lord с улучшением)."],
       ] },
       { label: "Orks", rows: [
+        ["Tellyporta", "Эскадрон платит за него отдельно за каждую машину."],
         ["Улучшения", "'Eavy armor (Cybork Slashas) и 'Eavy plates (Mekboy Junka) теперь меняют профиль."],
         ["Big Mek Dakkarig", "Требует Big Mek в армии."],
       ] },
@@ -299,10 +369,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Warlocks", "Бесплатный слот Элиты (один на каждые 500 очков размера игры) даётся без отметки."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Conscript Infantry Platoon (GH#357)", "Проверка армии требует для него Platoon Command Squad."],
         ["Улучшения", "Carapace Armor, Flak Armor и Sentinel chainsaw теперь меняют профиль."],
         ["Traitor Guard", "Один выбор Mark вместо двух."],
       ] },
       { label: "Space Marines", rows: [
+        ["Legion of the Damned (GH#358, GH#359, GH#360)", "Armory и Vehicle equipment открывают предметы Space Marines, в том числе у союзников."],
+        ["Bike Squad", "Bolt pistol, гранаты и Twin boltgun снова показаны на карточке."],
+        ["Path of Damnation", "Теперь продаёт своё Daemon weapon и требует ровно одно на армию."],
         ["Legion of the Damned в союзниках (GH#353)", "Её отряды больше не вызывают ошибку армии."],
         ["Legion of the Damned", "Только один отряд на армию, как в таблице."],
         ["Kill Team Veterans", "У Infernus heavy bolter есть Combi."],
@@ -310,6 +384,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Apparitions (GH#346)", "Выдаваемый ими Warded теперь даёт ward-спасбросок 6+ или улучшает уже имеющийся."],
       ] },
       { label: "Knight Households", rows: [
+        ["Freeblade", "Требует одного Scion и одного Knight."],
         ["Freeblade как союзник (GH#344)", "Больше не сообщается о нехватке Troops, его Knight принимается."],
       ] },
       { label: "Adeptus Sororitas", rows: [
@@ -322,13 +397,22 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Arco-flagellants", "Один отряд на каждого Missionary или Preacher больше не занимает слот Элиты, как и Crusaders."],
       ] },
       { label: "Chaos Space Marines", rows: [
+        ["Культовые архетипы", "Число отрядов Chaos Daemons на слот ограничено, как сказано в Index."],
+        ["All is Dust, Plaguehost", "У оружия Inferno и Warpflamer свой профиль и цена; Plaguehost меняет Frag на Blight grenades."],
         ["Armory", "Модель может нести только одну plague; вторая блокируется с указанием причины."],
         ["Abaddon's Chosen", "Четыре HQ с четырьмя разными Marks; пятый свободный."],
+      ] },
+      { label: "Grey Knights, Genestealer Cults", rows: [
+        ["Силы Legacy", "Сила, которую Legacy даёт всем псайкерам, показана на карточке и больше не выбирается как дисциплина. Если вы её выбрали, выберите дисциплину заново."],
+      ] },
+      { label: "Dark Eldar", rows: [
+        ["Ynnari", "Архетип открывает Ynnari Armory из кодекса Eldar."],
       ] },
       { label: "Adeptus Mechanicus", rows: [
         ["Overloaded systems", "Стоил очков и ничего не делал; теперь arc-оружие получает AT(1)."],
       ] },
       { label: "T'au Empire", rows: [
+        ["Support Turrets", "Проверка армии требует отряд, названный в их листе."],
         ["Commander", "Реликвия для его оружия больше не ломает карточку."],
         ["Overdrive Power Systems (Bork'an)", "Стоил очков и ничего не делал; теперь стрелковое оружие получает +1 к Силе."],
       ] },
@@ -336,11 +420,17 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: 同盟部隊がメインアーミーと同じように機能します",
-    intro: "アーミートレイト、アーキタイプ、アップグレードが、同盟ユニットのカード、アーマリー、印刷リストに表示され、適用されるようになりました。",
+    title: "{v}: 購入したものは、ポイントを払ったモデルに付きます",
+    intro: "アーマリーのアイテム1個はモデル1体を強化します。アーミールール、トレイト、アーキタイプ、レガシーはシートの本文に従います。",
     install: "",
     sections: [
       { label: "全般", rows: [
+        ["分隊のアーマリー", "アイテム1個はモデル1体を強化します（Chosen、Nobz、Crisis Teams、ティラニッドの群れなど約100ユニット）。保存済みリストのポイントは変わりません。分隊全員分を買うには、アイテム横の「全員」ボタンを押してください。"],
+        ["軍曹とチャンピオン", "分隊リーダーが購入したものは、リーダーの行だけに表示されます。"],
+        ["Indexのルール", "すべてのコデックスのアーミールールをアプリと照合しました。印刷リストには全文が表示されます。"],
+        ["アーキタイプとトレイト", "それぞれシートに書かれた条件を確認し、名指しされたユニットに適用されます。そのため、保存済みリストに新しいエラーが出ることがあります。"],
+        ["レガシーの変更", "購入済みのレリックはユニットに残り、アーミーチェックで赤く表示されます。何も削除されません。"],
+        ["テキスト", "カードにはシートの本文がそのまま表示されます。英語のままだった約210文を翻訳しました。"],
         ["同盟部隊", "カードに独自のアーミートレイト、展開アップグレード、Kabal・Coven・Cult、士官の命令が表示され、印刷とバトルビューにルールとパワーが加わりました。"],
         ["アーミートレイト", "本文が指定するユニットと武器だけに適用され、ポイントを払うのもそのユニットだけです。Dreadnoughtなどのwalkerは「creature models and Walkers」向けのトレイトを得て、その分を支払います。"],
         ["アーキタイプ", "本文の条件をすべて確認するため、保存済みのリストに新しいエラーが出ることがあります（Artillery Company、The Swift Blade、Krumpa Kompany、Destroyer Cult、The Heroes Pathなど）。"],
@@ -360,6 +450,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Catacomb Command Barge", "HQに表示され、Overlord（アップグレードしたLord）が必要です。"],
       ] },
       { label: "Orks", rows: [
+        ["Tellyporta", "車両部隊は1両ごとにポイントを払います。"],
         ["アップグレード", "'Eavy armor（Cybork Slashas）と'Eavy plates（Mekboy Junka）がプロファイルに反映されます。"],
         ["Big Mek Dakkarig", "軍勢にBig Mekが必要です。"],
       ] },
@@ -369,10 +460,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Warlocks", "無料のエリート枠（ゲームサイズ500ポイントごとに1つ）は、チェックなしで適用されます。"],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Conscript Infantry Platoon (GH#357)", "アーミーチェックがPlatoon Command Squadを要求します。"],
         ["アップグレード", "Carapace Armor、Flak Armor、Sentinel chainsawがプロファイルに反映されます。"],
         ["Traitor Guard", "Markの選択欄が2つから1つになりました。"],
       ] },
       { label: "Space Marines", rows: [
+        ["Legion of the Damned (GH#358, GH#359, GH#360)", "アーマリーと車両装備にスペースマリーンのアイテムが表示されます（同盟でも同様）。"],
+        ["Bike Squad", "Bolt pistol、グレネード、Twin boltgunが再びカードに表示されます。"],
+        ["Path of Damnation", "Daemon weaponを購入できるようになり、アーミーにちょうど1つ必要です。"],
         ["同盟のLegion of the Damned (GH#353)", "ユニットがアーミーエラーを出さなくなりました。"],
         ["Legion of the Damned", "シートどおり、1軍に1ユニットだけです。"],
         ["Kill Team Veterans", "Infernus heavy bolterにCombiが付きます。"],
@@ -380,6 +475,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Apparitions (GH#346)", "付与されるWardedが6+のウォードセーブとして表示され、すでに持っている場合は1段階改善されます。"],
       ] },
       { label: "Knight Households", rows: [
+        ["Freeblade", "Scion 1体とKnight 1体が必要です。"],
         ["同盟のFreeblade (GH#344)", "Troops不足と報告されなくなり、そのKnightが受け入れられます。"],
       ] },
       { label: "Adeptus Sororitas", rows: [
@@ -392,13 +488,22 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Arco-flagellants", "Missionary または Preacher 1人につき1ユニットは、Crusadersと同様にエリート枠を使いません。"],
       ] },
       { label: "Chaos Space Marines", rows: [
+        ["カルトのアーキタイプ", "Indexのとおり、Chaos Daemonsのユニット数はスロットごとに制限されます。"],
+        ["All is Dust、Plaguehost", "Inferno武器とWarpflamerに固有のプロファイルとポイントが付きました。PlaguehostはFrag grenadesをBlight grenadesに交換します。"],
         ["Armory", "1体が持てるplagueは1つだけです。2つ目は理由つきで選べません。"],
         ["Abaddon's Chosen", "異なる4つのMarkを持つHQが4つ必要で、5つ目は自由です。"],
+      ] },
+      { label: "Grey Knights, Genestealer Cults", rows: [
+        ["レガシーのパワー", "レガシーが全サイカーに与えるパワーはカードに表示され、ディシプリンとしては選べなくなりました。選んでいた場合は、ディシプリンを選び直してください。"],
+      ] },
+      { label: "Dark Eldar", rows: [
+        ["Ynnari", "このアーキタイプで、EldarコデックスのYnnariアーマリーを使えます。"],
       ] },
       { label: "Adeptus Mechanicus", rows: [
         ["Overloaded systems", "ポイントを払っても効果がありませんでしたが、arc武器がAT(1)を得るようになりました。"],
       ] },
       { label: "T'au Empire", rows: [
+        ["Support Turrets", "シートに書かれたユニットが必要です。"],
         ["Commander", "武器にレリックを与えてもカードが壊れなくなりました。"],
         ["Overdrive Power Systems (Bork'an)", "ポイントを払っても効果がありませんでしたが、射撃武器が+1筋力を得るようになりました。"],
       ] },
