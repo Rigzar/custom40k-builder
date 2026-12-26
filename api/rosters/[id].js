@@ -1,6 +1,7 @@
 import { randomBytes } from 'crypto';
 import { sql, ensureSchema } from '../_lib/db.js';
 import { getSessionUserId } from '../_lib/auth.js';
+import { regEnded } from '../_lib/registration.js';
 
 /**
  * GET    /api/rosters/:id -> { roster: { id, name, data, updated_at } }
@@ -24,7 +25,7 @@ export default async function handler(req, res) {
     await ensureSchema();
 
     if (req.method === 'GET') {
-      const result = await sql`
+      let result = await sql`
         SELECT id, name, data, updated_at, campaign_id, campaign_faction, campaign_visible FROM rosters
         WHERE id = ${id} AND (
           user_id = ${userId} OR is_public = true
@@ -34,41 +35,12 @@ export default async function handler(req, res) {
             WHERE cp.campaign_id = rosters.campaign_id AND cp.user_id = ${userId}
               AND (cp.role = 'gm' OR rosters.campaign_visible = true)
           ))
-          -- A LIST ENTERED IN AN EVENT. Reported by Dominic and Unwise on Discord, 2026-09-22:
-          -- every league list showed in the standings and most of them answered "Not found" when
-          -- you clicked view. Rigzar found the cause: *"the thing i made is make public the NAME
-          -- not the roster"* — entering a list never made it readable, so a player had to
-          -- remember to tick "public" by hand and almost nobody did.
-          --
-          -- Three readers, and they are not the same:
-          --   · the ORGANISER of that event, and any site admin, always. They referee it.
-          --   · every other APPROVED participant, but only ONCE REGISTRATION HAS CLOSED —
-          --     Dominic: "Event army lists should be public by default once the event starts /
-          --     the registration closes". Before that, reading your rivals' lists is an
-          --     advantage, so this deliberately does not open at registration time.
-          -- An unpublished event opens nothing: a league nobody can join yet is not a reason to
-          -- read anyone's army.
-          OR EXISTS (
-            SELECT 1
-              FROM event_players ep
-              JOIN events e ON e.id = ep.event_id
-             WHERE ep.roster_id = rosters.id
-               AND ep.status = 'approved'
-               AND e.published = true
-               AND (
-                 e.organiser_user_id = ${userId}
-                 OR EXISTS (SELECT 1 FROM users u WHERE u.id = ${userId} AND u.is_admin = true)
-                 OR (
-                   e.reg_closes_on IS NOT NULL AND e.reg_closes_on < CURRENT_DATE
-                   AND EXISTS (
-                     SELECT 1 FROM event_players me
-                      WHERE me.event_id = e.id AND me.user_id = ${userId} AND me.status = 'approved'
-                   )
-                 )
-               )
-          )
         )
       `;
+      if (result.rows.length === 0 && await mayReadEnteredList(id, userId)) {
+        result = await sql`
+          SELECT id, name, data, updated_at, campaign_id, campaign_faction, campaign_visible FROM rosters WHERE id = ${id}`;
+      }
       if (result.rows.length === 0) {
         res.status(404).json({ error: 'Not found' });
         return;
@@ -130,17 +102,15 @@ export default async function handler(req, res) {
       // someone correct a genuine mistake can reopen registration, which is the same lever that
       // governs assignment — one rule, one place to change it.
       if (data !== undefined) {
-        const locked = await sql`
-          SELECT e.id, e.name, e.published, e.reg_closes_on
+        const entered = await sql`
+          SELECT e.*
             FROM event_players ep
             JOIN events e ON e.id = ep.event_id
            WHERE ep.roster_id = ${id}
              AND ep.user_id = ${userId}
-             AND ep.status = 'approved'
-             AND (e.published = false OR (e.reg_closes_on IS NOT NULL AND e.reg_closes_on < CURRENT_DATE))
-           LIMIT 1`;
-        if (locked.rows[0]) {
-          const ev = locked.rows[0];
+             AND ep.status = 'approved'`;
+        const ev = entered.rows.find(e => !e.published || regEnded(e));
+        if (ev) {
           res.status(403).json({
             error: ev.published
               ? `This list is entered in "${ev.name}" and registration has closed, so it is locked. Ask the organiser to reopen registration if it needs correcting.`
@@ -179,4 +149,26 @@ export default async function handler(req, res) {
   } catch (err) {
     res.status(err.statusCode ?? 500).json({ error: err.statusCode ? err.message : 'Request failed', detail: String(err) });
   }
+}
+
+/**
+ * A LIST ENTERED IN AN EVENT. Reported by Dominic and Unwise on Discord, 2026-09-22: every league list showed in the standings and most of them answered
+ * "Not found" when you clicked view. Rigzar found the cause: *"the thing i made is make public the NAME not the roster"* — entering a list never made it
+ * readable, so a player had to remember to tick "public" by hand and almost nobody did.
+ *
+ * Three readers, and they are not the same:
+ *   · the ORGANISER of that event, and any site admin, always. They referee it.
+ *   · every other APPROVED participant, but only ONCE REGISTRATION HAS CLOSED — Dominic: "Event army lists should be public by default once the event
+ *     starts / the registration closes". Before that, and while the organiser has it open again, reading your rivals' lists is an advantage.
+ * An unpublished event opens nothing: a league nobody can join yet is not a reason to read anyone's army.
+ */
+async function mayReadEnteredList(rosterId, userId) {
+  const r = await sql`
+    SELECT e.*,
+           (e.organiser_user_id = ${userId} OR EXISTS (SELECT 1 FROM users u WHERE u.id = ${userId} AND u.is_admin = true)) AS referee,
+           EXISTS (SELECT 1 FROM event_players me WHERE me.event_id = e.id AND me.user_id = ${userId} AND me.status = 'approved') AS plays
+      FROM event_players ep
+      JOIN events e ON e.id = ep.event_id
+     WHERE ep.roster_id = ${rosterId} AND ep.status = 'approved' AND e.published = true`;
+  return r.rows.some(e => e.referee || (e.plays && regEnded(e)));
 }

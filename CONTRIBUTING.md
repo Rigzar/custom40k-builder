@@ -1248,6 +1248,7 @@ Three things the design settles up front, so they are not re-argued in a review:
   and stays visible to the organiser rather than disappearing.
 - **Standings are derived, never stored.** A stored table drifts the moment a game is disputed or
   corrected, and nothing here is expensive enough to cache.
+- **When is registration open? One answer, `api/_lib/registration.js`.** The dates are the default and registration may not outlast the start, leagues included; the organiser can open it by hand for as long as they want (`events.reg_reopened_until`), and that wins until it passes. Joining, swapping the entered list, editing that saved army and reading a rival's list all ask it. Check, on the real endpoints and an in-memory Postgres: `node scripts/check_event_registration.cjs`.
 
 `is_test` + the `reset-test` action exist because the feature is meant to be run closed first, with
 invented players and lists, then wiped before it opens. That wipe is a real operation from day one

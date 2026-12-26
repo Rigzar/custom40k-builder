@@ -712,6 +712,8 @@ export interface EventSummary {
   ends_on: string | null;
   reg_opens_on: string | null;
   reg_closes_on: string | null;
+  /** The organiser opened registration by hand until this moment, whatever the dates say. */
+  reg_reopened_until: string | null;
   is_test: boolean;
   /** Army-size CAP for the event. A list at or under it is legal; only over is refused. */
   point_limit: number | null;
@@ -831,6 +833,11 @@ export function updateEvent(id: number, ev: Partial<NewEvent>) {
   return call<{ event: EventSummary }>('/api/events/update', {
     method: 'POST', body: JSON.stringify({ id, ...ev }),
   });
+}
+
+/** Organiser only: open registration now for this many minutes, whatever the dates say; 0 closes it again. */
+export function reopenRegistration(id: number, minutes: number) {
+  return call<{ event: EventSummary }>('/api/events/reopen-registration', { method: 'POST', body: JSON.stringify({ id, minutes }) });
 }
 
 export function deleteEvent(id: number) {

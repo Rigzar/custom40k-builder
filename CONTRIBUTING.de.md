@@ -980,6 +980,7 @@ Drei Entscheidungen, die das Design von vornherein festlegt:
   bleibt für den Organisator sichtbar, statt zu verschwinden.
 - **Die Tabelle wird berechnet, nie gespeichert.** Eine gespeicherte Tabelle läuft auseinander,
   sobald ein Spiel angefochten oder korrigiert wird.
+- **Wann ist die Anmeldung offen? Eine Antwort, `api/_lib/registration.js`.** Die Daten sind der Normalfall, und die Anmeldung darf nicht über den Start hinausgehen, auch bei Ligen nicht; der Organisator kann sie von Hand öffnen, so lange er will (`events.reg_reopened_until`), und das gilt, bis die Zeit abgelaufen ist. Beitreten, die eingetragene Liste wechseln, diese gespeicherte Armee bearbeiten und die Liste eines Gegners lesen fragen alle dort. Prüfung mit den echten Endpunkten und einem Postgres im Speicher: `node scripts/check_event_registration.cjs`.
 
 `is_test` und die Aktion `reset-test` gibt es, weil das Feature erst geschlossen laufen soll — mit
 erfundenen Spielern und Listen — und vor der Öffnung geleert wird. Dieses Leeren ist von Anfang an

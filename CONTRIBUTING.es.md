@@ -967,6 +967,7 @@ Tres decisiones que el diseño deja cerradas de entrada:
   `disputed` y el organizador lo sigue viendo.
 - **La clasificación se calcula, nunca se guarda.** Una tabla guardada se desincroniza en cuanto
   alguien disputa o corrige una partida.
+- **¿Cuándo está abierta la inscripción? Una sola respuesta, `api/_lib/registration.js`.** Las fechas son lo normal y la inscripción no puede durar más que el inicio, tampoco en las ligas; el organizador puede abrirla a mano el tiempo que quiera (`events.reg_reopened_until`), y eso manda hasta que se acaba. Apuntarse, cambiar la lista, editar ese ejército guardado y leer la lista de un rival le preguntan a ella. Comprobación, con los servicios reales y un Postgres en memoria: `node scripts/check_event_registration.cjs`.
 
 `is_test` y la acción `reset-test` existen porque la idea es rodar la función en cerrado primero,
 con jugadores y listas inventados, y limpiarlo antes de abrirla. Ese borrado es una operación real

@@ -3,6 +3,8 @@ import * as api from '../lib/api';
 import { LeagueSheet } from './LeagueSheet';
 import { factionLabel } from '../utils/factionLabel';
 import { useT, tpl, useLanguage } from '../i18n';
+import { RegistrationWindow } from './RegistrationWindow';
+import { isReopened } from '../utils/registrationWindow';
 import { headToHead } from '../lib/headToHead';
 
 /**
@@ -403,13 +405,13 @@ function EventDetail({ eventId, username, isAdmin, onBack, onError }: {
   const myGames = games.filter(g => g.reporter === actingName || g.opponent === actingName);
 
   const TABS: { key: TabId; label: string }[] = [
-    { key: 'info', label: 'INFO' },
-    { key: 'players', label: `PLAYERS (${players.filter(p => p.status === 'approved').length})` },
-    { key: 'games', label: `GAMES (${games.length})` },
+    { key: 'info', label: t('evTabInfo') },
+    { key: 'players', label: `${t('evTabPlayers')} (${players.filter(p => p.status === 'approved').length})` },
+    { key: 'games', label: `${t('evTabGames')} (${games.length})` },
     // Only offered once the player has a game here: an empty "who have you played" tab is a
     // question no one asked.
-    ...(myGames.length ? [{ key: 'h2h' as TabId, label: t('evH2H').toUpperCase() }] : []),
-    ...(ev.is_league ? [{ key: 'standings' as TabId, label: 'STANDINGS' }] : []),
+    ...(myGames.length ? [{ key: 'h2h' as TabId, label: t('evH2H') }] : []),
+    ...(ev.is_league ? [{ key: 'standings' as TabId, label: t('evStandings') }] : []),
   ];
 
   return (
@@ -537,8 +539,8 @@ function EventDetail({ eventId, username, isAdmin, onBack, onError }: {
           <p className="text-[10px] text-zinc-500 font-mono">
             {!data.open ? t('evLeagueClosedLine')
               : data.registrationOpen ? t('evRegistrationOpen') : t('evRegistrationClosed')}
-            {ev.reg_opens_on && ` · ${tf('evFromDate', { date: dateOnly(ev.reg_opens_on) })}`}
-            {ev.reg_closes_on && ` · ${tf('evUntilDate', { date: dateOnly(ev.reg_closes_on) })}`}
+            {!isReopened(ev) && ev.reg_opens_on && ` · ${tf('evFromDate', { date: dateOnly(ev.reg_opens_on) })}`}
+            {!isReopened(ev) && ev.reg_closes_on && ` · ${tf('evUntilDate', { date: dateOnly(ev.reg_closes_on) })}`}
           </p>
 
           {/* The league being OPEN and registration being open are two different things, and the
@@ -556,6 +558,11 @@ function EventDetail({ eventId, username, isAdmin, onBack, onError }: {
                        { date: dateOnly(ev.reg_closes_on) })
                   : ''}
             </p>
+          )}
+
+          {data.open && (
+            <RegistrationWindow ev={ev} canManage={data.canManage} isOpen={data.registrationOpen} busy={busy}
+                                onOpen={minutes => void act(() => api.reopenRegistration(ev.id, minutes))} />
           )}
 
           {/* A closed league is still worth opening: whoever finds it can read the standings and

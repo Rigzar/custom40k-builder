@@ -541,6 +541,9 @@ export async function ensureSchema() {
   await sql`ALTER TABLE events ADD COLUMN IF NOT EXISTS engagement TEXT`;
   await sql`ALTER TABLE events ADD COLUMN IF NOT EXISTS allies_allowed BOOLEAN NOT NULL DEFAULT true`;
 
+  // Registration opened by hand until this moment, whatever the dates say (see registration.js). NULL, or a moment that has passed: the dates decide.
+  await sql`ALTER TABLE events ADD COLUMN IF NOT EXISTS reg_reopened_until TIMESTAMPTZ`;
+
   // Gitfinda (looking for a game): posts, time slots, matches and chat.
   await gitfindaSchema(sql);
 

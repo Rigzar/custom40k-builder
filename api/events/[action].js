@@ -1,5 +1,6 @@
 import { sql, ensureSchema } from '../_lib/db.js';
 import { getSessionUserId, hashPassword } from '../_lib/auth.js';
+import { regOpen, MAX_REOPEN_MINUTES } from '../_lib/registration.js';
 import { randomBytes } from 'node:crypto';
 
 // Events & Leagues (ALPHA). One dynamic route for every /api/events/* action, same reasoning as
@@ -31,6 +32,7 @@ export default async function handler(req, res) {
       case 'create':        return create(req, res, userId);
       case 'update':        return update(req, res, userId);
       case 'delete':        return remove(req, res, userId);
+      case 'reopen-registration': return reopenRegistration(req, res, userId);
       case 'register':      return register(req, res, await actingAs(req, userId));
       case 'set-status':    return setStatus(req, res, userId);
       case 'assign-list':   return assignList(req, res, await actingAs(req, userId), userId);
@@ -138,10 +140,10 @@ function datesRefusal(startsOn, regClosesOn) {
     // Name BOTH dates. Reported as "it won't save it if I extend the registration date": an
     // organiser extending sign-up on a league that has already begun trips this every time, and
     // "registration has to close before the event starts" does not say which start date it means
-    // or that moving it is the other way out.
+    // or that opening it by hand (`reopenRegistration`) is the way to let somebody in late.
     return {
       msg: `Registration would close on ${b}, after the event starts on ${a}. `
-         + 'Move the start date too, or pick an earlier registration close date.',
+         + 'Pick an earlier date. After the start, the organiser can open registration for as long as they want from the Info tab.',
       key: 'evErrRegAfterStart',
     };
   }
@@ -242,14 +244,6 @@ async function rosterRejection(ev, rosterId) {
 const ENGAGEMENT_LABELS = {
   skirmish: 'Skirmish', pitched: 'Pitched Battle', epic: 'Epic Battle',
 };
-
-/** Is registration open right now? NULL dates mean "no limit on that side". */
-function regOpen(ev) {
-  const today = new Date().toISOString().slice(0, 10);
-  if (ev.reg_opens_on && today < ev.reg_opens_on.toISOString().slice(0, 10)) return false;
-  if (ev.reg_closes_on && today > ev.reg_closes_on.toISOString().slice(0, 10)) return false;
-  return true;
-}
 
 // ── events ───────────────────────────────────────────────────────────────────────────────────────
 
@@ -382,6 +376,29 @@ async function update(req, res, userId) {
     WHERE id = ${ev.id}
     RETURNING *
   `;
+  res.status(200).json({ ok: true, event: r.rows[0] });
+}
+
+/**
+ * POST /api/events/reopen-registration { id, minutes } -> the organiser (or an admin) opens registration now, for that long; 0 closes it again.
+ *
+ * Rigzar, 2026-12-27: no league keeps its registration open past its start, "but its creators can open it whenever they want, for moments, hours, as they
+ * wish". The length travels, not a date: the server's clock starts it, so an organiser whose own clock is wrong still gets the hours they asked for.
+ */
+async function reopenRegistration(req, res, userId) {
+  if (req.method !== 'POST') return bad(res, 'Method not allowed', 405);
+  const { ev, canManage } = await loadEvent(Number(req.body?.id), userId);
+  if (!ev) return bad(res, 'Event not found.', 404);
+  if (!canManage) return bad(res, 'Only the organiser can open registration.', 403);
+  const minutes = req.body?.minutes;
+  if (!Number.isInteger(minutes) || minutes < 0 || minutes > MAX_REOPEN_MINUTES) {
+    return bad(res, 'Choose between 1 minute and 365 days.', 400, 'evErrReopenTime');
+  }
+  if (minutes > 0 && !ev.published) return bad(res, 'This league is closed — open it first.', 400, 'evErrClosed');
+  const r = await sql`
+    UPDATE events SET reg_reopened_until = CASE WHEN ${minutes}::int > 0 THEN now() + make_interval(mins => ${minutes}::int) END
+    WHERE id = ${ev.id}
+    RETURNING *`;
   res.status(200).json({ ok: true, event: r.rows[0] });
 }
 
