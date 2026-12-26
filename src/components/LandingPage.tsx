@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v198e_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v199_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,456 +56,251 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: what you buy goes on the models you paid for",
-    intro: "One Armory copy improves one model, and army rules, Traits, archetypes and Legacies follow the text of their sheets.",
+    title: "{v}: the app matches the current sheets again",
+    intro: "Prices, Marks, armouries and rule texts were compared line by line with the live sheets, and organisers can reopen registration.",
     install: "",
     sections: [
       { label: "General", rows: [
-        ["Armory in squads", "One copy of an item improves one model (Chosen, Nobz, Crisis Teams, Tyranid broods and about a hundred more). Saved lists keep their points; press \"all\" next to the item to buy it for the whole squad."],
-        ["Sergeants and champions", "What a squad's leader buys shows on his own row only."],
-        ["Index rules", "The army rules of every codex were compared with the app, and the printed list shows them complete."],
-        ["Archetypes and Traits", "Each one asks for what its sheet says and reaches the units it names, so a saved list may show a new error."],
-        ["Changing Legacy", "A relic you already bought stays on the unit and the army check now marks it in red; nothing is deleted."],
-        ["Texts", "Cards show the sheet's own sentences, and about 210 that were still in English are translated."],
-        ["Allied detachments", "Their cards show their own Army Traits, deployment upgrades, Kabal, Coven or Cult and officer orders, and the print and battle view add their rules and powers."],
-        ["Army Traits", "Each one reaches the units and weapons its text names, and only they pay. Dreadnoughts and other Walkers now have, and pay for, the Traits for \"creature models and Walkers\"."],
-        ["Archetypes", "Everything their text asks for is checked, so a saved list may show a new error (Artillery Company, The Swift Blade, Krumpa Kompany, Destroyer Cult, The Heroes Path...)."],
-        ["Items that improve one weapon (GH#356)", "Master-crafted weapon and similar items ask which weapon they go on, in every codex."],
-        ["Older iPhones and iPads", "The page opens again on iOS versions before 16.4."],
-        ["Weapon swaps", "A \"can swap\" option counts only the models that carry that weapon, in the price, the profiles and the army check. A saved list that went over the limit may now show an error."],
-        ["Items that improve a weapon", "Their effect is read from the item's own text, so it lands on the weapon it names."],
-        ["If something breaks", "Only that unit's card shows the error. \"Send report\" sends it with your list, without its name or your account; the report is public on GitHub."],
-        ["Battle view", "An opened section of psychic powers, prayers or pacts no longer closes on its own."],
-        ["Ward saves with a condition", "\"Ward(5+) against ranged attacks\" or \"in melee\" stays as text instead of showing as the normal ward save (Corsairs, Storm Guardians, Exorcists, T'au Shield Drones...)."],
-        ["Weapon abilities", "A missing comma in a sheet no longer hides the second ability: Hekaton Land Fortress AT(4), Y'vahra Sunder(1)."],
-        ["Army check in your language", "About forty messages that were always in English are now translated."],
-        ["Army limits", "The free-slot sentences of the Crusaders, Arco-flagellants, Geminae Superia, Einhyr Champion, Tyrant Guard Brood and Voidmaster are read from the sheet itself."],
-        ["Options that need a Mark", "A weapon marked \"(Nurgle only)\" now says it is only available with that Mark, instead of the opposite."],
+        ["Your saved lists", "Items that improve a weapon have to be bought again choosing the weapon, and items the sheet closes with a \"-\" can no longer be bought. The army check tells you."],
+        ["Armory prices", "Each unit pays the price its sheet prints for it: characters, Crypteks, Greater Daemons, the HQ slot..."],
+        ["Weapons", "The card shows the weapons you bought, and only those."],
+        ["Units that take no slot", "Read from each datasheet: one free copy per HQ selection, with no box to tick."],
+        ["Upgraded models (GH#362)", "A model upgraded to a psyker can buy the items for psykers only."],
+        ["Rule texts and tables", "They use the words of the sheets, in five languages, and tables no screen showed are in the app, the print and the wiki."],
+        ["Events and leagues", "Organisers can open registration at any moment for as long as they want; it closes by itself."],
+        ["Wiki", "It follows the app again, with Core Rules 1.51."],
       ] },
-      { label: "Necrons", rows: [
-        ["Catacomb Command Barge", "Listed under HQ, and it needs an Overlord (a Lord with the upgrade)."],
-      ] },
-      { label: "Orks", rows: [
-        ["Tellyporta", "A squadron pays for it once per vehicle."],
-        ["Upgrades", "'Eavy armor (Cybork Slashas) and 'Eavy plates (Mekboy Junka) now change the profile."],
-        ["Big Mek Dakkarig", "It needs a Big Mek in the army."],
-      ] },
-      { label: "Eldar", rows: [
-        ["Exarchs (GH#354)", "An Exarch who swaps his weapon keeps his own row in the weapon table."],
-        ["Storm Guardians", "\"All remaining Guardians can swap\" works together with flamers and fusion guns, and you pay only for the models that swap."],
-        ["Warlocks", "The free Elite slot (one for every 500 points of game size) is given without ticking a box."],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Conscript Infantry Platoon (GH#357)", "The army check asks for its Platoon Command Squad."],
-        ["Upgrades", "Carapace Armor, Flak Armor and the Sentinel chainsaw now change the profile."],
-        ["Traitor Guard", "One Mark picker instead of two."],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Legion of the Damned (GH#358, GH#359, GH#360)", "Its Armory and Vehicle equipment open on the Space Marines' items, also as an ally."],
-        ["Bike Squad", "Its Bolt pistol, grenades and Twin boltgun are back on the card."],
-        ["Path of Damnation", "It sells its Daemon weapon and asks for exactly one in the army."],
-        ["Legion of the Damned as an ally (GH#353)", "Its units no longer give an army error."],
-        ["Legion of the Damned", "Only one unit per army, as the sheet says."],
-        ["Kill Team Veterans", "The Infernus heavy bolter has Combi."],
-        ["Sheet 1.22", "Assault Squad: Flamer, Plasma pistol and Eviscerator options. Dreadnought: Dreadfire flamer."],
-        ["Apparitions (GH#346)", "The Warded it gives now shows a 6+ ward save, or improves the one the unit already has."],
-      ] },
-      { label: "Knight Households", rows: [
-        ["Freeblade", "It asks for one Scion and one Knight."],
-        ["Freeblade as an ally (GH#344)", "It is no longer reported as missing Troops and its Knight is accepted."],
+      { label: "Bugs", rows: [
+        ["New army, same codex", "After \"Clear\" the app took the new list for Chaos Space Marines; it now keeps your codex."],
+        ["Prints and Tabletop export", "They no longer show upgrades you did not select."],
+        ["Items that lower a characteristic", "The -1 Toughness of Grot Mega armor and Thrill Seeker and the -1 Initiative of the Mukaali show in the profile."],
       ] },
       { label: "Adeptus Sororitas", rows: [
-        ["Shield of Faith (GH#355)", "The unit card shows its 6+ ward save."],
-        ["Holy promethium (GH#351)", "The Immolator's Twin heavy flamer gets +1 Strength and Suppression(3); the tank's own Strength no longer changes."],
-        ["The Holy Trinity (GH#347)", "Its three traits apply to every unit and are fixed by the Legacy. Not available in Skirmish, as the author confirmed."],
-        ["Rites of Fire (GH#348)", "The longer range now shows on the weapon profiles."],
-        ["Dogmata (GH#349)", "Shows her 6+ ward save; the 5+ only holds near an objective."],
-        ["Geminae Superia (GH#350)", "They no longer pay points for army traits."],
-        ["Arco-flagellants", "One unit for each Missionary or Preacher no longer takes an Elite slot, like the Crusaders."],
+        ["Palatine, Canoness (GH#361)", "They show their own 6+ ward save, not the 5+ they give to others."],
+      ] },
+      { label: "Chaos Daemons", rows: [
+        ["Ascended Daemon Prince", "He counts as having all four Marks: psychic powers, the four Mark Armouries and their disciplines."],
       ] },
       { label: "Chaos Space Marines", rows: [
-        ["Cult archetypes", "Chaos Daemons units are limited per slot, as the Index says."],
-        ["All is Dust, Plaguehost", "Inferno weapons and Warpflamers have their own profile and price; Plaguehost exchanges Frag for Blight grenades."],
-        ["Armory", "A model can carry only one plague; the second is blocked with the reason."],
-        ["Abaddon's Chosen", "Four HQs with four different Marks; the fifth is free."],
+        ["Foetid Virion, Chosen", "One free Foetid Virion per HQ selection (it was five); more Chosen than the free ones can use a slot."],
       ] },
-      { label: "Grey Knights, Genestealer Cults", rows: [
-        ["Legacy powers", "The power a Legacy gives to all psykers is on the card and is no longer a discipline to pick. If you had picked one, choose the discipline again."],
+      { label: "Space Marines", rows: [
+        ["Sons of Mars, Purity above All (GH#362)", "The squad counts as having its Techmarine or Apothecary, and the card explains what he does."],
       ] },
-      { label: "Dark Eldar", rows: [
-        ["Ynnari", "The archetype opens the Ynnari Armory of the Eldar codex."],
+      { label: "Grey Knights", rows: [
+        ["Soul imprint, Augurium scrolls, Deimos masterwork", "They did nothing; now they ask for the weapon and improve it."],
       ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Overloaded systems", "It was paid for and did nothing; arc weapons now gain AT(1)."],
+      { label: "Imperial Guard", rows: [
+        ["Commissar", "One free copy per HQ selection (it was one per Infantry unit)."],
       ] },
-      { label: "T'au Empire", rows: [
-        ["Support Turrets", "The army check asks for the unit their sheet names."],
-        ["Commander", "Giving a relic to one of his weapons no longer breaks the card."],
-        ["Overdrive Power Systems (Bork'an)", "It was paid for and did nothing; ranged weapons now gain +1 Strength."],
+      { label: "Inquisition", rows: [
+        ["Massive Orbital Strike", "Back as a Lord of War in Epic battles."],
+      ] },
+      { label: "Necrons", rows: [
+        ["Crypteks", "They can buy from their Dynasty's Armory."],
+      ] },
+      { label: "Adeptus Custodes, Leagues of Votann", rows: [
+        ["Sagittarum Custodians, Ironkin Steeljacks", "They stay Troops with the Tharanatoi and Einhyr Guard archetypes."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Gekauftes bekommen die Modelle, für die du bezahlt hast",
-    intro: "Ein Gegenstand aus der Armory verbessert ein Modell; Armeeregeln, Traits, Archetypen und Legacies folgen dem Text ihrer Sheets.",
+    title: "{v}: Die App stimmt wieder mit den aktuellen Tabellen überein",
+    intro: "Preise, Marks, Armorys und Regeltexte wurden Zeile für Zeile mit den Live-Tabellen verglichen, und Organisatoren können die Anmeldung wieder öffnen.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
-        ["Armory in Trupps", "Ein Exemplar verbessert ein Modell (Chosen, Nobz, Crisis Teams, Tyraniden-Rotten und rund hundert weitere). Gespeicherte Listen behalten ihre Punkte; \"alle\" neben dem Gegenstand kauft ihn für den ganzen Trupp."],
-        ["Sergeants und Champions", "Was der Anführer eines Trupps kauft, steht nur in seiner eigenen Zeile."],
-        ["Index-Regeln", "Die Armeeregeln jedes Codex wurden mit der App verglichen; der Ausdruck zeigt sie vollständig."],
-        ["Archetypen und Traits", "Jeder verlangt, was sein Sheet sagt, und gilt für die Einheiten, die er nennt; eine gespeicherte Liste kann daher einen neuen Fehler zeigen."],
-        ["Legacy wechseln", "Ein schon gekauftes Relikt bleibt bei der Einheit und wird in der Armeeprüfung rot markiert; nichts wird gelöscht."],
-        ["Texte", "Karten zeigen die Sätze des Sheets; rund 210, die noch auf Englisch waren, sind übersetzt."],
-        ["Verbündete Abteilungen", "Ihre Karten zeigen eigene Army Traits, Aufstellungs-Upgrades, Kabal, Coven oder Cult und Offiziersbefehle; Ausdruck und Schlachtansicht enthalten ihre Regeln und Kräfte."],
-        ["Army Traits", "Jeder gilt für die Einheiten und Waffen, die sein Text nennt, und nur diese zahlen. Dreadnoughts und andere Walker haben und bezahlen jetzt die Traits für \"creature models and Walkers\"."],
-        ["Archetypen", "Alles, was ihr Text verlangt, wird geprüft; eine gespeicherte Liste kann daher einen neuen Fehler zeigen (Artillery Company, The Swift Blade, Krumpa Kompany, Destroyer Cult, The Heroes Path...)."],
-        ["Gegenstände für eine Waffe (GH#356)", "Master-crafted weapon und ähnliche Gegenstände fragen in jedem Codex, für welche Waffe sie gelten."],
-        ["Ältere iPhones und iPads", "Die Seite öffnet sich wieder auf iOS vor 16.4."],
-        ["Waffentausch", "Eine Tauschoption zählt nur die Modelle, die diese Waffe tragen: beim Preis, bei den Profilen und in der Armeeprüfung. Eine gespeicherte Liste über dem Limit kann jetzt einen Fehler zeigen."],
-        ["Gegenstände, die eine Waffe verbessern", "Ihre Wirkung wird aus dem Text des Gegenstands gelesen und trifft die Waffe, die er nennt."],
-        ["Wenn etwas kaputtgeht", "Nur die Karte dieser Einheit zeigt den Fehler. „Bericht senden“ schickt ihn mit deiner Liste, ohne ihren Namen und ohne dein Konto; der Bericht ist öffentlich auf GitHub."],
-        ["Gefechtsansicht", "Ein geöffneter Abschnitt mit Psikräften, Gebeten oder Pakten schließt sich nicht mehr von selbst."],
-        ["Ward-Saves mit Bedingung", "\"Ward(5+) against ranged attacks\" oder \"in melee\" bleibt Text und wird nicht mehr als normaler Ward-Save gezeigt (Corsairs, Storm Guardians, Exorcists, T'au Shield Drones ...)."],
-        ["Waffenfähigkeiten", "Ein fehlendes Komma im Sheet verbirgt nicht mehr die zweite Fähigkeit: Hekaton Land Fortress AT(4), Y'vahra Sunder(1)."],
-        ["Armeeprüfung in deiner Sprache", "Rund vierzig Meldungen, die immer auf Englisch waren, sind jetzt übersetzt."],
-        ["Armeelimits", "Die Sätze zum freien Slot von Crusaders, Arco-flagellants, Geminae Superia, Einhyr Champion, Tyrant Guard Brood und Voidmaster werden direkt aus dem Datenblatt gelesen."],
-        ["Optionen, die ein Mal brauchen", "Eine Waffe mit \"(Nurgle only)\" sagt jetzt, dass sie nur mit diesem Mal verfügbar ist, statt des Gegenteils."],
+        ["Deine gespeicherten Listen", "Gegenstände, die eine Waffe verbessern, musst du neu kaufen und dabei die Waffe wählen; was die Tabelle mit \"-\" sperrt, ist nicht mehr käuflich. Die Armeeprüfung sagt es dir."],
+        ["Armory-Preise", "Jede Einheit zahlt den Preis, den ihre Tabelle für sie nennt: Charaktere, Crypteks, Greater Daemons, HQ-Slot..."],
+        ["Waffen", "Die Karte zeigt die Waffen, die du gekauft hast, und nur die."],
+        ["Einheiten ohne Slot", "Kommt aus jedem Datenblatt: ein freies Exemplar pro HQ-Auswahl, ohne Häkchen."],
+        ["Aufgewertete Modelle (GH#362)", "Ein zum Psioniker aufgewertetes Modell kann die Gegenstände nur für Psioniker kaufen."],
+        ["Regeltexte und Tabellen", "Sie nutzen die Worte der Tabellen, in fünf Sprachen; bisher fehlende Tabellen stehen in App, Ausdruck und Wiki."],
+        ["Events und Ligen", "Organisatoren können die Anmeldung jederzeit öffnen, so lange sie wollen; sie schließt von selbst."],
+        ["Wiki", "Folgt wieder der App, mit Core Rules 1.51."],
       ] },
-      { label: "Necrons", rows: [
-        ["Catacomb Command Barge", "Steht unter HQ und braucht einen Overlord (einen Lord mit der Aufwertung)."],
-      ] },
-      { label: "Orks", rows: [
-        ["Tellyporta", "Eine Staffel bezahlt es einmal pro Fahrzeug."],
-        ["Upgrades", "'Eavy armor (Cybork Slashas) und 'Eavy plates (Mekboy Junka) ändern jetzt das Profil."],
-        ["Big Mek Dakkarig", "Er braucht einen Big Mek in der Armee."],
-      ] },
-      { label: "Eldar", rows: [
-        ["Exarchs (GH#354)", "Ein Exarch, der seine Waffe tauscht, behält seine eigene Zeile in der Waffentabelle."],
-        ["Storm Guardians", "\"All remaining Guardians can swap\" funktioniert zusammen mit Flammenwerfern und Fusionsstrahlern, und du zahlst nur für die Modelle, die tauschen."],
-        ["Warlocks", "Der freie Elite-Slot (einer je 500 Punkte Spielgröße) wird ohne Kästchen vergeben."],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Conscript Infantry Platoon (GH#357)", "Die Armeeprüfung verlangt den Platoon Command Squad."],
-        ["Upgrades", "Carapace Armor, Flak Armor und die Sentinel chainsaw ändern jetzt das Profil."],
-        ["Traitor Guard", "Eine Mark-Auswahl statt zwei."],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Legion of the Damned (GH#358, GH#359, GH#360)", "Armory und Vehicle equipment zeigen die Gegenstände der Space Marines, auch als Verbündete."],
-        ["Bike Squad", "Bolt pistol, Granaten und Twin boltgun stehen wieder auf der Karte."],
-        ["Path of Damnation", "Verkauft jetzt seine Daemon weapon und verlangt genau eine in der Armee."],
-        ["Legion of the Damned als Verbündete (GH#353)", "Ihre Einheiten lösen keinen Armeefehler mehr aus."],
-        ["Legion of the Damned", "Nur eine Einheit pro Armee, wie im Sheet."],
-        ["Kill Team Veterans", "Der Infernus heavy bolter hat Combi."],
-        ["Sheet 1.22", "Assault Squad: Optionen für Flamer, Plasma pistol und Eviscerator. Dreadnought: Dreadfire flamer."],
-        ["Apparitions (GH#346)", "Das Warded, das es gibt, zeigt jetzt einen 6+-Ward-Save oder verbessert den, den die Einheit schon hat."],
-      ] },
-      { label: "Knight Households", rows: [
-        ["Freeblade", "Verlangt einen Scion und einen Knight."],
-        ["Freeblade als Verbündete (GH#344)", "Es wird nicht mehr als fehlende Troops gemeldet und sein Knight wird akzeptiert."],
+      { label: "Fehler", rows: [
+        ["Neue Armee, gleicher Codex", "Nach \"Leeren\" hielt die App die neue Liste für Chaos Space Marines; jetzt bleibt dein Codex."],
+        ["Ausdruck und Tabletop-Export", "Zeigen keine Aufwertungen mehr, die du nicht gewählt hast."],
+        ["Gegenstände, die einen Wert senken", "-1 Toughness von Grot Mega armor und Thrill Seeker und -1 Initiative des Mukaali stehen im Profil."],
       ] },
       { label: "Adeptus Sororitas", rows: [
-        ["Shield of Faith (GH#355)", "Die Einheitenkarte zeigt den 6+-Ward-Save."],
-        ["Holy promethium (GH#351)", "Der Twin heavy flamer des Immolator bekommt +1 Stärke und Suppression(3); die Stärke des Panzers ändert sich nicht mehr."],
-        ["The Holy Trinity (GH#347)", "Die drei Traits gelten für jede Einheit und sind durch die Legacy festgelegt. In Skirmish nicht verfügbar, wie der Autor bestätigt hat."],
-        ["Rites of Fire (GH#348)", "Die größere Reichweite steht jetzt in den Waffenprofilen."],
-        ["Dogmata (GH#349)", "Zeigt ihren 6+-Ward-Save; die 5+ gilt nur nahe einem Missionsziel."],
-        ["Geminae Superia (GH#350)", "Sie zahlen keine Punkte mehr für Armee-Traits."],
-        ["Arco-flagellants", "Eine Einheit je Missionary oder Preacher belegt keinen Elite-Slot mehr, wie die Crusaders."],
+        ["Palatine, Canoness (GH#361)", "Zeigen ihren eigenen 6+ Ward Save, nicht den 5+, den sie anderen geben."],
+      ] },
+      { label: "Chaos Daemons", rows: [
+        ["Ascended Daemon Prince", "Zählt, als hätte er alle vier Marks: Psikräfte, die vier Mark-Armorys und ihre Disziplinen."],
       ] },
       { label: "Chaos Space Marines", rows: [
-        ["Kult-Archetypen", "Einheiten der Chaos Daemons sind pro Slot begrenzt, wie es der Index sagt."],
-        ["All is Dust, Plaguehost", "Inferno-Waffen und Warpflamer haben eigenes Profil und eigenen Preis; Plaguehost tauscht Frag gegen Blight grenades."],
-        ["Armory", "Ein Modell kann nur eine Plague tragen; die zweite ist mit Begründung gesperrt."],
-        ["Abaddon's Chosen", "Vier HQs mit vier verschiedenen Marks; das fünfte ist frei."],
+        ["Foetid Virion, Chosen", "Ein freier Foetid Virion pro HQ-Auswahl (vorher fünf); weitere Chosen können einen Slot nutzen."],
       ] },
-      { label: "Grey Knights, Genestealer Cults", rows: [
-        ["Legacy-Kräfte", "Die Kraft, die eine Legacy allen Psionikern gibt, steht auf der Karte und ist keine wählbare Disziplin mehr. Wer sie gewählt hatte, wählt die Disziplin neu."],
+      { label: "Space Marines", rows: [
+        ["Sons of Mars, Purity above All (GH#362)", "Der Trupp zählt als Trupp mit Techmarine oder Apothecary, und die Karte erklärt, was er tut."],
       ] },
-      { label: "Dark Eldar", rows: [
-        ["Ynnari", "Der Archetyp öffnet die Ynnari Armory des Eldar-Codex."],
+      { label: "Grey Knights", rows: [
+        ["Soul imprint, Augurium scrolls, Deimos masterwork", "Hatten keine Wirkung; jetzt fragen sie nach der Waffe und verbessern sie."],
       ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Overloaded systems", "Kostete Punkte und tat nichts; Arc-Waffen erhalten jetzt AT(1)."],
+      { label: "Imperial Guard", rows: [
+        ["Commissar", "Ein freies Exemplar pro HQ-Auswahl (vorher eins pro Infantry-Einheit)."],
       ] },
-      { label: "T'au Empire", rows: [
-        ["Support Turrets", "Die Armeeprüfung verlangt die Einheit, die ihr Sheet nennt."],
-        ["Commander", "Ein Relikt für eine seiner Waffen bringt die Karte nicht mehr zum Absturz."],
-        ["Overdrive Power Systems (Bork'an)", "Kostete Punkte und tat nichts; Fernkampfwaffen erhalten jetzt +1 Stärke."],
+      { label: "Inquisition", rows: [
+        ["Massive Orbital Strike", "Wieder da als Lord of War in Epic-Schlachten."],
+      ] },
+      { label: "Necrons", rows: [
+        ["Crypteks", "Können aus der Armory ihrer Dynasty kaufen."],
+      ] },
+      { label: "Adeptus Custodes, Leagues of Votann", rows: [
+        ["Sagittarum Custodians, Ironkin Steeljacks", "Bleiben mit den Archetypen Tharanatoi und Einhyr Guard Troops."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: lo que compras va a las miniaturas que has pagado",
-    intro: "Una copia de la Armería mejora una miniatura, y las reglas de ejército, rasgos, arquetipos y legados siguen el texto de sus hojas.",
+    title: "{v}: la app vuelve a decir lo mismo que las hojas",
+    intro: "Precios, Marcas, armerías y textos de reglas comparados línea por línea con las hojas en vivo, y los organizadores pueden reabrir la inscripción.",
     install: "",
     sections: [
       { label: "General", rows: [
-        ["Armería en escuadras", "Una copia de un objeto mejora una miniatura (Chosen, Nobz, Crisis Teams, camadas tiránidas y unas cien unidades más). Las listas guardadas conservan sus puntos; pulsa \"todos\" junto al objeto para comprarlo para toda la escuadra."],
-        ["Sargentos y campeones", "Lo que compra el líder de una escuadra sale solo en su fila."],
-        ["Reglas del Index", "Las reglas de ejército de cada códex se compararon con la app, y la lista impresa las muestra completas."],
-        ["Arquetipos y rasgos", "Cada uno pide lo que dice su hoja y llega a las unidades que nombra, así que una lista guardada puede mostrar un error nuevo."],
-        ["Cambiar de legado", "La reliquia que ya compraste se queda en la unidad y la validación la marca en rojo; no se borra nada."],
-        ["Textos", "Las fichas muestran las frases de la hoja, y unas 210 que seguían en inglés están traducidas."],
-        ["Destacamentos aliados", "Sus fichas muestran sus propios rasgos, mejoras de despliegue, Kabal, Coven o Cult y órdenes de oficial; la impresión y la vista de batalla añaden sus reglas y poderes."],
-        ["Rasgos de ejército", "Cada uno llega a las unidades y armas que nombra su texto, y solo esas pagan. Los Dreadnoughts y demás Walkers tienen, y pagan, los rasgos para \"creature models and Walkers\"."],
-        ["Arquetipos", "Se comprueba todo lo que pide su texto, así que una lista guardada puede mostrar un error nuevo (Artillery Company, The Swift Blade, Krumpa Kompany, Destroyer Cult, The Heroes Path...)."],
-        ["Objetos que mejoran un arma (GH#356)", "Master-crafted weapon y otros parecidos preguntan a qué arma van, en todos los códices."],
-        ["iPhones y iPads antiguos", "La página vuelve a abrirse en versiones de iOS anteriores a la 16.4."],
-        ["Cambios de arma", "Una opción de cambiar arma cuenta solo los modelos que la llevan: en el precio, en los perfiles y en la revisión del ejército. Una lista guardada que se pasaba del límite puede dar error ahora."],
-        ["Objetos que mejoran un arma", "Su efecto se lee del propio texto del objeto y se aplica al arma que nombra."],
-        ["Si algo falla", "Solo la ficha de esa unidad muestra el error. «Enviar informe» lo manda con tu lista, sin su nombre ni tu cuenta; el informe es público en GitHub."],
-        ["Vista de batalla", "Una sección abierta de poderes psíquicos, plegarias o pactos ya no se cierra sola."],
-        ["Salvaciones de ward con condición", "\"Ward(5+) against ranged attacks\" o \"in melee\" se queda como texto y ya no sale como la salvación normal (Corsairs, Storm Guardians, Exorcists, Shield Drones de T'au...)."],
-        ["Habilidades de arma", "Una coma olvidada en la hoja ya no esconde la segunda habilidad: Hekaton Land Fortress AT(4), Y'vahra Sunder(1)."],
-        ["Avisos del ejército en tu idioma", "Unos cuarenta mensajes que salían siempre en inglés ya están traducidos."],
-        ["Límites del ejército", "Las frases de hueco gratis de Crusaders, Arco-flagellants, Geminae Superia, Einhyr Champion, Tyrant Guard Brood y Voidmaster se leen de la propia hoja."],
-        ["Opciones que piden una Marca", "Un arma marcada \"(Nurgle only)\" ahora dice que solo está disponible con esa Marca, en lugar de lo contrario."],
+        ["Tus listas guardadas", "Los objetos que mejoran un arma hay que comprarlos otra vez eligiendo el arma, y lo que la hoja cierra con \"-\" ya no se puede comprar. La validación te avisa."],
+        ["Precios de la Armería", "Cada unidad paga el precio que su hoja le pone: personajes, Crypteks, Greater Daemons, hueco de HQ..."],
+        ["Armas", "La ficha muestra las armas que has comprado, y solo esas."],
+        ["Unidades que no ocupan hueco", "Se lee de cada ficha: una copia gratis por cada HQ, sin marcar ninguna casilla."],
+        ["Modelos mejorados (GH#362)", "Un modelo mejorado a psíquico puede comprar los objetos solo para psíquicos."],
+        ["Textos y tablas de reglas", "Usan las palabras de las hojas, en cinco idiomas, y las tablas que no salían en ninguna pantalla están en la app, la impresión y la wiki."],
+        ["Eventos y ligas", "Los organizadores pueden abrir la inscripción cuando quieran y el tiempo que quieran; se cierra sola."],
+        ["Wiki", "Vuelve a ir al día con la app, con las Core Rules 1.51."],
       ] },
-      { label: "Necrons", rows: [
-        ["Catacomb Command Barge", "Sale en HQ y necesita un Overlord (un Lord con la mejora)."],
-      ] },
-      { label: "Orks", rows: [
-        ["Tellyporta", "Un escuadrón lo paga una vez por vehículo."],
-        ["Mejoras", "'Eavy armor (Cybork Slashas) y 'Eavy plates (Mekboy Junka) ya cambian el perfil."],
-        ["Big Mek Dakkarig", "Necesita un Big Mek en el ejército."],
-      ] },
-      { label: "Eldar", rows: [
-        ["Exarchs (GH#354)", "Un Exarch que cambia de arma conserva su propia fila en la tabla de armas."],
-        ["Storm Guardians", "\"All remaining Guardians can swap\" funciona junto con lanzallamas y fusiles de fusión, y pagas solo por los modelos que cambian."],
-        ["Warlocks", "El hueco de Elite gratis (uno por cada 500 puntos de partida) se da sin marcar ninguna casilla."],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Conscript Infantry Platoon (GH#357)", "La validación pide su Platoon Command Squad."],
-        ["Mejoras", "Carapace Armor, Flak Armor y la Sentinel chainsaw ya cambian el perfil."],
-        ["Traitor Guard", "Un solo selector de Marca en vez de dos."],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Legion of the Damned (GH#358, GH#359, GH#360)", "Su Armería y su equipo de vehículo muestran los objetos de Space Marines, también como aliados."],
-        ["Bike Squad", "Su Bolt pistol, sus granadas y su Twin boltgun vuelven a salir en la ficha."],
-        ["Path of Damnation", "Ya vende su Daemon weapon y pide exactamente una en el ejército."],
-        ["Legion of the Damned como aliado (GH#353)", "Sus unidades ya no dan error de ejército."],
-        ["Legion of the Damned", "Solo una unidad por ejército, como dice la hoja."],
-        ["Kill Team Veterans", "El Infernus heavy bolter tiene Combi."],
-        ["Hoja 1.22", "Assault Squad: opciones de Flamer, Plasma pistol y Eviscerator. Dreadnought: Dreadfire flamer."],
-        ["Apparitions (GH#346)", "El Warded que da ahora muestra una salvación de ward 6+, o mejora la que la unidad ya tiene."],
-      ] },
-      { label: "Knight Households", rows: [
-        ["Freeblade", "Pide un Scion y un Knight."],
-        ["Freeblade como aliado (GH#344)", "Ya no se avisa de que faltan Troops y se acepta su Knight."],
+      { label: "Errores", rows: [
+        ["Ejército nuevo, mismo códex", "Al vaciar la lista, la app la tomaba por Chaos Space Marines; ahora mantiene tu códex."],
+        ["Impresión y exportación a Tabletop", "Ya no muestran mejoras que no has elegido."],
+        ["Objetos que bajan un atributo", "El -1 de Resistencia de Grot Mega armor y Thrill Seeker y el -1 de Iniciativa del Mukaali salen en el perfil."],
       ] },
       { label: "Adeptus Sororitas", rows: [
-        ["Shield of Faith (GH#355)", "La ficha muestra su salvación de ward 6+."],
-        ["Holy promethium (GH#351)", "El Twin heavy flamer del Immolator recibe +1 Fuerza y Suppression(3); la Fuerza del tanque ya no cambia."],
-        ["The Holy Trinity (GH#347)", "Sus tres traits se aplican a todas las unidades y los fija la Legacy. No está disponible en Skirmish, como confirmó el autor."],
-        ["Rites of Fire (GH#348)", "El alcance extra ya aparece en los perfiles de arma."],
-        ["Dogmata (GH#349)", "Muestra su salvación de ward 6+; la de 5+ solo vale cerca de un objetivo."],
-        ["Geminae Superia (GH#350)", "Ya no pagan puntos por los traits del ejército."],
-        ["Arco-flagellants", "Una unidad por cada Missionary o Preacher ya no ocupa un hueco de Elite, como las Crusaders."],
+        ["Palatine, Canoness (GH#361)", "Muestran su propia salvación 6+, no la de 5+ que dan a otros."],
+      ] },
+      { label: "Chaos Daemons", rows: [
+        ["Ascended Daemon Prince", "Cuenta como que tiene las cuatro Marcas: poderes psíquicos, las cuatro armerías y sus disciplinas."],
       ] },
       { label: "Chaos Space Marines", rows: [
-        ["Arquetipos de culto", "Las unidades de Chaos Daemons tienen límite por slot, como dice el Index."],
-        ["All is Dust, Plaguehost", "Las armas Inferno y los Warpflamer tienen su propio perfil y precio; Plaguehost cambia Frag por Blight grenades."],
-        ["Armería", "Un modelo solo puede llevar una plague; la segunda se bloquea con su motivo."],
-        ["Abaddon's Chosen", "Cuatro HQ con cuatro Marks distintas; la quinta es libre."],
+        ["Foetid Virion, Chosen", "Un Foetid Virion gratis por cada HQ (eran cinco); los Chosen de más pueden ocupar un hueco."],
       ] },
-      { label: "Grey Knights, Genestealer Cults", rows: [
-        ["Poderes de legado", "El poder que un legado da a todos los psíquicos sale en la ficha y ya no es una disciplina elegible. Si la tenías elegida, vuelve a elegir disciplina."],
+      { label: "Space Marines", rows: [
+        ["Sons of Mars, Purity above All (GH#362)", "La escuadra cuenta como que tiene su Techmarine o Apothecary, y la ficha explica qué hace."],
       ] },
-      { label: "Dark Eldar", rows: [
-        ["Ynnari", "El arquetipo abre la Armería Ynnari del códex Eldar."],
+      { label: "Grey Knights", rows: [
+        ["Soul imprint, Augurium scrolls, Deimos masterwork", "No hacían nada; ahora preguntan por el arma y la mejoran."],
       ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Overloaded systems", "Se pagaba y no hacía nada; ahora las armas arc ganan AT(1)."],
+      { label: "Imperial Guard", rows: [
+        ["Commissar", "Una copia gratis por cada HQ (era una por unidad de Infantry)."],
       ] },
-      { label: "T'au Empire", rows: [
-        ["Support Turrets", "La validación pide la unidad que nombra su hoja."],
-        ["Commander", "Dar una reliquia a una de sus armas ya no rompe la ficha."],
-        ["Overdrive Power Systems (Bork'an)", "Se pagaba y no hacía nada; ahora las armas a distancia ganan +1 Fuerza."],
+      { label: "Inquisition", rows: [
+        ["Massive Orbital Strike", "Vuelve como Lord of War en batallas Epic."],
+      ] },
+      { label: "Necrons", rows: [
+        ["Crypteks", "Pueden comprar en la Armería de su Dinastía."],
+      ] },
+      { label: "Adeptus Custodes, Leagues of Votann", rows: [
+        ["Sagittarum Custodians, Ironkin Steeljacks", "Siguen siendo Troops con los arquetipos Tharanatoi y Einhyr Guard."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: купленное получают те модели, за которые вы заплатили",
-    intro: "Один предмет из Armory улучшает одну модель, а правила армии, черты, архетипы и Legacy следуют тексту своих листов.",
+    title: "{v}: приложение снова совпадает с актуальными таблицами",
+    intro: "Цены, Метки, Armory и тексты правил построчно сверены с живыми таблицами, а организаторы могут снова открыть регистрацию.",
     install: "",
     sections: [
       { label: "Общее", rows: [
-        ["Armory в отрядах", "Один предмет улучшает одну модель (Chosen, Nobz, Crisis Teams, выводки тиранидов и ещё около ста отрядов). Очки сохранённых списков не меняются; кнопка «всем» рядом с предметом покупает его всему отряду."],
-        ["Сержанты и чемпионы", "То, что покупает командир отряда, видно только в его строке."],
-        ["Правила Index", "Армейские правила каждого кодекса сверены с приложением; в распечатке они показаны полностью."],
-        ["Архетипы и черты", "Каждый требует того, что сказано в его листе, и действует на названные отряды, поэтому сохранённый список может показать новую ошибку."],
-        ["Смена Legacy", "Уже купленная реликвия остаётся у отряда, а проверка армии отмечает её красным; ничего не удаляется."],
-        ["Тексты", "Карточки показывают предложения самого листа; около 210 фраз, остававшихся на английском, переведены."],
-        ["Союзные отряды", "На карточках видны их собственные армейские черты, улучшения развёртывания, Kabal, Coven или Cult и приказы офицеров; в распечатке и боевом виде есть их правила и психосилы."],
-        ["Армейские черты", "Каждая действует на отряды и оружие, названные в её тексте, и платят только они. Dreadnought и другие Walker теперь получают и оплачивают черты для \"creature models and Walkers\"."],
-        ["Архетипы", "Проверяется всё, чего требует их текст, поэтому в сохранённом списке может появиться новая ошибка (Artillery Company, The Swift Blade, Krumpa Kompany, Destroyer Cult, The Heroes Path...)."],
-        ["Предметы для одного оружия (GH#356)", "Master-crafted weapon и подобные предметы спрашивают, к какому оружию они относятся, во всех кодексах."],
-        ["Старые iPhone и iPad", "Страница снова открывается на iOS до 16.4."],
-        ["Замена оружия", "Опция замены считает только модели, у которых есть это оружие: в цене, профилях и проверке армии. Сохранённый список сверх предела теперь может показать ошибку."],
-        ["Предметы, улучшающие оружие", "Их действие читается из текста самого предмета и применяется к названному в нём оружию."],
-        ["Если что-то сломалось", "Ошибку показывает только карточка этого отряда. «Отправить отчёт» присылает её вместе со списком, без его названия и вашего аккаунта; отчёт публикуется на GitHub."],
-        ["Режим боя", "Открытый раздел с психосилами, молитвами или пактами больше не закрывается сам."],
-        ["Ward-спасброски с условием", "\"Ward(5+) against ranged attacks\" или \"in melee\" остаётся текстом и больше не показывается как обычный ward-спасбросок (Corsairs, Storm Guardians, Exorcists, Shield Drones T'au...)."],
-        ["Способности оружия", "Пропущенная в таблице запятая больше не скрывает вторую способность: Hekaton Land Fortress AT(4), Y'vahra Sunder(1)."],
-        ["Проверка армии на вашем языке", "Около сорока сообщений, которые всегда были на английском, теперь переведены."],
-        ["Лимиты армии", "Фразы о бесплатном слоте у Crusaders, Arco-flagellants, Geminae Superia, Einhyr Champion, Tyrant Guard Brood и Voidmaster теперь читаются прямо из таблицы."],
-        ["Опции, требующие Метку", "Оружие с пометкой \"(Nurgle only)\" теперь сообщает, что доступно только с этой Меткой, а не наоборот."],
+        ["Ваши сохранённые списки", "Предметы, улучшающие оружие, нужно купить заново, выбрав оружие, а то, что лист закрывает знаком \"-\", купить больше нельзя. Проверка армии подскажет."],
+        ["Цены Armory", "Каждый отряд платит цену, указанную для него в листе: персонажи, Crypteks, Greater Daemons, слот HQ..."],
+        ["Оружие", "Карточка показывает купленное оружие, и только его."],
+        ["Отряды без слота", "Берётся из каждого листа: одна бесплатная копия за каждый выбор HQ, без галочек."],
+        ["Улучшенные модели (GH#362)", "Модель, улучшенная до псайкера, может покупать предметы только для псайкеров."],
+        ["Тексты и таблицы правил", "Используют слова самих листов на пяти языках; таблицы, которых нигде не было, есть в приложении, распечатке и вики."],
+        ["События и лиги", "Организаторы могут открыть регистрацию в любой момент на любой срок; она закроется сама."],
+        ["Вики", "Снова обновляется вместе с приложением, с Core Rules 1.51."],
       ] },
-      { label: "Necrons", rows: [
-        ["Catacomb Command Barge", "Находится в разделе HQ и требует Overlord (Lord с улучшением)."],
-      ] },
-      { label: "Orks", rows: [
-        ["Tellyporta", "Эскадрон платит за него отдельно за каждую машину."],
-        ["Улучшения", "'Eavy armor (Cybork Slashas) и 'Eavy plates (Mekboy Junka) теперь меняют профиль."],
-        ["Big Mek Dakkarig", "Требует Big Mek в армии."],
-      ] },
-      { label: "Eldar", rows: [
-        ["Exarchs (GH#354)", "Exarch, сменивший оружие, сохраняет свою строку в таблице оружия."],
-        ["Storm Guardians", "\"All remaining Guardians can swap\" работает вместе с огнемётами и термоядерными ружьями, и вы платите только за модели, которые меняют оружие."],
-        ["Warlocks", "Бесплатный слот Элиты (один на каждые 500 очков размера игры) даётся без отметки."],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Conscript Infantry Platoon (GH#357)", "Проверка армии требует для него Platoon Command Squad."],
-        ["Улучшения", "Carapace Armor, Flak Armor и Sentinel chainsaw теперь меняют профиль."],
-        ["Traitor Guard", "Один выбор Mark вместо двух."],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Legion of the Damned (GH#358, GH#359, GH#360)", "Armory и Vehicle equipment открывают предметы Space Marines, в том числе у союзников."],
-        ["Bike Squad", "Bolt pistol, гранаты и Twin boltgun снова показаны на карточке."],
-        ["Path of Damnation", "Теперь продаёт своё Daemon weapon и требует ровно одно на армию."],
-        ["Legion of the Damned в союзниках (GH#353)", "Её отряды больше не вызывают ошибку армии."],
-        ["Legion of the Damned", "Только один отряд на армию, как в таблице."],
-        ["Kill Team Veterans", "У Infernus heavy bolter есть Combi."],
-        ["Таблица 1.22", "Assault Squad: опции Flamer, Plasma pistol и Eviscerator. Dreadnought: Dreadfire flamer."],
-        ["Apparitions (GH#346)", "Выдаваемый ими Warded теперь даёт ward-спасбросок 6+ или улучшает уже имеющийся."],
-      ] },
-      { label: "Knight Households", rows: [
-        ["Freeblade", "Требует одного Scion и одного Knight."],
-        ["Freeblade как союзник (GH#344)", "Больше не сообщается о нехватке Troops, его Knight принимается."],
+      { label: "Ошибки", rows: [
+        ["Новая армия, тот же кодекс", "После очистки приложение считало новый список Chaos Space Marines; теперь кодекс сохраняется."],
+        ["Распечатка и экспорт в Tabletop", "Больше не показывают улучшения, которые вы не выбирали."],
+        ["Предметы, снижающие характеристику", "-1 Toughness у Grot Mega armor и Thrill Seeker и -1 Initiative у Mukaali видны в профиле."],
       ] },
       { label: "Adeptus Sororitas", rows: [
-        ["Shield of Faith (GH#355)", "На карточке виден ward-спасбросок 6+."],
-        ["Holy promethium (GH#351)", "Twin heavy flamer машины Immolator получает +1 к Силе и Suppression(3); Сила самого танка больше не меняется."],
-        ["The Holy Trinity (GH#347)", "Три её черты действуют на каждый отряд и заданы самой Legacy. Недоступна в Skirmish, как подтвердил автор."],
-        ["Rites of Fire (GH#348)", "Увеличенная дальность теперь видна в профилях оружия."],
-        ["Dogmata (GH#349)", "Показан её ward-спасбросок 6+; 5+ действует только рядом с целью миссии."],
-        ["Geminae Superia (GH#350)", "Больше не платят очки за черты армии."],
-        ["Arco-flagellants", "Один отряд на каждого Missionary или Preacher больше не занимает слот Элиты, как и Crusaders."],
+        ["Palatine, Canoness (GH#361)", "Показывают собственный спасбросок 6+, а не 5+, который дают другим."],
+      ] },
+      { label: "Chaos Daemons", rows: [
+        ["Ascended Daemon Prince", "Считается имеющим все четыре Метки: психосилы, четыре Armory Меток и их дисциплины."],
       ] },
       { label: "Chaos Space Marines", rows: [
-        ["Культовые архетипы", "Число отрядов Chaos Daemons на слот ограничено, как сказано в Index."],
-        ["All is Dust, Plaguehost", "У оружия Inferno и Warpflamer свой профиль и цена; Plaguehost меняет Frag на Blight grenades."],
-        ["Armory", "Модель может нести только одну plague; вторая блокируется с указанием причины."],
-        ["Abaddon's Chosen", "Четыре HQ с четырьмя разными Marks; пятый свободный."],
+        ["Foetid Virion, Chosen", "Один бесплатный Foetid Virion за выбор HQ (было пять); лишние Chosen могут занять слот."],
       ] },
-      { label: "Grey Knights, Genestealer Cults", rows: [
-        ["Силы Legacy", "Сила, которую Legacy даёт всем псайкерам, показана на карточке и больше не выбирается как дисциплина. Если вы её выбрали, выберите дисциплину заново."],
+      { label: "Space Marines", rows: [
+        ["Sons of Mars, Purity above All (GH#362)", "Отряд считается имеющим Techmarine или Apothecary, а карточка объясняет, что он делает."],
       ] },
-      { label: "Dark Eldar", rows: [
-        ["Ynnari", "Архетип открывает Ynnari Armory из кодекса Eldar."],
+      { label: "Grey Knights", rows: [
+        ["Soul imprint, Augurium scrolls, Deimos masterwork", "Ничего не делали; теперь просят выбрать оружие и улучшают его."],
       ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Overloaded systems", "Стоил очков и ничего не делал; теперь arc-оружие получает AT(1)."],
+      { label: "Imperial Guard", rows: [
+        ["Commissar", "Одна бесплатная копия за выбор HQ (было по одной на отряд Infantry)."],
       ] },
-      { label: "T'au Empire", rows: [
-        ["Support Turrets", "Проверка армии требует отряд, названный в их листе."],
-        ["Commander", "Реликвия для его оружия больше не ломает карточку."],
-        ["Overdrive Power Systems (Bork'an)", "Стоил очков и ничего не делал; теперь стрелковое оружие получает +1 к Силе."],
+      { label: "Inquisition", rows: [
+        ["Massive Orbital Strike", "Вернулся как Lord of War в битвах Epic."],
+      ] },
+      { label: "Necrons", rows: [
+        ["Crypteks", "Могут покупать в Armory своей Династии."],
+      ] },
+      { label: "Adeptus Custodes, Leagues of Votann", rows: [
+        ["Sagittarum Custodians, Ironkin Steeljacks", "Остаются Troops с архетипами Tharanatoi и Einhyr Guard."],
       ] },
     ],
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: 購入したものは、ポイントを払ったモデルに付きます",
-    intro: "アーマリーのアイテム1個はモデル1体を強化します。アーミールール、トレイト、アーキタイプ、レガシーはシートの本文に従います。",
+    title: "{v}: アプリが最新のシートと再び一致しました",
+    intro: "ポイント、Mark、アーマリー、ルール文を公開中のシートと1行ずつ照合しました。主催者は登録を再開できます。",
     install: "",
     sections: [
       { label: "全般", rows: [
-        ["分隊のアーマリー", "アイテム1個はモデル1体を強化します（Chosen、Nobz、Crisis Teams、ティラニッドの群れなど約100ユニット）。保存済みリストのポイントは変わりません。分隊全員分を買うには、アイテム横の「全員」ボタンを押してください。"],
-        ["軍曹とチャンピオン", "分隊リーダーが購入したものは、リーダーの行だけに表示されます。"],
-        ["Indexのルール", "すべてのコデックスのアーミールールをアプリと照合しました。印刷リストには全文が表示されます。"],
-        ["アーキタイプとトレイト", "それぞれシートに書かれた条件を確認し、名指しされたユニットに適用されます。そのため、保存済みリストに新しいエラーが出ることがあります。"],
-        ["レガシーの変更", "購入済みのレリックはユニットに残り、アーミーチェックで赤く表示されます。何も削除されません。"],
-        ["テキスト", "カードにはシートの本文がそのまま表示されます。英語のままだった約210文を翻訳しました。"],
-        ["同盟部隊", "カードに独自のアーミートレイト、展開アップグレード、Kabal・Coven・Cult、士官の命令が表示され、印刷とバトルビューにルールとパワーが加わりました。"],
-        ["アーミートレイト", "本文が指定するユニットと武器だけに適用され、ポイントを払うのもそのユニットだけです。Dreadnoughtなどのwalkerは「creature models and Walkers」向けのトレイトを得て、その分を支払います。"],
-        ["アーキタイプ", "本文の条件をすべて確認するため、保存済みのリストに新しいエラーが出ることがあります（Artillery Company、The Swift Blade、Krumpa Kompany、Destroyer Cult、The Heroes Pathなど）。"],
-        ["武器を1つ強化するアイテム (GH#356)", "Master-crafted weaponなどのアイテムは、すべてのコデックスで対象の武器を選べます。"],
-        ["古いiPhoneとiPad", "iOS 16.4より前のバージョンでもページが開くようになりました。"],
-        ["武器の交換", "交換オプションは、その武器を持つモデルだけを数えます(ポイント、プロファイル、アーミーチェック)。上限を超えていた保存済みリストにはエラーが出ることがあります。"],
-        ["武器を強化するアイテム", "効果はアイテム自身の文章から読み取り、そこに書かれた武器に適用します。"],
-        ["不具合が起きたとき", "そのユニットのカードだけにエラーが表示されます。「レポートを送信」は、リスト名とアカウントを含めずにリストと一緒に送ります。レポートはGitHubで公開されます。"],
-        ["バトルビュー", "開いたサイキックパワー、祈り、契約の欄が勝手に閉じなくなりました。"],
-        ["条件つきのウォードセーブ", "\"Ward(5+) against ranged attacks\" や \"in melee\" は文章のままとなり、通常のウォードセーブとして表示されません(Corsairs、Storm Guardians、Exorcists、T'auのShield Dronesなど)。"],
-        ["武器アビリティ", "シートのカンマ抜けで2つ目のアビリティが隠れなくなりました:Hekaton Land FortressのAT(4)、Y'vahraのSunder(1)。"],
-        ["あなたの言語での軍勢チェック", "常に英語だった約40のメッセージを翻訳しました。"],
-        ["軍勢の上限", "Crusaders、Arco-flagellants、Geminae Superia、Einhyr Champion、Tyrant Guard Brood、Voidmasterの無料枠の文を、シート自体から読み取ります。"],
-        ["印が必要なオプション", "\"(Nurgle only)\" と書かれた武器は、その印がある時だけ使えると表示します(これまでは逆でした)。"],
+        ["保存済みのリスト", "武器を強化するアイテムは、武器を選んで買い直す必要があります。シートで「-」になっているものは購入できなくなりました。アーミーチェックが知らせます。"],
+        ["アーマリーのポイント", "各ユニットは、シートに書かれた自分用のポイントを支払います（キャラクター、Cryptek、Greater Daemon、HQ枠など）。"],
+        ["武器", "カードには、購入した武器だけが表示されます。"],
+        ["枠を使わないユニット", "各データシートから読み取ります。HQ選択1つにつき1ユニットが無料枠になり、チェックは不要です。"],
+        ["アップグレードしたモデル (GH#362)", "サイカーになったモデルは、サイカー専用アイテムを購入できます。"],
+        ["ルール文と表", "シートの文章を5言語で表示します。これまで表示されなかった表も、アプリ、印刷、Wikiに載りました。"],
+        ["イベントとリーグ", "主催者はいつでも好きな期間だけ登録を受け付けられます。時間が来ると自動的に締め切られます。"],
+        ["Wiki", "再びアプリと同じ内容になり、Core Rules 1.51に対応しました。"],
       ] },
-      { label: "Necrons", rows: [
-        ["Catacomb Command Barge", "HQに表示され、Overlord（アップグレードしたLord）が必要です。"],
-      ] },
-      { label: "Orks", rows: [
-        ["Tellyporta", "車両部隊は1両ごとにポイントを払います。"],
-        ["アップグレード", "'Eavy armor（Cybork Slashas）と'Eavy plates（Mekboy Junka）がプロファイルに反映されます。"],
-        ["Big Mek Dakkarig", "軍勢にBig Mekが必要です。"],
-      ] },
-      { label: "Eldar", rows: [
-        ["Exarchs (GH#354)", "武器を交換したExarchは、武器表で自分の行を保ちます。"],
-        ["Storm Guardians", "「All remaining Guardians can swap」は火炎放射器やフュージョンガンと併用でき、ポイントは交換するモデルの分だけです。"],
-        ["Warlocks", "無料のエリート枠（ゲームサイズ500ポイントごとに1つ）は、チェックなしで適用されます。"],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Conscript Infantry Platoon (GH#357)", "アーミーチェックがPlatoon Command Squadを要求します。"],
-        ["アップグレード", "Carapace Armor、Flak Armor、Sentinel chainsawがプロファイルに反映されます。"],
-        ["Traitor Guard", "Markの選択欄が2つから1つになりました。"],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Legion of the Damned (GH#358, GH#359, GH#360)", "アーマリーと車両装備にスペースマリーンのアイテムが表示されます（同盟でも同様）。"],
-        ["Bike Squad", "Bolt pistol、グレネード、Twin boltgunが再びカードに表示されます。"],
-        ["Path of Damnation", "Daemon weaponを購入できるようになり、アーミーにちょうど1つ必要です。"],
-        ["同盟のLegion of the Damned (GH#353)", "ユニットがアーミーエラーを出さなくなりました。"],
-        ["Legion of the Damned", "シートどおり、1軍に1ユニットだけです。"],
-        ["Kill Team Veterans", "Infernus heavy bolterにCombiが付きます。"],
-        ["シート 1.22", "Assault Squad:Flamer、Plasma pistol、Evisceratorのオプション。Dreadnought:Dreadfire flamer。"],
-        ["Apparitions (GH#346)", "付与されるWardedが6+のウォードセーブとして表示され、すでに持っている場合は1段階改善されます。"],
-      ] },
-      { label: "Knight Households", rows: [
-        ["Freeblade", "Scion 1体とKnight 1体が必要です。"],
-        ["同盟のFreeblade (GH#344)", "Troops不足と報告されなくなり、そのKnightが受け入れられます。"],
+      { label: "不具合", rows: [
+        ["同じコデックスで新しい軍", "リストを消去すると新しいリストがChaos Space Marines扱いになっていました。現在はコデックスが維持されます。"],
+        ["印刷とTabletop出力", "選んでいないアップグレードは表示されなくなりました。"],
+        ["能力値を下げるアイテム", "Grot Mega armorとThrill SeekerのToughness -1、MukaaliのInitiative -1がプロフィールに反映されます。"],
       ] },
       { label: "Adeptus Sororitas", rows: [
-        ["Shield of Faith (GH#355)", "ユニットカードに6+のウォードセーブが表示されます。"],
-        ["Holy promethium (GH#351)", "ImmolatorのTwin heavy flamerが+1筋力とSuppression(3)を得ます。戦車自体の筋力は変わりません。"],
-        ["The Holy Trinity (GH#347)", "3つの特性がすべてのユニットに適用され、Legacyによって固定されます。作者の確認により、Skirmishでは使用できません。"],
-        ["Rites of Fire (GH#348)", "延長された射程が武器プロフィールに表示されます。"],
-        ["Dogmata (GH#349)", "6+のウォードセーブを表示します。5+はミッション目標の近くでのみ有効です。"],
-        ["Geminae Superia (GH#350)", "軍勢の特性のポイントを払わなくなりました。"],
-        ["Arco-flagellants", "Missionary または Preacher 1人につき1ユニットは、Crusadersと同様にエリート枠を使いません。"],
+        ["Palatine、Canoness (GH#361)", "他のユニットに与える5+ではなく、自分自身の6+ウォードセーブが表示されます。"],
+      ] },
+      { label: "Chaos Daemons", rows: [
+        ["Ascended Daemon Prince", "4つのMarkすべてを持つものとして扱われ、サイキックパワー、4つのMarkアーマリー、その系統を使えます。"],
       ] },
       { label: "Chaos Space Marines", rows: [
-        ["カルトのアーキタイプ", "Indexのとおり、Chaos Daemonsのユニット数はスロットごとに制限されます。"],
-        ["All is Dust、Plaguehost", "Inferno武器とWarpflamerに固有のプロファイルとポイントが付きました。PlaguehostはFrag grenadesをBlight grenadesに交換します。"],
-        ["Armory", "1体が持てるplagueは1つだけです。2つ目は理由つきで選べません。"],
-        ["Abaddon's Chosen", "異なる4つのMarkを持つHQが4つ必要で、5つ目は自由です。"],
+        ["Foetid Virion、Chosen", "無料のFoetid VirionはHQ選択1つにつき1ユニットです（以前は5）。無料枠を超えたChosenは枠を使って編成できます。"],
       ] },
-      { label: "Grey Knights, Genestealer Cults", rows: [
-        ["レガシーのパワー", "レガシーが全サイカーに与えるパワーはカードに表示され、ディシプリンとしては選べなくなりました。選んでいた場合は、ディシプリンを選び直してください。"],
+      { label: "Space Marines", rows: [
+        ["Sons of Mars、Purity above All (GH#362)", "部隊にTechmarineまたはApothecaryがいるものとして扱われ、その効果がカードに表示されます。"],
       ] },
-      { label: "Dark Eldar", rows: [
-        ["Ynnari", "このアーキタイプで、EldarコデックスのYnnariアーマリーを使えます。"],
+      { label: "Grey Knights", rows: [
+        ["Soul imprint、Augurium scrolls、Deimos masterwork", "効果がありませんでしたが、武器を選んで強化できるようになりました。"],
       ] },
-      { label: "Adeptus Mechanicus", rows: [
-        ["Overloaded systems", "ポイントを払っても効果がありませんでしたが、arc武器がAT(1)を得るようになりました。"],
+      { label: "Imperial Guard", rows: [
+        ["Commissar", "無料枠はHQ選択1つにつき1ユニットです（以前はInfantryユニットごと）。"],
       ] },
-      { label: "T'au Empire", rows: [
-        ["Support Turrets", "シートに書かれたユニットが必要です。"],
-        ["Commander", "武器にレリックを与えてもカードが壊れなくなりました。"],
-        ["Overdrive Power Systems (Bork'an)", "ポイントを払っても効果がありませんでしたが、射撃武器が+1筋力を得るようになりました。"],
+      { label: "Inquisition", rows: [
+        ["Massive Orbital Strike", "EpicバトルのLord of Warとして復活しました。"],
+      ] },
+      { label: "Necrons", rows: [
+        ["Cryptek", "自分のDynastyのアーマリーから購入できます。"],
+      ] },
+      { label: "Adeptus Custodes, Leagues of Votann", rows: [
+        ["Sagittarum Custodians、Ironkin Steeljacks", "TharanatoiとEinhyr GuardのアーキタイプでもTroopsのままです。"],
       ] },
     ],
     contrib: "👁️ 間違いを見つけましたか？アプリ内の不具合報告フォームをご利用ください — 部隊、交戦規模、アーキタイプ、画像を添えられます。",
