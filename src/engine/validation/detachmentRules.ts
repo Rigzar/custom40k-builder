@@ -8,7 +8,7 @@ import { borrowsDaemonWeapon, daemonWeaponsIn } from '../borrowedDaemonWeapon';
 import { validateArchetypeComposition } from './archetypeComposition';
 import { takesSecondLegacy, traitSlots } from '../detachment';
 import { forcedTraits } from '../forcedTraits';
-import { hasAllMarksVariant } from '../slotOverrides';
+import { hasAllMarksVariant, marksOf } from '../marks';
 import { allowedMarksFor } from '../validators';
 import type { ValidationItem } from '../validators';
 import type { ArchetypeRule } from '../archetypes/base';
@@ -200,9 +200,8 @@ export function validateDetachmentRules({ rule, items, T, state, data, isSupplIt
         const effSlot = getEffectiveSlotFor(item, rule);
         if (effSlot !== 'HQ') continue;
         const u = resolveUnit(item, data);
-        const m = u?.locked_mark ?? item.mark ?? '';
         hqs++;
-        if (m) hqMarks.add(m);
+        for (const m of marksOf(item, u)) hqMarks.add(m);
       }
       if (hqs - hqMarks.size > 1 || (hqs >= 4 && hqMarks.size < 4)) items.push({ type: 'error', text: T('valAbaddonMarks', { n: hqMarks.size }) });
     }
@@ -250,8 +249,7 @@ export function validateDetachmentRules({ rule, items, T, state, data, isSupplIt
       for (const item of state.army) {
         if (!isDaemonkinMain(item)) continue;
         const u = resolveUnit(item, data);
-        const m = u?.locked_mark ?? item.mark;
-        if (m) marks.add(m);
+        for (const m of marksOf(item, u)) marks.add(m);
       }
       if (marks.size > 1) {
         items.push({
@@ -314,22 +312,8 @@ export function validateDetachmentRules({ rule, items, T, state, data, isSupplIt
     }
   }
 
-  // Chosen: limited to 1 unit per HQ selection ("For every HQ selection, 1 Chosen unit allowed")
-  const chosenCount = state.army.filter(i => !i.factionSource && i.unitName === 'Chosen').length;
-  if (chosenCount > 0) {
-    const hqCount = state.army.filter(i =>
-      !i.factionSource && getEffectiveSlotFor(i, rule) === 'HQ',
-    ).length;
-    if (chosenCount > hqCount) {
-      items.push({
-        type: 'error',
-        text: T('valPerHqCap', { unit: 'Chosen', cap: hqCount, n: chosenCount }),
-      });
-    }
-  }
-
   // Per-selection caps read off the datasheet sentence ("For every Dracon (HQ) selection, the army may include one Kabalite
-  // Trueborn unit."), for the units that had no block of their own like Chosen above. An archetype may lift the cap
+  // Trueborn unit."), An archetype may lift the cap
   // (Dark Eldar "Trueborn Raid": no longer limited to one per Dracon).
   {
     const isHq = (e: RosterEntry) => getEffectiveSlotFor(e, rule) === 'HQ';
@@ -449,8 +433,8 @@ export function validateDetachmentRules({ rule, items, T, state, data, isSupplIt
     for (const item of state.army) {
       if (item.factionSource) continue;
       const u = resolveUnit(item, data);
-      const mark = u?.locked_mark ?? item.mark;
-      if (mark && FORBIDDEN_MARKS.has(mark)) {
+      const mark = marksOf(item, u).find(m => FORBIDDEN_MARKS.has(m));
+      if (mark) {
         items.push({
           type: 'error',
           text: T('valLegacyMarkRestricted', { legacy: activeMarkRestrictedLegacy, unit: item.unitName, mark }),
@@ -571,9 +555,9 @@ export function validateDetachmentRules({ rule, items, T, state, data, isSupplIt
         if (!unit) continue;
         // Mark-based restriction (Heavy bolter Black Legion)
         if (armoryKey === 'Black Legion' && itemName === 'Heavy bolter') {
-          const effMark = unit.locked_mark ?? entry.mark;
-          if (effMark !== 'Khorne') {
-            items.push({ type: 'error', text: T('valCsmLegacyKhorne', { armory: armoryKey, item: itemName, unit: entry.unitName, mark: effMark ?? 'none' }) });
+          const has = marksOf(entry, unit);
+          if (!has.includes('Khorne')) {
+            items.push({ type: 'error', text: T('valCsmLegacyKhorne', { armory: armoryKey, item: itemName, unit: entry.unitName, mark: has[0] ?? 'none' }) });
           }
           continue;
         }

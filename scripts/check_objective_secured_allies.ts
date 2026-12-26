@@ -109,14 +109,14 @@ async function profile(faction: string, unitName: string, extra: Any, allied: bo
 
   console.log(failures === 0 ? '\nALL OK' : `\n${failures} FAILURES`);
   // -- the presentation half ------------------------------------------------
-  // Twelve archetype notes promise the ability in prose. The engine is right to withhold it, but
+  // The archetype's own sentence on the sheet promises the ability. The engine is right to withhold it, but
   // a panel that promises what the card then does not show is its own bug. Comments are stripped
   // before searching because this file and the component both name the key in their prose.
   const code = (path: string) => fs.readFileSync(path, 'utf8')
     .replace(/\/\*[\s\S]*?\*\//g, ' ')
     .replace(/(^|[^:])\/\/[^\n]*/g, '$1 ');
   const cfg = code('src/components/ArmyConfig.tsx');
-  if (!/isAllied\s*&&\s*rule\.notes\.some/.test(cfg))
+  if (!/isAllied\s*&&\s*\/objective secured\/i\.test\(archetypeDesc\)/.test(cfg))
     fail('ArmyConfig.tsx: the allied archetype notes carry no "Objective secured!" caveat');
   if (!/alliedNoObjectiveSecured/.test(cfg))
     fail('ArmyConfig.tsx: the caveat does not use the alliedNoObjectiveSecured string');

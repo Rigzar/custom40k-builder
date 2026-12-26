@@ -7,6 +7,7 @@ import AB_ES from './abilityTexts.es.json';
 import AB_RU from './abilityTexts.ru.json';
 import AB_JA from './abilityTexts.ja.json';
 import { jaProse } from '../utils/jaProse';
+import { FACTION_INDEX_RULES } from './factionIndexRules';
 /**
  * Core Rules glossary — weapon abilities and model special rules.
  * Keys are lowercase, trimmed, with no parameters (parameters are extracted at lookup time).
@@ -217,14 +218,14 @@ export const CORE_WEAPON_ABILITIES: Record<string, RuleEntry> = {
 export const CODEX_WEAPON_ABILITIES: Record<string, RuleEntry> = {
   // ── Codex weapon abilities ────────────────────────────────────────────────
   // These are NOT in Custom40k Core Rules.txt — each is defined in its own faction's .ods
-  // (Index / "Weapon abilities" section) and the text below is verbatim from there. They were
+  // (Index / "Weapon abilities" section): the text of an Index one is read from factionIndexRules.ts, the others are verbatim below. They were
   // rendering as bare unexplained words on 150+ weapon profiles until 2026-07-19.
   // Keys are lowercased by normaliseKey, so one entry covers every capitalisation in the data.
 
   // Eldar 1.01.ods + Harlequins.ods (same wording in both)
   'shuriken': {
     name: 'Shuriken',
-    description: 'To wound rolls of 5+ gain additional -2 AP.',
+    description: '', // on the Index
   },
   // Eldar 1.01.ods
   'ghostlight': {
@@ -243,25 +244,25 @@ export const CODEX_WEAPON_ABILITIES: Record<string, RuleEntry> = {
   // Necrons ENG.ods + Adeptus Mechanicus ENG.ods (Tesla appears in both, identical wording)
   'gauss': {
     name: 'Gauss',
-    description: 'To wound rolls of 5+ against creatures are always successful. Armor penetration rolls of 5+ against vehicles gain a cumulative +1 AT and always inflict a Glancing Hit, unless the result is already sufficient for a Penetrating Hit.',
+    description: '', // on the Index
   },
   'tesla': {
     name: 'Tesla',
-    description: 'To hit rolls of 5+ are always successful and the target suffers 2 additional automatic hits.',
+    description: '', // on the Index
   },
   // Adeptus Mechanicus ENG.ods
   'cognis': {
     name: 'Cognis',
-    description: 'The weapon reduces its total penalty to hit rolls in ranged combat by -1, down to a minimum of 0.',
+    description: '', // on the Index
   },
   'luminagen': {
     name: 'Luminagen',
-    description: 'A unit that suffers one or more unsaved Wounds, glancing or penetrating hits caused by a weapon with this special rule counts its cover saves as being 1 point worse than normal until the end of the battle round. Furthermore, they suffer an additional -1 to hit penalty for Defensive fire.',
+    description: '', // on the Index
   },
-  // Tau Empire ENG.ods — abridged: the full entry carries a token-cost table, kept as prose.
+  // Tau Empire
   'markerlight': {
     name: 'Markerlight',
-    description: 'During each Reinforcement phase, place a number of Markerlight tokens next to each unit equal to the number of "Markerlight" shots they have. These tokens can be assigned to enemy units targeted by the activated unit; friendly units in range and line of sight of the target may assign theirs to it during the same activation. A unit\'s own tokens must be used up first. Cannot be assigned while locked in melee combat. A maximum of 5 Markerlight tokens may be assigned per activation. Tokens are spent for these benefits — 1: re-roll a single wound roll; 1: one Seeker missile equipped by the unit automatically hits the target; 1: reduce enemy Leadership by a cumulative 1 until the end of the battle round; 2: attacks gain the cumulative "Sunder(1)" ability; 2: reduce the to hit penalty for Defensive Fire by 1; 2: re-roll ranged to hit rolls of 1; 2: re-roll a single armor penetration roll; 3: the target must pass a Leadership test or gain a Battleshock token; 3: the target is hit by a Seeker missile from outside the battlefield (vehicles are hit on the side the unit would normally be able to hit). A unit that wants to use Markerlight token effects has to declare it before rolling to hit. Each token can only be used for a single effect and all unused tokens are discarded at the end of the battle round.',
+    description: '', // on the Index
   },
   // Harlequins.ods
   'neuro disruptor': {
@@ -558,153 +559,17 @@ export const ADDITIONAL_CORE_SPECIAL_RULES: Record<string, RuleEntry> = {
   }
 } 
 
-export const FACTION_SIGNATURE_RULES: Record<string, RuleEntry> = {
-  // ── Faction signature rules ────────────────────────────────────────────────
-  // Adeptus Custodes
-  'shield host': {
-    name: 'Shield Host',
-    description: 'The model can contest a mission objective while in the same table quarter and hold one while within 12" (instead of the normal 3"). It gains "Objective secured!". It can never have more than one Battleshock token. If it would lose a melee combat, the result is changed to a draw. It may never receive the "Escape" order or the "Take Cover" Meta order. All its attacks gain "Precision(5+)".',
-  },
-
-  // Adeptus Mechanicus / Forces of the Machine God
-  'canticles of the omnissiah': {
-    name: 'Canticles of the Omnissiah',
-    description: 'At the start of the Command phase, choose one Canticle. All units with this rule within 9" of a Choir Master model roll a D6 — on 4+ they gain the chosen Canticle\'s benefit until the end of the battle round.',
-  },
-  'choir master': {
-    name: 'Choir Master',
-    description: 'Units containing this model automatically pass their Canticle of the Omnissiah roll.',
-  },
-  'monotask': {
-    name: 'Monotask',
-    description: 'This unit does not benefit from Canticles of the Omnissiah unless it is accompanied by a character with "Choir Master".',
-  },
-
-  // Adeptus Sororitas
-  'acts of faith': {
-    name: 'Acts of Faith',
-    description: 'The unit may perform an Act of Faith each battle round. Each unit may use as many Acts of Faith per round as the army has Faith points, but can only benefit from one effect at a time. Attached character models gain the same benefit if they have this rule.',
-  },
-  'shield of faith': {
-    name: 'Shield of Faith',
-    description: 'The model gains a 6+ ward save.',
-  },
-
-  // Chaos
-  'mark of khorne': {
-    name: 'Mark of Khorne',
-    description: 'The model gains +1 Attack. Character models and Monstrous Creatures also gain +1 Strength. Vehicles cause double hits on Tank Shocks. Counts as a veteran ability.',
-  },
-  'mark of nurgle': {
-    name: 'Mark of Nurgle',
-    description: 'The model gains +1 Toughness. Character models and Monstrous Creatures also gain +1 Wound. Vehicles may roll 2D6 each Reinforcement phase — on 7+ remove one Crew Shaken, Engine Damage, or Weapon Damage result, or restore 1 HP. Counts as a veteran ability.',
-  },
-  'mark of slaanesh': {
-    name: 'Mark of Slaanesh',
-    description: 'The model gains +1 Initiative. Character models and Monstrous Creatures also gain +2" Movement. Vehicles reduce the Leadership or close combat result of hostile models within 18" by -1 (within 9" by -2). Counts as a veteran ability.',
-  },
-  'mark of tzeentch': {
-    name: 'Mark of Tzeentch',
-    description: 'The model gains the "Warded" ability. Character models and Monstrous Creatures become a Psyker knowing 1 power from any discipline (or manifest/deny 1 additional power if already a Psyker). Vehicles gain a Warpflamer weapon (Range 9", Assault 4, S:4 AP:-1 D:1, Auto Hit, Sunder(1)). Counts as a veteran ability.',
-  },
-
-  // Dark Eldar
-  'combat drugs': {
-    name: 'Combat Drugs',
-    description: 'After all units have been set up, pick a combat drug for this unit. Its effect lasts for the rest of the battle.',
-  },
-  'power through pain': {
-    name: 'Power Through Pain',
-    description: 'Each time an enemy unit is destroyed, the army gains a Power Through Pain token with a special rule assigned from the list (Aegis(4+), Berserk(5+), Furious Charge, +1 Initiative, +1 Leadership, +1 Strength). Distribute it to any friendly unit with this rule. Multiple tokens with the same bonus do not stack. Characters joining a unit pool tokens together; tokens split evenly when they leave.',
-  },
-
-  // Eldar
-  'battle focus': {
-    name: 'Battle Focus',
-    description: '"Assault", "Grenade" and "Pistol" weapons ignore the hit penalty for Advance and Charge orders. "Heavy" weapons can be used without penalty with a Move & Shoot order and with only -1 to hit on Advance/Charge. All psychic powers are treated as Basic.',
-  },
-
-  // Genestealer Cults
-  'ambush': {
-    name: 'Ambush',
-    description: 'For each started 500 points of game size, one Ambush marker may be placed after all Infiltrators deploy but before the first battle round — at least 12" from any enemy unit and at least 6" from a mission objective or another Ambush marker. Units with Ambush arriving from reserves may deploy within 3" of a marker with any order (these count towards the reserves-arrival limit). Units with Ambush may also embark into a marker like a transport and enter reserves, automatically arriving next Reinforcement phase. If an enemy unit is within 3" of an Ambush marker during the Reinforcement phase, the marker is removed for the rest of the game.',
-  },
-
-  // Grey Knights
-  'shrouding': {
-    name: 'Shrouding',
-    description: 'The model gains "Deflect" against all attacks that are more than 12" away.',
-  },
-  'true grit': {
-    name: 'True Grit',
-    description: 'The model may treat all of its ranged weapons during its Activation as "Assault" weapons (e.g. Rapid Fire 2 becomes Assault 2) and gains +1 attack for any combination of a ranged weapon with a melee weapon, not just for Pistols.',
-  },
-
-  // Leagues of Votann
-  'eye of the ancestors': {
-    name: 'Eye of the Ancestors',
-    description: 'Each time a friendly unit is removed from the game, place a Judgement token on the enemy unit that caused the last wound (max 2 per enemy unit). All friendly units attacking a target with Judgement tokens gain: 1 token — re-roll 1 hit roll per activation; 2 tokens — also re-roll 1 wound roll per activation. Character models in a unit pool their tokens; tokens split evenly when they leave.',
-  },
-  'steady advance': {
-    name: 'Steady Advance',
-    description: 'The unit can never receive an Advance order and gains "Move through cover".',
-  },
-  'void armor': {
-    name: 'Void Armor',
-    description: 'Enemy attacks targeting this unit reduce their AT and AP values each by -1 (minimum 0 each).',
-  },
-
-  // Necrons
-  'reanimation protocols': {
-    name: 'Reanimation Protocols',
-    // The Necrons Index prints TWO versions of this rule: the live one under "Special rules", and
-    // a different one further down under a heading that reads "Experimental Rules". We had the
-    // experimental one verbatim — no RPoints at all, just a 5+ roll per lost wound (Discord report,
-    // 2026-08-13: "necrons reanimation protocols are not right rule on the app, its the
-    // experimental"). This is the Special rules version.
-    description: 'The army receives 3 Reanimation Points (RPoints) for every 500 points of game size, used to heal wounded or fallen models. During the Reinforcement phase each unit must be allocated at least as many RPoints as the wounds it has lost so far, including slain models; if there are not enough to go round, you choose which units receive them, and no unit may take more RPoints than it has lost wounds while another unit still has fewer than its own losses. Roll one die per RPoint: on 4+ the unit regains a wound and the RPoint is kept for the next Reinforcement phase; on a 3 nothing is regained but the RPoint is kept; on a 1 or 2 nothing is regained and the RPoint is lost for the rest of the game. Damaged models must be healed before any slain model returns. A unit that has been wiped out leaves its last model on the field until the next Reinforcement phase, where it may be revived at a -1 penalty; if it is not revived it is permanently removed. Restored models go into base contact with as many of their unit as possible and, unless the unit is already in melee, not in contact with an enemy; a wiped-out unit returns as close as possible to its last position, towards its own deployment zone. Some units gain "temporary RPoints", resolved as above but discarded at the end of the battle round without affecting the pool. A model killed by a weapon with at least twice the Strength of its own Toughness cannot use Reanimation Protocols. For rules like Blood Tithe and Power through Pain, a unit only counts as eliminated once it can no longer use RPoints, or no models make or succeed in their rolls in the upcoming Reinforcement phase — on the last round of a game it counts as destroyed when it loses its last wound.',
-  },
-
-  // Orks
-  'dakka dakka dakka': {
-    name: 'Dakka Dakka Dakka',
-    description: 'The unit reduces its total penalty to hit rolls in ranged combat by -1 (minimum 0). Blast(x) weapons do not benefit from this rule.',
-  },
-  'mob': {
-    name: 'Mob',
-    description: 'For every 5 models in the unit, it gains +1 Leadership (cumulative). At 20+ models it gains "Fearless". A unit reduced below half its starting strength may merge with another unit that has this rule within 2" during the Rally phase — from that point they act as a single unit with one shared order.',
-  },
-  'ramshackle': {
-    name: 'Ramshackle',
-    description: 'Units with this rule roll on the Ramshackle table when they lose their last Hull Point. Vehicles with a transport capacity roll on the Ramshackle table for transports. If the vehicle has been immobilized, the controlling player can roll with any order on the Ramshackle table in the next activation and apply the result. Ramshackle (D6): 1-3 Kaboom! The vehicle explodes with a radius of 6". 4-6 Kareen! Move the vehicle 3D6" in a random direction and then execute Kaboom! The vehicle stops at the first unit (friendly or enemy!) instead of moving the distance rolled. If the scatter die is a hit symbol, the controlling player can decide the direction. Ramshackle Transports (D6): 1-2 Kaboom! (as above). 3-4 Kareen! (as above). 5-6 Kerrunch! Passengers must disembark and receive no damage. The vehicle remains as wreckage.',
-  },
-  'waaagh!': {
-    name: 'Waaagh!',
-    description: 'The army may declare a Waaagh! once per game at the start of the Command phase. Infantry and Walkers gain +D6" movement (not counted for weapon choice). Other vehicles, Bikes and Jump pack infantry gain "Deflect" instead if they moved at their maximum possible speed (at least 8"). The effects last from the beginning of the battle round where Waaagh! was used to the end of the next battle round. In a Skirmish game the effects end on the same battle round where Waaagh! was used.',
-  },
-  
-  // Space Marines
-  'they shall know no fear': {
-    name: 'They Shall Know No Fear',
-    description: 'A pinned or fleeing unit automatically regroups at the start of the turn or when it reaches the edge of the board. It can never use the "Take Cover" Defensive reaction.',
-  },
-
-  // Tau Empire
-  'supporting fire': {
-    name: 'Supporting Fire',
-    description: 'If a friendly unit within 6" is the target of a charge and is using Defensive Fire, this unit may also be activated in the same way using an unused order token. That token is consumed.',
-  },
-
-  // Tyranids
-  'instinctive behaviour': {
-    name: 'Instinctive Behaviour',
-    description: 'If the unit is outside Synapse range during the Rally phase and has no Battleshock token, it gains one. This token can only be removed by being in Synapse range during the next Rally phase. If such a unit must flee, it moves toward the nearest Synapse unit. Units that start the battle round off the board in reserves count as being within Synapse range during that Rally phase (but not afterwards).',
-  },
-  'synapse': {
-    name: 'Synapse',
-    description: 'Friendly Tyranid units within 12" of a Synapse model are in Synapse range and: ignore Leadership modifiers; always count as being at starting strength; all Leadership tests are treated as successful, but if the unit has suffered at least 1 unsaved Wound before the test and the result would normally fail, it suffers 1 Mortal Wound for each point by which the result exceeds its Leadership value; and they lose all existing Battleshock tokens at the start of the Rally phase. A Synapse model that loses its last Wound explodes like a vehicle.',
-  }
-}
+/**
+ * Codex rules explained on hover or tap, by name. Their text is the one the codex prints on its Index tab (factionIndexRules.ts), filled in below.
+ * It used to be a second, shortened version written here by hand, and it had gone stale: the Mark of Tzeentch still made every Character model a
+ * psyker, when the sheet had long said "from the HQ slot" (found 2026-12-26).
+ */
+export const FACTION_SIGNATURE_RULES: Record<string, RuleEntry> = Object.fromEntries([
+  'Shield Host', 'Canticles of the Omnissiah', 'Choir Master', 'Monotask', 'Acts of Faith', 'Shield of Faith', 'Mark of Khorne',
+  'Mark of Nurgle', 'Mark of Slaanesh', 'Mark of Tzeentch', 'Combat Drugs', 'Power Through Pain', 'Battle Focus', 'Ambush',
+  'Shrouding', 'True Grit', 'Eye of the Ancestors', 'Steady Advance', 'Void Armor', 'Reanimation Protocols', 'Dakka Dakka Dakka',
+  'Mob', 'Ramshackle', 'Waaagh!', 'They Shall Know No Fear', 'Supporting Fire', 'Instinctive Behaviour', 'Synapse',
+].map(name => [name.toLowerCase(), { name, description: '' }]));
 
 export const ESCALATION_RULES: Record<string, RuleEntry> = {
   // ── Escalation supplement (Gargantuan Creatures & Super-heavy Vehicles) ──────
@@ -714,19 +579,19 @@ export const ESCALATION_RULES: Record<string, RuleEntry> = {
   },
   'gargantuan creature': {
     name: 'Gargantuan Creature',
-    description: 'Follows the rules for Monstrous Creatures with these exceptions: can ignore enemy models when moving (unless another super-heavy or gargantuan); need not use Defensive fire or fight in melee when charged (unless by another super-heavy/gargantuan); is never bound in melee unless engaged by another super-heavy/gargantuan; automatically wins melee with a total of +1 (unless the actual result is already better); ignores difficult terrain movement penalties and auto-passes dangerous terrain; ward saves against Strength D can only be taken by other gargantuan or super-heavy models.',
+    description: '', // on the Escalation Index
   },
   'super-heavy vehicle': {
     name: 'Super-heavy Vehicle',
-    description: 'Follows the rules for vehicles with these exceptions: need not use Defensive fire or fight in melee when charged (unless by another super-heavy/gargantuan); is never bound in melee unless engaged by another super-heavy/gargantuan; automatically wins melee with a total of +1; ignores difficult terrain and auto-passes dangerous terrain; ward saves against Strength D only for other gargantuan/super-heavy models; can always shoot one more weapon than allowed for the distance moved; on losing its last Hull Point, on a 4+ it explodes (2D6" radius, S7 AP-2 D2). Uses its own super-heavy vehicle damage chart.',
+    description: '', // on the Escalation Index
   }
 }
 
 /**
  * The Core Rules' own glossary text (src/data/coreRules.generated.json, made from the rulebook by scripts/gen_core_rules.cjs)
  * replaces the hand-written description of every Core rule it covers, so a new Core Rules version only needs the script run.
- * A rule the rulebook has and this file lacks is added. What stays hand-written: the names, the codex rules (CODEX_WEAPON_ABILITIES,
- * FACTION_SIGNATURE_RULES) and everything else below, which overrides these in RULES — Core Rules FAQ 5: "Specific rules from the
+ * A rule the rulebook has and this file lacks is added. What stays hand-written: the names, the codex rules a datasheet prints
+ * (CODEX_WEAPON_ABILITIES) and everything else below, which overrides these in RULES — Core Rules FAQ 5: "Specific rules from the
  * Codex override general rules from the Core Rules".
  * The rulebook writes the parameter as "x+", "+x", "-x" or "X+"; here it is {X}, which carries the sign and the plus itself.
  * No lookbehind in the pattern: Safari before 16.4 fails to parse the whole bundle on one (see equipMods.ts).
@@ -745,6 +610,16 @@ function applyGeneratedCoreRules(target: Record<string, RuleEntry>, generated: R
 }
 applyGeneratedCoreRules(CORE_WEAPON_ABILITIES, CORE_GEN.weaponAbilities);
 applyGeneratedCoreRules(CORE_MODEL_ABILITIES, CORE_GEN.modelAbilities);
+
+/** Rules told in the words of a codex's Index: rule key -> its rows. Translated row by row, like every other sheet text (abilityTexts.<lang>.json). */
+const INDEX_WORDED: Record<string, string[]> = {};
+for (const r of Object.values(FACTION_INDEX_RULES).flat()) {
+  const key = r.name.trim().toLowerCase();
+  const entry = CODEX_WEAPON_ABILITIES[key] ?? FACTION_SIGNATURE_RULES[key] ?? ESCALATION_RULES[key];
+  if (!entry || INDEX_WORDED[key]) continue;
+  INDEX_WORDED[key] = [r.text.trim(), ...(r.more ?? [])];
+  entry.description = INDEX_WORDED[key].join('\n');
+}
 
 export const RULES: Record<string, RuleEntry> = {
   ...CORE_WEAPON_ABILITIES,
@@ -978,7 +853,8 @@ export function ruleStrings(): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [key, entry] of Object.entries(RULES)) {
     out[ruleKey(key, 'name')] = entry.name;
-    out[ruleKey(key, 'desc')] = entry.description;
+    // An Index text is translated with the sheet texts, not a second time here.
+    if (!INDEX_WORDED[key]) out[ruleKey(key, 'desc')] = entry.description;
   }
   return out;
 }
@@ -1006,8 +882,14 @@ export function builtinRuleString(language: string, fullKey: string): string | u
   return m ? BUILTIN_DESC[language]?.[m[1]] : undefined;
 }
 
+/** The translated text of a rule told in its codex's words (see INDEX_WORDED), or null when the rule is not one of them. */
+export function indexWorded(key: string): string | null {
+  return INDEX_WORDED[key]?.map(localiseAbility).join('\n') ?? null;
+}
+
 /** The translated text for a glossary field, or the English original when there is none. */
 function localised(key: string, field: 'name' | 'desc', fallback: string): string {
+  if (field === 'desc' && INDEX_WORDED[key]) return indexWorded(key)!;
   const found = RULE_OVERRIDES[RULE_LANG]?.[ruleKey(key, field)]
     || (field === 'desc' ? BUILTIN_DESC[RULE_LANG]?.[key] : undefined);
   if (!found) return fallback;
@@ -1048,6 +930,10 @@ function translated(text: string): string | null {
   const has = (s: string) => { const k = abilityKey(s); return RULE_OVERRIDES[RULE_LANG]?.[k] || BUILTIN_AB[RULE_LANG]?.[k]; };
   const whole = has(text) || has(`- ${text}`)?.replace(/^\s*-\s*/, '') || (/[.!?:"]$/.test(text) ? undefined : has(`${text}.`)?.replace(/[.。]$/, ''));
   if (whole) return whole;
+  // A row of a table tab: "Name (When: ...; Cost: ...): effect" (Acts of Faith, Blood Tithe). The words between the brackets are translated one by one.
+  const [, title, facts, effect] = /^([^:(\n]{1,70}) \(([A-Z][\w ]*: [^()\n]+)\): ([\s\S]+)$/.exec(text) ?? [];
+  const does = effect ? translated(effect) : null;
+  if (does) return `${title} (${facts.split('; ').map(x => x.split(': ').map(p => translated(p) ?? p).join(': ')).join('; ')}): ${does}`;
   if (/\n|^\s*-\s/.test(text)) {
     const out = text.split('\n').map(line => { const rest = line.replace(/^\s*-\s+/, '').trim(), t = rest ? translated(rest) : ''; return t === null ? null : (/^\s*-\s/.test(line) ? '- ' : '') + t; });
     return out.includes(null) ? null : out.join('\n');

@@ -5,7 +5,7 @@ import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
 import { CHAOS_MARKS_GOD_STUBS } from '../types/keywords';
 import { getArchetypeRule } from './archetypes';
 import { SM_LEGACY_DISC_MAP } from './codex_space_marines/legacies';
-import { hasAllMarksVariant } from './slotOverrides';
+import { marksOf } from './marks';
 
 /**
  * Which psychic disciplines a unit may take powers from. ONE answer for the powers window (what it offers) and the army check (what it accepts). They
@@ -28,8 +28,7 @@ export const isCultOnlyDiscipline = (name: string): boolean => only(name, 'cult'
 export function allowedDisciplines(
   unit: Unit, item: RosterEntry, data: FactionData, c: DisciplineContext,
 ): { disciplines: Array<[string, Power[]]>; itemOnlyGeneral: Set<string> } {
-  const effectiveMark = unit.locked_mark ?? getArchetypeRule(c.archetype)?.forcedMark ?? item.mark;
-  const allMarks = hasAllMarksVariant(item, unit) || !!item.blackCrusadeHQ;
+  const marks = marksOf(item, unit, getArchetypeRule(c.archetype)?.forcedMark).map(m => m.toLowerCase());
   const has = (name: string) => item.armory.some(a => a.itemName === name);
   // GH#85: the Armory item "Cult initiate" is an EXCHANGE, it adds the Cult Powers to what the psyker already has. Only a unit that is a cult
   // initiate on its DATASHEET (Dark Commune) knows Cult Powers and nothing else.
@@ -43,7 +42,7 @@ export function allowedDisciplines(
     if (isCultOnlyDiscipline(name)) return canTakeCultPowers;
     if (cultPowersOnly) return false;
     const god = CHAOS_MARKS_GOD_STUBS.find(m => only(name, m));
-    if (god) return allMarks || effectiveMark?.toLowerCase() === god;
+    if (god) return marks.includes(god);
     if (name.includes('(Legacy)')) {
       const required = data.faction === 'Space Marines' ? SM_LEGACY_DISC_MAP[name] : undefined;
       return required ? c.legacy === required || c.legacy2 === required : !!(c.legacy || c.legacy2);

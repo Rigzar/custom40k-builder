@@ -59,7 +59,7 @@ import { wt } from '../../lib/i18n';
         <div class="restriction-block">
           <div class="restriction-heading">Unit Restrictions</div>
           <ul class="restriction-list">
-            <li>HQ models may not take "once per army" upgrades.</li>
+            <li>Models may not take "once per army" upgrades.</li>
             <li>HQ units and Characters may not exceed 150 pts with upgrades.</li>
             <li>No single unit may exceed 300 pts with upgrades (Troops exempt).</li>
             <li>Squadron units may only field one model per slot.</li>
@@ -72,9 +72,9 @@ import { wt } from '../../lib/i18n';
           <ul class="restriction-list">
             <li>No unit may have a 2+ armour save or better.</li>
             <li>No unit may have a 4+ ward save or better.</li>
-            <li>No unit may have Toughness 8 or better.</li>
+            <li>Only one unit in your army may have Toughness 8. All others may not exceed Toughness 7 through their datasheet, equipment or abilities.</li>
             <li>No weapon may deal Damage 3 or better.</li>
-            <li>No combined armour value of 34+ (Front+Side+Rear).</li>
+            <li>Only one unit in your army may have a combined armour value of 34 (Front + Side + Rear, Quantum Shielding included). All others must stay below it.</li>
           </ul>
         </div>
 
@@ -82,8 +82,10 @@ import { wt } from '../../lib/i18n';
           <div class="restriction-heading">Special Rules</div>
           <ul class="restriction-list">
             <li>One unique Armory item per army.</li>
-            <li>No allies. No Archetypes. Only one Trait.</li>
-            <li>No unit may cast more than one psychic power per turn.</li>
+            <li>Only Archetypes that are available in Skirmish, and only one Trait.</li>
+            <li>Allies use the army's own AOP: 1 Troops unit, plus up to one Elite, Fast Attack or Heavy Support unit.</li>
+            <li>No unit may cast more than one psychic power per turn (prayers, incantations and similar mechanics included).</li>
+            <li>A slot a faction cannot fill because of these restrictions counts as filled for a second AOP.</li>
             <li>Recommended table: 48"×48" to 72"×48".</li>
           </ul>
         </div>
@@ -143,7 +145,7 @@ import { wt } from '../../lib/i18n';
               <tr><td>Dedicated Transport</td><td>0–ᵀ *</td></tr>
               <tr><td>Fortification</td><td>0–1 *</td></tr>
               <tr><td>Flyer</td><td>0–2 *</td></tr>
-              <tr class="row-highlight"><td>Lords of War</td><td>0+ *</td></tr>
+              <tr class="row-highlight"><td>Lords of War</td><td>0+</td></tr>
             </tbody>
           </table>
           <p class="aop-note">ᵀ One per Infantry selection. * Do not have to be filled to get another AOP.</p>
@@ -301,8 +303,8 @@ import { wt } from '../../lib/i18n';
           </div>
           <div class="victory-box">
             <div class="victory-label">Victory Condition</div>
-            <div class="victory-title">Control Table Quarters</div>
-            <p>To control a table quarter, a unit must control the mission objectives inside it. A unit can only occupy one quarter — if spread over more than one, roll randomly. At the end of each battle round, a player scores <strong>200 VP</strong> per controlled table quarter.</p>
+            <div class="victory-title">Control Table Quarters / Attrition</div>
+            <p>To control a table quarter, a unit must control the mission objectives inside it. At the end of each battle round, a player scores <strong>200 VP</strong> per controlled table quarter. Additionally, VP are awarded for destroyed enemy units.</p>
           </div>
         </div>
       </div>
@@ -414,8 +416,8 @@ import { wt } from '../../lib/i18n';
           </div>
           <div class="victory-box">
             <div class="victory-label">Victory Condition</div>
-            <div class="victory-title">Control Objectives / Sabotage Command Post</div>
-            <p>Controlling one objective at end of a battle round scores <strong>200 VP</strong>. If a player occupies the enemy's command post, they win automatically regardless of VP. If both lose their command posts in the same round, the higher VP player wins.</p>
+            <div class="victory-title">Control Objectives / Sabotage Command Post / Attrition</div>
+            <p>Controlling one objective at end of a battle round scores <strong>200 VP</strong>. If a player occupies the enemy's command post, they win automatically regardless of VP. If both lose their command posts in the same round, the higher VP player wins. Additionally, VP are awarded for destroyed enemy units.</p>
           </div>
         </div>
       </div>
@@ -470,8 +472,8 @@ import { wt } from '../../lib/i18n';
           </div>
           <div class="victory-box">
             <div class="victory-label">Victory Condition</div>
-            <div class="victory-title">Control Objectives</div>
-            <p>Controlling one objective at end of a battle round scores <strong>200 VP</strong> (up to 600 VP per round). The player with the most VP at game end wins.</p>
+            <div class="victory-title">Control Objectives / Attrition</div>
+            <p>Controlling one objective at end of a battle round scores <strong>200 VP</strong> (up to 600 VP per round). The player with the most VP at game end wins. Additionally, VP are awarded for destroyed enemy units.</p>
           </div>
         </div>
       </div>
@@ -518,7 +520,7 @@ import { wt } from '../../lib/i18n';
           <div class="victory-box">
             <div class="victory-label">Victory Condition</div>
             <div class="victory-title">Secure Relic / Attrition</div>
-            <p>A creature unit must end a battle round in direct base contact with the relic to control it. The relic moves with the unit (max 6"/round); if any rule would move the unit further, the relic is left behind. The relic can never embark on a transport and is left behind if the controlling unit does so. If the controlling unit is in melee or both sides are in base contact, it is contested. <strong>Scoring starts in the second battle round</strong> — from then on, controlling the relic at the end of a Battle round scores <strong>400 VP</strong>, or <strong>800 VP</strong> if within own deployment zone. Additionally, VP are awarded for destroyed enemy units.</p>
+            <p>A creature unit must end a battle round in direct base contact with the relic to control it. The relic moves with the unit (max 6"/round); if any rule would move the unit further, the relic is left behind. The relic can never embark on a transport and is left behind if the controlling unit does so. If the controlling unit is in melee or both sides are in base contact, it is contested. <strong>Scoring starts in the second battle round</strong> — from then on, controlling the relic at the end of a Battle round scores <strong>400 VP</strong>, or <strong>800 VP</strong> if within own deployment zone. The &ldquo;Objective secured!&rdquo; rule does not work on the relic. Additionally, VP are awarded for destroyed enemy units.</p>
           </div>
         </div>
       </div>
@@ -572,8 +574,8 @@ import { wt } from '../../lib/i18n';
           </div>
           <div class="victory-box">
             <div class="victory-label">Victory Condition</div>
-            <div class="victory-title">Control Objectives</div>
-            <p>At end of each battle round: controlling a side objective scores <strong>200 VP</strong>; controlling the middle objective scores <strong>400 VP</strong>. The player with the most VP at game end wins.</p>
+            <div class="victory-title">Control Objectives / Attrition</div>
+            <p>At end of each battle round: controlling a side objective scores <strong>200 VP</strong>; controlling the middle objective scores <strong>400 VP</strong>. The player with the most VP at game end wins. Additionally, VP are awarded for destroyed enemy units.</p>
           </div>
         </div>
       </div>
@@ -630,8 +632,8 @@ import { wt } from '../../lib/i18n';
           </div>
           <div class="victory-box">
             <div class="victory-label">Victory Condition</div>
-            <div class="victory-title">Control Zones</div>
-            <p>To control a zone, a unit must control the objective inside it. A unit can only occupy one zone — if spread over more than one, roll randomly. At end of each battle round, a player scores <strong>200 VP</strong> per controlled zone.</p>
+            <div class="victory-title">Control Zones / Attrition</div>
+            <p>To control a zone, a unit must control the objective inside it. A unit can only occupy one zone — if spread over more than one, roll randomly. At end of each battle round, a player scores <strong>200 VP</strong> per controlled zone. Additionally, VP are awarded for destroyed enemy units.</p>
           </div>
         </div>
       </div>

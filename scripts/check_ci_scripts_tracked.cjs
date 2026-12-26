@@ -24,12 +24,21 @@ for (let next; (next = queue.pop());) {
   if (file.startsWith('scripts/') && !tracked.has(file) && !OPTIONAL.has(file)) { missing.push(`${file}, used by ${from}`); continue; }
   if (!fs.existsSync(file) || (file.startsWith('scripts/') && file.endsWith('.json'))) continue;
   const code = uncomment(file, fs.readFileSync(file, 'utf8'));
-  for (const m of code.matchAll(/scripts\/[\w./-]+?\.(?:cjs|mjs|js|tsx?|json)\b/g)) queue.push([m[0], file]);
+  for (const m of code.matchAll(/(?<!wiki\/)scripts\/[\w./-]+?\.(?:cjs|mjs|js|tsx?|json)\b/g)) queue.push([m[0], file]);
   if (file.startsWith('scripts/')) for (const m of code.matchAll(/(?:from|require\(|import\()\s*['"](\.\.?\/[^'"]+)['"]/g)) {
     const p = path.posix.join(path.posix.dirname(file), m[1]);
     if (!p.startsWith('scripts/')) continue;
     queue.push([[p, `${p}.ts`, `${p}.cjs`, `${p}.json`].find(x => tracked.has(x) || (fs.existsSync(x) && fs.statSync(x).isFile())) ?? p, file]);
   }
+}
+// A check that opens the sheets or a scratch file passes on the maintainer's PC and breaks on GitHub, where those folders do not exist: it has to be
+// listed as such (check_sheet_tabs_shown was not, 2026-12-26).
+const COPES = new Set(['scripts/check_armory_columns.ts']);   // compares with the sheets only when they are there, and still checks the rest
+const local = JSON.parse(fs.readFileSync('scripts/guards.baseline.json', 'utf8')).needs_local_files;
+for (const f of tracked) {
+  if (!/^scripts\/check_[^/]*\.(ts|cjs)$/.test(f) || !fs.existsSync(f) || local[path.basename(f)] || COPES.has(f) || f === 'scripts/check_ci_scripts_tracked.cjs') continue;
+  const code = uncomment(f, fs.readFileSync(f, 'utf8'));
+  if (/['"`/](?:Codex|\.codex-live|scratch_cx)(?:['"`]|\/[^\s'"`]*)/.test(code)) missing.push(`the sheets or scratch files that ${f} opens: list it in needs_local_files of scripts/guards.baseline.json`);
 }
 for (const m of missing.sort()) console.log(`  FAIL not in the repository: ${m}`);
 console.log(missing.length ? `\n${missing.length} FAILURE(S): git add -f them` : `OK  ${seen.size} files that GitHub runs or reads are all in the repository`);

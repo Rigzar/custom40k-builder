@@ -455,7 +455,7 @@
     {
       "name": "Ghostplate armor",
       "term_compat": false,
-      "desc": "The bearer gains a 5+ ward save.",
+      "desc": "The bearer gains Ward(5+).",
       "p_unit": 3,
       "p_char": 12
     },
@@ -490,7 +490,7 @@
     {
       "name": "Shadow fieldᴷ",
       "term_compat": false,
-      "desc": "The bearer got a 2+ ward save. If the saving throw fails once, the Shadow field can't be used for the rest of the game. Unique.",
+      "desc": "The bearer gets Ward(2+). If the saving throw fails once, the Shadow field can't be used for the rest of the game. Unique.",
       "p_unit": null,
       "p_char": 40
     },
@@ -616,7 +616,7 @@
     {
       "name": "Flickerfield",
       "term_compat": false,
-      "desc": "The model gains a 5+ ward save.",
+      "desc": "The model gains Ward(5+).",
       "p_unit": null,
       "p_char": null,
       "category": "vehicle"

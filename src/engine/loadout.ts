@@ -3,6 +3,7 @@
  * Split out of resolver.ts without changing a line of logic.
  */
 import { withoutCount } from '../utils/numberWords';
+import { weaponMode } from '../utils/weaponName';
 import type { Unit, Model, Weapon, ArmoryItem, FactionData, OptionCondition } from '../types/data';
 import type { RosterEntry, ArmorySelection } from '../types/army';
 import { getActiveVariant, getPromotedModel } from './points';
@@ -12,6 +13,7 @@ export { loadoutClause, loadoutClauseFor } from './loadoutText';
 import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 import { CHAOS_MARKS_GOD_STUBS } from '../types/keywords';
 import type { ResolvedProfile } from './resolvedProfile';
+import type { AllMarks } from './marks';
 
 
 // ── Shared utility ────────────────────────────────────────────────────────────
@@ -159,13 +161,16 @@ export function isOptionAvailable(
   keywords: string[],
   hostFaction?: string | null,
   archetype?: string | null,
-  allMarks = false,
+  allMarks: AllMarks = false,
 ): boolean {
   if (!cond) return true;
   let has: boolean;
   if (cond.scope === 'unit') {
     // A Black Crusade champion (and an Ascended Daemon Prince) has the Mark of EVERY god, so "(Nurgle only)" is open to him (Birdy, Discord 2026-11-21).
-    has = (allMarks && CHAOS_MARKS_GOD_STUBS.includes(cond.keyword.toLowerCase())) || unitHasKeyword(cond.keyword, mark, keywords);
+    const god = CHAOS_MARKS_GOD_STUBS.includes(cond.keyword.toLowerCase());
+    // "If no Mark of Khorne is TAKEN" asks what was bought, not what the model has: the Ascended Daemon Prince's Marks come in its profile.
+    if (allMarks === 'given' && god && cond.type === 'notInstanceOf') return true;
+    has = (!!allMarks && god) || unitHasKeyword(cond.keyword, mark, keywords);
   } else if (cond.scope === 'archetype') {
     has = (archetype ?? '').toLowerCase() === cond.keyword.toLowerCase();
   } else {
@@ -508,8 +513,21 @@ const optionalWeapons = new Map<string, Set<string>>();
   }
   const variantActive = !!getActiveVariant(item, unit);
 
+  // A firing mode the datasheet SELLS: "may be equipped with additional ammunition: Gas shells, +10 points" (Basilisk, Medusa, Siegebreakers). The choice names
+  // the mode, not the weapon, so the mode used to be on the card of a battery that had only paid for the gun. A choice that is a weapon of its own (the
+  // Bikers' "Flamer", beside their Combi-flamer) sells that weapon.
+  const soldModes = new Map<string, Set<string>>();
+  for (const w of unit.weapons) {
+    const mode = weaponMode(w.name)?.toLowerCase();
+    if (!mode) continue;
+    for (const [gi, g] of unit.option_groups.entries()) {
+      for (const c of g.choices) if (c.name.trim().toLowerCase() === mode && !unit.weapons.some(x => wkey(x.name) === wkey(c.name))) soldModes.set(w.name, (soldModes.get(w.name) ?? new Set()).add(c.name));
+      if (!g.choices.length && g.inline_pts != null && new RegExp(`\\bfor ${mode.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(g.header)) soldModes.set(w.name, (soldModes.get(w.name) ?? new Set()).add(`__inline:${gi}`));
+    }
+  }
+
   const hasReplaceGroup = unit.option_groups.some(g => g.replaces && g.replaces.length > 0);
-  if (optionalWeapons.size === 0 && !hasReplaceGroup && zeroCountModelWeapons.size === 0 && variantOnlyWeapons.size === 0) return weapons;
+  if (optionalWeapons.size === 0 && !hasReplaceGroup && zeroCountModelWeapons.size === 0 && variantOnlyWeapons.size === 0 && soldModes.size === 0) return weapons;
 
   const selectedChoiceNames = new Set<string>();
   // Sum of qty taken across ALL groups that replace each weapon name — multiple independent
@@ -623,14 +641,18 @@ const optionalWeapons = new Map<string, Set<string>>();
     // A weapon row that only an Armory item hands out (the Death Guard's Death Cloud sits on the Cataphractii datasheet): no loadout line and no option names it, so without this it counted as a default and showed unbought.
     if (armoryOnly.has(w.name) && !loadoutNames(unit.equipped_with, baseName(w.name)) && !optionalWeapons.has(wkey(w.name))) return false;
     if (replacedWeaponNames.has(w.name)) return false;
-    if (zeroCountModelWeapons.has(w.name)) return false;
+    if (soldModes.has(w.name) && ![...soldModes.get(w.name)!].some(cn => selectedChoiceNames.has(cn))) return false;
     const owningChoices = optionalWeapons.get(wkey(w.name));
+    const bought = !!owningChoices && [...owningChoices].some(cn => selectedChoiceNames.has(cn));
+    // The loadout of a model that is not in the squad hides its weapon, unless the squad has bought the same one: a Voidscarred that swaps
+    // its rifle for a "Shuriken pistol and Power sword" carries what the absent Soul Weaver would have.
+    if (zeroCountModelWeapons.has(w.name)) return bought;
     if (!owningChoices) return true;
     // A weapon that's a default part of equipped_with must always show even if the same weapon
     // name also appears as a swap-upgrade choice (e.g. Ironclad's "Heavy flamer" comes with
     // the Seismic hammer but is also a choice for swapping the Storm bolter — the default copy
     // must not be hidden because the choice copy hasn't been selected).
     if (loadoutNames(unit.equipped_with, baseName(w.name)) && !conditionalGrantWeapons.has(baseName(w.name))) return true;
-    return [...owningChoices].some(cn => selectedChoiceNames.has(cn));
+    return bought;
   });
 }

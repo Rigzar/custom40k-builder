@@ -44,7 +44,7 @@
     ],
     "option_groups": [
         {
-            "header": "For every HQ selection, the army may include one Chosen unit.",
+            "header": "For each HQ selection, one copy of this unit may be taken without occupying an AOP slot.",
             "constraint": {
                 "type": "one"
             },

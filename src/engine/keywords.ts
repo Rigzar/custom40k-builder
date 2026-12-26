@@ -2,11 +2,13 @@ import type { ArmoryItem, Unit } from '../types/data';
 export type { ArmoryItem };
 import { MARK_GLYPHS, type ChaosMark } from '../types/keywords';
 import type { ArchetypeRule } from './archetypes';
+import type { RosterEntry } from '../types/army';
+import { marksOf } from './marks';
 
 /**
  * Expected object fields for functions as types
  */
-type ShortRosterEntry = { factionSource?: string | null; mark?: string | null; ownArmy?: boolean; subfaction?: string | null } | null;
+type ShortRosterEntry = (Partial<Pick<RosterEntry, 'blackCrusadeHQ' | 'optionQty'>> & { factionSource?: string | null; mark?: string | null; ownArmy?: boolean; subfaction?: string | null }) | null;
 type GrantsKeywords = { grantsKeywords?: Array<{ keyword: string; units?: string[]; factions?: string[]; ifKeywords?: string[] }> } | null;
 
 // Re-export so existing consumers don't need to change their import path.
@@ -17,7 +19,6 @@ export { MARK_GLYPHS };
  *
  * Single place that derives armour/mark gates from the existing data encoding.
  * See types/keywords.ts for the typed vocabulary (ChaosMark, ArmourKeyword, MARK_GLYPHS).
- * See types/unit-types.ts for canonical unit type strings.
  * See rules-model/_engine.md §10 and engine/codex_csm/digest.md for full docs.
  */
 
@@ -254,12 +255,9 @@ export function effectiveKeywords(
     ...((unit.abilities ?? []).some(a => /^(?:entourage|herald):/i.test(a)) ? ['Herald'] : []),
     // Role keywords derived from unit name (legacy SM/CD units with empty keywords[])
     ...roleKeywordsFromName(unit.name),
-    ...(entry?.mark ? [entry.mark] : []),
-    // A mark the datasheet fixes (Rubric Marines = Tzeentch, Plague Marines = Nurgle...) is a mark like any chosen one, so it is a keyword too.
-    // The datasheet keywords carry only the Legion ("Thousand Sons"), never the god (DemonGyro, Discord 2026-11-24).
-    ...(unit.locked_mark ? [unit.locked_mark] : []),
-    // The mark an archetype imposes on the whole army (the four cult archetypes) is the unit's mark too, as in the resolver's mark resolution.
-    ...(!unit.locked_mark && rule?.forcedMark ? [rule.forcedMark] : []),
+    // Its Marks, however it came by them: picked, imposed by an archetype, all four (marks.ts), or fixed by the datasheet, whose keyword line
+    // carries only the Legion ("Thousand Sons"), never the god (DemonGyro, Discord 2026-11-24).
+    ...marksOf((entry ?? {}) as RosterEntry, unit, rule?.forcedMark),
     // Dark Eldar "Swords for hire: Add the <Kabal>, <Coven> or <Cult> KEYWORD to the unit": the sub-faction the player picks
     // becomes a real keyword of that unit (only the mercenary units, whose datasheet keyword is "-"; GH#306).
     ...(entry?.subfaction && (unit.keywords ?? []).includes('-') ? [entry.subfaction] : []),
@@ -451,17 +449,13 @@ export interface MarkGateCtx {
    * ki-hh-tcollision-01.
    */
   markless?: boolean;
-  /** The model's effective Chaos Mark (locked / archetype-forced / chosen). */
-  effectiveMark?: string | null;
-  /** The model counts as having EVERY Mark (a Black Crusade champion, an Ascended Daemon Prince). */
-  allMarks?: boolean;
+  /** The Marks the model has (marks.ts). */
+  marks: string[];
 }
 
 /** True when the item requires a Chaos Mark the model doesn't carry (so it cannot be bought). */
 export function isItemMarkBlocked(arm: ArmoryItem, ctx: MarkGateCtx): boolean {
   if (ctx.markless) return false;
   const req = itemRequiredMark(arm.name);
-  if (!req) return false;
-  if (ctx.allMarks) return false;
-  return req !== (ctx.effectiveMark ?? null);
+  return !!req && !ctx.marks.includes(req);
 }

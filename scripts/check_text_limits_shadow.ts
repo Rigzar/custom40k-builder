@@ -15,7 +15,7 @@ import { FACTION_LOADERS } from '../src/data/loaders';
 import { useArmyStore } from '../src/store/army';
 import { validateArmy, computeFreeSlotAdjustments } from '../src/engine/validators';
 import { getArchetypeRule } from '../src/engine/archetypes';
-import { textLimitsOf, textDriven, infantryAnchored } from '../src/engine/textLimits';
+import { textLimitsOf, textDriven } from '../src/engine/textLimits';
 type Any = any;
 const FACTIONS = ['chaos_space_marines', 'chaos_daemons', 'space_marines', 'imperial_guard', 'adeptus_mechanicus', 'adeptus_custodes', 'adeptus_sororitas', 'grey_knights', 'inquisition', 'tau_empire', 'necrons', 'orks', 'eldar', 'dark_eldar', 'genestealer_cults', 'harlequins', 'leagues_of_votann', 'tyranids'];
 const S = () => useArmyStore.getState();
@@ -33,8 +33,6 @@ const total = (f: Any) => (f.hq ?? 0) + (f.elites ?? 0) + (f.fa ?? 0) + (f.hs ??
     const usedWith = (name: string, slot: string, nHq: number, nUnit: number) => { fresh(); S().setPointLimit(2000);
       const plain = Object.entries<Any>(d.units).find(([n, x]) => x.slot === slot && n !== name && !x.advisor && !JSON.stringify(x.option_groups ?? []).includes('does not occupy'))?.[0]; if (!plain || !hq) return NaN;
       for (let i = 0; i < nHq; i++) S().addUnit(hq, 'HQ');
-      // "For each Infantry type unit selection ..." (Commissar) needs Infantry in the army to anchor to.
-      if (infantryAnchored(d.units[name])) { const inf = Object.entries<Any>(d.units).find(([n, x]) => x.slot === 'Troops' && /^infantry$/i.test(String(x.unit_type).trim()))?.[0]; if (inf) for (let i = 0; i < 3; i++) S().addUnit(inf, 'Troops'); }
       for (let i = 0; i < nUnit; i++) S().addUnit(name, slot); for (let i = 0; i < 25; i++) S().addUnit(plain, slot);
       const t = (validateArmy(S() as Any, d) as Any[]).map(x => x.text).find(x => new RegExp('^' + slot + ' over maximum').test(x)) ?? ''; const m = t.match(/\((\d+)\/\d+\)/); return m ? Number(m[1]) : NaN; };
     for (const [name, unit] of Object.entries<Any>(d.units)) {

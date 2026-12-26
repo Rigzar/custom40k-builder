@@ -2,7 +2,7 @@
  * The game's own turn structure, orders, Battleshock and mission scoring, as the Tabletop Simulator table needs them
  * (round tracker, order picker, token reminders, victory-point pad).
  *
- * EVERY line here is copied or condensed from the two rulebooks in Codex/ (Custom40k Core Rules 1.278: "The Battle
+ * EVERY line here is copied or condensed from the two rulebooks in Codex/ (Custom40k Core Rules and Missions: "The Battle
  * Round", "Battleshock", "Reinforcement Phase", "Types of Orders", "Meta Orders", "Initiative Phase", "Weapon types";
  * Custom40k Missions: "Scoring points", "Secondary objectives", "Mission list"), none of it from memory. When a
  * rulebook changes, change it here, re-export, and the table follows: the mod itself carries no rules text.
@@ -115,7 +115,7 @@ export const TTS_GAME = {
   ] as TtsOrder[],
   metaOrders: [
     { name: 'Counter-Attack', prerequisite: 'The unit has the Counter-Attack ability, is declared as a charge target and the charger has declared all targets.', effects: ['It is treated as having successfully executed a Charge order, choosing its Charge bonus before the attacker.'] },
-    { name: 'Defensive Fire', prerequisite: 'The unit is declared as a charge target (after all targets are declared) or an enemy Flyer has been placed on the battlefield.', effects: ['It may fire ranged weapons at the attacking unit with a -1 to hit penalty, and cast basic and normal psychic powers at it or itself.', 'The attacker automatically passes any Leadership test during Defensive Fire.'] },
+    { name: 'Defensive Fire', prerequisite: 'The unit is declared as a Charge or Tank Shock target (after all targets are declared) or an enemy Flyer has been placed on the battlefield.', effects: ['It may fire ranged weapons at the attacking unit with a -1 to hit penalty, and cast basic and normal psychic powers at it or itself.', 'The attacker automatically passes any Leadership test during Defensive Fire.'] },
     { name: 'Hold Your Ground', prerequisite: 'The unit is declared as a charge target (after all targets are declared).', effects: ["It negates the attacker's Charge bonus. If several units are charged, at least 50% of them must use it."] },
     { name: 'Take Cover', prerequisite: 'The unit is selected as a target for a ranged attack or psychic power (after all ranged targets are declared).', effects: ['+1 to Saving throws against ranged attacks until the enemy activation ends.', 'Ranged attacks against it reduce their AT by 1 (minimum 0).'] },
   ] as TtsOrder[],
@@ -125,7 +125,7 @@ export const TTS_GAME = {
     { name: 'Doing Nothing', text: 'A unit does not need to perform every aspect of an order. For example, a unit with Move & Shoot may skip either moving or shooting.' },
     { name: 'Skip Marker', text: 'If one player has more Orders than the other, the player with fewer Orders receives Skip tokens: one for every two Orders of difference, rounded up (a difference of 1, 3, 5... gives 1, 2, 3... tokens). A Skip token may be used instead of activating a unit during your turn, but not two turns in a row; unused tokens are discarded at the end of the battle round.' },
   ],
-  metaNote: 'Defensive Reactions need an order-less unit that has not been activated this round, can never be used while engaged in melee, and remove the unit\'s order afterwards.',
+  metaNote: 'Defensive Reactions need a unit that has not been activated this round, can never be used while engaged in melee, and remove the unit\'s order afterwards: it counts as activated.',
   /** Which weapon type may be used with which order (Core Rules, "Weapon types"). */
   weaponOrders: {
     'Stand & Shoot': { Assault: true, Grenade: true, Heavy: true, Melee: false, Pistol: true, 'Rapid Fire': true },

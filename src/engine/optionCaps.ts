@@ -3,8 +3,10 @@
  * check read it here; each one had its own copy of the sum.
  */
 import type { Unit, OptionGroup, FactionData } from '../types/data';
-import type { RosterEntry } from '../types/army';
-import { groupConstraint, perOwnedWeaponCap } from './points';
+import { isAlliedEntry, type RosterEntry } from '../types/army';
+import type { getArchetypeRule } from './archetypes';
+import { groupConstraint, perOwnedWeaponCap, swarmControllersBonus } from './points';
+import { hqSelections } from './slotUsage';
 import { enforcerWeaponBonus, isSupportSystemGroup, supportSystemCap } from '../lib/supportSystems';
 import { appliesTo, headerCopies, modelsForGroup, perNPool } from './swapPool';
 
@@ -31,7 +33,20 @@ function boughtCopies(unit: Unit, item: RosterEntry, g: OptionGroup): number | n
       ci !== '__inline' && og.choices?.[Number(ci)]?.name.toLowerCase().includes(w.toLowerCase()) ? s + (Number(qty) || 0) : s, 0), 0)));
 }
 
-/** The cap of any counter group, or null for a plain pick-one. `extra` is what an army rule adds to a fixed maximum (T'au Swarm Controllers). */
+/**
+ * What the REST OF THE ARMY adds to a fixed maximum: the third drone of T'au Swarm Controllers, and "Select up to one weapon per HQ selection"
+ * (the Inquisition's bombardments), which goes up with every HQ of the detachment. The unit card and the army check ask here.
+ */
+export function armyExtra(
+  item: RosterEntry, g: OptionGroup, drones: ReadonlyArray<{ name: string }> | undefined, traitPool: readonly string[],
+  army: { army: RosterEntry[]; data: FactionData; rule: ReturnType<typeof getArchetypeRule>; alliedFaction?: string },
+): number {
+  const perHq = /\bper HQ selection\b/i.test(g.header ?? '')
+    ? Math.max(0, hqSelections(army.army, army.data, army.rule, isAlliedEntry(item, army.alliedFaction), army.alliedFaction) - 1) * (g.constraint.max ?? 1) : 0;
+  return perHq + swarmControllersBonus(g, drones, traitPool);
+}
+
+/** The cap of any counter group, or null for a plain pick-one. `extra` is what an army rule adds to a fixed maximum (see armyExtra). */
 export function optionGroupCap(
   unit: Unit, item: RosterEntry, g: OptionGroup, data: FactionData | null, traitPool: string[], extra = 0,
 ): number | null {

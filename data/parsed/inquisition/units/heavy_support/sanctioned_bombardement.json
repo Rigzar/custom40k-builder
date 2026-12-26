@@ -55,7 +55,8 @@
         {
             "header": "Select up to one weapon per HQ selection:",
             "constraint": {
-                "type": "one"
+                "type": "fixed_max",
+                "max": 1
             },
             "choices": [
                 {

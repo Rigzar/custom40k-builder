@@ -7,7 +7,6 @@
  *   armory/mark_*.json   one per Chaos mark (Khorne/Nurgle/Slaanesh/Tzeentch)
  *   armory/legion_*.json one per legacy armory (slug of legacy key)
  *   psychic/disciplines.json, pacts.json, prayers.json
- *   psychic/daemonkin.json   only CSM (Daemonkin archetype tables — not a CD concept)
  *   archetypes.json      { archetypes, legacies, traits }
  *   animosity.json       { animosity, allied }  — only CSM/CD (marks animosity table)
  *
@@ -24,8 +23,10 @@
  */
 
 import { normaliseAbilityList } from './coreRules';
-import type { FactionData } from '../types/data';
+import { addSoldWeaponProfiles } from './soldWeaponProfiles';
+import type { Armory, FactionData, Unit } from '../types/data';
 import { applyTextGates } from './textGates';
+import { applyArmoryColumns } from './armoryColumns';
 import { applyModelRatios } from './modelRatios';
 import { applyDataOverrides, type DataOverrides } from '../engine/dataOverrides';
 import { applyKnightHouseholdRules } from './knightRules';
@@ -37,7 +38,7 @@ const d = (m: Mod) => m.default;
 async function asm(
   units: Mod, general: Mod, archdata: Mod, rules: Mod,
   marks: Record<string, Mod>, legions: Record<string, Mod>,
-  psychic: { pacts?: Mod; prayers?: Mod; daemonkin?: Mod; disciplines?: Mod },
+  psychic: { pacts?: Mod; prayers?: Mod; disciplines?: Mod },
 ): Promise<FactionData> {
   const u = d(units); const a = d(archdata); const r = d(rules);
   const am: Record<string, any> = {};
@@ -63,7 +64,6 @@ async function asm(
     disciplines: d(psychic.disciplines ?? { default: {} }) ?? {},
     pacts: d(psychic.pacts ?? { default: [] }) ?? [],
     prayers: d(psychic.prayers ?? { default: [] }) ?? [],
-    daemonkin: d(psychic.daemonkin ?? { default: {} }) ?? {},
   } as unknown as FactionData;
 }
 
@@ -74,7 +74,7 @@ async function loadFaction(key: string): Promise<FactionData> {
   switch (key) {
 
     case 'chaos_space_marines': {
-      const [u, g, kh, nu, sl, tz, iron, word, alpha, night, black, redc, arch, rules, pacts, prayers, dk, discs] = await Promise.all([
+      const [u, g, kh, nu, sl, tz, iron, word, alpha, night, black, redc, arch, rules, pacts, prayers, discs] = await Promise.all([
         import('../../data/parsed/chaos_space_marines/units/index').then(m => ({ default: { faction: m.faction, slot_to_units: m.slot_to_units, units: m.units } })),
         import('../../data/parsed/chaos_space_marines/armory/general.json'),
         import('../../data/parsed/chaos_space_marines/armory/mark_khorne.json'),
@@ -91,13 +91,12 @@ async function loadFaction(key: string): Promise<FactionData> {
         import('../../data/parsed/chaos_space_marines/animosity.json'),
         import('../../data/parsed/chaos_space_marines/psychic/pacts.json'),
         import('../../data/parsed/chaos_space_marines/psychic/prayers.json'),
-        import('../../data/parsed/chaos_space_marines/psychic/daemonkin.json'),
         import('../../data/parsed/chaos_space_marines/psychic/disciplines.json'),
       ]);
       return asm(u, g, arch, rules,
         { Khorne: kh, Nurgle: nu, Slaanesh: sl, Tzeentch: tz },
         { 'Iron Warriors': iron, 'Word Bearers': word, 'Alpha Legion': alpha, 'Night Lords': night, 'Black Legion': black, 'Red Corsairs': redc },
-        { pacts, prayers, daemonkin: dk, disciplines: discs });
+        { pacts, prayers, disciplines: discs });
     }
 
     case 'chaos_daemons': {
@@ -533,6 +532,19 @@ function normaliseMonsterFlag(data: FactionData): void {
 }
 
 /**
+ * "Can be upgraded to a psyker for +5 points" (Inquisition, Inquisitor): the datasheet prints the psyker's rule for whoever buys it, and the unit
+ * update reads that line as a flag of the unit, so an Inquisitor cast powers, and recited hymns, for free. A role the datasheet SELLS is not one it
+ * has: the resolver gives it when the box is ticked (`effectivePsyker`, `effectivePriest`).
+ */
+function normaliseSoldRoles(data: FactionData): void {
+  for (const unit of Object.values(data.units)) for (const g of unit.option_groups ?? []) {
+    if (g.inline_pts == null) continue;
+    if (/upgraded to a psyker/i.test(g.header)) unit.is_psyker = false;
+    if (/upgraded to a priest/i.test(g.header)) unit.is_priest = false;
+  }
+}
+
+/**
  * The unit update writes a sheet's keyword line "Cultist, Death Guard" as ONE keyword, so the Poxwalkers had neither "Cultist" nor
  * "Death Guard", and the Necron Lord and Cryptek ("Lord, Necron") were not Necrons for Eternal Conquerors (DemonGyro, Discord
  * 2026-11-17; 11 units). Split them here so the script's output format cannot matter, like normaliseMonsterFlag.
@@ -569,6 +581,49 @@ function normaliseMustPickPerModel(data: FactionData): void {
     for (const g of unit.option_groups ?? []) {
       if (g.constraint?.type === 'one' && g.choices?.length && !g.per_model && /^Must pick (?:one|a) weapon from this list/i.test(g.header ?? '')) g.constraint = { ...g.constraint, type: 'every' };
     }
+  }
+}
+
+/**
+ * An option that gives a named rule ("Flickerfield", "Master of Sanctity", the Tyranid Biomorphs) carries that rule's text in the unit files. The
+ * same text is an Armory item or a line of the datasheet, and the copy stayed on the old wording each time the sheet was reworded (96 of 270).
+ * So the option only says WHICH rule it gives: the words are the Armory item's, else the datasheet's own line, else the one line every other
+ * datasheet of the codex prints under that name.
+ */
+export function readGrantedLines(data: FactionData): void {
+  const labelOf = (line: string) => /^([^:]{2,60}):\s/.exec(line)?.[1].trim().toLowerCase().replace(/\u2019/g, "'");
+  const sources = (texts: [string, string][]) => {
+    const by = new Map<string, Set<string>>();
+    for (const [label, text] of texts) by.set(label, (by.get(label) ?? new Set()).add(text));
+    return (label: string) => { const s = by.get(label); return s?.size === 1 ? [...s][0] : undefined; };
+  };
+  const items = Object.entries(data).filter(([k]) => k.startsWith('armory')).flatMap(([, v]) => armoriesIn(v)).flatMap(a => a.equipment ?? []);
+  // The Biomorph lists print how a Biomorph is paid above the list; the Armory entry repeats it before the rule.
+  const armoury = sources(items.filter(i => i.desc).map(i => [i.name.toLowerCase(), `${i.name}: ${i.desc!.replace(/^(?:Basic|Advanced|Special) Biomorph\. Point costs [^.]*\. /, '')}`]));
+  const units = Object.values(data.units);
+  const linesOf = (u: Unit) => (u.abilities ?? []).flatMap(l => { const k = labelOf(l); return k ? [[k, l] as [string, string]] : []; });
+  const codex = sources(units.flatMap(linesOf));
+  for (const u of units) {
+    const own = sources(linesOf(u));
+    for (const g of u.option_groups ?? []) for (const e of [g.effect, ...g.choices.map(c => c.effect)]) {
+      if (!e?.grants_abilities) continue;
+      e.grants_abilities = e.grants_abilities.map(line => { const k = labelOf(line); return (k && (armoury(k) ?? own(k) ?? codex(k))) || line; });
+    }
+  }
+}
+
+/** The armouries in one entry of the loaded codex: the armoury itself, or a table of them (one per Mark, one per Legacy). */
+const armoriesIn = (v: unknown): Armory[] =>
+  !v || typeof v !== 'object' ? [] : 'equipment' in v || 'weapons' in v ? [v as Armory] : Object.values(v).filter(x => x && typeof x === 'object') as Armory[];
+
+/**
+ * Who is an Advisor (Core Rules: "For each HQ selection, one copy of this unit may be taken without occupying an AOP slot") is what the datasheet's
+ * ability line says today. The files carry a hand-set flag from when each sheet wrote the rule in its own words, and three units had lost it. The
+ * Dark Commune still prints the sentence instead of the word.
+ */
+function normaliseAdvisor(data: FactionData): void {
+  for (const unit of Object.values(data.units)) {
+    unit.advisor = (unit.abilities ?? []).some(a => /(^|,\s*)Advisor\s*(,|\.|$)/.test(a) || /\bFor every HQ choice you may buy one .+? unit which doesn't take an Elite slot/i.test(a));
   }
 }
 
@@ -635,6 +690,14 @@ function normaliseWeaponReferences(data: FactionData): void {
   const fixes: Array<{ unit: string; written: string; weaponRow: string }> = [];
   weaponReferenceFixes.set(data, fixes);
   for (const unit of Object.values(data.units)) {
+    for (const w of unit.weapons ?? []) {
+      // "Zephyrglaive        ", "Kin’s wrath warhead" and "Astartes chainswordᴳ": spaces after the name, the curly apostrophe where the options type the
+      // straight one, or the mark of the Armory row (which armour may buy it) copied onto a datasheet whose own loadout line writes the plain name.
+      // Left in, no option finds the weapon it swaps or sells, and the weapon is on the model for free.
+      const plain = w.name.trim().replace(/\s+/g, ' ').replace(/[‘’]/g, "'"), bare = plain.replace(/\s*[ᵀᴳ]+$/, '');
+      const name = bare !== plain && nameKey(unit.equipped_with ?? '').includes(nameKey(bare)) ? bare : plain;
+      if (name !== w.name) { fixes.push({ unit: unit.name, written: w.name, weaponRow: name }); w.name = name; }
+    }
     const byKey = new Map<string, string>();
     for (const w of unit.weapons ?? []) byKey.set(nameKey(w.name), w.name);
     if (byKey.size === 0) continue;
@@ -699,18 +762,23 @@ export const FACTION_LOADERS: Record<string, () => Promise<FactionData>> = Objec
      const data = await loadFaction(k);
      aliasRenamedUnits(data, k);
      normaliseMonsterFlag(data);
+     normaliseSoldRoles(data);
+     normaliseAdvisor(data);
+     readGrantedLines(data);
      normaliseKeywordList(data);
      normaliseWeaponReferences(data);
      normaliseEveryModelPick(data);
      normaliseMustPickPerModel(data);
      linkSharedCapGroups(data);
      applyArmoryModelTypes(data, k);
+     applyArmoryColumns(data, k);
      applyTextGates(data);
      applyModelRatios(data);
      applyIntrinsicAllies(data, k);
      if (k === 'knight_households') applyKnightHouseholdRules(data);
      // The supplements are not regenerated from a sheet by the unit update, so their corrections still apply.
      applyDataOverrides(data, (await getDataOverrides())[k], !['horus_heresy', 'legio_titanicus', 'legion_of_the_damned', 'escalation', 'horus_heresy_loyal', 'horus_heresy_mechanicum', 'knight_households'].includes(k));
+     addSoldWeaponProfiles(data);
      normaliseWeaponAbilities(data);
      return data;
    }])

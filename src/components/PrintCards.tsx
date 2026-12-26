@@ -16,7 +16,7 @@ import type { StatSource } from '../lib/statPipeline';
 import { SLOT_ICONS } from '../assets/slotIcons';
 import { localiseAbility } from '../data/coreRules';
 import { isWeaponTrait, isGrantWeapon } from '../engine/equipMods';
-import { resolveUnitProfile, removedAbilityNames, dropRemovedAbilities } from '../engine/resolver';
+import { resolveUnitProfile } from '../engine/resolver';
 import { selectedAbilities } from '../lib/battleProfile';
 import { weaponBaseName, weaponMode, isModeRow } from '../utils/weaponName';
 import { carriersOf, gainsOf, sameWeapon } from '../lib/weaponRows';
@@ -405,14 +405,14 @@ export function UnitPrintCard({ item, data, armoryData }: { item: RosterEntry; d
                 {unitTypeLabel(lang, u.unit_type)}
               </span>
             )}
-            {effectiveMark && (
-              <span style={{ ...pillBase, background: 'rgba(0,0,0,.3)', border: `1px solid ${color}88`, color: '#fff' }}>
-                {MARK_ICON[effectiveMark] && (
-                  <img src={MARK_ICON[effectiveMark]} alt="" style={{ width: 10, height: 10, filter: 'invert(1)', opacity: .9 }} />
+            {rp.marks.map(mark => (
+              <span key={mark} style={{ ...pillBase, background: 'rgba(0,0,0,.3)', border: `1px solid ${color}88`, color: '#fff' }}>
+                {MARK_ICON[mark] && (
+                  <img src={MARK_ICON[mark]} alt="" style={{ width: 10, height: 10, filter: 'invert(1)', opacity: .9 }} />
                 )}
-                {effectiveMark}
+                {mark}
               </span>
-            )}
+            ))}
             {rp.equippedWith && (
               <span style={{ ...pillBase, background: 'rgba(255,255,255,.08)', border: '1px solid rgba(255,255,255,.13)', color: 'rgba(255,255,255,.75)' }}>
                 {eqText(rp.equippedWithNow ?? rp.equippedWith)}
@@ -655,8 +655,7 @@ export function SimpleUnitCard({ item, data, armoryData }: { item: RosterEntry; 
 
   const storeState = useArmyStore.getState();
   const rp = resolveUnitProfile(item, u, storeState, data);
-  const { pts, variant, weaponTraitMap, injectedAbilities, hiddenUpgradeAbilityLabels, hiddenUpgradeAbilityLines, optionAbilities, equipMods,
-          effectivePsyker, psykerGroupIdx, attachedDrones, keywords } = rp;
+  const { pts, variant, weaponTraitMap, attachedDrones, keywords } = rp;
   const modelsToShow = rp.modelsToShow;
   // Same rule as the unit card: a vehicle that has a printed WS (Greater Blight Drone, Soul Grinder) shows the column.
   const statKeys = u.is_vehicle
@@ -714,51 +713,7 @@ export function SimpleUnitCard({ item, data, armoryData }: { item: RosterEntry; 
       .map(w => ({ ...w, name: `${count}x ${w.name}` })))
   );
 
-  const _shownWeaponBaseNames = new Set(rp.weaponsToShow.map((w: Weapon) => w.name.split(' - ')[0]));
-  const _unselectedOptionalWeapons = new Set<string>();
-  const _allChoiceAbilityTexts = new Set<string>();
-  for (const g of u.option_groups) {
-    for (const c of g.choices) {
-      const parts = c.name.split(/\s*(?:&|\band\b)\s*/i).filter(Boolean);
-      for (const part of (parts.length > 1 ? parts : [c.name])) {
-        if (u.weapons.some((w: Weapon) => w.name.split(' - ')[0] === part) && !_shownWeaponBaseNames.has(part)) {
-          _unselectedOptionalWeapons.add(part.toLowerCase());
-        }
-      }
-      for (const ab of (c.abilities ?? [])) _allChoiceAbilityTexts.add(ab.toLowerCase());
-    }
-  }
-  const _selectedChoiceAbilityTexts = new Set((injectedAbilities as string[]).map((a: string) => a.toLowerCase()));
-  const _hasPsykerOption = psykerGroupIdx >= 0 && !effectivePsyker;
-
-  const abilitiesList = [
-    ...(u.abilities as string[]).map((ab: string) => dropRemovedAbilities(ab, removedAbilityNames(u, item))).filter((ab: string) => {
-      if (ab === '') return false;
-      if (/^\d+$/.test(ab.trim())) return false;
-      const ci = ab.indexOf(':');
-      const label = ci > 0 ? ab.substring(0, ci).trim().toLowerCase() : ab.trim().toLowerCase();
-      if (_unselectedOptionalWeapons.has(label)) return false;
-      // An upgrade's own rules text, printed under the upgrade's name, when that upgrade has not
-      // been bought — the battle-ready sheet showed Tomb Blades' armour upgrade unbought (GH#149).
-      if (hiddenUpgradeAbilityLabels.some((h: string) => h.toLowerCase() === label)) return false;
-      if (hiddenUpgradeAbilityLines.includes(ab)) return false;
-      if (_allChoiceAbilityTexts.has(ab.toLowerCase()) && !_selectedChoiceAbilityTexts.has(ab.toLowerCase())) return false;
-      if (_hasPsykerOption && label === 'psyker') return false;
-      return true;
-    }),
-    ...injectedAbilities.filter(ab => !u.abilities.some((a: string) => a.toLowerCase().includes(ab.toLowerCase()))),
-    ...equipMods.grantedAbilities.filter(ab => !u.abilities.some((a: string) => (a.includes(':') ? a.split(':')[0] : a).trim().toLowerCase() === ab.toLowerCase())),
-    ...optionAbilities.filter(ab => !u.abilities.some((a: string) => a.toLowerCase().includes(ab.toLowerCase()))),
-  ].filter((() => {
-    const seen = new Set<string>();
-    return (ab: string) => {
-      const ci = ab.indexOf(':');
-      const key = (ci > 0 ? ab.slice(0, ci) : ab).trim().toLowerCase();
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    };
-  })());
+  const abilitiesList = selectedAbilities(u, item, rp);
   const ruleNames = abilitiesList.map(rawAb => { const ab = localiseAbility(rawAb); const ci = ab.indexOf(':'); return nm(ci > 0 && ci < 52 ? ab.slice(0, ci) : ab); });
 
   return (

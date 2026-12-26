@@ -56,7 +56,8 @@ async function main() {
       };
       const rp: Any = resolveUnitProfile(e, unit, state, data);
       const injected = (rp.injectedAbilities ?? []).filter((a: string) => /deep strike/i.test(a)).length;
-      const states = (unit.abilities ?? []).some((a: string) => /deep strike/i.test(String(a)));
+      // As an ability of its own ("Deepstrike" on the Daemons' sheets), not a sentence that speaks of it ("deployed via Deep Strike rules", Ophydian Destroyers).
+      const states = (unit.abilities ?? []).some((a: string) => !a.includes(':') && /deep\s*strike/i.test(a));
       const isJump = /jump\s*pack/i.test(String(unit.unit_type ?? ''));
 
       if (isJump) {

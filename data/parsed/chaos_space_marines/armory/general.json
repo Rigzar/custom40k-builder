@@ -234,7 +234,7 @@
       "s": "+3",
       "ap": "-1",
       "d": "1",
-      "abilities": "AT(1), Force weapon",
+      "abilities": "Force weapon",
       "p_unit": null,
       "p_char": 6,
       "armour_compat": [
@@ -260,8 +260,8 @@
       "name": "Hand flamer",
       "term_compat": false,
       "range": "6\"",
-      "type": "Pistol 4",
-      "s": "4",
+      "type": "Pistol 2",
+      "s": "3",
       "ap": "0",
       "d": "1",
       "abilities": "Auto Hit, Sunder(1)",
@@ -425,7 +425,7 @@
       "s": "+3",
       "ap": "-1",
       "d": "1",
-      "abilities": "Deadly(6+), Slow(-1)",
+      "abilities": "-",
       "p_unit": 4,
       "p_char": 6,
       "armour_compat": [
@@ -477,7 +477,7 @@
     {
       "name": "Bionics",
       "term_compat": true,
-      "desc": "The model gains a 6+ ward save.",
+      "desc": "The model gains Ward(6+).",
       "p_unit": 5,
       "p_char": 9,
       "armour_compat": [
@@ -568,7 +568,7 @@
     {
       "name": "Daemonic aura",
       "term_compat": true,
-      "desc": "The model gains the \"Daemon\" ability (Note: a 5+ ward save).",
+      "desc": "The model gains the \"Daemon\" ability (Note: Ward(5+)).",
       "p_unit": 10,
       "p_char": 20,
       "armour_compat": [
@@ -769,7 +769,7 @@
       "requires_keywords": [
         "Infantry"
       ],
-      "desc": "The model gains +1 Toughness, +1 Attack, a 2+ armor save, a 5+ ward save and the abilities \"Deep strike\", \"Massive(1)\" and \"Unyielding\". Only for infantry.",
+      "desc": "The model gains +1 Toughness, +1 Attack, a 2+ armor save and the abilities \"Deep strike\", \"Massive(1)\", \"Unyielding\" and \"Ward(5+)\". Only for infantry.",
       "p_unit": 23,
       "p_char": 46
     },

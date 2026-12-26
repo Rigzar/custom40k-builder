@@ -129,7 +129,7 @@ CD has **ONE armory table** (no separate per-mark armories like CSM). Items are 
     lower hostile Ld / close-combat result by -1 within 18" and -2 within 9".
   - **Tzeentch:** "Warded" ability; character/Monstrous Creature becomes a psyker (knows 1 power from
     any discipline), or if already a psyker manifests + denies one additional power per turn; Vehicles
-    get a Warpflamer (Range 9", Assault 4, S4, AP-1, D1, Flames).
+    get a Warpflamer (Range 9", Assault 4, S4, AP-1, D1, Auto Hit, Sunder(1)).
 - **Favored Units:** a unit with a Mark that **starts the game with a model count equal to the
   deity's sacred number (or a multiple thereof)** counts as favored → squad leaders get **+1 Attack
   and a personal icon**. Squad leaders are single models within a unit that have **sole access to the
@@ -434,7 +434,7 @@ all 5 abilities match production exactly).
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Feculent Gnarlmaw | Fortification (terrain) | — | — | — | 6 | 7 | 5 | — | — | 7 | 6+ | 90 | 1-3 | **Nurgle** | no |
 
-Equipped with **Sickness Blossoms** (6" Assault 4, S4 AP0 D1, Flames + Poison(4+)). No weapon swaps.
+Equipped with **Sickness Blossoms** (6" Assault 4, S4 AP0 D1, Auto Hit + Poison(4+)). No weapon swaps.
 
 **Option-semantics — per unit** (literal text · primitive · status). ✅ enforced · 🟡 points-only ·
 ❌ not modeled.

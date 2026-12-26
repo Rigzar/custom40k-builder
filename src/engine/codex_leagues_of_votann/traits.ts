@@ -115,7 +115,7 @@ export const VOTANN_TRAIT_EFFECTS: Record<string, TraitRule[]> = {
 
   // SOURCE — Trivärg Cyber Implants:
   // "If the unit disembarked from a transport this round, all of its weapons gain the
-  //  'Armor piercing(5+)' ability for this activation."
+  //  'Piercing(5+)' ability for this activation."
   // COST: 5 | 0 | - | -
   'Trivärg Cyber Implants': [
     { type: 'own_text', applies_to: 'all' },

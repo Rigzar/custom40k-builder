@@ -45,7 +45,7 @@ export function AbilityTip({ label, name, description }: { label: string; name: 
         <span
           role="tooltip"
           style={{ position: 'fixed', left: pos.x, top: pos.y, width: Math.min(288, window.innerWidth - 16) }}
-          className="z-[100] block bg-zinc-950 border border-amber-800 text-zinc-200 text-[11px] leading-snug p-2 shadow-lg normal-case font-normal no-underline whitespace-normal text-left"
+          className="z-[100] block bg-zinc-950 border border-amber-800 text-zinc-200 text-[11px] leading-snug p-2 shadow-lg normal-case font-normal no-underline whitespace-pre-line text-left"
         >
           <span className="block text-amber-400 font-semibold mb-0.5">{name}</span>
           {description}

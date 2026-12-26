@@ -26,8 +26,6 @@ export const DARK_ELDAR_COMBAT_DRUGS: CombatDrug[] = [
   { name: 'Serpentin', desc: 'The unit gains +1 to hit rolls in melee.', statMods: [], ability: true },
 ];
 
-export const COMBAT_DRUG_NAMES = DARK_ELDAR_COMBAT_DRUGS.map(d => d.name);
-
 export function getCombatDrug(name: string): CombatDrug | undefined {
   return DARK_ELDAR_COMBAT_DRUGS.find(d => d.name === name);
 }

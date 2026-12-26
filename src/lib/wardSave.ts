@@ -1,5 +1,5 @@
 import { parseInvSaveFromAbilities, countWarded } from '../engine/equipMods';
-import { hiddenUpgradeLines } from './upgradeGroups';
+import { boughtAbilityLines } from './upgradeGroups';
 import { indexGrants } from '../engine/indexEffects';
 
 /**
@@ -53,18 +53,13 @@ export interface WardSources {
   equipAbilities?: string[] | null;
 }
 
-/** How many times the items bought gave the model "Warded". */
-function equipWardedCount(a: string[] | null | undefined): number {
-  return (a ?? []).filter(x => /(^|[^A-Za-z])Warded\b/i.test(x)).length;
-}
-
 /** 0 or 1: the Mark of Tzeentch's "Warded", unless the datasheet already carries its own. Takes the EFFECTIVE mark, locked ones too: a Rubric Marine / Pink Horror has Tzeentch locked and was passed `statModMark`, which is null for those (GH#308). */
 export function markWardedCount(
-  mark: string | null | undefined, blackCrusadeChampion: boolean | null | undefined,
+  marks: string[],
   ownAbilities: string[] | null | undefined,
 ): number {
-  if (mark !== 'Tzeentch' && !blackCrusadeChampion) return 0;
-  return (ownAbilities ?? []).some(a => /(^|[^A-Za-z])Warded\b/i.test(a)) ? 0 : 1;
+  if (!marks.includes('Tzeentch')) return 0;
+  return countWarded(ownAbilities ?? []) ? 0 : 1;
 }
 
 /** "Gains a 6+ ward save, or improves an existing one by +1, to a maximum of 4+." */
@@ -99,8 +94,9 @@ function fromTraitAbilities(traits: Array<{ name: string }> | null | undefined):
  */
 function wardedInstances(src: WardSources): number {
   // An army trait that hands out "Warded" (Space Marines Cursed Founding > Apparitions, GH#346) arrives as an ability NAME too.
-  return (src.markWarded ?? 0) + equipWardedCount(src.equipAbilities) + countWarded(src.abilities ?? []) + countWarded(src.optionAbilities ?? [])
-    + countWarded((src.traitAbilities ?? []).map(t => t.name));
+  // The line of a bought upgrade ("Bladeguard: The model gains the "Warded" ability.") stands in the datasheet AND among the option's abilities: one Warded, not two.
+  const own = src.abilities ?? [], options = (src.optionAbilities ?? []).filter(a => !(a.includes(':') && own.includes(a)));
+  return (src.markWarded ?? 0) + countWarded(src.equipAbilities ?? []) + countWarded(own) + countWarded(options) + countWarded((src.traitAbilities ?? []).map(t => t.name));
 }
 
 /** The save a list of ability lines states, by its number or by the name of an Index rule that is one (Shield of Faith: "The model receives Ward(6+)"). "Warded" is not in it unless asked for. */
@@ -138,45 +134,7 @@ export function wardSources(src: WardSources): {
 export const wardSave = (src: WardSources): number | null => wardSources(src).value;
 
 /**
- * The datasheet abilities that actually apply to THIS roster entry.
- *
- * A datasheet prints its optional wargear's rule text in the same `abilities` block as its innate
- * rules, prefixed with the item's name — "Weavefield crest: The model gains a 4+ ward save." sits
- * one line under "Exo-armor: The model gains a 5+ ward save.", and only the second is free. The
- * Abilities SECTION already hides the unbought ones (`selectedAbilities`, which drops any line
- * whose label matches an unselected choice), but the ward derivation read the raw list, so four
- * units handed out a save you are supposed to pay for: Impulsor/Shield dome, Stormsurge/Shield
- * generator, Voidreavers/Mistshield and Einhyr Hearthguard/Weavefield crest (the last one upgrading
- * a real innate 5+ to a free 4+).
- *
- * Kept here rather than reusing `selectedAbilities` because that needs a fully resolved profile and
- * this needs only the option selections — the unit card derives the ward long before it builds its
- * abilities list.
+ * The datasheet's abilities this entry really has, for the ward save: "Weavefield crest: The model gains a 4+ ward save." sits one line under
+ * "Exo-armor: The model gains a 5+ ward save.", and only the second is free (GH#139; Shield-Captain's Allarus armour, 2026-12-26).
  */
-export function ownWardAbilities(
-  u: { abilities?: string[] | null; option_groups?: Array<{ choices?: Array<{ name: string }> }> | null },
-  item: { optionQty?: Record<number, Record<number, number>> | null },
-): string[] {
-  const unbought = new Set<string>();
-  (u.option_groups ?? []).forEach((g, gi) => {
-    (g.choices ?? []).forEach((c, ci) => {
-      if (!(item.optionQty?.[gi]?.[ci] ?? 0)) unbought.add(c.name.trim().toLowerCase());
-    });
-  });
-  // a bare-name upgrade header and, unbought, the lines under it (Tyranid Norn, GH#235)
-  const hiddenLines = new Set(hiddenUpgradeLines(u, item));
-  const abilities = (u.abilities ?? []).filter(ab => !hiddenLines.has(ab));
-  if (unbought.size === 0) return abilities;
-  return abilities.filter(ab => {
-    const colon = ab.indexOf(':');
-    if (colon < 1) return true;
-    const label = ab.slice(0, colon).trim();
-    if (unbought.has(label.toLowerCase())) return false;
-    // A specialisation prints its own name on a LINE OF ITS OWN above the rule it grants, so the
-    // label spans two lines and matched no choice name. An unbought Magos specialisation
-    // ("Technoarchaeologist" / "Seekers of Divine Arcana", which grants "Warded") therefore
-    // improved the Magos's innate 5+ ward to a free 4+ (GH#139).
-    const firstLine = label.split(/\r?\n/)[0].trim().toLowerCase();
-    return !unbought.has(firstLine);
-  });
-}
+export const ownWardAbilities = boughtAbilityLines;

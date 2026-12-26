@@ -9,7 +9,7 @@ type Any = any;
 (async () => {
   const { FACTION_LOADERS } = await import('../src/data/loaders');
   const { buildTtsExport } = await import('../src/utils/ttsExport');
-  const { hiddenUpgradeLines } = await import('../src/lib/upgradeGroups');
+  const { upgradeLines } = await import('../src/lib/upgradeGroups');
   const d: Any = await (FACTION_LOADERS as Any).tyranids();
   const u = d.units['Norn'];
   let bad = 0;
@@ -26,7 +26,7 @@ type Any = any;
   ok(emissary.wardSave === '4+', `a Norn Emissary has the 4+ Warp Barrier (got ${emissary.wardSave})`);
   ok(!plain.abilities.some((a: string) => /^Warp Barrier/.test(a)) && !plain.abilities.includes('Norn Emissary'), 'the plain Norn lists neither Warp Barrier nor the bare header');
   ok(emissary.abilities.some((a: string) => /^Warp Barrier/.test(a)) && !emissary.abilities.includes('Norn Emissary'), 'the Emissary lists Warp Barrier but not the empty header');
-  const hidden = hiddenUpgradeLines(u, { optionQty: {} });
+  const hidden = upgradeLines(u, { optionQty: {} }).missing;
   ok(hidden.includes('Norn Emissary') && hidden.length === 3, `three lines hidden while unbought (got ${hidden.length})`);
   console.log(bad ? `${bad} FAILED` : 'ok');
   process.exit(bad ? 1 : 0);

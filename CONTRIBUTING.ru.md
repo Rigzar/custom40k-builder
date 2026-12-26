@@ -237,7 +237,7 @@ Inquisition всё ещё не разрешаются ни в какое пра�
 поэтому оба предложения нужно копировать точно как написано.
 
 **Целая фракция** — это не просто выгрузка данных: ей нужны своя папка, запись загрузчика в
-`src/data/loaders.ts` и строка и столбец в матрице союзников в `src/data/alliedMatrix.ts`.
+`src/data/loaders.ts` и строка и столбец в матрице союзников в `src/data/alliedMatrixTable.ts` (+ `FACTION_TO_CODE`, `alliedMatrix.ts`).
 Откройте issue, прежде чем начинать.
 
 ### Структура файлов арсенала
@@ -448,10 +448,14 @@ Units). Больше ничто в приложении не решает, гд�
 | `validation/platoonRatios.ts` | Соотношения группировки Platoon Имперской Гвардии (ki-45b) |
 | `archetypes/base.ts` | Форма `ArchetypeRule` (каждый флаг, который может задать архетип) + значение по умолчанию `BASE` — общее для всех фракций |
 | `archetypes/index.ts` | `ARCHETYPE_RULES` — все архетипы всех фракций по имени |
-| `legacies.ts` | `legacyPowers(codex, legacies)`: психическая сила, которую каждое наследие даёт всем псайкерам, читается из его предложения; `isLegacyPowerList`: группа, в которой напечатаны эти силы, — никогда не дисциплина для выбора; `getLegacyStructuredNotes(faction, name)` читает `codex_<faction>/legacies.ts` каждой фракции |
-| `codex_<faction>/` | Модуль движка на фракцию (по одному) — здесь лежит каждый файл движка этой фракции: `legacies.ts`, `traits.ts`, `resolver.ts`, `validator.ts`, `archetypes/{index.ts,rules.ts}` (когда фракции они нужны), а также `special-abilities.ts` (правила фракции дословно, их читает `scripts/audit_faction_rule_coverage.cjs`) и справка аудита `digest.md` |
+| `legacies.ts` | `legacyPowers(codex, legacies)`: психическая сила, которую каждое наследие даёт всем псайкерам, читается из его предложения; `isLegacyPowerList`: группа, в которой напечатаны эти силы, — никогда не дисциплина для выбора |
+| `codex_<faction>/` | Модуль движка на фракцию (по одному) — здесь лежит каждый файл движка этой фракции: `legacies.ts`, `traits.ts`, `resolver.ts`, `validator.ts`, `archetypes/{index.ts,rules.ts}` (когда фракции они нужны) и справка аудита `digest.md`. Сами правила фракции — в `src/data/factionIndexRules.ts`, он создаётся из таблиц |
 | `dataOverrides.ts` | Админские исправления, применяемые при загрузке; игнорируются для фракций, которые пишет таблица (главнее таблица) |
-| `slotOverrides.ts` | Правила слотов / вариантов, зависящие от записи ростера (`hasAllMarksVariant`, `ascendedKeywordLine`, …) |
+| `slotOverrides.ts` | Правила слотов / вариантов, зависящие от записи ростера (`ascendedKeywordLine`, …) |
+| `marks.ts` | Какие Marks of Chaos есть у отряда (`marksOf`, `allMarksOf`, `hasAllMarksVariant`) |
+| `itemPrice.ts` | Сколько предмет Armory стоит для этого покупателя: единственное место, где выбирается столбец цены |
+| `codex_imperial_guard/officerOrders.ts` | Orders офицеров Imperial Guard, сгруппированные как в таблице |
+| `grantText.ts` | Что текст правила даёт носителю постоянно, а что лишь иногда или другим |
 | `skirmishRules.ts`, `navyRules.ts`, `legendaryRetinue.ts` | Состав союзников в Skirmish (1 Troops + не более 1 Elite / Fast Attack / Heavy Support, архетипы с `skirmish: true`); «Warrant of Trade» Imperial Navy (союзные слоты x2); Legendary Retinue (HQ Navy / Инквизиции: до 4 пехотных моделей HQ других кодексов в одном слоте HQ); `skirmishPrintedStats` / `skirmishBarredAtStart`: часть ограничений Skirmish, считываемая с карточки (спасбросок 2+, Ward 4+, Стойкость выше 8, броня выше 34); общая для валидатора и этого переключателя, чтобы они не расходились. |
 | `transportGate.ts`, `deploymentUpgrades.ts`, `traitEffects.ts`, `engagements.ts`, `sourceCompare.ts` | Допустимость транспорта; цены Webway strike / Lightning strike / Tellyporta; эффекты черт; лимиты Skirmish / Pitched / Epic; сравнение юнита с источником |
 | `catalogueFilter.ts` | Панель фильтров каталога отрядов: читает ключевые слова, названия способностей, способности оружия и группу опций Метки из датащита; используется в `SlotPanel.tsx` |
@@ -623,9 +627,8 @@ npx jiti scripts/check_faction_shapes.ts
 
 ### Правило фракции ПОДКЛЮЧЕНО или только записано? (`scripts/audit_faction_rule_coverage.cjs`)
 
-Каждый `codex_<faction>/special-abilities.ts` хранит правила фракции дословно. Проверка спрашивает про
-каждое: встречается ли его ИМЯ там, где движок мог бы НА НЕГО ДЕЙСТВОВАТЬ? Документация
-(`special-abilities.ts`, `keywords.ts`, `src/data/`, справки rules-model) не считается.
+Скрипт берёт каждое правило каждого Index (`src/data/factionIndexRules.ts`), каждый Архетип, Legacy и Trait и спрашивает про каждое:
+встречается ли его ИМЯ там, где движок мог бы НА НЕГО ДЕЙСТВОВАТЬ? `src/data/` и `src/types/` не считаются.
 
 ```
 node scripts/audit_faction_rule_coverage.cjs            # сводка по фракциям
@@ -727,19 +730,17 @@ npx tsx scripts/check_objective_secured_allies.ts
 и `effectiveSlot` читает его, а не `unit.slot` — первый запуск этого guard провалил собственный контроль
 Troops из-за этого, и именно для этого контроль и нужен.
 
-### Союзники: матрица и союзный детачмент (`check_ally_matrix_vs_core.cjs`, `check_allied_rules.ts`)
+### Союзники: матрица и союзный детачмент (`check_rulebook_sections.cjs`, `check_allied_rules.ts`)
 
 Раздел «Allies» в Core Book даёт конструктору списков четыре вещи; остальное (ауры, какой
 транспорт кого может везти, проверка Leadership Desperate Allies) происходит за столом.
 
 ```
-node scripts/check_ally_matrix_vs_core.cjs "<core rules text dump>"
+node scripts/check_rulebook_sections.cjs
 npx tsx scripts/check_allied_rules.ts
 ```
 
-Первый сравнивает все 289 ячеек `src/data/alliedMatrix.ts` с сеткой 17×17 из книги правил.
-**Следите за шаблоном столбцов при правках:** `SM` без левой границы совпадает внутри `CSM:'R'`,
-из-за чего первый запуск показал 13 неверных ячеек, все в столбце SM, на корректных данных.
+Первый сравнивает каждую ячейку `src/data/alliedMatrixTable.ts` (единственная таблица, её читают приложение и вики) с книгой правил.
 Семь архетипов ПЕРЕПИСЫВАЮТ строку матрицы; у них свой guard —
 `check_ally_matrix_overrides.ts`.
 
@@ -873,6 +874,16 @@ npx tsx scripts/check_unit_types.ts
 ### Правила из текста карточки: ward save, бонус дальности, «не платит за трейты»
 
 - **Ward save.** Единственный читатель: `wardSaveIn` (`src/engine/equipMods.ts`). Ward, действующий только в определённый момент или против некоторых атак ("as long as", "while within 3\"", "against ranged attacks", "once per game"), не является ward модели и остаётся текстом.
+- **Чьё это и когда?** `grantText.ts` читает по предложениям текст каждого предмета, опции, Trait и способности. В профиль попадает только то, что у носителя есть всегда; "a chosen unit gains...", "once per game..." и "against ranged attacks" остаются текстом. Новую формулировку добавляйте туда, а не в экран, где она показана неверно. Проверка: `check_own_ability_lines.ts`.
+- **Что есть у отряда, на всех экранах.** `ownAbilityLines` (`src/lib/battleProfile.ts`) — единственный список строк способностей отряда: строки карточки без некупленных улучшений (`upgradeLines`, `src/lib/upgradeGroups.ts`) плюс купленные. Его используют карточка, печать, Battle View и экспорт в Tabletop.
+- **Какие у него Marks?** Спрашивайте `marksOf` (`src/engine/marks.ts`); не пишите `unit.locked_mark ?? item.mark`. У Ascended Daemon Prince и чемпиона Black Crusade есть все четыре. Проверка: `check_marks_one_answer.ts`.
+- **Сколько это стоит?** Спрашивайте `itemPrice` (`src/engine/itemPrice.ts`). Для кого каждая напечатанная цена (персонаж, monstrous creature, техника, Dynasty Scion...), записано в `src/data/armoryColumns.ts` по заголовку каждой вкладки Armory; вики печатает те же заголовки (`wiki/src/lib/armoryPrice.ts`). Проверка: `check_armory_columns.ts`.
+- **Правило формулируется один раз.** Подсказка к правилу кодекса — это строка его вкладки Index (`INDEX_WORDED` в `src/data/coreRules.ts`); не пишите вторую версию. Проверка: `check_rules_one_text.ts`.
+- **Написанные вручную сводки устаревают.** Страницы Core Rules и Missions в вики, Полевой справочник (`CheatSheetModal.tsx`) и `src/data/ttsGame.ts` набраны вручную. `check_rulebook_sections.cjs` хранит отпечаток каждого раздела книги правил и при изменении называет тексты, которые нужно перечитать; перечитайте их и запустите его с `--update`.
+- **Когда пересобирается вики?** `wiki/scripts/should-skip-build.sh` сравнивает всё с последнего развёртывания вики с файлами, которые она копирует (`node wiki/scripts/vendor.mjs --list`). Проверка: `check_wiki_rebuild.cjs`.
+- **"One weapon gains..."** Какое оружие может улучшить предмет, читают `weaponTargetKind` / `requiresWeaponTarget` (`src/engine/equipMods.ts`), а что он даёт — `readChosenWeaponEffect`. Новая формулировка добавляется туда, а не в список названий. `check_weapon_target_items.ts` покупает каждый такой предмет и смотрит на строку оружия.
+- **Что продаёт опция.** `src/data/soldWeaponProfiles.ts` даёт карточке профиль из Armory для оружия, которое лист продаёт без собственной строки. `check_sold_weapon_profiles.ts` покупает каждую опцию и проверяет, что платные боеприпасы не видны до покупки. `check_archetype_slots.ts` проверяет каждую фразу архетипа, меняющую слот.
+- **Прежде чем убрать падающую проверку, прочитайте таблицу.** Две проверки, убранные в ноябре как устаревшие, были правы: одна из них ловила ошибку с Ascended Daemon Prince.
 - **Бонус дальности от трейта.** Используйте `weapon_range` (всё дальнобойное оружие) или `weapon_range_by_name` (оружие, названное в таблице, сравнивается по названию). Не оставляйте увеличение дальности только фразой `unit_ability`.
 - **"They do not pay points for any army traits".** `paysNoTraitPoints` (`src/engine/textLimits.ts`) читает эту фразу из карточки; отряд сохраняет трейты и не платит за них.
 - **"Can not be selected without having an Overlord in the army."** Читается в любой карточке, где есть эта фраза (`requires`), без списка. Lord, купивший "upgraded to an Overlord", считается Overlord (`entryNames`). `check_sheets_vs_data.cjs` сообщает об ограничении, которого нет в данных ("rule line not in the app"): добавьте строку в конец `option_groups` отряда. "Can't be selected without a Platoon Command Squad." — та же фраза для отряда, который должен быть к нему привязан: `platoonRatios.ts` проверяет привязку, а архетип снимает требование через `waivesRequiredUnit`.
@@ -906,6 +917,9 @@ npx tsx scripts/check_unit_types.ts
 То, что делает правило Index, Trait, наследие или архетип, читается из его предложения, и карточка печатает именно это предложение. Никогда не пишите в коде пересказ правила.
 
 - `src/engine/indexEffects.ts`: «Special rules» из Index (`src/data/factionIndexRules.ts`, создаётся командой `node scripts/gen_index_rules.cjs --write` после `fetch_codex.cjs`). `armyResource` считает «for every 500 points of game size». `src/engine/alliedSecured.ts`: «Objective secured!» союзника. Проверка: `check_index_rules.ts`.
+  Та же команда читает правила, напечатанные в кодексе на отдельной вкладке (Acts of Faith, Animosity of the Gods, Legendary Retinue, таблицы Daemonkin); `check_sheet_tabs_shown.cjs` выдаёт ошибку, если вкладки нет ни на одном экране. Архетип описывается только своим `desc` из таблицы: не пишите рядом заметок.
+- `src/engine/say.ts`: фраза, которую показывает движок (почему юнит недоступен, какие юниты не занимают слот), это `say('key', {...})`, а не английский текст в коде. `check_validator_messages_translated.cjs` читает движок и экраны, `check_army_texts_translated.ts` читает тексты таблиц.
+- `src/engine/optionCaps.ts` (`armyExtra`): что остальная армия добавляет к лимиту опции, например «one weapon per HQ selection».
 - Таблицы Traits (`codex_<faction>/traits.ts`): только эффекты. `{ type: 'own_text' }` печатает предложение листа; `namedOwnText` (`src/engine/loadout.ts`) делает то же для предмета или силы, `markAbilityLine` (`src/lib/markMods.ts`) — для Mark. Проверка: `check_own_words.ts`.
 - `src/engine/closedArmory.ts`: что куплено в Armory, которая больше не открыта (Mark, наследие, Trait, архетип), для всех кодексов и обоих отрядов. Проверка: `check_closed_armories.ts`.
 - `src/engine/borrowedDaemonWeapon.ts`: Daemon weapon из «Path of Damnation».
@@ -1027,7 +1041,7 @@ npx tsx scripts/_gitfinda_time_test.ts    # математика часовых 
   - вы добавляете новую молитву, появляющуюся только с Legacy of the Crusader (добавьте в `SM_CRUSADER_PRAYERS`).
   - вы переименовываете существующее наследие или дисциплину SM.
 - **"All Psykers know the "X" psychic power in addition."** (Grey Knights, Genestealer Cults): править нечего. `legacyPowers` в верхнеуровневом `legacies.ts` читает предложение и находит силу в кодексе. Проверка: `check_legacy_powers.ts`.
-- **`codex_<faction>/legacies.ts`** — правьте для правил доступа к арсеналу наследия или ограничений меток фракции (например, `CSM_LEGACY_NOTES` в `codex_csm/legacies.ts`).
+- **`codex_<faction>/legacies.ts`** — правьте для правил доступа к арсеналу наследия или ограничений меток фракции.
 
 Если вы добавляете новую фракцию с дисциплинами, закрытыми наследием, создайте файл `codex_<faction>/legacies.ts` по тому же образцу, подключите его в `PsychicModal.tsx` и зарегистрируйте в карте `FACTION_LEGACY_NOTES` верхнеуровневого `legacies.ts`, если нужен ещё и вывод структурированных заметок.
 
@@ -1047,7 +1061,6 @@ data/parsed/
       disciplines.json   Массив психических дисциплин
       prayers.json       Молитвы/инвокации
       pacts.json         Игровые механики (например Blood Tithe, таблица Daemonkin)
-      daemonkin.json     Таблица призыва Daemonkin
     archetypes.json      { archetypes[], legacies[], traits[] }
     animosity.json       { animosity, allied }   <- только CSM/CD (таблица вражды меток)
     unit-notes.md        комментарии из шапок, которые несли старые .ts-файлы
@@ -1064,7 +1077,7 @@ data/parsed/
 3. Добавьте `case '<faction>'` в `src/data/loaders.ts`, который загружает файлы и вызывает `asm(...)`.
 4. Добавьте ключ в `FACTION_LOADERS` внизу `loaders.ts`.
 5. Зарегистрируйте фракцию в `src/data/factionCatalog.ts` (список `CATEGORIES`, питающий сетку карточек, переключатели доступности в админке и значки версий кодекса) и добавьте её сокращение / категорию в `src/components/FactionSymbol.tsx`.
-6. При необходимости добавьте правила движка: `src/engine/codex_<faction>/` (resolver, archetypes, traits, legacies, validator). Также добавьте фракцию в `src/data/alliedMatrix.ts` и, для обновления из таблиц, в `UnwiseGetData/factions.csv`.
+6. При необходимости добавьте правила движка: `src/engine/codex_<faction>/` (resolver, archetypes, traits, legacies, validator). Также добавьте фракцию в `src/data/alliedMatrixTable.ts` (+ `FACTION_TO_CODE`, `alliedMatrix.ts`) и, для обновления из таблиц, в `UnwiseGetData/factions.csv`.
 
 ### С чего начать / как помочь
 
@@ -1208,11 +1221,6 @@ data/parsed/
 **`psychic/prayers.json`** — молитвы / инвокации:
 ```json
 []
-```
-
-**`psychic/daemonkin.json`** — игровая таблица daemonkin (для фракций Хаоса):
-```json
-{}
 ```
 
 > **После добавления любого файла:** откройте `src/data/loaders.ts`, найдите `case` фракции и убедитесь, что новый файл импортирован и передан в `asm()`. Файлы, которые загрузчик никогда не импортирует, приложение никогда не загружает — одного файла недостаточно.

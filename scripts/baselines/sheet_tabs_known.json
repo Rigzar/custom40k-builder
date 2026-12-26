@@ -1,0 +1,5 @@
+{
+ "Index": "its rules are factionIndexRules.ts, compared with the sheet by gen_index_rules.cjs",
+ "Army Customisation": "archetypes, legacies and traits, compared by check_sheets_vs_data.cjs",
+ "General psychic disciplines": "a link to the sheet every codex shares: src/data/generalDisciplines.ts, compared by check_sheets_vs_data.cjs"
+}

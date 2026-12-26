@@ -87,7 +87,7 @@ export function validatePlatoonRatios(ctx: ValidatePlatoonRatiosCtx): void {
     const engMax = slot === 'HQ' ? hqLimits[1] : eng.aop[slot][1];
     // Summoning only keeps the Daemons out of the MINIMUM ("can not be used to fulfill mandatory AOP selections"): they fill the slot like any other
     // unit. Leaving them out here too let a cult army field any number of Greater Daemons in one AOP.
-    const rawUsed = getSlotUsage(state.army, data, slot, rule, state.alliedFaction, alliesShareAop ? undefined : false, state.engagement, undefined, undefined, state);
+    const rawUsed = getSlotUsage(state.army, data, slot, rule, state.alliedFaction, alliesShareAop ? undefined : false, state.engagement);
     // Skirmish (Missions, Unit Restrictions): "All units occupy an Army Organisation slot, even if
     // their rules state otherwise." That is every free-slot mechanism in the game, not only the
     // Advisor one getSlotUsage already switches off — Royal Court, the Daemon heralds, Geminae

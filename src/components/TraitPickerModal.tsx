@@ -6,20 +6,20 @@ import { traitClash } from '../engine/traitScope';
 import type { Trait } from '../types/data';
 
 /** "5*" -> "+5 pts/W per unit", "0" -> "free (per unit)", "-"/null -> not shown at all. */
-export function formatTraitCost(raw: string | null | undefined, label: string): string | null {
+export function formatTraitCost(raw: string | null | undefined, label: string, t: (k: TranslationKey) => string): string | null {
   if (!raw || raw === '-' || raw.toLowerCase() === 'special') return null;
   const perW = raw.trim().endsWith('*');
   const num = raw.replaceAll('*', '').trim();
-  if (num === '0') return `free (${label})`;
+  if (num === '0') return tpl(t('traitFreeFor'), { who: label });
   return `+${num}${perW ? ' pts/W' : ' pts'} ${label}`;
 }
 
 export function traitCostParts(tr: Trait, t: (k: TranslationKey) => string): string[] {
   return [
-    formatTraitCost(tr.pts_unit, t('perUnit')),
-    formatTraitCost(tr.pts_monster, t(!tr.pts_veh ? 'perMonsterVehicle' : 'perMonster')),
-    formatTraitCost(tr.pts_veh, t('perVehicle')),
-    formatTraitCost(tr.pts_char, t('perCharacter')),
+    formatTraitCost(tr.pts_unit, t('perUnit'), t),
+    formatTraitCost(tr.pts_monster, t(!tr.pts_veh ? 'perMonsterVehicle' : 'perMonster'), t),
+    formatTraitCost(tr.pts_veh, t('perVehicle'), t),
+    formatTraitCost(tr.pts_char, t('perCharacter'), t),
   ].filter((s): s is string => s !== null);
 }
 

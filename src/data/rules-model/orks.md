@@ -68,8 +68,8 @@
   max (≥8"). In Skirmish the effect lasts one round." The defining Ork army-wide rule.
 - **Mob** (Index): Leadership scaling by squad size (+1 Ld per 5 models; Fearless at 20+; depleted
   units may merge with another Mob unit). The Ork horde mechanic.
-- **Dakka Dakka Dakka** (Index): "Reduce total ranged to-hit penalty by -1 (min 0). Not for Barrage/
-  Explosive." Army-wide.
+- **Dakka Dakka Dakka** (Index): "Reduce total ranged to-hit penalty by -1 (min 0). Blast(x) weapons do
+  not benefit." Army-wide.
 - **Tellyporta** (Index): "For every 1000 points, a unit may Deep Strike for +1/+4 per Wound/Hull
   Point. All Ork units have this rule." (Same shape as Custodes Lightning strike / GK Teleport
   strike — but on ALL units.)

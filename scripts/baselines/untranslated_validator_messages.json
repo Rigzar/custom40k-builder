@@ -3,5 +3,16 @@
  "Cybernetica units need ${need} model",
  "may not take an Allied Detachment",
  "choose three Legacies. Every unit then belongs to one of the three",
- "choose the bonus of its characters and champions"
+ "choose the bonus of its characters and champions",
+ "is equipped with: ${items}",
+ "Only for ${only}",
+ "Legion (draft)",
+ "aria-label=\"Legion\"",
+ "No Legion chosen",
+ "An army without a Legacy may choose its Legion",
+ "Allegiance (draft)",
+ "aria-label=\"Allegiance\"",
+ "Leader bonus",
+ "Choose one",
+ "Codex reader"
 ]

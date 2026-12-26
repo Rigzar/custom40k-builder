@@ -99,7 +99,7 @@
     ],
     "option_groups": [
         {
-            "header": "One Crisis Honor Guard may be selected for each HQ selection.",
+            "header": "For each HQ selection, one copy of this unit may be taken without occupying an AOP slot.",
             "constraint": {
                 "type": "one"
             },

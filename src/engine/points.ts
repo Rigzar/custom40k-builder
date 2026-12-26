@@ -2,7 +2,7 @@ import { isAlliedEntry } from '../types/army';
 import type { Unit, Model, FactionData, OptionGroup, Constraint } from '../types/data';
 import type { RosterEntry, ArmorySelection, ArmyState } from '../types/army';
 import { getArchetypeRule, promotionFragment } from './archetypes';
-import { hasAllMarksVariant } from './slotOverrides';
+import { hasAllMarksVariant } from './marks';
 import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade, deploymentUpgradeCost } from './deploymentUpgrades';
 import { expandWholeUnitChoices } from './swapPool';
 import { effectiveKeywords } from './keywords';

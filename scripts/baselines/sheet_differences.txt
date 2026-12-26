@@ -2,7 +2,6 @@ adeptus_custodes > Shield-Captain > option choice "castellan axe" missing from p
 adeptus_custodes > Shield-Captain > option choice "relic castellan axe" not in the ods
 adeptus_custodes > Shield-Captain > option choice "relic sentinel blade & storm shield" not in the ods
 adeptus_custodes > Shield-Captain > option choice "sentinel blade; storm shield" missing from production
-adeptus_mechanicus > Armory > Stasis field > text differs > The model may use its Stasis field once per game to receive Ward(2+) until its next activation. It can't use any weapons or abilities while the Stasis field is active.
 adeptus_sororitas > Acts of Faith > Devout Grip > power not in the app
 adeptus_sororitas > Acts of Faith > Divine Guidance > power not in the app
 adeptus_sororitas > Acts of Faith > Divine Intervention > power not in the app
@@ -11,9 +10,9 @@ adeptus_sororitas > Acts of Faith > Light of the Emperor > power not in the app
 adeptus_sororitas > Acts of Faith > Ressurection > power not in the app
 adeptus_sororitas > Acts of Faith > Spirit of the Martyr > power not in the app
 adeptus_sororitas > Acts of Faith > The Passion > power not in the app
+adeptus_sororitas > Armory > Combi flamer * - Flamer > weapon profile differs > 9" | Assault 1 | 4 | 0 | 1 | Auto Hit, Combi, Sunder(1)
 adeptus_sororitas > Celestian Squad > ability not matched: Upgrades:
 adeptus_sororitas > Celestian Squad > rule line not in the app > For every 5 models, two Celestians may be eqipped with:
-chaos_space_marines > Armory > Terminator armor > text differs > The model gains +1 Toughness, +1 Attack, a 2+ armor save and the abilities "Deep strike", "Massive(1)", "Unyielding" and "Ward(5+)". Only for infantry.
 chaos_space_marines > Big Mutants > ability not matched: Upgrades:
 chaos_space_marines > Chaos Land Raider > option choice "havoc launcher" not in the ods
 chaos_space_marines > Chaos Land Raider Sonic > option choice "havoc launcher" not in the ods
@@ -36,8 +35,6 @@ chaos_space_marines > Traitor Guard > option choice "chainsword & laspistol" not
 chaos_space_marines > archetypes > Legion CSM > not in the sheet
 chaos_space_marines > archetypes > Legion CSM draft > not in the sheet
 chaos_space_marines > archetypes > Legiones Astartes > not in the app
-dark_eldar > Armory > Shadow fieldᴷ > text differs > The bearer gets Ward(2+). If the saving throw fails once, the Shadow field can't be used for the rest of the game. Unique.
-eldar > Armory > Graceful avoidance > text differs > The model and its unit have Ward(4+) against melee attacks.
 eldar > Crimson Hunter > option choice "bladestorm" not in the ods
 eldar > Crimson Hunter > option choice "burning heat" not in the ods
 eldar > Crimson Hunter > option choice "crack shot" not in the ods
@@ -257,7 +254,6 @@ imperial_guard > Special Weapon Squad > option choice "las pistol & close combat
 imperial_guard > Veterans > option choice "las pistol & close combat weapon" not in the ods
 imperial_guard > Wyvern > option choice "twin heavy stubber" not in the ods
 imperial_guard > Wyvern > option choice "twin-linked heavy stubber" missing from production
-imperial_navy > Armory > Terminator armor > text differs > The model gains +1 Toughness, +1 Attack, 2+ armor save and the abilities "Massive(1)", "Deep strike" and "Unyielding", "Ward(5+)". Infantry only.
 imperial_navy > Breachers > option choice "cat unit" not in the ods
 imperial_navy > Breachers > option choice "demolition charge & gheistskull" not in the ods
 imperial_navy > Impressed Ogryns > option choice "carapace armor" not in the ods
@@ -268,7 +264,7 @@ imperial_navy > Valkyrie > option choice "two heavy bolters" missing from produc
 imperial_navy > Valkyrie > option choice "two hellstrike missiles" missing from production
 imperial_navy > Valkyrie > option choice "two multiple rocket pods" missing from production
 imperial_navy > Voidsmen > option choice "carapace armor" not in the ods
-inquisition > Armory > Terminator armor > text differs > The model gains +1 Toughness, +1 Attack, 2+ armor save and the abilities "Massive(1)", "Deep strike", "Unyielding" and "Ward(5+)". Infantry only.
+inquisition > Armory > Hell rifle > weapon profile differs > 36" | Heavy 1 | 6 | -2 | 2 | Armour piercing(5+), Suppression(6)
 inquisition > Inquisitor > option choice "priest" missing from production
 inquisition > Inquisitor > option choice "psyker" missing from production
 inquisition > Land Raider Prometheus > option choice "multi-melta" not in the ods
@@ -417,7 +413,6 @@ space_marines > Space Marine psychic disciplines > Darkness Within > effect diff
 space_marines > Space Marine psychic disciplines > Maw of the World Wolf > effect differs > Draw a straight 1" wide line from the caster in any direction. All creatures touched by the line must pass an initiative test or suffer one Mortal Wound. Vehicles suffer an automatic Hull point loss with not save allowed.
 space_marines > Space Marine psychic disciplines > Wrack and Ruin > effect differs > The enemy unit must make two Dangerous Terrain test.
 space_marines > Techmarine > rule line not in the app > One Techmarine per army May be upgraded to a Master of the Forge for +15 points.
-space_marines > archetypes > 1st Company > text differs > The army may only consist of the following units: - 1x Captain Dreadnought or 1x Lieutenant, 1x Chaplain or 1x Chaplain Dreadnought, 1x Emperor's Champion, 1x Librarian or 1x Librarian Dreadnought - 1x Ancient, 1x Apothecary, Deathwing Knights, Dreadnoughts (including variants), Honor Guard, 1x Judiciar, 1x Company Champion, Terminators, 1x Techmarine - Land Raider (including variants), Repulsor (including variants) - Drop Pods - HQ models must gain their "once per army" upgrade, if possible. - Deathwing Knights, Honor Guard and Terminators may be taken as Troops. - Honor Guard units are not limited to 1x per HQ selection anymore but must have a minimal squad size of 5 models and can never make use of the "Squadron" ability. - All units gain the special rule "Objective secured!".
 space_marines > archetypes > Legion SM > not in the sheet
 space_marines > archetypes > Legion SM draft > not in the sheet
 space_marines > archetypes > Legiones Astartes > not in the app
@@ -563,4 +558,3 @@ tyranids > Hive Tyrant > rule line not in the app > One Hive Tyrant per army can
 tyranids > Lictor Brood > ability not matched: Upgrades:
 tyranids > Norn > ability not matched: Upgrades:
 tyranids > Trygon > ability not matched: Upgrades:
-tyranids > Zoanthrope Brood > option choice "resonator" not in the ods

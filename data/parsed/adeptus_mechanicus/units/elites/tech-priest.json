@@ -79,7 +79,7 @@
             "is_unique_per_army": false
         },
         {
-            "header": "For each HQ selection, one Tech-Priest may be selected that does not occupy an Elite slot.",
+            "header": "For each HQ selection, one copy of this unit may be taken without occupying an AOP slot.",
             "constraint": {
                 "type": "one"
             },

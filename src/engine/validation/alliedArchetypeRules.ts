@@ -7,16 +7,16 @@ import type { Engagement } from '../engagements';
 import type { ValidationItem } from '../validators';
 import type { FactionData } from '../../types/data';
 import type { ArmyState } from '../../types/army';
-import { computeUnitPoints, resolveUnit, effectiveArchetypeFor, effectiveLegacyFor, effectiveRuleFor, groupConstraint, swarmControllersBonus, factionForEntry } from '../points';
+import { computeUnitPoints, resolveUnit, effectiveArchetypeFor, effectiveLegacyFor, effectiveRuleFor, groupConstraint, factionForEntry } from '../points';
 import { t } from '../../i18n';
 import { getEffectiveSlotFor } from '../archetypes';
 import { findArmoryItem, resolveUnitProfile } from '../resolver';
 import { modsForModel } from '../../lib/modelStats';
 import { enforcerWeaponBonus, enforcerCount, supportSystemCap, supportSystemsOwned } from '../../lib/supportSystems';
-import { wardSaveIn } from '../equipMods';
-import { parseEquipMods, isUniqueItem } from '../equipMods';
+import { parseEquipMods, isUniqueItem, requiresWeaponTarget, wardSaveIn } from '../equipMods';
 import { choicesTaken, expandWholeUnitChoices, isWholeUnitChoice, overdrawnWeapon } from '../swapPool';
-import { everyCap, perNCap } from '../optionCaps';
+import { getArchetypeRule } from '../archetypes';
+import { armyExtra, everyCap, perNCap } from '../optionCaps';
 import { skirmishBigWeapons } from '../skirmishDamage';
 import { skirmishPrintedStats } from '../skirmishRules';
 
@@ -30,6 +30,15 @@ export interface ValidateAlliedArchetypeRulesCtx {
 
 export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCtx): void {
   const { state, items, T, data, eng } = ctx;
+  // An improvement for ONE weapon (a relic, Master-crafted...) bought before the app asked which one: it is paid for and does nothing until it is aimed.
+  for (const item of state.army) {
+    for (const sel of item.armory) {
+      if (sel.section !== 'equipment' || sel.targetWeapon) continue;
+      const desc = findArmoryItem(codexFor(item, state.alliedFaction, data), sel, !!resolveUnit(item, codexFor(item, state.alliedFaction, data))?.is_vehicle)?.desc;
+      if (requiresWeaponTarget(desc)) items.push({ type: 'warn', text: T('valPickWeaponFor', { unit: item.customName || item.unitName, item: sel.itemName }) });
+    }
+  }
+
   // Core Rules 1.39, Extra Attack(x): "A model may only benefit from extra attacks from one Armoury weapon." Buying two such weapons
   // (two Pairs of lightning claws, claws plus a Servo arm) is legal, but only one of them adds attacks, so the second is money for nothing.
   for (const item of state.army) {
@@ -313,7 +322,7 @@ export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCt
         // An `independent_choices` group caps EVERY choice at 1, `per_model` included: that flag
         // scales the price by headcount, it does not let a second copy be bought.
         const perChoiceCap = (_ci?: string) => 1;
-        const max = (gc.max ?? (g.independent_choices ? 1 : 0)) + swarmControllersBonus(g, codexFor(item, state.alliedFaction, data).drones, stateFor(item, state, data).traitPool) + enforcerWeaponBonus(u, item, g);
+        const max = (gc.max ?? (g.independent_choices ? 1 : 0)) + armyExtra(item, g, codexFor(item, state.alliedFaction, data).drones, stateFor(item, state, data).traitPool, { army: state.army, data, rule: getArchetypeRule(state.archetype), alliedFaction: state.alliedFaction }) + enforcerWeaponBonus(u, item, g);
         const qtys = Object.entries(item.optionQty?.[gi] ?? {}).filter(([k]) => k !== '__inline');
         if (g.independent_choices) {
           const over = qtys.find(([k, v]) => (v ?? 0) > perChoiceCap(k));

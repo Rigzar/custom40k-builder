@@ -3,7 +3,7 @@
  *
  * Reported by a player (Truesight, 2026-09-20): "how do I spend the point per wound for an Eldar
  * unit to get 'webway strike'?" He could not -- the rule existed only as TEXT in each faction's
- * special-abilities.ts, with no toggle, no cost and no cap. Five factions had the same hole.
+ * a notes file no screen read, with no toggle, no cost and no cap. Five factions had the same hole.
  *
  * This asserts the numbers against the Index tabs, the cost through the REAL points engine, the
  * cap through the REAL validator and the ability through the REAL resolver. A table of constants

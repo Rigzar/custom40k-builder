@@ -1,5 +1,5 @@
 import { useSavedArmies, type SavedArmy } from '../hooks/useSavedArmies';
-import { useT } from '../i18n';
+import { tpl, useT } from '../i18n';
 
 interface Props {
   onLoad: (save: SavedArmy) => void;
@@ -30,7 +30,7 @@ export function SavedArmiesModal({ onLoad, onClose }: Props) {
         <div className="p-4">
           {saves.length === 0 ? (
             <p className="text-zinc-500 italic text-sm text-center py-8">
-              No saved armies yet. Use "Save Army" in the header to save the current army.
+              {t('savedNone')}
             </p>
           ) : (
             <div className="space-y-3">
@@ -43,7 +43,7 @@ export function SavedArmiesModal({ onLoad, onClose }: Props) {
                     <div className="text-sm font-semibold text-zinc-100 truncate">{save.name}{save.state?.experimental && <span className="ml-2 align-middle text-[9px] px-1.5 py-0.5 border border-amber-700 text-amber-400 bg-zinc-900/60 uppercase tracking-wide">{t('experimentalBadge')}</span>}</div>
                     <div className="text-[10px] text-amber-700 uppercase tracking-wide mt-0.5">{save.factionLabel}</div>
                     <div className="text-[11px] text-zinc-500 mt-1">
-                      {save.unitCount} units · {save.totalPts} pts · {formatDate(save.savedAt)}
+                      {tpl(t('savedUnits'), { n: save.unitCount })} · {save.totalPts} pts · {formatDate(save.savedAt)}
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">

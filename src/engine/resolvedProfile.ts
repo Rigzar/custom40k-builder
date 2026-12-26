@@ -3,6 +3,7 @@
  * Split out of resolver.ts without changing a line of logic.
  */
 import type { Model, Weapon, DroneType } from '../types/data';
+import type { UpgradeLines } from '../lib/upgradeGroups';
 import type { ArmorySelection } from '../types/army';
 import type { ChosenWeaponEffect, EquipMods } from './equipMods';
 import type { WeaponBoost } from './weaponBoostText';
@@ -45,6 +46,8 @@ export interface ResolvedProfile {
 
   // Mark
   effectiveMark: ChaosMark | null;
+  /** Every Mark the unit has (marks.ts): `effectiveMark`, or the four gods' for a Black Crusade champion and an Ascended Daemon Prince. */
+  marks: ChaosMark[];
   markIsForced: boolean;
   markIsLocked: boolean;
   statModMark: ChaosMark | null;
@@ -73,6 +76,7 @@ export interface ResolvedProfile {
   isOptionalPsyker: boolean;
   psykerGroupIdx: number;
   effectivePsyker: boolean;
+  effectivePriest: boolean;
   /** What the unit knows when a Mark or a Trait made it a psyker and its datasheet does not say ("Psyker: The model knows 1 power from any discipline."). */
   madePsykerLine?: string;
 
@@ -115,15 +119,8 @@ export interface ResolvedProfile {
   chosenWeaponEffects?: Map<string, ChosenWeaponEffect>;
   /** Mark-derived ability injections (e.g. Warded, Warpflamer) — shown with "Mark" badge. */
   injectedAbilities: string[];
-  /**
-   * Labels of ability lines that belong to an upgrade the player has NOT bought. The sheets print
-   * an upgrade's rules under its own name ("Shadowloom and shieldvanes: The model gains a 3+ armor
-   * save.") and every view printed them unconditionally, so a Tomb Blade's battle-ready sheet
-   * showed an armour save it never paid for (GH#149). 134 lines in the game are written this way.
-   */
-  hiddenUpgradeAbilityLabels: string[];
-  /** Exact ability lines to hide: a bare-name upgrade header and, when it is not bought, the lines under it. */
-  hiddenUpgradeAbilityLines: string[];
+  /** The datasheet lines that belong to an upgrade nobody bought (lib/upgradeGroups.ts), so no view shows a rule the unit does not have (GH#149). */
+  upgradeLines: UpgradeLines;
   /** Archetype / variant rule notes (e.g. Ascended DP, Goretide) — shown with "Rule" badge. */
   injectedRuleNotes: string[];
   equipMods: EquipMods;
@@ -143,7 +140,7 @@ export interface ResolvedProfile {
   // Trait effects
   traitStatMods: StatMod[];
   traitAbilities: Array<{ traitName: string; name: string; desc?: string }>;
-  traitWeaponAbilities: Array<{ traitName: string; name: string; weapon_type?: string; if_ability?: string }>;
+  traitWeaponAbilities: Array<{ traitName: string; name: string; weapon_type?: 'ranged' | 'melee' | 'bolt'; if_ability?: string }>;
   /** Inches added to every ranged weapon by army traits (Necron Solar Fury). */
   traitRangeDelta?: number;
   /** Inches added to the weapons an army trait names (Sororitas Rites of Fire, Tau Blacklight Markers). */

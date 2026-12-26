@@ -10,7 +10,6 @@ import { resolveUnit, unitMatchesKeyword } from './points';
 import { SLOT_ORDER, engagementFor } from './engagements';
 import { getArchetypeRule, getEffectiveSlotFor, getEffectiveHqLimits } from './archetypes';
 import { applyVariantSlotOverride, hasSlotOptIn, variantIsHq, cannotFillMandatory } from './slotOverrides';
-import { infantryAnchored } from './textLimits';
 import { resolveUnitProfile } from './resolver';
 import { getAssassinAccessAlignment } from './keywords';
 import { skirmishStartsWithBigWeapon } from './skirmishDamage';
@@ -77,59 +76,52 @@ export function alliedCdFreeHeraldIds(army: RosterEntry[], data: FactionData, al
 }
 
 /**
- * Advisor units' literal datasheet text is "For every HQ selection, one <X> may be selected
- * without taking up a [slot]" (e.g. Orks Mekboyz/Painboyz, SM Techmarine, CSM Master of Execution)
- * — a 1-per-HQ ratio keyed to that specific unit NAME (or `unit.advisorRatio` copies per HQ for
- * the rare exception, e.g. CSM Foetid Virion's "up to 5 per HQ unit"). Core Rules
- * 1.35 now defines "Advisor" as a general ability (one copy per HQ selection); `advisor: true` flags the
- * unit and the ratio is enforced here. Returns the
- * RosterEntry ids exempt from slot occupancy: the first N copies of each advisor unit name in a
- * given allied/primary scope, capped at (HQ selections in that SAME scope) × ratio — extra copies
- * beyond the ratio occupy their slot like any other unit (GitHub #10: Mekboyz/Painboyz never took
- * up a slot regardless of HQ count, because the old check exempted advisor units unconditionally).
+ * Does this unit fill its AOP slot although it could be taken for free? The Advisor rule is a permission ("may be taken without occupying an AOP
+ * slot", Unwise, Discord 2026-11-16), so the player can decline it. In a TROOPS role it starts declined: an army has Troops to fill its minimum
+ * and a free unit does not (Celestian Squads, Chosen or Honor Guard taken as Troops).
+ */
+export const fillsItsSlot = (item: RosterEntry, slot: string): boolean => item.declineFreeSlot ?? slot === 'Troops';
+
+/** The HQ selections of one detachment, for every rule that counts them ("For each HQ selection, one copy ...", "up to one weapon per HQ selection"). */
+export function hqSelections(army: RosterEntry[], data: FactionData, rule: Rule, allied: boolean, alliedFaction?: string): number {
+  return army.filter(j => {
+    if (!!(j.factionSource && isAlliedEntry(j, alliedFaction)) !== allied) return false;
+    const u = resolveUnit(j, data);
+    const printed = getEffectiveSlotFor(j, rule);
+    // A Master of the Forge / Chief Apothecary is an HQ selection (it fills an HQ slot), so it counts like any other HQ and no longer as an Advisor.
+    if (variantIsHq(j, u ?? undefined, printed)) return true;
+    return printed === 'HQ' && !u?.advisor; // Advisors are no HQ selections for their own ratio
+  }).length;
+}
+
+/**
+ * Core Rules, Advisor: "For each HQ selection, one copy of this unit may be taken without occupying an AOP slot." `unit.advisor` is read from the
+ * datasheet's own ability line (loaders.ts, normaliseAdvisor). Returns the RosterEntry ids that take no slot: the first copies of each Advisor in
+ * a detachment, one per HQ selection of that SAME detachment; the copies beyond it occupy their slot like any other unit (GitHub #10).
  */
 export function advisorExemptIds(
   army: RosterEntry[],
   data: FactionData,
   rule: Rule,
   alliedFaction?: string,
-  state?: ArmyState,
 ): Set<string> {
-  const hqCountCache = new Map<boolean, number>();
-  function hqCount(isAllied: boolean): number {
-    if (!hqCountCache.has(isAllied)) {
-      const n = army.filter(j => {
-        const jIsAllied = !!(j.factionSource && isAlliedEntry(j, alliedFaction));
-        if (jIsAllied !== isAllied) return false;
-        const u = resolveUnit(j, data);
-        const printed = getEffectiveSlotFor(j, rule);
-        // A Master of the Forge / Chief Apothecary is an HQ selection (it fills an HQ slot), so it
-        // counts here like any other HQ and no longer counts as an Advisor.
-        if (variantIsHq(j, u ?? undefined, printed)) return true;
-        if (printed !== 'HQ') return false;
-        return !u?.advisor; // advisors don't count as HQ selections for their own ratio cap
-      }).length;
-      hqCountCache.set(isAllied, n);
-    }
-    return hqCountCache.get(isAllied)!;
-  }
+  const cache = new Map<boolean, number>();
+  const hqCount = (allied: boolean): number => {
+    if (!cache.has(allied)) cache.set(allied, hqSelections(army, data, rule, allied, alliedFaction));
+    return cache.get(allied)!;
+  };
   const seen = new Map<string, number>();
   const exempt = new Set<string>();
   for (const i of army) {
     const u = resolveUnit(i, data);
     if (!u?.advisor) continue;
     if (variantIsHq(i, u, getEffectiveSlotFor(i, rule))) continue;   // an HQ now, so no free Advisor slot
-    if (rule?.notAdvisors?.includes(i.unitName)) continue;           // the archetype makes it an ordinary selection (1st Company Honor Guard)
-    // Advisor is optional: the player can make this one occupy its slot (Unwise, Discord 2026-11-16).
-    if (i.declineFreeSlot) continue;
+    if (fillsItsSlot(i, getEffectiveSlotFor(i, rule))) continue;
     const isAllied = !!(i.factionSource && isAlliedEntry(i, alliedFaction));
     const key = `${isAllied}:${i.unitName}`;
     const n = seen.get(key) ?? 0;
     seen.set(key, n + 1);
-    // Commissar: "For each Infantry type unit selection, one Commissar may be selected that does not occupy an Elite slot" -- anchored to
-    // Infantry selections, not to HQ. Needs the army state to read each selection's effective type; without it the HQ anchor (stricter) stays.
-    const anchor = state && !isAllied && infantryAnchored(u) ? countInfantrySelections(state, data, false) : hqCount(isAllied);
-    if (n < anchor * (u.advisorRatio ?? 1)) exempt.add(i.id);
+    if (n < hqCount(isAllied)) exempt.add(i.id);
   }
   // ASSASSINS, by the same id-based route and for the same reason. "Execution Force": however
   // many Assassins you bring, they occupy a SINGLE Elite slot between them — so every one after
@@ -171,9 +163,8 @@ export function getSlotUsage(
   engagement?: string,
   excludeFactionSources?: string[],
   excludeSlotOptIns?: boolean,
-  state?: ArmyState,
 ): number {
-  const exemptIds = engagement === 'skirmish' ? new Set<string>() : advisorExemptIds(army, data, rule, alliedFaction, state);
+  const exemptIds = engagement === 'skirmish' ? new Set<string>() : advisorExemptIds(army, data, rule, alliedFaction);
   if (engagement !== 'skirmish') {
     // Entourage / Herald apply per DETACHMENT (Dominic, 2026-11-13: "applies and yes, same detachment"): the Greater Daemon must sit in the same
     // detachment as the Herald it frees. A user-picked allied Chaos Daemons detachment is one scope; the Daemons an archetype of a Chaos Space
@@ -215,62 +206,11 @@ export function getSlotUsage(
 }
 
 /**
- * Strict "Infantry" unit-type check for the Dedicated Transport AOP cap (Custom40k Missions:
- * "ᵀ A dedicated transport vehicle may be chosen for each 'Infantry' type selection"). Per the
- * 2026-06-08 designer clarification, Infantry-ACTING subtypes (Bike, Jump Pack Infantry,
- * Character Model, Jet Bike, Monstrous Infantry, etc.) count as Infantry for other rules but
- * NOT for this one — only an effective unit_type of exactly "Infantry" (no added types via
- * `adds_unit_types`, no replacement via `set_unit_type`) counts.
- */
-/**
- * Every token our data uses in `unit_type` that is genuinely a TYPE. Anything else in that field is
- * a keyword the parser folded in: the Necrons sheet prints "UNIT TYPE: Infantry" and "KEYWORD:
- * Necron" on separate rows, and our Warriors carry "Infantry, Necron" with an empty `keywords`.
- * Sixteen Necron and several Tau (Kroot) datasheets are like that.
- */
-export const UNIT_TYPE_TOKENS = new Set([
-  'infantry', 'jump pack infantry', 'jump pack', 'bike', 'jet bike', 'jetbike',
-  'monstrous infantry', 'monstrous creature', 'character model', 'character',
-  'walker', 'vehicle', 'super-heavy vehicle', 'flyer', 'artillery', 'swarm', 'beast',
-]);
-
-export function isStrictInfantrySelection(item: RosterEntry, data: FactionData, state: ArmyState): boolean {
-  const u = resolveUnit(item, data);
-  if (!u) return false;
-  const rp = resolveUnitProfile(item, u, state, data);
-  if (rp.optionAddedUnitTypes.length > 0) return false;
-  // Compared token by token rather than as one string. The exact-string test meant no NECRON unit
-  // in the game ever qualified -- every one of them reads "Infantry, Necron" -- so a Necron army
-  // was granted no Dedicated Transport slots at all (GH#131). Tokens that are not unit types are
-  // ignored; tokens that ARE (Bike, Jump Pack Infantry, Character Model...) still disqualify, which
-  // is the designer clarification this function exists for.
-  const tokens = (rp.optionSetUnitType ?? u.unit_type)
-    .split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
-  const types = tokens.filter(t => UNIT_TYPE_TOKENS.has(t));
-  return types.length === 1 && types[0] === 'infantry';
-}
-
-/**
- * Count of strict-"Infantry" selections, which derives the dynamic Dedicated Transport AOP cap
- * (see isStrictInfantrySelection). `countAllied` scopes the count to the allied detachment's
- * own selections (its mini-AOP is fully self-contained) vs. the main army (excluding allied
- * units) — mirrors getSlotUsage's countAllied parameter.
- */
-export function countInfantrySelections(state: ArmyState, data: FactionData, countAllied: boolean): number {
-  return state.army.filter(i => {
-    const isAllied = !!(i.factionSource && isAlliedEntry(i, state.alliedFaction));
-    if (isAllied !== countAllied) return false;
-    return isStrictInfantrySelection(i, data, state);
-  }).length;
-}
-
-/**
  * Selections that can start the game inside a transport. Core Rules 1.50 (December 2026) replaced the
  * "one Dedicated Transport per Infantry-type selection" cap with "You may include any number of Dedicated Transport units in your army,
  * provided that each Dedicated Transport starts the game with at least one eligible unit embarked within it" - a unit sits in one
  * transport, so the number of units that CAN embark is the most the army can carry. Eligible = the physical test of transportGate
- * (Infantry, not Jump Pack, not Monstrous), on the selection's effective type, so a Character Model, Infantry now counts; the old strict
- * "exactly Infantry" test stays for the Commissar exemption (countInfantrySelections), which is a different rule.
+ * (Infantry, not Jump Pack, not Monstrous), on the selection's effective type, so a Character Model, Infantry now counts.
  */
 export function isEmbarkableSelection(item: RosterEntry, data: FactionData, state: ArmyState): boolean {
   const u = resolveUnit(item, data);
@@ -351,13 +291,12 @@ export function getAopState(
   rule: Rule,
   alliedFaction?: string,
   freeSlots?: { elites: number; fa: number; hs: number; hq?: number },
-  state?: ArmyState,
 ): AopState {
   const eng = engagementFor(engKey, data.faction);
   if (!eng.multiAop) return { taken: 1, unlocked: 1 };
   const usedOf = (slot: typeof SLOT_ORDER[number]): number => {
     // Exclude allied units from main AOP calculation
-    const raw = getSlotUsage(army, data, slot, rule, alliedFaction, false, engKey, undefined, undefined, state);
+    const raw = getSlotUsage(army, data, slot, rule, alliedFaction, false, engKey);
     const adj = slot === 'HQ' ? (freeSlots?.hq ?? 0)
       : slot === 'Elites' ? (freeSlots?.elites ?? 0)
       : slot === 'Fast Attack' ? (freeSlots?.fa ?? 0)
@@ -425,7 +364,6 @@ export function getAopRequirement(
   rule: Rule,
   alliedFaction?: string,
   freeSlots?: { elites: number; fa: number; hs: number; hq?: number },
-  state?: ArmyState,
 ): number {
-  return getAopState(army, data, engKey, rule, alliedFaction, freeSlots, state).taken;
+  return getAopState(army, data, engKey, rule, alliedFaction, freeSlots).taken;
 }

@@ -16,7 +16,7 @@ DEAD adeptus_mechanicus | Skitarii Rangers | g2 (inline) The unit may select one
 DEAD adeptus_mechanicus | Skitarii Vanguard | g2 (inline) The unit may select one Doctrina Imperative.
 DEAD adeptus_mechanicus | Sydonian Dragoons | g2 (inline) The unit may select one Doctrina Imperative.
 DEAD adeptus_mechanicus | Sydonian Skatros | g1 (inline) The unit may select one Doctrina Imperative.
-DEAD adeptus_mechanicus | Tech-Priest | g1 (inline) For each HQ selection, one Tech-Priest may be sele
+DEAD adeptus_mechanicus | Tech-Priest | g1 (inline) For each HQ selection, one copy of this unit may b
 DEAD adeptus_mechanicus | Tech-Priest | g2 (inline) Can select one Doctrina Imperative.
 DEAD adeptus_sororitas | Canoness in Paragon Warsuit | g0 (inline) Only one Canoness or Canoness in Paragon Warsuit p
 DEAD adeptus_sororitas | Geminae Superia | g0 (inline) For every Living Saint, the army may include one G
@@ -27,7 +27,7 @@ DEAD chaos_daemons | Great Unclean One | g2 (inline) Only one Greater Daemon of 
 DEAD chaos_daemons | Keeper of Secrets | g0 (inline) Only one Greater Daemon of each type per army.
 DEAD chaos_daemons | Lord of Change | g0 (inline) Only one Greater Daemon of each type per army.
 DEAD chaos_space_marines | Accursed Cultists | g1 (inline) Per 5 Accursed Cultist models you may set up 1 Tor
-DEAD chaos_space_marines | Chosen | g0 (inline) For every HQ selection, the army may include one C
+DEAD chaos_space_marines | Chosen | g0 (inline) For each HQ selection, one copy of this unit may b
 DEAD chaos_space_marines | Cultist Firebrand | g1 (inline) For each Cultists unit, one Cultist Firebrand unit
 DEAD dark_eldar | Beastpack | g0 (inline) The unit consists of 3 to 11 models in any combina
 DEAD dark_eldar | Court of the Archon | g0 (inline) For every Archon selection, the army may include o
@@ -64,19 +64,14 @@ DEAD grey_knights | Paladin Squad | g0 (inline) Only one Paladin squad per army.
 DEAD grey_knights | Purifier Squad | g0 (inline) Only one Purifier squad per army.
 DEAD harlequins | Great Harlequin | g0 (inline) Only one Great Harlequin per army.
 DEAD harlequins | Solitaire | g0 (inline) Only one Solitaire per army.
-DEAD imperial_guard | Commissar | g0 (inline) For each Infantry type unit selection, one Commiss
-DEAD imperial_guard | Company Command Squad | g0 (inline) For each HQ selection, one Company Command Squad m
+DEAD imperial_guard | Company Command Squad | g0 (inline) For each HQ selection, one copy of this unit may b
 DEAD imperial_guard | Conscript Infantry Platoon | g0 (inline) Can't be selected without a Platoon Command Squad.
-DEAD imperial_guard | Crusaders | g0 (inline) For each HQ selection, one Crusader unit may be se
-DEAD imperial_guard | Engineseer | g2 (inline) For each HQ selection, one Engineseer may be selec
 DEAD imperial_guard | Infantry Squad | g0 (inline) Can't be selected without a Platoon Command Squad.
 DEAD imperial_guard | Leman Russ Commissar | g0 (inline) Only one Leman Russ Commissar per army.
 DEAD imperial_guard | Leman Russ Tank Commander | g0 (inline) Only one Leman Russ Tank Commander or Rogal Dorn T
 DEAD imperial_guard | Lord Commissar | g0 (inline) Only one Lord Commissar per army.
 DEAD imperial_guard | Platoon Command Squad | g0 (inline) The following units can/must be selected for each 
-DEAD imperial_guard | Preacher | g0 (inline) For each HQ selection, one Preacher may be selecte
 DEAD imperial_guard | Rogal Dorn Tank Commander | g0 (inline) Only one Leman Russ Tank Commander or Rogal Dorn T
-DEAD imperial_guard | Stormtrooper Command Squad | g4 (inline) For each HQ selection, one Stormtrooper Command Sq
 DEAD inquisition | Henchman Warband | g0 (inline) A Henchman Warband may consist of up to 6 speciali
 DEAD leagues_of_votann | Einhyr Champion | g0 (inline) For every unit of Einhyr Hearthguard taken in an E
 DEAD necrons | Ancient Destructor Lord | g0 (inline) Only one Ancient Destructor Lord per army.
@@ -113,7 +108,7 @@ DEAD space_marines | Captain Dreadnought | g2 (inline) Only one Captain or Capta
 DEAD space_marines | Chaplain Dreadnought | g2 (inline) Only one Master of Sanctity or Chaplain Dreadnough
 DEAD space_marines | Chaplain | g1 (inline) Only one Master of Sanctity or Chaplain Dreadnough
 DEAD space_marines | Emperor's Champion | g0 (inline) An army may only contain 1 Emperor's Champion. He 
-DEAD space_marines | Honor Guard | g0 (inline) For every HQ selection, the army may include one H
+DEAD space_marines | Honor Guard | g0 (inline) For each HQ selection, one copy of this unit may b
 DEAD space_marines | Kill Team Veterans | g1 (inline) Up to three models that are equipped with a Power 
 DEAD space_marines | Legion of the Damned | g2 (inline) Only one Legion of the Damned unit per army.
 DEAD space_marines | Librarian Dreadnought | g1 (inline) Only one Chief Librarian or Librarian Dreadnought 
@@ -122,7 +117,7 @@ DEAD tau_empire | Barracuda Air Superiority Fighter | g2 (inline) Can get up to 
 DEAD tau_empire | Broadside Battlesuits | g3 (inline) Any model may pick up to two SUPPORT SYSTEMS from 
 DEAD tau_empire | Commander | g2 (inline) May pick up to two SUPPORT SYSTEMS from the armory
 DEAD tau_empire | Crisis Battlesuits | g1 (inline) Any model may pick up to two SUPPORT SYSTEMS from 
-DEAD tau_empire | Crisis Honor Guard | g0 (inline) One Crisis Honor Guard may be selected for each HQ
+DEAD tau_empire | Crisis Honor Guard | g0 (inline) For each HQ selection, one copy of this unit may b
 DEAD tau_empire | Crisis Honor Guard | g3 (inline) Any model may pick up to two SUPPORT SYSTEMS from 
 DEAD tau_empire | Ethereal Guard | g0 (inline) 1 unit of Ethereal Guard can be taken for each Eth
 DEAD tau_empire | Ghostkeel Battlesuits | g2 (inline) Any Ghostkeel Shas'vre may pick up to two SUPPORT 

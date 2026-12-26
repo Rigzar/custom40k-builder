@@ -159,11 +159,3 @@ export function newerCodexVersion(compiled: string | undefined, saved: string | 
   }
   return compiled;
 }
-
-export function getFactionName(key: string): string {
-  for (const cat of CATEGORIES) {
-    const f = cat.factions.find(f => f.key === key);
-    if (f) return f.name;
-  }
-  return key;
-}

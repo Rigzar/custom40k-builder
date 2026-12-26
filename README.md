@@ -64,7 +64,7 @@ custom40k-builder/
 │   │   ├── equipMods.ts        # Parses stat/ability text out of an armory item's description
 │   │   ├── transportGate.ts    # "Low Move, no transport" selection-gate helper
 │   │   ├── archetypes/         # Archetype rule registry — base.ts (ArchetypeRule shape) + index.ts (all archetypes) + per-faction subfolders
-│   │   ├── codex_<faction>/    # Per-faction engine module (one per faction): keywords, legacies, traits, slots, special-abilities, weapon-abilities, resolver, digest.md
+│   │   ├── codex_<faction>/    # Per-faction engine module (one per faction): keywords, legacies, traits, slots, weapon-abilities, resolver, digest.md
 │   │   ├── legacies/           # Legacy-gated discipline/prayer rules (index.ts dispatcher + per-faction files)
 │   │   ├── resolvers/          # FACTION_RESOLVERS implementations (injected abilities per faction)
 │   │   ├── traits/             # Per-faction Army Trait effect tables
@@ -82,7 +82,6 @@ custom40k-builder/
 │   ├── types/
 │   │   ├── data.ts             # Unit, Weapon, OptionGroup, FactionData, OptionEffect…
 │   │   ├── army.ts             # RosterEntry, ArmyState, TraitSelection…
-│   │   ├── unit-types.ts       # Canonical UnitType union (Infantry, Bike, Jump Pack Infantry…)
 │   │   └── keywords.ts         # ChaosMark, ArmourKeyword, MARK_GLYPHS typed constants
 │   │
 │   └── i18n/
@@ -185,7 +184,7 @@ individual files into the `FactionData` shape the engine expects.
 
 | Field | Type | Notes |
 |---|---|---|
-| `unit_type` | string | Must use Core Rules canonical spelling — see `src/types/unit-types.ts` |
+| `unit_type` | string | Must use the Core Rules spelling ("Unit Types": Infantry, Bike, Jump Pack Infantry, Monstrous Creature...) |
 | `option_groups[].per_model` | boolean | Set `true` when header says "for +X points **per model**" (inline options) |
 | `option_groups[].effect` | OptionEffect | Structured rule change: `stat_mod`, `adds_unit_types`, `set_unit_type`, `grants_abilities` |
 | `armourKeyword` | string | Innate armour class — drives ᵀ/ᴳ armory gating |

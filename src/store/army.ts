@@ -17,7 +17,7 @@ import { traitTakenByUpTo } from '../engine/traitText';
 import { getArchetypeRule, currentArchetypeName, currentLegacyName } from '../engine/archetypes';
 import { dataForArchetype, printedUnit } from '../engine/archetypes/dataPatch';
 import { withKnownPowers } from '../engine/knownPowers';
-import { applyUnitRenames, applyArmoryRenames, applyOptionGroupRemovals, migrateTyranidBiomorphsToArmory, isPreArmoryTyranidList } from '../engine/unitRenames';
+import { applyUnitRenames, applyArmoryRenames, applyOptionGroupRemovals, migrateTyranidBiomorphsToArmory, savedBeforeGroupRemoval } from '../engine/unitRenames';
 import { traitReaches } from '../engine/traitScope';
 import { effectiveSubfactions, traitRequiredSubfaction } from '../engine/codex_dark_eldar/subfaction';
 import { armoryItemsLostByDeselecting, repairOrphanedArmory, dropLegacyArmory, dropMarkArmory } from '../utils/armoryGuard';
@@ -69,6 +69,10 @@ export function optInTraitApplies(name: string, unit: Unit, codex?: FactionData 
   if (name === 'Abhuman Auxiliaries') return !unit.is_vehicle && !/ogryn|bullgryn|ratling|halfling/i.test(unit.name);
   return !unit.is_character && !unit.is_vehicle && !unit.is_monster && !!(unitHasArmoryAccess(unit) || championHasArmoryAccess(unit));
 }
+
+/** See computeTraitSelections: Ministorum World makes the THIRD Trait cost nothing. Held by NAME, because the army-only Traits are left out of a unit's
+ *  list and its positions do not line up with the pool the player picked. */
+export const freeTraitOf = (legacy: string, pool: string[]): string | null => (legacy === 'Ministorum World' && pool.length >= 3 ? pool[2] : null);
 
 export function computeTraitSelections(
   unit: Unit, item: RosterEntry, names: string[], traits: Trait[], data: FactionData,
@@ -143,9 +147,7 @@ function applyArmyTraits(s: Pick<ArmyStore, 'army' | 'data' | 'archetype' | 'leg
       // The detachment's grantsKeywords (Legion CSM: a Horus Heresy unit with a Mark is a Chaos Space Marine) decide who gets the Traits.
       rule: getArchetypeRule(archetype),
       flatPrice: forcedTraitsPrice(codex, { archetype, legacy }),
-      // See computeTraitSelections: Ministorum World makes the THIRD Trait cost nothing. Held by NAME, because `unitTraits` leaves the army-only
-      // Traits out and its positions do not line up with the pool the player picked.
-      freeTrait: legacy === 'Ministorum World' && traitPool.length >= 3 ? traitPool[2] : null,
+      freeTrait: freeTraitOf(legacy, traitPool),
       unitTraits: traitPool.filter(name => { const def = codex.traits.find(t => t.name === name); return def && !isArmyOnlyTrait(def); }),
     };
   };
@@ -202,6 +204,13 @@ function entryUnderArchetype(e: RosterEntry, from: string, to: string, before: F
   return unit ? withKnownPowers(next, unit, datasheetCodex(e, alliedFaction, data), to) : next;
 }
 
+/** Picks of a choice the author has since taken off the end of its list (Zoanthrope Brood, Resonator): they cost and gave nothing, but still counted as "one picked". */
+function withExistingPicks(e: RosterEntry, unit: Unit): RosterEntry {
+  const gone = (gi: string, ci: string) => /^\d+$/.test(ci) && !!unit.option_groups[+gi]?.choices.length && +ci >= unit.option_groups[+gi].choices.length;
+  if (!Object.entries(e.optionQty ?? {}).some(([gi, picks]) => Object.keys(picks).some(ci => gone(gi, ci)))) return e;
+  return { ...e, optionQty: Object.fromEntries(Object.entries(e.optionQty).map(([gi, picks]) => [gi, Object.fromEntries(Object.entries(picks).filter(([ci]) => !gone(gi, ci)))])) };
+}
+
 /**
  * What older versions saved wrong, put right when a list is loaded: a unit without the Mark its archetype forces, gear bought for an upgrade that is
  * no longer selected (still charged for, still shown), a psyker without the powers it knows. The ally's units wait for its codex.
@@ -212,7 +221,7 @@ function repaired(army: RosterEntry[], s: Pick<ArmyStore, 'archetype' | 'alliedA
     if (!u) return e;
     const rule = effectiveRuleFor(e, s);
     const marked = rule?.forcedMark && !u.locked_mark ? { ...e, mark: rule.forcedMark as ChaosMark } : e;
-    return withKnownPowers(repairOrphanedArmory(marked, u, codexFor(e, s.alliedFaction, data)), u, datasheetCodex(e, s.alliedFaction, data), effectiveArchetypeFor(e, s));
+    return withKnownPowers(repairOrphanedArmory(withExistingPicks(marked, u), u, codexFor(e, s.alliedFaction, data)), u, datasheetCodex(e, s.alliedFaction, data), effectiveArchetypeFor(e, s));
   });
 }
 
@@ -540,7 +549,7 @@ export const useArmyStore = create<ArmyStore>()(
       })),
 
       setDeclineFreeSlot: (id: string, v: boolean) => set((s: S) => ({
-        army: s.army.map(e => e.id === id ? { ...e, declineFreeSlot: v || undefined } : e),
+        army: s.army.map(e => e.id === id ? { ...e, declineFreeSlot: v } : e),
       })),
 
       setLegacyArmoryLock: (id: string, key: string | null) => set((s: S) => ({
@@ -868,12 +877,10 @@ export const useArmyStore = create<ArmyStore>()(
             // Must run BEFORE applyOptionGroupRemovals — see ki-tyranid-biomorph-shared-armory-01.
             const groupCounts: Record<string, number> = {};
             for (const [n, u] of Object.entries(s.data?.units ?? {})) groupCounts[n] = (u as Unit).option_groups?.length ?? 0;
-            const legacyTyranid = newState.faction !== 'Tyranids'
-              || isPreArmoryTyranidList(parsed.savedFormat, newState.army as RosterEntry[], groupCounts);
-            if (newState.faction === 'Tyranids' && legacyTyranid)
-              newState.army = migrateTyranidBiomorphsToArmory(newState.faction, newState.army as RosterEntry[]);
-            if (legacyTyranid)
+            if (savedBeforeGroupRemoval(newState.faction, parsed.savedFormat, newState.army as RosterEntry[], groupCounts)) {
+              if (newState.faction === 'Tyranids') newState.army = migrateTyranidBiomorphsToArmory(newState.faction, newState.army as RosterEntry[]);
               newState.army = applyOptionGroupRemovals(newState.faction, newState.army as RosterEntry[]);
+            }
           }
           newState.traitPool = pinnedPool(s.data, newState, newState.traitPool ?? []);
           // The ally's codex in the store may be the previous list's: its loader brings the right one, and setAlliedData finishes its units.
@@ -886,7 +893,9 @@ export const useArmyStore = create<ArmyStore>()(
         } catch { /* ignore malformed */ }
       },
 
-      clearArmy: () => set({ ...defaultState, data: get().data, alliedData: null, supplementData: {} }),
+      // The codex on screen stays, so its name stays too: going back to the default one left a Chaos Daemons army under "Chaos Space Marines", with
+      // the rules of that codex and the wrong label in an exported file, until the player changed faction (2026-12-26).
+      clearArmy: () => set({ ...defaultState, data: get().data, faction: get().data?.faction ?? defaultState.faction, alliedData: null, supplementData: {} }),
     }); },
     {
       name: 'custom40k-army',

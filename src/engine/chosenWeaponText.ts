@@ -10,26 +10,29 @@
 import { isPerWeaponPurchase, type ChosenWeaponEffect } from './equipMods';
 import { abilitiesGranted } from './weaponBoostText';
 
-const GAINS = /\b(?:(?:melee |ranged )?weapon of the model|the weapon)\s+(?:gains?|receives?|(?=increases? its))\s*([^.]*)|\bthe model gains ([^.]*?) on one of its weapons/i;
+const GAINS = /\b(?:(?:one|an?) (?:["“]?(?:melee|ranged|bolt|pistol)["”]? )?(?:type )?weapon(?: of the (?:model|vehicle))?|the weapon)\s+(?:gains?|gets|receives?|(?=increases? its|reduces its))\s*([^.]*)|\bthe model gains ([^.]*?) on one of its weapons/i;
 
 export function readChosenWeaponEffect(text: string | null | undefined): ChosenWeaponEffect | null {
   const desc = text ?? '';
   if (/gains one of the following/i.test(desc)) return null;
   if (isPerWeaponPurchase(desc) && /re-?rolls? one (?:to )?hit roll/i.test(desc)) return { abilities: ['Master-crafted'] };
+  // "One bolt weapon of the model ignores cover" (Blessed ammunition): the sheet gives it no ability name, so the weapon's row says it in the sheet's words.
+  if (/\bweapon(?: of the model)? ignores cover\b/i.test(desc)) return { abilities: ['Ignores cover'] };
   const m = GAINS.exec(desc);
   const clause = m?.[1] ?? m?.[2];
   if (!clause) return null;
   const num = (...res: RegExp[]) => { for (const re of res) { const x = re.exec(clause); if (x) return parseInt(x[1], 10); } return undefined; };
   const effect: ChosenWeaponEffect = {
     sDelta: num(/([+-]\d+) Strength/i, /increases? its Strength by (\d+)/i),
-    apDelta: num(/([+-]\d+) AP\b/i),
+    apDelta: num(/([+-]\d+) AP\b/i, /([+-]\d+) bonus to its AP\b/i),
     dDelta: num(/([+-]\d+) Damage/i),
     rangeDelta: num(/([+-]\d+)" range/i),
-    shotsDelta: num(/number of shots by (\d+)/i),
+    shotsDelta: num(/number of shots by (\d+)/i, /\+(\d+) shots? per activation/i),
+    slowDelta: num(/reduces its ["“]?Slow\(x\)["”]? value by (\d+)/i),
     extraAttackStack: num(/cumulative Extra Attack\((\d+)\)/i),
     deadlyStack: /already has the rule, increase Deadly/i.test(desc) || undefined,
   };
-  const abilities = abilitiesGranted(clause).filter(a => !(effect.deadlyStack && /^Deadly\(/i.test(a)) && !(effect.extraAttackStack && /^Extra Attack\(/i.test(a)));
+  const abilities = (effect.slowDelta ? [] : abilitiesGranted(clause)).filter(a => !(effect.deadlyStack && /^Deadly\(/i.test(a)) && !(effect.extraAttackStack && /^Extra Attack\(/i.test(a)));
   if (abilities.length) effect.abilities = abilities;
   return Object.values(effect).some(v => v !== undefined) ? effect : null;
 }

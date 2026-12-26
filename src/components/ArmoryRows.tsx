@@ -12,7 +12,7 @@ import { useT } from '../i18n';
 import { nm, rl } from '../utils/localName';
 import { AbilityTokens, WeaponTypeTip, RuleText } from './AbilityTokens';
 import { ELDAR_EXARCH_POWERS, BORROW_GATEWAYS, MARK_BADGE } from './ArmoryModal';
-import { CRUSADE_WEAPON_ENHANCEMENTS, parsePrice, isWeaponCostSpecial, targetsFor } from './armoryPrices';
+import { CRUSADE_WEAPON_ENHANCEMENTS, parsePrice, isWeaponCostSpecial, targetsFor, veteranPrice, type ArmoryTarget } from './armoryPrices';
 
 
 /**
@@ -57,7 +57,7 @@ interface EquipGroupsProps {
    * or mark badge must be derived from the item name. See ki-hh-tcollision-01. */
   markless?: boolean;
   /** Computes the correct price for this unit type (handles CD Greater Daemon vs regular). */
-  getPts?: (arm: ArmoryItem) => number | null;
+  getPts: (arm: ArmoryItem) => number | null;
   isUniqueSelected?: (arm: ArmoryItem) => boolean;
   /** Why `isUniqueSelected` is true for an item, in words. */
   reasonFor?: (arm: ArmoryItem) => string | null;
@@ -67,11 +67,8 @@ interface EquipGroupsProps {
   getSelId?: (name: string) => string | undefined;
   onRemove?: (id: string) => void;
   onAdd: (arm: ArmoryItem) => void;
-  /** Weapons available on this unit — used for the weapon-target picker */
-  availableWeapons?: string[];
-  /** The melee ones among `availableWeapons`, so a "melee weapon" item is only offered those. */
-  meleeWeapons?: string[];
-  notMasterCraftable?: string[];
+  /** The weapons the buyer carries, for the items that improve one of them. */
+  availableWeapons?: ArmoryTarget[];
   /** Current weapon target selections for equipment that requires a target */
   eqTargetWeapon?: Record<string, string>;
   onSetEqTargetWeapon?: (itemName: string, weaponName: string) => void;
@@ -94,12 +91,28 @@ interface EquipGroupsProps {
   };
   /** Inline cross-armoury picker for the Red Corsairs "Reaver Lord" — see ReaverLordPicker. */
   reaverLord?: {
+    priceOf: (arm: ArmoryItem) => number | null;
     pools: Record<string, ArmoryItem[]>;
     chosen: { id: string; itemName: string; source: string; points: number } | null;
     onChoose: (arm: ArmoryItem, source: string) => void;
     onClear: (id: string) => void;
     isTakenElsewhere: (arm: ArmoryItem) => boolean;
   };
+}
+
+/** "One weapon of the model gains ...": which one. The one picker of every list that sells such an item (equipment, veteran abilities, vehicle upgrades). */
+function WeaponTargetSelect({ value, weapons, taken = [], onChange }: { value: string; weapons: string[]; taken?: string[]; onChange: (weapon: string) => void }) {
+  const t = useT();
+  return (
+    <div className="px-3 pb-2 flex items-center gap-2 bg-zinc-800/40 border-l border-r border-b border-zinc-700">
+      <span className="text-[10px] text-zinc-400 uppercase tracking-wide shrink-0">{t('applyToLabel')}</span>
+      <select value={value} onChange={e => onChange(e.target.value)} aria-label={t('applyToLabel')}
+        className="flex-1 bg-zinc-900 border border-zinc-600 text-zinc-200 text-[11px] px-2 py-0.5 focus:outline-none focus:border-amber-600">
+        <option value="">{t('selectWeaponOption')}</option>
+        {weapons.map(w => <option key={w} value={w} disabled={taken.includes(w)}>{w}{taken.includes(w) ? ' — ' + t('takenLabel') : ''}</option>)}
+      </select>
+    </div>
+  );
 }
 
 export function EquipmentGroups({
@@ -121,8 +134,6 @@ export function EquipmentGroups({
   daemonWeapon,
   reaverLord,
   availableWeapons = [],
-  meleeWeapons = [],
-  notMasterCraftable = [],
   eqTargetWeapon = {},
   onSetEqTargetWeapon,
   eqExarchPower = {},
@@ -131,20 +142,11 @@ export function EquipmentGroups({
   const t = useT();
   const countsCtx = useContext(ArmoryCountsContext);
   // Build a per-model/per-wound price label for veteran abilities
+  const vetPts = (arm: ArmoryItem) => veteranPrice(arm, { isVehicle, isMonster, isChar });
   function vetPriceLabel(arm: ArmoryItem): string {
-    if (arm.flat_price) return `+${parsePrice(arm.p_unit) ?? 0} pts`;
-    if (isVehicle || isMonster) {
-      const vp = parsePrice(arm.p_veh);
-      if (vp == null) return '—';
-      const total = vp * unitWounds * unitSize;
-      return `+${total} pts (${vp}${t('perWoundSuffix')})`;
-    }
-    if (isChar) {
-      const cp = parsePrice(arm.p_char) ?? parsePrice(arm.p_unit);
-      return cp != null ? `+${cp * unitWounds * unitSize} pts (${cp}${t('perWoundSuffix')})` : '—';
-    }
-    const up = parsePrice(arm.p_unit);
-    return up != null ? `+${up * unitWounds * unitSize} pts (${up}${t('perWoundSuffix')})` : '—';
+    const p = vetPts(arm);
+    if (p == null) return '—';
+    return arm.flat_price ? `+${p} pts` : `+${p * unitWounds * unitSize} pts (${p}${t('perWoundSuffix')})`;
   }
 
   function vehPriceLabel(arm: ArmoryItem): string {
@@ -210,32 +212,20 @@ export function EquipmentGroups({
             return (
               <div key={i}>
                 <ArmoryItemRow
-                  arm={arm} isChar={isChar} markless={markless}
+                  arm={arm} markless={markless}
                   justAdded={lastAdded === arm.name}
                   disabled={!canAdd}
                   reason={uniqueSel ? (reasonFor?.(arm) ?? null)
                     : (needsTarget && chosenTarget === '') ? t('armReasonPickWeapon')
                     : (needsPower && (chosenPower === '' || (isParagon && powersChosen.length < 2))) ? t('armReasonPickEnh') : null}
                   selectedArmoryId={getSelId ? getSelId(arm.name) : undefined}
-                  ptsOverride={getPts ? getPts(arm) : undefined}
+                  pts={getPts(arm)}
                   onRemove={onRemove}
                   onAdd={() => canAdd && onAdd(arm)}
                 />
                 {/* Weapon target picker — shown when item needs to target a specific weapon */}
                 {needsTarget && !uniqueSel && (!getSelId?.(arm.name) || allowsMultipleCopies(arm.desc) || perWeapon) && (
-                  <div className="px-3 pb-2 flex items-center gap-2 bg-zinc-800/40 border-l border-r border-b border-zinc-700">
-                    <span className="text-[10px] text-zinc-400 uppercase tracking-wide shrink-0">{t('applyToLabel')}</span>
-                    <select
-                      value={chosenTarget}
-                      onChange={e => onSetEqTargetWeapon?.(arm.name, e.target.value)}
-                      className="flex-1 bg-zinc-900 border border-zinc-600 text-zinc-200 text-[11px] px-2 py-0.5 focus:outline-none focus:border-amber-600"
-                    >
-                      <option value="">{t('selectWeaponOption')}</option>
-                      {targetsFor(arm, availableWeapons, meleeWeapons, notMasterCraftable).map(wn => (
-                        <option key={wn} value={wn} disabled={takenTargets.includes(wn)}>{wn}{takenTargets.includes(wn) ? ' — ' + t('takenLabel') : ''}</option>
-                      ))}
-                    </select>
-                  </div>
+                  <WeaponTargetSelect value={chosenTarget} weapons={targetsFor(arm, availableWeapons)} taken={takenTargets} onChange={w => onSetEqTargetWeapon?.(arm.name, w)} />
                 )}
                 {/* Named-choice picker — Eldar's "Paragon of war" (Exarch Power), Horus Heresy's
                     "Crusade weapon" (one of 5 named enhancements), or one of the ~18 relics whose
@@ -285,7 +275,7 @@ export function EquipmentGroups({
                     cap={daemonWeapon.cap}
                     selections={daemonWeapon.selections}
                     lastAdded={lastAdded}
-                    availableWeapons={availableWeapons}
+                    availableWeapons={availableWeapons.map(w => w.name)}
                     dwTargetWeapon={daemonWeapon.dwTargetWeapon}
                     onSetTargetWeapon={daemonWeapon.onSetTargetWeapon}
                     isTakenElsewhere={daemonWeapon.isTakenElsewhere}
@@ -297,6 +287,7 @@ export function EquipmentGroups({
                 {reaverLord && BORROW_GATEWAYS.includes(arm.name) && getSelId?.(arm.name) && (
                   <ReaverLordPicker
                     gateway={arm.name}
+                    priceOf={reaverLord.priceOf}
                     pools={reaverLord.pools}
                     chosen={reaverLord.chosen}
                     onChoose={reaverLord.onChoose}
@@ -343,18 +334,28 @@ export function EquipmentGroups({
             {veteran.map((arm, i) => {
               const inProfile = profileAbilityNames.has(arm.name.toLowerCase());
               const isSelected = !!(getSelId ? getSelId(arm.name) : undefined);
+              const closed = (armoryVetMax !== null && (veteranSlotsFull || isSelected) && !inProfile) || inProfile;
+              // "One weapon of the model gains ..." (Knight Households, Blessed by the Sacristans): the player says which one, as for any other item.
+              const needsTarget = requiresWeaponTarget(arm.desc) && availableWeapons.length > 0;
+              const chosenTarget = eqTargetWeapon[arm.name] ?? '';
+              const canAdd = !inProfile && !isSelected && (!needsTarget || chosenTarget !== '');
               return (
-                <ArmoryItemRow
-                  key={i} arm={arm} isChar={isChar} markless={markless}
-                  disabled={(armoryVetMax !== null && (veteranSlotsFull || isSelected) && !inProfile) || inProfile}
-                  reason={armoryVetMax !== null && veteranSlotsFull && !isSelected && !inProfile ? t('armReasonVet') : null}
-                  justAdded={lastAdded === arm.name}
-                  priceLabel={vetPriceLabel(arm)}
-                  inProfile={inProfile}
-                  selectedArmoryId={getSelId ? getSelId(arm.name) : undefined}
-                  onRemove={onRemove}
-                  onAdd={() => !inProfile && !isSelected && onAdd(arm)}
-                />
+                <div key={i}>
+                  <ArmoryItemRow
+                    arm={arm} pts={vetPts(arm)} markless={markless}
+                    disabled={closed || (!isSelected && !canAdd)}
+                    reason={armoryVetMax !== null && veteranSlotsFull && !isSelected && !inProfile ? t('armReasonVet') : (!closed && !isSelected && !canAdd) ? t('armReasonPickWeapon') : null}
+                    justAdded={lastAdded === arm.name}
+                    priceLabel={vetPriceLabel(arm)}
+                    inProfile={inProfile}
+                    selectedArmoryId={getSelId ? getSelId(arm.name) : undefined}
+                    onRemove={onRemove}
+                    onAdd={() => canAdd && onAdd(arm)}
+                  />
+                  {needsTarget && !closed && !isSelected && (
+                    <WeaponTargetSelect value={chosenTarget} weapons={targetsFor(arm, availableWeapons)} onChange={w => onSetEqTargetWeapon?.(arm.name, w)} />
+                  )}
+                </div>
               );
             })}
           </div>
@@ -387,21 +388,9 @@ export function EquipmentGroups({
               const canAdd = (!needsTarget || chosenTarget !== '') && (!needsPower || chosenPower !== '');
               return (
                 <div key={i}>
-                  <ArmoryItemRow arm={arm} isChar={isChar} markless={markless} justAdded={lastAdded === arm.name} disabled={!canAdd} reason={(needsTarget && chosenTarget === '') ? t('armReasonPickWeapon') : (needsPower && chosenPower === '') ? t('armReasonPickEnh') : null} priceLabel={vehPriceLabel(arm)} selectedArmoryId={getSelId ? getSelId(arm.name) : undefined} onRemove={onRemove} onAdd={() => canAdd && onAdd(arm)} />
+                  <ArmoryItemRow arm={arm} pts={parsePrice(arm.p_unit)} markless={markless} justAdded={lastAdded === arm.name} disabled={!canAdd} reason={(needsTarget && chosenTarget === '') ? t('armReasonPickWeapon') : (needsPower && chosenPower === '') ? t('armReasonPickEnh') : null} priceLabel={vehPriceLabel(arm)} selectedArmoryId={getSelId ? getSelId(arm.name) : undefined} onRemove={onRemove} onAdd={() => canAdd && onAdd(arm)} />
                   {needsTarget && !(getSelId?.(arm.name)) && (
-                    <div className="px-3 pb-2 flex items-center gap-2 bg-zinc-800/40 border-l border-r border-b border-zinc-700">
-                      <span className="text-[10px] text-zinc-400 uppercase tracking-wide shrink-0">{t('applyToLabel')}</span>
-                      <select
-                        value={chosenTarget}
-                        onChange={e => onSetEqTargetWeapon?.(arm.name, e.target.value)}
-                        className="flex-1 bg-zinc-900 border border-zinc-600 text-zinc-200 text-[11px] px-2 py-0.5 focus:outline-none focus:border-amber-600"
-                      >
-                        <option value="">{t('selectWeaponOption')}</option>
-                        {targetsFor(arm, availableWeapons, meleeWeapons, notMasterCraftable).map(wn => (
-                          <option key={wn} value={wn}>{wn}</option>
-                        ))}
-                      </select>
-                    </div>
+                    <WeaponTargetSelect value={chosenTarget} weapons={targetsFor(arm, availableWeapons)} onChange={w => onSetEqTargetWeapon?.(arm.name, w)} />
                   )}
                   {needsPower && !(getSelId?.(arm.name)) && (
                     <div className="px-3 pb-2 flex items-center gap-2 bg-zinc-800/40 border-l border-r border-b border-zinc-700">
@@ -445,10 +434,12 @@ export function EquipmentGroups({
  * (p_unit is "-" on the sheet), so anything it fetches is being taken by a character model.
  */
 function ReaverLordPicker({
-  gateway, pools, chosen, onChoose, onClear, isTakenElsewhere,
+  gateway, priceOf, pools, chosen, onChoose, onClear, isTakenElsewhere,
 }: {
   /** Which item opened the picker: 'Reaver Lord' or 'I.O.U' — each has its own sheet wording. */
   gateway: string;
+  /** What the item costs the borrower. */
+  priceOf: (arm: ArmoryItem) => number | null;
   /** Armoury label → its items, already filtered to what a character may take. */
   pools: Record<string, ArmoryItem[]>;
   chosen: { id: string; itemName: string; source: string; points: number } | null;
@@ -513,7 +504,7 @@ function ReaverLordPicker({
                 <div className="p-1 space-y-0.5">
                   {items.map((arm, i) => {
                     const taken = isTakenElsewhere(arm);
-                    const pts = parsePrice(arm.p_char) ?? parsePrice(arm.p_unit);
+                    const pts = priceOf(arm);
                     return (
                       <button
                         key={i}
@@ -595,8 +586,8 @@ function DaemonWeaponPicker({
                 {arm.desc && <div className="text-[10px] text-zinc-500 mt-0.5"><ArmoryDesc text={localiseAbility(arm.desc)} /></div>}
               </div>
               <div className="flex flex-col items-end gap-1 shrink-0">
-                {arm.p_char != null && (
-                  <span className="text-amber-500 font-bold text-[11px] whitespace-nowrap">{arm.p_char >= 0 ? '+' : ''}{arm.p_char} pts</span>
+                {parsePrice(arm.p_char ?? arm.p_unit) != null && (
+                  <span className="text-amber-500 font-bold text-[11px] whitespace-nowrap">+{parsePrice(arm.p_char ?? arm.p_unit)} pts</span>
                 )}
                 {sel ? (
                   <button
@@ -691,12 +682,13 @@ function CopyStepper({ arm, selId, count, cap, canAdd, onAdd, onRemove, addLabel
 }
 
 export function ArmoryItemRow({
-  arm, isChar, disabled = false, justAdded = false, priceLabel, inProfile = false, onAdd,
+  arm, pts, disabled = false, justAdded = false, priceLabel, inProfile = false, onAdd,
   selectedArmoryId, onRemove,
-  ptsOverride, markless = false, reason,
+  markless = false, reason,
 }: {
   arm: ArmoryItem;
-  isChar: boolean;
+  /** What it costs THIS buyer, always given by the caller (null = not sold to it): a row that worked a price out by itself showed another column than the one charged. */
+  pts: number | null;
   disabled?: boolean;
   justAdded?: boolean;
   priceLabel?: string;
@@ -704,8 +696,6 @@ export function ArmoryItemRow({
   onAdd: () => void;
   selectedArmoryId?: string;
   onRemove?: (id: string) => void;
-  /** Override the price display. null = show "—" (cannot be purchased). undefined = use existing isChar logic. */
-  ptsOverride?: number | null;
   /** True for Horus Heresy supplement items: a trailing ᵀ is Terminator-compat, not Mark of Tzeentch. */
   markless?: boolean;
   /** Why the row is greyed out, in words. */
@@ -719,10 +709,6 @@ export function ArmoryItemRow({
   const displayName = markless ? arm.name : stripMarkGlyph(arm.name);
   const markBadgeClass = requiredMark ? (MARK_BADGE[requiredMark] ?? 'bg-zinc-800 text-zinc-300 border-zinc-600') : '';
 
-  const charPrice = parsePrice(arm.p_char);
-  const unitPrice = parsePrice(arm.p_unit);
-  // Use ptsOverride when explicitly provided (including null); fall back to isChar logic
-  const pts = ptsOverride !== undefined ? ptsOverride : (isChar ? (charPrice ?? unitPrice) : unitPrice);
   // A "Special" cost is a price the PLAYER computes (from the weapon it enhances, or from the
   // item a Red Corsairs Reaver Lord picks), not an absent one. Treating it as absent greyed the
   // row out and made a legal purchase impossible, which is why it is excluded from the block
@@ -855,7 +841,8 @@ function ArmoryWeaponStats({ arm }: { arm: ArmoryItem }) {
   if (arm.abilities) {
     return <div className="text-[10px] text-zinc-600 italic mt-0.5">{rl(arm.abilities)}</div>;
   }
-  return <div className="text-[10px] text-zinc-600 italic mt-0.5">{t('seeFactionRulesProfile')}</div>;
+  // Its rule is printed right above: "see the faction rules" is only for an item with neither a profile nor a text.
+  return arm.desc ? null : <div className="text-[10px] text-zinc-600 italic mt-0.5">{t('seeFactionRulesProfile')}</div>;
 }
 
 /**

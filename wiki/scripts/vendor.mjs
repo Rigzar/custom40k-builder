@@ -21,8 +21,6 @@ if (!existsSync(join(repoRoot, 'src', 'types', 'data.ts'))) {
   process.exit(0);
 }
 
-rmSync(vendorRoot, { recursive: true, force: true });
-
 const FACTIONS = [
   'chaos_space_marines', 'chaos_daemons', 'space_marines', 'imperial_guard', 'adeptus_mechanicus',
   'adeptus_custodes', 'adeptus_sororitas', 'grey_knights', 'inquisition', 'imperial_navy', 'knight_households', 'assassins', 'tau_empire',
@@ -33,6 +31,7 @@ const FACTIONS = [
 const copies = [
   ['src/types/data.ts', 'src/types/data.ts'],
   ['src/data/coreRules.ts', 'src/data/coreRules.ts'],
+  ['src/data/alliedMatrixTable.ts', 'src/data/alliedMatrixTable.ts'],
   // coreRules.ts imports it (the model/weapon ability texts generated from the rulebook); without it the wiki build cannot resolve the import.
   ['src/data/coreRules.generated.json', 'src/data/coreRules.generated.json'],
   ['src/data/ruleDescriptions.es.json', 'src/data/ruleDescriptions.es.json'],
@@ -47,6 +46,8 @@ const copies = [
   // The general psychic disciplines: the wiki had its own copy and it had drifted (9 powers differed).
   ['src/data/generalDisciplines.ts', 'src/data/generalDisciplines.ts'],
   ['src/data/factionIndexRules.ts', 'src/data/factionIndexRules.ts'],
+  // Who each price column of an Armory is for (Cryptek / Lord, Psyker / Autarch ...): the same table the builder charges with.
+  ['src/data/armoryColumns.ts', 'src/data/armoryColumns.ts'],
   // "(see Warp Spiders)" after a quoted ability: the tip shows that datasheet's own text (same helper as the builder).
   ['src/data/seeRefs.ts', 'src/data/seeRefs.ts'],
   ['src/utils/localName.ts', 'src/utils/localName.ts'],
@@ -57,6 +58,14 @@ const copies = [
   ['data/parsed/horus_heresy_forces_of_the_machine_god', 'data/parsed/horus_heresy_forces_of_the_machine_god'],
   ['data/parsed/legion_of_the_damned', 'data/parsed/legion_of_the_damned'],
 ];
+
+// `--list`: every path the wiki is built from, for should-skip-build.sh. One list, so a file added here also triggers the rebuild.
+if (process.argv.includes('--list')) {
+  console.log([...copies.map(([from]) => from), 'src/data/factionCatalog.ts'].join('\n'));
+  process.exit(0);
+}
+
+rmSync(vendorRoot, { recursive: true, force: true });
 
 for (const [from, to] of copies) {
   const src = join(repoRoot, from);

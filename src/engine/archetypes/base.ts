@@ -1,15 +1,3 @@
-export type ArchetypeNoteCategory =
-  | 'troops'       // Slot remapping — unit X counts as Troops
-  | 'requirement'  // Mandatory rule — validated by engine
-  | 'restriction'  // Something banned or blocked — validated by engine
-  | 'mechanic'     // Special engine effect — applied automatically
-  | 'in_game';     // Pure gameplay rule — informational only, not enforced by builder
-
-export interface StructuredNote {
-  category: ArchetypeNoteCategory;
-  text: string;
-}
-
 export interface ArchetypeRule {
   troopsRemap: string[];
   /**
@@ -22,13 +10,6 @@ export interface ArchetypeRule {
    * would have demoted six gaunt broods the sheet never mentions.
    */
   elitesRemap?: string[];
-  /**
-   * NAMED Advisor units that stop being free selections under this archetype: they take their slot like any other unit and
-   * count towards its minimum. Space Marines 1st Company: Honor Guard "can be taken as Troops" and "is not limited to 1x per HQ
-   * selection anymore" — with the Advisor exemption kept, the first Honor Guard per HQ sat in Troops without filling it, so a
-   * 1st Company army of Honor Guard + Terminators was told it was short of Troops (R'shar, Discord).
-   */
-  notAdvisors?: string[];
   hqRemap?: string[];
   /**
    * NAMED units that may be taken as Dedicated Transports under this archetype (Horus Heresy: Angel's Wrath "Storm Eagle Gunships may be
@@ -96,9 +77,9 @@ export interface ArchetypeRule {
    * single character on its own) — e.g. Librarian Conclave grants it to Librarians. */
   grantsCommandSquad: string[];
   /**
-   * "All other Troops become Elites" — the datasheet stays selectable, in a different slot.
-   * Swept every codex: the ONLY archetypes whose text actually says this are the Tau ones
-   * ("Any other Troop unit becomes Elite choices"). Do not reach for it to express a ban.
+   * "All other Troops become Elite choices": the datasheet stays selectable, in a different slot. Only for an archetype whose sheet says OTHER, ANY
+   * OTHER or NON-<keyword> Troops; one that names the units ("Hearthkyn Warriors become Elite choices") uses `elitesRemap`. scripts/check_archetype_slots.ts
+   * compares both with the sentence.
    */
   demoteOtherTroops: boolean;
   /**
@@ -158,9 +139,6 @@ export interface ArchetypeRule {
   allowedKeywordUnits?: string[];
   /** Share of the game size that must be spent on qualifying Troops, replacing the engagement's 25% (the Committee: 15%). */
   troopsMinRatio?: number;
-  notes: string[];
-  /** Structured notes for rich UI display. When present, rendered instead of plain notes[]. */
-  structuredNotes?: StructuredNote[];
   /**
    * When set, this archetype grants the whole army access to a supplement's armory as a
    * legion-style tab (e.g. Legion → 'Horus Heresy'). The supplement's armory_general is injected
@@ -469,7 +447,7 @@ export const BASE: ArchetypeRule = {
   bannedUnits: [], bannedSlots: [], hqOverride: null, hqAllowed: [],
   noAnimosity: false, noLegacy: false, noTraits: false,
   troopsCount: 'all', requireVetAbilities: false, grantVetAbilities: [], grantVetAbilitiesToAll: false, grantsCommandSquad: [], demoteOtherTroops: false, banOtherTroops: false,
-  alliedFaction: null, alliedMarkFilter: 'all', allowedUnitsOnly: [], allowedKeywords: [], notes: [],
+  alliedFaction: null, alliedMarkFilter: 'all', allowedUnitsOnly: [], allowedKeywords: [], 
 };
 
 export function cultArchetype(mark: string, troopsUnit: string): ArchetypeRule {
@@ -484,37 +462,20 @@ export function cultArchetype(mark: string, troopsUnit: string): ArchetypeRule {
     troopsCount: 'locked',
     alliedFaction: 'chaos_daemons',
     alliedMarkFilter: 'forced',
-    notes: [
-      `All units must carry the Mark of ${mark}.`,
-      `${troopsUnit} counts as Troops.`,
-      `Only units with locked Mark of ${mark} count towards the 25% Troops requirement.`,
-      `Access to Chaos Daemons units with the Mark of ${mark}.`,
-      'Legionnaires not allowed. No Legacies or Traits may be chosen.',
-    ],
   };
 }
 
-export function fastArchetype(remapUnits: string[], extraNotes: string[] = []): ArchetypeRule {
+export function fastArchetype(remapUnits: string[]): ArchetypeRule {
   return {
     ...BASE,
     troopsRemap: remapUnits,
     lowMoveMustEmbark: {},
-    notes: [
-      `${remapUnits.join(' and ')} count${remapUnits.length === 1 ? 's' : ''} as Troops.`,
-      'Units with M<12" must start the game as passengers inside a transport.',
-      'Units with M<12" that have no transport option cannot be selected.',
-      ...extraNotes,
-    ],
   };
 }
 
-export function dropPodArchetype(vehicleName: string): ArchetypeRule {
+export function dropPodArchetype(): ArchetypeRule {
   return {
     ...BASE,
     everyUnitEmbarks: true,
-    notes: [
-      `All units must start the game as passengers inside a ${vehicleName}.`,
-      `Half of all ${vehicleName}s (round up) arrive automatically in round 1. The rest arrive in round 2.`,
-    ],
   };
 }

@@ -17,6 +17,7 @@
  */
 import type { Unit, FactionData } from '../types/data';
 import type { RosterEntry } from '../types/army';
+import { say } from './say';
 
 export const RETINUE_MAX_MODELS = 4;
 export const RETINUE_FACTIONS = ['Imperial Navy', 'Inquisition'] as const;
@@ -67,5 +68,5 @@ export function computeRetinueFreeSlots(army: RosterEntry[], data: FactionData):
   if (!(RETINUE_FACTIONS as readonly string[]).includes(data.faction)) return { hq: 0, notes: [] };
   const members = army.filter(isRetinueEntry).length;
   if (members <= 1) return { hq: 0, notes: [] };
-  return { hq: members - 1, notes: [`Legendary Retinue: ${members} models share one HQ slot.`] };
+  return { hq: members - 1, notes: [say('freeRetinue', { n: members })] };
 }

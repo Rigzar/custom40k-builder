@@ -80,7 +80,7 @@ export function linesOfGroup(g: WeaponGroup, rp: ResolvedProfile, u: Unit, rows:
 export const rowWard = (rp: ResolvedProfile, u: Unit, item: RosterEntry, row: Pick<ProfileRow, 'kit'>) => wardSources({
   abilities: ownWardAbilities(u, item), equipInvSave: row.kit.invulnSave,
   optionAbilities: rp.optionAbilities, traitAbilities: rp.traitAbilities, equipAbilities: row.kit.grantedAbilities,
-  markWarded: markWardedCount(rp.effectiveMark, rp.blackCrusadeChampion, u.abilities),
+  markWarded: markWardedCount(rp.marks, u.abilities),
 });
 
 /** The ward save of every line, and the single one when all have the same: a view with room for one number prints that, or else one per line. */

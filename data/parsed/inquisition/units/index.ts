@@ -36,6 +36,7 @@ import elites_xenologists from './elites/xenologists.json';
 import heavy_support_land_raider_prometheus from './heavy_support/land_raider_prometheus.json';
 import heavy_support_land_raider from './heavy_support/land_raider.json';
 import heavy_support_sanctioned_bombardement from './heavy_support/sanctioned_bombardement.json';
+import lords_of_war_massive_orbital_strike from './lords_of_war/massive_orbital_strike.json';
 import dedicated_transport_corvus_blackstar from './dedicated_transport/corvus_blackstar.json';
 import dedicated_transport_chimera from './dedicated_transport/chimera.json';
 import dedicated_transport_repressor from './dedicated_transport/repressor.json';
@@ -90,7 +91,10 @@ export const slot_to_units: Record<string, string[]> = {
     "Valkyrie"
   ],
   "Fortifications": [],
-  "Flyers": []
+  "Flyers": [],
+  "Lords of War": [
+    "Massive Orbital Strike"
+  ]
 };
 
 /** All units keyed by name. */
@@ -121,6 +125,7 @@ export const units: Record<string, Unit> = {
   "Land Raider Prometheus": heavy_support_land_raider_prometheus as Unit,
   "Land Raider": heavy_support_land_raider as Unit,
   "Sanctioned Bombardement": heavy_support_sanctioned_bombardement as Unit,
+  "Massive Orbital Strike": lords_of_war_massive_orbital_strike as Unit,
   "Corvus Blackstar": dedicated_transport_corvus_blackstar as Unit,
   "Chimera": dedicated_transport_chimera as Unit,
   "Repressor": dedicated_transport_repressor as Unit,

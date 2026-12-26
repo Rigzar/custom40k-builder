@@ -480,11 +480,8 @@ export interface Unit {
   /** Max veteran abilities this unit may have (default 2 if unspecified) */
   veteran_max?: number | null;
   locked_mark: string | null;
+  /** The datasheet's ability line says "Advisor": written by the loader, whatever the file carries. */
   advisor: boolean;
-  /** "For every HQ selection, up to N <this unit> may be selected without taking a slot" —
-   * defaults to 1 when unset (the common case). Only CSM's Foetid Virion is "up to 5
-   * per HQ unit" per its own ability text; every other advisor-flagged unit checked is 1:1. */
-  advisorRatio?: number;
   default_size: number;
   min_unit_size?: number;
   max_unit_size?: number;
@@ -536,6 +533,9 @@ export interface WeaponProfile {
   abilities: string;
 }
 
+/** The headings of an armoury's price columns. One word = a single column. */
+export type ArmoryColumns = 'unit/character' | 'character' | 'anyone' | 'unit/greater daemon' | 'cryptek/lord' | 'psyker/autarch' | 'unit/hq' | 'basic/advanced bioform';
+
 export interface ArmoryItem {
   name: string;
   /**
@@ -562,8 +562,11 @@ export interface ArmoryItem {
    * Sv/inv/stat profile overrides rather than stacks. See _engine.md §10 (single-slot primitive).
    */
   armourKeyword?: string;
+  /** First and second price column of the sheet. Who each is for is `columns`; read them with engine/itemPrice.ts, never directly. */
   p_unit?: number | null;
   p_char?: number | null;
+  /** How the sheet heads the two price columns; absent = "POINTS / POINTS CHARACTER MODELS". Written by data/armoryColumns.ts. */
+  columns?: ArmoryColumns;
   /** veteran = counts toward veteran_max slot; vehicle = only for vehicle units; null = regular */
   category?: 'veteran' | 'vehicle' | null;
   /** How many the whole army may hold, when the rule that lends the item says so ("One model of the army must gain ..."). */
@@ -707,16 +710,6 @@ export interface Power {
   cast_value?: string; effect?: string; duration?: string; complexity?: string;
 }
 
-export interface DaemonkinEntry {
-  name: string;
-  [key: string]: string;
-}
-
-export interface DaemonkinGod {
-  description: string;
-  items: DaemonkinEntry[];
-}
-
 /**
  * Tau Empire "Tau Drones" datasheet (.ods, "Tau Drones" sheet) — an escort sub-model bought via
  * the "Drone controller" Armory item or a unit's own "may buy up to N Tau Drones" option group,
@@ -740,20 +733,15 @@ export interface DroneType {
 /**
  * Adeptus Mechanicus "Canticles of the Omnissiah" (.ods, "Canticles of the Omnissiah" sheet) —
  * the army-wide buff-of-the-round pick most AdMech units' "Canticles of the Omnissiah" ability
- * refers to. 6 base Canticles (any eligible unit may pick one each Command phase) + 7 Legacy
- * Canticles, each granted automatically alongside its Forge World Legacy's armory access (not a
- * free pick — `grantedByLegacy` names the exact Legacy, matching `archetypes.json`'s legacy
- * `desc` text verbatim, e.g. "Legacy of the Gleaming Giant" → "Tribute of Emphatic Veneration").
- * The 7 Legacy Canticles are auto-injected onto eligible units as an ability via
- * `engine/resolvers/adeptus_mechanicus.ts` (same pattern as Chaos Daemons' Locus auras). The 6
- * base Canticles are still data-only (ki-admech-canticles-unwired-01): they need a real
- * Command-phase picker, no such UI concept exists anywhere in the builder yet.
+ * refers to. The six base Canticles are shown with the army's rules (`FACTION_INDEX_RULES`, read from the sheet). This file holds the
+ * Legacy Canticles only, each granted with its Forge World Legacy (`grantedByLegacy` is the exact Legacy name) and added to eligible units by
+ * `src/engine/codex_adeptus_mechanicus/resolver.ts`.
  */
 export interface Canticle {
   name: string;
   effect: string;
-  type: 'base' | 'legacy';
-  /** Set only when type is 'legacy' — the exact Legacy name (archetypes.json) that grants it. */
+  type: 'legacy';
+  /** The exact Legacy name (archetypes.json) that grants it. */
   grantedByLegacy?: string;
 }
 
@@ -789,7 +777,6 @@ export interface FactionData {
   disciplines: Record<string, Power[]>;
   pacts: Power[];
   prayers: Power[];
-  daemonkin: Record<string, DaemonkinGod>;
   /**
    * A supplement whose units also reach the PARENT codex's Armory. Only where it says so: Forces of the Machine God, "The following rules can only
    * be used in conjunction with the Adeptus Mechanicus Codex", whose datasheets rely on the Doctrina Imperatives and vehicle items of that Armory.

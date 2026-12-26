@@ -1,4 +1,5 @@
 import type { Armory, ArmoryItem, Archetype, Legacy, Trait, Power } from '../vendor/src/types/data';
+import { applyArmoryColumns } from '../vendor/src/data/armoryColumns';
 
 export interface FactionExtras {
   armoryGeneral: Armory;
@@ -15,8 +16,6 @@ export interface FactionExtras {
   pacts?: Power[];
   /** Mark animosity table: mark name → list of compatible marks. Present for CSM and CD. */
   animosity?: Record<string, string[]>;
-  /** Canticles of the Omnissiah — base and legacy-granted. Present for AdMech. */
-  canticles?: Array<{ name: string; effect: string; type: string; grantedByLegacy?: string }>;
 }
 
 type Mod<T> = { default: T };
@@ -24,7 +23,6 @@ const d = <T,>(m: Mod<T>) => m.default;
 
 interface ArchData { archetypes?: Archetype[]; legacies?: Legacy[]; traits?: Trait[] }
 interface AnimosityData { animosity: Record<string, string[]>; allied: Record<string, unknown> }
-interface CanticleEntry { name: string; effect: string; type: string; grantedByLegacy?: string }
 
 function assemble(
   general: Armory,
@@ -34,7 +32,6 @@ function assemble(
   prayers?: Power[],
   pacts?: Power[],
   animosityRaw?: AnimosityData,
-  canticlesRaw?: CanticleEntry[],
 ): FactionExtras {
   return {
     armoryGeneral: general,
@@ -46,7 +43,6 @@ function assemble(
     prayers: prayers && prayers.length > 0 ? prayers : undefined,
     pacts: pacts && pacts.length > 0 ? pacts : undefined,
     animosity: animosityRaw?.animosity,
-    canticles: canticlesRaw,
   };
 }
 
@@ -118,13 +114,12 @@ const LOADERS: Record<string, () => Promise<FactionExtras>> = {
     return assemble(d(g), d(arch), {}, d(discs), d(prayers));
   },
   adeptus_mechanicus: async () => {
-    const [g, arch, leg, cant] = await Promise.all([
+    const [g, arch, leg] = await Promise.all([
       import('../vendor/data/parsed/adeptus_mechanicus/armory/general.json') as unknown as Promise<Mod<Armory>>,
       import('../vendor/data/parsed/adeptus_mechanicus/archetypes.json') as unknown as Promise<Mod<ArchData>>,
       import('../vendor/data/parsed/adeptus_mechanicus/armory/legion_forge_world.json') as unknown as Promise<Mod<Armory>>,
-      import('../vendor/data/parsed/adeptus_mechanicus/canticles.json') as unknown as Promise<Mod<CanticleEntry[]>>,
     ]);
-    return assemble(d(g), d(arch), { 'Forge World': d(leg) }, {}, undefined, undefined, undefined, d(cant));
+    return assemble(d(g), d(arch), { 'Forge World': d(leg) }, {});
   },
   adeptus_custodes: async () => {
     const [g, arch, leg] = await Promise.all([
@@ -349,6 +344,12 @@ const LOADERS: Record<string, () => Promise<FactionExtras>> = {
   escalation: async () => assemble({ name: 'Escalation', weapons: [], equipment: [] } as unknown as Armory, undefined, {}, {}),
 };
 
-export function getFactionExtras(factionKey: string): Promise<FactionExtras> {
-  return LOADERS[factionKey]();
+const CHAOS_GODS = ['Khorne', 'Nurgle', 'Slaanesh', 'Tzeentch'];
+
+/** The faction's armouries, archetypes and powers, each armoury item with the heading of its price columns (the same table the builder uses). */
+export async function getFactionExtras(factionKey: string): Promise<FactionExtras> {
+  const extras = await LOADERS[factionKey]();
+  const split = (marks: boolean) => Object.fromEntries(Object.entries(extras.armoryFaction).filter(([name]) => CHAOS_GODS.includes(name) === marks));
+  applyArmoryColumns({ armory_general: extras.armoryGeneral, armory_marks: split(true), armory_legions: split(false) } as never, factionKey);
+  return extras;
 }

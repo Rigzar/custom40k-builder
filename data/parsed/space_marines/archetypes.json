@@ -2,7 +2,7 @@
   "archetypes": [
     {
       "name": "1st Company",
-      "desc": "The army may only consist of the following units:\n- 1x Captain Dreadnought or 1x Lieutenant, 1x Chaplain or 1x Chaplain Dreadnought, 1x Emperor's Champion, 1x Librarian or 1x Librarian Dreadnought\n- 1x Ancient, 1x Apothecary, Deathwing Knights, Dreadnoughts (including variants), Honor Guard, 1x Judiciar, 1x Company Champion, Terminators, 1x Techmarine\n- Land Raider (including variants), Repulsor (including variants)\n- Drop Pods\n- HQ models must gain their \"once per army\" upgrade, if possible.\n- Deathwing Knights, Honor Guard and Terminators May be taken as Troops.\n- Honor Guard units are not limited to 1x per HQ selection anymore.\n- All units gain the special rule \"Objective secured!\"."
+      "desc": "The army may only consist of the following units:\n- 1x Captain Dreadnought or 1x Lieutenant, 1x Chaplain or 1x Chaplain Dreadnought, 1x Emperor's Champion, 1x Librarian or 1x Librarian Dreadnought\n- 1x Ancient, 1x Apothecary, Deathwing Knights, Dreadnoughts (including variants), Honor Guard, 1x Judiciar, 1x Company Champion, Terminators, 1x Techmarine\n- Land Raider (including variants), Repulsor (including variants)\n- Drop Pods\n- HQ models must gain their \"once per army\" upgrade, if possible.\n- Deathwing Knights, Honor Guard and Terminators may be taken as Troops.\n- Honor Guard units are not limited to 1x per HQ selection anymore but must have a minimal squad size of 5 models and can never make use of the \"Squadron\" ability.\n- All units gain the special rule \"Objective secured!\"."
     },
     {
       "name": "Chamber Militant",

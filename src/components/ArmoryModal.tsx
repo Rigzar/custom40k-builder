@@ -11,7 +11,8 @@ import { legionArmoryKeys } from '../engine/legionArmories';
 import { archetypeArmorySource, AUTHORITY_SOURCE } from '../engine/closedArmory';
 import { getActiveVariant, gameSizePrice, liveArmoryPoints, unitLegaciesOf } from '../engine/points';
 import { armoryDataFor, withArmoryUnlocks } from '../engine/armorySource';
-import { isUnwieldyItem, isPerWeaponPurchase, requiresWeaponTarget, isOrkKustomJob, isEnumerableWeaponChoice, enhancementsUniquePerArmy, isAdvancedBiomorph } from '../engine/equipMods';
+import { isUnwieldyItem, isPerWeaponPurchase, requiresWeaponTarget, isEnumerableWeaponChoice, enhancementsUniquePerArmy, isAdvancedBiomorph } from '../engine/equipMods';
+import { isOrkKustomJob } from '../data/armoryColumns';
 import { findArmoryItem, resolveUnitProfile, armoryWeaponTargets } from '../engine/resolver';
 import { boughtFamilies, itemFamily } from '../engine/itemFamilies';
 import { FACTION_LOADERS } from '../data/loaders';
@@ -23,8 +24,10 @@ import { armyLimit, copyLimit, daemonAbilityLimit } from '../engine/armoryCopies
 import { buyersHolding } from '../lib/modelStats';
 import { supportSystemCap, supportSystemsOwned } from '../lib/supportSystems';
 import { CHAOS_MARKS_GOD } from '../types/keywords';
-import { parsePrice, isWeaponCostSpecial, resolveEldarCharPrice } from './armoryPrices';
+import { parsePrice, isWeaponCostSpecial, veteranPrice, type ArmoryTarget } from './armoryPrices';
+import { closedColumn, itemPrice, type Buyer } from '../engine/itemPrice';
 import { ArmoryCountsContext, EquipmentGroups, ArmoryItemRow, ArmoryWeaponTable } from './ArmoryRows';
+import { allMarksOf, marksOf } from '../engine/marks';
 
 
 // "Authority of the Inquisition" (Inquisition Index special rule, ki-inquisition-authority-
@@ -444,12 +447,12 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
     if (!arm.category) {
       if (isMarkBlocked(arm)) return t('armReasonMark');
       if (getItemPts(arm) === null) {
-        // Name the real cause: the sheet prices most weapons in two columns (unit / character model) and leaves one empty.
-        const unitPrice = parsePrice(arm.p_unit), charPrice = parsePrice(arm.p_char);
-        // A Biomorph with no Basic Bioform price is for Advanced Bioform units, not for "Character models" (Discord, tick 2026-12-04).
-        if (isAdvancedBiomorph(arm.desc) && unitPrice == null) return t('armReasonAdvBioform');
-        if (!isChar && charPrice != null && unitPrice == null) return t('armReasonCharOnly');
-        if (isChar && unitPrice != null && charPrice == null) return t('armReasonNotChar');
+        // Name the real cause: the sheet has a "-" in this buyer's column and a price in the other.
+        const closed = closedColumn(arm, buyer);
+        if (closed?.only === 'Character') return t('armReasonCharOnly');
+        if (closed?.not === 'Character') return t('armReasonNotChar');
+        if (closed?.only === 'Advanced Bioform') return t('armReasonAdvBioform');
+        if (closed) return closed.only ? t('armReasonOnly').replace('{kw}', closed.only) : t('armReasonNotFor').replace('{kw}', closed.not!);
         return t('armReasonNoPrice');
       }
     }
@@ -475,9 +478,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   // An Ascended Daemon Prince "has all Marks of Chaos" (datasheet), so it reaches all four Mark
   // armouries and every item that wants a particular Mark, exactly like a Black Crusade champion.
   // It had none of that: with no Mark chosen there was no Mark tab at all (reported by Rigzar).
-  const ascendedDaemonPrince = unit.option_groups.some((g, gi) =>
-    g.variant_link === 'Ascended Daemon Prince'
-    && !!(army.find(e => e.id === item.id) ?? item).optionQty?.[gi]?.['__inline']);
+  const allMarks = allMarksOf(army.find(e => e.id === item.id) ?? item, unit), ascendedDaemonPrince = allMarks === 'given';
   const itemRule = archetypeRuleForArmory;
   const effectiveMark = unit.locked_mark ?? itemRule?.forcedMark ?? item.mark;
   // "Has access to gear from the Armory like a Character model" (Sororitas Canoness in Paragon
@@ -491,9 +492,6 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
 
   const activeVariant = getActiveVariant(item, unit);
 
-  // CD-specific: Greater Daemons pay from the p_char column ("POINTS GREATER DEMON");
-  // all other units (Heralds, Daemon Prince, Soul Grinder) pay from p_unit ("POINTS").
-  const isCD = activeData.faction === 'Chaos Daemons';
   // Chaos Mark glyphs (ᴷ Khorne, ᴺ Nurgle, ˢ Slaanesh, ᶻ Tzeentch) in item names are ONLY
   // meaningful for the two factions that actually use Chaos Marks: Chaos Space Marines and Chaos
   // Daemons. Every other faction is mark-less here, so a trailing glyph must never be read as a
@@ -509,9 +507,10 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   /** True when the given legion-armory key is the archetype-granted supplement (e.g. Horus Heresy). */
   const legMarkless = (legName: string): boolean =>
     isMarklessFaction || legName === itemRule?.sharedSupplementArmory;
-  // Use is_monster as the CD proxy for Greater Daemon (avoids false-positive on Heralds whose
-  // Entourage ability text references "Greater Daemon" without the unit being one).
-  const isGreaterDaemon = isCD && unit.is_monster;
+  const buyer: Buyer = {
+    character: !!unit.is_character || !!unit.armory_as_character, hq: unit.slot === 'HQ', monster: !!unit.is_monster, psyker: unitProfile.effectivePsyker,
+    keywords: _effectiveKws, lordToo: !!activeVariant && (unit.abilities ?? []).some(a => a.startsWith(`${activeVariant.variant.name}:`) && /additionally access to Lord equipment/i.test(a)),
+  };
 
   /** Returns the correct pts for this unit, or null if the item cannot be purchased ("-"). */
   function getItemPts(arm: ArmoryItem): number | null {
@@ -527,61 +526,14 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
     // (GH#209). Same function, so the row, the total and the engine cannot disagree.
     const bySize = gameSizePrice(arm.name, pointLimit);
     if (bySize !== null) return bySize;
-    const cp = parsePrice(arm.p_char);
-    const up = parsePrice(arm.p_unit);
-    // Tyranid Advanced Biomorphs: the sheet's two price columns are "Basic Bioform" (p_unit) vs
-    // "Adv. Bioform" (p_char) buyer — an axis of the BUYING UNIT's own keyword, not the
-    // is_character split every other faction's two-column armoury uses below. Reported on Discord
-    // (Unwise): Acid Blood charged a Hormagaunt Brood (Basic Bioform) 5pts/model instead of 1.
-    // A null column (e.g. Tusked's p_unit) already means "not for this buyer" via the null-price
-    // block in isAddBlocked, so this alone also covers the five items only Advanced Bioforms may
-    // take at all — no separate requires_keywords needed for that axis.
-    // _effectiveKws is LOWER CASE (effectiveKeywords), so the comparison must be too: with 'Advanced Bioform' it never matched and every buyer,
-    // Trygons included, paid the Basic column (Discord, tick 2026-12-04: Acid Blood +1 on a Trygon instead of +5; Tusked shut for everyone).
-    if (isAdvancedBiomorph(arm.desc)) return _effectiveKws.includes('advanced bioform') ? cp : up;
-    if (isCD) return isGreaterDaemon ? cp : up;
-    // Eldar: a lone character buyer (Autarch/Farseer/Spiritseer/Wraithseer) prices off the
-    // column matching its own role — see resolveEldarCharPrice. A squad buyer (e.g. Warlocks)
-    // still falls through to the generic `up` branch below, which already happens to be correct.
-    if (activeData.faction === 'Eldar' && isChar) return resolveEldarCharPrice(arm, unit);
-    // Necrons Cryptek: "POINTS CRYPTEK" (p_unit) / "POINTS LORD" (p_char) are mutually exclusive
-    // tiers, not a character/squad split — most rows only have ONE of the two columns filled in
-    // (Lord-exclusive gear like "War scythe"/"Lord of the Storm" has no Cryptek price at all).
-    // "Dynasty Scion: ...has access to Lord equipment in the Armory, instead of Cryptek" means a
-    // base Cryptek must price off p_unit only (and Lord-exclusive items become unbuyable, since
-    // their p_unit is null), while Dynasty Scion flips to p_char only (ki-necrons-cryptek-
-    // dynastyscion-novariant-01). Without this, `isChar` alone (true either way) always preferred
-    // p_char, wrongly letting a base Cryptek buy Lord-exclusive gear.
-    if (activeData.faction === 'Necrons' && unit.name === 'Cryptek') return activeVariant ? cp : up;
-    // GH#52: Other Necron character units (Lord, Royal Warden, Skorpekh Lord, Ancient Destructor
-    // Lord) price off the LORD column (p_char) only. Without this guard they fall through to
-    // `isChar ? (cp ?? up) : up` below, and the `?? up` fallback lets them buy Cryptek-only items
-    // (those with p_char:null, p_unit:set) at the Cryptek price — which is wrong per the ODS.
-    if (activeData.faction === 'Necrons' && isChar) return cp;
-    // Single-column tables (e.g. "DAEMON WEAPONS": one "POINTS" header, no "POINTS CHARACTER
-    // MODELS" split at all) have no `p_unit` key in the data — anyone with access (gated
-    // separately, e.g. by already owning the "Daemon weapon" gateway item) pays the one listed
-    // price, regardless of is_character. Must check the KEY's presence, not parsePrice's result
-    // (parsePrice already collapses null and undefined to the same `null`).
-    if (arm.p_unit === undefined && cp != null) return cp;
-    // Two-column tables ("POINTS" / "POINTS CHARACTER MODELS"): true Character models
-    // (`is_character: true`) use p_char; everyone else uses p_unit ONLY. Confirmed against the
-    // canonical .ods itself: a "-" in the unit column (e.g. Cataphractii armor, p_unit: null,
-    // p_char: 76) means truly unavailable outside true Characters — NOT a fallback to the
-    // Character price for a squad's built-in Champion or promoted variant (Plague Champion,
-    // Traitor Sergeant, etc.), even though those have their own Armory access; they aren't
-    // Character models, just squad leaders with a personal wargear allowance
-    // (ki-armory-pchar-truechar-only-01 — this reverts the v0.66 "Force axe on Traitor Sergeant"
-    // decision, which incorrectly treated a squad's character-scoped buyer as equivalent to
-    // is_character for this column).
-    return isChar ? (cp ?? up) : up;
+    return itemPrice(arm, buyer);
   }
 
   /** True when the item requires a mark the unit doesn't have. markless (HH supplement) carries no
    *  marks — a trailing ᵀ is Terminator-compat, never Tzeentch (ki-hh-tcollision-01). */
   function isMarkBlocked(arm: ArmoryItem): boolean {
     // the Black Crusade champion has all four Marks too, so a "Nurgle only" item is open to him (Birdy, Discord 2026-11-19)
-    return isItemMarkBlocked(arm, { markless: isMarklessFaction, effectiveMark, allMarks: ascendedDaemonPrince || !!(army.find(e => e.id === item.id) ?? item).blackCrusadeHQ });
+    return isItemMarkBlocked(arm, { markless: isMarklessFaction, marks: marksOf(army.find(e => e.id === item.id) ?? item, unit, itemRule?.forcedMark) });
   }
 
   // Faction capability flags — use activeData (allied faction's armory for allied units)
@@ -599,7 +551,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   function getDaemonWeaponPool(): ArmoryItem[] {
     const sources = [
       ...ownArmoryGenerals,
-      ...(ascendedDaemonPrince
+      ...(allMarks
         ? CHAOS_MARKS_GOD.flatMap(m => (markArmories[m] ? [markArmories[m]] : []))
         : effectiveMark && markArmories[effectiveMark] ? [markArmories[effectiveMark]] : []),
     ];
@@ -735,10 +687,8 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
       if (arm.category === 'vehicle') return isVehicle;
       if (arm.category === 'veteran') {
         if (!armoryVetEnabled) return false;
-        // Infiltrator / Vanguard etc. have p_veh:null — not available to vehicles/monsters
-        if (arm.flat_price) return true;
-        if (isVehicle || unit.is_monster) return arm.p_veh != null;
-        return true;
+        // Closed with a "-" in this buyer's column (Infiltrator and Vanguard for vehicles and Monstrous Creatures): not listed, unless already owned.
+        return veteranPrice(arm, { isVehicle, isMonster: !!unit.is_monster, isChar }) != null || boughtItemNames.has(arm.name);
       }
       // A vehicle cannot shop the general WEAPON/EQUIPMENT sections. Checked against every live
       // sheet: 178 vehicle datasheets say "Has access to vehicle equipment from the Armory" and
@@ -788,7 +738,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   const unitLegacyLock = liveItem.legacyArmoryLock ?? null;
 
   // Black Crusade champion: has all 4 marks → show all 4 mark armories
-  const isBlackCrusadeChampion = !!(liveItem.blackCrusadeHQ) || ascendedDaemonPrince;
+  const isBlackCrusadeChampion = !!allMarks;
 
   function getArmory() {
     if (tab === 'mark') {
@@ -821,18 +771,13 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   // The weapons the model that is buying carries (a Champion's own loadout, not the whole squad's kit), so
   // "One ranged weapon of the model gains +1 Strength" cannot be pointed at a Flamer the Champion never holds.
   const carriedTargets = armoryWeaponTargets(unit, item, unitProfile);
-  const isMeleeTarget = (w: { name: string; type?: string; range?: string }) => /melee/i.test(w.type ?? '') || !w.range || w.range === '-';
-  const availableWeapons: string[] = [...new Set([
+  const availableWeapons: ArmoryTarget[] = [...new Set([
     ...carriedTargets.map(w => weaponBaseName(w.name)),
     ...item.armory.filter(a => a.section === 'weapons').map(a => weaponBaseName(a.itemName)),
-  ])];
-  const meleeWeapons: string[] = [...new Set(carriedTargets.filter(isMeleeTarget).map(w => weaponBaseName(w.name)))];
-  // Core Rules, Master-crafted: "Can't be used on 'Grenade' type weapons or weapons with the 'Ammo(x)' ability" (TeCrisis, Discord).
-  const cannotMc = (w?: { type?: string; abilities?: string }) => !!w && (/grenade/i.test(w.type ?? '') || /\bAmmo\(/i.test(w.abilities ?? ''));
-  const notMasterCraftable: string[] = [...new Set([
-    ...carriedTargets.filter(cannotMc).map(w => weaponBaseName(w.name)),
-    ...item.armory.filter(a => a.section === 'weapons').filter(a => cannotMc(findArmoryItem(data, a) as never)).map(a => weaponBaseName(a.itemName)),
-  ])];
+  ])].map(name => {
+    const rows = carriedTargets.filter(w => weaponBaseName(w.name) === name);
+    return { name, rows: rows.length ? rows : item.armory.filter(a => a.section === 'weapons' && weaponBaseName(a.itemName) === name).flatMap(a => { const x = findArmoryItem(data, a); return x ? [x, ...(x.profiles ?? [])].map(r => ({ ...r, name })) : []; }) };
+  });
 
   /** The weapons every buyer that carries one has already bought this item for. */
   function weaponsTaken(armName: string): string[] {
@@ -843,26 +788,11 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   function add(arm: ArmoryItem, src: string, sec: Section, targetWeapon?: string, chosenPower?: string) {
     let pts: number;
     let scaling: 'perWound' | 'perModel' | undefined;
-    if (arm.category === 'veteran' && arm.flat_price) {
-      // Flat price off the sheet (Knight Households Reputations): no Wound / Hull Point scaling.
-      pts = parsePrice(arm.p_unit) ?? 0;
-    } else if (arm.category === 'veteran') {
-      // Cost is per wound per model, characters included (rule verbatim: "paid for every model in
-      // the unit and per Wound or Hull point of the model" — GH#26: this was missed for Character
-      // buyers, who paid a flat p_char/p_unit with no Wound scaling; Daemon Prince happened to
-      // dodge the bug because is_monster routes it through the vehicle/monster branch instead).
-      // Store the BASE rate + scaling flag — liveArmoryPoints() multiplies by the CURRENT
-      // size/wounds on every render, so resizing the squad after buying doesn't leave a stale cost.
-      if (isVehicle || unit.is_monster) {
-        pts = parsePrice(arm.p_veh) ?? 0;
-        scaling = 'perWound';
-      } else if (isChar) {
-        pts = parsePrice(arm.p_char) ?? parsePrice(arm.p_unit) ?? 0;
-        scaling = 'perWound';
-      } else {
-        pts = parsePrice(arm.p_unit) ?? 0;
-        scaling = 'perWound';
-      }
+    if (arm.category === 'veteran') {
+      // "paid for every model in the unit and per Wound or Hull point of the model", characters included (GH#26). The stored price is the BASE rate:
+      // liveArmoryPoints() multiplies it by the size and Wounds of the moment. A flat price (Knight Households Reputations) does not scale.
+      pts = veteranPrice(arm, { isVehicle, isMonster: !!unit.is_monster, isChar }) ?? 0;
+      if (!arm.flat_price) scaling = 'perWound';
     } else if (arm.category === 'vehicle') {
       // Flat cost per vehicle (squadron size, no wound scaling)
       pts = parsePrice(arm.p_unit) ?? 0;
@@ -928,7 +858,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
     if (!reaverSel) return undefined;
     const pools: Record<string, ArmoryItem[]> = {};
     const usable = (list?: ArmoryItem[]) =>
-      (list ?? []).filter(a => !BORROW_GATEWAYS.includes(a.name) && parsePrice(a.p_char) != null
+      (list ?? []).filter(a => !BORROW_GATEWAYS.includes(a.name) && itemPrice(a, buyer) != null
         // "one WEAPON OR EQUIPMENT item": Tyranid Basic/Special/Advanced Biomorphs are a category
         // of their own (their sheet text says so), the same way Vehicle Equipment is — not offered.
         && !/^\s*(basic|special|advanced) biomorph\b/i.test(a.desc ?? ''));
@@ -948,11 +878,12 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
     }
     return {
       pools,
+      priceOf: (arm: ArmoryItem) => itemPrice(arm, buyer),
       chosen: borrowedSel
         ? { id: borrowedSel.id, itemName: borrowedSel.itemName, source: borrowedSel.source, points: borrowedSel.points }
         : null,
       onChoose: (arm: ArmoryItem, source: string) => {
-        const pts = parsePrice(arm.p_char) ?? 0;
+        const pts = itemPrice(arm, buyer) ?? 0;
         addArmoryItem(item.id, {
           id: selId(),
           itemName: arm.name,
@@ -1332,6 +1263,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                         filterCategory={filterCategory}
                         vetHeading={usesReputations(codex.faction) ? t('reputationsLabel') : undefined}
                         lastAdded={lastAdded}
+                        getPts={getItemPts}
                         takenEnhancements={takenEnhancementsFor} isUniqueSelected={arm => isAddBlocked(arm, 'equipment')} reasonFor={arm => blockReason(arm, 'equipment')}
                         getSelId={name => getSelId(name, 'equipment')}
                         onRemove={removeItem}
@@ -1342,8 +1274,6 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                           add(arm, `${markName} Armoury`, effectiveSection, tw, cp);
                         }}
                         availableWeapons={availableWeapons}
-                        meleeWeapons={meleeWeapons}
-                        notMasterCraftable={notMasterCraftable}
                         eqTargetWeapon={eqTargetWeapon}
                         onSetEqTargetWeapon={(n, w) => setEqTargetWeapon(prev => ({ ...prev, [n]: w }))}
                         eqExarchPower={eqExarchPower}
@@ -1363,12 +1293,12 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                       />
                     ) : markItems.map((arm, i) => (
                           <ArmoryItemRow
-                            key={i} arm={arm} isChar={isChar}
+                            key={i} arm={arm}
                             justAdded={lastAdded === arm.name}
                             disabled={isAddBlocked(arm, effectiveSection)}
                             reason={isAddBlocked(arm, effectiveSection) ? blockReason(arm, effectiveSection) : null}
                             selectedArmoryId={getSelId(arm.name, effectiveSection)}
-                            ptsOverride={getItemPts(arm)}
+                            pts={getItemPts(arm)}
                             onRemove={removeItem}
                             onAdd={() => !isAddBlocked(arm, effectiveSection) && add(arm, `${markName} Armoury`, effectiveSection)}
                           />
@@ -1435,6 +1365,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                         vetHeading={usesReputations(codex.faction) ? t('reputationsLabel') : undefined}
                         lastAdded={lastAdded}
                         markless={legMarkless(legName)}
+                        getPts={getItemPts}
                         takenEnhancements={takenEnhancementsFor} isUniqueSelected={arm => isAddBlocked(arm, 'equipment')} reasonFor={arm => blockReason(arm, 'equipment')}
                         getSelId={name => getSelId(name, 'equipment')}
                         onRemove={removeItem}
@@ -1448,8 +1379,6 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                           add(arm, legName, effectiveSection, tw, cp);
                         }}
                         availableWeapons={availableWeapons}
-                        meleeWeapons={meleeWeapons}
-                        notMasterCraftable={notMasterCraftable}
                         eqTargetWeapon={eqTargetWeapon}
                         onSetEqTargetWeapon={(n, w) => setEqTargetWeapon(prev => ({ ...prev, [n]: w }))}
                         eqExarchPower={eqExarchPower}
@@ -1470,12 +1399,12 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                       />
                     ) : legItems.map((arm, i) => (
                           <ArmoryItemRow
-                            key={i} arm={arm} isChar={isChar} markless={legMarkless(legName)}
+                            key={i} arm={arm} markless={legMarkless(legName)}
                             justAdded={lastAdded === arm.name}
                             disabled={isAddBlocked(arm, effectiveSection)}
                             reason={isAddBlocked(arm, effectiveSection) ? blockReason(arm, effectiveSection) : null}
                             selectedArmoryId={getSelId(arm.name, effectiveSection)}
-                            ptsOverride={getItemPts(arm)}
+                            pts={getItemPts(arm)}
                             onRemove={removeItem}
                             onAdd={() => !isAddBlocked(arm, effectiveSection) && add(arm, legName, effectiveSection)}
                           />
@@ -1548,8 +1477,6 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                           add(arm, AUTHORITY_SOURCE, 'equipment', tw, cp);
                         }}
                         availableWeapons={availableWeapons}
-                        meleeWeapons={meleeWeapons}
-                        notMasterCraftable={notMasterCraftable}
                         eqTargetWeapon={eqTargetWeapon}
                         onSetEqTargetWeapon={(n, w) => setEqTargetWeapon(prev => ({ ...prev, [n]: w }))}
                         eqExarchPower={eqExarchPower}
@@ -1631,8 +1558,6 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                         add(arm, foreignSrcLabel, 'equipment', tw, cp);
                       }}
                       availableWeapons={availableWeapons}
-                      meleeWeapons={meleeWeapons}
-                        notMasterCraftable={notMasterCraftable}
                       eqTargetWeapon={eqTargetWeapon}
                       onSetEqTargetWeapon={(n, w) => setEqTargetWeapon(prev => ({ ...prev, [n]: w }))}
                       eqExarchPower={eqExarchPower}
@@ -1696,8 +1621,6 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                 add(arm, src, effectiveSection, tw, cp);
               }}
               availableWeapons={availableWeapons}
-              meleeWeapons={meleeWeapons}
-                        notMasterCraftable={notMasterCraftable}
               eqTargetWeapon={eqTargetWeapon}
               onSetEqTargetWeapon={(name, w) => setEqTargetWeapon(prev => ({ ...prev, [name]: w }))}
               eqExarchPower={eqExarchPower}
@@ -1730,12 +1653,12 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                 />
               ) : items.map((arm, i) => (
                   <ArmoryItemRow
-                    key={i} arm={arm} isChar={isChar} markless={isMarklessFaction}
+                    key={i} arm={arm} markless={isMarklessFaction}
                     justAdded={lastAdded === arm.name}
                     disabled={isAddBlocked(arm, effectiveSection)}
                             reason={isAddBlocked(arm, effectiveSection) ? blockReason(arm, effectiveSection) : null}
                     selectedArmoryId={getSelId(arm.name, effectiveSection)}
-                    ptsOverride={getItemPts(arm)}
+                    pts={getItemPts(arm)}
                     onRemove={removeItem}
                     onAdd={() => !isAddBlocked(arm, effectiveSection) && add(arm, armSource, effectiveSection)}
                   />

@@ -27,8 +27,6 @@ export function broughtAnchor(item: Pick<RosterEntry, 'broughtBy'>, army: Roster
   return item.broughtBy ? army.find(e => e.id === item.broughtBy) : undefined;
 }
 
-export const isBrought = (item: Pick<RosterEntry, 'broughtBy'>, army: RosterEntry[]): boolean => !!broughtAnchor(item, army);
-
 /** How many units this copy of the bringing unit has brought so far. */
 export function broughtCount(army: RosterEntry[], anchorId: string): number {
   return army.filter(e => e.broughtBy === anchorId).length;

@@ -25,14 +25,14 @@
     {
       "name": "CORV Duasᴱ",
       "term_compat": false,
-      "desc": "As long as this model is accompanied by at least one CORV, it gets a +1 to deny psychic powers and can deny 1 additional psychic power per battle round. Unique. Psyker only. Trans-Hyperian Alliance only,.",
+      "desc": "As long as this model is accompanied by at least one CORV, it gets a +1 to deny psychic powers and can deny 1 additional psychic power per battle round. Unique. Psyker only. Trans-Hyperian Alliance only.",
       "p_unit": null,
       "p_char": 10
     },
     {
       "name": "Korvyk's Cuirass",
       "term_compat": false,
-      "desc": "This model gains a 4+ ward save. Enemy attacks reduce their AT and AP value by an additional -1, to a minimum of 0 each. Greater Thurian League only.",
+      "desc": "This model gains Ward(4+). Enemy attacks reduce their AT and AP value by an additional -1, to a minimum of 0 each. Greater Thurian League only.",
       "p_unit": null,
       "p_char": 38
     },

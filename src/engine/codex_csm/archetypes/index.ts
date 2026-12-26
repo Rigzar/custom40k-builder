@@ -18,16 +18,8 @@
 import { CHAOS_MARKS } from '../../../types/keywords';
 import type { ArchetypeRule } from '../../archetypes/base';
 import { BASE, cultArchetype, dropPodArchetype } from '../../archetypes/base';
-import { CSM_STRUCTURED_NOTES } from './rules';
 
-function withNotes(rule: ArchetypeRule, name: string): ArchetypeRule {
-  const sn = CSM_STRUCTURED_NOTES[name];
-  return sn ? { ...rule, structuredNotes: sn } : rule;
-}
-
-export const CSM_ARCHETYPES: Record<string, ArchetypeRule> = Object.fromEntries(
-  Object.entries(_buildCSMArchetypes()).map(([k, v]) => [k, withNotes(v, k)])
-);
+export const CSM_ARCHETYPES: Record<string, ArchetypeRule> = _buildCSMArchetypes();
 
 function _buildCSMArchetypes(): Record<string, ArchetypeRule> {
   return {
@@ -57,14 +49,6 @@ function _buildCSMArchetypes(): Record<string, ArchetypeRule> {
   // - May not select any Legacy or Traits.
   'All is Dust': {
     ...cultArchetype('Tzeentch', 'Rubric Marines'),
-    notes: [
-      'All units must carry the Mark of Tzeentch.',
-      'Rubric Marines count as Troops.',
-      'Only units with locked Mark of Tzeentch count towards the 25% Troops requirement.',
-      'Access to Chaos Daemons units with the Mark of Tzeentch.',
-      'Legionnaires not allowed. No Legacies or Traits may be chosen.',
-      'Vehicle combi weapons are automatically upgraded: Combi-bolter → Inferno combi-bolter (+2 pts), Combi-flamer → Inferno combi-warpflamer (+4 pts), Combi-melta → Inferno combi-melta (+1 pt).',
-    ],
   },
 
   // SOURCE — Ambition for Perfection:
@@ -91,15 +75,6 @@ function _buildCSMArchetypes(): Record<string, ArchetypeRule> {
   // - May not select any Legacy or Traits.
   'Plaguehost': {
     ...cultArchetype('Nurgle', 'Plague Marines'),
-    notes: [
-      'All units must carry the Mark of Nurgle.',
-      'Plague Marines count as Troops.',
-      'Only units with locked Mark of Nurgle count towards the 25% Troops requirement.',
-      'Access to Chaos Daemons units with the Mark of Nurgle.',
-      'Legionnaires not allowed. No Legacies or Traits may be chosen.',
-      'Frag grenades on all models are exchanged for Blight grenades at no additional cost.',
-      'Vehicle combi weapons are automatically upgraded: Combi-bolter +2 pts (gains Poison 4+), Combi-flamer → Combi-plague belcher +4 pts, Combi-melta +2 pts (gains Poison 4+ on bolter).',
-    ],
   },
 
   // ── Non-cult archetypes ────────────────────────────────────────────────────
@@ -111,11 +86,6 @@ function _buildCSMArchetypes(): Record<string, ArchetypeRule> {
   //   even if the mission does not allow reserves.
   'Host Raptorial': { ...BASE,
     troopsRemap: ['Raptors'], troopsCount: 'remap',
-    notes: [
-      'Raptors count as Troops.',
-      'Only Raptor units count towards the 25% Troops requirement.',
-      'At least half of Raptor models must start in reserves.',
-    ],
   },
 
   // SOURCE — The Swift Blade:
@@ -126,12 +96,6 @@ function _buildCSMArchetypes(): Record<string, ArchetypeRule> {
   'The Swift Blade': { ...BASE,
     troopsRemap: ['Chaos Bikers'],
     lowMoveMustEmbark: {},
-    notes: [
-      'Chaos Bikers count as Troops.',
-      'Outflanking units may deploy on turn 1.',
-      'All units with M<12" must start the game as passengers inside a transport.',
-      'Units with M<12" and no transport option cannot be selected.',
-    ],
   },
 
   // SOURCE — Sorcerer Circle:
@@ -143,12 +107,6 @@ function _buildCSMArchetypes(): Record<string, ArchetypeRule> {
   'Sorcerer Circle': { ...BASE,
     hqOverride: [1, 4], hqAllowed: ['Chaos Sorcerer', 'Master of Sorcery'],
     grantsCommandSquad: ['Chaos Sorcerer'],
-    notes: [
-      '4 HQ slots (minimum 1, maximum 4).',
-      'Only Chaos Sorcerer and Master of Sorcery as HQ.',
-      'Chaos Sorcerers gain the "Command squad" ability.',
-      'All models must deploy within 12" of each other.',
-    ],
   },
 
   // SOURCE — Abaddon's Chosen:
@@ -157,11 +115,6 @@ function _buildCSMArchetypes(): Record<string, ArchetypeRule> {
   // - The "Animosity of the Gods" rule does not apply for the army.
   "Abaddon's Chosen": { ...BASE,
     hqOverride: [4, 5], noAnimosity: true,
-    notes: [
-      '5 HQ slots (minimum 4 must be filled).',
-      'Four of the HQs must each have a different Chaos Mark.',
-      'Animosity of the Gods rule does not apply.',
-    ],
   },
 
   // SOURCE — Legionnaire Warband:
@@ -171,18 +124,12 @@ function _buildCSMArchetypes(): Record<string, ArchetypeRule> {
   // - Marks of Chaos do not count as Veteran abilities in relation to fulfilling this requirement.
   'Legionnaire Warband': { ...BASE,
     troopsRemap: ['Legionnaires'], requireVetAbilities: true,
-    notes: [
-      'Legionnaires count as Troops.',
-      'All units must have at least 1 veteran ability (Marks do not count).',
-      'Units without access to veteran abilities cannot be selected.',
-    ],
   },
 
   // SOURCE — Special Operations:
   // - Cultists must pick two Veteran abilities, one of which has to be "Infiltrator".
   'Special Operations': { ...BASE,
     grantVetAbilities: ['Cultists'],
-    notes: ['Cultists must choose 2 veteran abilities, one of which must be "Infiltrator".'],
   },
 
   // SOURCE — Daemonkin:
@@ -206,35 +153,13 @@ function _buildCSMArchetypes(): Record<string, ArchetypeRule> {
   'Daemonkin': { ...BASE,
     noLegacy: true, noTraits: true,
     alliedFaction: 'chaos_daemons', alliedMarkFilter: 'hq_mark',
-    notes: [
-      'Access to all Chaos Daemons units (filtered by HQ Mark).',
-      'All units must carry the same Chaos Mark.',
-      'At least 1 HQ from each Codex (CSM and Daemons).',
-      'All units must have or purchase the "Daemon" or "Greater Daemon" ability.',
-      'No more than +1 unit from one Codex over the other.',
-      'No Legacies or Traits may be chosen.',
-      '── In-game: Blood Tithe (Khorne) ────────────────────────────',
-      'Gain Blood pts each Command phase = current round number, +1 per unit losing its last Wound (friendly or enemy). Spend at any time; unspent pts lost at end of last activation.',
-      '1pt — Unbound Fury: target unit gains Furious Charge until end of round.',
-      '1pt — Obliteration: target unit gains Decimate until end of round.',
-      '1pt — Desecration: if within 3" of uncontested objective, seize it (as Objective Secured).',
-      '2+xpt — Reborn in Blood: heal 3 Wounds +1 per extra pt spent (dead models may be revived).',
-      '4pt — Blood for the Blood God: place 8 Bloodletters within 8" of a Khorne unit via Deep Strike.',
-      '8pt — Skulls for his Throne: place 1 Bloodthirster within 8" of a Khorne unit via Deep Strike.',
-      '── In-game: Tally of Pestilence (Nurgle) ───────────────────',
-      'Track total unsaved Wounds inflicted by Nurgle units. Cumulative bonuses per round: 7+=+1 S, 14+=+1 T, 21+=Poison re-rolls 1s, 28+=Nurgle models gain Warded.',
-      '── In-game: Dark Pledge (Slaanesh) ────────────────────────',
-      'Start of each round: pledge enemy units to destroy. If met, gain that many Pact pts. If not, lose 1D3 Pact pts. 1pt=Beautiful Death / Dance Macabre / Diabolic Majesty / Protection of Dark Prince / Violent Crescendo. 3pt=Siren\'s Call.',
-      '── In-game: Cabbalistic Rituals (Tzeentch) ─────────────────',
-      'Receive 1 Cabal pt per 500 game pts; restored each Reinforcement phase. 1pt=Enhanced Manifestation / Brotherhood of Sorcerers / Pact from Beyond. 2pt=Cabbalistic Focus / Psychic Maelstrom. 3pt=Residual Magic.',
-    ],
   },
 
   // SOURCE — Dreadclaw Assault:
   // - All units must start the game as passengers inside a Dreadclaw Drop Pod.
   // - Half of all Drop Pods in the army (round up) arrive automatically in the first battle
   //   round as reinforcements. The other half arrives automatically in the second battle round.
-  'Dreadclaw Assault': dropPodArchetype('Dreadclaw Drop Pod'),
+  'Dreadclaw Assault': dropPodArchetype(),
 
   // SOURCE — Legion:
   // - The army has access to everything from the Horus Heresy Legiones Astartes supplement.
@@ -246,11 +171,6 @@ function _buildCSMArchetypes(): Record<string, ArchetypeRule> {
     alliedFaction: 'horus_heresy_loyal', alliedMarkFilter: 'all',
     grantsKeywords: [{keyword: 'Chaos Space Marine', factions: ['horus_heresy_loyal'], ifKeywords: CHAOS_MARKS}],
     armoryOnlyFaction: 'horus_heresy_loyal',
-    notes: [
-      'DRAFT for testing: access to all units of the new Horus Heresy Legiones Astartes codex.',
-      'All units may take Marks of Chaos; the Legion of the army fixes the Mark (World Eaters Khorne, Emperor\'s Children Slaanesh, Thousand Sons Tzeentch, Death Guard Nurgle; the others Undivided or none).',
-      'Units with <Loyalist> may not be taken. Choose the Legion of the army.',
-    ],
   },
 
   'Legion CSM': { ...BASE,
@@ -266,11 +186,6 @@ function _buildCSMArchetypes(): Record<string, ArchetypeRule> {
     // unreachable (Discord: "el de horus heresy sale mezclado dentro de tyrant no se por que" —
     // it wasn't mixed in, it just never showed up anywhere).
     armoryOnlyFaction: 'horus_heresy',
-    notes: [
-      'Access to all Horus Heresy Legiones Astartes supplement units.',
-      'Access to the Horus Heresy Armory for the whole army.',
-      'Only HH supplement Troops (Breacher, Tactical, Tactical Support) count towards the 25%.',
-    ],
   },
 
   };

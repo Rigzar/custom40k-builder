@@ -11,6 +11,10 @@
  */
 import type { FactionData, Model, Unit, Weapon } from '../types/data';
 import type { RosterEntry } from '../types/army';
+import { ascendedKeywordLine } from '../engine/slotOverrides';
+import { hasAllMarksVariant } from '../engine/marks';
+import { dropRemovedAbilities, removedAbilityNames } from '../engine/weaponGroups';
+import type { UpgradeLines } from './upgradeGroups';
 import { carriersOf, gainsOf } from './weaponRows';
 import { championHasArmoryAccess, hasDirectArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 
@@ -32,6 +36,7 @@ export interface BattleProfileInput {
   equipMods: { grantedAbilities: string[] };
   effectivePsyker: boolean;
   psykerGroupIdx: number;
+  upgradeLines: UpgradeLines;
 }
 
 /** An ability's NAME — the part before the colon, lower-cased, used for de-duping and matching. */
@@ -40,30 +45,29 @@ const abilityKey = (ab: string): string => {
   return (i > 0 ? ab.slice(0, i) : ab).trim().toLowerCase();
 };
 
+/** A Henchman Warband prints the rule of every specialist it could hire ("While a Penitent is alive..."): only the hired ones count. A line that names none always does. */
+function hiredSpecialistsOnly(u: Unit, item: RosterEntry): (line: string) => boolean {
+  if (u.name !== 'Henchman Warband') return () => true;
+  return line => {
+    const named = u.models.map(m => m.name).filter(n => new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}s?\\b`, 'i').test(line));
+    return named.length === 0 || named.some(n => (item.modelSizes?.[n] ?? 0) > 0);
+  };
+}
+
 /**
- * The abilities this unit actually has: its datasheet abilities minus the ones that only come
- * with an option nobody bought, plus everything its wargear, options and upgrades granted.
- *
- * Three things get filtered out, and each is a real case rather than a precaution:
- *  - an ability NAMED AFTER an optional weapon the unit did not take (the datasheet lists the
- *    weapon's rule whether or not you bought the weapon);
- *  - an ability that exists only as a choice's own text and was not chosen — the Tyranid
- *    biomorphs Unwise is complaining about;
- *  - an ability NAMED after an option that was not taken. The datasheet often states an
- *    upgrade's effect as a plain ability in DIFFERENT words from the choice that grants it
- *    ("Winged: If this Biomorph is taken, the unit counts as a Fast Attack selection" against
- *    the choice's "Winged: The unit gains Anti-Grav and Deep Strike"), so matching on text
- *    alone let it through and the battle view showed Winged on a brood that never took it.
- *    Swept first: 134 such abilities on 61 units across the game, and every one is an upgrade's
- *    effect (Trygon Prime, Hive Commander, XV22-2 Stalker...), so hiding them while unbought is
- *    right. Scoped to UNSELECTED choices, so taking the option keeps both texts;
- *  - "Psyker" on a unit whose psyker upgrade is optional and unbought.
+ * The datasheet's ability lines this entry has. The one list behind the unit card, both printed sheets, the battle view and the export: each
+ * used to filter the block by itself, and what one of them had learnt to leave out still showed in the others. Left out are:
+ *  - the lines of an upgrade nobody bought, or of an item swapped away (upgradeGroups.ts);
+ *  - an ability NAMED AFTER an optional weapon the unit did not take (the datasheet lists the weapon's rule either way);
+ *  - an ability that exists only as a choice's own text and was not chosen (Tyranid biomorphs);
+ *  - "Psyker" on a unit whose psyker upgrade is optional and unbought;
+ *  - what a chosen option takes away, a hired specialist's line when he was not hired, and stray cells ("-", a number).
+ * `withOffers` keeps the lines of a tick-box upgrade that is not ticked: the builder's card explains what the box gives.
  */
-export function selectedAbilities(u: Unit, item: RosterEntry, rp: BattleProfileInput): string[] {
+export function ownAbilityLines(u: Unit, item: RosterEntry, rp: Pick<BattleProfileInput, 'weaponsToShow' | 'injectedAbilities' | 'effectivePsyker' | 'psykerGroupIdx' | 'upgradeLines'>, withOffers = false): string[] {
   const shownWeaponBases = new Set(rp.weaponsToShow.map(w => w.name.split(' - ')[0]));
   const unselectedOptionalWeapons = new Set<string>();
   const allChoiceAbilityTexts = new Set<string>();
-
   for (const g of u.option_groups ?? []) {
     for (const c of g.choices ?? []) {
       const parts = c.name.split(/\s*(?:&|\band\b)\s*/i).filter(Boolean);
@@ -75,49 +79,45 @@ export function selectedAbilities(u: Unit, item: RosterEntry, rp: BattleProfileI
       for (const ab of (c.abilities ?? [])) allChoiceAbilityTexts.add(ab.toLowerCase());
     }
   }
-
-  // Choice names this unit offers but has NOT bought.
-  const unselectedChoiceNames = new Set<string>();
-  (u.option_groups ?? []).forEach((g, gi) => {
-    (g.choices ?? []).forEach((c, ci) => {
-      if (!(item.optionQty?.[gi]?.[ci] ?? 0)) unselectedChoiceNames.add(c.name.trim().toLowerCase());
-    });
-  });
-
-  // An INLINE upgrade ("One Captain per army can be upgraded to a Colonel for +15") has no
-  // choices, so nothing above knew its rule text belonged to something not bought: the datasheet
-  // printed "Colonel: ..." under every plain Captain. Its group-level effect abilities are hidden
-  // until the upgrade is taken, which is when `optionAbilities` adds them back.
-  const unboughtInlineTexts = new Set<string>();
-  (u.option_groups ?? []).forEach((g, gi) => {
-    if (g.inline_pts == null || (g.choices ?? []).length > 0) return;
-    if ((item.optionQty?.[gi] as Record<string, number> | undefined)?.__inline) return;
-    for (const ab of (g.effect?.grants_abilities ?? [])) unboughtInlineTexts.add(ab.toLowerCase());
-  });
-
   const selectedChoiceAbilityTexts = new Set(rp.injectedAbilities.map(a => a.toLowerCase()));
   const hasUnboughtPsykerOption = rp.psykerGroupIdx >= 0 && !rp.effectivePsyker;
+  const out = new Set([...rp.upgradeLines.missing, ...(withOffers ? [] : rp.upgradeLines.offered)]);
+  const hired = hiredSpecialistsOnly(u, item), removed = removedAbilityNames(u, item), ascended = hasAllMarksVariant(item, u);
 
-  const base = (u.abilities ?? []).filter(ab => {
-    if (/^\d+$/.test(ab.trim())) return false;           // a stray number in the sheet's cell
-    if (ab.trim() === '-') return false;                  // the sheet's "no abilities" dash, which the unit update copies as an entry
+  return (u.abilities ?? []).filter(ab => {
     const label = abilityKey(ab);
+    // The box is not the only way to become a psyker: a Mark of Tzeentch does it too, and then the line is the unit's own.
+    const psykerByMark = label === 'psyker' && rp.effectivePsyker && rp.upgradeLines.offered.includes(ab);
+    if (/^(?:\d+|-)$/.test(ab.trim()) || (out.has(ab) && !psykerByMark)) return false;
     if (unselectedOptionalWeapons.has(label)) return false;
     if (allChoiceAbilityTexts.has(ab.toLowerCase()) && !selectedChoiceAbilityTexts.has(ab.toLowerCase())) return false;
-    if (unselectedChoiceNames.has(label)) return false;
-    if (unboughtInlineTexts.has(ab.toLowerCase())) return false;
     if (hasUnboughtPsykerOption && label === 'psyker') return false;
-    return true;
-  });
+    return hired(ab);
+  }).map(ab => dropRemovedAbilities(ab, removed)).map(ab => (ascended ? ascendedKeywordLine(ab) : ab)).filter(Boolean);
+}
 
-  const notAlreadyListed = (ab: string) =>
-    !(u.abilities ?? []).some(a => a.toLowerCase().includes(ab.toLowerCase()));
+const ruleKey = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+/**
+ * Do these lines already give the ability? By its NAME: a keyword of a list ("Deep strike, Mob") or the label of a rule. A line that only
+ * speaks of it does not: "deployed via Deep Strike rules" kept the Deep Strike of the unit type off the Ophydian Destroyers. A rule with its
+ * text is the same one only when the text is.
+ */
+export function listsAbility(lines: string[], ab: string): boolean {
+  if (ab.includes(':')) return lines.some(l => l.toLowerCase().includes(ab.toLowerCase()));
+  const key = ruleKey(ab);
+  return lines.some(l => (l.includes(':') ? ruleKey(abilityKey(l)) === key : l.split(/,(?![^(]*\))/).some(x => ruleKey(x) === key)));
+}
+
+/** Everything the unit has at the table: its own lines plus what its wargear, options and upgrades granted. */
+export function selectedAbilities(u: Unit, item: RosterEntry, rp: BattleProfileInput): string[] {
+  const base = ownAbilityLines(u, item, rp);
+
+  const notAlreadyListed = (ab: string) => !listsAbility(base, ab);
 
   const all = [
     ...base,
     ...rp.injectedAbilities.filter(notAlreadyListed),
-    ...rp.equipMods.grantedAbilities.filter(
-      ab => !(u.abilities ?? []).some(a => abilityKey(a) === ab.toLowerCase())),
+    ...rp.equipMods.grantedAbilities.filter(notAlreadyListed),
     ...rp.optionAbilities.filter(notAlreadyListed),
     // The deployment rule paid for with Webway strike / Webway raid / Lightning strike / Tellyporta reached the card and the printout but not
     // the battle view (Ed, Discord 2026-11-19: no Infiltrators there).

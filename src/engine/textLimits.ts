@@ -54,7 +54,6 @@ export const TEXT_DRIVEN: Record<string, { unique?: string[]; cap?: string[]; fr
   'Necrons': { free: ['Cryptothralls', 'Hexmark Destroyer', 'Catacomb Command Barge', 'Plasmacyte'] },
   'Orks': { free: ['Big Mek Dakkarig'] },
   'Space Marines': { unique: ['Legion of the Damned'] },
-  'Imperial Guard': { free: ['Preacher'] },
   // Read from the sheet since 2026-12-22. The Concession line on Arco-flagellants is word for word the Crusaders one and was never enforced.
   'Adeptus Sororitas': { free: ['Crusaders', 'Arco-flagellants', 'Geminae Superia'] },
   'Leagues of Votann': { free: ['Einhyr Champion'] },
@@ -158,7 +157,6 @@ export function textDriven(faction: string, unitName: string, kind: 'unique' | '
   return !!TEXT_DRIVEN[faction]?.[kind]?.includes(unitName);
 }
 
-/** True when the sentence anchors the exemption to "Infantry type unit" selections (Commissar) instead of HQ selections. */
 /**
  * "They do not pay points for any army traits" (Geminae Superia, Bound by Faith, GH#350): a datasheet that says its models pay nothing for
  * the army's Traits. The unit still carries them, it is only not charged, so the price comes off at the one place the Traits are priced.
@@ -166,10 +164,6 @@ export function textDriven(faction: string, unitName: string, kind: 'unique' | '
  */
 export function paysNoTraitPoints(unit: Unit): boolean {
   return (unit.abilities ?? []).some(a => /\bdo(?:es)? not pay (?:any )?points for (?:any |the |all )?(?:army )?traits?\b/i.test(a));
-}
-
-export function infantryAnchored(unit: Unit): boolean {
-  return textLimitsOf(unit).some(l => l.kind === 'free' && 'units' in l.anchor && l.anchor.units.some(n => /^infantry type unit$/i.test(n)));
 }
 
 /**
@@ -186,9 +180,9 @@ export function entryNames(e: RosterEntry, unit: Unit | null | undefined): strin
 }
 
 /** How many entries of the army the anchor names. `isHq` is the caller's own test for "occupies an HQ selection". */
-export function anchorCount(anchor: Anchor, army: RosterEntry[], isHq: (e: RosterEntry) => boolean, exact = false, namesOf: (e: RosterEntry) => string[] = e => [e.unitName], markOf: (e: RosterEntry) => string | null | undefined = e => e.mark): number {
+export function anchorCount(anchor: Anchor, army: RosterEntry[], isHq: (e: RosterEntry) => boolean, exact = false, namesOf: (e: RosterEntry) => string[] = e => [e.unitName], marks: (e: RosterEntry) => string[] = e => (e.mark ? [e.mark] : [])): number {
   if ('points' in anchor) return 0; // counted against the game size by the caller, see pointsCap
-  if ('hq' in anchor) return army.filter(e => !e.factionSource && isHq(e) && (!anchor.mark || markOf(e) === anchor.mark)).length;
+  if ('hq' in anchor) return army.filter(e => !e.factionSource && isHq(e) && (!anchor.mark || marks(e).includes(anchor.mark))).length;
   const names = anchor.units.map(norm);
   // The sheet may say "Master Shaper" for the unit "Kroot Master Shaper": a trailing word-aligned match counts too.
   return army.filter(e => !e.factionSource && namesOf(e).map(norm).some(own => names.some(n => own === n || (!exact && own.endsWith(' ' + n))))).length;

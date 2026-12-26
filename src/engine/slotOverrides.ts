@@ -30,18 +30,6 @@ const HQ_VARIANTS: { from: string; variant: string }[] = [
 ];
 
 /**
- * True when the entry has bought the Ascended Daemon Prince upgrade: the datasheet says the model "has all
- * Marks of Chaos (already included in the profile)". Choosing a Mark on top charged it a second time and
- * stacked the Mark's bonuses on a profile that already has them, and the "if no Mark of Khorne is taken"
- * psyker upgrade cannot apply to a model that has Khorne.
- */
-export function hasAllMarksVariant(item: RosterEntry, unit: Unit | undefined): boolean {
-  if (!unit) return false;
-  const gi = unit.option_groups.findIndex(g => g.variant_link === 'Ascended Daemon Prince');
-  return gi >= 0 && (item.optionQty?.[gi]?.['__inline'] ?? 0) > 0;
-}
-
-/**
  * The Ascended Daemon Prince's own rule: "replaces the Daemon ability with Greater Daemon, loses Daemonic
  * instability, gains Fearless and Terrifying(-2)". The datasheet's keyword line is static, so apply that
  * sentence to it when the upgrade is bought; every other line is returned untouched.

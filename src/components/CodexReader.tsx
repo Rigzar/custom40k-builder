@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { ArmoryItem, FactionData, OptionGroup, Power, Unit } from '../types/data';
 import { FACTION_LOADERS } from '../data/loaders';
 import { visibleCategories } from '../data/factionCatalog';
+import { printedPrices } from '../data/armoryColumns';
 
 /**
  * Codex reader (admin / alpha testers only): a faction's codex as an app, not a sheet. Index on the left, one section at a
@@ -28,9 +29,7 @@ function splitAbility(a: string): { label: string; body: string } {
 }
 
 function pts(a: ArmoryItem): string {
-  const p = [a.p_unit != null ? `${a.p_unit}` : '-', a.p_char != null ? `${a.p_char}` : '-'];
-  if (a.p_veh != null) p.push(`${a.p_veh}`);
-  return p.join(' / ');
+  return printedPrices(a).map(p => p.points ?? '-').join(' / ');
 }
 
 function WeaponTable({ rows }: { rows: { name: string; range?: string; type?: string; s?: string; ap?: string; d?: string; abilities?: string; extra?: string }[] }) {

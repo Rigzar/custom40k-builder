@@ -1,0 +1,102 @@
+{
+    "name": "Massive Orbital Strike",
+    "models": [
+        {
+            "stats": {
+                "M": "-",
+                "WS": "-",
+                "BS": "5+",
+                "S": "-",
+                "T": "-",
+                "W": "-",
+                "I": "-",
+                "A": "-",
+                "LD": "-",
+                "SV": "-"
+            },
+            "name": "Massive Orbital Strike",
+            "min": 1,
+            "max": 1,
+            "points": 0
+        }
+    ],
+    "variant_models": [],
+    "equipped_with": "Every model is equipped with: -.",
+    "weapons": [
+        {
+            "name": "Heavy ordinance",
+            "range": "Unlimited",
+            "type": "Assault 1",
+            "s": "8",
+            "ap": "-3",
+            "d": "2",
+            "abilities": "AT(2), Blast(8), Suppression(3), Tank hunter"
+        },
+        {
+            "name": "Lance strike",
+            "range": "Unlimited",
+            "type": "Assault 1",
+            "s": "D",
+            "ap": "-6",
+            "d": "5",
+            "abilities": "AT(7), Blast(4), Shield breaker(-3)"
+        },
+        {
+            "name": "Melta torpedo",
+            "range": "Unlimited",
+            "type": "Assault 1",
+            "s": "10",
+            "ap": "-5",
+            "d": "3",
+            "abilities": "AT(5), Armorbane(3), Blast(6), Suppression(2)"
+        }
+    ],
+    "option_groups": [
+        {
+            "header": "Select up to one weapon per HQ selection:",
+            "constraint": {
+                "type": "fixed_max",
+                "max": 1
+            },
+            "choices": [
+                {
+                    "name": "Heavy ordinance",
+                    "points": 161
+                },
+                {
+                    "name": "Melta torpedo",
+                    "points": 199
+                },
+                {
+                    "name": "Lance strike",
+                    "points": 247
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
+        }
+    ],
+    "abilities": [
+        "Plotting: Every HQ selection may \"shoot\" the selected Massive Orbital Strike in addition to their own weapons.",
+        "(In)accuracy: Sanctioned Bombardments always hit on a roll of 5+. This roll can never be modified."
+    ],
+    "unit_type": "Infantry",
+    "keywords": [
+        "Lord of War"
+    ],
+    "is_vehicle": false,
+    "is_character": false,
+    "is_monster": false,
+    "is_psyker": false,
+    "has_armory_access": false,
+    "champion_has_armory": false,
+    "has_veteran_abilities": false,
+    "veteran_required": false,
+    "veteran_max": null,
+    "locked_mark": null,
+    "advisor": false,
+    "slot": "Lords of War",
+    "default_size": 1,
+    "min_cost": 1
+}

@@ -90,9 +90,9 @@ export function FactionStep({
                   </button>
                 ))}
               </div>
-              {ENGAGEMENTS[engagement].notes && (
+              {engNotes(t, engagement) && (
                 <div className="mt-2 text-[10px] text-zinc-500 border-l-2 border-amber-900/50 pl-2 leading-relaxed">
-                  {engNotes(t, engagement, ENGAGEMENTS[engagement].notes)}
+                  {engNotes(t, engagement)}
                 </div>
               )}
             </div>

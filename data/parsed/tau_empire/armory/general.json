@@ -515,7 +515,7 @@
     {
       "name": "Shield generatorᴵ",
       "term_compat": false,
-      "desc": "The model gains a 4+ ward save.",
+      "desc": "The model gains Ward(4+).",
       "p_unit": 28,
       "p_char": 49,
       "support_system": true

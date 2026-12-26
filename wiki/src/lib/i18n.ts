@@ -10,14 +10,14 @@
  *      prose. Keyed by their own id (rule key / faction key). Use `wtContent(namespace, id, english)`.
  *
  * Overrides live in `src/data/wiki-translations.json`, shape:
- *   { "de": { "ui": { key: value }, "glossary": { ruleKey: text }, "armyRules": { … } }, "es": {…} }
+ *   { "de": { "ui": { key: value }, "glossary": { ruleKey: text }, … }, "es": {…} }
  * That file is filled by the admin translation tool (fetched from the DB before a build — a later
  * stage); until then it's `{}` and everything renders in English. Unit / weapon / ability NAMES are
  * canonical rules data and are intentionally NOT translated here.
  */
 import overrides from '../data/wiki-translations.json';
 import { WIKI_BUILTIN } from './i18n-builtin';
-import { setRuleLanguage, setRuleOverrides, localiseAbility } from '../vendor/src/data/coreRules';
+import { setRuleLanguage, setRuleOverrides, localiseAbility, indexWorded } from '../vendor/src/data/coreRules';
 import { jaProse } from '../vendor/src/utils/jaProse';
 import RU_RULES from '../vendor/src/data/ruleDescriptions.ru.json';
 import JA_RULES from '../vendor/src/data/ruleDescriptions.ja.json';
@@ -113,7 +113,6 @@ export type WikiKey = keyof typeof WIKI_STRINGS;
 type OverrideShape = Partial<Record<WikiLang, {
   ui?: Record<string, string>;
   glossary?: Record<string, string>;
-  armyRules?: Record<string, string>;
   [ns: string]: Record<string, string> | undefined;
 }>>;
 const O = overrides as OverrideShape;
@@ -161,7 +160,10 @@ const RULE_FIXES: Partial<Record<WikiLang, Record<string, string>>> = { de: DE_R
   for (const [id, text] of Object.entries(RULE_FIXES[WIKI_LANG] ?? {})) desc[`rule.${id}.desc`] = text;
   setRuleOverrides({ [WIKI_LANG]: desc });
 }
-export function wtContent(namespace: 'glossary' | 'armyRules', id: string, english: string): string {
+export function wtContent(namespace: 'glossary', id: string, english: string): string {
+  // A rule told in the words of its codex's Index is translated with the sheet texts, in one place.
+  const index = namespace === 'glossary' ? indexWorded(id) : null;
+  if (index) return index;
   const builtin = namespace === 'glossary' ? BUILTIN_RULES[WIKI_LANG]?.[id] : undefined;
   const fixed = namespace === 'glossary' ? RULE_FIXES[WIKI_LANG]?.[id] : undefined;
   const found = fixed ?? O[WIKI_LANG]?.[namespace]?.[id] ?? builtin;

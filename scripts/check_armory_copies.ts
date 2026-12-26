@@ -24,7 +24,8 @@ const ok = (label: string, pass: boolean) => { if (pass) good++; else { bad++; i
   console.warn = () => {}; console.error = () => {};
   const { FACTION_LOADERS } = await import('../src/data/loaders');
   const { armoryBuyers, copyLimit, givesTheUnit, reachesEveryBuyer, armyLimit } = await import('../src/engine/armoryCopies');
-  const { parseEquipMods, isUniqueItem, isMultipleAllowed, isBiomorph, isGrantWeapon, isOrkKustomJob, multiplesPerModel, isPerWeaponPurchase, requiresWeaponTarget, weaponCopiesPerModel } = await import('../src/engine/equipMods');
+  const { parseEquipMods, isUniqueItem, isMultipleAllowed, isBiomorph, isGrantWeapon, multiplesPerModel, isPerWeaponPurchase, requiresWeaponTarget, weaponCopiesPerModel } = await import('../src/engine/equipMods');
+  const { isOrkKustomJob } = await import('../src/data/armoryColumns');
   const { itemFamily } = await import('../src/engine/itemFamilies');
   const { resolveUnit, computeUnitPoints } = await import('../src/engine/points');
   const { resolveUnitProfile } = await import('../src/engine/resolver');
@@ -53,7 +54,8 @@ const ok = (label: string, pass: boolean) => { if (pass) good++; else { bad++; i
     const forCreatures = pick(false), forVehicles = pick(true), anyVehicleItem = pick(true, true);
     if (!forCreatures) console.log(`${f}: no item to try on creatures`);
     // What is bought for each weapon (Master-crafted, Forgewrought): k purchases, k improved weapons, on squads and on the leader who alone may buy.
-    const forWeapon = lists.flatMap(l => l?.equipment ?? []).find((a: Any) => isPerWeaponPurchase(a.desc) && requiresWeaponTarget(a.desc) && priceOf(a) > 0);
+    // One with a price for squads: what the sheet sells to Characters only is closed to them (Blessed ammunition).
+    const forWeapon = lists.flatMap(l => l?.equipment ?? []).find((a: Any) => isPerWeaponPurchase(a.desc) && requiresWeaponTarget(a.desc) && a.p_unit != null && priceOf(a) > 0);
     // One bought weapon is one weapon on every table, and in the export it is in somebody's hands, not one more model.
     const plainWeapon = (codex.armory_general?.weapons ?? []).find((a: Any) => priceOf(a) > 0 && !a.profiles?.length);
     for (const u of Object.values(codex.units) as Any[]) {

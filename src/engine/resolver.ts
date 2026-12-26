@@ -3,7 +3,7 @@ import type { StatMod } from '../lib/statPipeline';
 import type { RosterEntry, ArmyState } from '../types/army';
 import { effectiveKeywords, entryHasKeyword, isSmLegionSupplementEntry } from './keywords';
 import type { Unit, Model, Weapon, FactionData, OptionEffect } from '../types/data';
-import { parseEquipMods, isWeaponTrait, extractWeaponGains, isGrantWeapon, extractGrantedWeaponName, weaponCopiesPerModel, isEnumerableWeaponChoice, parseEnhancementDelta, CRUSADE_WEAPON_EFFECTS, EXARCH_POWER_EFFECTS, parseOptionText } from './equipMods';
+import { weaponIsKind, parseEquipMods, isWeaponTrait, extractWeaponGains, isGrantWeapon, extractGrantedWeaponName, weaponCopiesPerModel, isEnumerableWeaponChoice, parseEnhancementDelta, CRUSADE_WEAPON_EFFECTS, EXARCH_POWER_EFFECTS, parseOptionText } from './equipMods';
 import type { ChosenWeaponEffect, EquipMods } from './equipMods';
 import { computeUnitPoints, getActiveVariant, getPromotedModel, effectiveArchetypeFor, effectiveLegacyFor, factionForEntry, forcedAbilityOf, unitLegaciesOf, vetPoolIsDoctrina } from './points';
 import { withOpenOptions } from './optionGate';
@@ -12,7 +12,8 @@ import { broughtFrom, codexFor, datasheetCodex, stateFor } from './detachment';
 import { getArchetypeRule, getEffectiveSlot, promotionFragment, type ArchetypeRule } from './archetypes';
 import { conferredKeywords } from './codex_horus_heresy/legions';
 import { applyPlatoonSlotOverride } from './codex_imperial_guard/platoon';
-import { variantIsHq, hasAllMarksVariant } from './slotOverrides';
+import { variantIsHq } from './slotOverrides';
+import { hasAllMarksVariant, marksOf } from './marks';
 import { weaponBaseName } from '../utils/weaponName';
 import { getTraitEffects, type TraitEffect } from './traitEffects';
 import { attachedDrones } from './attachedDrones';
@@ -23,7 +24,7 @@ import { csmResolve } from './codex_csm/resolver';
 import { cdResolve } from './codex_chaos_daemons/resolver';
 import { smResolve } from './codex_space_marines/resolver';
 import { admechResolve } from './codex_adeptus_mechanicus/resolver';
-import { hiddenUpgradeLines } from '../lib/upgradeGroups';
+import { boughtAbilityLines, headerSwapped, itemNorm, tickLines, upgradeLines } from '../lib/upgradeGroups';
 import { equipTargetsModel } from '../lib/battleProfile';
 import { givesTheUnit, kitsOf } from './armoryCopies';
 import { expandWholeUnitChoices } from './swapPool';
@@ -40,6 +41,7 @@ import { indexGrants } from './indexEffects';
 import { alliedKeepsIndexRule, alliedTroopsKeepSecured } from './alliedSecured';
 import { MARK_VEHICLE_WEAPON, markAbilityLine } from '../lib/markMods';
 import { CHAOS_MARKS_GOD } from '../types/keywords';
+import { soldToCharactersOnly } from './itemPrice';
 import { boughtWeaponBoosts, isNamedChoiceActive, allWeaponsWargearGrants, parseWeaponAbilityGrant, parseOptionLineGrants, PER_UNIT_OPTION_ALL_WEAPONS_ABILITY_GRANTS, getActiveExarchPowers } from './weaponBoosts';
 export type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
 export { findArmoryItem, isOptionAvailable, splitLoadoutClause, resolveClauseItems, loadoutClause, armoryWeaponTargets, computeWeaponsToShow } from './loadout';
@@ -92,6 +94,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // Mark resolution
   const allMarks = hasAllMarksVariant(item, unit);
   const effectiveMark = (unit.locked_mark ?? (rule?.forcedMark as ChaosMark | null) ?? (allMarks ? null : item.mark)) as ChaosMark | null;
+  const marks = marksOf(item, unit, rule?.forcedMark);
   const markIsForced = !unit.locked_mark && !!rule?.forcedMark;
   const markIsLocked = !!unit.locked_mark;
   const statModMark = unit.locked_mark
@@ -187,16 +190,20 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // `statModMark` is null for a unit whose mark the datasheet FIXES (the Mutalith Vortex Beast, locked Tzeentch: its stats already carry the mark), but the
   // mark's rule still applies to it: the effective mark counts (GH#323, Sophtym).
   // CSM 1.13 / Chaos Daemons 1.4: "A character model FROM THE HQ SLOT or a Monstrous Creature becomes a psyker": a character in another slot does not.
-  const isTzeentchPsyker = ((unit.is_character && effectiveSlot === 'HQ') || unit.is_monster) && !unit.is_psyker && (statModMark === 'Tzeentch' || effectiveMark === 'Tzeentch' || allMarks || !!item.blackCrusadeHQ);
+  const isTzeentchPsyker = ((unit.is_character && effectiveSlot === 'HQ') || unit.is_monster) && !unit.is_psyker && marks.includes('Tzeentch');
   // A Trait can do it too (Horus Heresy, Thousand Sons Legion: "Every character model, squad leader and a Monstrous Creature becomes a psyker").
   const traitPsyker = traitEffects.find(x => x.effect.type === 'psyker');
   const effectivePsyker = unit.is_psyker || isTzeentchPsyker || isOptionalPsyker || !!traitPsyker;
+  const effectivePriest = !!unit.is_priest || unit.option_groups.some((g, gi) => g.inline_pts != null && /upgraded to a priest/i.test(g.header) && Number(item.optionQty?.[gi]?.['__inline'] ?? 0) > 0);
+  // What it became counts for "Psyker only" and "Only for Dark Apostles" as much as what its datasheet says it is.
+  for (const [is, word] of [[effectivePsyker, 'Psyker'], [effectivePriest, 'Priest']] as const) if (is && !keywords.includes(word)) keywords.push(word);
   // What it knows when its datasheet does not say: the powers window reads the number of powers from this sentence.
   const madePsykerLine = unit.is_psyker || isOptionalPsyker ? undefined
     : traitPsyker || isTzeentchPsyker ? 'Psyker: The model knows 1 power from any discipline.' : undefined;
 
   // Weapons & loadout (unmodified — faction resolvers apply overrides)
-  const equippedWith = unit.equipped_with ?? '';
+  // "A Dreadnought is equipped with: -." is a datasheet with no default weapon: there is no loadout line to show (some 50 units).
+  const equippedWith = /^[^:]*:\s*-\.?$/.test(unit.equipped_with ?? '') ? '' : unit.equipped_with ?? '';
   const weapons: Weapon[] = [...unit.weapons];
 
   // Weapon-targeting daemon weapon traits. A trait bought with a Character-only price
@@ -235,7 +242,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     if (!sel.targetWeapon || (sel.section !== 'equipment' && sel.section !== 'daemon_weapons')) continue;
     const armItem = findArmoryItem(data, sel, !!unit.is_vehicle);
     if (!armItem) continue;
-    const isCharacterScoped = (armItem.p_char != null && armItem.p_unit == null) || championOnlyArmory;
+    const isCharacterScoped = soldToCharactersOnly(armItem) || championOnlyArmory;
     if (isCharacterScoped && hasCharacterScopedBuyer) championBoostSelIds.push(sel.id);
     const effect = readChosenWeaponEffect(armItem.desc);
     if (effect) chosenWeaponEffects.set(sel.id, effect);
@@ -246,7 +253,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     if (!armItem?.desc || !isWeaponTrait(armItem.desc)) continue;
     const gains = extractWeaponGains(armItem.desc);
     if (gains.length === 0) continue;
-    const isCharacterScoped = (armItem.p_char != null && armItem.p_unit == null) || championOnlyArmory;
+    const isCharacterScoped = soldToCharactersOnly(armItem) || championOnlyArmory;
     const target = (isCharacterScoped && hasCharacterScopedBuyer) ? championWeaponTraitMap : weaponTraitMap;
     target.set(sel.targetWeapon, [...(target.get(sel.targetWeapon) ?? []), ...gains]);
   }
@@ -274,7 +281,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     for (const m of rest) traitStatMods.push({ stat: m.stat, delta: m.delta, rows: 'others' });
   }
   const traitAbilities: Array<{ traitName: string; name: string; desc?: string }> = [];
-  const traitWeaponAbilities: Array<{ traitName: string; name: string; weapon_type?: string; if_ability?: string; unless_ability?: string; weapon_name?: RegExp; not_type?: string }> = [];
+  const traitWeaponAbilities: Array<{ traitName: string; name: string; weapon_type?: 'ranged' | 'melee' | 'bolt'; if_ability?: string; unless_ability?: string; weapon_name?: RegExp; not_type?: string }> = [];
   let traitRangeDelta = 0;
   const traitRangeByName: Array<{ name: RegExp; delta: number }> = [];
   const traitGrantedItems: string[] = [];
@@ -532,13 +539,8 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     for (const weapon of list) {
       if (traitAbilitiesDoneFor.has(weapon.name)) continue;
       traitAbilitiesDoneFor.add(weapon.name);
-      const isMelee = weapon.range === '-' || /^melee/i.test(weapon.type ?? '');
       for (const wa of traitWeaponAbilities) {
-        const applies =
-          !wa.weapon_type ||
-          (wa.weapon_type === 'melee'   &&  isMelee) ||
-          (wa.weapon_type === 'ranged'  && !isMelee) ||
-          (wa.weapon_type === 'bolt'    && /bolt/i.test(weapon.name));
+        const applies = !wa.weapon_type || weaponIsKind(weapon, wa.weapon_type);
         const names = (ability: string) => new RegExp(`\\b${ability.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(weapon.abilities ?? '');
         const hasRequired = (!wa.if_ability || names(wa.if_ability)) && !(wa.unless_ability && names(wa.unless_ability));
         const namedOne = (!wa.weapon_name || wa.weapon_name.test(weapon.name)) && !(wa.not_type && new RegExp(`^${wa.not_type}\\b`, 'i').test(weapon.type ?? ''));
@@ -580,16 +582,10 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     // A Character-only-priced item (p_char, no p_unit) on a squad with a Champion/promoted
     // Sergeant only affects THAT model's own weapons, not the whole squad's — same scoping
     // as the targeted daemon-weapon traits above.
-    const isCharacterScoped = (armItem.p_char != null && armItem.p_unit == null) || championOnlyArmory;
+    const isCharacterScoped = soldToCharactersOnly(armItem) || championOnlyArmory;
     const target = (isCharacterScoped && hasCharacterScopedBuyer) ? championWeaponTraitMap : weaponTraitMap;
     for (const weapon of weapons) {
-      const isMelee = weapon.range === '-' || /^melee/i.test(weapon.type ?? '');
-      const applies =
-        !wtype ||
-        (wtype === 'melee'  &&  isMelee) ||
-        (wtype === 'ranged' && !isMelee) ||
-        (wtype === 'bolt'   && /bolt/i.test(weapon.name + ' ' + (weapon.type ?? '')));
-      if (applies) {
+      if (!wtype || weaponIsKind(weapon, wtype)) {
         target.set(weapon.name, [...(target.get(weapon.name) ?? []), ability]);
       }
     }
@@ -643,13 +639,17 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
       const currentDeadly = targetW?.abilities?.match(/Deadly\((\d+)\+\)/i)?.[1];
       abilities.push(`Deadly(${currentDeadly ? parseInt(currentDeadly, 10) - 1 : 5}+)`);
     }
+    if (fixed?.slowDelta) {
+      const slow = targetW?.abilities?.match(/Slow\(-?(\d+)\)/i)?.[1];
+      if (slow) abilities.push(`Slow(-${Math.max(0, parseInt(slow, 10) - fixed.slowDelta)})`);
+    }
     if (fixed?.extraAttackStack) {
       // Cumulative (Hungering blade): Extra Attack(n) + x. mergeWeaponAbilities keeps the HIGHER value of two, which turned 3 + 4 into 4.
       const currentEa = targetW?.abilities?.match(/Extra Attack\((\d+)\)/i)?.[1];
       abilities.push(`Extra Attack(${(currentEa ? parseInt(currentEa, 10) : 0) + fixed.extraAttackStack})`);
     }
     if (abilities.length === 0) continue;
-    const isCharacterScoped = (armItem.p_char != null && armItem.p_unit == null) || championOnlyArmory;
+    const isCharacterScoped = soldToCharactersOnly(armItem) || championOnlyArmory;
     const target = (isCharacterScoped && hasCharacterScopedBuyer) ? championWeaponTraitMap : weaponTraitMap;
     // Same reasoning as the numeric boosts below: register the granted ability against every
     // profile of the targeted weapon, so "+1 AT" on a two-mode gun is not silently limited to
@@ -710,7 +710,8 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // infantry" -- so it is matched loosely, and the 6 datasheets that DO state it are skipped
   // so nobody sees it twice.
   if (/jump\s*pack/i.test(String(unit.unit_type ?? ''))
-      && !(unit.abilities ?? []).some(a => /deep strike/i.test(String(a)))) {
+      // Named as an ability of its own, not only spoken of ("deployed via Deep Strike rules", Ophydian Destroyers) nor part of an upgrade nobody bought.
+      && !boughtAbilityLines(unit, item).some(a => !a.includes(':') && /deep\s*strike/i.test(a))) {
     choiceAbilities.push('Deep Strike');
   }
   // Option effects (ki-parser-02): stat/type/ability changes from selected wargear options.
@@ -725,55 +726,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // wiring: it is in the shared C'tan powers list.
   // De-dup helpers: an effect only grants what the model doesn't already have (a type/ability
   // already in its base profile is not re-added). Normalize so "Deepstrike" matches "Deep strike".
-  // Ability lines that only apply once an upgrade is BOUGHT — matched by NAME against this
-  // datasheet's own option choices, so nothing outside that shape is touched. "&" is normalised
-  // because the sheets mix "Shadowloom & shieldvanes" (choice) with "Shadowloom and shieldvanes"
-  // (ability label) on the same page.
   const _choiceNorm = (x: string) => x.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
-  const _allChoiceNorm = new Set<string>();
-  const _selChoiceNorm = new Set<string>();
-  for (const [gi, g] of unit.option_groups.entries()) {
-    const ch: Record<string, number> = (item.optionQty?.[gi] ?? {}) as Record<string, number>;
-    (g.choices ?? []).forEach((c, ci) => {
-      // A bundle choice ("Navis heavy shotgun & Boarding shield") also stands for each thing it names,
-      // so the ability line of the bundled item (Boarding shield: ...) is hidden until the bundle is bought.
-      const names = [c.name, ...c.name.split(/\s+&\s+/)];
-      const bought = Number(ch[String(ci)] ?? 0) > 0;
-      for (const n of names) { _allChoiceNorm.add(_choiceNorm(n)); if (bought) _selChoiceNorm.add(_choiceNorm(n)); }
-    });
-  }
-  const hiddenUpgradeAbilityLabels = (unit.abilities ?? [])
-    .filter(a => a.includes(':'))
-    .map(a => a.split(':')[0].trim())
-    // A specialisation prints its own name on a LINE OF ITS OWN above the rule it grants, so the
-    // label spans two lines ("Technoarchaeologist" then "Seekers of Divine Arcana"); either line
-    // may be the choice's name.
-    // The label is kept WHOLE ("Datasmith\nCybertheurgy"), because that is what UnitCard and PrintView compare an ability line against; only the
-    // test looks at its lines one by one. Keeping just the first line left every two-line specialisation (Magos / Tech-Priest: Datasmith,
-    // Manipulus, Myrmidax...) visible on the card whichever one was bought (Discord, DemonGyro).
-    .filter(h => {
-      const names = /\r?\n/.test(h) ? [h, ...h.split(/\r?\n/).map(l => l.trim()).filter(Boolean)] : [h];
-      const known = names.filter(n => _allChoiceNorm.has(_choiceNorm(n)));
-      return known.length > 0 && !known.some(n => _selChoiceNorm.has(_choiceNorm(n)));
-    });
-
-  // "Can swap its Galatus shield and Galatus warblade": once the swap is bought, the shield's own ability line goes too (Dave, 2026-12-02).
-  // Single-model units only: in a squad some models may keep the item.
-  if ((unit.models ?? []).reduce((n, m) => n + (m.max ?? 0), 0) === 1) {
-    for (const [gi, g] of unit.option_groups.entries()) {
-      const sel = item.optionQty?.[gi];
-      if (!sel || !Object.entries(sel).some(([ci, q]) => ci !== '__inline' && !!q)) continue;
-      const gone = new Set(_headerSwapped(g.header));
-      // "Scatter shield and Suncannon" swaps the Scatter shield FOR itself plus a gun: what the chosen option still names stays.
-      g.choices.forEach((c, ci) => { if (sel[String(ci)]) for (const part of c.name.split(/\s+&\s+|\s+and\s+/i)) gone.delete(_eqNorm(part)); });
-      if (gone.size === 0) continue;
-      for (const a of unit.abilities ?? []) {
-        const c = a.indexOf(':'); if (c <= 0) continue;
-        const label = a.slice(0, c).trim();
-        if (gone.has(_eqNorm(label)) && !hiddenUpgradeAbilityLabels.includes(label)) hiddenUpgradeAbilityLabels.push(label);
-      }
-    }
-  }
 
   const _norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
   const _baseTypeNorm = _norm(unit.unit_type);
@@ -821,10 +774,11 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   for (const [gi, ch] of Object.entries(item.optionQty ?? {})) {
     const g = unit.option_groups[Number(gi)];
     if (!g) continue;
-    // A tick-box of a single vehicle that names its upgrade in the sentence ("May be equipped with 'Eavy plates for +16 points.").
-    if (ch['__inline'] && !g.effect && unit.is_vehicle) {
-      const line = (unit.abilities ?? []).find(a => { const c = a.indexOf(':'); return c > 3 && _choiceNorm(g.header).includes(_choiceNorm(a.slice(0, c))); });
-      if (line) applyOptionLine(line, new Set(), false);
+    // A tick-box names its upgrade in the sentence ("May be equipped with 'Eavy plates for +16 points."): the datasheet's own line says what it gives.
+    const ticked = ch['__inline'] ? tickLines(unit, g) : [];
+    for (const line of ticked) {
+      const declared = [...(g.effect?.stat_mod ?? []), ...(g.effect?.stat_set ?? []), ...(g.effect?.stat_exact ?? [])].map(x => String(x.stat).toUpperCase());
+      applyOptionLine(line, new Set(declared), declared.includes('SV'));
     }
     const hasAnySelection = Object.entries(ch).some(([ci, qty]) => (ci === '__inline' || !!qty) && !!qty);
     // Group-level effect applies whenever the group has a selection (covers inline toggles).
@@ -1009,16 +963,9 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     equipMods.grantedAbilities = equipMods.grantedAbilities.filter(a => !/objective secured/i.test(a));
   }
 
-  // Tyranid Acid Blood: "The model gains 'Retribution(1)'. Advanced Bioforms gain 'Retribution(3)'
-  // instead." — one or the other, never both, depending on the BUYING unit's own bioform tier.
-  // The generic quoted-name scraper in equipMods.ts has no notion of "instead" and adds both
-  // names it finds quoted (Discord: a Hormagaunt Brood — Basic Bioform — showed Retribution(1)
-  // AND Retribution(3) after buying it). Same shape as Infrasonic Roar's tiered Suppression
-  // above, just a general ability rather than a weapon-scoped one.
-  if (isNamedChoiceActive(unit, item, 'Acid Blood')) {
-    const wrong = (keywords ?? []).includes('advanced bioform') ? 'Retribution(1)' : 'Retribution(3)';
-    equipMods.grantedAbilities = equipMods.grantedAbilities.filter(a => a !== wrong);
-  }
+  // Tyranid Acid Blood: "The model gains the "Retribution(1)" ability. Advanced Bioforms gain "Retribution(3)" instead."
+  if ((keywords ?? []).includes('advanced bioform') && isNamedChoiceActive(unit, item, 'Acid Blood'))
+    equipMods.grantedAbilities = equipMods.grantedAbilities.map(a => (a === 'Retribution(1)' ? 'Retribution(3)' : a));
 
   // Core Rules "Objective secured!" (L1320-1322, "Automatic Rule"): automatically conferred
   // to every Troop selection; units gain/lose it if their battlefield role switches via
@@ -1119,16 +1066,15 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
 
   return {
     pts, effectiveSlot,
-    effectiveMark, markIsForced, markIsLocked, statModMark, markUsesVetSlot, vetMax,
+    effectiveMark, marks, markIsForced, markIsLocked, statModMark, markUsesVetSlot, vetMax,
     variant, variantActive, modelsToShow, modelCounts, modelRowCounts: [], squadLeaderIdx,
     referenceModels: unit.models.filter(m => m.max === 0),
-    isTzeentchPsyker, isOptionalPsyker, psykerGroupIdx, effectivePsyker, madePsykerLine,
+    isTzeentchPsyker, isOptionalPsyker, psykerGroupIdx, effectivePsyker, effectivePriest, madePsykerLine,
     isFavored: false,
     effectiveHasVetAbilities,
     equippedWith, equippedWithNow: equippedWithAfterSwaps(unit, item), weapons, weaponsToShow: weapons, weaponGroups: [], attachedDrones: [], armoryGrantedWeapons, weaponTraitMap, championWeaponTraitMap, championBoostSelIds, chosenWeaponEffects,
     injectedAbilities: choiceAbilities,
-    hiddenUpgradeAbilityLabels,
-    hiddenUpgradeAbilityLines: hiddenUpgradeLines(unit, item),
+    upgradeLines: upgradeLines(unit, item),
     injectedRuleNotes: ruleNotes,
     equipMods,
     traitEquipMods, issuedWard, kits: [], sharedMods: equipMods, sharedItems: [],
@@ -1173,17 +1119,10 @@ const FACTION_SLUG_TO_NAME: Record<string, string> = {
 
 // ── Public API ────────────────────────────────────────────────────────────────
 
-const _eqNorm = (x: string) => x.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim().replace(/s$/, '');
 /** "Galatus warblade - Melee" -> base "galatus warblade"; "2 Infernus incinerators" -> count 2, base "infernus incinerator". */
 function _eqParse(entry: string): { count: number; base: string } {
   const m = entry.trim().match(/^(\d+)\s*x?\s+(.*)$/i);
-  return { count: m ? parseInt(m[1], 10) : 1, base: _eqNorm((m ? m[2] : entry).split(' - ')[0]) };
-}
-/** The things an option group's header says it swaps out: "Can swap its Galatus shield and Galatus warblade" -> [galatus shield, galatus warblade]. */
-function _headerSwapped(header: string): string[] {
-  const m = header.match(/\b(?:swap|replace)\s+(?:(?:its|their|his|her|the|each|every|one|a|an)\s+)*(.+)$/i);
-  if (!m) return [];
-  return m[1].split(/\s*(?:,|\band\b|\bor\b)\s*/i).map(p => _eqNorm(p.replace(/\s+(?:for|with)\b.*$/i, ''))).filter(Boolean);
+  return { count: m ? parseInt(m[1], 10) : 1, base: itemNorm((m ? m[2] : entry).split(' - ')[0]) };
 }
 /**
  * The "equipped with" line of a SINGLE-model unit after its swaps (Dave, 2026-12-02: a Contemptor upgraded with an Achillus dreadspear still
@@ -1198,7 +1137,7 @@ function equippedWithAfterSwaps(unit: Unit, item: RosterEntry): string | undefin
   let changed = false;
   unit.option_groups.forEach((g, gi) => {
     const sel = item.optionQty?.[gi]; if (!sel) return;
-    const swapped = new Set<string>([...(g.replaces ?? []).map(r => _eqParse(r).base), ..._headerSwapped(g.header)]);
+    const swapped = new Set<string>([...(g.replaces ?? []).map(r => _eqParse(r).base), ...headerSwapped(g.header)]);
     g.choices.forEach((c, ci) => {
       const q = Number(sel[String(ci)] ?? 0); if (!q || swapped.size === 0) return;
       const next: string[] = [];
@@ -1256,7 +1195,7 @@ function resolveEquipment(item: RosterEntry, unit: Unit, state: ArmyState, data:
   // (CD's Favored size/leader check, say) live there, mirroring resolveUnit's own lookup order
   // (points.ts:25-26 checks nestedFaction before factionSource).
   const sourceSlug = broughtFrom(item, state.alliedFaction);
-  const resolverFaction = sourceSlug ? (FACTION_SLUG_TO_NAME[sourceSlug] ?? state.faction) : state.faction;
+  const resolverFaction = (sourceSlug && FACTION_SLUG_TO_NAME[sourceSlug]) || data.faction;
   const factionFn = FACTION_RESOLVERS[resolverFaction];
   const profile = factionFn ? factionFn(base, item, unit, state, data) : base;
   // Faction resolvers may rewrite `weapons`; derive the display list from the final set.

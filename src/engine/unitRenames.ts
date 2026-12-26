@@ -107,7 +107,9 @@ export const RENAMED_ARMORY_ITEMS: Record<string, Record<string, string>> = {
   'Genestealer Cults': { 'Teleport homing beacon': 'Locator beacon', 'Jammer': 'Signal scrambler' },
   'Harlequins': { 'Jammer': 'Mirage projector' },
   'Leagues of Votann': { 'Teleport homing beaconᴱ': 'Void-Anchor beaconᴱ', 'Jammer': 'Interference array' },
-  'Necrons': { 'Teleport homing beacon': 'Translocation node' },
+  // The Necron vehicle Jammer became the Null-Signal matrix, and the Inquisition's Plate armour is the Carapace armour (same row, same price).
+  'Necrons': { 'Teleport homing beacon': 'Translocation node', 'Jammer': 'Null-Signal matrix' },
+  'Inquisition': { 'Plate armour': 'Carapace armour' },
 };
 
 /**
@@ -256,27 +258,25 @@ export function migrateTyranidBiomorphsToArmory<T extends {
 }
 
 /**
- * Was this Tyranid list saved BEFORE the Biomorphs moved to the shared Armory? importRoster runs
- * on EVERY load of a saved list (cloud, local, league, JSON) and used to re-run the Biomorph
- * migration each time — on lists already in the new layout it read the current "Special
- * Biomorph" picks as old Biomorph picks and deleted/shifted that group, so nobody could select
- * or keep a Special Biomorph (GH#167). New saves carry `savedFormat >= 5`; an unstamped list is
- * treated as old only if its own data proves it: an optionQty group index past the datasheet's
- * current group count, or a pick at the removed group's slot with a choice index the current
- * (<=5 choice) groups cannot have.
+ * Was this list saved BEFORE the option groups of REMOVED_OPTION_GROUPS were deleted? importRoster runs on EVERY load of a saved list (cloud,
+ * local, league, JSON), and the conversion shifts option indices, so running it on a list that is already in the current layout moves the picks
+ * onto the wrong options each time it is opened: Tyranids lost their Special Biomorph (GH#167) and a Space Marines Desolation Squad its upgrades.
+ * New saves carry `savedFormat >= 5`; an unstamped list is old only if its own data proves it: a pick past the datasheet's current group count,
+ * or (Tyranids) one in the removed Biomorph group with a choice index the current groups cannot have.
  */
-export function isPreArmoryTyranidList<T extends { unitName: string; optionQty?: Record<number, Record<string, number>> }>(
-  savedFormat: number | undefined, army: T[], groupCounts: Record<string, number>,
+export function savedBeforeGroupRemoval<T extends { unitName: string; optionQty?: Record<number, Record<string, number>> }>(
+  faction: string, savedFormat: number | undefined, army: T[], groupCounts: Record<string, number>,
 ): boolean {
   if (savedFormat !== undefined && savedFormat >= 5) return false;
-  const table = REMOVED_OPTION_GROUPS['Tyranids'];
+  const table = REMOVED_OPTION_GROUPS[faction];
+  if (!table) return false;
   return army.some(e => {
     const g = table[e.unitName]?.[0];
     if (g === undefined || !e.optionQty) return false;
     const count = groupCounts[e.unitName];
     const pastEnd = count !== undefined && Object.entries(e.optionQty).some(([gi, ch]) =>
       Number(gi) >= count && Object.values(ch ?? {}).some(q => !!q));
-    const oldPick = Object.entries(e.optionQty[g] ?? {}).some(([ci, q]) => ci !== '__inline' && !!q && Number(ci) > 4);
+    const oldPick = faction === 'Tyranids' && Object.entries(e.optionQty[g] ?? {}).some(([ci, q]) => ci !== '__inline' && !!q && Number(ci) > 4);
     return pastEnd || oldPick;
   });
 }

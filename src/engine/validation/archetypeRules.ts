@@ -17,7 +17,8 @@ import { computeUnitPoints, resolveUnit, effectiveArchetypeFor, effectiveLegacyF
 import { t } from '../../i18n';
 import { SLOT_ORDER } from '../engagements';
 import { getArchetypeRule, getEffectiveSlotFor, getEffectiveHqLimits, countsTroops, cleanArchetypeName } from '../archetypes';
-import { applyVariantSlotOverride, hasAllMarksVariant } from '../slotOverrides';
+import { applyVariantSlotOverride } from '../slotOverrides';
+import { allMarksOf, marksOf } from '../marks';
 import { textLimitsOf, textDriven, anchorCount, entryNames } from '../textLimits';
 import { PLATOON_ANCHOR_UNIT } from '../codex_imperial_guard/platoon';
 import { closedPurchases } from '../closedArmory';
@@ -94,16 +95,16 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
   for (const item of state.army) {
     const u = resolveUnit(item, data);
     if (!u) continue;
-    const mark = u.locked_mark ?? (rule?.forcedMark ?? null) ?? item.mark;
+    const marks = marksOf(item, u, effectiveRuleFor(item, state)?.forcedMark);
     u.option_groups.forEach((g, gi) => {
       g.choices.forEach((c, ci) => {
         if ((item.optionQty?.[gi]?.[ci] ?? 0) === 0) return;
         const restriction = c.name.match(/\((\w+)\s+only\)/i)?.[1];
         if (!restriction) return;
-        if (restriction.toLowerCase() !== (mark ?? '').toLowerCase()) {
+        if (!marks.some(m => m.toLowerCase() === restriction.toLowerCase())) {
           items.push({
             type: 'error',
-            text: T('valChoiceMarkRestriction', { unit: item.unitName, choice: c.name, requiredMark: restriction, currentMark: mark ?? 'none' }),
+            text: T('valChoiceMarkRestriction', { unit: item.unitName, choice: c.name, requiredMark: restriction, currentMark: marks[0] ?? 'none' }),
           });
         }
       });
@@ -122,7 +123,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
     u.option_groups.forEach((g, gi) => {
       if (!g.available_if) return;
       const selected = Object.entries(item.optionQty?.[gi] ?? {}).some(([, v]) => (v ?? 0) > 0);
-      if (selected && !isOptionAvailable(g.available_if, mark, u.keywords, hostCodex(item, state.alliedFaction, data).faction, effectiveArchetypeFor(item, state), !!item.blackCrusadeHQ || hasAllMarksVariant(item, u))) {
+      if (selected && !isOptionAvailable(g.available_if, mark, u.keywords, hostCodex(item, state.alliedFaction, data).faction, effectiveArchetypeFor(item, state), allMarksOf(item, u))) {
         const reason = g.available_if.scope === 'unit'
           // "(Nurgle only)" is an instanceOf: the option NEEDS the mark. Only a notInstanceOf ("if no Mark of Khorne is taken") is "not available with" it.
           ? T(g.available_if.type === 'instanceOf' ? 'valOptionRequiresMark' : 'valOptionNotAvailableMark', { unit: item.unitName, header: g.header, mark: g.available_if.keyword })
@@ -515,14 +516,14 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
   // (its ≥1-HQ-from-each-codex rule requires the Daemon HQ to count), so it's exempted.
   const summoningExcl = summoningExclusions(data.faction, state.archetype);
   const aopState = getAopState(state.army, data, state.engagement, rule, state.alliedFaction,
-    state.engagement === 'skirmish' ? undefined : freeSlots, state);
+    state.engagement === 'skirmish' ? undefined : freeSlots);
   const aopMult = aopState.taken;
   for (const slot of SLOT_ORDER) {
     if (slot === 'Lords of War') continue; // Escalation: Epic-only + 33% pts cap, handled separately
     const hqLimits = getEffectiveHqLimits(rule, eng.aop.HQ);
     const min = slot === 'HQ' ? hqLimits[0] : eng.aop[slot][0];
     // For integrated supplements (HH Legion), count both primary and supplement units toward the primary AOP.
-    const rawUsed = getSlotUsage(state.army, data, slot, rule, state.alliedFaction, alliesShareAop ? undefined : false, state.engagement, summoningExcl, true, state);
+    const rawUsed = getSlotUsage(state.army, data, slot, rule, state.alliedFaction, alliesShareAop ? undefined : false, state.engagement, summoningExcl, true);
     // Skirmish (Missions, Unit Restrictions): "All units occupy an Army Organisation slot, even if
     // their rules state otherwise." That is every free-slot mechanism in the game, not only the
     // Advisor one getSlotUsage already switches off — Royal Court, the Daemon heralds, Geminae

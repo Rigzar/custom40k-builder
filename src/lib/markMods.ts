@@ -22,6 +22,7 @@
  *   "Mark of Tzeentch*: ... the \"Warded\" ability. A character model or Monstrous Creature becomes
  *    a psyker ..."  — no stat change, so Tzeentch has no entry here.
  */
+import { countWarded } from '../engine/equipMods';
 import { FACTION_INDEX_RULES } from '../data/factionIndexRules';
 import type { Weapon } from '../types/data';
 
@@ -88,7 +89,7 @@ export function markAbilityLine(
   const greater = tzeentch ? (unit.is_character && o.hq) || unit.is_monster : takesGreaterMarkBonus(unit);
   const parts = unit.is_vehicle ? [tzeentch ? says.every : '', says.vehicle] : [says.every, greater ? (o.psyker && says.psyker) || says.greater : ''];
   // Warded is not said twice when the datasheet has it.
-  const own = tzeentch && (unit.abilities ?? []).some(a => /(^|[^A-Za-z])Warded\b/i.test(a)) ? parts.slice(1) : parts;
+  const own = tzeentch && countWarded(unit.abilities ?? []) > 0 ? parts.slice(1) : parts;
   const line = own.filter(Boolean).join(' ');
   return line ? `Mark of ${mark}: ${line}` : null;
 }

@@ -98,12 +98,11 @@
   ],
   "option_groups": [],
   "abilities": [
-    "Anti-Grav, Fearless, Regeneration(1), Terrifying(-2)",
+    "Anti-Grav, Fearless, Regeneration(1), Terrifying(-2), Ward(4+)",
     "My Will Be Done: Add +3 to each of your rolls during the Initiative phase.",
     "Obeisance Generators: Enemy models in direct base contact suffer a -4 penalty to their Initiative.",
     "Powers of the C'tan: The Dynasty Phaeron can manifest 2 powers per turn. He knows all the powers from the list of C'tan powers. Each power can only be used once per battle round.",
-    "Royal Necrodermis: Reduces AP of enemy attacks against the Dynasty Phaeron by -1 (to a minimum of 0).",
-    "Transtemporal Force Field: Models in this unit gain a 4+ ward save."
+    "Royal Necrodermis: Reduces AP of enemy attacks against the Dynasty Phaeron by -1 (to a minimum of 0)."
   ],
   "unit_type": "Monstrous Creature",
   "keywords": [

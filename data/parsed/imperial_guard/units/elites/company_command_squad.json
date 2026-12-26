@@ -197,7 +197,7 @@
     ],
     "option_groups": [
         {
-            "header": "For each HQ selection, one Company Command Squad may be selected that does not occupy an Elite slot.",
+            "header": "For each HQ selection, one copy of this unit may be taken without occupying an AOP slot.",
             "constraint": {
                 "type": "one"
             },

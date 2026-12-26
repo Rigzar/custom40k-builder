@@ -77,6 +77,7 @@ export interface Detachment { ally: boolean; state: ArmyState; codex: FactionDat
 /**
  * The army's detachments, each as an army of its own: only its units, as units of its own codex (what its archetype brought keeps the codex it
  * came from), with its own archetype, Legacies and Traits. A rule about one detachment is written for an army and asked once for each.
+ * Its units are looked up in `codex`, never in the main army's data: `resolveUnit(entry, d.codex)`.
  * The ally is there once its codex has loaded. `merged`: the archetype already makes the chosen ally part of the main army, so there is only one.
  */
 export function detachmentsOf(state: ArmyState, data: FactionData, merged = false): Detachment[] {

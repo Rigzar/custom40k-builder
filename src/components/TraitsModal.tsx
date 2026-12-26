@@ -1,12 +1,11 @@
 import { isAlliedEntry } from '../types/army';
 import { nm } from '../utils/localName';
 import { useState } from 'react';
-import { useT } from '../i18n';
+import { tpl, useT } from '../i18n';
 import { localiseAbility } from '../data/coreRules';
 import type { RosterEntry } from '../types/army';
 import type { Unit } from '../types/data';
-import { useArmyStore } from '../store/army';
-import { traitReaches } from '../engine/traitScope';
+import { computeTraitSelections, freeTraitOf, useArmyStore } from '../store/army';
 
 interface Props {
   item: RosterEntry;
@@ -22,7 +21,7 @@ interface Props {
  */
 export function TraitsModal({ item, unit, markUsesSlot = false, onClose }: Props) {
   const tr = useT();
-  const { data: primaryData, alliedData, alliedFaction, traitPool: primaryTraitPool, alliedTraitPool, setUnitTraitChoice } = useArmyStore();
+  const { data: primaryData, alliedData, alliedFaction, traitPool: primaryTraitPool, alliedTraitPool, legacy, alliedLegacy, setUnitTraitChoice } = useArmyStore();
   // An allied unit picks from its OWN detachment's trait pool and trait definitions (Core Rules:
   // allies use their own Army Customisation), never the primary army's.
   const isAllied = !!item.factionSource && isAlliedEntry(item, alliedFaction);
@@ -39,21 +38,8 @@ export function TraitsModal({ item, unit, markUsesSlot = false, onClose }: Props
 
   const maxTraits = Math.max(0, (unit.veteran_max ?? 2) - (markUsesSlot ? 1 : 0));
 
-  // Only show unit traits (those with per-unit costs)
-  const unitTraitDefs = data.traits.filter(t => {
-    if (!traitPool.includes(t.name)) return false;
-    // A unit the Trait's text leaves out ("Only for Psykers", "Only for Jump Pack units") is not offered it.
-    if (!traitReaches(t.desc, unit, item, data)) return false;
-    // `pts_monster` must be in this list: every faction .ods prices the third column as
-    // "MONSTROUS CREATURES & VEHICLES" (verified across all 12 codices that have the table), and
-    // production stores that shared column in pts_monster with pts_veh usually null. Omitting it
-    // hid every trait priced ONLY in that column — e.g. Votann's "HUNTR's Mark" and "Master
-    // Salvagers" ( - | - | 5 ) never appeared in the picker at all.
-    return [t.pts_unit, t.pts_char, t.pts_monster, t.pts_veh].some(
-      v => v && v !== '-' && v.toLowerCase() !== 'special',
-    );
-  });
-
+  // The Traits this unit gets, at the price the army list charges for them: the same function that prices the unit answers here.
+  const offered = computeTraitSelections(unit, item, traitPool, data.traits, data, freeTraitOf(isAllied ? alliedLegacy ?? '' : legacy, traitPool));
 
   function toggle(name: string) {
     setSelected(prev => {
@@ -78,56 +64,37 @@ export function TraitsModal({ item, unit, markUsesSlot = false, onClose }: Props
       <div className="bg-zinc-900 border-2 border-amber-800 w-full max-w-xl flex flex-col max-h-[80vh]">
         <div className="flex justify-between items-center px-4 py-3 bg-zinc-800 border-b border-amber-800">
           <h3 className="text-amber-400 uppercase tracking-widest text-sm">
-            Traits — {nm(unit.name)} ({selected.length}/{maxTraits})
+            {tr('armyTraits')}: {nm(unit.name)} ({selected.length}/{maxTraits})
           </h3>
           <button onClick={onClose} className="text-zinc-400 hover:text-white text-xl">✕</button>
         </div>
 
         <div className="px-4 py-2 bg-zinc-800/50 border-b border-zinc-700 text-[11px] text-zinc-400">
-          This unit can only take <span className="text-amber-400">{maxTraits}</span> of the{' '}
-          {unitTraitDefs.length} army traits. Choose which to apply.
-          {markUsesSlot && (
-            <span className="text-zinc-500 ml-1">(1 slot = Mark)</span>
-          )}
+          {tpl(tr('traitsWindowIntro'), { max: maxTraits, n: offered.length })}
+          {markUsesSlot && <span className="text-zinc-500 ml-1">{tr('traitsWindowMark')}</span>}
         </div>
 
         <div className="overflow-y-auto flex-1 p-3 space-y-1">
-          {unitTraitDefs.map(t => {
+          {offered.map(t => {
             const isSelected = selected.includes(t.name);
-            // Must mirror the pricing in store/army.ts: a vehicle falls back to the shared
-            // "MONSTROUS CREATURES & VEHICLES" column when pts_veh is absent. Without the
-            // fallback the picker greyed out traits the engine would happily have charged for,
-            // so no vehicle in 8 factions could take any Army Trait.
-            const raw = unit.is_vehicle ? (t.pts_veh ?? t.pts_monster)
-              : unit.is_character ? t.pts_char
-              : unit.is_monster ? t.pts_monster
-              : t.pts_unit;
-            const applicable = raw && raw !== '-' && raw.toLowerCase() !== 'special';
             return (
               <button
                 key={t.name}
-                onClick={() => applicable && toggle(t.name)}
-                disabled={!isSelected && (atMax || !applicable)}
+                onClick={() => toggle(t.name)}
+                disabled={!isSelected && atMax}
                 className={`w-full flex justify-between items-start px-3 py-2 border text-left gap-2 transition-colors
                   ${isSelected
                     ? 'bg-amber-900/30 border-amber-700 text-amber-300'
-                    : !applicable
-                      ? 'bg-zinc-800 border-zinc-700 opacity-30 cursor-not-allowed'
-                      : atMax
-                        ? 'bg-zinc-800 border-zinc-700 opacity-40 cursor-not-allowed'
-                        : 'bg-zinc-800 border-zinc-700 hover:border-amber-700 hover:bg-zinc-700 text-zinc-200'
+                    : atMax
+                      ? 'bg-zinc-800 border-zinc-700 opacity-40 cursor-not-allowed'
+                      : 'bg-zinc-800 border-zinc-700 hover:border-amber-700 hover:bg-zinc-700 text-zinc-200'
                   }`}
               >
                 <div>
                   <div className="text-sm font-medium">{nm(t.name)}</div>
-                  <div className="text-[11px] text-zinc-500 mt-0.5">{localiseAbility(t.desc)}</div>
-                  {!applicable && (
-                    <div className="text-[10px] text-zinc-600 mt-0.5 italic">{tr('traitNotApplicable')}</div>
-                  )}
+                  <div className="text-[11px] text-zinc-500 mt-0.5 whitespace-pre-line">{localiseAbility(data.traits.find(d => d.name === t.name)?.desc ?? '')}</div>
                 </div>
-                {applicable && (
-                  <span className="text-amber-500 font-bold text-sm whitespace-nowrap">+{raw} pts</span>
-                )}
+                <span className="text-amber-500 font-bold text-sm whitespace-nowrap">+{t.points}{t.perWound ? ' pts/W' : ' pts'}</span>
               </button>
             );
           })}

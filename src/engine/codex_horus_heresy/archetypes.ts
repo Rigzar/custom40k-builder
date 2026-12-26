@@ -20,13 +20,13 @@ export const HH_ARCHETYPES: Record<string, ArchetypeRule> = {
   'Skyhunter Phalanx': r({ requiresLegacy: true, troopsRemap: ['Legion Sky-hunter Squadron', 'Proteus Land Speeder Squadron'], onlyAntiGravVehicles: true, noAlliedDetachment: true }),   // "Sky-hunter Squadrons and Proteus Land speeder squadrons become Troops"
   // "A unit of one Contemptor dreadnought must be taken, and must take the "Venerable Ancient" upgrade: This unit becomes a HQ and gains Ward(4+)"
   'Fury of the Ancients': r({ requiresLegacy: true, requiresHqUnits: [['Legion Contemptor Dreadnought']], unitPatch: { units: ['Legion Contemptor Dreadnought', 'Castra Ferrum Dreadnought'], maxModels: 3 }, hqPromotion: { unitNameContains: 'Contemptor Dreadnought', singleModel: true, grantsAbilities: ['Ward(4+)'] }, slotCaps: [{ slot: 'Heavy Support', max: 1 }, { slot: 'Fast Attack', max: 1 }], noAlliedDetachment: true }),
-  'Drop Pod Assault (HH)': { ...dropPodArchetype('Legion Drop Pod'), requiresLegacy: true },
+  'Drop Pod Assault (HH)': { ...dropPodArchetype(), requiresLegacy: true },
   'Legion Specialists': r({ requiresLegacy: true, hqOverride: [1, 3], bannedChoices: { units: ['Techmarine', 'Apothecary'], names: ['Forge Lord', 'Primus Medicae'] } }),   // "1-3 HQ units in the first AOP"
   'Outrider Phalanx': r({ requiresLegacy: true, troopsRemap: ['Outrider Squadron', 'Legion Sky-hunter Squadron'], lowMoveMustEmbark: {} }),
   'Pride of the Legion': r({ requiresLegacy: true, troopsRemap: ['Legion Veteran Squad', 'Legion Terminator Cataphractii Squad', 'Legion Tartaros Terminator Squad'], troopsCount: 'remap', transportRemap: ['Land Raider Carrier'], slotCaps: [{ slot: 'Heavy Support', max: 1 }, { slot: 'Fast Attack', max: 1 }] }),
   // "Reconnaissance Squads and Scout Squads lose the Support Unit rule" and "make up the 25% Troop requirement"; "The army cannot take Fortifications"
   'Recon Demi-Company': r({ requiresLegacy: true, troopsRemap: ['Legion Reconnaissance Squad', 'Legion Scout Squad'], troopsCount: 'remap', unitPatch: { units: ['Legion Reconnaissance Squad', 'Legion Scout Squad'], dropAbilityNames: ['Support Unit'] }, bannedSlots: ['Fortifications'] }),
-  'Underworld Assault': { ...dropPodArchetype('Legion Termite'), requiresLegacy: true },
+  'Underworld Assault': { ...dropPodArchetype(), requiresLegacy: true },
   // the Legion archetypes: their weapon and ability lines are text; the ones that make a unique unit of the Legion Troops (and the only one that counts towards the 25%) are in the table
   'Dark Angels': r({ troopsRemap: ['Dreadwing Interemptor Squad'], troopsCount: 'remap' }),
   'White Scars': r({ troopsRemap: ["Falcon's Claws Squad"], troopsCount: 'remap' }),

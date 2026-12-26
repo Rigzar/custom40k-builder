@@ -6,10 +6,11 @@
     "_headers_test.ts": "199 Horus Heresy option headings still in English: the alpha books are not translated until TeCrisis calls a part final"
   },
   "needs_local_files": {
-    "check_ally_matrix_vs_core.cjs": "reads Codex/Custom40k Core Rules.docx, which is not in the repository",
+    "check_rulebook_sections.cjs": "reads the two rulebooks in Codex/, which are not in the repository",
     "check_summaries_vs_core.cjs": "reads Codex/Custom40k Core Rules.docx, which is not in the repository",
     "check_discord_2026_11_30.ts": "reads a shared army file kept in scratch_cx/, which is not in the repository",
-    "check_sheets_vs_data.cjs": "reads the faction sheets in Codex/, which are not in the repository"
+    "check_sheets_vs_data.cjs": "reads the faction sheets in Codex/, which are not in the repository",
+    "check_sheet_tabs_shown.cjs": "reads the downloaded sheets in .codex-live/, which are not in the repository"
   },
   "also_run": [
     "_changelog_align_test.ts",

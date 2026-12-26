@@ -103,7 +103,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
     for (const i of missing) {
       if (seen.has(i.unitName)) continue;
       seen.add(i.unitName);
-      const note = removedUnitNote(state.faction, i.unitName);
+      const note = removedUnitNote(data.faction, i.unitName);
       const count = missing.filter(m => m.unitName === i.unitName).length;
       items.push({
         type: 'error',
@@ -400,6 +400,8 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
   // Guards against pasted/imported JSON with powers on non-psykers or from
   // disciplines the unit cannot access (scope mirrors PsychicModal filtering).
   for (const entry of state.army) {
+    const reciter = entry.prayers?.length ? resolveUnit(entry, data) : undefined;
+    if (reciter && !resolveUnitProfile(entry, reciter, state, data).effectivePriest) items.push({ type: 'error', text: T('valPrayersNotPriest', { unit: entry.unitName }) });
     if (!entry.powers.length) continue;
     // The unit's own detachment, and the disciplines of the codex its datasheet is from (a Changecaster's are Chaos Daemons'), as the psychic
     // picker reads them.
@@ -423,8 +425,8 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
         items.push({
           type: 'error',
           text: pw.powerName === '__discipline__'
-            ? `${entry.unitName}: discipline "${pw.disciplineName}" is not available to this unit.`
-            : `${entry.unitName}: power "${pw.powerName}" (discipline "${pw.disciplineName}") is not available to this unit.`,
+            ? T('valDisciplineNotAvailable', { unit: entry.unitName, discipline: pw.disciplineName })
+            : T('valPowerNotAvailable', { unit: entry.unitName, power: pw.powerName, discipline: pw.disciplineName }),
         });
       }
     }

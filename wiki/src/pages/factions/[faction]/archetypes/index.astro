@@ -6,6 +6,7 @@ import { ALL_FACTIONS } from '../../../../lib/factions';
 import { getFactionExtras } from '../../../../lib/factionExtras';
 import { findClanIcon } from '../../../../lib/clans';
 import { getLegacyIcon } from '../../../../lib/legacyIcons';
+import { archetypeTablesFor } from '../../../../lib/armyRules';
 import { wt } from '../../../../lib/i18n';
 import { wn, wp, wd } from '../../../../lib/loc';
 
@@ -50,6 +51,12 @@ function ptsEntries(t: Trait): Array<{ label: string; pts: string }> {
                 <span>{wn(a.name)}</span>
               </div>
               {a.desc && <p class="entry-desc">{wd(a.desc)}</p>}
+              {archetypeTablesFor(factionKey!, a.name).map(tb => (
+                <details class="entry-desc archetype-table">
+                  <summary>{wn(tb.name)} ({wn(tb.mark)})</summary>
+                  {tb.lines.map(l => <p class="table-line">{localiseAbility(l)}</p>)}
+                </details>
+              ))}
             </div>
           );
         })}
@@ -137,6 +144,9 @@ function ptsEntries(t: Trait): Array<{ label: string; pts: string }> {
     margin-bottom: 0.3rem;
   }
   .entry-icon { object-fit: contain; flex-shrink: 0; opacity: 0.9; }
+  details.archetype-table { white-space: normal; }
+  .archetype-table summary { cursor: pointer; font-weight: 600; }
+  .table-line { white-space: pre-line; margin: 0.35rem 0 0; }
   .entry-desc {
     font-size: 0.8rem; line-height: 1.45; margin: 0 0 0.4rem;
     white-space: pre-line; color: var(--c40k-ink, #2a2420);

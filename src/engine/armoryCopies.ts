@@ -10,7 +10,8 @@ import type { ArmoryItem, FactionData, Unit } from '../types/data';
 import { unitHasArmoryAccess } from '../data/armoryAccess';
 import { armoryAccessorCount, armoryTypeHolders, championArmoryBuyers } from '../lib/battleProfile';
 import { isSupportSystemGroup } from '../lib/supportSystems';
-import { allowsMultipleCopies, isBiomorph, isMultipleAllowed, isOrkKustomJob, isPerWeaponPurchase, isUniqueItem, multiplesPerModel, weaponCopiesPerModel } from './equipMods';
+import { allowsMultipleCopies, isBiomorph, isMultipleAllowed, isPerWeaponPurchase, isUniqueItem, multiplesPerModel, weaponCopiesPerModel } from './equipMods';
+import { isOrkKustomJob } from '../data/armoryColumns';
 import { itemFamily } from './itemFamilies';
 import { findArmoryItem } from './loadout';
 

@@ -7,6 +7,7 @@
 
 import type { Unit } from '../types/data';
 import type { ArchetypeRule } from './archetypes/base';
+import { say } from './say';
 
 export function unitMovementInches(unit: Unit): number | null {
   const m = unit.models[0]?.stats.M;
@@ -44,13 +45,13 @@ export function lowMoveEmbarkBlockReason(unit: Unit, rule: ArchetypeRule | null)
   const m = unitMovementInches(unit);
   if (m === null || m >= 12) return null;
   if (unitHasTransportOption(unit)) return null;
-  return `Movement ${m}" (<12") and no transport option — this archetype requires units with M<12" to start embarked.`;
+  return say('blockMustEmbark', { m });
 }
 
 /** Why an archetype with a Movement limit does not allow this unit (Artillery Company), or null. */
 function tooFastBlockReason(unit: Unit, rule: ArchetypeRule | null): string | null {
   const max = rule?.maxMovement, m = unitMovementInches(unit);
-  return max !== undefined && m !== null && m > max ? `Movement ${m}" - this archetype allows no unit with more than ${max}" Movement.` : null;
+  return max !== undefined && m !== null && m > max ? say('blockTooFast', { m, max }) : null;
 }
 
 /** Why the archetype does not allow this unit because of how it moves, or null. The catalogue greys it out, the validator names it in the list. */
@@ -68,7 +69,7 @@ export function mobilityEmbarkBlockReason(unit: Unit, rule: ArchetypeRule | null
   if (!rule || (!rule.onlyAntiGravVehicles && !rule.everyUnitFliesOrEmbarks)) return null;
   if (hasAntiGravOrIsFlyer(unit)) return null;
   const isVehicle = !!unit.is_vehicle || /vehicle/i.test(unit.unit_type ?? '');
-  if (rule.onlyAntiGravVehicles && isVehicle) return 'This archetype only allows vehicles with the Anti-Grav ability or the Flyer unit type.';
-  if (rule.everyUnitFliesOrEmbarks && !unitHasTransportOption(unit)) return 'This archetype only allows units with Anti-Grav, Flyers, and units that can embark in a transport.';
+  if (rule.onlyAntiGravVehicles && isVehicle) return say('blockAntiGrav');
+  if (rule.everyUnitFliesOrEmbarks && !unitHasTransportOption(unit)) return say('blockFlyOrEmbark');
   return null;
 }

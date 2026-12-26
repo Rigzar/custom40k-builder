@@ -1,6 +1,6 @@
 /**
  * Every public faction sheet against the data the app ships: units (scripts/ods_audit.cjs), Armory items, prices and gates
- * (scripts/armory_audit.cjs), Armory wording, Army Customisation texts and trait costs, psychic powers.
+ * (scripts/armory_audit.cjs), Armory wording and weapon profiles, Army Customisation texts and trait costs, psychic powers.
  *
  * Differences that were read and accepted (a list the app expands, a typo of the sheet, a line the sheet phrases twice) are kept in
  * scripts/baselines/sheet_differences.txt. A difference that is NOT there fails: either the data is missing something or the sheet changed.
@@ -26,9 +26,10 @@ const found = new Set();
 const squash = s => String(s).replace(/\s+/g, ' ').trim();
 const add = (...parts) => found.add(parts.map(squash).join(' > '));
 
-// "a 5+ ward save" and Ward(5+) are the same rule in two spellings; quotes, case and punctuation are not rules either.
-const norm = s => String(s ?? '').replace(/\ba (\d)\+ (?:ward|invulnerab\w+) sav(?:e|ing throw)/gi, 'Ward($1+)').normalize('NFKD').replace(/[^\x20-\x7e\n]/g, ' ').toLowerCase().replace(/[^a-z0-9()+*]+/g, ' ').trim();
+// Quotes, case and punctuation are not rules. ("a 5+ ward save" for the sheet's Ward(5+) used to pass here as another spelling: it was yesterday's sheet.)
+const norm = s => String(s ?? '').normalize('NFKD').replace(/[^\x20-\x7e\n]/g, ' ').toLowerCase().replace(/[^a-z0-9()+*]+/g, ' ').trim();
 const nm = s => String(s ?? '').replace(/[^\x20-\x7e]/g, '').replace(/\s*[*]+$/, '').trim().toLowerCase();
+const TABLES = norm(fs.readFileSync('src/data/factionIndexRules.ts', 'utf8').split('ARCHETYPE_TABLES:').pop().replace(/\\["n]/g, ' '));
 const rows = (wb, n) => X.utils.sheet_to_json(wb.Sheets[n], { header: 1, defval: '', blankrows: false, raw: false }).map(r => r.map(c => String(c).trim()));
 const readDir = d => fs.existsSync(d) ? fs.readdirSync(d).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'))) : [];
 function collect(list, test) { const out = {}; const walk = o => { if (Array.isArray(o)) return o.forEach(walk); if (o && typeof o === 'object') { if (typeof o.name === 'string' && test(o)) (out[nm(o.name)] ??= []).push(o); Object.values(o).forEach(walk); } }; walk(list); return out; }
@@ -46,6 +47,7 @@ function texts(fac, file) {
       if (hits && !hits.some(h => norm(h.desc) === norm(r[1]))) add(fac, t, r[0], 'text differs', r[1]);
     }
   }
+  profiles(fac, wb);
   // Army Customisation
   const cust = wb.SheetNames.find(n => /army customi/i.test(n)), af = `data/parsed/${fac}/archetypes.json`;
   if (cust && fs.existsSync(af)) {
@@ -78,10 +80,40 @@ function texts(fac, file) {
       for (let q = i + 1; q < i + 9 && R[q] && R[q][k] !== 'Name:'; q++) if (/:$/.test(R[q][k] ?? '')) o[R[q][k].slice(0, -1).toLowerCase().replace(' ', '_')] = R[q][k + 1];
       if (!o.effect) return;
       const hits = powers[nm(r[k + 1])];
+      // The tables an archetype plays with (Daemonkin) are generated from the sheet into factionIndexRules.ts: name and effect must be there.
+      if (!hits && [r[k + 1], o.effect].every(x => TABLES.includes(norm(x)))) return;
       if (!hits) { add(fac, t, r[k + 1], 'power not in the app'); return; }
       const p = hits.find(h => norm(h.effect) === norm(o.effect)) ?? hits[0];
       for (const f of ['type', 'range', 'target', 'cast_value', 'effect', 'duration', 'complexity']) if (o[f] !== undefined && p[f] !== undefined && norm(o[f]) !== norm(p[f])) add(fac, t, r[k + 1], `${f} differs`, o[f]);
     }));
+  }
+}
+/**
+ * The weapon PROFILES of the armouries. The audit read their names and prices only, so a Hand flamer kept four shots at Strength 4 for months after
+ * the sheets had made it "Pistol 2", S3 (2026-12-26).
+ */
+const cellOf = s => { const v = String(s ?? '').toLowerCase().replace(/[\s"″”']/g, '').replace('pistole', 'pistol').replace('granate', 'grenade'); return v === '' || v === 'none' ? '-' : v; };
+const tokens = s => String(s ?? '').split(/[,.](?![^(]*\))/).map(x => x.toLowerCase().replace(/\s+/g, '').replace('ammunition(', 'ammo(').replace(/^overheat$/, 'overheating')).filter(x => x && x !== '-').sort().join();
+const plainName = s => nm(String(s ?? '').replace(/[‘’]/g, "'")).replace(/\s+/g, ' ');
+function profiles(fac, wb) {
+  const have = {};
+  for (const list of Object.values(collect(readDir(`data/parsed/${fac}/armory`), o => o.type !== undefined || Array.isArray(o.profiles)))) for (const w of list) {
+    (have[plainName(w.name)] ??= []).push(...(w.profiles?.length ? w.profiles : [w]));
+  }
+  for (const t of wb.SheetNames.filter(s => /armou?ry/i.test(s))) {
+    let on = false, base = '';
+    for (const r of rows(wb, t)) {
+      if (r.includes('RANGE') && r.some(c => /^POINTS/.test(c))) { on = true; continue; }
+      if (/^(EQUIPMENT|VETERAN|VEHICLE|DAEMON WEAPONS|KUSTOM|UNIT TYPE)/.test(r[0])) on = false;
+      if (!on || !r[0]) continue;
+      if (!r[0].startsWith('- ')) base = r[0];
+      const want = r.slice(1, 7);
+      if (!want[1] || want.every(c => cellOf(c) === '-')) continue;
+      const mine = have[plainName(base)] ?? have[plainName(`${base} ${r[0]}`)] ?? [];
+      // What the sheet prints once as "Ammo" and what a profile adds ("Only for units without the Flyer type.") are read elsewhere: every token of the sheet must be there.
+      const same = p => ['range', 'type', 's', 'ap', 'd'].every((k, i) => cellOf(p[k]) === cellOf(want[i])) && tokens(want[5]).split(',').every(x => !x || tokens(p.abilities).split(',').includes(x));
+      if (!mine.some(same)) add(fac, t, r[0].startsWith('- ') ? `${base} ${r[0]}` : r[0], mine.length ? 'weapon profile differs' : 'weapon profile not in the app', want.join(' | '));
+    }
   }
 }
 /**

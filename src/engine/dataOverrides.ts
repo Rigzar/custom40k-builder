@@ -36,11 +36,6 @@ export type DataOverrides = Record<string, DataOverride[]>;
 /** Weapon fields an override is allowed to touch. */
 const WEAPON_FIELDS = new Set(['range', 'type', 's', 'ap', 'd', 'abilities']);
 
-/** Stable identity of an override, so the UI can tell "already applied" from "new". */
-export function overrideKey(o: Pick<DataOverride, 'unit' | 'kind' | 'target' | 'field'>): string {
-  return `${o.unit}|${o.kind}|${o.target}|${o.field}`;
-}
-
 /** Ability lists differ by ORDER between the sheet and an old override without meaning anything. */
 const norm = (field: string, v: unknown): string => {
   const t = String(v ?? '').replace(/\s+/g, ' ').trim();

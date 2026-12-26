@@ -33,7 +33,6 @@ export interface Engagement {
   /** Hard ceiling on the army's Trait pool for this engagement, or null for "no extra limit".
    *  Skirmish is 1 (Missions supplement, "Only one Trait may be selected."); see maxArmyTraits. */
   maxTraits: number | null;
-  notes: string;
 }
 
 /** Mini-AOP for allied detachments. */
@@ -58,7 +57,6 @@ export const ENGAGEMENTS: Record<string, Engagement> = {
       'Lords of War': [0,0],
     },
     multiAop: true, minTroopsRatio: 0.25, statCaps: true, maxTraits: 1,   // Missions: a filled AOP unlocks a second one (a slot the faction cannot fill counts as filled)
-    notes: 'HQ ≤150 pts · non-Troops ≤300 pts · only Archetypes marked for Skirmish · 1 Trait · no Squadrons > 1 model',
   },
   pitched: {
     name: 'Pitched Battle', range: '1751–3500 pts', min: 1751, max: 3500, default: 2500,
@@ -68,7 +66,6 @@ export const ENGAGEMENTS: Record<string, Engagement> = {
       'Lords of War': [0,0],
     },
     multiAop: true, minTroopsRatio: 0.25, statCaps: false, maxTraits: null,
-    notes: 'Standard engagement · ≥25% Troops · multi-AOP allowed',
   },
   epic: {
     name: 'Epic Battle', range: '3501+ pts', min: 3501, max: 50000, default: 5000,
@@ -78,7 +75,6 @@ export const ENGAGEMENTS: Record<string, Engagement> = {
       'Lords of War': [0, LOW_UNLIMITED],
     },
     multiAop: true, minTroopsRatio: 0.25, statCaps: false, maxTraits: null,
-    notes: 'Large engagement · ≥25% Troops · Lords of War allowed (max 33% pts) · multi-AOP allowed',
   },
 };
 

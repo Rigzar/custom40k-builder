@@ -242,7 +242,7 @@ faction keeps all its legacy relics in one file, each relic's own text carries i
 description — so both sentences have to be copied exactly as written.
 
 **A whole faction** is not a data drop: it needs its folder, a loader entry in
-`src/data/loaders.ts`, and a row and column in the allied matrix in `src/data/alliedMatrix.ts`.
+`src/data/loaders.ts`, and a row and column in the allied matrix in `src/data/alliedMatrixTable.ts` (+ `FACTION_TO_CODE`, `alliedMatrix.ts`).
 Open an issue before starting one.
 
 ### Armory file structure
@@ -453,10 +453,14 @@ screen a player can reach must have a visible way out that does not destroy thei
 | `validation/platoonRatios.ts` | Imperial Guard Platoon grouping ratios (ki-45b) |
 | `archetypes/base.ts` | `ArchetypeRule` shape (every flag an archetype can set) + the `BASE` default — shared by every faction |
 | `archetypes/index.ts` | `ARCHETYPE_RULES` — every archetype for every faction, keyed by name |
-| `legacies.ts` | `legacyPowers(codex, legacies)`: the psychic power each Legacy gives to all psykers, read from its sentence; `isLegacyPowerList`: the group those powers are printed in, never a discipline to choose; `getLegacyStructuredNotes(faction, name)` reads each faction's `codex_<faction>/legacies.ts` |
-| `codex_<faction>/` | Per-faction engine module (one per faction) — every engine file for that faction lives here: `legacies.ts`, `traits.ts`, `resolver.ts`, `validator.ts`, `archetypes/{index.ts,rules.ts}` (when the faction needs them), plus `special-abilities.ts` (the faction's rules verbatim, read by `scripts/audit_faction_rule_coverage.cjs`) and a `digest.md` audit reference |
+| `legacies.ts` | `legacyPowers(codex, legacies)`: the psychic power each Legacy gives to all psykers, read from its sentence; `isLegacyPowerList`: the group those powers are printed in, never a discipline to choose |
+| `codex_<faction>/` | Per-faction engine module (one per faction) — every engine file for that faction lives here: `legacies.ts`, `traits.ts`, `resolver.ts`, `validator.ts`, `archetypes/{index.ts,rules.ts}` (when the faction needs them) and a `digest.md` audit reference. The faction's rules themselves are in `src/data/factionIndexRules.ts`, generated from the sheets |
 | `dataOverrides.ts` | Admin corrections applied on load; ignored for sheet-owned factions (the sheet wins) |
-| `slotOverrides.ts` | Slot / variant rules that depend on the roster entry (`hasAllMarksVariant`, `ascendedKeywordLine`, …) |
+| `slotOverrides.ts` | Slot / variant rules that depend on the roster entry (`ascendedKeywordLine`, …) |
+| `marks.ts` | Which Marks of Chaos a unit has (`marksOf`, `allMarksOf`, `hasAllMarksVariant`) |
+| `itemPrice.ts` | What an Armory item costs this buyer: the one place that picks the price column |
+| `codex_imperial_guard/officerOrders.ts` | The Orders of the Imperial Guard officers, as the sheet groups them |
+| `grantText.ts` | What a rule text gives its bearer all the time, and what only sometimes or to others |
 | `skirmishRules.ts`, `navyRules.ts`, `legendaryRetinue.ts` | Skirmish ally composition (1 Troops + at most 1 Elite / Fast Attack / Heavy Support, archetypes flagged `skirmish: true`); Imperial Navy "Warrant of Trade" (allied slots x2); Legendary Retinue (Navy / Inquisition HQ: up to 4 Infantry HQ models of other codices sharing one HQ slot); `skirmishPrintedStats` / `skirmishBarredAtStart`: the datasheet half of the Skirmish caps (2+ armour save, 4+ ward, Toughness above 8, armour value above 34), shared by the validator and that switch, so they cannot disagree. |
 | `transportGate.ts`, `deploymentUpgrades.ts`, `traitEffects.ts`, `engagements.ts`, `sourceCompare.ts` | Transport eligibility; Webway strike / Lightning strike / Tellyporta pricing; trait effects; Skirmish / Pitched / Epic limits; comparing a unit against its source |
 | `catalogueFilter.ts` | The Unit Catalogue's filter bar: reads keywords, ability names, weapon abilities and the Mark option group off the datasheet; used by `SlotPanel.tsx` |
@@ -628,9 +632,8 @@ type.** Exits non-zero on the first problem.
 
 ### Is a faction rule WIRED, or only written down? (`scripts/audit_faction_rule_coverage.cjs`)
 
-Every `codex_<faction>/special-abilities.ts` holds that faction's rules verbatim. This asks of each
-one: does its NAME appear anywhere the engine could ACT on it? Documentation
-(`special-abilities.ts`, `keywords.ts`, `src/data/`, the rules-model digests) does not count.
+This takes every rule of every Index (`src/data/factionIndexRules.ts`) and every Archetype, Legacy and Trait, and asks
+of each one: does its NAME appear anywhere the engine could ACT on it? `src/data/` and `src/types/` do not count.
 
 ```
 node scripts/audit_faction_rule_coverage.cjs            # summary per faction
@@ -732,19 +735,17 @@ that case, and it is the one a careless fix breaks while every other assertion s
 and `effectiveSlot` reads that, not `unit.slot` — the first run of this guard failed its own
 Troops control because of it, which is exactly what that control is for.
 
-### Allies: the matrix and the allied detachment (`check_ally_matrix_vs_core.cjs`, `check_allied_rules.ts`)
+### Allies: the matrix and the allied detachment (`check_rulebook_sections.cjs`, `check_allied_rules.ts`)
 
 The Core Book's "Allies" section hands the list builder four things; the rest of it (auras, which
 transport may carry whom, the Desperate Allies Leadership test) happens at the table.
 
 ```
-node scripts/check_ally_matrix_vs_core.cjs "<core rules text dump>"
+node scripts/check_rulebook_sections.cjs
 npx tsx scripts/check_allied_rules.ts
 ```
 
-The first compares all 289 cells of `src/data/alliedMatrix.ts` against the rulebook's 17×17 grid.
-**Mind the column pattern when editing it:** `SM` without a left boundary matches inside `CSM:'R'`,
-which made its first run report 13 wrong cells, all in the SM column, on data that was correct.
+The first compares every cell of `src/data/alliedMatrixTable.ts` (the one table, read by the app and by the wiki) with the rulebook.
 Seven archetypes REWRITE a row of the matrix; those have their own guard,
 `check_ally_matrix_overrides.ts`.
 
@@ -878,6 +879,16 @@ Three tools catch a regression before a player does. All of them are read-only a
 ### Rules read from the text of a sheet: ward saves, range bonuses, "pays no traits"
 
 - **Ward save.** `wardSaveIn` (`src/engine/equipMods.ts`) is the one reader. A ward granted only in a moment or against some attacks ("as long as", "while within 3\"", "against ranged attacks", "once per game") is not the model's ward save and is left as text.
+- **Whose is it, and when?** `grantText.ts` reads every item, option, Trait and ability text sentence by sentence. Only what the bearer has all the time reaches the profile; "a chosen unit gains...", "once per game..." and "against ranged attacks" stay as text. A new wording goes there, never in the view that shows it wrong. Check: `check_own_ability_lines.ts`.
+- **What a unit has, in every view.** `ownAbilityLines` (`src/lib/battleProfile.ts`) is the only list of a unit's ability lines: the datasheet's, minus those of upgrades not bought (`upgradeLines`, `src/lib/upgradeGroups.ts`), plus the bought ones. The card, the prints, the Battle View and the Tabletop export use it.
+- **Which Marks does it have?** Ask `marksOf` (`src/engine/marks.ts`); do not write `unit.locked_mark ?? item.mark`. The Ascended Daemon Prince and the Black Crusade champion have all four. Check: `check_marks_one_answer.ts`.
+- **What does it cost?** Ask `itemPrice` (`src/engine/itemPrice.ts`). Who each printed price is for (character, monstrous creature, vehicle, Dynasty Scion...) is in `src/data/armoryColumns.ts`, copied from the head of each Armory tab; the wiki prints the same headings (`wiki/src/lib/armoryPrice.ts`). Check: `check_armory_columns.ts`.
+- **A rule is worded once.** The tap text of a codex rule is the line of its Index tab (`INDEX_WORDED` in `src/data/coreRules.ts`); do not type a second version. Check: `check_rules_one_text.ts`.
+- **Summaries written by hand go stale.** The wiki's Core Rules and Missions pages, the Field Manual (`CheatSheetModal.tsx`) and `src/data/ttsGame.ts` are typed. `check_rulebook_sections.cjs` keeps a fingerprint of every rulebook section and names the texts to re-read when one changes; re-read them, then run it with `--update`.
+- **When does the wiki rebuild?** `wiki/scripts/should-skip-build.sh` compares everything since the last wiki deployment with the files the wiki copies (`node wiki/scripts/vendor.mjs --list`). Check: `check_wiki_rebuild.cjs`.
+- **"One weapon gains..."** Which weapons an item may improve is read by `weaponTargetKind` / `requiresWeaponTarget` (`src/engine/equipMods.ts`), and what it gives by `readChosenWeaponEffect`. A new wording goes there, not in a list of item names. `check_weapon_target_items.ts` buys every such item and looks at the weapon's row.
+- **What an option sells.** `src/data/soldWeaponProfiles.ts` gives the card the Armory profile of a weapon the datasheet sells without a row of its own. `check_sold_weapon_profiles.ts` buys every option, and checks that paid ammunition is not shown before. `check_archetype_slots.ts` tries every archetype sentence that moves units between slots.
+- **Before retiring a failing check, read the sheet.** Two checks removed as out of date in November were right: one of them had caught the Ascended Daemon Prince.
 - **Range bonus from a trait.** Use `weapon_range` (every ranged weapon) or `weapon_range_by_name` (the weapons the sheet names, matched against the weapon's own name). Do not leave a range increase as a `unit_ability` sentence only.
 - **"They do not pay points for any army traits".** `paysNoTraitPoints` (`src/engine/textLimits.ts`) reads the sentence from the datasheet; the unit keeps the traits and is not charged.
 - **"Can not be selected without having an Overlord in the army."** Read on every datasheet that prints it (`requires`), with no list to join. A Lord that bought "upgraded to an Overlord" counts as one (`entryNames`). `check_sheets_vs_data.cjs` reports a restriction line the app's data does not carry ("rule line not in the app"): add the line to the unit's `option_groups`, at the end. "Can't be selected without a Platoon Command Squad." is the same sentence for a unit that must be linked to it: `platoonRatios.ts` checks the link, and an archetype lifts it with `waivesRequiredUnit`.
@@ -911,6 +922,9 @@ Guard for the Armory windows: `npx tsx scripts/check_armory_windows_open.ts` ope
 What an Index rule, Trait, Legacy or archetype does is read from its sentence, and what the card prints is that sentence. Never write a summary of a rule in the code.
 
 - `src/engine/indexEffects.ts`: the "Special rules" of the Index (`src/data/factionIndexRules.ts`, made by `node scripts/gen_index_rules.cjs --write` after `fetch_codex.cjs`). `armyResource` counts "for every 500 points of game size". `src/engine/alliedSecured.ts`: the ally's "Objective secured!". Guard: `check_index_rules.ts`.
+  The same command reads the rules a codex prints on a tab of its own (Acts of Faith, Animosity of the Gods, Legendary Retinue, the Daemonkin tables); `check_sheet_tabs_shown.cjs` fails when a tab is on no screen. An archetype is described only by its `desc` from the sheet: do not write notes next to it.
+- `src/engine/say.ts`: a sentence the engine shows (why a unit is greyed out, which units take no slot) is `say('key', {...})`, never English in the code. `check_validator_messages_translated.cjs` reads the engine and the screens, `check_army_texts_translated.ts` the texts of the sheets.
+- `src/engine/optionCaps.ts` (`armyExtra`): what the rest of the army adds to an option's limit, such as "one weapon per HQ selection".
 - Trait tables (`codex_<faction>/traits.ts`): only effects. `{ type: 'own_text' }` prints the sheet's sentence; `namedOwnText` (`src/engine/loadout.ts`) does the same for an item or a power, `markAbilityLine` (`src/lib/markMods.ts`) for a Mark. Guard: `check_own_words.ts`.
 - `src/engine/closedArmory.ts`: what was bought from an Armory that is no longer open (Mark, Legacy, Trait, archetype), for every codex and both detachments. Guard: `check_closed_armories.ts`.
 - `src/engine/borrowedDaemonWeapon.ts`: the Daemon weapon of "Path of Damnation".
@@ -1032,7 +1046,7 @@ npx tsx scripts/_gitfinda_time_test.ts    # the time zone maths, including the d
   - You add a new prayer that only appears with Legacy of the Crusader (add it to `SM_CRUSADER_PRAYERS`).
   - You rename an existing SM legacy or discipline.
 - **"All Psykers know the "X" psychic power in addition."** (Grey Knights, Genestealer Cults): nothing to edit. `legacyPowers` in the top-level `legacies.ts` reads the sentence and finds the power in the codex. Guard: `check_legacy_powers.ts`.
-- **`codex_<faction>/legacies.ts`** — Edit this for a faction's Legacy armory-access rules or mark restrictions (e.g. `codex_csm/legacies.ts`'s `CSM_LEGACY_NOTES`).
+- **`codex_<faction>/legacies.ts`** — Edit this for a faction's Legacy armory-access rules or mark restrictions.
 
 If you add a new faction with legacy-gated disciplines, create a `codex_<faction>/legacies.ts` file following the same pattern, wire it into `PsychicModal.tsx`, and register it in top-level `legacies.ts`'s `FACTION_LEGACY_NOTES` map if it also needs structured-note display.
 
@@ -1052,7 +1066,6 @@ data/parsed/
       disciplines.json   Psychic disciplines array
       prayers.json       Prayers/incantations
       pacts.json         In-game mechanics (e.g. Blood Tithe, Daemonkin table)
-      daemonkin.json     Daemonkin summoning table
     archetypes.json      { archetypes[], legacies[], traits[] }
     animosity.json       { animosity, allied }   <- only CSM/CD (marks animosity table)
     unit-notes.md        the header comments the old .ts files carried
@@ -1069,7 +1082,7 @@ The loader that assembles each faction's `FactionData` is **`src/data/loaders.ts
 3. Add a `case '<faction>'` in `src/data/loaders.ts` that loads the files and calls `asm(...)`.
 4. Add the key to `FACTION_LOADERS` at the bottom of `loaders.ts`.
 5. Register the faction in `src/data/factionCatalog.ts` (the `CATEGORIES` list that feeds the card grid, the admin availability toggles and the codex-version badges) and add its abbreviation / category to `src/components/FactionSymbol.tsx`.
-6. Add engine rules if needed: `src/engine/codex_<faction>/` (resolver, archetypes, traits, legacies, validator). Also add the faction to `src/data/alliedMatrix.ts` and, for the sheet update, to `UnwiseGetData/factions.csv`.
+6. Add engine rules if needed: `src/engine/codex_<faction>/` (resolver, archetypes, traits, legacies, validator). Also add the faction to `src/data/alliedMatrixTable.ts` (+ `FACTION_TO_CODE`, `alliedMatrix.ts`) and, for the sheet update, to `UnwiseGetData/factions.csv`.
 
 ### Where to start / how to help
 
@@ -1213,11 +1226,6 @@ Register it in `loaders.ts` under the faction's `marks` object.
 **`psychic/prayers.json`** — prayers / incantations:
 ```json
 []
-```
-
-**`psychic/daemonkin.json`** — in-game daemonkin table (used by Chaos factions):
-```json
-{}
 ```
 
 > **After adding any file:** open `src/data/loaders.ts`, find the faction's `case`, and make sure the new file is imported and passed to `asm()`. Files that are never imported by the loader are never loaded by the app — the file alone is not enough.

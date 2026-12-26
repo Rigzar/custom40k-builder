@@ -18,7 +18,8 @@
  *
  *   npx tsx scripts/check_necron_slots_gh130_131.ts
  */
-import { countInfantrySelections, validateArmy } from '../src/engine/validators';
+import { validateArmy } from '../src/engine/validators';
+import { countEmbarkableSelections } from '../src/engine/slotUsage';
 type Any = any;
 
 (async () => {
@@ -44,8 +45,8 @@ type Any = any;
   // GH#131 — three Necron Infantry units are three Infantry selections.
   {
     const army: Any[] = [e('Warriors', 't1'), e('Immortals', 't2'), e('Flayed Ones', 't3')];
-    const n = countInfantrySelections(state(army), data, false);
-    if (n !== 3) fails.push(`three Necron Infantry units count as ${n} Infantry selections, want 3`);
+    const n = countEmbarkableSelections(state(army), data, false);
+    if (n !== 3) fails.push(`three Necron Infantry units give room for ${n} Dedicated Transports, want 3`);
     if (!/^Infantry/.test(mod.units['Warriors'].unit_type)) {
       fails.push('Warriors no longer read as Infantry — this check is stale, re-read the data');
     }
@@ -53,8 +54,8 @@ type Any = any;
   // …and a Jet Bike still does not, keyword or no keyword.
   {
     const army: Any[] = [e('Tomb Blades', 'f1')];
-    const n = countInfantrySelections(state(army), data, false);
-    if (n !== 0) fails.push(`Tomb Blades (Jet Bike, Necron) count as ${n} Infantry selections, want 0`);
+    const n = countEmbarkableSelections(state(army), data, false);
+    if (n !== 0) fails.push(`Tomb Blades (Jet Bike, Necron) give room for ${n} Dedicated Transports, want 0`);
   }
 
   // GH#130 — a Scarab unit opted into Troops contributes its points to the 25%.

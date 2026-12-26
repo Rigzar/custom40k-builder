@@ -7,7 +7,7 @@ import { resolveUnit } from '../engine/points';
 import { resolveUnitProfile, findArmoryItem, type WeaponGroup, type ResolvedProfile } from '../engine/resolver';
 import { linesOfGroup, modelStats, profileRows, rowWards } from '../lib/modelStats';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
-import { isAttendantModel } from '../lib/battleProfile';
+import { isAttendantModel, listsAbility, ownAbilityLines } from '../lib/battleProfile';
 import { lookupRule, getRuleLanguage } from '../data/coreRules';
 import { TTS_GAME } from '../data/ttsGame';
 
@@ -358,11 +358,11 @@ export function buildTtsExport(state: ArmyState, data: FactionData): TtsExport {
 
     const abilities = [
       // an upgrade's rules are not part of the unit until it is bought (same lines the unit card hides)
-      ...(unit.abilities ?? []).filter(ab => !rp.hiddenUpgradeAbilityLines.includes(ab)),
+      ...ownAbilityLines(unit, item, rp),
       ...rp.injectedAbilities,
       // what a bought option choice grants (a Special Biomorph such as Regeneration): the card, the print view and the battle profile
       // list it, and the Tabletop Simulator mod only knows what is in this array (Unwise, Malanthrope)
-      ...rp.optionAbilities.filter(ab => !/^\d+$/.test(ab.trim()) && !(unit.abilities ?? []).some(a => a.toLowerCase().includes(ab.toLowerCase()))),
+      ...rp.optionAbilities.filter(ab => !/^\d+$/.test(ab.trim()) && !listsAbility(unit.abilities ?? [], ab)),
       ...rp.equipMods.grantedAbilities,
       ...rp.traitAbilities.map(t => (t.desc ? `${t.name}: ${t.desc}` : t.name)),
     ].filter((v, i, a) => v && a.indexOf(v) === i);
@@ -380,7 +380,7 @@ export function buildTtsExport(state: ArmyState, data: FactionData): TtsExport {
       points: rp.pts,
       unitType: unitTypes,
       keywords: unit.keywords ?? [],
-      mark: rp.effectiveMark ?? null,
+      mark: rp.marks.join(', ') || null,
       models,
       loadoutsExact,
       loadoutNotes: notes,

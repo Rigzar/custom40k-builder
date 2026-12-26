@@ -146,18 +146,6 @@
       }
     },
     {
-      "name": "Wolf companion",
-      "term_compat": true,
-      "gravis_compat": true,
-      "armour_compat": [
-        "Terminator",
-        "Gravis"
-      ],
-      "desc": "The model may be joined by up to four Wolf companions. They do not prevent a model from joining another unit. The datasheet ist at the end of the codex.",
-      "p_unit": null,
-      "p_char": null
-    },
-    {
       "name": "Wolf helmet",
       "term_compat": true,
       "gravis_compat": true,

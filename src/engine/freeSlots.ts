@@ -11,7 +11,9 @@ import { getArchetypeRule, getEffectiveSlotFor } from './archetypes';
 import { applyVariantSlotOverride } from './slotOverrides';
 import { textLimitsOf, textDriven, anchorCount, pointsCap, exactAnchor, entryNames } from './textLimits';
 import { getAssassinAccessAlignment } from './keywords';
-import { ASSASSIN_NAMES, cdHeraldRule, countInfantrySelections } from './slotUsage';
+import { ASSASSIN_NAMES, cdHeraldRule } from './slotUsage';
+import { marksOf } from './marks';
+import { say, saySlot } from './say';
 
 type Rule = ReturnType<typeof getArchetypeRule>;
 
@@ -69,7 +71,7 @@ export function computeCdFreeSlots(
     const freed = Math.min(heraldsOfGod, gdCount * (perGreaterByGod[god] ?? 2));
     entourageFree += freed;
     remainingHeraldsByGod[god] = heraldsOfGod - freed;
-    notes.push(`Entourage (${god}): ${freed} herald(s) occupy no HQ slot.`);
+    notes.push(say('freeEntourage', { god, n: freed }));
   }
 
   // ── Herald: remaining heralds pair up, every 2 sharing 1 HQ slot ─────────────
@@ -77,9 +79,7 @@ export function computeCdFreeSlots(
   const totalRemaining = Object.entries(remainingHeraldsByGod).reduce((s, [god, n]) => s + Math.min(n, pairableByGod[god] ?? 0), 0);
   const heraldSaving = Math.floor(totalRemaining / 2);
   if (heraldSaving > 0) {
-    notes.push(
-      `Herald: ${totalRemaining} remaining herald(s) share ${Math.ceil(totalRemaining / 2)} HQ slot(s) (${heraldSaving} free).`,
-    );
+    notes.push(say('freeHeraldPairs', { n: totalRemaining, slots: Math.ceil(totalRemaining / 2), free: heraldSaving }));
   }
 
   return { hq: entourageFree + heraldSaving, notes };
@@ -121,54 +121,8 @@ export function computeAssassinFreeSlots(
   // `advisorExemptIds`. Returning a number here put it in a pool any Elite could draw on (GH#153).
   return {
     elites: 0,
-    notes: [`"Cults Abominatioe"/"Execution Force": Assassin selection (${total} unit${total === 1 ? '' : 's'}) occupies a single Elite slot.`],
+    notes: [say('freeAssassins', { n: total })],
   };
-}
-
-/**
- * Imperial Guard Commissar: ability text/flag says `advisor: true` (copied from the per-HQ
- * "Advisor:" pattern), but its OWN datasheet ratio is "For each Infantry type unit selection,
- * one Commissar may be selected that does not occupy an Elite slot" — anchored to Infantry-type
- * SELECTIONS army-wide, not HQ count. `advisorExemptIds` hardcodes the HQ-count anchor, so it was
- * silently mis-crediting Commissar (e.g. exempting one with 1 HQ and 0 Infantry units, or
- * capping at HQ count regardless of how many Infantry selections are actually present). Fixed at
- * the data level (commissar.ts: `advisor: false`) and given its own correctly-anchored function,
- * reusing the same "strict Infantry selection" definition as the Dedicated Transport AOP cap.
- */
-export function computeCommissarFreeSlots(
-  army: RosterEntry[],
-  data: FactionData,
-  state: ArmyState,
-): { elites: number; notes: string[] } {
-  if (data.faction !== 'Imperial Guard') return { elites: 0, notes: [] };
-  const commissarCount = army.filter(i => i.unitName === 'Commissar').length;
-  if (commissarCount === 0) return { elites: 0, notes: [] };
-  const infantryCount = countInfantrySelections(state, data, false);
-  const credited = Math.min(commissarCount, infantryCount);
-  const notes = [`Commissar: ${credited} of ${commissarCount} unit${commissarCount === 1 ? '' : 's'} exempted from the Elite slot (1 per Infantry-type selection, have ${infantryCount}).`];
-  if (commissarCount > infantryCount) {
-    notes.push(`Commissar: ${commissarCount - infantryCount} extra unit${commissarCount - infantryCount === 1 ? '' : 's'} exceed the Infantry-selection ratio and still occupy a normal Elite slot.`);
-  }
-  // …AND IT CONTRIBUTES NOTHING TO THE POOL, because the exemption has already been applied.
-  //
-  // GH#159: "For each HQ and Commissar taken together, it causes a non-Character Infantry Elite
-  // choice to not use up a slot. Commissars should not exempt other units from their Elite slot."
-  // Exactly right, and the cause is that the Commissar was counted TWICE. It is flagged
-  // `advisor: true`, so `advisorExemptIds` already drops the Commissar's own entry from the slot
-  // COUNT by id — and this function then returned a number that `getSlotUsage`'s caller subtracts
-  // from the total, which is a POOL and so lands on whatever Elite happens to be in the list.
-  // Reproduced with 1 HQ, 2 Infantry Squads, 1 Commissar and 3 Ogryns: the Commissar's id was
-  // exempt AND the pool freed one more slot, which an Ogryn took.
-  //
-  // The note stays, because it is the only place the player is told the ratio.
-  //
-  // ONE DIFFERENCE REMAINS, and it errs on the strict side rather than being left silent: the
-  // codex anchors this to "each Infantry type unit selection" while `advisorExemptIds` caps every
-  // advisor by HQ COUNT. An army with more Infantry selections than HQs — which is most Guard
-  // armies — therefore gets fewer Commissar exemptions than the codex allows, never more. Fixing
-  // the anchor means giving that function the army state it does not currently receive; logged
-  // rather than bolted on, since erring strict cannot make an illegal list look legal.
-  return { elites: 0, notes };
 }
 
 /**
@@ -189,10 +143,8 @@ export function computeArchetypeHqFreeSlots(
   if (!pointLimit) return { hq: count, notes: [] };
   const cap = Math.floor(pointLimit / perPoints);
   const credited = Math.min(count, cap);
-  const notes = [`${unitName}: ${credited} of ${count} unit${count === 1 ? '' : 's'} exempted from the HQ slot (1 per ${perPoints}pts of game size, ${pointLimit}pts → max ${cap}).`];
-  if (count > cap) {
-    notes.push(`${unitName}: ${count - cap} extra unit${count - cap === 1 ? '' : 's'} exceed the game-size cap and still occupy a normal HQ slot.`);
-  }
+  const notes = [say('freeSlots', { unit: unitName, n: credited, have: count, slot: saySlot('HQ'), why: say('freeWhyPoints', { per: perPoints, limit: pointLimit, max: cap }) })];
+  if (count > cap) notes.push(say('freeSlotsExtra', { unit: unitName, n: count - cap, slot: saySlot('HQ') }));
   return { hq: credited, notes };
 }
 
@@ -213,7 +165,7 @@ export function computeArchetypeHqSharedSlots(
   const slotsUsed = Math.ceil(count / per);
   const free = count - slotsUsed;
   if (free <= 0) return { hq: 0, notes: [] };
-  return { hq: free, notes: [`${unitName}: up to ${per} may be taken per HQ slot — ${count} of them occupy ${slotsUsed} slot${slotsUsed === 1 ? '' : 's'}.`] };
+  return { hq: free, notes: [say('freePerSlot', { unit: unitName, per, n: count, slots: slotsUsed })] };
 }
 
 /** All 4 datasheets independently say "An army can contain only one C'tan Shard" (ods-verbatim,
@@ -231,7 +183,7 @@ export function ctanShardCapBlockReason(unitName: string, faction: string, army:
   if (faction !== 'Necrons' || !CTAN_SHARD_NAMES.includes(unitName)) return null;
   const existing = army.filter(e => CTAN_SHARD_NAMES.includes(e.unitName)).length;
   if (existing === 0) return null;
-  return `An army can contain only one C'tan Shard (any kind) — this army already has one.`;
+  return say('blockCtan');
 }
 
 /** "One <unit> may be taken for each full N points of game size" (Index army rule, `Unit.max_per_points`). Grey-out reason for the
@@ -240,7 +192,7 @@ export function pointCapBlockReason(unit: Unit, pointLimit: number, army: Roster
   if (!unit.max_per_points || !pointLimit) return null;
   const cap = Math.floor(pointLimit / unit.max_per_points);
   const have = army.filter(e => e.unitName === unit.name && !e.factionSource).length;
-  return have >= cap ? `Only ${cap} ${unit.name} at ${pointLimit} points (one for each full ${unit.max_per_points}); this army already has ${have}.` : null;
+  return have >= cap ? say('blockPointCap', { cap, unit: unit.name, limit: pointLimit, per: unit.max_per_points, have }) : null;
 }
 
 /** Returns a disabled-tooltip reason for a unit gated to a specific engagement (e.g. CSM "War
@@ -253,9 +205,7 @@ export function engagementGateBlockReason(unit: Unit, engagement: string): strin
   if (!allowed) return null;
   const list = Array.isArray(allowed) ? allowed : [allowed];
   if (list.includes(engagement as 'skirmish' | 'pitched' | 'epic')) return null;
-  const label: Record<string, string> = { skirmish: 'Skirmish', pitched: 'Pitched Battle', epic: 'Epic Battle' };
-  const names = list.map(e => label[e] ?? e).join(' or ');
-  return `Only available in ${names} — not in ${label[engagement] ?? engagement}.`;
+  return say('blockEngagement', { where: list.map(e => say(e)).join(' / '), now: say(engagement as typeof list[number]) });
 }
 
 export interface FreeSlotAdjustments {
@@ -294,7 +244,9 @@ export function computeTextDrivenFreeSlots(
 ): { hq: number; elites: number; fa: number; hs: number; notes: string[] } {
   const out = { hq: 0, elites: 0, fa: 0, hs: 0, notes: [] as string[] };
   const seen = new Set<string>();
-  const SLOT_NAME = { hq: 'HQ', elites: 'Elite', fa: 'Fast Attack', hs: 'Heavy Support' } as const;
+  const SLOT_NAME = { hq: 'HQ', elites: 'Elites', fa: 'Fast Attack', hs: 'Heavy Support' } as const;
+  const freeNote = (unit: string, n: number, have: number, slot: keyof typeof SLOT_NAME, why: string) => out.notes.push(say('freeSlots', { unit, n, have, slot: saySlot(SLOT_NAME[slot]), why }));
+  const extraNote = (unit: string, n: number, slot: keyof typeof SLOT_NAME) => out.notes.push(say('freeSlotsExtra', { unit, n, slot: saySlot(SLOT_NAME[slot]) }));
   const isHq = (e: RosterEntry) => { const eu = resolveUnit(e, data), slot = getEffectiveSlotFor(e, rule); return (eu ? applyVariantSlotOverride(e, eu, slot, rule) : slot) === 'HQ'; };
   const names = (e: RosterEntry) => entryNames(e, resolveUnit(e, data));
   const shared = new Map<string, { per: number; slot: keyof typeof SLOT_NAME; units: Set<string> }>();
@@ -315,8 +267,8 @@ export function computeTextDrivenFreeSlots(
         const have = army.filter(e => !e.factionSource && e.unitName === item.unitName && !e.declineFreeSlot && !(top.present !== e.unitName && names(e).includes(top.present))).length;
         const got = Math.min(have, top.upTo);
         out[l.slot] += got;
-        if (have) out.notes.push(`${u.name}: ${got} of ${have} exempted from the ${SLOT_NAME[l.slot]} slot (${top.present} present, up to ${top.upTo}).`);
-        if (have > got) out.notes.push(`${u.name}: ${have - got} extra exceed the cap and still occupy a normal ${SLOT_NAME[l.slot]} slot.`);
+        if (have) freeNote(u.name, got, have, l.slot, say('freeWhyPresent', { anchor: top.present, max: top.upTo }));
+        if (have > got) extraNote(u.name, have - got, l.slot);
       }
     }
     if (seen.has(item.unitName) || !textDriven(data.faction, u.name, 'free')) continue;
@@ -331,27 +283,26 @@ export function computeTextDrivenFreeSlots(
       const cap = pointsCap(lim.anchor, pointLimit);
       const got = Math.min(have, cap);
       out[lim.slot] += got;
-      out.notes.push(`${u.name}: ${got} of ${have} unit${have === 1 ? '' : 's'} exempted from the ${SLOT_NAME[lim.slot]} slot (1 per ${lim.anchor.started ? 'started ' : ''}${lim.anchor.points}pts of game size, ${pointLimit}pts → max ${cap}).`);
-      if (have > cap) out.notes.push(`${u.name}: ${have - cap} extra unit${have - cap === 1 ? '' : 's'} exceed the game-size cap and still occupy a normal ${SLOT_NAME[lim.slot]} slot.`);
+      freeNote(u.name, got, have, lim.slot, say(lim.anchor.started ? 'freeWhyPointsStarted' : 'freeWhyPoints', { per: lim.anchor.points, limit: pointLimit, max: cap }));
+      if (have > cap) extraNote(u.name, have - cap, lim.slot);
       continue;
     }
-    const anchors = anchorCount(lim.anchor, army, e => isHq(e), exactAnchor(data.faction, u.name), names, e => resolveUnit(e, data)?.locked_mark ?? e.mark);
+    const anchors = anchorCount(lim.anchor, army, e => isHq(e), exactAnchor(data.faction, u.name), names, e => marksOf(e, resolveUnit(e, data)));
     const credited = Math.min(have, anchors);
-    const label = 'units' in lim.anchor ? lim.anchor.units.join('/') : lim.anchor.mark ? `HQ unit with a Mark of ${lim.anchor.mark}` : 'HQ selection';
-    const ratio = 'units' in lim.anchor ? `1 per ${label}, have ${anchors}` : `1 per ${label}`;
+    const why = 'units' in lim.anchor ? say('freeWhyUnits', { anchor: lim.anchor.units.join('/'), n: anchors }) : lim.anchor.mark ? say('freeWhyHqMark', { god: lim.anchor.mark }) : say('freeWhyHq');
     if (credited > 0) {
       out[lim.slot] += credited;
-      out.notes.push(`${u.name}: ${credited} of ${have} unit${have === 1 ? '' : 's'} exempted from the ${SLOT_NAME[lim.slot]} slot (${ratio}).`);
+      freeNote(u.name, credited, have, lim.slot, why);
     }
     // A unit-anchored exemption with no anchor in the army stays silent, as the old per-unit functions did.
-    if (have > credited && (credited > 0 || !('units' in lim.anchor))) out.notes.push(`${u.name}: ${have - credited} extra unit${have - credited === 1 ? '' : 's'} exceed the ${'units' in lim.anchor || lim.anchor.mark ? label : 'HQ-selection'} ratio and still occupy a normal ${SLOT_NAME[lim.slot]} slot.`);
+    if (have > credited && (credited > 0 || !('units' in lim.anchor))) extraNote(u.name, have - credited, lim.slot);
   }
   // Two different units with the ability share a slot, so each full group hands back all but one.
   for (const [ability, g] of shared) {
     const groups = Math.floor(g.units.size / g.per);
     if (!groups) continue;
     out[g.slot] += groups * (g.per - 1);
-    out.notes.push(`${ability}: ${[...g.units].join(', ')} — ${g.per} of them share one ${SLOT_NAME[g.slot]} slot.`);
+    out.notes.push(say('freeShared', { ability, units: [...g.units].join(', '), per: g.per, slot: saySlot(SLOT_NAME[g.slot]) }));
   }
   return out;
 }
@@ -370,20 +321,19 @@ export function computeFreeSlotAdjustments(
   const cd              = alliedScope ? { hq: 0, notes: [] as string[] } : computeCdFreeSlots(army, data);
   const assassin        = computeAssassinFreeSlots(army, data);
   const archetypeHq     = computeArchetypeHqFreeSlots(army, rule, pts);
-  const commissar       = computeCommissarFreeSlots(army, data, state);
   const hqShared        = computeArchetypeHqSharedSlots(army, rule);
   const retinue         = alliedScope ? { hq: 0, notes: [] as string[] } : computeRetinueFreeSlots(army, data);
   const textFree        = computeTextDrivenFreeSlots(army, data, rule, pts);
 
   return {
     hq: textFree.hq + cd.hq + archetypeHq.hq + hqShared.hq + retinue.hq,
-    elites: textFree.elites + assassin.elites + commissar.elites,
+    elites: textFree.elites + assassin.elites,
     fa: textFree.fa,
     hs: textFree.hs,
     troops: 0,
     notes: [
       ...cd.notes, ...assassin.notes,
-      ...archetypeHq.notes, ...commissar.notes,
+      ...archetypeHq.notes,
       ...hqShared.notes, ...retinue.notes,
       ...textFree.notes,
     ],

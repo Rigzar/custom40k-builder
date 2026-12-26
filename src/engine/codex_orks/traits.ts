@@ -51,7 +51,7 @@ export const ORKS_TRAIT_EFFECTS: Record<string, TraitRule[]> = {
   ],
 
   // SOURCE — Boom Boyz:
-  // "Weapons with the 'Barrage' or 'Explosive' ability can hit up to one more model per unit."
+  // "Weapons with the 'Blast(x)' ability can hit up to one more model per unit."
   // COST: 5 | 0 | 5 | 5
   'Boom Boyz': [
     { type: 'own_text', applies_to: 'all' },
@@ -89,7 +89,7 @@ export const ORKS_TRAIT_EFFECTS: Record<string, TraitRule[]> = {
   ],
 
   // SOURCE — Pyromaniacs:
-  // "All weapons with the 'Flames' ability cause 1 additional hit."
+  // "All weapons with the 'Auto Hit' ability cause 1 additional hit."
   // COST: 5 | 0 | 5 | 5
   'Pyromaniacs': [
     { type: 'own_text', applies_to: 'all' },

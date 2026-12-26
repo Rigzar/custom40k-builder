@@ -4,7 +4,7 @@
  * Every codex Index tab that has one writes it the same way: for each STARTED 1000 points of game
  * size, one unit may be set up using a different deployment rule, paid for per Wound (or per Hull
  * Point). They had only ever existed in the app as rules TEXT in each faction's
- * `special-abilities.ts`, so there was no way to buy one — reported by a player asking how to
+ * a notes file no screen read, so there was no way to buy one — reported by a player asking how to
  * spend the point per Wound for the Eldar Webway strike, and the answer was that he could not.
  *
  * ODS-VERBATIM, Index tab of each codex:

@@ -7,8 +7,8 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Cultist Firebrand: 2 of 2 units exempted from the Elite slot (1 per Cultists, have 4).",
-    "Slaughterbound: 2 of 2 units exempted from the Elite slot (1 per Eightbound, have 2)."
+    "Cultist Firebrand: 2 of 2 without occupying the Elites slot (1 for each Cultists, the army has 4).",
+    "Slaughterbound: 2 of 2 without occupying the Elites slot (1 for each Eightbound, the army has 2)."
    ]
   },
   "msgs": [
@@ -16,7 +16,7 @@
    "error: Chaos Warhound: \"Must pick two weapons (1st)\" — a selection is required.",
    "error: Chaos Warhound: \"Must pick two weapons (2nd)\" — a selection is required.",
    "error: Chaos Warhound: \"Must pick two weapons (2nd)\" — a selection is required.",
-   "error: Elites over maximum (36/12).",
+   "error: Elites over maximum (34/12).",
    "error: Fast Attack over maximum (20/12).",
    "error: Foetid Virion: \"Must be upgraded to one of the following\" — a selection is required.",
    "error: Foetid Virion: \"Must be upgraded to one of the following\" — a selection is required.",
@@ -26,8 +26,8 @@
    "error: Legionnaires: requires at least 1 veteran ability.",
    "error: Lords of War are only allowed in Epic Battle (have 8).",
    "error: Over points limit (30780/3000).",
-   "ok: Cultist Firebrand: 2 of 2 units exempted from the Elite slot (1 per Cultists, have 4).",
-   "ok: Slaughterbound: 2 of 2 units exempted from the Elite slot (1 per Eightbound, have 2).",
+   "ok: Cultist Firebrand: 2 of 2 without occupying the Elites slot (1 for each Cultists, the army has 4).",
+   "ok: Slaughterbound: 2 of 2 without occupying the Elites slot (1 for each Eightbound, the army has 2).",
    "ok: Troops: 1474 pts (≥750 required).",
    "ok: Using 12 AOPs.",
    "warn: A second AOP only opens once the whole first one is filled: 8 HQ, 24 Troops, 12 Elites, 12 Fast Attack, 12 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
@@ -359,7 +359,6 @@
    "notes": []
   },
   "msgs": [
-   "error: Chosen: you may include 1 Chosen unit(s) — one per HQ selection (have 2).",
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
    "ok: Within limit (145/3000)."
@@ -1173,11 +1172,11 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Entourage (Khorne): 2 herald(s) occupy no HQ slot.",
-    "Entourage (Nurgle): 4 herald(s) occupy no HQ slot.",
-    "Entourage (Slaanesh): 2 herald(s) occupy no HQ slot.",
-    "Entourage (Tzeentch): 2 herald(s) occupy no HQ slot.",
-    "Slaughterbrute: 2 of 2 units exempted from the Fast Attack slot (1 per HQ unit with a Mark of Khorne)."
+    "Entourage (Khorne): 2 Herald(s) occupy no HQ slot.",
+    "Entourage (Nurgle): 4 Herald(s) occupy no HQ slot.",
+    "Entourage (Slaanesh): 2 Herald(s) occupy no HQ slot.",
+    "Entourage (Tzeentch): 2 Herald(s) occupy no HQ slot.",
+    "Slaughterbrute: 2 of 2 without occupying the Fast Attack slot (1 for each HQ unit with the Mark of Khorne)."
    ]
   },
   "msgs": [
@@ -1189,11 +1188,11 @@
    "error: Keeper of Secrets: only 1 allowed per army (have 2).",
    "error: Lord of Change: only 1 allowed per army (have 2).",
    "error: Over points limit (11430/3000).",
-   "ok: Entourage (Khorne): 2 herald(s) occupy no HQ slot.",
-   "ok: Entourage (Nurgle): 4 herald(s) occupy no HQ slot.",
-   "ok: Entourage (Slaanesh): 2 herald(s) occupy no HQ slot.",
-   "ok: Entourage (Tzeentch): 2 herald(s) occupy no HQ slot.",
-   "ok: Slaughterbrute: 2 of 2 units exempted from the Fast Attack slot (1 per HQ unit with a Mark of Khorne).",
+   "ok: Entourage (Khorne): 2 Herald(s) occupy no HQ slot.",
+   "ok: Entourage (Nurgle): 4 Herald(s) occupy no HQ slot.",
+   "ok: Entourage (Slaanesh): 2 Herald(s) occupy no HQ slot.",
+   "ok: Entourage (Tzeentch): 2 Herald(s) occupy no HQ slot.",
+   "ok: Slaughterbrute: 2 of 2 without occupying the Fast Attack slot (1 for each HQ unit with the Mark of Khorne).",
    "ok: Troops: 2178 pts (≥750 required).",
    "ok: Using 7 AOPs.",
    "warn: A second AOP only opens once the whole first one is filled: 6 HQ, 18 Troops, 9 Elites, 9 Fast Attack, 9 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
@@ -1225,14 +1224,14 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Entourage (Khorne): 1 herald(s) occupy no HQ slot."
+    "Entourage (Khorne): 1 Herald(s) occupy no HQ slot."
    ]
   },
   "msgs": [
    "error: Bloodthirster: only 1 allowed per army (have 2).",
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Entourage (Khorne): 1 herald(s) occupy no HQ slot.",
+   "ok: Entourage (Khorne): 1 Herald(s) occupy no HQ slot.",
    "ok: Within limit (931/3000)."
   ]
  },
@@ -1690,18 +1689,18 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Entourage (Khorne): 1 herald(s) occupy no HQ slot.",
-    "Slaughterbrute: 1 of 2 units exempted from the Fast Attack slot (1 per HQ unit with a Mark of Khorne).",
-    "Slaughterbrute: 1 extra unit exceed the HQ unit with a Mark of Khorne ratio and still occupy a normal Fast Attack slot."
+    "Entourage (Khorne): 1 Herald(s) occupy no HQ slot.",
+    "Slaughterbrute: 1 of 2 without occupying the Fast Attack slot (1 for each HQ unit with the Mark of Khorne).",
+    "Slaughterbrute: 1 above that number occupy a normal Fast Attack slot."
    ]
   },
   "msgs": [
    "error: Need at least 1 HQ (have 0).",
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Entourage (Khorne): 1 herald(s) occupy no HQ slot.",
-   "ok: Slaughterbrute: 1 extra unit exceed the HQ unit with a Mark of Khorne ratio and still occupy a normal Fast Attack slot.",
-   "ok: Slaughterbrute: 1 of 2 units exempted from the Fast Attack slot (1 per HQ unit with a Mark of Khorne).",
+   "ok: Entourage (Khorne): 1 Herald(s) occupy no HQ slot.",
+   "ok: Slaughterbrute: 1 above that number occupy a normal Fast Attack slot.",
+   "ok: Slaughterbrute: 1 of 2 without occupying the Fast Attack slot (1 for each HQ unit with the Mark of Khorne).",
    "ok: Within limit (279/3000)."
   ]
  },
@@ -3178,18 +3177,16 @@
  "imperial_guard :: kitchen-sink": {
   "free": {
    "hq": 0,
-   "elites": 2,
+   "elites": 0,
    "fa": 0,
    "hs": 0,
    "troops": 0,
-   "notes": [
-    "Commissar: 2 of 2 units exempted from the Elite slot (1 per Infantry-type selection, have 44).",
-    "Preacher: 2 of 2 units exempted from the Elite slot (1 per HQ selection)."
-   ]
+   "notes": []
   },
   "msgs": [
-   "error: 2 Infantry Squad(s) are not linked to a Platoon Command Squad — every Infantry Squad must belong to a platoon (2-5 per Platoon Command Squad). Add a Platoon Command Squad, then pick it in the \"↳ Platoon\" dropdown on each squad.",
-   "error: Elites over maximum (18/9).",
+   "error: 2x Conscript Infantry Platoon not linked to a Platoon Command Squad — its datasheet says it can't be selected without one (0-1 per Platoon Command Squad). Add a Platoon Command Squad, then pick it in the \"↳ Platoon\" dropdown on the unit.",
+   "error: 2x Infantry Squad not linked to a Platoon Command Squad — its datasheet says it can't be selected without one (2-5 per Platoon Command Squad). Add a Platoon Command Squad, then pick it in the \"↳ Platoon\" dropdown on the unit.",
+   "error: Elites over maximum (20/9).",
    "error: Fast Attack over maximum (16/9).",
    "error: Field Ordnance Battery: must pick one weapon from the list (none selected).",
    "error: Field Ordnance Battery: must pick one weapon from the list (none selected).",
@@ -3206,8 +3203,6 @@
    "error: Platoon Command Squad (id): 0 linked Infantry Squad (allowed 2-5).",
    "error: Platoon Command Squad (id): 0 linked Infantry Squad (allowed 2-5).",
    "error: Rogal Dorn Tank Commander: only 1 allowed per army (have 2).",
-   "ok: Commissar: 2 of 2 units exempted from the Elite slot (1 per Infantry-type selection, have 44).",
-   "ok: Preacher: 2 of 2 units exempted from the Elite slot (1 per HQ selection).",
    "ok: Troops: 1196 pts (≥750 required).",
    "ok: Using 11 AOPs.",
    "warn: A second AOP only opens once the whole first one is filled: 6 HQ, 18 Troops, 9 Elites, 9 Fast Attack, 9 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
@@ -3334,6 +3329,7 @@
    "notes": []
   },
   "msgs": [
+   "error: 2x Conscript Infantry Platoon not linked to a Platoon Command Squad — its datasheet says it can't be selected without one (0-1 per Platoon Command Squad). Add a Platoon Command Squad, then pick it in the \"↳ Platoon\" dropdown on the unit.",
    "error: Troops: 400 of the 750 pts required (25% of the 3000 pt limit).",
    "ok: Within limit (426/3000)."
   ]
@@ -3362,7 +3358,7 @@
    "notes": []
   },
   "msgs": [
-   "error: 2 Infantry Squad(s) are not linked to a Platoon Command Squad — every Infantry Squad must belong to a platoon (2-5 per Platoon Command Squad). Add a Platoon Command Squad, then pick it in the \"↳ Platoon\" dropdown on each squad.",
+   "error: 2x Infantry Squad not linked to a Platoon Command Squad — its datasheet says it can't be selected without one (2-5 per Platoon Command Squad). Add a Platoon Command Squad, then pick it in the \"↳ Platoon\" dropdown on the unit.",
    "error: Troops: 160 of the 750 pts required (25% of the 3000 pt limit).",
    "ok: Within limit (186/3000)."
   ]
@@ -3523,16 +3519,11 @@
    "fa": 0,
    "hs": 0,
    "troops": 0,
-   "notes": [
-    "Commissar: 0 of 2 units exempted from the Elite slot (1 per Infantry-type selection, have 0).",
-    "Commissar: 2 extra units exceed the Infantry-selection ratio and still occupy a normal Elite slot."
-   ]
+   "notes": []
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Commissar: 0 of 2 units exempted from the Elite slot (1 per Infantry-type selection, have 0).",
-   "ok: Commissar: 2 extra units exceed the Infantry-selection ratio and still occupy a normal Elite slot.",
    "ok: Within limit (80/3000)."
   ]
  },
@@ -3675,20 +3666,15 @@
  "imperial_guard :: Preacher": {
   "free": {
    "hq": 0,
-   "elites": 1,
+   "elites": 0,
    "fa": 0,
    "hs": 0,
    "troops": 0,
-   "notes": [
-    "Preacher: 1 of 2 units exempted from the Elite slot (1 per HQ selection).",
-    "Preacher: 1 extra unit exceed the HQ-selection ratio and still occupy a normal Elite slot."
-   ]
+   "notes": []
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Preacher: 1 extra unit exceed the HQ-selection ratio and still occupy a normal Elite slot.",
-   "ok: Preacher: 1 of 2 units exempted from the Elite slot (1 per HQ selection).",
    "ok: Within limit (80/3000)."
   ]
  },
@@ -4389,7 +4375,7 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Servitors: 2 of 2 units exempted from the Elite slot (1 per Magos/Archmagos/Tech-Priest, have 4)."
+    "Servitors: 2 of 2 without occupying the Elites slot (1 for each Magos/Archmagos/Tech-Priest, the army has 4)."
    ]
   },
   "msgs": [
@@ -4398,7 +4384,7 @@
    "error: Heavy Support over maximum (10/3).",
    "error: Over points limit (8762/3000).",
    "error: Troops: 360 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Servitors: 2 of 2 units exempted from the Elite slot (1 per Magos/Archmagos/Tech-Priest, have 4).",
+   "ok: Servitors: 2 of 2 without occupying the Elites slot (1 for each Magos/Archmagos/Tech-Priest, the army has 4).",
    "ok: Using 6 AOPs.",
    "warn: A second AOP only opens once the whole first one is filled: 2 HQ, 6 Troops, 3 Elites, 3 Fast Attack, 3 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
   ]
@@ -4562,15 +4548,15 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Servitors: 1 of 2 units exempted from the Elite slot (1 per Magos/Archmagos/Tech-Priest, have 1).",
-    "Servitors: 1 extra unit exceed the Magos/Archmagos/Tech-Priest ratio and still occupy a normal Elite slot."
+    "Servitors: 1 of 2 without occupying the Elites slot (1 for each Magos/Archmagos/Tech-Priest, the army has 1).",
+    "Servitors: 1 above that number occupy a normal Elites slot."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Servitors: 1 extra unit exceed the Magos/Archmagos/Tech-Priest ratio and still occupy a normal Elite slot.",
-   "ok: Servitors: 1 of 2 units exempted from the Elite slot (1 per Magos/Archmagos/Tech-Priest, have 1).",
+   "ok: Servitors: 1 above that number occupy a normal Elites slot.",
+   "ok: Servitors: 1 of 2 without occupying the Elites slot (1 for each Magos/Archmagos/Tech-Priest, the army has 1).",
    "ok: Within limit (160/3000)."
   ]
  },
@@ -5141,14 +5127,14 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Geminae Superia: 2 of 2 units exempted from the HQ slot (1 per Living Saint, have 2).",
-    "Arco-flagellants: 2 of 2 units exempted from the Elite slot (1 per Missionary/Preacher, have 4).",
-    "Crusaders: 2 of 2 units exempted from the Elite slot (1 per Missionary/Preacher, have 4)."
+    "Geminae Superia: 2 of 2 without occupying the HQ slot (1 for each Living Saint, the army has 2).",
+    "Arco-flagellants: 2 of 2 without occupying the Elites slot (1 for each Missionary/Preacher, the army has 4).",
+    "Crusaders: 2 of 2 without occupying the Elites slot (1 for each Missionary/Preacher, the army has 4)."
    ]
   },
   "msgs": [
    "error: Canoness in Paragon Warsuit: only 1 allowed per army (have 2).",
-   "error: Elites over maximum (8/3).",
+   "error: Elites over maximum (6/3).",
    "error: Fast Attack over maximum (6/3).",
    "error: HQ over maximum (10/2).",
    "error: Heavy Support over maximum (8/3).",
@@ -5157,9 +5143,9 @@
    "error: Over points limit (7304/3000).",
    "error: Palatine: only 1 allowed per army (have 2).",
    "error: Troops: 474 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Arco-flagellants: 2 of 2 units exempted from the Elite slot (1 per Missionary/Preacher, have 4).",
-   "ok: Crusaders: 2 of 2 units exempted from the Elite slot (1 per Missionary/Preacher, have 4).",
-   "ok: Geminae Superia: 2 of 2 units exempted from the HQ slot (1 per Living Saint, have 2).",
+   "ok: Arco-flagellants: 2 of 2 without occupying the Elites slot (1 for each Missionary/Preacher, the army has 4).",
+   "ok: Crusaders: 2 of 2 without occupying the Elites slot (1 for each Missionary/Preacher, the army has 4).",
+   "ok: Geminae Superia: 2 of 2 without occupying the HQ slot (1 for each Living Saint, the army has 2).",
    "ok: Using 5 AOPs.",
    "warn: A second AOP only opens once the whole first one is filled: 2 HQ, 6 Troops, 3 Elites, 3 Fast Attack, 3 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
   ]
@@ -5993,6 +5979,7 @@
   },
   "msgs": [
    "error: Elites over maximum (38/6).",
+   "error: Lords of War are only allowed in Epic Battle (have 2).",
    "error: Over points limit (5160/3000).",
    "error: Troops: 310 of the 750 pts required (25% of the 3000 pt limit).",
    "ok: Using 13 AOPs.",
@@ -6389,6 +6376,22 @@
    "ok: Within limit (36/3000)."
   ]
  },
+ "inquisition :: Massive Orbital Strike": {
+  "free": {
+   "hq": 0,
+   "elites": 0,
+   "fa": 0,
+   "hs": 0,
+   "troops": 0,
+   "notes": []
+  },
+  "msgs": [
+   "error: Lords of War are only allowed in Epic Battle (have 2).",
+   "error: Need at least 2 Troops (have 0).",
+   "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
+   "ok: Within limit (36/3000)."
+  ]
+ },
  "inquisition :: Corvus Blackstar": {
   "free": {
    "hq": 0,
@@ -6493,17 +6496,17 @@
    "hs": 2,
    "troops": 0,
    "notes": [
-    "Ethereal Guard: 2 of 2 units exempted from the HQ slot (1 per Ethereal, have 2).",
-    "Sub-Commander: 2 of 2 units exempted from the HQ slot (1 per Commander/Ethereal, have 4).",
-    "Kroot Lone-Spear: 2 of 2 units exempted from the Elite slot (1 per Kroot Carnivores, have 2).",
-    "Kroot Shaper: 2 of 2 units exempted from the Elite slot (1 per Master Shaper/Kroot Carnivores, have 4).",
-    "Kroot Hounds: 2 of 2 units exempted from the Fast Attack slot (1 per Kroot Carnivores, have 2).",
-    "Krootox Rampagers: 2 of 2 units exempted from the Fast Attack slot (1 per Kroot Carnivores, have 2).",
-    "Krootox Riders: 2 of 2 units exempted from the Heavy Support slot (1 per Kroot Carnivores, have 2)."
+    "Ethereal Guard: 2 of 2 without occupying the HQ slot (1 for each Ethereal, the army has 2).",
+    "Sub-Commander: 2 of 2 without occupying the HQ slot (1 for each Commander/Ethereal, the army has 4).",
+    "Kroot Lone-Spear: 2 of 2 without occupying the Elites slot (1 for each Kroot Carnivores, the army has 2).",
+    "Kroot Shaper: 2 of 2 without occupying the Elites slot (1 for each Master Shaper/Kroot Carnivores, the army has 4).",
+    "Kroot Hounds: 2 of 2 without occupying the Fast Attack slot (1 for each Kroot Carnivores, the army has 2).",
+    "Krootox Rampagers: 2 of 2 without occupying the Fast Attack slot (1 for each Kroot Carnivores, the army has 2).",
+    "Krootox Riders: 2 of 2 without occupying the Heavy Support slot (1 for each Kroot Carnivores, the army has 2)."
    ]
   },
   "msgs": [
-   "error: Elites over maximum (10/6).",
+   "error: Elites over maximum (8/6).",
    "error: Fast Attack over maximum (24/6).",
    "error: Flyers over maximum (6/4).",
    "error: Fortifications over maximum (6/2).",
@@ -6512,13 +6515,13 @@
    "error: Lords of War are only allowed in Epic Battle (have 2).",
    "error: Over points limit (13636/3000).",
    "error: Troops: 582 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Ethereal Guard: 2 of 2 units exempted from the HQ slot (1 per Ethereal, have 2).",
-   "ok: Kroot Hounds: 2 of 2 units exempted from the Fast Attack slot (1 per Kroot Carnivores, have 2).",
-   "ok: Kroot Lone-Spear: 2 of 2 units exempted from the Elite slot (1 per Kroot Carnivores, have 2).",
-   "ok: Kroot Shaper: 2 of 2 units exempted from the Elite slot (1 per Master Shaper/Kroot Carnivores, have 4).",
-   "ok: Krootox Rampagers: 2 of 2 units exempted from the Fast Attack slot (1 per Kroot Carnivores, have 2).",
-   "ok: Krootox Riders: 2 of 2 units exempted from the Heavy Support slot (1 per Kroot Carnivores, have 2).",
-   "ok: Sub-Commander: 2 of 2 units exempted from the HQ slot (1 per Commander/Ethereal, have 4).",
+   "ok: Ethereal Guard: 2 of 2 without occupying the HQ slot (1 for each Ethereal, the army has 2).",
+   "ok: Kroot Hounds: 2 of 2 without occupying the Fast Attack slot (1 for each Kroot Carnivores, the army has 2).",
+   "ok: Kroot Lone-Spear: 2 of 2 without occupying the Elites slot (1 for each Kroot Carnivores, the army has 2).",
+   "ok: Kroot Shaper: 2 of 2 without occupying the Elites slot (1 for each Master Shaper/Kroot Carnivores, the army has 4).",
+   "ok: Krootox Rampagers: 2 of 2 without occupying the Fast Attack slot (1 for each Kroot Carnivores, the army has 2).",
+   "ok: Krootox Riders: 2 of 2 without occupying the Heavy Support slot (1 for each Kroot Carnivores, the army has 2).",
+   "ok: Sub-Commander: 2 of 2 without occupying the HQ slot (1 for each Commander/Ethereal, the army has 4).",
    "ok: Using 8 AOPs.",
    "warn: A second AOP only opens once the whole first one is filled: 4 HQ, 12 Troops, 6 Elites, 6 Fast Attack, 6 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
   ]
@@ -6603,15 +6606,15 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Sub-Commander: 1 of 2 units exempted from the HQ slot (1 per Commander/Ethereal, have 1).",
-    "Sub-Commander: 1 extra unit exceed the Commander/Ethereal ratio and still occupy a normal HQ slot."
+    "Sub-Commander: 1 of 2 without occupying the HQ slot (1 for each Commander/Ethereal, the army has 1).",
+    "Sub-Commander: 1 above that number occupy a normal HQ slot."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Sub-Commander: 1 extra unit exceed the Commander/Ethereal ratio and still occupy a normal HQ slot.",
-   "ok: Sub-Commander: 1 of 2 units exempted from the HQ slot (1 per Commander/Ethereal, have 1).",
+   "ok: Sub-Commander: 1 above that number occupy a normal HQ slot.",
+   "ok: Sub-Commander: 1 of 2 without occupying the HQ slot (1 for each Commander/Ethereal, the army has 1).",
    "ok: Within limit (180/3000)."
   ]
  },
@@ -6668,6 +6671,7 @@
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
+   "error: Support Turrets: can only be selected if at least one other Troops unit is taken.",
    "error: Troops: 82 of the 750 pts required (25% of the 3000 pt limit).",
    "ok: Within limit (188/3000)."
   ]
@@ -7216,11 +7220,11 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Cryptek: 2 of 2 exempted from the HQ slot (Lord present, up to 2).",
-    "Royal Warden: 2 of 2 exempted from the HQ slot (Lord present, up to 2).",
-    "Cryptothralls: 2 of 2 units exempted from the Elite slot (1 per Cryptek, have 2).",
-    "Hexmark Destroyer: 2 of 2 units exempted from the Elite slot (1 per Lord/Skorpekh Lord, have 4).",
-    "Plasmacyte: 2 of 2 units exempted from the Elite slot (1 per started 500pts of game size, 3000pts → max 6)."
+    "Cryptek: 2 of 2 without occupying the HQ slot (Lord present, up to 2).",
+    "Royal Warden: 2 of 2 without occupying the HQ slot (Lord present, up to 2).",
+    "Cryptothralls: 2 of 2 without occupying the Elites slot (1 for each Cryptek, the army has 2).",
+    "Hexmark Destroyer: 2 of 2 without occupying the Elites slot (1 for each Lord/Skorpekh Lord, the army has 4).",
+    "Plasmacyte: 2 of 2 without occupying the Elites slot (1 for every started 500 points of game size: 6 at 3000 points)."
    ]
   },
   "msgs": [
@@ -7235,11 +7239,11 @@
    "error: Heavy Support over maximum (12/6).",
    "error: Lords of War are only allowed in Epic Battle (have 4).",
    "error: Over points limit (17942/3000).",
-   "ok: Cryptek: 2 of 2 exempted from the HQ slot (Lord present, up to 2).",
-   "ok: Cryptothralls: 2 of 2 units exempted from the Elite slot (1 per Cryptek, have 2).",
-   "ok: Hexmark Destroyer: 2 of 2 units exempted from the Elite slot (1 per Lord/Skorpekh Lord, have 4).",
-   "ok: Plasmacyte: 2 of 2 units exempted from the Elite slot (1 per started 500pts of game size, 3000pts → max 6).",
-   "ok: Royal Warden: 2 of 2 exempted from the HQ slot (Lord present, up to 2).",
+   "ok: Cryptek: 2 of 2 without occupying the HQ slot (Lord present, up to 2).",
+   "ok: Cryptothralls: 2 of 2 without occupying the Elites slot (1 for each Cryptek, the army has 2).",
+   "ok: Hexmark Destroyer: 2 of 2 without occupying the Elites slot (1 for each Lord/Skorpekh Lord, the army has 4).",
+   "ok: Plasmacyte: 2 of 2 without occupying the Elites slot (1 for every started 500 points of game size: 6 at 3000 points).",
+   "ok: Royal Warden: 2 of 2 without occupying the HQ slot (Lord present, up to 2).",
    "ok: Troops: 960 pts (≥750 required).",
    "ok: Using 6 AOPs.",
    "warn: A second AOP only opens once the whole first one is filled: 4 HQ, 12 Troops, 6 Elites, 6 Fast Attack, 6 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
@@ -7528,13 +7532,13 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Plasmacyte: 2 of 2 units exempted from the Elite slot (1 per started 500pts of game size, 3000pts → max 6)."
+    "Plasmacyte: 2 of 2 without occupying the Elites slot (1 for every started 500 points of game size: 6 at 3000 points)."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Plasmacyte: 2 of 2 units exempted from the Elite slot (1 per started 500pts of game size, 3000pts → max 6).",
+   "ok: Plasmacyte: 2 of 2 without occupying the Elites slot (1 for every started 500 points of game size: 6 at 3000 points).",
    "ok: Within limit (450/3000)."
   ]
  },
@@ -7837,7 +7841,7 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Big Mek Dakkarig: 2 of 2 units exempted from the HQ slot (1 per Big Mek, have 2)."
+    "Big Mek Dakkarig: 2 of 2 without occupying the HQ slot (1 for each Big Mek, the army has 2)."
    ]
   },
   "msgs": [
@@ -7854,7 +7858,7 @@
    "error: Lords of War are only allowed in Epic Battle (have 6).",
    "error: Over points limit (13128/3000).",
    "error: Troops: 692 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Big Mek Dakkarig: 2 of 2 units exempted from the HQ slot (1 per Big Mek, have 2).",
+   "ok: Big Mek Dakkarig: 2 of 2 without occupying the HQ slot (1 for each Big Mek, the army has 2).",
    "ok: Using 7 AOPs.",
    "warn: A second AOP only opens once the whole first one is filled: 4 HQ, 12 Troops, 6 Elites, 6 Fast Attack, 6 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
   ]
@@ -7885,15 +7889,15 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Big Mek Dakkarig: 1 of 2 units exempted from the HQ slot (1 per Big Mek, have 1).",
-    "Big Mek Dakkarig: 1 extra unit exceed the Big Mek ratio and still occupy a normal HQ slot."
+    "Big Mek Dakkarig: 1 of 2 without occupying the HQ slot (1 for each Big Mek, the army has 1).",
+    "Big Mek Dakkarig: 1 above that number occupy a normal HQ slot."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Big Mek Dakkarig: 1 extra unit exceed the Big Mek ratio and still occupy a normal HQ slot.",
-   "ok: Big Mek Dakkarig: 1 of 2 units exempted from the HQ slot (1 per Big Mek, have 1).",
+   "ok: Big Mek Dakkarig: 1 above that number occupy a normal HQ slot.",
+   "ok: Big Mek Dakkarig: 1 of 2 without occupying the HQ slot (1 for each Big Mek, the army has 1).",
    "ok: Within limit (561/3000)."
   ]
  },
@@ -8619,8 +8623,8 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Spiritseer: 2 of 2 units exempted from the HQ slot (1 per Wraithblades/Wraithguard/Wraithlord, have 6).",
-    "Warlocks: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6)."
+    "Spiritseer: 2 of 2 without occupying the HQ slot (1 for each Wraithblades/Wraithguard/Wraithlord, the army has 6).",
+    "Warlocks: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points)."
    ]
   },
   "msgs": [
@@ -8636,10 +8640,10 @@
    "error: Over points limit (18630/3000).",
    "error: Wraithseer: only 1 allowed per army (have 2).",
    "error: Yncarne: only 1 allowed per army (have 2).",
-   "ok: Spiritseer: 2 of 2 units exempted from the HQ slot (1 per Wraithblades/Wraithguard/Wraithlord, have 6).",
+   "ok: Spiritseer: 2 of 2 without occupying the HQ slot (1 for each Wraithblades/Wraithguard/Wraithlord, the army has 6).",
    "ok: Troops: 1004 pts (≥750 required).",
    "ok: Using 6 AOPs.",
-   "ok: Warlocks: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
+   "ok: Warlocks: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
    "warn: A second AOP only opens once the whole first one is filled: 4 HQ, 12 Troops, 6 Elites, 6 Fast Attack, 6 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
   ]
  },
@@ -8925,13 +8929,13 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Warlocks: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6)."
+    "Warlocks: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points)."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Warlocks: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
+   "ok: Warlocks: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
    "ok: Within limit (107/3000)."
   ]
  },
@@ -9744,16 +9748,16 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Abominant: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
-    "Biophagus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
-    "Clamavus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
-    "Nexos: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
-    "Reductus Saboteur: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
-    "Sanctus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
-    "Kelermorph: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
-    "Locus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
-    "Benefictus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
-    "Ringleader: Acolyte Iconward, Magus, Primus — 2 of them share one HQ slot."
+    "Abominant: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
+    "Biophagus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
+    "Clamavus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
+    "Nexos: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
+    "Reductus Saboteur: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
+    "Sanctus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
+    "Kelermorph: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
+    "Locus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
+    "Benefictus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
+    "Ringleader: Acolyte Iconward, Magus, Primus. 2 of them share one HQ slot."
    ]
   },
   "msgs": [
@@ -9766,16 +9770,16 @@
    "error: Patriarch: only 1 allowed per army (have 2).",
    "error: Primus: only 1 allowed per army (have 2).",
    "error: Troops: 310 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Abominant: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
-   "ok: Benefictus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
-   "ok: Biophagus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
-   "ok: Clamavus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
-   "ok: Kelermorph: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
-   "ok: Locus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
-   "ok: Nexos: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
-   "ok: Reductus Saboteur: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
-   "ok: Ringleader: Acolyte Iconward, Magus, Primus — 2 of them share one HQ slot.",
-   "ok: Sanctus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
+   "ok: Abominant: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
+   "ok: Benefictus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
+   "ok: Biophagus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
+   "ok: Clamavus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
+   "ok: Kelermorph: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
+   "ok: Locus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
+   "ok: Nexos: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
+   "ok: Reductus Saboteur: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
+   "ok: Ringleader: Acolyte Iconward, Magus, Primus. 2 of them share one HQ slot.",
+   "ok: Sanctus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
    "ok: Using 4 AOPs.",
    "warn: A second AOP only opens once the whole first one is filled: 2 HQ, 6 Troops, 3 Elites, 3 Fast Attack, 3 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
   ]
@@ -9807,14 +9811,14 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Ringleader: Acolyte Iconward, Magus — 2 of them share one HQ slot."
+    "Ringleader: Acolyte Iconward, Magus. 2 of them share one HQ slot."
    ]
   },
   "msgs": [
    "error: Magus: only 1 allowed per army (have 2).",
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Ringleader: Acolyte Iconward, Magus — 2 of them share one HQ slot.",
+   "ok: Ringleader: Acolyte Iconward, Magus. 2 of them share one HQ slot.",
    "ok: Within limit (181/3000)."
   ]
  },
@@ -9845,14 +9849,14 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Ringleader: Acolyte Iconward, Primus — 2 of them share one HQ slot."
+    "Ringleader: Acolyte Iconward, Primus. 2 of them share one HQ slot."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Primus: only 1 allowed per army (have 2).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Ringleader: Acolyte Iconward, Primus — 2 of them share one HQ slot.",
+   "ok: Ringleader: Acolyte Iconward, Primus. 2 of them share one HQ slot.",
    "ok: Within limit (147/3000)."
   ]
  },
@@ -9907,13 +9911,13 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Abominant: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6)."
+    "Abominant: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points)."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Abominant: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
+   "ok: Abominant: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
    "ok: Within limit (177/3000)."
   ]
  },
@@ -9925,13 +9929,13 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Biophagus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6)."
+    "Biophagus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points)."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Biophagus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
+   "ok: Biophagus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
    "ok: Within limit (141/3000)."
   ]
  },
@@ -9943,13 +9947,13 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Clamavus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6)."
+    "Clamavus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points)."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Clamavus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
+   "ok: Clamavus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
    "ok: Within limit (141/3000)."
   ]
  },
@@ -9961,13 +9965,13 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Nexos: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6)."
+    "Nexos: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points)."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Nexos: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
+   "ok: Nexos: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
    "ok: Within limit (131/3000)."
   ]
  },
@@ -9994,13 +9998,13 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Reductus Saboteur: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6)."
+    "Reductus Saboteur: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points)."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Reductus Saboteur: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
+   "ok: Reductus Saboteur: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
    "ok: Within limit (151/3000)."
   ]
  },
@@ -10012,13 +10016,13 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Sanctus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6)."
+    "Sanctus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points)."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Sanctus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
+   "ok: Sanctus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
    "ok: Within limit (181/3000)."
   ]
  },
@@ -10030,13 +10034,13 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Kelermorph: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6)."
+    "Kelermorph: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points)."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Kelermorph: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
+   "ok: Kelermorph: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
    "ok: Within limit (149/3000)."
   ]
  },
@@ -10048,13 +10052,13 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Locus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6)."
+    "Locus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points)."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Locus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
+   "ok: Locus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
    "ok: Within limit (123/3000)."
   ]
  },
@@ -10127,13 +10131,13 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Benefictus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6)."
+    "Benefictus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points)."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Benefictus: 2 of 2 units exempted from the Elite slot (1 per 500pts of game size, 3000pts → max 6).",
+   "ok: Benefictus: 2 of 2 without occupying the Elites slot (1 for every 500 points of game size: 6 at 3000 points).",
    "ok: Within limit (109/3000)."
   ]
  },
@@ -10320,7 +10324,7 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Einhyr Champion: 2 of 2 units exempted from the Elite slot (1 per Einhyr Hearthguard, have 2)."
+    "Einhyr Champion: 2 of 2 without occupying the Elites slot (1 for each Einhyr Hearthguard, the army has 2)."
    ]
   },
   "msgs": [
@@ -10330,7 +10334,7 @@
    "error: Heavy Support over maximum (6/3).",
    "error: Over points limit (5224/3000).",
    "error: Troops: 506 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Einhyr Champion: 2 of 2 units exempted from the Elite slot (1 per Einhyr Hearthguard, have 2).",
+   "ok: Einhyr Champion: 2 of 2 without occupying the Elites slot (1 for each Einhyr Hearthguard, the army has 2).",
    "ok: Using 3 AOPs.",
    "warn: A second AOP only opens once the whole first one is filled: 2 HQ, 6 Troops, 3 Elites, 3 Fast Attack, 3 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
   ]
@@ -10637,7 +10641,7 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Tyrant Guard Brood: 2 of 2 units exempted from the HQ slot (1 per Hive Tyrant/Neurotyrant, have 4)."
+    "Tyrant Guard Brood: 2 of 2 without occupying the HQ slot (1 for each Hive Tyrant/Neurotyrant, the army has 4)."
    ]
   },
   "msgs": [
@@ -10657,7 +10661,7 @@
    "error: Spore Mine Cluster: must pick one weapon from the list (none selected).",
    "error: Spore Mine Cluster: must pick one weapon from the list (none selected).",
    "ok: Troops: 972 pts (≥750 required).",
-   "ok: Tyrant Guard Brood: 2 of 2 units exempted from the HQ slot (1 per Hive Tyrant/Neurotyrant, have 4).",
+   "ok: Tyrant Guard Brood: 2 of 2 without occupying the HQ slot (1 for each Hive Tyrant/Neurotyrant, the army has 4).",
    "ok: Using 7 AOPs.",
    "warn: A second AOP only opens once the whole first one is filled: 6 HQ, 18 Troops, 9 Elites, 9 Fast Attack, 9 Heavy Support (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be)."
   ]
@@ -10760,15 +10764,15 @@
    "hs": 0,
    "troops": 0,
    "notes": [
-    "Tyrant Guard Brood: 1 of 2 units exempted from the HQ slot (1 per Hive Tyrant/Neurotyrant, have 1).",
-    "Tyrant Guard Brood: 1 extra unit exceed the Hive Tyrant/Neurotyrant ratio and still occupy a normal HQ slot."
+    "Tyrant Guard Brood: 1 of 2 without occupying the HQ slot (1 for each Hive Tyrant/Neurotyrant, the army has 1).",
+    "Tyrant Guard Brood: 1 above that number occupy a normal HQ slot."
    ]
   },
   "msgs": [
    "error: Need at least 2 Troops (have 0).",
    "error: Troops: 0 of the 750 pts required (25% of the 3000 pt limit).",
-   "ok: Tyrant Guard Brood: 1 extra unit exceed the Hive Tyrant/Neurotyrant ratio and still occupy a normal HQ slot.",
-   "ok: Tyrant Guard Brood: 1 of 2 units exempted from the HQ slot (1 per Hive Tyrant/Neurotyrant, have 1).",
+   "ok: Tyrant Guard Brood: 1 above that number occupy a normal HQ slot.",
+   "ok: Tyrant Guard Brood: 1 of 2 without occupying the HQ slot (1 for each Hive Tyrant/Neurotyrant, the army has 1).",
    "ok: Within limit (366/3000)."
   ]
  },

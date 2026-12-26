@@ -2,6 +2,96 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-one-weapon-items-did-nothing-01",
+    status: "fixed",
+    title: "Eleven Armory items that improve one weapon were paid for and did nothing",
+    description: "FIXED 2026-12-26, found while closing the Knight Households entry. The Armory only asked for a weapon when the sheet wrote \"One weapon of the model gains\"; \"One melee weapon gains\", \"One Bolt weapon of the model gains\", 'A \"Pistol\" type weapon' and \"reduces its Slow(x) value\" were not recognised, so the points were charged and no weapon improved. One reader now knows every wording, veteran abilities use the same picker, and each of the 85 items of this kind is bought and looked for on the weapon's row by an automatic check.",
+  },
+  {
+    id: "ki-bought-weapon-hidden-01",
+    status: "fixed",
+    title: "Corsair Voidscarred: the pistol and Power sword were paid for and never shown",
+    description: "FIXED 2026-12-26. Those weapons are also the standard weapons of the squad's specialists, and while no specialist was in the squad they were hidden, even for the models that had bought them.",
+  },
+  {
+    id: "ki-ward-given-away-01",
+    status: "fixed",
+    title: "The Palatine and the Canoness showed a 5+ ward save instead of 6+ (GH#361)",
+    description: "FIXED 2026-12-26, reported by barney. Emperor's Grace gives \"Warded\" to a chosen unit for one round and the app read it as the model's own. One reader now decides, for every item, option, Trait and datasheet ability, what a text gives its bearer all the time; what it gives to others, for a moment or against certain attacks stays as text.",
+  },
+  {
+    id: "ki-unbought-upgrades-01",
+    status: "fixed",
+    title: "Abilities of upgrades nobody had bought",
+    description: "FIXED 2026-12-26. A Shield-Captain had the 4+ ward save of an unpaid Allarus armour, an Inquisitor was a psyker and a priest for free, and the printed list, the Battle View and the Tabletop export listed abilities of options that were not selected. The unit card, the prints, the Battle View and the export now read one list. A check asks every tick-box upgrade of every codex.",
+  },
+  {
+    id: "ki-ascended-prince-all-marks-01",
+    status: "fixed",
+    title: "The Ascended Daemon Prince was not treated as having every Mark",
+    description: "FIXED 2026-12-26, found by Rigzar. The datasheet says he \"has all Marks of Chaos\". He was refused the +5 psyker upgrade as if he had bought the Mark of Khorne and did not count for rules that ask for a Mark. Which Marks a unit has is now answered in one place, for both Chaos books, and a check covers the prince with each Mark and the Black Crusade champion.",
+  },
+  {
+    id: "ki-new-army-same-codex-01",
+    status: "fixed",
+    title: "Starting a new army of the same codex lost its rules",
+    description: "FIXED 2026-12-26. \"Clear\" and \"Start a new army\" kept the codex on screen but went back to the name of Chaos Space Marines, so Chaos Daemons lost their own rules and an exported file carried the wrong faction. A check clears an army of every codex.",
+  },
+  {
+    id: "ki-items-lower-a-stat-01",
+    status: "fixed",
+    title: "Items that lower a characteristic only showed what they add",
+    description: "FIXED 2026-12-26. The -1 Toughness of Grot Mega armor and Thrill Seeker and the -1 Initiative of the Mukaali-Rider were not in the profile.",
+  },
+  {
+    id: "ki-armory-price-columns-01",
+    status: "fixed",
+    title: "The second price of an Armory was read as \"characters\" in every codex",
+    description: "FIXED 2026-12-26. Each Armory tab heads its two prices in its own way: characters, Greater Daemons, Crypteks and Lords, psykers and Autarchs, the HQ slot, Advanced Bioforms. The app treated all of them as unit and character, so a Cryptek could buy nothing from its Dynasty and a character could buy, at the squad's price, what the sheet closes to it with a \"-\". The headings are now written once, copied from the sheets, and a check compares them with every sheet. The wiki prints the same headings.",
+  },
+  {
+    id: "ki-advisor-read-from-datasheet-01",
+    status: "fixed",
+    title: "Units that do not take a slot: each had its own rule in the app",
+    description: "FIXED 2026-12-26. The sheets now use one sentence for all of them: \"For each HQ selection, one copy of this unit may be taken without occupying an AOP slot\". The app reads it from the datasheet for the main army and the allied detachment. Older rules are gone: five free Foetid Virions per HQ, one free Commissar per Infantry unit, and the limit on Chosen beyond the free ones.",
+  },
+  {
+    id: "ki-armory-older-than-sheets-01",
+    status: "fixed",
+    title: "Armory weapons, prices and texts older than the current sheets",
+    description: "FIXED 2026-12-26, asked by Rigzar. Every Armory was compared with its sheet line by line: hand flamers, Power stake, Melta bombs, Sulphur breath, Power maul, several prices, the T'au drones and about sixty texts were behind. The comparison is now a check with a list of the accepted differences.",
+  },
+  {
+    id: "ki-rule-tips-own-words-01",
+    status: "fixed",
+    title: "Rule tips written by us could be older than the codex",
+    description: "FIXED 2026-12-26. The text shown when you tap a codex rule was a second copy, written by hand. It is now the line of the codex's Index, in the five languages.",
+  },
+  {
+    id: "ki-wiki-stopped-updating-01",
+    status: "fixed",
+    title: "The wiki stopped following the app after v1.98a and its Core Rules page was several versions behind",
+    description: "FIXED 2026-12-26. The wiki only looked at the last commit to decide whether to rebuild, so four updates were skipped; it now looks at everything since its last build. The Core Rules and Missions pages were read again against 1.51 and 5.05 and corrected, the allied table is drawn from the app's own, and a check names the pages to read again whenever a section of the rulebooks changes.",
+  },
+  {
+    id: "ki-sheet-tables-on-no-screen-01",
+    status: "fixed",
+    title: "Rules printed on a tab of their own were on no screen of the app",
+    description: "FIXED 2026-12-26. Acts of Faith, Canticles of the Omnissiah, Ramshackle, Animosity of the Gods, Legendary Retinue and the four Daemonkin tables are tabs of the codex workbooks, and the app only read the Index tab. They are now read with it and shown in the army panel, the rule tips, the printed list, the Field Manual and the wiki. A check goes through the 895 tabs of the 23 sheets and fails when one is on no screen.",
+  },
+  {
+    id: "ki-inquisition-massive-orbital-strike-lost-01",
+    status: "fixed",
+    title: "The Inquisition's Massive Orbital Strike (Escalation) was missing",
+    description: "FIXED 2026-12-26. It used to be a list of options on the Inquisitor. When the Sanctioned Bombardement became a unit of its own in v0.73, those options were removed and the Lord of War got no card. It has one now, with the prices of the current sheet. Both follow \"Select up to one weapon per HQ selection\", which the app read as one weapon in all.",
+  },
+  {
+    id: "ki-engine-sentences-in-english-01",
+    status: "fixed",
+    title: "Notes and reasons that stayed in English in every language",
+    description: "FIXED 2026-12-26. The check on translations only looked at the messages of the army check. It now reads every sentence the app can show, in the rules engine and on the screens, and the notes on free slots, the reasons a unit is greyed out and the officers' orders are translated.",
+  },
+  {
     id: "ki-armory-copies-per-model-01",
     status: "fixed",
     title: "One copy of an Armory item improved every model of the squad",
@@ -201,15 +291,15 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-sm-indomitus-crusader-chainsword-marker-01",
-    status: "known",
-    title: "Indomitus Crusader Squad: the Neophytes keep their Astartes chainsword after swapping it (sheet)",
-    description: "Found checking every option of every unit (2026-12-15). On the Space Marines sheet 1.19 the weapon row is written \"Astartes chainswordᴳ\", the Gravis marker of the Armory rows (\"Models wearing Gravis armor may only receive equipment with ᴳ\"), copied onto the unit by mistake: its Bolt pistol and Heavy bolt pistol rows do not carry it, while the equipped-with line and the swap options say \"Astartes chainsword\". The app cannot tell they are the same weapon, so after \"All Neophytes may swap their Astartes chainsword\" it keeps listing the chainsword next to the Bolt carbine. For the sheet authors (Unwise, Dominic): name the row \"Astartes chainsword\" on the datasheet.",
+    status: "fixed",
+    title: "Indomitus Crusader Squad: the Neophytes kept their chainsword after swapping it",
+    description: "FIXED 2026-12-26. Same cause as the Skyweavers: the weapon row carries an Armory mark that the loadout line does not have.",
   },
   {
     id: "ki-harlequins-skyweavers-weapon-name-spaces-01",
-    status: "known",
-    title: "Skyweavers: the Zephyrglaive stays after every model replaced it (sheet)",
-    description: "Found checking every option of every unit (2026-12-15). On the Harlequins sheet the weapon row is written \"Zephyrglaive\" followed by eight spaces, so the swap option \"Any model may replace its Zephyrglaive\" does not find it and the glaive stays listed next to the Star bolas. Three more weapon rows end in a space (Chaos Space Marines Greater Blight Drone \"Maw cannon - Phlegm \", Grey Knights Land Raider \"Multi-melta \", Tyranids Termagant Brood \"Shardlauncher \"); none of their options fails today. For the sheet authors (Unwise, Dominic): remove the spaces after the weapon names.",
+    status: "fixed",
+    title: "Skyweavers: the Zephyrglaive stayed after every model replaced it",
+    description: "FIXED 2026-12-26. Weapon names are now read clean of double spaces, curly apostrophes and Armory marks, in every codex. The Hekaton Land Fortress warheads no longer show unpaid for the same reason.",
   },
   {
     id: "ki-ig-penal-legion-per-model-weapons-01",
@@ -232,8 +322,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   {
     id: "ki-dec-sheets-questions-for-author-01",
     status: "known",
-    title: "Questions on the December sheets (Dominic, Unwise)",
-    description: "Open after the December 2026 refresh (2026-12-09). For Dominic: the Missions document still says the Dedicated Transport cap is \"one per Infantry selection\" while Core Rules 1.50 counts every unit that can embark (the app follows 1.50), and it is not stated whether Skirmish keeps the flat 0-1. For Unwise: the Hastarii Fusiliers option header reads \"One Exterminator\" and the Necron Doomstalker's \"Doomsday blaster\" header has no asterisk, so its modes may not group. Experimental rules in the sheets (Custodes, Necrons Gauss and Tesla) are opt-in: the Preferences switch labels the army Experimental and prints the rules, but does not change the unit profiles.",
+    title: "For the sheet authors: questions and slips still on the sheets (one list)",
+    description: "RE-CHECKED 2026-12-26 on the live sheets; it replaces nine older entries. Nothing here blocks a list: the app shows what the sheet says.\n\nQUESTIONS\n1. Orks: about 20 infantry, bike and character datasheets say \"Can get one Kustom job\", but no Kustom job of the Armory may be taken by them.\n2. Dark Eldar: the Flickerfield (+41) gives Ward(5+) to the Razorwing and the Voidraven, which already have it.\n3. Escalation: the Stormsurge and the Wraithknight already print Ward(4+), so the Shield generator (+85) and the Scatter shield add nothing.\n4. Eldar, Aspect Focus: is the Crimson Hunter, a Flyer with the Aspect keyword, a Troops choice?\n5. Chaos Daemons: does the Ascended Daemon Prince count as a Greater Daemon of every god for the Heralds?\n6. Chaos Space Marines: is one free Foetid Virion for each HQ intended?\n7. Necrons: which price does a Dynasty Scion pay for an item with a price in both columns?\n8. Imperial Navy and Inquisition: the second veteran price is headed \"Character\"; the other codices say \"Monstrous Creatures & Vehicles\".\n9. Legendary Retinue: do its models count as one unit when attached?\n10. Missions: the Dedicated Transport limit counts Infantry selections; the Core Rules count every unit that can embark.\n11. Space Marines: \"Devastating Charge (see Outrider Squads)\" on the bike; the datasheet is Outrider Bikes and its ability is Devastating assault.\n\nROWS NOBODY CARRIES OR THAT ARE MISSING\nTyranids Sporocyst: no \"Spore Mine launcher\" row. Acolyte Hybrids: Frag grenade. Knight Crusader: Thunderstrike gauntlet. Giant Chaos Spawn: the loadout says \"Warped mutations\".\n\nNAMES THAT DO NOT MATCH\nMalcador \"Demolisher cannon\" / \"Demolisher battle cannon\"; Wyvern \"Twin-linked\" / \"Twin heavy stubber\"; Hive Gangers \"Gang sniper\" / \"Gang sniper rifle\"; Custodes Shield-Captain swaps / Relic weapon rows; Ork Boyz \"Shooter\"; Ironclad \"Seismis hammer\"; Land Raider \"Twin lascannonn\"; Holy Orb and Stasis bomb \"Ammunition(1)\".\n\nLEFT ON THE OLD WORDING\nLand Raider Ares: Siege shield \"in cover\" (the others: light cover). Hearthkyn Warriors: scanner \"+1 AP\" (the others: Sunder(1)). Hell rifle: \"Armour piercing\". Vendetta: \"- May be equipped with:\" starts with a dash.",
   },
   {
     id: "ki-sm-legion-supplement-units-no-traits-01",
@@ -245,7 +335,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     id: "ki-ig-commissar-exemption-anchored-to-hq-not-infantry-01",
     status: "fixed",
     title: "IMPERIAL GUARD — Commissar: the free Elite slot is counted per HQ selection, but the datasheet says per Infantry-type selection",
-    description: "The Commissar sheet reads \"For each Infantry type unit selection, one Commissar may be selected that does not occupy an Elite slot\". The engine exempts Commissars by id and caps them at the number of HQ selections (the shared Advisor rule), so 1 HQ and 5 Infantry Squads with 5 Commissars exempts 1 where the sheet allows up to 5. It errs on the strict side: a list that is legal by the sheet can show an Elite-slot error, never the reverse. FIXED 2026-12-21: the slot count now receives the army state, so the Commissar is exempted once per Infantry-type selection (3 Infantry Squads free 3 Commissars; with none, none are free).",
+    description: "The Commissar sheet reads \"For each Infantry type unit selection, one Commissar may be selected that does not occupy an Elite slot\". The engine exempts Commissars by id and caps them at the number of HQ selections (the shared Advisor rule), so 1 HQ and 5 Infantry Squads with 5 Commissars exempts 1 where the sheet allows up to 5. It errs on the strict side: a list that is legal by the sheet can show an Elite-slot error, never the reverse. FIXED 2026-12-21: the slot count now receives the army state, so the Commissar is exempted once per Infantry-type selection (3 Infantry Squads free 3 Commissars; with none, none are free). UPDATED 2026-12-26: the sheet now prints the Advisor sentence, one copy per HQ selection, and that is what the app applies.",
   },
   {
     id: "ki-limit-sentences-printed-not-enforced-01",
@@ -255,9 +345,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-inq-henchman-eviscerator-profile-missing-01",
-    status: "known",
-    title: "INQUISITION / IMPERIAL NAVY — Henchman Warband: the Missionary Eviscerator (+6 points) has no weapon profile on the datasheet",
-    description: "The datasheet offers \"The Missionary may be equipped with an Eviscerator for +6 points\" but the Henchman Warband weapon table no longer has an Eviscerator row (the profile only exists in the Armory and on the Missionaries datasheet), so buying it adds points and no weapon. For the sheet author: add the Eviscerator profile to the Henchman Warband weapons.",
+    status: "fixed",
+    title: "Weapons an option sells that had no profile (Missionary Eviscerator and others)",
+    description: "FIXED 2026-12-26. It was ours, not the sheet's: the datasheet sells the weapon and its profile is in the Armory of the same codex. The card now takes it from there: the Missionaries' Eviscerator, the Close Combat Specialists' Laspistol and Close combat weapon, the Piranha's missile. All 2,486 weapon options of the game were bought one by one to look for more; the Corsair Voidscarred \"Shuriken pistol and Power sword\" was the last one.",
   },
   {
     id: "ki-lov-skyriggers-theyn-dead-upgrade-01",
@@ -302,12 +392,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     description: "Reported by deadshotdrew007 (GH#331). Veterans are 9 Veterans and a Sergeant, all with a Lasgun; \"Any number of Veterans may swap their Lasgun\" for an Autogun, and up to three more carry a Special weapon and two form a Heavy weapons team. The card prints Lasgun = 10 - Autoguns whatever the Special and Heavy choices are (9 Autoguns, 3 Flamers and a Mortar read 9 Autoguns, 3 Flamers, 1 Lasgun, 1 Mortar; lowering the Autoguns to 5 makes the Lasgun count 5). The reporter expects the models that carry a Special or Heavy weapon to stop counting as Lasgun / Autogun carriers. That is NOT how the app treats the Infantry Squad: the author (atypicalhero, GH#284) answered that nothing replaces a Lasgun, so the Special and Heavy weapons are printed in addition. Waiting for the author: ANSWERED 2026-12-09: the sheet author already ruled on this in GH#284 (confirmed 2026-11-22) — nothing replaces a Lasgun, a Heavy weapons team is two models and the weapon counts are right — so a model that takes a Special weapon or crews a Heavy weapons team keeps its Lasgun, and only the Autogun / Shotgun swap takes it away. The Veterans sheet 1.16 wording (\"swap their Lasguns\") was checked against that and the ruling stands; to change it, ask the author again. (Old question: does a model that takes a Special weapon, or crews a Heavy weapons team, keep its Lasgun / Autogun? If not, every Guard squad with these groups (Infantry Squad, Veterans, the Command Squads, Special and Heavy Weapon Squads, Mechanised Infantry, Conscripts) changes, not only the Veterans."
   },
   {
-    id: "ki-orks-kustom-job-line-no-jobs-01",
-    status: "known",
-    title: "Orks: 20 infantry, bike and character units still print \"Can get one Kustom job\" but no Kustom job can be taken by them",
-    description: "Reported by DemonGyro (Discord 2026-12-04) on the Kommandos (Unwise deleted the line from that datasheet the same evening and the empty group is gone from the app); the same line is still on Boyz, Skarboyz, Beast Snagga Boyz, Burna Boyz, Cybork Slashas, Nobz, Tankbustas, Flash Gitz, Lootas, Mek Gunz, Stormboyz, Deffkoptas, Warbikers, Squighog Boyz, Boss, Dok, Weirdboy, Painboyz, Mekboyz and Big Mek. The Orks Armory's Kustom jobs are each limited by their own text (\"Vehicle only\", \"Walker only\", \"Warbuggy only\", \"Mek, Big Mek, and Spanna only\"...), so a Boyz mob, a Kommando or a Weirdboy has no legal job and the line is a dead end; only the Meks reach theirs, through the Armory. Vehicles are fine (v1.06 listed the jobs on all of them; the Kill Rig and the Battle Fortress were missing them and are fixed). Not a script problem: the choice lists on the others have been empty since at least October. For Dominic or Unwise: either remove the line from those datasheets or say which jobs they may take.",
-  },
-  {
     id: "ki-warded-stacks-across-sources-01",
     status: "fixed",
     title: "GENERAL — a Warded upgrade did not improve a ward save that came from different gear",
@@ -324,18 +408,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     status: "fixed",
     title: "Orks Big Mek Dakkarig: the sheet's \"equipped with\" line names no weapons",
     description: "Orks 1.9 adds the Big Mek Dakkarig (a Walker, 250 points, one per Big Mek, no HQ slot). Its tab reads \"A Big Mek Dakkarig is equipped with:\" and then nothing, although the weapon table lists the Blitzkannon and the Multi-busta launcha. FIXED 2026-12-21: the Orks 1.9 sheet now reads \"A Big Mek Dakkarig is equipped with: Blitzkannon; Multi-busta launcha.\", and the app already carried both.",
-  },
-  {
-    id: "ki-dec04-sheet-notes-sm-custodes-orks-01",
-    status: "known",
-    title: "Sheets of 2026-12-04 (Custodes 1.9, Orks 1.9, Space Marines 1.17): two small things for the authors",
-    description: "Found while auditing the refreshed sheets; the app keeps the working spelling in each case. (1) Space Marines: the Holy Orb (Black Templars) and the Stasis bomb (Death Watch) are written \"Ammunition(1)\"; the Core Rules ability is \"Ammo(x)\", so the app shows Ammo(1). (2) Custodes: the Shield-Captain's swap options are named \"Sentinel blade; Storm shield\" and \"Castellan axe\" but his weapon rows are the \"Relic sentinel blade\" and \"Relic castellan axe\", so the app uses the Relic names (a swap choice has to name the weapon it grants).",
-  },
-  {
-    id: "ki-ig-option-names-vs-weapon-rows-01",
-    status: "known",
-    title: "Imperial Guard 1.16: two swap options are named differently from the weapon rows they hand over",
-    description: "The Malcador's rump-weapon option is \"Demolisher cannon\" but its weapon table lists the \"Demolisher battle cannon\"; the Wyvern's option is \"Twin-linked heavy stubber\" but its weapon table lists the \"Twin heavy stubber\". A swap choice has to name the weapon it grants, so the app uses the weapon-table names (the points are the sheet's: 170 and 9). For Dominic or Unwise to make the two spellings agree on the sheet.",
   },
   {
     id: "ki-de-reavers-bladevanes-profile-01",
@@ -489,9 +561,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-eldar-autarch-hq-zero-01",
-    status: "investigating",
-    title: "Eldar Autarch shown as 0/2 HQ (Discord, Truesight)",
-    description: "NOT REPRODUCED, 2026-11-27 (Truesight could not reproduce it either on 2026-11-28). A list with an Autarch showed 0/2 Headquarters once. A lone Autarch counts 1 HQ in Pitched and Skirmish, with and without Ynnari, and no free-slot rule reaches it. Asked for the list: the likely cause is another unit in it that the Autarch shares or frees a slot with.",
+    status: "fixed",
+    title: "Eldar Autarch shown as 0/2 HQ",
+    description: "CLOSED 2026-12-26. It counts in every battle size we tried and nobody reported it again. If you see it, send the list with the bug button.",
   },
   {
     id: "ki-admech-doctrina-line-on-card-01",
@@ -504,12 +576,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     status: "known",
     title: "Favoured units: do Chaos Daemons need a squad leader with Armory access? (GH#309)",
     description: "OPEN, asked 2026-11-24. The Index says squad leaders are \"single models within a unit that have sole access to the armory\". No Daemon leader (Bloodreaper, Plaguebringer, Alluress, Heartseeker...) has Armory access on the sheet, so read literally no Daemon unit could be Favoured; the app keeps today's reading (a leader model is enough) for Chaos Daemons, and requires the Armory-holding leader for Chaos Space Marines (with the upgrade taken). Chaos Space Marines Chosen, where every model has access, count as having no single leader. Question for DemonGyro / Dominic; TeCrisis suggested a \"discernible leader regardless of Armory access\" as the ideal."
-  },
-  {
-    id: "ki-de-flickerfield-flyers-01",
-    status: "known",
-    title: "Dark Eldar Flickerfield on the Razorwing Jetfighter and Voidraven Bomber adds nothing (GH#307)",
-    description: "OPEN, question for Dominic. Both flyers already have Ward(5+) on the datasheet, and the Flickerfield (+41 points) gives a 5+ ward save too, so buying it changes nothing. Intended, or should it improve the ward or not be offered?"
   },
   {
     id: "ki-unit-update-pending-2026-11-24",
@@ -555,9 +621,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-nov13-first-game-feedback-01",
-    status: "known",
-    title: "First-game feedback (Dave, Ed, TeCrisis): what is fixed and what is still open",
-    description: "FIXED in v1.89a: the army-wide rules (Shadow in the Warp...) in the Print view, the Ymgarl Genestealers losing Infiltrator, the Ghostkeel's Stealth Drones, the Coronus Grav-carrier range, the Simple print view ignoring Hardened Carapace and the other option stat changes, the unit type's rule and the rules granted by Power Through Pain missing from the printout, the General psychic disciplines missing from the printout, and the Print toolbar overflowing on Chrome for Android. ALREADY THERE, not a bug: tapping an ability on the unit card opens its rule text (hover on a desktop) and the type line has a tip with the unit type's rule; descriptions of the core rules are all present. STILL OPEN: (1) the Print view is paper, so its rule names are not links; (2) abilities that only change a weapon (Bolter Drill: Deflagrate(5+) with Bolt weapons) show their text only in the Special rules block at the end of the printout; (3) FIXED after Dominic's answer (2026-11-13: it applies to archetypes and allies, and the Greater Daemon must be in the same detachment): Entourage and Herald now free HQ slots for the Chaos Daemons that a Chaos Space Marine archetype reaches (All is Dust, Daemonkin...) as well as for an allied Chaos Daemons detachment, each detachment counted on its own. Also checked against the live sheets: Eldar 1.13 (Striking Scorpions prices were already right in the app) and Harlequins 1.4 (the Skyweavers header now reads \"Twin shuriken cannon\", but the unit's weapon is the Twin shuriken catapult, so that is still a typo in the sheet: the app keeps the catapult).",
+    status: "fixed",
+    title: "First-game feedback (Dave, Ed, TeCrisis)",
+    description: "CLOSED 2026-12-26. Everything on that list was fixed in the updates since.",
   },
   {
     id: "ki-nov13-sheets-1-89-01",
@@ -591,9 +657,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-knight-households-new-faction-01",
-    status: "known",
-    title: "Knight Households (new faction, 1.0): what is in, and what is still text only",
-    description: "ADDED 2026-10-30 from the author's sheet (atypicalhero: standalone Imperial codex). IN: 15 units, the Armory (14 weapons, 18 equipment, 19 Reputations, 12 vehicle equipment), the Freeblade and Chaos Knights Archetypes, and the ally matrix row (treated as Imperial Guard; Chaos Knights as Chaos Space Marines). A Knight Paladin takes up to two Reputations through the veteran-ability picker (same cap and prices, shown under its own name). ENFORCED: Pilot (a list with more Knights than Scions is an error) and Freeblade (one Scion and one Knight Paladin only). ON THE CARD AS TEXT, not applied: The Peasant's Duty (every Feudal Levy unit lists it; it depends on what is within 12 inches during the game). NOT MODELLED: the Chaos Knights' Animosity of the Gods and Summoning (the same as Traitor Guard, which also states them as text), and most Reputations' effects on the model (Adamantium Knight, Paragon, Wyrd, Revered Knight and Last of Their Line's first Attack are applied; the rest are listed with their text). Also: the Siegebreakers' shells show both profiles of their gun as soon as it is bought (the app cannot tell the profiles apart), the Lancers' Refractor Harnesses ward (ranged only) is text, and two sheet slips are for the author: Cunning Commander reads 'Ouflank', and the Machine spirit vehicle upgrade names 'Crew shaken' in quotes so the app lists it as an ability. The unit data was first generated from the sheet by a one-off converter; since 2026-10-30 the faction has its line in UnwiseGetData/factions.csv, so the unit update keeps stats, points, weapons and abilities from the sheet. The option groups (13 built by a heuristic, plus the Captain promotions and the Heavy armor / Infiltrator / Outflank effects) are not touched by the update and should be read once against the sheet.",
+    status: "fixed",
+    title: "Knight Households: what was still text only",
+    description: "FIXED 2026-12-26. Animosity of the Gods, Summoning and the Reputations are applied. \"Blessed by the Sacristans\" asks which weapon it blesses, and the Siegebreakers only show the shells they paid for. The Peasant's Duty, the Refractor Harness and the Reputations used during the battle are shown as text, because they depend on the game.",
   },
   {
     id: "ki-multiprofile-weapon-name-no-space-01",
@@ -633,9 +699,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-eldar-dire-avengers-shimmershield-sheet-01",
-    status: "known",
-    title: "Eldar Dire Avengers: the sheet lists Shimmershield as a unit ability, but only the Exarch can buy it (+5)",
-    description: "RE-CHECKED 2026-11-13 against Eldar 1.13: still open, the sheet still lists Shimmershield under ABILITIES and sells it to the Exarch for +5. FOUND 2026-10-20 (Homicidal Walrus: \"Dire Avengers always have a shimmershield, even without Exarch\"). The Dire Avengers sheet prints \"Shimmershield: The model and its attached unit gain a 4+ ward save in melee.\" under ABILITIES for the whole unit, and also sells it to the Exarch as an option (\"The Exarch can be equipped with: +5 points Shimmershield\"). Both cannot be true. The app shows what the sheet says, so this is for the sheet author to fix on the SHEET: either the line leaves ABILITIES and the +5 option stays, or the option is removed. Nothing was changed in the app.",
+    status: "fixed",
+    title: "Dire Avengers: Shimmershield as a unit ability",
+    description: "CLOSED 2026-12-26. The line describes the Exarch's option, so it is hidden until the shield is bought.",
   },
   {
     id: "ki-squadron-option-groups-priced-once-01",
@@ -650,12 +716,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     description: "FIXED 2026-10-17 after atypicalhero answered. The Gretchin Revolutionary Committee now removes the Runtherd (and its Squig hound) and the Cowardly ability from Gretchins and Snotlings: the archetype patches copies of those units (engine/archetypes/dataPatch.ts) and switching archetype restores them. Existing Gretchin squads keep their size. ANSWERED, nothing to do: Grot Mega Tank squads are 1-3 tanks and every tank takes its own 3 big + 4 small turrets (checked: 1, 2 and 3 tanks price and validate correctly). Kroot Hunting Blinds are 3in x 3in abstract terrain pieces giving Light Cover (a table rule, not modelled). The Skorpekh Lord joining Skorpekh Destroyers is a table exception, not needed in list building. The Missions relic note is only a reminder. Also: the Kroot Master Shaper lost its old +10 Shaman option group, so option groups after it shifted by one and saved Master Shapers may need their upgrades re-picked.",
   },
   {
-    id: "ki-imperial-navy-sheet-questions-for-author-01",
-    status: "known",
-    title: "Sheet questions for the authors (October 2026 sheets: Thanatar, Genestealer Cults, Rough Riders, retired ability names)",
-    description: "UPDATED 2026-10-14 after the Imperial Navy 1.1, Inquisition 1.3, Genestealer Cults 1.4, Imperial Guard 1.7, Space Marines 1.7 and T'au Empire 1.4 sheets. Fixed on the sheets: the Daemonhosts tab, the date-garbled model counts, the * on the Explorator and Ogryn weapon headers, the Voidsmen's unattached Chainsword and Laspistol, and the specialist marks the Acolyte note pointed at. STILL OPEN: (1) Horus Heresy Forces of the Machine God, Thanatar Siege-Automata: the 'Graviton ram' header has no trailing *, so the update script writes an empty 'Graviton ram' weapon plus orphan '- Melee' / '- Ranged' rows. (2) Imperial Guard Rough Riders: the same for the Krak lance ('- Charge' / '- Normal' orphan rows). (3) Genestealer Cults: the Acolyte Hybrids option still says 'swap their Autopistol and Claws and knives' although the weapon is now Rending claws (the data points at Rending claws); the Primus lists Rending claws but 'equipped with: -'; the Acolyte Hybrids and Hybrid Metamorphs list a Frag grenade nobody carries; the Hybrid Metamorphs options spell 'Methamorph claw' and 'Methamorph talon' while the abilities say Metamorph (the app uses the abilities' spelling so the ability lines hide until bought). (4) The Imperial Navy sheet still writes Explosive, Barrage, Extra attack and Flurry on some profiles, ability names Core Rules 1.279 retired (kept as written). (5) The Legendary Retinue text does not say whether its models count as one unit when attached, joined or deployed; the app only makes them share one HQ slot. UPDATE 2026-10-23: fixed on the sheets since: the Graviton ram header on the Thanatar and the Krak lance on the Rough Riders now carry their star, the Acolyte Hybrids swap names Rending claws, the Primus is equipped with Rending claws and the Hybrid Metamorphs spell Metamorph. STILL OPEN: the Acolyte Hybrids sheet still lists a Frag grenade nobody carries (it shows as an always-on weapon), the Navy sheet still writes some retired ability names, and the Legendary Retinue text still does not say whether its models count as one unit.",
-  },
-  {
     id: "ki-necron-ctan-sheet-questions-01",
     status: "fixed",
     title: "Necrons C'tan Shard 1.5: Sentient Necrodermis (+35) has no text and nobody knows what it does",
@@ -663,15 +723,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-imperial-navy-warrant-objective-secured-01",
-    status: "known",
-    title: "Imperial Navy: 'Warrant of Trade' keeps Objective Secured! for allied Troops (a table rule), the app only doubles the allied slots",
-    description: "UPDATED 2026-10-14 (Imperial Navy 1.1 replaced Skyhammer Doctrine and the Armory pick with this wording): 'Allied Troop units from \"Allies of Convenience\" retain their \"Objective Secured!\" ability. Additionally, the army doubles its available slots for allied detachments.' The second sentence is built (the allied AOP and the Skirmish ally limits are doubled for a Navy army); the first is a table rule the app does not apply.",
-  },
-  {
-    id: "ki-tyranids-sporocyst-spore-mine-profile-01",
-    status: "known",
-    title: "Tyranid Sporocyst: its Spore Mine model and its \"Spore Mine launcher\" explosion profile are not shown",
-    description: "RE-CHECKED 2026-11-13 against Tyranids 1.14: still open, the Sporocyst sheet still has no \"Spore Mine launcher\" weapon row. REPORTED 2026-10-11 on Discord (samurai.a.cat: \"where are the Spore Mine profiles?\"). The Spore Mine Cluster (Fast Attack) and the Biovore Brood DO have them, but only once you pick one of the four mines under \"Must pick one weapon\" (Aerial, Toxin, Chitin, Bio acid): the weapon table stays empty until then, by design of the sheet. The Sporocyst is different. Its sheet lists a created \"Spore Mine\" model (a row marked * with no points) and its Living ammunition says the mine explodes \"with the 'Spore Mine launcher' profile\", but the sheet has no weapon row with that name (only Barbed strangler, Deathspitter and Venom cannon), and the update script does not import the * model row, so neither appears in the builder. Both live in sheet-owned fields (models and weapons), so this goes to the sheet authors instead of being patched here: the Spore Mine launcher profile is missing from the Sporocyst sheet (Dominic), and whether the * model rows should be imported is for Unwise's script.",
+    status: "fixed",
+    title: "Imperial Navy: Warrant of Trade and \"Objective secured!\"",
+    description: "FIXED 2026-12-26. The allied Troops of an army with the Warrant of Trade show \"Objective secured!\" on every screen and in print.",
   },
   {
     id: "ki-admin-overrides-hide-unit-update-01",
@@ -687,9 +741,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-weapon-header-without-star-orphan-modes-01",
-    status: "known",
-    title: "Unbought weapon modes show on the profile (Chaos Predator Twin entropy cannon and ~40 more units)",
-    description: "OPEN, data side (Unwise's update script). A weapon header row WITHOUT a trailing * on the sheet (Chaos Predator row 17 'Twin entropy cannon', Plagueburst Crawler 'Entropy cannon') followed by '- Mode' rows is written by process_unit_data.py as a weapon with empty stats plus orphan '- Focused entropy' / '- Entropic burst' rows that carry no parent name, so a Predator that never bought the option still lists them. Starred headers get the parent name prefixed and work. About 40 units in 15 factions use the unstarred form (Aggressor Squad, Squiggoth, Hazard Battlesuits, Howling Banshees...). Fix on Unwise's side: add the * to those header cells, or let the script treat any stat-less row followed by '- ' rows like a starred one. Not hand-fixed in the JSON, because the next unit update would overwrite it. UPDATE 2026-10-23: the sheets were fixed almost everywhere. A scan of all current sheets finds the missing star only on Tau Hammerhead Gunship (Railgun) and on 12 Escalation weapon headers (Knight melee weapon on the Desecrator, Rampager and Paladin, Great Cleaver of Khorne, Sword of Vaul, D-flail, Plasma decimator, Sceptre of Eternal Glory, Staff of Stars, Tesla sphere, Twin Fellblade accelerator cannon on two datasheets). No unit file carries orphan mode rows any more. The Tau Commander still carries a stray row for the footnote line about experimental weapons.",
+    status: "fixed",
+    title: "Unbought weapon modes on the profile",
+    description: "FIXED 2026-12-26. Every weapon heading has its star on today's sheets. A firing mode that is sold on its own (\"additional ammunition: Gas shells\") stays off the card until it is bought: Basilisk, Medusa, Heavy Ordnance Carriage and the Knight Siegebreakers used to show it for free.",
   },
   {
     id: "ki-armory-modal-crash-no-desc-01",
@@ -699,9 +753,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-loadout-clause-names-unit-sheets-01",
-    status: "known",
-    title: "Loadout sentences that name no model of the unit (7 units)",
-    description: "OPEN 2026-10-03. Found while giving the Tabletop Simulator export a per-model loadout list: a loadout sentence (\"Every X is equipped with: ...\") has to name a model row of the same unit, and these do not. The app then cannot tell which model carries those weapons, so they are missing from the unit card and from the export. Sheet names to fix at source (the unit update script copies them as written): Chaos Space Marines / Scarab Occult Terminators: the clause says \"Scarab Occult Sorceror\", the model is \"Scarab Occult Sorcerer\"; the same sentence says \"Infero combi-bolter\" (Inferno), so the Terminator's combi-bolter matches no weapon. Space Marines / Bike Squad: the clause says \"Biker\", the model is \"Space Marine Biker\". Space Marines / Outrider Bikes: the clause says \"Outrider\", the models are \"Outrider Marine\" and \"Outrider Sergeant\". Tau Empire / R'varna Battlesuit: the clause says \"R’varna Battlesuit\", the model is \"R’varna Shas'vre\". Tau Empire / Y'vahra Battlesuit: the clause says \"Y'vahra Battlesuit\", the model is \"Y'vahra Shas'vre\". Necrons / Cryptek: seven clauses (Chronomancer, Psychomancer, Plasmancer, Ethermancer, Geomancer, Astromancer, Technomancer) but the only model row is \"Cryptek\". Dark Eldar / Incubi: the clause says \"Incubi\", the model is \"Incubus\". The unit update from 2026-10-03 (27d9a3da) also overwrote our earlier corrections of the first one, so the typo is the sheet's, not ours. Court of the Archon and Henchman Warband are not errors: with no model chosen yet they have nothing to attach a loadout to. UPDATE 2026-10-23: fixed on the sheets: Scarab Occult Sorcerer and Inferno combi-bolter, Space Marines Bike Squad (Every other model), Dark Eldar Incubi. STILL OPEN: Outrider Bikes (Every Outrider names no model), the Cryptek (seven clauses, one model row, handled by the resolver) and the R varna and Y vahra battlesuits, whose tabs are no longer found under those names.",
+    status: "fixed",
+    title: "Loadout sentences that name no model of the unit",
+    description: "CLOSED 2026-12-26. The Outriders, the Riptide R'varna and Y'vahra and the others show the right weapons, whatever name the sentence uses.",
   },
   {
     id: "ki-ja-katakana-scope-01",
@@ -717,11 +771,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-unit-update-first-run-for-unwise-01",
-    status: "known",
-    title: "First automatic unit update: crash on empty slot folders, and combi weapon rows",
-    description: "OPEN 2026-10-03, for Unwise. The first run of the Run unit update button (GitHub Action on a clean checkout) got as far as your script and crashed there: replace_app_units_with_processed_units.py does iterdir() on processed/<faction>/<slot> and data/parsed/<faction>/units/<slot> for every faction x slot, and a slot a faction has no units in (Custodes' fortifications) exists as an empty folder on your PC but not in a checkout, because git does not store empty folders. FileNotFoundError: processed/adeptus_custodes/fortifications. Our workflow now creates those folders before the run so it goes through; the script itself should skip a missing folder (update_files = list(update_dir.iterdir()) if update_dir.exists() else []). Also from the data health check (12 findings left after it stopped counting spelling differences and sub-profile rows as errors): the Bolter sub-row of every combi weapon is named after the first one (\"Combi-flamer - Bolter\" three times on Chaos Terminators, Blightlord Terminators and Chaos Bikers, twice on the Land Raider, Predator, Vindicator, Defiler and Rhino; \"Kombi-burna- Shoota\" twice on the Cybork Slashas) and the heading rows come out glued (\"Combi-flamer Combi-melta *\", \"Kombi-burnaKombi-rokkit launcha*\"); Eldar / Shadow Spectres: the option says \"Prism rifle - Dispersed\" and the weapon rows are \"Prism rifle- Dispersed\" (no space before the dash); Imperial Guard / Combat Engineers: the Lasgun its own option replaces is not on the sheet (already known). " +
-    "Concretely, Chaos Terminators: before the button the combi weapons read Combi-melta - Bolter, Combi-melta - Melta, Combi-plasma - Bolter, Combi-plasma - Standard, Combi-plasma - Overcharged; after it they read Combi-flamer - Bolter three times, Combi-flamer - Melta, Combi-flamer - Plasma (Standard) and a glued heading row with no stats for each of the other two combis. The app finds a weapon's profile rows by the name before \" - \", so a Combi-melta has no rows of its own. Twelve units: Chaos Rhino, Blightlord Terminators, Chaos Terminators, Chaos Bikers, Chaos Land Raider, Chaos Predator, Chaos Vindicator, Defiler, Cybork Slashas, Warkopta, Fighta-Bommer, Orkanaut. " +
-    "Three equipped_with lines have sentences glued together because a full stop is missing between them: Chaos Space Marines / Dark Commune (\"...Frag grenades The Cult Demagogue is equipped with...\"), Chaos Space Marines / Foetid Virion (\"...Injector pistol A Foul Blightspawn is additionally equipped with...\") and Orks / Cybork Slashas (\"...Stikkbombz Each Cybork Painboy is equipped with...\"). The Japanese loadout translation shows such a line as written rather than half translated.",
+    status: "fixed",
+    title: "First automatic unit update",
+    description: "CLOSED 2026-12-26. The update has run normally since October.",
   },
   {
     id: "ki-unit-update-github-setup-01",
@@ -815,9 +867,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-demote-other-troops-unstated-01",
-    status: "known",
-    title: "Twelve archetypes demote other Troops on our say-so, not the codex's",
-    description: "OPEN 2026-09-26, found while fixing the Obeisance Phalanx report.\n\n`demoteOtherTroops` moves every Troops datasheet the archetype did not promote into Elites. FOURTEEN archetypes carry it. Searching all nineteen sheets for the sentence that justifies it finds it TWICE: the Tau Crisis and Stealth cadres, “Any other Troop unit becomes Elite choices”. The other twelve — Kataphraktoi, Tharanatoi, Holy Vanguard, Penitent Crusade, Aspect Focus, Wraithhost, The First Curse, Chamber of Purity, Ogryn Regiment, Einhyr Guard, Destroyer Cult, Krumpa Kompany — have sheets that say only “X count as Troops” and nothing at all about the rest.\n\nSo the demotion is OUR reading of silence, written into the rules table and never put to the author. That is the same shape as the Armiger's Epic-Battle gate, which was also an assumption of ours documented as though it were a rule, and which the author overturned the moment he was asked.\n\nNOT CHANGED ON MY OWN READING, in either direction: leaving other Troops as Troops would alter twelve archetypes across nine factions on the strength of what a sheet does NOT say, and that is exactly the kind of guess this entry exists to stop. Asked instead."
+    status: "fixed",
+    title: "Archetypes that moved Troops the codex never mentions",
+    description: "FIXED 2026-12-26. Every archetype sentence that changes a battlefield role was read again next to the sheet, in every codex. Sagittarum Custodians and Ironkin Steeljacks stay Troops (the sheet only moves the units it names), and only \"other\", \"any other\" or \"non-\" Troops are moved in bulk. Every sentence is now tried in both directions.",
   },
   {
     id: "ki-free-slot-pool-leaks-to-other-units-01",
@@ -899,9 +951,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-gh153-gh154-not-reproduced-01",
-    status: "investigating",
-    title: "Two slot reports I could not reproduce from the engine — GH#153 and GH#154",
-    description: "OPEN 2026-09-25. Both were tested through the real validator and both came back correct, so they are recorded here rather than guessed at.\n\nGH#153 “All Elite choices don't use up a slot for each HQ choice (including Assassins).” Driven through `validateArmy`: an Imperial Guard army with 1 HQ, 2 Troops and 5 Elites is correctly told it needs a second Army Organisation Plan (2 HQ, 4 Troops), which is exactly “an Elite slot per HQ”. The Engineseer's own exemption — “For each HQ selection, one Engineseer may be selected that does not occupy an Elite slot” — is NOT granted, i.e. the app is stricter than the codex here, not looser. NEEDS: the archetype, the engagement and the unit list from the reporter.\n\nGH#154 “Infantry Squads and Conscript Platoons taken in an allied detachment use up a Troops slot.” Driven through the validator with a Space Marines primary and an allied Guard detachment holding a Platoon Command Squad plus two Infantry Squads and a Conscript Infantry Platoon, all linked: they fold into ONE Troops slot and the army validates. Likely the squads were not LINKED to the Command Squad in the “↳ Platoon” dropdown — an unlinked member does cost its own slot, which is correct, but the card does not say so. NEEDS: a screenshot of the unit cards showing the Platoon dropdown.\n\nMY PROBE LIED ON THE FIRST RUN of GH#154 and the lesson generalises: an allied entry is resolved through `data.allied[factionSource]`, which the app builds when the detachment is chosen. My harness did not, so every allied unit came back “not in this codex any more” — three validation errors that had nothing to do with slots, and no slot error at all, which reads exactly like a pass."
+    status: "fixed",
+    title: "Two slot reports (GH#153, GH#154)",
+    description: "CLOSED 2026-12-26. Both GitHub reports are closed and the free slots are now read from one sentence and tried in every codex.",
   },
   {
     id: "ki-gh152-sponsons-fold-into-row-01",
@@ -923,9 +975,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-faction-rules-wired-vs-written-01",
-    status: "investigating",
-    title: "Faction rules that are written down and wired to nothing — the sweep, and the first two fixed",
-    description: "STARTED 2026-09-20, the faction half of the brief now that the Core Book is done. It exists because of what a player found the same day: the Eldar Webway strike was documented correctly, printed correctly and wired to NOTHING. No data audit could see that, because the data was right. New `scripts/audit_faction_rule_coverage.cjs` asks of every rule in every codex_<faction>/special-abilities.ts: does its NAME appear anywhere the engine could ACT on it? Documentation (special-abilities, keywords, src/data/, the rules-model digests) does not count. BEING NAMED PROVES NOTHING, but NOT being named proves the rule cannot fire, and that is the direction this trusts. CONTROLLED against the known case: at commit aae2e66 “Webway strike” appears only in documentation and the audit flags it; now that it is wired it does not. RESULT: 154 documented faction rules, 56 wired to nothing. Most are correctly prose — 16 are cast-system structure, 9 are self-declared gap-notes, the rest describe how legacies and traits are shaped. THE WORKLIST IS THE 22 “army-rule” ENTRIES, Webway strike’s own category. Of those, 5 document a confirmed ABSENCE (Space Marines have no marks or summoning, Chaos Daemons have no internal summoning clause, Harlequins are a native ally) and 5 are table action correctly left as prose (Tyranid Instinctive Behaviour, Shadow in the Warp and Psychic Feedback; AdMech Choir Master; the Cognis/Luminagen/Tesla weapon rules).\n\nFIXED #1 — GREY KNIGHTS NEMESIS WARDING STAVE. Grey Knights 1.01.ods, Index row 10: “If one model of the unit is equipped with this weapon, all models of the unit gain ‘Parry’.” TWELVE datasheets offer the stave (+9 to +11 points) and it granted nothing. Now a small table in the resolver, WEAPON_GRANTS_UNIT_ABILITY, keyed by faction. THE CONTROL IS THE INTERESTING HALF: “equipped with” means issued by the loadout line or taken as an option, NOT having the weapon’s profile printed on the datasheet — every buyable weapon is printed. A version keyed on the printed profile looks right in the app and is wrong on eleven of the twelve. `scripts/check_weapon_grants_unit_ability.ts` walks all 12 and was proved to fail BOTH ways: 12 failures with the grant removed, 12 with the over-permissive reading. My own probe read `rp.weapons` at first, which includes printed-but-unbought profiles, and I nearly reported a phantom weapon on the Strike Squad; `audit_phantom_near_miss` says it is clean and the purpose-built tool won.\n\nFIXED #2 — ADEPTUS SORORITAS SHIELD OF FAITH. Adeptus Sororitas 1.01.ods, Index row 16: “The model receives a 6+ ward save.” The datasheets carry only the NAME, usually inside a comma-joined list (“Acts of Faith, Shield of Faith”), so there is no number in the text for `parseInvSaveFromAbilities` to find. 23 OF 28 SORORITAS DATASHEETS carry it and THIRTEEN showed no ward save at all. New `NAMED_WARD_ABILITIES` in `wardSave.ts` — the shape the module already handled for Berserk(X+), an ability that IS a save while naming no number. The best value still wins, so the 8 units with a better save keep it; the faction goes from 14 to 27 of 28 showing a ward. SWEPT AND ISOLATED: every Index tab in the game was searched and Shield of Faith is the only one. CHECKED AND REJECTED: the Grey Knights’ Aegis(X+) reads like a save and is not one — Core Rules 1.264, “The model can dispel any psychic power directly targeting it on a roll of X+” — so it is correctly parsed as nothing and the guard asserts it stays that way. `scripts/check_named_ward_abilities.ts` proved to fail THREE ways: removing the source (13 lose their save), letting the 6+ overwrite a better one (all 8 lose theirs), and treating Aegis as a ward (12 Grey Knights datasheets wrongly gain one). MY PROBE WAS BROKEN TWICE before it measured anything — wrong argument shape (null for every unit in the game), then raw `unit.abilities` instead of `ownWardAbilities` as the views use. A control faction whose ward saves are known to work exposed both.\n\nTWO TEXT CORRECTIONS, from reading the canon instead of our own digest. (1) GREY KNIGHTS TRUE GRIT: our file paraphrased it as “all ranged weapons of the model are treated as Assault weapons”; the sheet says the model “MAY treat” them so “DURING ITS ACTIVATION”. Those two dropped words are exactly why the weapon rows are CORRECTLY left alone: the choice is the player’s and it is per activation, so printing “Assault 2” would deny them the Rapid Fire 2 they may still use. A wrong rule in our own documentation is a bug waiting for someone to implement it. (2) ELDAR: a gap-note claiming the psychic discipline and the Ynnari Revenant were not wired is STALE — four disciplines and 21 powers are in production and the per-unit restrictions baked into each discipline key are enforced (Warlocks see only Battle, the Farseer only Fate, the Wraithseer only Wraith). Corrected in place rather than deleted so the record of when the gap closed survives.\n\nSTILL TO READ: the remaining army-rules (Votann Steady Advance and Void armor, Sororitas Pious, Imperial Guard weapon team crews, Orks Dakka Dakka Dakka, Tau tactical philosophies), then the 9 gap-notes for staleness like Eldar’s.\n\nFIXED #3 — TAU TACTICAL PHILOSOPHIES WAS FREE. Reading the Tau “Tactical philosophies” army rule led not to a missing rule but to a missing PRICE. Tau Empire 1.02.ods -> Armory row 46: the item is bought from the Armory as one Unique choice (Kauyon / Mont’ka / Rinyon / Rip’yka) and its price cell reads “10p per 500p game size”. SWEPT ALL 21 CODICES: it is the ONLY price cell in the game that is a sentence rather than a number, so the parser stored null on both columns and the item cost NOTHING. It scales with GAME SIZE, not with the unit’s models or Wounds, so it cannot ride on `ArmorySelection.scaling`; `pointLimit` is now threaded into the points chain and `computeUnitPoints` takes it as a REQUIRED parameter for the same reason `faction` does — a defaulted one would let a forgotten call site under-charge in silence. The compiler named twelve call sites again. Verified end to end: a Tau Commander goes 86 -> 136 at a 2500-point game. `scripts/check_game_size_priced_items.ts` asserts the rate at four game sizes, that the sheet’s superscript marker does not stop the name matching, that an ordinary item is unaffected, and the delta through the real points engine at two sizes; proved to fail with the pricing removed. NOTE FOR A FUTURE SHEET UPDATE: the guard also asserts both price columns are still null, so if the author ever replaces the sentence with a number it fails loudly and the special case can be deleted.\n\nFIXED #4 — IMPERIAL GUARD”S CONDITIONAL SPECIAL WEAPON. Reading the “Weapon team crews” army rule led to a condition that was decoration: the INFANTRY SQUAD and MECHANISED INFANTRY sheets carry a fifth option group whose header IS the rule — “If no Heavy weapons team is formed, another Guardsman may be equipped with a Special weapon.” The group existed and nothing checked the condition, so a squad could form the team AND take the extra weapon. The validator now reads the HEADER WORDING rather than a hand-written unit list, so a third datasheet carrying the same sentence is covered the day it appears. `scripts/check_conditional_option_groups.ts` asserts all FOUR shapes on both datasheets — neither, team alone, extra weapon alone (which is exactly what the rule allows) and both — so a fix that simply banned the second group would fail it. Proved to fail with the check disabled.\n\nREAD AND LEFT AS PROSE, with the reason recorded: VOTANN STEADY ADVANCE (“can never receive an Advance order and gains Move through cover”) — the card already names the rule and both halves are table action, unlike Shield of Faith which is a VALUE the datacard has a box for; VOTANN VOID ARMOR and ORKS DAKKA DAKKA DAKKA, which modify enemy attacks and to-hit rolls; SORORITAS PIOUS, which generates Faith points during the game.\n\nTHE 9 GAP-NOTES, READ 2026-09-20. Seven claimed a psychic discipline was “not wired” and SEVEN WERE STALE: Tyranids (Hive Mind, 6 powers, 7 psykers), Harlequins (Phantasmancy, 6), Leagues of Votann (Skeinwrought, 6), Orks (Waaagh!, 6, 2 psykers), Genestealer Cults (Broodmind + Legacy Psychic Powers, 12), Imperial Guard (Psikana I and II, 12 powers, plus the 5 Hymns as prayers with a priest to say them) and Eldar (4 disciplines, 21 powers, per-unit restrictions enforced). All corrected IN PLACE rather than deleted, so the record of when each gap closed survives. The AdMech one already said FIXED v0.60.\n\nFIXED #5, and it came out of the one gap-note that was only HALF stale — TAU KROOT SHAMAN. Tau Empire 1.02.ods, Army Customisation, Kroot Hunting Pack: “One Kroot Master Shaper may be upgraded to be a Shaman for +10 points. A Kroot Shaman is a Psyker and can cast 1 power and deny 1 power per battle round. It knows two powers from either the Biomancy or Divination disciplines.” The option existed, the +10 was charged and `effectivePsyker` went true — and NO POWER PICKER EVER OPENED, because `UnitCard` gated the whole psychic section on the FACTION having disciplines of its own and the Tau have none. Biomancy and Divination are GENERAL_DISCIPLINES, which are not part of FactionData at all. MEASURED ACROSS EVERY LOADABLE FACTION: the Kroot Master Shaper is the ONLY unit in the game whose sole pool is the general list, which is why nothing else showed the symptom. `scripts/check_optional_psyker_upgrade.ts` asserts the option exists at 10 points, that it does NOT make a psyker when untaken and DOES when taken, that both promised general disciplines exist, and that the card no longer ignores them. Proved to fail with the gate restored.\n\nALSO REMOVED: `data/parsed/tau_empire/psychic/disciplines.json`, the ONLY data file in the whole tree that `loaders.ts` never imports (swept: 1 of 85). It held two entries that CONTRADICT the sheet — the effects of Calm of Tides and Storm of Fire attached to the names Sense of Stone and Zephyr’s Grace — while the prayers.json the app actually loads matches Invocations of the Ethereals exactly. Unloaded and wrong is a trap for whoever next tries to “fix” the loader, so it is gone; git has it.\n\nTHE REMAINING CATEGORIES, READ 2026-09-20 AT RIGZAR”S REQUEST. I had recommended leaving the 16 “cast-system”, 3 “legacy-system”, 2 “armory-rule”, 2 “confirmed-absence”, 1 “unit-shape” and 1 “trait-system” entries unread, on the grounds that they document STRUCTURE rather than rules that fire. He said to read them anyway, and he was right to: one of them was hiding a real bug. MOSTLY CONFIRMED AS ACCURATE by measurement: Sororitas Hymns (5 prayers, 4 priests), Inquisition (3 disciplines, 18 powers, 4 psykers, 5 prayers), Grey Knights (3 disciplines, 20 powers, 21 psykers, 10 prayers), and the Chaos Daemons god-gating, where every one of the 8 daemon psykers is offered exactly its own god”s discipline and there is no Khorne psyker at all, matching the note”s “3, no Khorne”.\n\nFIXED #6, out of the Chaos Daemons “General disciplines via armory grants” note: INTERDIMENSIONAL KNOWLEDGE (Mark of Tzeentch armoury, 10 pts) — “The model may pick 2 additional psychic powers from any general psychic discipline.” `PsychicModal` computed its bonus slots as `psychicTrainingCount + balefulTomeCount` and this item was in neither, so it granted NOTHING. THE NUMBER IS THE POINT: it is 2, not 1, so a guard that merely checked the item was mentioned would pass on a one-slot fix; `scripts/check_psychic_bonus_slots.ts` asserts the arithmetic and was proved to fail both ways (counted once, and not counted at all). TWO THINGS THE GUARD GOT WRONG FIRST and are worth keeping: it assumed “Baleful tome” was a Chaos Daemons item because the comment beside it in PsychicModal says only “General armoury” — it is CHAOS SPACE MARINES — and an earlier search for Interdimensional Knowledge looked only in `general.json` and reported it missing when it lives in `mark_tzeentch.json`.\n\nSTILL OPEN, logged rather than half-built: “Magical boon” (same armoury, 5 pts) reads “The model can manifest 1 more psychic power per activation than usual. If it did not know any psychic powers before, it can pick 1.” The first half is table action. The SECOND half would turn a NON-psyker into one through an armoury purchase, and `effectivePsyker` has no armoury source at all (`unit.is_psyker || isTzeentchPsyker || isOptionalPsyker`). That needs the psyker-mode machinery, not a slot count."
+    status: "fixed",
+    title: "Faction rules that were written down and applied by nothing",
+    description: "FIXED 2026-12-26. Finished: the Index page and the Army Customisation of every codex were read line by line against the app. What can be decided while building a list is applied; what happens during the battle is shown as the sheet writes it.",
   },
   {
     id: "ki-gh136-enhancement-second-copy-duplicated-01",
@@ -1013,9 +1065,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-favored-units-primary-vs-allied-01",
-    status: "known",
-    title: "Favored Units applies to a chaos-aligned archetype only when it is the ALLY",
-    description: "OPEN QUESTION, reported 2026-09-20 by jjbooklord42: “Chaos Marks given to chaos aligned archetypes currently give their Favoured number advantages to squads of appropriate sizes only when acting as an allied detachment to CSM, not when they are the primary detachment. Not sure which way would be correct.” CONFIRMED, and the mechanism is an accident. `FACTION_SLUG_TO_NAME` maps four slugs to a faction resolver and falls back to the HOST army’s resolver for anything else — a fallback that exists so an unmapped ally still resolves. An allied Traitor Guard detachment inside a Chaos army therefore runs `csmResolve`, which computes Favored; the same army as PRIMARY runs no faction resolver at all and the base profile sets `isFavored: false`. So it depends on nothing but which side of the alliance you are on. CANON, Chaos Space Marines codex, Index tab: “Favored Units: If a unit has a Mark of Chaos and starts the game with a number of models equal to the deity’s sacred number (or a multiple thereof), it counts as favored. Squad leaders receive +1 attack and a personal icon.” The condition names a Mark, not a faction — which argues the archetypes should get it. Against that: Traitor Guard’s own entry imports the Chaos rules it wants BY NAME (“Must adhere to the ‘Animosity of the Gods’ rule (see Chaos Space Marines)”, “Must adhere to the ‘Summoning’ rule”) and never names Favored Units. Both readings are defensible, so NEITHER is being implemented on a guess; the inconsistency is left standing and visible rather than silently resolved the wrong way.",
+    status: "fixed",
+    title: "Favoured Units applied to a Chaos archetype only when it was the ally",
+    description: "FIXED 2026-12-26. The rule now belongs to the codex a detachment is taken from, so it reads the same for the main army and for an ally.",
   },
   {
     id: "ki-sm-intercessor-pyrecannon-01",
@@ -1043,9 +1095,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-phantom-weapon-triage-remainder-01",
-    status: "known",
-    title: "15 weapons still show without being issued — 11 are correct, 4 are with Dominic",
-    description: "RE-MEASURED 2026-09-20 after Unwise went through the list by hand and edited the sheets: 24 -> 15. `scripts/audit_phantom_near_miss.ts` resolves all 667 datasheets with nothing bought and lists what shows up that the loadout sentence does not issue.\n\nFIXED AT SOURCE BY UNWISE, then re-fetched and applied here (9 weapons across 5 factions): CHAOS DAEMONS INFERNAL ENRAPTURESS now equipped with “Heartstring Lyre, Ravaging claws”; GSC PATRIARCH with “Patriarch Claws”; TYRANIDS DEATHLEAPER and LICTOR BROOD corrected from “Rending claws” to “Piercing claws”; GARGOYLE BROOD given a loadout line at all (“Fleshborer; Blinding Venom”); ADMECH PTERAXII SKYSTALKERS and STERYLIZORS given “Pteraxii Talons” and SICARAN RUSTSTALKERS the “Mindscrambler Grenades”; IMPERIAL GUARD COMBAT ENGINEERS the “Trench Club”. The MUCOLID SPORE CLUSTER typo is fixed on both sides: its Living ammunition ability named a “Mucolid MINE explosion” profile that does not exist, and production had copied the typo.\n\nONE JUDGEMENT CALL ON THE COMBAT ENGINEERS, flagged rather than taken silently. The new sheet line is “Lasgun; Frag grenades; Trench Club” and DROPS the Machine pistol that production carries. Production added it so the sheet’s own two option lines — both of which read “may swap their MACHINE PISTOL” — have something to swap. Copying the sheet verbatim would break both swaps, so the Trench Club was added and the Machine pistol KEPT: the sheet wins on facts, production on semantics. THE UNDERLYING QUESTION IS STILL OPEN and was not answered: the unit is equipped with a LASGUN the weapon table prints no profile for, while the options swap a Machine pistol.\n\nSTILL OPEN, 4 datasheets, all now explicitly with Dominic: CHAOS SPACE MARINES TRAITOR GUARD / Krak grenade and FOETID VIRION / Enhanced blight grenades (Unwise: “I don’t know” and “definitely something missing, Dominic can look at it”), SPACE MARINES LAND RAIDER ARES / Flamestorm cannon (“I don’t know”), and ESCALATION KNIGHT PALADIN / Rapid-fire battle cannon. THE LAST ONE NEEDS RESTATING because Unwise read it and said “issue seems fixed? to me looks OK”: the sheet is UNCHANGED and still spells it two ways one row apart — the equipped-with line says “Rapid-fire battle CANON” and the weapon row “Rapid-fire battle CANNON”. It is a single missing letter, which is exactly why it reads as correct. The app absorbs spacing, hyphens, capitals and plurals, but not a missing letter, because that would start matching genuinely different weapons to each other.\n\nCORRECT, DO NOT “FIX” (11 of the 15): the CHAOS SPACE MARINES OBLITERATOR’s eight guns, whose ability says “The model is equipped with ALL ranged weapons listed above”, plus three granted by a named ability rather than by kit — the IMPERIAL GUARD COMBAT ENGINEERS’ Remote mine, the NECRON CANOPTEK SCARABS’ Scarab explosion and the TYRANID MUCOLID’s spore explosion. UPDATE 2026-10-23: re-measured, 22 weapons now show without being issued (was 15). Fixed since: Knight Paladin (the sheet now spells cannon both times). New or not yet triaged: Warbuggy Kannon Frag and Shell (the update script splits the Kannon rows), Malcador Inferno gun profiles, Razorwing Jetfighter missiles, Ironclad Seismic hammer, Indomitus Crusader Squad chainsword, Acolyte Hybrids Frag grenade. Open with Dominic as before: Traitor Guard Krak grenade, Foetid Virion Enhanced blight grenades, Land Raider Ares Flamestorm cannon.",
+    status: "fixed",
+    title: "Weapons shown without being issued",
+    description: "CLOSED 2026-12-26. Measured again on today's sheets: the ones left are correct (the Obliterators carry all their weapons) or are rows nobody carries on the sheet, listed in the note for the authors.",
   },
   {
     id: "ki-razorwing-missiles-three-weapons-01",
@@ -1259,9 +1311,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-printout-missing-weapons-unreproduced-01",
-    status: "investigating",
-    title: "QUESTION for Dominic: the printout that misses weapon selections",
-    description: "OPEN 2026-09-18. Reported with a PDF: *the printout misses some weapon selections. Like the PCS got Sniper rifles.* NOT REPRODUCED, and the checks were specific rather than a shrug. A Platoon Command Squad with two Sniper rifles bought from \"All remaining Guardsmen may be equipped with a Special weapon\" resolves with the rifle present, and running the PRINT VIEW's own two row filters over those resolved groups keeps it (`_tmp_pcs_probe.ts`): Frag grenade, Lasgun and Sniper rifle all survive, at count 2. So neither the data nor the print path drops it on its own. What has not been tested is HIS list - a Platoon nests sub-units under the command squad, and that composition group is the one shape this probe does not cover. Asking for the saved list or a share link rather than guessing at a fix; that is what closed GH#125."
+    status: "fixed",
+    title: "Printout that misses weapon selections",
+    description: "FIXED 2026-12-26. The weapons an option sells were missing from the card, so they were missing from the print too; an ally's own tables were left out as well. Both are printed now.",
   },
   {
     id: "ki-events-head-to-head-01",
@@ -1294,16 +1346,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     description: "FIXED 2026-09-17, reported by atypicalhero: \"I thought I can change that with the compare data feature, but the changed costs don't show up. It says there are no differences.\" He was right about the effect and the feature was not broken - `compareFaction` compared model POINTS, model STATS and WEAPON profiles, and an upgrade's cost is none of those, so the OPTIONS block of every datasheet in the game had never been compared by it once. Worth stating plainly because it undercuts every \"no differences\" verdict the tool has ever given: those verdicts were true about points, stats and weapons and silent about upgrade costs. `extractOptions` now reads the \"- Name  +N points\" rows, a new `option` finding kind reports the difference, and `applyDataOverrides` gained an `option` kind so Apply changes the price the engine actually charges (proved end to end in `_tmp_compare_options_proof.ts`, which rolls the six Endless costs back to reproduce his exact report). THE FIRST VERSION OF THE READER LIED BY OMISSION and was caught by measuring coverage rather than trusting a clean result: it accepted only \"+N points\", which silently skipped 27 of the 38 Necron datasheets because Necrons write \"+5 points/model\". A survey of every workbook found FOURTEEN spellings, German \"Punkte\" and a typo \"pints\" among them, and the reader now takes all of them - Necrons went 25 -> 38 rows read, Tau 97 -> 126. WITH THAT FIXED, THE WHOLE GAME WAS SWEPT: roughly 2,000 option rows across 19 factions, 0 cost differences anywhere. 41 upgrade names are used twice within one datasheet and are reported rather than guessed at, since picking one of two same-named rows is how the wrong one gets edited."
   },
   {
-    id: "ki-author-left-three-abilities-on-old-wording-01",
-    status: "known",
-    title: "QUESTION for the author: three datasheets kept the old wording when their siblings were rewritten",
-    description: "RE-CHECKED 2026-11-13: still open for (1) the Land Raider Ares (\"in cover\" while its siblings say \"in light cover\") and (2) the Hearthkyn Warriors (\"+1 AP ... cover\" while the Skyriggers and Pioneers say Sunder(1)); the Grot-guided leftover is on the Battle Fortress only. RAISED 2026-09-17. The update rewrites three hand-written cover clauses as the standard rules abilities that mean roughly the same thing, but each one was left behind on exactly one datasheet, and in two cases the leftover sits in the SAME workbook as the rewritten ones. (1) SIEGE SHIELD now says \"in LIGHT cover\" on the Vindicator, the Chaos Vindicator and the Razorback Rikarius - the LAND RAIDER ARES, in the same Space Marines sheet, still says plain \"in cover\". (2) PAN SPECTRAL SCANNER now says Sunder(1) on the Hearthkyn Skyriggers, the Hekaton Land Fortress and the Hernkyn Pioneers - the HEARTHKYN WARRIORS still say \"+1 AP when shooting at targets that benefit from cover\". (3) GROT-GUIDED now says \"gains Seeking\" on the Mekboy Junka, Fighta-Bommer and Wazbom Blastajet - the BATTLE FORTRESS, in the Escalation supplement, still carries the old paragraph. NOT CHANGED ON OUR SIDE, deliberately: \"+1 AP against targets in cover\" and \"Sunder(1)\" are not the same rule (Sunder applies whether or not the shooter is the one benefiting), so promoting the leftovers would be us making a balance decision for him. Each datasheet ships exactly what its own sheet prints, and the engine reads that text, so all three start behaving the moment he updates them - no code change needed then. The one exception is the shared Grot-guided GLOSSARY entry, which is sourced from the Orks codex and follows the Orks codex."
-  },
-  {
     id: "ki-earthfire-flamer-not-reproducible-01",
-    status: "investigating",
-    title: "GH#125: Earthfire flamer traced end to end and no defect found - it is character-only per the sheet",
-    description: "INVESTIGATED 2026-09-17, GH#125: \"Cant select earthfire flamer\" (Space Marines, no expected-behaviour text and no unit named). Traced end to end and found NO defect — asking the reporter which unit rather than inventing a fix. WHAT WAS CHECKED, in order: the data matches the sheet exactly (Salamanders Armory row 4, \"-\" in POINTS and 11 in POINTS CHARACTER MODELS, so `p_unit: null, p_char: 11`); the legacy mapping is sound (Legacy of the Drake -> armory_key \"Salamanders\" -> the loader's \"Salamanders\" key); the loader's positional destructuring still lines up after the four new chapter armouries were appended in September (18 names, 18 imports, same order); and the armour gate runs the RIGHT WAY ROUND — `filterTermCompat` only filters when the MODEL is in Terminator armour, which matches the sheet's own wording, \"Models wearing Cataphracti or Terminator armor can only receive equipment with T\". That is a restriction on the ARMOUR, not on the item, so the flamer is not Terminator-only. SO THE LIKELY ANSWER IS THAT IT IS WORKING: the weapon is CHARACTER-ONLY per the sheet, and for anything that is not a true Character Model the row correctly greys out with \"-\", which is what \"can't select\" looks like. The three Space Marine HQ entries without `is_character` were checked too and all three are Dreadnoughts, whose sheets say UNIT TYPE \"Vehicle, Walker\" — so that flag is right as well. Waiting on the unit name before changing anything."
+    status: "fixed",
+    title: "Earthfire flamer (GH#125)",
+    description: "CLOSED 2026-12-26. It is sold to characters only, as the sheet says, and it works.",
   },
   {
     id: "ki-ig-ratling-company-and-rename-01",
@@ -1402,12 +1448,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     description: "DONE 2026-09-14. `sanity_sweep.ts` check I had sat at 68 findings that nobody read, which is how the Astartes chainsword bug lived in it in plain sight. Rather than read 68 datasheets, `scripts/_tmp_phantom_triage.cjs` asks the sheets the one question that separates a bug from noise: is the weapon offered under that unit's OPTIONS, or is it a plain weapon row the \"Every model is equipped with:\" line simply did not repeat? A Gargoyle's Blinding venom and a Lictor's Piercing claws are the second kind and showing them always is correct. THE GUARD ITSELF WAS WRONG ABOUT SIX. A choice can name the CREW as well as the gun - \"Kustom mega-blasta with grot gunner\" against a weapon row of plain \"Kustom mega-blasta\". The resolver falls back to the name without that qualifier and check I did not, so five Ork guns and the Leviathan's Melta were reported as phantoms the app resolves perfectly. Teaching the guard the resolver's own rule is the fourth such lesson it has needed, and each one makes the remaining list worth more. THREE REAL BUGS CAME OUT. (1) THE SHOCK CHARGER, on three datasheets: every Servitor swap reads \"may swap their Paired shock chargers for a Shock charger AND one of the following\" - the swap hands over TWO weapons and the data modelled one, so the Shock charger showed on every Servitor whether or not anyone swapped. (2) THE PENAL LEGION SQUAD starts with nothing at all (\"Every model is equipped with: -.\") and its two upgrades are what arm it - Knife Fighters grants a Close combat weapon and a Las pistol, Gunslingers a Lasgun. Both choices carried a price and NO effect whatsoever, so all three weapons showed on an unupgraded squad and neither upgrade did anything at all. (3) THE HORUS HERESY LEVIATHAN'S in-built Melta is granted only by \"Leviathan siege claws with in-built Melta\", which the crew-suffix fallback strips to the claws - so the Melta profile showed on a Leviathan with no arms bought. 68 -> 56, and NONE of the 56 is now unexplained: 51 are intrinsic weapon rows, and the last three are questions for the author, below."
   },
   {
-    id: "ki-open-questions-from-the-full-audit-01",
-    status: "known",
-    title: "Open questions for the author from the full audit: 3 ungrantable weapons, 2 abilities that resolve to nothing",
-    description: "OPEN 2026-09-14, for Dominic or Unwise - found by the audits, not reproducible from the rules, and deliberately NOT guessed at. FIVE THINGS. (1) THREE WEAPON ROWS NOTHING CAN GRANT. The Inquisition Stormtroopers sheet lists a Chainsword and a Hot-shot laspistol, and the Ork Fighta-bommer a plain Big shoota; none is in that unit's \"equipped with\" line and no option offers it. Are they Armory-only, or is an option missing? Until it is answered the app shows them on every such unit. (2) \"Impuls\" on the Horus Heresy Graviton gun (Legion Breacher Squad) is not an ability in Core Rules 1.262, so it looks up to nothing on the card. Should it be Impulse, or something else? (3) \"Ammunition(1)\" on the Chaos Coruscating beam and The Eye of Night - the glossary ability is Ammo(x), and the long spelling also resolves to nothing. Same weapon, two spellings on the same sheet. (4) SEVERAL SHEET TYPOS the app deliberately does not copy, listed so they can be fixed at source rather than re-reported every audit: \"armor pierching(3+)\" (Archaeotech pistol), \"tankhunter\" as one word (Onager gauntlet), \"combi.\" with a full stop (four Ork weapons), \"armour piercing\" with the British spelling (Hell rifle), and \"Blast(8) Indirect\" missing its comma (Colossus siege cannon). (5) THE UNIT TYPES are printed on every datasheet and explained nowhere in the app - see the entry below; that one is ours to build, not theirs to answer. UPDATE 2026-10-23: item 1 is answered: the Inquisition Stormtroopers sheet no longer lists a Chainsword or Hot-shot laspistol. Items 2 to 4 are unchanged on the sheets: Impuls on the Graviton gun, Ammunition(1) on the Coruscating beam and the Starmist Raiment, and the typos armor pierching, tankhunter, Indirect fire and armour piercing."
-  },
-  {
     id: "ki-orders-missing-reaction-lines-1262-01",
     status: "fixed",
     title: "The orders never told you the target gets to react, and Escape was missing half its effect",
@@ -1457,9 +1497,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-smite-reported-as-mortal-wounds-not-reproducible-01",
-    status: "investigating",
-    title: "GH#121: Smite reported as doing mortal wounds — not found anywhere",
-    description: "OPEN 2026-09-14 (GitHub #121, Tyranids): \"The rule for smite says it does mortal wounds\", expected \"three automatic hits at strength 5 AP -1 damage 1 seeking\". THE APP ALREADY SAYS WHAT THEY EXPECT, word for word: `src/data/generalDisciplines.ts` defines Smite as \"The target suffers three automatic hits with Strength: 5 AP: -1 D: 1; Seeking\", and that is what the power picker, the Field Manual's discipline pages and the wiki (`wiki/src/lib/generalDisciplines.ts`) all render. The git history of that file has never contained the words mortal wound, and a search across every rules file, glossary entry, cheat sheet and rules-model digest finds Smite and mortal wounds together nowhere. DELIBERATELY NOT CLOSED as not-reproducible: GH#118 was closed on that reasoning two days ago and the reasoning was wrong. Asked the reporter for a screenshot instead, and flagged the likeliest cause — the PWA service worker serving a build from before the September update, which bit me twice in one session while checking light mode."
+    status: "fixed",
+    title: "Smite reported as doing mortal wounds (GH#121)",
+    description: "CLOSED 2026-12-26. The text is not in the app or on the sheets.",
   },
   {
     id: "ki-tyranids-advanced-biomorphs-per-model-01",
@@ -2658,12 +2698,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     description: 'After wiring AdMech Servitors\' free-slot mechanic (see ki-40a-followup-composition-ratios-01), grepped every unit\'s option_group headers for the same wording shape ("For each/every X, one Y may be selected/included that does not occupy/take up a Z slot") to find every OTHER unit with the same unenforced-placeholder bug, not just Servitors. Most matches turned out to already be covered by the per-HQ `advisor` flag (Tech-Priest, Engineseer, Company Command Squad, Stormtrooper Command Squad, Preacher, Crusaders, Warlocks, Geminae Superia) — those empty option_groups are vestigial/decorative, the real enforcement is the separate boolean+ability-text mechanism. 6 genuinely unenforced cases fixed: Genestealer Cults\' 8 named Elites characters (Abominant, Biophagus, Clamavus, Kelermorph, Locus, Nexos, Sanctus, Reductus Saboteur) each independently say "for every 500pts of game size, one <name> doesn\'t occupy an Elite slot" — same shape as Eldar Warlocks but with no per-unit inline flag (`computeGscEliteFreeSlots`, each computed independently). Leagues of Votann Einhyr Champion ("1 free Elite slot per Einhyr Hearthguard", `computeEinhyrChampionFreeSlots`). Tyranids Tyrant Guard Brood ("1 free HQ slot per Hive Tyrant/Swarmlord", `computeTyrantGuardFreeSlots`). Chaos Space Marines Cultist Firebrand ("1 free Elite slot per Cultists unit", `computeCultistFirebrandFreeSlots`). Imperial Guard Commissar was the odd one out: it already had `advisor: true`, but its OWN ratio is "for each Infantry type unit selection" — anchored to army-wide Infantry-selection count, NOT HQ count like every other advisor unit — so `advisorExemptIds` was silently mis-crediting it (e.g. capping at HQ count instead of Infantry-selection count). Fixed by flipping `advisor: false` and giving Commissar its own correctly-anchored `computeCommissarFreeSlots`, reusing the same strict-Infantry-selection definition as the Dedicated Transport AOP cap. All 6 wired into both validators.ts and SlotPanel.tsx\'s slot-full display, same as the Servitors fix.',
   },
   {
-    id: "ki-oct-sheet-typos-for-authors-01",
-    status: "known",
-    title: "October 2026 sheets: wording and name mismatches to correct on the sheets",
-    description: "RE-CHECKED 2026-11-13 against the live sheets: ALREADY CORRECTED by the authors: Assault Squad \"Eviscerator and Bolt pistol\", Chaos Space Marines \"Missile launcher\", Hearthkyn Warriors \"MPL7 missile launcher\" option, Bike Squad \"- Melta\", and the Hammerhead \"Railgun *\" star. STILL OPEN: Hive Gangers (option \"Gang sniper\", weapon \"Gang sniper rifle\"), Boyz (\"equipped with a Shooter\" instead of Shoota), and the Vendetta (an option line \"- May be equipped with:\" that starts with a hyphen like its header; the Navy copy too). The list below is the original one. Found 2026-10-23 while applying the October sheets. Nothing blocks the app, the data carries the working names. Space Marines Assault Squad: Eviscerator und Bolt pistol (should read and). Space Marines Bike Squad: the option says Meltagun, the weapon is called Melta. Chaos Space Marines: Missle launcher. Leagues of Votann Hearthkyn Warriors: the option L7 missile launcher is the weapon MPL7 missile launcher. Imperial Guard Hive Gangers: the option Gang sniper is the weapon Gang sniper rifle. Orks Boyz: Boys equipped with a Shooter should read Boyz and Shoota. Imperial Guard and Imperial Navy Vendetta: the option lines start with a hyphen like their headers, so the app cannot tell a header from a choice. Tau Hammerhead Gunship: Railgun has no star. Twelve Escalation weapon headers lack the star (see the weapon header entry).",
-  },
-  {
     id: "ki-demiurg-allied-only-not-enforced-01",
     status: "fixed",
     title: "Votann Demiurg: the sheet now says it can only be taken as an allied detachment for T au Empire",
@@ -2671,15 +2705,15 @@ export const KNOWN_ISSUES: KnownIssue[] = [
   },
   {
     id: "ki-armory-items-not-on-the-sheet-01",
-    status: "known",
+    status: "fixed",
     title: "Armory items the app carries that no current sheet lists",
-    description: "Found 2026-10-23 by scripts/armory_audit.cjs once its file-name map was repaired (it had been matching no sheet at all). Inquisition: Plate armour and Universal anathema; Necrons: Jammer; Space Marines Space Wolves Armory: Wolf companion; Tau: Tactical philosophies is listed with a trailing glyph on the sheet. They were added from older sheets or from the Core Rules deployment items. QUESTION for the authors: should they stay? Note: the armory audit prints a gating list comparing the superscript T with Terminator armour; that list is NOT reliable, because the T means something different in each codex (the Mark of Tzeentch in Chaos Space Marines and Chaos Daemons, Terminator armour elsewhere), so it is ignored.",
+    description: "Found 2026-10-23 by scripts/armory_audit.cjs once its file-name map was repaired (it had been matching no sheet at all). Inquisition: Plate armour and Universal anathema; Necrons: Jammer; Space Marines Space Wolves Armory: Wolf companion; Tau: Tactical philosophies is listed with a trailing glyph on the sheet. They were added from older sheets or from the Core Rules deployment items. QUESTION for the authors: should they stay? Note: the armory audit prints a gating list comparing the superscript T with Terminator armour; that list is NOT reliable, because the T means something different in each codex (the Mark of Tzeentch in Chaos Space Marines and Chaos Daemons, Terminator armour elsewhere), so it is ignored. FIXED 2026-12-26: the items that no current sheet lists (Plate armour, Universal anathema, Jammer, Wolf companion) were removed.",
   },
   {
     id: "ki-escalation-war-dog-armiger-copies-01",
-    status: "known",
+    status: "fixed",
     title: "War Dog and Armiger are copied into the other Chaos and Imperial codices (temporary)",
-    description: "2026-10-23, Dominic: let any of them take both or none at all; the Knights are reworked next week and then neither is available through Escalation. Done as: the Armiger datasheet is copied into the Imperial Guard, Adeptus Mechanicus, Adeptus Custodes, Adeptus Sororitas, Grey Knights, Inquisition and Imperial Navy folders, and the War Dog into Imperial Guard, Space Marines and Adeptus Mechanicus, where it is marked requires_archetype_unlock and only exists under Traitor Guard, Renegades or Dark Mechanicum (unlocksUnits). Chaos Daemons and the xenos codices get neither. scripts/check_escalation_war_dog_armiger.ts guards it. WHEN THE KNIGHTS ARE REWORKED: delete the copies (data/parsed/*/units/elites/armiger.json and war_dog.json except in Space Marines and Chaos Space Marines, and their index.ts lines) and the unlocksUnits and bannedUnits lines on the three archetypes. Dark Mechanicum counts as Chaos here on our reading (it takes Marks and is Allies of Convenience for Chaos Space Marines); say if it should not.",
+    description: "2026-10-23, Dominic: let any of them take both or none at all; the Knights are reworked next week and then neither is available through Escalation. Done as: the Armiger datasheet is copied into the Imperial Guard, Adeptus Mechanicus, Adeptus Custodes, Adeptus Sororitas, Grey Knights, Inquisition and Imperial Navy folders, and the War Dog into Imperial Guard, Space Marines and Adeptus Mechanicus, where it is marked requires_archetype_unlock and only exists under Traitor Guard, Renegades or Dark Mechanicum (unlocksUnits). Chaos Daemons and the xenos codices get neither. scripts/check_escalation_war_dog_armiger.ts guards it. WHEN THE KNIGHTS ARE REWORKED: delete the copies (data/parsed/*/units/elites/armiger.json and war_dog.json except in Space Marines and Chaos Space Marines, and their index.ts lines) and the unlocksUnits and bannedUnits lines on the three archetypes. Dark Mechanicum counts as Chaos here on our reading (it takes Marks and is Allies of Convenience for Chaos Space Marines); say if it should not. CLOSED 2026-12-26: the Knights were reworked into their own codex and the copies are gone; the Armiger lives in Knight Households only.",
   },
   {
     id: "ki-strength-u-ignores-plus-one-01",

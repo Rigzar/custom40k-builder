@@ -6,7 +6,6 @@
  * shops in the Imperial Guard armoury like any other native ally, and it occupies one Heavy Support slot of the army's own AOP.
  */
 import type { Unit } from '../types/data';
-import type { RosterEntry } from '../types/army';
 
 export const IRON_LORD_LEGACY = 'Legacy of the Iron Lord';
 export const IRON_LORD_GUARD_KEY = 'imperial_guard';
@@ -21,5 +20,3 @@ export function ironLordGuardKeys(faction: string | undefined | null, legacy: st
 export function ironLordGuardEligible(u: Pick<Unit, 'is_vehicle'>): boolean {
   return !!u.is_vehicle;
 }
-
-export const isIronLordGuardEntry = (e: Pick<RosterEntry, 'ironLordGuard'>) => !!e.ironLordGuard;

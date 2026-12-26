@@ -10,6 +10,7 @@
 import { FACTION_LOADERS } from '../src/data/loaders';
 import { getAlliableWith } from '../src/data/alliedMatrix';
 import { resolveUnitProfile } from '../src/engine/resolver';
+import { ownAbilityLines } from '../src/lib/battleProfile';
 import { validateArmy } from '../src/engine/validators';
 import { GENERAL_DISCIPLINES } from '../src/data/generalDisciplines';
 type Any = any;
@@ -28,12 +29,7 @@ const eq = (l: string, a: unknown, b: unknown) => { if (JSON.stringify(a) !== JS
     const u = adm.units[unitName];
     const item: Any = { id: 'x', unitName, slot: u.slot, size: 1, optionQty, armory: [], traits: [], powers: [], prayers: [], pacts: [] };
     const st: Any = { army: [item], traits: {}, traitPool: [], archetype: '', legacy: '', legacy2: '', hqMark: '', engagement: 'pitched', pointLimit: 2000, alliedFaction: null, alliedArchetype: null };
-    const hidden: string[] = resolveUnitProfile(item, u, st, adm).hiddenUpgradeAbilityLabels.map((h: string) => h.toLowerCase());
-    // the same comparison UnitCard and PrintView make
-    return u.abilities.filter((ab: string) => {
-      const ci = ab.indexOf(':');
-      return !hidden.includes((ci > 0 ? ab.substring(0, ci) : ab).trim().toLowerCase());
-    }).map((ab: string) => ab.split(/[:\n]/)[0].trim());
+    return ownAbilityLines(u, item, resolveUnitProfile(item, u, st, adm), true).map((ab: string) => ab.split(/[:\n]/)[0].trim());
   };
   const focus = ['Datasmith', 'Enginseer', 'Manipulus', 'Myrmidax', 'Technoarchaeologist', 'Underseer'];
   const tp = (q: Any) => shown('Tech-Priest', q).filter(n => focus.includes(n));

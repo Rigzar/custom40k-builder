@@ -44,8 +44,9 @@ const nameOf = (x: Any) => typeof x === 'string' ? x : x.name;
   const wrong: Record<string, { n: number; ex: string }> = {}; let asked = 0;
 
   // What is meant to differ: "Objective secured!" (an ally can never use it) and the number of abilities it adds to; the badge that says a unit is allied.
-  const EXPECTED = /^\(\d+\)$|^Objective secured!?$|^Effect If an objective is captured or controlled|^(Rule|Abilities|▾)$|^OBJ SEC$|^Allied$/i;
-  const text = (html: string) => html.replace(/ id="[^"]*"/g, '').replace(/<option[^>]*>/g, '<option>').replace(/>/g, '>\n').replace(/</g, '\n<').split('\n').map(s => s.trim()).filter(s => s && !s.startsWith('<')).join('\n');
+  // The printed list writes a unit's abilities on one line, and heads its rules only when there is one to explain.
+  const EXPECTED = /^Description$|^Rules:$|^\(\d+\)$|^Objective secured!?$|^Effect If an objective is captured or controlled|^(Rule|Abilities|▾)$|^OBJ SEC$|^Allied$/i;
+  const text = (html: string) => html.replace(/ id="[^"]*"/g, '').replace(/<option[^>]*>/g, '<option>').replace(/>/g, '>\n').replace(/</g, '\n<').split('\n').map(s => s.trim().replace(/, Objective secured!(?=,|$)/, '')).filter(s => s && !s.startsWith('<')).join('\n');
   /** Labels of the cover page, which gives the allied detachment one line of its own, and the title of the summary page. */
   const COVER = /^(Archetype|Legacy|Traits)$| — Army Overview$/;
   const start = (main: Any, ally: string | null, allyData: Any) => {

@@ -4,7 +4,8 @@ import { localiseAbility } from '../vendor/src/data/coreRules';
 import { ruleTextHtml } from '../lib/glossary';
 import { factionSeeSourcesFor } from '../lib/seeUnits';
 import { findClanIcon } from '../lib/clans';
-import { wn, wp, wd } from '../lib/loc';
+import { wn, wd } from '../lib/loc';
+import { armoryPrice } from '../lib/armoryPrice';
 
 interface Props {
   items: ArmoryItem[];
@@ -13,13 +14,6 @@ const { items } = Astro.props;
 // For "(see Warp Spiders)": the units, drones and disciplines of the faction this page belongs to.
 const seeSources = await factionSeeSourcesFor(Astro.url.pathname);
 
-function pts(item: ArmoryItem): string {
-  const parts: string[] = [];
-  if (item.p_unit != null) parts.push(`${item.p_unit}${wp('/model')}`);
-  if (item.p_char != null) parts.push(`${item.p_char} ${wp('(char)')}`);
-  if (item.p_veh != null) parts.push(`${item.p_veh} ${wp('(veh)')}`);
-  return parts.length > 0 ? parts.join(' · ') : '—';
-}
 ---
 <div class="equipment-grid">
   {items.map(item => {
@@ -29,7 +23,7 @@ function pts(item: ArmoryItem): string {
         <div class="equipment-header">
           {clan && <img src={clan.icon} alt={clan.name} title={clan.name} width="18" height="18" class="clan-icon" />}
           <span class="equipment-name">{wn(item.name)}</span>
-          <span class="equipment-pts">{pts(item)}</span>
+          <span class="equipment-pts">{armoryPrice(item)}</span>
         </div>
         {item.desc && <p class="equipment-desc" set:html={ruleTextHtml(wd(item.desc), seeSources)} />}
       </div>

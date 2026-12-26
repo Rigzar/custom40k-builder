@@ -2,8 +2,12 @@ import { Fragment } from 'react';
 import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
 import { useLanguage, t as tFn, type Language } from '../i18n';
-import { IG_INFANTRY_ORDERS, IG_VEHICLE_ORDERS, IG_LEGACY_ORDERS, type OfficerOrderEntry } from '../engine/codex_imperial_guard/special-abilities';
+import { IG_INFANTRY_ORDERS, IG_VEHICLE_ORDERS, IG_LEGACY_ORDERS, type OfficerOrderEntry } from '../engine/codex_imperial_guard/officerOrders';
 import { nm } from '../utils/localName';
+import { localiseAbility } from '../data/coreRules';
+import { complexityLabel } from '../utils/psychicFormat';
+import { archetypeTablesOf, indexRulesOf } from '../data/factionIndexRules';
+import { getArchetypeRule } from '../engine/archetypes';
 import { usePaperSize, PaperSizeCss, PaperSizeToggle } from './PaperSize';
 import { useArmyStore } from '../store/army';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
@@ -136,7 +140,7 @@ const TURN_TEXT: Record<Language, TurnSeqText> = {
     colRound: 'Round', colDice: 'Dice', colAuto: 'Automatic',
     perDie: '**4+ per die —** one unit from reserve **must** enter, if it can.',
     transports: '**Transports —** the vehicle and its embarked unit count as one reserve; an attached character and its unit also roll just one die together.',
-    arriving: '**Arriving units —** enter from your own board edge and may only be given an Advance or Move & Shoot order that Command Phase, entering **during their activation**.',
+    arriving: '**Arriving units —** enter from your own board edge and may only be given an Advance, Charge or Move & Shoot order that Command Phase, entering **during their activation**: at least half the models touch the edge. They count as having moved 6", but may still make their Advance or Charge move.',
     above2500: "**Above 2500 pts —** get the round's listed dice one extra time per additional 2500 points of game size.",
     initiativeTitle: 'Initiative Phase',
     initiativeRoll: 'Both players roll **2D6**; the higher result gains the initiative and activates the first unit in the Action Phase.',
@@ -149,7 +153,7 @@ const TURN_TEXT: Record<Language, TurnSeqText> = {
     enemyDistance: '**Enemy distance —** stay at least 1" away from enemy models at all times.',
     throughUnits: '**Through other units —** Creatures may move through friendly models; Vehicles (friendly or enemy) must be bypassed instead.',
     mixedUnits: "**Mixed units —** the whole unit uses its most restrictive model's movement limitations (e.g. a Terminator-armoured character joining Infantry stops the unit Advancing or pursuing in melee).",
-    notes: "**Notes:** if both players have units in reserve, the player who won the roll to choose deployment zones resolves their Reinforcement rolls first · see the **Orders** sheet for the 6 Command Phase orders and 4 meta orders, and the **Shooting**/**Melee** sheets for resolving attacks.",
+    notes: "**Notes:** if both players have units in reserve, the player who won the roll to choose deployment zones resolves their Reinforcement rolls first · see the **Orders** sheet for the 6 Command Phase orders and 5 meta orders, and the **Shooting**/**Melee** sheets for resolving attacks.",
   },
   de: {
     title: 'RUNDENABLAUF', subtitle: 'Die Kampfrunde · Verstärkung · Bewegung',
@@ -166,7 +170,7 @@ const TURN_TEXT: Record<Language, TurnSeqText> = {
     colRound: 'Runde', colDice: 'Würfel', colAuto: 'Automatisch',
     perDie: '**4+ pro Würfel —** eine Einheit aus der Reserve **muss** eintreffen, sofern möglich.',
     transports: '**Transporter —** das Fahrzeug und die eingeschiffte Einheit zählen als eine Reserve; ein angeschlossener Charakter und seine Einheit würfeln ebenfalls nur einen gemeinsamen Würfel.',
-    arriving: '**Ankommende Einheiten —** betreten das Feld von der eigenen Tischkante und können in dieser Command-Phase nur einen Advance- oder Move & Shoot-Befehl erhalten und betreten das Feld **während ihrer Aktivierung**.',
+    arriving: '**Ankommende Einheiten —** betreten das Feld von der eigenen Tischkante und können in dieser Command-Phase nur einen Advance-, Charge- oder Move & Shoot-Befehl erhalten und betreten das Feld **während ihrer Aktivierung**: mindestens die Hälfte der Modelle berührt die Kante. Sie gelten als 6" bewegt, dürfen ihre Advance- oder Charge-Bewegung aber noch ausführen.',
     above2500: '**Über 2500 Punkte —** die für die Runde angegebenen Würfel gibt es pro weitere 2500 Punkte Spielgröße ein zusätzliches Mal.',
     initiativeTitle: 'Initiative-Phase',
     initiativeRoll: 'Beide Spieler würfeln **2D6**; das höhere Ergebnis erhält die Initiative und aktiviert die erste Einheit in der Action-Phase.',
@@ -179,7 +183,7 @@ const TURN_TEXT: Record<Language, TurnSeqText> = {
     enemyDistance: '**Abstand zum Gegner —** jederzeit mindestens 1" Abstand zu gegnerischen Modellen einhalten.',
     throughUnits: '**Durch andere Einheiten —** Creatures dürfen durch befreundete Modelle hindurch bewegt werden; Vehicles (befreundete wie gegnerische) müssen stattdessen umgangen werden.',
     mixedUnits: '**Gemischte Einheiten —** die gesamte Einheit übernimmt die Bewegungseinschränkungen ihres restriktivsten Modells (z. B. verhindert ein Charakter in Terminator-Rüstung, der sich einer Infantry-Einheit anschließt, dass diese Advance macht oder im Nahkampf verfolgt).',
-    notes: '**Hinweise:** haben beide Spieler Einheiten in Reserve, löst zuerst der Spieler seine Reinforcement-Würfe aus, der den Wurf um die Aufstellungszonen gewonnen hat · die 6 Command-Phase-Befehle und 4 Meta-Befehle stehen im **Orders**-Blatt, das Auflösen von Angriffen in den Blättern **Shooting**/**Melee**.',
+    notes: '**Hinweise:** haben beide Spieler Einheiten in Reserve, löst zuerst der Spieler seine Reinforcement-Würfe aus, der den Wurf um die Aufstellungszonen gewonnen hat · die 6 Command-Phase-Befehle und 5 Meta-Befehle stehen im **Orders**-Blatt, das Auflösen von Angriffen in den Blättern **Shooting**/**Melee**.',
   },
   es: {
     title: 'SECUENCIA DE TURNO', subtitle: 'La Ronda de Batalla · Refuerzos · Movimiento',
@@ -196,7 +200,7 @@ const TURN_TEXT: Record<Language, TurnSeqText> = {
     colRound: 'Ronda', colDice: 'Dados', colAuto: 'Automático',
     perDie: '**4+ por dado —** una unidad de la reserva **debe** entrar, si puede.',
     transports: '**Transportes —** el vehículo y su unidad embarcada cuentan como una sola reserva; un personaje unido a una unidad también tira un solo dado junto con ella.',
-    arriving: '**Unidades que llegan —** entran desde tu propio borde de mesa y esa Command Phase solo pueden recibir una orden de Advance o Move & Shoot, y entran **durante su activación**.',
+    arriving: '**Unidades que llegan —** entran desde tu propio borde de mesa y esa Command Phase solo pueden recibir una orden de Advance, Charge o Move & Shoot, y entran **durante su activación**: al menos la mitad de los modelos toca el borde. Cuentan como movidas 6", pero aún pueden hacer su movimiento de Advance o de Charge.',
     above2500: '**Por encima de 2500 pts —** se obtienen los dados indicados para la ronda una vez más por cada 2500 puntos adicionales de tamaño de partida.',
     initiativeTitle: 'Fase de Initiative',
     initiativeRoll: 'Ambos jugadores tiran **2D6**; el resultado más alto obtiene la iniciativa y activa la primera unidad en la Action Phase.',
@@ -209,7 +213,7 @@ const TURN_TEXT: Record<Language, TurnSeqText> = {
     enemyDistance: '**Distancia al enemigo —** mantente siempre a al menos 1" de los modelos enemigos.',
     throughUnits: '**A través de otras unidades —** las Creatures pueden moverse a través de modelos amigos; los Vehicles (amigos o enemigos) deben ser rodeados en su lugar.',
     mixedUnits: '**Unidades mixtas —** toda la unidad usa las limitaciones de movimiento de su modelo más restrictivo (p. ej., un personaje con armadura Terminator que se une a una unidad de Infantry le impide hacer Advance o perseguir en combate cuerpo a cuerpo).',
-    notes: '**Notas:** si ambos jugadores tienen unidades en reserva, resuelve primero sus tiradas de Reinforcement el jugador que ganó la tirada para elegir zona de despliegue · las 6 órdenes de Command Phase y las 4 meta-órdenes están en la hoja **Orders**, y cómo resolver ataques en las hojas **Shooting**/**Melee**.',
+    notes: '**Notas:** si ambos jugadores tienen unidades en reserva, resuelve primero sus tiradas de Reinforcement el jugador que ganó la tirada para elegir zona de despliegue · las 6 órdenes de Command Phase y las 5 meta-órdenes están en la hoja **Orders**, y cómo resolver ataques en las hojas **Shooting**/**Melee**.',
   },
   ru: {
     title: 'ПОСЛЕДОВАТЕЛЬНОСТЬ ХОДА', subtitle: 'Раунд боя · Подкрепления · Движение',
@@ -226,7 +230,7 @@ const TURN_TEXT: Record<Language, TurnSeqText> = {
     colRound: 'Раунд', colDice: 'Кубики', colAuto: 'Автоматически',
     perDie: '**4+ на кубик —** один отряд из резерва **должен** выйти, если может.',
     transports: '**Транспорт —** машина и посаженный в неё отряд считаются одним резервом; присоединённый персонаж и его отряд тоже бросают один общий кубик.',
-    arriving: '**Прибывающие отряды —** входят со своего края стола и в эту Command Phase могут получить только приказ Advance или Move & Shoot, входя на поле **во время своей активации**.',
+    arriving: '**Прибывающие отряды —** входят со своего края стола и в эту Command Phase могут получить только приказ Advance, Charge или Move & Shoot, входя на поле **во время своей активации**: не менее половины моделей касается края. Они считаются переместившимися на 6", но ещё могут сделать движение Advance или Charge.',
     above2500: '**Свыше 2500 очк. —** кубики, указанные для раунда, бросаются ещё раз за каждые дополнительные 2500 очков размера игры.',
     initiativeTitle: 'Фаза Initiative',
     initiativeRoll: 'Оба игрока бросают **2D6**; больший результат получает инициативу и активирует первый отряд в Action Phase.',
@@ -239,7 +243,7 @@ const TURN_TEXT: Record<Language, TurnSeqText> = {
     enemyDistance: '**Дистанция до врага —** всегда держитесь минимум в 1" от вражеских моделей.',
     throughUnits: '**Сквозь другие отряды —** Creatures могут проходить сквозь дружественные модели; Vehicles (дружественные и вражеские) нужно обходить.',
     mixedUnits: '**Смешанные отряды —** весь отряд использует ограничения движения своей самой ограниченной модели (напр., персонаж в терминаторской броне, присоединившийся к Infantry, не даёт отряду делать Advance или преследовать в ближнем бою).',
-    notes: '**Примечания:** если у обоих игроков есть отряды в резерве, первым бросает на Reinforcement игрок, выигравший бросок на выбор зон расстановки · 6 приказов Command Phase и 4 мета-приказа смотрите на листе **Orders**, а розыгрыш атак — на листах **Shooting**/**Melee**.',
+    notes: '**Примечания:** если у обоих игроков есть отряды в резерве, первым бросает на Reinforcement игрок, выигравший бросок на выбор зон расстановки · 6 приказов Command Phase и 5 мета-приказов смотрите на листе **Orders**, а розыгрыш атак — на листах **Shooting**/**Melee**.',
   },
   ja: {
     title: 'ターンの流れ', subtitle: 'バトルラウンド · 増援 · 移動',
@@ -256,7 +260,7 @@ const TURN_TEXT: Record<Language, TurnSeqText> = {
     colRound: 'ラウンド', colDice: 'ダイス', colAuto: '自動',
     perDie: '**ダイス1個につき4+ —** 予備の部隊1つが、可能であれば進入**しなければならない**。',
     transports: '**輸送 —** 車両と搭乗中の部隊は1つの予備として数える。合流したキャラクターとその部隊も、合わせて1個のダイスを振る。',
-    arriving: '**到着する部隊 —** 自軍のテーブル端から進入し、その Command Phase には Advance または Move & Shoot の命令のみ与えられ、**起動中に**進入する。',
+    arriving: '**到着する部隊 —** 自軍のテーブル端から進入し、その Command Phase には Advance、Charge、Move & Shoot の命令のみ与えられ、**起動中に**進入する：モデルの半数以上が端に接触すること。6" 移動した扱いになるが、Advance または Charge の移動は行える。',
     above2500: '**2500pts超 —** ゲーム規模が2500ポイント増えるごとに、そのラウンドに記載されたダイスをもう1回得る。',
     initiativeTitle: 'Initiative フェイズ',
     initiativeRoll: '両プレイヤーが **2D6** を振る。高い方がイニシアチブを得て、Action Phase で最初の部隊を起動する。',
@@ -269,7 +273,7 @@ const TURN_TEXT: Record<Language, TurnSeqText> = {
     enemyDistance: '**敵との距離 —** 常に敵モデルから1"以上離れること。',
     throughUnits: '**他の部隊を通過 —** Creature は味方モデルを通過して移動できる。Vehicle（味方も敵も）は迂回しなければならない。',
     mixedUnits: '**混成部隊 —** 部隊全体が最も制限の厳しいモデルの移動制限に従う（例：Infantry に合流したターミネイター・アーマーのキャラクターは、部隊が Advance したり近接で追撃したりするのを妨げる）。',
-    notes: '**備考：** 両プレイヤーに予備の部隊がある場合、配置エリアの選択ロールに勝ったプレイヤーが先に Reinforcement のロールを解決する · Command Phase の6つの命令と4つのメタ命令は **Orders** シート、攻撃の解決は **Shooting**／**Melee** シートを参照。',
+    notes: '**備考：** 両プレイヤーに予備の部隊がある場合、配置エリアの選択ロールに勝ったプレイヤーが先に Reinforcement のロールを解決する · Command Phase の6つの命令と5つのメタ命令は **Orders** シート、攻撃の解決は **Shooting**／**Melee** シートを参照。',
   },
 };
 
@@ -926,7 +930,7 @@ const PSYCHIC_TEXT: Record<Language, PsychicText> = {
     man5: "Known powers are on the profile — General Disciplines + your Codex's.",
     dispelTitle: 'Dispel & targets',
     dis1: '**Dispel —** an enemy psyker within **24"** rolls **2D6, must beat the cast result**. Dispelled = no effect (still counts as manifested for Force weapons).',
-    dis2: '**In melee —** psykers in melee cast only **Basic** powers (Initiative phase); targets = self or units in that same melee.',
+    dis2: '**In melee —** psykers in melee cast only **Basic** powers (at their Initiative step); targets = self or units in that same melee. Psykers outside a melee cannot target units in it with **Witchfire** powers.',
     dis3: '**Targets —** Self · Friendly unit (or the caster + attached) · Enemy unit (incl. attached characters).',
     perilsTitle: 'Perils of the Warp — on a double 1 or double 6, roll D6',
     perils: [
@@ -937,7 +941,7 @@ const PSYCHIC_TEXT: Record<Language, PsychicText> = {
       ['5', 'Empyrian Aftermath', 'Ld test: fail = 1 MW.'],
       ['6', 'Warp Boost', 'Ld test: pass = +1 to hit & +1 to wound until end of next activation; fail = 1 MW.'],
     ],
-    notes: '**Notes:** use **Leadership 10** for Perils tests · **Brotherhood of Psykers** (2+ such models) gives **+1 to all cast and dispel rolls**.',
+    notes: '**Notes:** a vehicle uses **Leadership 10** for Perils tests and loses a **Hull Point** instead of a Mortal Wound (MW) · **Brotherhood of Psykers** (2+ such models) gives **+1 to all cast and dispel rolls**.',
   },
   de: {
     title: 'PSIONISCHE KRÄFTE', subtitle: 'Manifest · Dispel · Perils of the Warp',
@@ -949,7 +953,7 @@ const PSYCHIC_TEXT: Record<Language, PsychicText> = {
     man5: 'Bekannte Kräfte stehen im Profil — General Disciplines + die des eigenen Codex.',
     dispelTitle: 'Dispel & Ziele',
     dis1: '**Dispel —** ein gegnerischer Psyker innerhalb von **24"** würfelt **2D6 und muss das Cast-Ergebnis übertreffen**. Dispelled = keine Wirkung (zählt für Force weapons trotzdem als manifestiert).',
-    dis2: '**Im Nahkampf —** Psyker im Nahkampf wirken nur **Basic**-Kräfte (Initiative-Phase); Ziele = sich selbst oder Einheiten in demselben Nahkampf.',
+    dis2: '**Im Nahkampf —** Psyker im Nahkampf wirken nur **Basic**-Kräfte (in ihrem Initiative-Schritt); Ziele = sich selbst oder Einheiten in demselben Nahkampf. Psyker außerhalb eines Nahkampfs dürfen Einheiten darin nicht mit **Witchfire**-Kräften als Ziel wählen.',
     dis3: '**Ziele —** sich selbst · befreundete Einheit (oder der Wirker + angeschlossen) · gegnerische Einheit (inkl. angeschlossener Charaktere).',
     perilsTitle: 'Perils of the Warp — bei einem Pasch aus 1en oder 6en, D6 würfeln',
     perils: [
@@ -960,7 +964,7 @@ const PSYCHIC_TEXT: Record<Language, PsychicText> = {
       ['5', 'Empyrisches Nachbeben', 'Ld-Test: fehlgeschlagen = 1 MW.'],
       ['6', 'Warp-Schub', 'Ld-Test: bestanden = +1 auf Treffer- & Verwundungswürfe bis zum Ende der nächsten Aktivierung; fehlgeschlagen = 1 MW.'],
     ],
-    notes: '**Hinweise:** für Perils-Tests wird **Leadership 10** verwendet · **Brotherhood of Psykers** (2+ solche Modelle) gibt **+1 auf alle Cast- und Dispel-Würfe**.',
+    notes: '**Hinweise:** ein Fahrzeug nutzt für Perils-Tests **Leadership 10** und verliert statt einer Mortal Wound (MW) einen **Hull Point** · **Brotherhood of Psykers** (2+ solche Modelle) gibt **+1 auf alle Cast- und Dispel-Würfe**.',
   },
   es: {
     title: 'PODERES PSÍQUICOS', subtitle: 'Manifest · Dispel · Perils of the Warp',
@@ -972,7 +976,7 @@ const PSYCHIC_TEXT: Record<Language, PsychicText> = {
     man5: 'Los poderes conocidos están en el perfil — General Disciplines + los de tu Codex.',
     dispelTitle: 'Dispel y objetivos',
     dis1: '**Dispel —** un psyker enemigo a **24"** o menos tira **2D6 y debe superar el resultado de cast**. Dispelled = sin efecto (aun así cuenta como manifestado para las Force weapons).',
-    dis2: '**En combate cuerpo a cuerpo —** los psykers en melee solo lanzan poderes **Basic** (fase de Initiative); objetivos = ellos mismos o unidades en ese mismo combate.',
+    dis2: '**En combate cuerpo a cuerpo —** los psykers en melee solo lanzan poderes **Basic** (en su paso de Initiative); objetivos = ellos mismos o unidades en ese mismo combate. Los psykers fuera de un combate no pueden elegir como objetivo a unidades trabadas en él con poderes **Witchfire**.',
     dis3: '**Objetivos —** él mismo · unidad amiga (o el lanzador + unido) · unidad enemiga (incl. personajes unidos).',
     perilsTitle: 'Perils of the Warp — con un doble 1 o doble 6, tira D6',
     perils: [
@@ -983,7 +987,7 @@ const PSYCHIC_TEXT: Record<Language, PsychicText> = {
       ['5', 'Secuela Empírea', 'Test de Ld: fallado = 1 MW.'],
       ['6', 'Impulso del Warp', 'Test de Ld: superado = +1 para impactar y +1 para herir hasta el final de la próxima activación; fallado = 1 MW.'],
     ],
-    notes: '**Notas:** para los tests de Perils se usa **Leadership 10** · **Brotherhood of Psykers** (2+ de esos modelos) da **+1 a todas las tiradas de cast y dispel**.',
+    notes: '**Notas:** un vehículo usa **Leadership 10** en los tests de Perils y pierde un **Hull Point** en lugar de sufrir una Mortal Wound (MW) · **Brotherhood of Psykers** (2+ de esos modelos) da **+1 a todas las tiradas de cast y dispel**.',
   },
   ru: {
     title: 'ПСИОНИЧЕСКИЕ СИЛЫ', subtitle: 'Manifest · Dispel · Perils of the Warp',
@@ -995,7 +999,7 @@ const PSYCHIC_TEXT: Record<Language, PsychicText> = {
     man5: 'Известные силы указаны в профиле — General Disciplines + силы вашего Кодекса.',
     dispelTitle: 'Dispel и цели',
     dis1: '**Dispel —** вражеский псайкер в пределах **24"** бросает **2D6 и должен превзойти результат сотворения**. Развеяно = нет эффекта (для оружия Force всё равно считается проявленным).',
-    dis2: '**В ближнем бою —** псайкеры в ближнем бою творят только **Basic** силы (фаза Initiative); цели = он сам или отряды в том же ближнем бою.',
+    dis2: '**В ближнем бою —** псайкеры в ближнем бою творят только **Basic** силы (на своём шаге Initiative); цели = он сам или отряды в том же ближнем бою. Псайкеры вне ближнего боя не могут выбирать целью отряды в нём силами **Witchfire**.',
     dis3: '**Цели —** Сам · Дружественный отряд (или заклинатель + присоединённые) · Вражеский отряд (включая присоединённых персонажей).',
     perilsTitle: 'Perils of the Warp — при дубле 1 или дубле 6 бросьте D6',
     perils: [
@@ -1006,7 +1010,7 @@ const PSYCHIC_TEXT: Record<Language, PsychicText> = {
       ['5', 'Empyrian Aftermath', 'Проверка Ld: провал = 1 MW.'],
       ['6', 'Warp Boost', 'Проверка Ld: успех = +1 на попадание и +1 на ранение до конца следующей активации; провал = 1 MW.'],
     ],
-    notes: '**Примечания:** для проверок Perils используйте **Leadership 10** · **Brotherhood of Psykers** (2+ таких моделей) даёт **+1 ко всем броскам сотворения и развеивания**.',
+    notes: '**Примечания:** техника использует **Leadership 10** для проверок Perils и теряет **Hull Point** вместо Mortal Wound (MW) · **Brotherhood of Psykers** (2+ таких моделей) даёт **+1 ко всем броскам сотворения и развеивания**.',
   },
   ja: {
     title: 'サイキック・パワー', subtitle: 'Manifest · Dispel · Perils of the Warp',
@@ -1018,7 +1022,7 @@ const PSYCHIC_TEXT: Record<Language, PsychicText> = {
     man5: '習得済みのパワーはプロファイルに記載 — General Disciplines とコデックスのもの。',
     dispelTitle: 'Dispel と目標',
     dis1: '**Dispel —** **24"**以内の敵サイカーが **2D6 を振り、発動の結果を上回らねばならない**。打ち消された場合は効果なし（Force 武器にとっては発動済みとして扱う）。',
-    dis2: '**近接戦闘中 —** 近接中のサイカーは **Basic** パワーのみ発動可（Initiative フェイズ）。目標は自身か同じ近接戦闘内の部隊。',
+    dis2: '**近接戦闘中 —** 近接中のサイカーは **Basic** パワーのみ発動可（自分の Initiative ステップ）。目標は自身か同じ近接戦闘内の部隊。近接戦闘の外にいるサイカーは、戦闘中の部隊を **Witchfire** パワーの目標にできない。',
     dis3: '**目標 —** 自身 · 味方部隊（または術者＋合流中のキャラクター）· 敵部隊（合流中のキャラクターを含む）。',
     perilsTitle: 'Perils of the Warp — ゾロ目の1または6で D6 を振る',
     perils: [
@@ -1029,7 +1033,7 @@ const PSYCHIC_TEXT: Record<Language, PsychicText> = {
       ['5', 'Empyrian Aftermath', 'Ld テスト：失敗 = 1 MW。'],
       ['6', 'Warp Boost', 'Ld テスト：成功 = 次の起動終了まで命中 +1 とウーンド +1、失敗 = 1 MW。'],
     ],
-    notes: '**備考：** Perils のテストには **Leadership 10** を使用 · **Brotherhood of Psykers**（該当モデル2体以上）は**すべての発動・Dispel ロールに +1**。',
+    notes: '**備考：** 車両は Perils のテストに **Leadership 10** を使い、Mortal Wound（MW）の代わりに **Hull Point** を失う · **Brotherhood of Psykers**（該当モデル2体以上）は**すべての発動・Dispel ロールに +1**。',
   },
 };
 
@@ -1115,7 +1119,7 @@ const COMMAND_ORDERS: Record<Language, OrderEntry[]> = {
         'Ranged targets may make use of the "Take Cover" meta order.',
         'It may fire Assault, Pistol, and Grenade weapons with a –1 to hit penalty after moving.',
         'It may declare any number of enemy units it can see as targets for a Charge move.',
-        'Charge targets may make use of "Defensive Fire" or "Hold your Ground" meta orders.',
+        'Charge targets may make use of "Counter-Attack", "Defensive Fire" or "Hold your Ground" meta orders.',
         'It may make a further, up to 6" Charge move in a straight line, if it can get into direct base contact with any of these enemy units.',
         'It must select either +1 Attack or +1 Initiative for all models as a Charge bonus.',
         'It resolves the Fight order.',
@@ -1187,7 +1191,7 @@ const COMMAND_ORDERS: Record<Language, OrderEntry[]> = {
         'Fernkampfziele dürfen den Meta-Befehl "Take Cover" nutzen.',
         'Sie darf nach der Bewegung Assault-, Pistol- und Grenade-Waffen mit –1 auf den Trefferwurf abfeuern.',
         'Sie darf eine beliebige Anzahl sichtbarer gegnerischer Einheiten als Ziele für eine Charge-Bewegung erklären.',
-        'Charge-Ziele dürfen die Meta-Befehle "Defensive Fire" oder "Hold your Ground" nutzen.',
+        'Charge-Ziele dürfen die Meta-Befehle "Counter-Attack", "Defensive Fire" oder "Hold your Ground" nutzen.',
         'Sie darf zusätzlich eine Charge-Bewegung von bis zu 6" in gerader Linie machen, wenn sie dadurch direkten Base Contact mit einer dieser gegnerischen Einheiten erreichen kann.',
         'Sie muss für alle Modelle entweder +1 Attack oder +1 Initiative als Charge-Bonus wählen.',
         'Sie löst den Fight-Befehl auf.',
@@ -1259,7 +1263,7 @@ const COMMAND_ORDERS: Record<Language, OrderEntry[]> = {
         'Los objetivos a distancia pueden usar la meta orden "Take Cover".',
         'Puede disparar armas Assault, Pistol y Grenade con –1 para impactar tras moverse.',
         'Puede declarar como objetivo de un movimiento de Charge a cualquier número de unidades enemigas que pueda ver.',
-        'Los objetivos de la Charge pueden usar las meta órdenes "Defensive Fire" o "Hold your Ground".',
+        'Los objetivos de la Charge pueden usar las meta órdenes "Counter-Attack", "Defensive Fire" o "Hold your Ground".',
         'Puede hacer además un movimiento de Charge de hasta 6" en línea recta, si con ello puede entrar en base contact directo con alguna de esas unidades enemigas.',
         'Debe elegir +1 Attack o +1 Initiative para todos sus modelos como bono de Charge.',
         'Resuelve la orden Fight.',
@@ -1331,7 +1335,7 @@ const COMMAND_ORDERS: Record<Language, OrderEntry[]> = {
         'Цели дальних атак могут использовать мета-приказ «Take Cover».',
         'После движения может стрелять из оружия Assault, Pistol и Grenade со штрафом –1 на попадание.',
         'Может объявить любое число видимых вражеских отрядов целями движения Charge.',
-        'Цели Charge могут использовать мета-приказы «Defensive Fire» или «Hold your Ground».',
+        'Цели Charge могут использовать мета-приказы «Counter-Attack», «Defensive Fire» или «Hold your Ground».',
         'Может совершить дополнительное движение Charge до 6" по прямой, если сможет войти в прямой контакт баз с любым из этих вражеских отрядов.',
         'Должен выбрать для всех моделей бонус Charge: либо +1 Attack, либо +1 Initiative.',
         'Выполняет приказ Fight.',
@@ -1403,7 +1407,7 @@ const COMMAND_ORDERS: Record<Language, OrderEntry[]> = {
         '遠距離の目標はメタ命令「Take Cover」を使用できる。',
         '移動後、Assault、Pistol、Grenade 武器を命中 –1 のペナルティで撃てる。',
         '視認できる任意の数の敵部隊を Charge 移動の目標に宣言できる。',
-        'Charge の目標はメタ命令「Defensive Fire」または「Hold your Ground」を使用できる。',
+        'Charge の目標はメタ命令「Counter-Attack」「Defensive Fire」または「Hold your Ground」を使用できる。',
         'これらの敵部隊のいずれかと直接ベース接触できるなら、直線で追加の最大6" Charge 移動を行える。',
         'Charge ボーナスとして、全モデルに +1 Attack か +1 Initiative のいずれかを選ばなければならない。',
         'Fight 命令を解決する。',
@@ -1905,22 +1909,22 @@ const FACTION_REF_TEXT: Record<Language, {
 /** One prayer / pact / power, printed with every field the codex gives it. */
 function PowerEntry({ p, T }: { p: Power; T: typeof FACTION_REF_TEXT['en'] }) {
   const meta = [
-    p.type,
-    p.range && p.range !== '-' ? `${T.range}: ${p.range}` : null,
+    p.type ? localiseAbility(p.type) : null,
+    p.range && p.range !== '-' ? `${T.range}: ${localiseAbility(p.range)}` : null,
     p.cast_value ? `${T.cast}: ${p.cast_value}` : null,
-    p.target ? `${T.target}: ${p.target}` : null,
-    p.duration ? `${T.duration}: ${p.duration}` : null,
-    p.complexity ? `${T.complexity}: ${p.complexity}` : null,
+    p.target ? `${T.target}: ${localiseAbility(p.target)}` : null,
+    p.duration ? `${T.duration}: ${localiseAbility(p.duration)}` : null,
+    p.complexity ? `${T.complexity}: ${complexityLabel(p.complexity)}` : null,
   ].filter(Boolean).join('  ·  ');
   return (
     <div style={{ marginBottom: 10, paddingLeft: 12, borderLeft: `3px solid ${ACCENT}44`, breakInside: 'avoid' }}>
-      <div style={{ fontWeight: 700, fontSize: '0.92rem', color: ACCENT }}>{p.name}</div>
+      <div style={{ fontWeight: 700, fontSize: '0.92rem', color: ACCENT }}>{nm(p.name)}</div>
       {meta && (
         <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.04em', color: MUTED, marginTop: 1 }}>
           {meta}
         </div>
       )}
-      {p.effect && <div style={{ fontSize: '0.86rem', lineHeight: 1.4, marginTop: 3 }}>{p.effect}</div>}
+      {p.effect && <div style={{ fontSize: '0.86rem', lineHeight: 1.4, marginTop: 3, whiteSpace: 'pre-line' }}>{localiseAbility(p.effect)}</div>}
     </div>
   );
 }
@@ -1968,7 +1972,7 @@ function DisciplineSheet({ lang, name, powers, general }:
     { lang: Language; name: string; powers: Power[]; general?: boolean }) {
   const T = FACTION_REF_TEXT[lang];
   return (
-    <RefCard title={general ? T.genTitle : T.discTitle} sub={name}>
+    <RefCard title={general ? T.genTitle : T.discTitle} sub={nm(name)}>
       {powers.map(p => <PowerEntry key={p.name} p={p} T={T} />)}
     </RefCard>
   );
@@ -1978,7 +1982,7 @@ function DisciplineSheet({ lang, name, powers, general }:
  * Imperial Guard Officer Orders: the 9 infantry/creature and 3 vehicle orders plus the one Legacy
  * order the army's Legacy unlocks. They were only on the Print View, so a Guard player looking at
  * the Field Manual (or anywhere else in the app) found no trace of them. Texts are the sheet's own,
- * verbatim (English); the headings follow the sheet's "Infantry (Creatures)" / "Vehicles" split,
+ * translated like every other sheet text; the headings follow the sheet's "Infantry (Creatures)" / "Vehicles" split,
  * which tells a reader which orders a vehicle may be given.
  */
 function OfficerOrdersSheet({ lang, legacy, legacy2 }: { lang: Language; legacy: string; legacy2: string }) {
@@ -1998,10 +2002,24 @@ function OfficerOrdersSheet({ lang, legacy, legacy2 }: { lang: Language; legacy:
               <div style={{ fontWeight: 700, fontSize: '0.92rem', color: ACCENT }}>
                 {nm(o.name)}{o.legacyGrant ? <span style={{ fontWeight: 400, color: MUTED }}> ({o.legacyGrant})</span> : null}
               </div>
-              <div style={{ fontSize: '0.78rem', fontStyle: 'italic', color: MUTED, marginTop: 1 }}>{o.when}</div>
-              <div style={{ fontSize: '0.86rem', lineHeight: 1.4, marginTop: 2 }}>{o.effect}</div>
+              <div style={{ fontSize: '0.78rem', fontStyle: 'italic', color: MUTED, marginTop: 1 }}>{localiseAbility(o.when)}</div>
+              <div style={{ fontSize: '0.86rem', lineHeight: 1.4, marginTop: 2 }}>{localiseAbility(o.effect)}</div>
             </div>
           ))}
+        </div>
+      ))}
+    </RefCard>
+  );
+}
+
+/** The army's own rules with the tables the codex prints for them: Acts of Faith, Canticles, Ramshackle, the Daemonkin table of each god... */
+function ArmyTablesSheet({ lang, tables }: { lang: Language; tables: { name: string; lines: string[] }[] }) {
+  return (
+    <RefCard title={tFn(lang, 'prArmyRules')} sub={tables.map(x => nm(x.name)).join(' · ')}>
+      {tables.map(x => (
+        <div key={x.name} style={{ marginBottom: 12 }}>
+          <SectionTitle>{nm(x.name)}</SectionTitle>
+          {x.lines.map(l => <div key={l} style={{ fontSize: '0.86rem', lineHeight: 1.4, marginBottom: 5, whiteSpace: 'pre-line' }}>{localiseAbility(l)}</div>)}
         </div>
       ))}
     </RefCard>
@@ -2021,6 +2039,11 @@ export function CheatSheetModal({ onClose }: { onClose: () => void }) {
   const data: FactionData = useArmyStore(s => s.data);
   const legacy = useArmyStore(s => s.legacy);
   const legacy2 = useArmyStore(s => s.legacy2);
+  const archetype = useArmyStore(s => s.archetype);
+  const armyTables = data ? [
+    ...indexRulesOf(data, getArchetypeRule(archetype)?.alliedFaction).filter(r => r.more?.length).map(r => ({ name: r.name, lines: [r.text, ...r.more!] })),
+    ...archetypeTablesOf(data.faction, archetype).map(x => ({ name: `${x.name} (${x.mark})`, lines: x.lines })),
+  ] : [];
   const prayers = data?.prayers ?? [];
   const pacts = data?.pacts ?? [];
   const disciplines = Object.entries(data?.disciplines ?? {}).filter(([, ps]) => ps.length > 0);
@@ -2073,6 +2096,7 @@ export function CheatSheetModal({ onClose }: { onClose: () => void }) {
             <PageSection><OfficerOrdersSheet lang={language} legacy={legacy} legacy2={legacy2} /></PageSection>
           )}
           {/* Faction reference — only the pages the loaded army actually has. */}
+          {armyTables.length > 0 && <PageSection><ArmyTablesSheet lang={language} tables={armyTables} /></PageSection>}
           {prayers.length > 0 && (
             <PageSection><PrayersSheet lang={language} prayers={prayers} /></PageSection>
           )}

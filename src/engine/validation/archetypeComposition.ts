@@ -12,6 +12,7 @@ import { resolveUnit } from '../points';
 import { findArmoryItem } from '../loadout';
 import { movementBlockReason } from '../transportGate';
 import { ASSASSIN_NAMES } from '../slotUsage';
+import { allMarksOf } from '../marks';
 
 type Key = Parameters<typeof t>[1];
 type Translate = (key: Key, vars?: Record<string, string | number>) => string;
@@ -124,6 +125,7 @@ export function validateArchetypeComposition(rule: ArchetypeRule, state: ArmySta
     for (const item of units) {
       const u = resolveUnit(item, data);
       if (!u) continue;
+      if (allMarksOf(item, u)) continue;   // it has this one too
       const wrong = u.locked_mark ?? item.mark;
       if (wrong && wrong !== rule.forcedMark) say('valArchetypeForcedMarkConflict', { unit: item.unitName, lockedMark: wrong, forcedMark: rule.forcedMark });
       else if (!wrong && u.option_groups.some(g => g.constraint?.type === 'mark')) {

@@ -1,9 +1,8 @@
 import type { Unit, OptionGroup, FactionData } from '../types/data';
 import type { RosterEntry, ArmorySelection } from '../types/army';
 import { findArmoryItem } from '../engine/resolver';
-import { hasAllMarksVariant } from '../engine/slotOverrides';
+import { marksOf } from '../engine/marks';
 import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
-import { CHAOS_MARKS_GOD } from '../types/keywords';
 
 /**
  * Gate for switching OFF an upgrade that is the only thing granting a unit Armory access.
@@ -123,16 +122,10 @@ export function repairOrphanedArmory(entry: RosterEntry, unit: Unit, data?: Fact
  */
 const MARK_ARMOURY_SOURCE = /^(Khorne|Nurgle|Slaanesh|Tzeentch) Armoury$/;
 
-function marksHeld(entry: Pick<RosterEntry, 'mark' | 'blackCrusadeHQ' | 'optionQty'>, unit: Unit | undefined): Set<string> {
-  if (entry.blackCrusadeHQ || (unit && hasAllMarksVariant(entry as RosterEntry, unit))) return new Set(CHAOS_MARKS_GOD);
-  const m = unit?.locked_mark ?? entry.mark;
-  return new Set(m ? [m] : []);
-}
-
 /** The Mark-armoury purchases that the entry's current Marks no longer allow. */
 export function markArmoryLost(entry: RosterEntry, unit: Unit | undefined): ArmorySelection[] {
   if (!entry.armory?.length) return [];
-  const held = marksHeld(entry, unit);
+  const held = new Set<string>(marksOf(entry, unit));
   return entry.armory.filter(a => {
     const m = MARK_ARMOURY_SOURCE.exec(a.source);
     return !!m && !held.has(m[1]);

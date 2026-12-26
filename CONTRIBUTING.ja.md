@@ -222,7 +222,7 @@ JSONだけでは選択可能になるだけで、他には何も起きません�
 （「Alaitoc only.」「Ymyr Conglomerate only.」）を持ち、条件はレガシー自身の説明から導かれます — なので両方の文を書かれたとおりに正確に写す必要があります。
 
 **勢力まるごと**はデータを置くだけでは済みません：専用のフォルダ、`src/data/loaders.ts` のローダーのエントリ、
-`src/data/alliedMatrix.ts` の同盟マトリクスの行と列が必要です。始める前にissueを開いてください。
+`src/data/alliedMatrixTable.ts` (+ `FACTION_TO_CODE`, `alliedMatrix.ts`) の同盟マトリクスの行と列が必要です。始める前にissueを開いてください。
 
 ### アーモリーファイルの構造
 
@@ -429,10 +429,14 @@ scripts/        開発ツールとガード（.gitignore対象；中核部分は
 | `validation/platoonRatios.ts` | 帝国防衛軍の Platoon の編成比率(ki-45b) |
 | `archetypes/base.ts` | `ArchetypeRule` の形（アーキタイプが設定できるすべてのフラグ）＋デフォルトの `BASE` — 全勢力で共通 |
 | `archetypes/index.ts` | `ARCHETYPE_RULES` — 全勢力の全アーキタイプを名前で引く |
-| `legacies.ts` | `legacyPowers(codex, legacies)`：各レガシーが全サイカーに与えるサイキックパワーを、その文章から読み取ります；`isLegacyPowerList`：それらのパワーが載っているグループで、選択できるディシプリンではありません；`getLegacyStructuredNotes(faction, name)` は各勢力の `codex_<faction>/legacies.ts` を読みます |
-| `codex_<faction>/` | 勢力ごとのエンジンモジュール（勢力に1つ） — その勢力のエンジンのファイルはすべてここにあります：`legacies.ts`、`traits.ts`、`resolver.ts`、`validator.ts`、`archetypes/{index.ts,rules.ts}`（勢力が必要とする場合）、さらに `special-abilities.ts`（勢力のルールを一字一句そのまま保持し、`scripts/audit_faction_rule_coverage.cjs` が読む）と監査用の参照 `digest.md` |
+| `legacies.ts` | `legacyPowers(codex, legacies)`：各レガシーが全サイカーに与えるサイキックパワーを、その文章から読み取ります；`isLegacyPowerList`：それらのパワーが載っているグループで、選択できるディシプリンではありません |
+| `codex_<faction>/` | 勢力ごとのエンジンモジュール（勢力に1つ） — その勢力のエンジンのファイルはすべてここにあります：`legacies.ts`、`traits.ts`、`resolver.ts`、`validator.ts`、`archetypes/{index.ts,rules.ts}`（勢力が必要とする場合）と監査用の参照 `digest.md`。勢力のルール自体は、シートから生成される `src/data/factionIndexRules.ts` にあります |
 | `dataOverrides.ts` | 読み込み時に適用される管理者の修正；シートが書く勢力では無視される（シートが優先） |
-| `slotOverrides.ts` | ロスターのエントリに依存するスロット／バリアントのルール（`hasAllMarksVariant`、`ascendedKeywordLine`、…） |
+| `slotOverrides.ts` | ロスターのエントリに依存するスロット／バリアントのルール（`ascendedKeywordLine`、…） |
+| `marks.ts` | ユニットが持つMarks of Chaos（`marksOf`、`allMarksOf`、`hasAllMarksVariant`） |
+| `itemPrice.ts` | この購入者にとってのArmoryアイテムの価格：価格列を選ぶ唯一の場所 |
+| `codex_imperial_guard/officerOrders.ts` | Imperial Guardの士官のOrders（シートと同じ分類） |
+| `grantText.ts` | ルール文が持ち主に常に与えるものと、一時的または他者に与えるものの判定 |
 | `skirmishRules.ts`, `navyRules.ts`, `legendaryRetinue.ts` | Skirmish の同盟軍編成（Troops 1 + Elite / Fast Attack / Heavy Support のいずれか最大 1、`skirmish: true` のアーキタイプ）、Imperial Navy の「Warrant of Trade」（同盟軍の枠 ×2）、Legendary Retinue（Navy / Inquisition の HQ：他コーデックスの HQ 歩兵モデルを最大 4 体、HQ 枠 1 つで）; `skirmishPrintedStats` / `skirmishBarredAtStart`：Skirmish の上限（2+アーマーセーブ、4+ウォード、タフネス9以上、装甲値35以上）のうちデータシートで決まる部分。バリデーターとこのスイッチで共用し、食い違わないようにしている。 |
 | `transportGate.ts`、`deploymentUpgrades.ts`、`traitEffects.ts`、`engagements.ts`、`sourceCompare.ts` | 輸送の可否；Webway strike / Lightning strike / Tellyportaの価格；特性の効果；Skirmish / Pitched / Epicの上限；ユニットを出典と比較 |
 | `catalogueFilter.ts` | ユニットカタログのフィルターバー：データシートからキーワード、能力名、武器能力、マークの選択肢グループを読み取ります。`SlotPanel.tsx` が使用 |
@@ -566,8 +570,8 @@ npx jiti scripts/check_faction_shapes.ts
 
 ### 勢力ルールは配線されているか、書かれているだけか？（`scripts/audit_faction_rule_coverage.cjs`）
 
-各 `codex_<faction>/special-abilities.ts` は、その勢力のルールを一字一句そのまま保持しています。これは、それぞれについて尋ねます：
-その名前は、エンジンが作用できる場所のどこかに現れるか？ ドキュメント（`special-abilities.ts`、`keywords.ts`、`src/data/`、rules-modelのダイジェスト）は数えません。
+各Index（`src/data/factionIndexRules.ts`）のすべてのルールと、すべてのArchetype、Legacy、Traitについて尋ねます：
+その名前は、エンジンが作用できる場所のどこかに現れるか？ `src/data/` と `src/types/` は数えません。
 
 ```
 node scripts/audit_faction_rule_coverage.cjs            # 勢力ごとの要約
@@ -647,17 +651,16 @@ npx tsx scripts/check_objective_secured_allies.ts
 **ここにプローブを追加するときは、ロスターのエントリに `slot` を設定してください。** `RosterEntry` は自分のスロットを持ち、`effectiveSlot` は `unit.slot` ではなくそれを読みます —
 このガードの最初の実行では、そのせいで自分のTroopsの対照が失敗しました。まさにそのための対照です。
 
-### 同盟：マトリクスと同盟デタッチメント（`check_ally_matrix_vs_core.cjs`、`check_allied_rules.ts`）
+### 同盟：マトリクスと同盟デタッチメント（`check_rulebook_sections.cjs`、`check_allied_rules.ts`）
 
 Core Bookの「Allies」セクションがリストビルダーに渡すものは4つあります；残り（オーラ、どの輸送が誰を運べるか、Desperate AlliesのLeadership判定）は卓上で起こります。
 
 ```
-node scripts/check_ally_matrix_vs_core.cjs "<core rules text dump>"
+node scripts/check_rulebook_sections.cjs
 npx tsx scripts/check_allied_rules.ts
 ```
 
-1つ目は `src/data/alliedMatrix.ts` の全289セルを、ルールブックの17×17の表と比較します。
-**編集時は列のパターンに注意してください：** 左の境界がない `SM` は `CSM:'R'` の中にも一致し、そのせいで最初の実行は、正しいデータなのにSMの列で13個の誤ったセルを報告しました。
+1つ目は `src/data/alliedMatrixTable.ts`（アプリとwikiが読む唯一の表）の全セルを、ルールブックと比較します。
 7つのアーキタイプはマトリクスの行を書き換えます；それらには専用のガード `check_ally_matrix_overrides.ts` があります。
 
 2つ目は、同盟のミニAOPをCore Bookのリストと照らし、唯一／軍に1つの選択が、自分の勢力と同盟してもなお1回と数えられることを検証します。**同盟のエントリを使うプローブを書くときは、FactionDataに `allied` マップを与えてください** —
@@ -769,6 +772,16 @@ npx tsx scripts/check_unit_types.ts
 ### シートの文章から読むルール：ward save、射程ボーナス、「特性のポイントを払わない」
 
 - **Ward save。** 読み取りは `wardSaveIn`（`src/engine/equipMods.ts`）の一か所です。特定のタイミングや一部の攻撃にしか効かないward（"as long as"、"while within 3\""、"against ranged attacks"、"once per game"）はモデルのward saveではなく、文章のまま残します。
+- **誰のものか、いつ有効か。** `grantText.ts` は、アイテム、オプション、Trait、能力の文章を1文ずつ読みます。プロフィールに入るのは持ち主が常に持つものだけで、"a chosen unit gains..."、"once per game..."、"against ranged attacks" は文章のまま残ります。新しい書き方はここに追加し、誤表示している画面側では直しません。チェック：`check_own_ability_lines.ts`。
+- **すべての画面で同じ能力一覧。** `ownAbilityLines`（`src/lib/battleProfile.ts`）が、ユニットの能力行の唯一の一覧です。データシートの行から未購入のアップグレード（`upgradeLines`、`src/lib/upgradeGroups.ts`）を除き、購入したものを加えます。カード、印刷、Battle View、Tabletop出力が使います。
+- **どのMarkを持つか。** `marksOf`（`src/engine/marks.ts`）に聞きます。`unit.locked_mark ?? item.mark` と書かないでください。Ascended Daemon PrinceとBlack Crusadeチャンピオンは4つすべてを持ちます。チェック：`check_marks_one_answer.ts`。
+- **いくらかかるか。** `itemPrice`（`src/engine/itemPrice.ts`）に聞きます。印刷された各価格が誰のものか（キャラクター、monstrous creature、車両、Dynasty Scionなど）は、各Armoryタブの見出しから写した `src/data/armoryColumns.ts` にあります。wikiも同じ見出しを表示します（`wiki/src/lib/armoryPrice.ts`）。チェック：`check_armory_columns.ts`。
+- **ルールの文章は1つだけ。** コデックスのルールをタップしたときの文は、そのIndexタブの行です（`src/data/coreRules.ts` の `INDEX_WORDED`）。別の文を書かないでください。チェック：`check_rules_one_text.ts`。
+- **手書きの要約は古くなります。** wikiのCore RulesとMissionsのページ、フィールドマニュアル（`CheatSheetModal.tsx`）、`src/data/ttsGame.ts` は手書きです。`check_rulebook_sections.cjs` はルールブックの各節の指紋を保存し、変わったときに読み直すべき文章を示します。読み直してから `--update` で実行してください。
+- **wikiはいつ再ビルドされるか。** `wiki/scripts/should-skip-build.sh` は、前回のwikiデプロイ以降のすべての変更を、wikiがコピーするファイル（`node wiki/scripts/vendor.mjs --list`）と比べます。チェック：`check_wiki_rebuild.cjs`。
+- **"One weapon gains..."** アイテムがどの武器を強化できるかは `weaponTargetKind` / `requiresWeaponTarget`（`src/engine/equipMods.ts`）、何を与えるかは `readChosenWeaponEffect` が読みます。新しい書き方はアイテム名の一覧ではなくここに追加します。`check_weapon_target_items.ts` は該当アイテムをすべて購入し、武器の行を確認します。
+- **オプションが売るもの。** `src/data/soldWeaponProfiles.ts` は、データシートに行のない武器にArmoryのプロフィールを与えます。`check_sold_weapon_profiles.ts` は全オプションを購入し、有料の弾薬が購入前に表示されないことも確認します。`check_archetype_slots.ts` はユニットの枠を変えるアーキタイプの文をすべて試します。
+- **失敗するチェックを削除する前に、シートを読むこと。** 11月に古いとして削除した2つのチェックは正しく、その1つはAscended Daemon Princeの不具合を検出していました。
 - **特性による射程ボーナス。** `weapon_range`（すべての射撃武器）か `weapon_range_by_name`（シートが名指しする武器を武器名で照合）を使います。射程の増加を `unit_ability` の文章だけにしないでください。
 - **"They do not pay points for any army traits"。** `paysNoTraitPoints`（`src/engine/textLimits.ts`）がデータシートの文を読みます。ユニットは特性を持ったまま、ポイントは払いません。
 - **"Can not be selected without having an Overlord in the army."** この文があるデータシートすべてで読み取ります(`requires`、一覧への登録は不要)。"upgraded to an Overlord" を購入したLordはOverlordとして数えます(`entryNames`)。`check_sheets_vs_data.cjs` はデータに無い制限行を報告します("rule line not in the app")。その行をユニットの `option_groups` の末尾に追加してください。 "Can't be selected without a Platoon Command Squad." は、そのユニットとリンクが必要な場合の同じ文です。`platoonRatios.ts` がリンクを確認し、アーキタイプは `waivesRequiredUnit` で免除します。
@@ -802,6 +815,9 @@ Armory画面のチェック: `npx tsx scripts/check_armory_windows_open.ts` はA
 Indexルール、Trait、レガシー、アーキタイプの効果はその文章から読み取り、カードにはその文章を表示します。ルールの要約をコードに書かないでください。
 
 - `src/engine/indexEffects.ts`：Indexの「Special rules」（`src/data/factionIndexRules.ts`。`fetch_codex.cjs` の後に `node scripts/gen_index_rules.cjs --write` で生成）。`armyResource` は「for every 500 points of game size」を数えます。`src/engine/alliedSecured.ts`：同盟軍の「Objective secured!」。チェック：`check_index_rules.ts`。
+  同じコマンドが、コデックスの専用タブに印刷されたルール（Acts of Faith、Animosity of the Gods、Legendary Retinue、Daemonkinの表）も読み取ります。どの画面にも出ていないタブがあると `check_sheet_tabs_shown.cjs` が失敗します。アーキタイプの説明はシートの `desc` だけです。横に注釈を書かないでください。
+- `src/engine/say.ts`：エンジンが表示する文（ユニットが選べない理由、枠を使わないユニットなど）は `say('key', {...})` で書き、コードに英語を直接書きません。`check_validator_messages_translated.cjs` はエンジンと画面を、`check_army_texts_translated.ts` はシートの文章を確認します。
+- `src/engine/optionCaps.ts`（`armyExtra`）：「one weapon per HQ selection」のように、軍の残りの部分がオプションの上限に加える分です。
 - Traitの表（`codex_<faction>/traits.ts`）：効果のみ。`{ type: 'own_text' }` はシートの文章を表示します。`namedOwnText`（`src/engine/loadout.ts`）はアイテムやパワー、`markAbilityLine`（`src/lib/markMods.ts`）はMarkについて同じことをします。チェック：`check_own_words.ts`。
 - `src/engine/closedArmory.ts`：もう開いていないArmory（Mark、レガシー、Trait、アーキタイプ）から購入したもの。全コーデックスと両方の分遣隊が対象です。チェック：`check_closed_armories.ts`。
 - `src/engine/borrowedDaemonWeapon.ts`：「Path of Damnation」のDaemon weapon。
@@ -923,7 +939,7 @@ npx tsx scripts/_gitfinda_time_test.ts    # 夏時間の境目を含むタイム
   - Legacy of the Crusaderでのみ現れる新しい祈りを追加する（`SM_CRUSADER_PRAYERS` に追加）。
   - 既存のSMのレガシーやディシプリンの名前を変える。
 - **「All Psykers know the "X" psychic power in addition.」**（Grey Knights、Genestealer Cults）：編集するものはありません。最上位の `legacies.ts` の `legacyPowers` が文章を読み、コーデックスからパワーを見つけます。チェック：`check_legacy_powers.ts`。
-- **`codex_<faction>/legacies.ts`** — 勢力のレガシーのアーモリーのアクセスルールやマークの制限のために編集します（例：`codex_csm/legacies.ts` の `CSM_LEGACY_NOTES`）。
+- **`codex_<faction>/legacies.ts`** — 勢力のレガシーのアーモリーのアクセスルールやマークの制限のために編集します。
 
 レガシーで制限されたディシプリンを持つ新しい勢力を追加するなら、同じパターンで `codex_<faction>/legacies.ts` ファイルを作り、`PsychicModal.tsx` に配線し、構造化されたメモの表示も必要なら最上位の `legacies.ts` の `FACTION_LEGACY_NOTES` マップに登録してください。
 
@@ -943,7 +959,6 @@ data/parsed/
       disciplines.json   サイキックのディシプリンの配列
       prayers.json       祈り／詠唱
       pacts.json         ゲーム内の仕組み（例：Blood Tithe、Daemonkinの表）
-      daemonkin.json     Daemonkinの召喚の表
     archetypes.json      { archetypes[], legacies[], traits[] }
     animosity.json       { animosity, allied }   <- CSM/CDのみ（マークの敵対の表）
     unit-notes.md        昔の.tsファイルが持っていたヘッダーのコメント
@@ -960,7 +975,7 @@ data/parsed/
 3. `src/data/loaders.ts` にファイルを読み込んで `asm(...)` を呼ぶ `case '<faction>'` を追加します。
 4. `loaders.ts` の末尾の `FACTION_LOADERS` にキーを追加します。
 5. `src/data/factionCatalog.ts`（カードのグリッド、管理者の利用可否の切り替え、コーデックスのバージョンバッジに使われる `CATEGORIES` リスト）に勢力を登録し、`src/components/FactionSymbol.tsx` に略称／カテゴリを追加します。
-6. 必要ならエンジンのルールを追加します：`src/engine/codex_<faction>/`（resolver、archetypes、traits、legacies、validator）。さらに、勢力を `src/data/alliedMatrix.ts` に、シート更新のために `UnwiseGetData/factions.csv` にも追加してください。
+6. 必要ならエンジンのルールを追加します：`src/engine/codex_<faction>/`（resolver、archetypes、traits、legacies、validator）。さらに、勢力を `src/data/alliedMatrixTable.ts` (+ `FACTION_TO_CODE`, `alliedMatrix.ts`) に、シート更新のために `UnwiseGetData/factions.csv` にも追加してください。
 
 ### どこから始めるか／どう手伝うか
 
@@ -1096,11 +1111,6 @@ PRがつまずかないように、メンテナーが従っているハウスル
 **`psychic/prayers.json`** — 祈り／詠唱：
 ```json
 []
-```
-
-**`psychic/daemonkin.json`** — ゲーム内のdaemonkinの表（ケイオス勢力が使用）：
-```json
-{}
 ```
 
 > **ファイルを追加した後：** `src/data/loaders.ts` を開き、勢力の `case` を見つけて、新しいファイルがimportされ `asm()` に渡されていることを確認してください。ローダーがimportしないファイルは、アプリが決して読み込みません — ファイルを置くだけでは足りません。

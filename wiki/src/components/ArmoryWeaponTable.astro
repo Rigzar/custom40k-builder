@@ -3,19 +3,12 @@ import type { ArmoryItem } from '../vendor/src/types/data';
 import { parseAbility, normaliseKey } from '../lib/glossary';
 import { wt } from '../lib/i18n';
 import { wn, wr, wp, wd } from '../lib/loc';
+import { armoryPrice } from '../lib/armoryPrice';
 
 interface Props {
   items: ArmoryItem[];
 }
 const { items } = Astro.props;
-
-function pts(item: ArmoryItem): string {
-  const parts: string[] = [];
-  if (item.p_unit != null) parts.push(`${item.p_unit}${wp('/model')}`);
-  if (item.p_char != null) parts.push(`${item.p_char} ${wp('(char)')}`);
-  if (item.p_veh != null) parts.push(`${item.p_veh} ${wp('(veh)')}`);
-  return parts.length > 0 ? parts.join(' · ') : '—';
-}
 
 interface Row { label: string; range: string; type: string; s: string; ap: string; d: string; abilities: string; points: string }
 const rows: Row[] = items.flatMap(item => {
@@ -23,14 +16,14 @@ const rows: Row[] = items.flatMap(item => {
     return item.profiles.map(p => ({
       label: `${wn(item.name)} — ${wn(p.name)}`,
       range: p.range, type: p.type, s: p.s, ap: p.ap, d: p.d, abilities: p.abilities,
-      points: pts(item),
+      points: armoryPrice(item),
     }));
   }
   return [{
     label: wn(item.name),
     range: item.range ?? '—', type: item.type ?? '—', s: item.s ?? '—', ap: item.ap ?? '—', d: item.d ?? '—',
     abilities: item.abilities ?? '—',
-    points: pts(item),
+    points: armoryPrice(item),
   }];
 });
 ---

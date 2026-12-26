@@ -206,7 +206,7 @@
       "term_compat": false,
       "desc": "Advanced Biomorph. Point costs are paid per model. The unit gains the \"Symbiote Rippers\" weapon. Only for units without the Flyer type.",
       "p_unit": null,
-      "p_char": 5,
+      "p_char": 3,
       "effect": {
         "grants_weapons": [
           "Symbiote Rippers"
@@ -249,14 +249,14 @@
     {
       "name": "Warped",
       "term_compat": false,
-      "desc": "Advanced Biomorph. Point costs are paid per model. The unit gains the ability \"Terrifying(-1)\".",
+      "desc": "Advanced Biomorph. Point costs are paid per model. The unit gains a cumulative instance of the \"Terrifying(-1)\" ability.",
       "p_unit": 1,
       "p_char": 5
     },
     {
       "name": "Endless",
       "term_compat": false,
-      "desc": "Special Biomorph. Point costs are paid for every model of the unit and vary per datasheet. If the unit is below half its starting strength or is destroyed, it can be removed from the field once per game at the end of the battle round and automatically reappears as a reserve at full starting strength in the next battle round. Additionally, you get one \"Spawning pool\" token for every started three units with the \"Endless\" ability. You may set them up after all Infiltrators have been placed during the Deployment phase. They have to be placed at least 12\" away from the enemy deployment zone and at least 6\" away from any mission objective. Units with the \"Endless\" ability may enter the game through these tokens when arriving from reserve and be given any kind of order. If an enemy unit is within 3\" of a \"Spawning pool\" token during the Reinforcement phase, the marker is removed for the rest of the game.",
+      "desc": "Special Biomorph. Point costs are paid for every model of the unit and vary per datasheet. If the unit is below half its starting strength or is destroyed, it can be removed from the field once per game at the end of the battle round and automatically reappears as a reserve at full starting strength in the next battle round. Additionally, after setting up all units, you get one \"Spawning pool\" token for every three units with the \"Endless\" ability. You may set them up after all Infiltrators have been placed during the Deployment phase. They have to be placed at least 12\" away from the enemy deployment zone and at least 6\" away from any mission objective. Units with the \"Endless\" ability may enter the game through these tokens when arriving from reserve and be given any kind of order. If an enemy unit is within 3\" of a \"Spawning pool\" token during the Reinforcement phase, the marker is removed for the rest of the game.",
       "p_unit": null,
       "p_char": null
     },
@@ -298,7 +298,7 @@
     {
       "name": "Resonator",
       "term_compat": false,
-      "desc": "Special Biomorph. Point costs are paid for every model of the unit and vary per datasheet. The unit gains a 6+ ward save while within 6\" of a unit with the \"Synapse\" ability. Can be within range of itself, if it has the \"Synapse\" ability.",
+      "desc": "Special Biomorph. Point costs are paid for every model of the unit and vary per datasheet. The unit gains Ward(6+) while within 6\" of a unit with the \"Synapse\" ability. Can be within range of itself, if it has the \"Synapse\" ability.",
       "p_unit": null,
       "p_char": null
     },

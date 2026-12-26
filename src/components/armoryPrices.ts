@@ -2,9 +2,10 @@
  * What an Armory item costs for a model, and which weapons it can be bought for.
  * Split out of ArmoryModal.tsx without changing a line of logic.
  */
-import type { Unit, ArmoryItem } from '../types/data';
+import type { ArmoryItem } from '../types/data';
 import { weaponBaseName } from '../utils/weaponName';
-import { givesMasterCrafted, namedWeaponsBlockedBy, weaponTargetKind } from '../engine/equipMods';
+import { parsePrice } from '../engine/itemPrice';
+import { givesMasterCrafted, namedWeaponsBlockedBy, weaponIsKind, weaponTargetKind } from '../engine/equipMods';
 
 
 /** Horus Heresy "Crusade weapon" (ᵀ, +10 pts): the item's own desc names 5 mutually-exclusive
@@ -18,11 +19,7 @@ import { givesMasterCrafted, namedWeaponsBlockedBy, weaponTargetKind } from '../
  *  table-rule for the player, same treatment as every other such army-wide consistency clause. */
 export const CRUSADE_WEAPON_ENHANCEMENTS = ['Chain', 'Charnabal', 'Nocturne masterwork', 'Phoenix', 'Solarite'];
 
-export function parsePrice(v: number | null | undefined | string): number | null {
-  if (v === null || v === undefined || v === '') return null;
-  const n = typeof v === 'number' ? v : parseInt(String(v), 10);
-  return isNaN(n) ? null : n;
-}
+export { parsePrice };
 
 /** An armory item whose point cost equals the weapon it enhances (the .ods prices it "Special").
  *  Holy weapon (Sororitas), Relic blade (SM), Cursed blade (CSM), Crescendo (Harlequins). The app
@@ -47,46 +44,25 @@ export function isWeaponCostSpecial(desc?: string): boolean {
   );
 }
 
-/**
- * Eldar's general Armory ("Armory" sheet, Eldar ENG.ods) prices character buyers from two
- * separate columns, "POINTS PSYKER"/"POINTS AUTARCH" (e.g. Witchblade is Psyker-only, Aspect
- * armor is Autarch-only) — the parser mapped these onto the generic `p_unit`/`p_char` fields
- * (Psyker→p_unit, Autarch→p_char) since that's all 2 numeric slots the schema had, which means
- * a SQUAD buyer (e.g. a Warlocks unit, is_psyker:true) already prices correctly off `p_unit` by
- * accident — but a lone CHARACTER buyer (Autarch/Farseer/Spiritseer/Wraithseer) needs to pick
- * the column matching ITS OWN role, not always prefer p_char (`cp ?? up`) like every other
- * faction does. Scoped to Eldar only — every other faction's p_unit/p_char keep their normal
- * squad/character meaning.
- *
- * Craftworld/Ynnari sub-armories are a DIFFERENT sheet shape: a single "POINTS CHARACTER"
- * column (parsed into `p_char`, `p_unit` never present at all — no key, not even null) meant
- * for ANY character regardless of role. Blindly preferring `p_unit` for a psyker made every
- * Craftworld/Ynnari item unbuyable to a Farseer/Spiritseer/Wraithseer (Discord: "Psyker
- * characters cannot take Craftworld Armory items"). Distinguished from a genuine
- * psyker-vs-autarch restriction (general Armory's own "-" cells, which the parser stores as an
- * explicit `p_unit: null` / `p_char: null` — a real "not available to this role") by checking
- * key PRESENCE, not just truthiness: `'p_unit' in arm` is false only when the sheet never had
- * that column for this item at all, so falling back to whatever price DOES exist is safe there
- * and only there. Exarch Powers (single "POINTS" column too, same shape) are unaffected either
- * way — they're filtered out of every Eldar character's list entirely, further down.
- */
-export function resolveEldarCharPrice(arm: ArmoryItem, unit: Unit): number | null {
-  const preferred = unit.is_psyker ? arm.p_unit : arm.p_char;
-  const fallback = unit.is_psyker ? arm.p_char : arm.p_unit;
-  const preferredKey = unit.is_psyker ? 'p_unit' : 'p_char';
-  if (preferred == null && !(preferredKey in arm)) return parsePrice(fallback);
-  return parsePrice(preferred);
+/** What a veteran ability costs this buyer per Wound or Hull point (or in all, for a `flat_price` one); null = not sold to it. Read by the row and by the purchase. */
+export function veteranPrice(arm: ArmoryItem, buyer: { isVehicle: boolean; isMonster: boolean; isChar: boolean }): number | null {
+  if (arm.flat_price) return parsePrice(arm.p_unit);
+  // Imperial Navy and Inquisition head this table "POINTS / POINTS CHARACTER"; every other codex "POINTS / POINTS MONSTROUS CREATURES & VEHICLES".
+  if (arm.columns === 'unit/character') return parsePrice(buyer.isChar ? arm.p_char : arm.p_unit);
+  return parsePrice(buyer.isVehicle || buyer.isMonster ? arm.p_veh : arm.p_unit);
 }
 
-/** The weapons a weapon-target item may be pointed at: "One melee weapon..." only the melee ones, "One ranged weapon..." only the others. */
-export function targetsFor(arm: ArmoryItem, all0: string[], melee: string[], notMasterCraftable: string[] = []): string[] {
+/** A weapon the buyer carries, by the name its modes share, with a row for each mode. */
+export interface ArmoryTarget { name: string; rows: { name: string; type?: string; range?: string; abilities?: string }[] }
+
+// Core Rules, Master-crafted: "Can't be used on 'Grenade' type weapons or weapons with the 'Ammo(x)' ability" (TeCrisis, Discord).
+const cannotBeMasterCrafted = (w: ArmoryTarget) => w.rows.some(r => /grenade/i.test(r.type ?? '') || /\bAmmo\(/i.test(r.abilities ?? ''));
+
+/** The weapons a weapon-target item may be pointed at: "One melee weapon..." only the melee ones, "One Bolt weapon..." only those. */
+export function targetsFor(arm: ArmoryItem, targets: ArmoryTarget[]): string[] {
   // "Can not be applied to named weapons: ..." (the Crusade weapon of the Horus Heresy books): those weapons are not offered.
-  const blocked = namedWeaponsBlockedBy(arm.desc);
-  // An item that hands out "Master-crafted" is never offered a grenade or an Ammo(x) weapon (Core Rules, Master-crafted).
-  if (givesMasterCrafted(arm)) for (const n of notMasterCraftable) blocked.add(weaponBaseName(n).toLowerCase());
-  const all = blocked.size ? all0.filter(w => !blocked.has(weaponBaseName(w).toLowerCase())) : all0;
-  const kind = weaponTargetKind(arm.desc);
-  if (kind === 'all') return all;
-  const m = new Set(melee);
-  return all.filter(w => (kind === 'melee') === m.has(w));
+  const blocked = namedWeaponsBlockedBy(arm.desc), masterCrafted = givesMasterCrafted(arm), kind = weaponTargetKind(arm.desc);
+  return targets
+    .filter(w => !blocked.has(weaponBaseName(w.name).toLowerCase()) && !(masterCrafted && cannotBeMasterCrafted(w)) && w.rows.some(r => weaponIsKind(r, kind)))
+    .map(w => w.name);
 }

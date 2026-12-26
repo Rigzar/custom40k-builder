@@ -7,20 +7,21 @@ import { useLanguage, t as tFn, tpl } from '../i18n';
 import { usePaperSize, PaperSizeCss, PaperSizeToggle } from './PaperSize';
 import { useArmyStore } from '../store/army';
 import { resolveUnit } from '../engine/points';
-import { getArchetypeRule } from '../engine/archetypes';
+import { cleanArchetypeName, getArchetypeRule } from '../engine/archetypes';
+import { marksOf } from '../engine/marks';
 import { detachmentsOf, type Detachment } from '../engine/detachment';
 import { armoryDataFor } from '../engine/armorySource';
 import { SLOT_ORDER } from '../engine/engagements';
 import { collectPowerBook, powerBookIsEmpty, armyHasGeneralDisciplines } from '../utils/powerBook';
 import { downloadTtsExport } from '../utils/ttsExport';
 import { lookupRuleGeneric, lookupWeaponType, localiseAbility } from '../data/coreRules';
-import { indexRulesOf } from '../data/factionIndexRules';
+import { archetypeTablesOf, indexRulesOf } from '../data/factionIndexRules';
 import { armyResource } from '../engine/indexEffects';
 import { experimentalRulesFor } from '../data/experimentalRules';
 import { lookupUnitType } from '../data/unitTypeRules';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
-import { IG_INFANTRY_ORDERS, IG_VEHICLE_ORDERS, IG_LEGACY_ORDERS } from '../engine/codex_imperial_guard/special-abilities';
-import type { OfficerOrderEntry } from '../engine/codex_imperial_guard/special-abilities';
+import { IG_INFANTRY_ORDERS, IG_VEHICLE_ORDERS, IG_LEGACY_ORDERS } from '../engine/codex_imperial_guard/officerOrders';
+import type { OfficerOrderEntry } from '../engine/codex_imperial_guard/officerOrders';
 import { isWeaponTrait, extractWeaponGains } from '../engine/equipMods';
 import { resolveUnitProfile } from '../engine/resolver';
 import { paginate } from '../utils/printPagination';
@@ -28,6 +29,8 @@ import { nm } from '../utils/localName';
 import { hhDisciplineLabel } from '../utils/hhDisciplineLabel';
 import type { ChaosMark } from '../types/keywords';
 import { getCardSymbol, getThemeColor, NON_RULE_TOKENS, findArmoryItem, HDR_BG, PARCHMENT, CONDUIT } from './printTheme';
+import { quotedNames } from '../engine/grantText';
+import { ownAbilityLines } from '../lib/battleProfile';
 import { UnitPrintCard, SimpleUnitCard } from './PrintCards';
 import { SummaryPage, CoverPage, SlotDivider, DetachmentHeader, RulesBox, CompactList } from './PrintPages';
 
@@ -118,10 +121,8 @@ export function PrintView({ onClose }: { onClose: () => void }) {
     const u = resolveUnit(item, data);
     if (!u) continue;
 
-    for (const ab of u.abilities) {
-      if (/^\d+$/.test(ab.trim())) continue;
-      parseGeneric(ab);
-    }
+    const rpForRules = resolveUnitProfile(item, u, storeState, data);
+    for (const ab of ownAbilityLines(u, item, rpForRules)) parseGeneric(ab);
     // The unit type's own rules ("Monstrous Infantry: cannot be joined by a Character, +2 on Armor penetration in melee..."), the reminder the card shows on hover.
     for (const part of String(u.unit_type ?? '').split(',')) {
       const ut = lookupUnitType(part);
@@ -142,7 +143,6 @@ export function PrintView({ onClose }: { onClose: () => void }) {
         if (choice && optWpnNames.has(choice.name)) selWpnNames.add(choice.name);
       }
     }
-    const rpForRules = resolveUnitProfile(item, u, storeState, data);
     // Abilities shown by NAME on the cards (marks, Deep strike, psyker, granted/option abilities)
     // get their full text collected here so the end-of-sheet Special Rules section explains them.
     for (const ab of rpForRules.injectedAbilities) if (!/^\d+$/.test(ab.trim())) parseGeneric(ab);
@@ -174,6 +174,8 @@ export function PrintView({ onClose }: { onClose: () => void }) {
     for (const sel of item.armory) {
       const arm = findArmoryItem(armoryOf(item), sel.itemName, data);
       if (!arm) continue;
+      // A rule the item gives only at a moment ("treated as having "Stealth"") is not an ability of the unit, but its text still has to be explained.
+      for (const n of quotedNames(arm.desc)) if (lookupRuleGeneric(n)) parseGeneric(n);
       if (sel.section === 'daemon_weapons') {
         if (isWeaponTrait(arm.desc)) {
           for (const gain of extractWeaponGains(arm.desc)) parseGeneric(gain);
@@ -217,6 +219,10 @@ export function PrintView({ onClose }: { onClose: () => void }) {
       if (found && !allSpecialRules.has(nm(found.displayName))) allSpecialRules.set(nm(found.displayName), found.description);
     }
   }
+
+  /** The Index rules of each detachment, printed whole in their own box, so the glossary below does not repeat them. */
+  const armyRules = detachments.map(d => ({ d, rules: indexRulesOf(d.codex, getArchetypeRule(d.state.archetype)?.alliedFaction, d.state.army.flatMap(e => e.factionSource ?? [])) })).filter(x => x.rules.length);
+  for (const { rules } of armyRules) for (const r of rules) allSpecialRules.delete(nm(r.name));
 
   // Explicit pagination. Every card already carries `break-inside: avoid`, which Blink honours
   // and WebKit ignores, so iPhone printouts split a datasheet down the middle (Discord report,
@@ -321,22 +327,25 @@ export function PrintView({ onClose }: { onClose: () => void }) {
           );
         })()}
 
-        {/* Archetype rules block. Used to always render (as "Army Configuration") whenever
-            engagement/archetype/legacy/traits existed — which is nearly always — repeating
-            Engagement/Archetype/Legacy/Traits/Points verbatim from the Cover Page's own
-            `configRows` a few pages earlier. Player-survey feedback (screenshot): "redundant and
-            can lead to a wasted page" — a small block landing at the bottom of a mostly-full page
-            gets pushed whole to a fresh page (pageBreakInside: avoid can't split it), leaving most
-            of that page blank. The one thing here that ISN'T shown anywhere else is `rule.notes`
-            (archetype-specific play notes) — kept, but the block now only exists when there's
-            actually a note to show, instead of unconditionally repeating the cover page. */}
-        {detachments.map(d => { const notes = getArchetypeRule(d.state.archetype)?.notes; return !!notes?.length && (
-          <RulesBox key={String(d.ally)} title={boxTitle('prArchetypeRules', d)} color={primaryColor} body={{ padding: '8px 14px', background: PARCHMENT }}>
-            {notes.map((note, ni) => (
-              <div key={ni} style={{ fontSize: '.82em', color: '#111', lineHeight: 1.45, marginBottom: 3 }}>{note}</div>
-            ))}
-          </RulesBox>
-        ); })}
+        {/* What the archetype says on the sheet, and the table it plays with (Daemonkin: the one of the army's god). The cover page prints its name only. */}
+        {detachments.map(d => {
+          const desc = d.codex.archetypes?.find(a => a.name === d.state.archetype)?.desc;
+          if (!desc) return null;
+          const gods = new Set<string>(d.state.army.flatMap(e => marksOf(e, resolveUnit(e, d.codex), getArchetypeRule(d.state.archetype)?.forcedMark)));
+          const line = { fontSize: '.82em', color: '#111', lineHeight: 1.45, marginBottom: 3, whiteSpace: 'pre-line' } as const;
+          return (
+            <RulesBox key={String(d.ally)} title={boxTitle('prArchetypeRules', d)} color={primaryColor} body={{ padding: '8px 14px', background: PARCHMENT }}>
+              <div style={{ ...line, fontWeight: 700 }}>{nm(cleanArchetypeName(d.state.archetype!))}</div>
+              <div style={line}>{localiseAbility(desc)}</div>
+              {archetypeTablesOf(d.codex.faction, d.state.archetype).filter(tb => gods.has(tb.mark)).map(tb => (
+                <div key={tb.name} style={{ marginTop: 6 }}>
+                  <div style={{ ...line, fontWeight: 700 }}>{nm(tb.name)}</div>
+                  {tb.lines.map(l => <div key={l} style={line}>{localiseAbility(l)}</div>)}
+                </div>
+              ))}
+            </RulesBox>
+          );
+        })}
 
         {/* Imperial Guard's own "Officer Orders" mechanic — the player-survey request this was
             actually about ("having a cheat sheet for all the imperial guard officer orders you
@@ -346,7 +355,7 @@ export function PrintView({ onClose }: { onClose: () => void }) {
             habilidad de IG de ordenes, ellos tienen una" — correcting an initial build of only
             the universal card). Verbatim from the canonical .ods's own "Orders" sheet
             (`node scripts/_tmp_ods_dump.cjs "Codex/Imperial Guard 1.04.ods" "Orders"`), structured
-            in `codex_imperial_guard/special-abilities.ts`. The 9 Infantry + 3 Vehicle orders are
+            in `codex_imperial_guard/officerOrders.ts`. The 9 Infantry + 3 Vehicle orders are
             always available to any IG army; only 1 of the 6 Legacy Orders is ever actually
             unlocked (whichever Legacy the army took), so — same lesson as the Cryptek fix earlier
             this session — only THAT one is shown, not all 6. */}
@@ -377,8 +386,8 @@ export function PrintView({ onClose }: { onClose: () => void }) {
                       {nm(o.name)}
                       {o.legacyGrant && <span style={{ fontWeight: 400, color: '#777' }}> ({o.legacyGrant})</span>}
                     </div>
-                    <div style={{ color: '#777', fontStyle: 'italic', marginBottom: 1 }}>{o.when}</div>
-                    <div style={{ color: '#555' }}>{o.effect}</div>
+                    <div style={{ color: '#777', fontStyle: 'italic', marginBottom: 1 }}>{localiseAbility(o.when)}</div>
+                    <div style={{ color: '#555' }}>{localiseAbility(o.effect)}</div>
                   </div>
                   )),
                 ])}
@@ -394,13 +403,13 @@ export function PrintView({ onClose }: { onClose: () => void }) {
             Core Rules reference material that belongs in the standalone Field Manual instead. */}
 
         {/* The army-wide rules of the codex (its Index "Special rules": Tyranids' Shadow in the Warp, Orks' Waaagh!...). They are not on any unit card, so a printed list never showed them. */}
-        {detachments.map(d => ({ d, rules: indexRulesOf(d.codex, getArchetypeRule(d.state.archetype)?.alliedFaction, d.state.army.flatMap(e => e.factionSource ?? [])) })).filter(x => x.rules.length).map(({ d, rules }) => (
+        {armyRules.map(({ d, rules }) => (
           <RulesBox key={String(d.ally)} title={boxTitle('prArmyRules', d)} color={primaryColor} body={{ padding: '6px 14px', background: PARCHMENT, columnCount: 2, columnGap: 20 }}>
               {rules.map(r => (
                 <div key={r.name} style={{ breakInside: 'avoid', fontSize: '.77em', lineHeight: 1.3, color: '#222', marginBottom: 7, paddingLeft: 6, borderLeft: `2px solid ${primaryColor}55` }}>
                   <div style={{ fontWeight: 700 }}>{nm(r.name)}{resourceOf(d, r.text) !== null && ` (${tpl(tFn(rootLang, 'ruleCountAtSize'), { n: resourceOf(d, r.text)!, pts: d.state.pointLimit })})`}</div>
                   <div style={{ color: '#555' }}>{localiseAbility(r.text)}</div>
-                  {r.more?.map(line => <div key={line} style={{ color: '#555' }}>{localiseAbility(line)}</div>)}
+                  {r.more?.map(line => <div key={line} style={{ color: '#555', whiteSpace: 'pre-line' }}>{localiseAbility(line)}</div>)}
                 </div>
               ))}
           </RulesBox>
@@ -424,7 +433,7 @@ export function PrintView({ onClose }: { onClose: () => void }) {
         ))}
 
         {/* The General psychic disciplines: hard to find in the builder, and a printed list had no trace of them (Discord, Dave, 2026-11-13). Shown whenever the army has a psyker. */}
-        {armyHasGeneralDisciplines(army, data) && (
+        {armyHasGeneralDisciplines(army, data, storeState) && (
           <RulesBox title={tFn(rootLang, 'prGeneralPsychic')} color={primaryColor} splits body={{ padding: '6px 14px', background: PARCHMENT, columnCount: 2, columnGap: 20 }}>
               {Object.entries(GENERAL_DISCIPLINES).flatMap(([disc, powers]) => [
                 <div key={'gd-' + disc} style={{

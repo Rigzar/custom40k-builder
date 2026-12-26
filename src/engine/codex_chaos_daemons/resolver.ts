@@ -1,7 +1,7 @@
 import type { FactionResolverFn } from '../resolver';
 import { findArmoryItem } from '../resolver';
 import { effectiveArchetypeFor, resolveUnit } from '../points';
-import { hasAllMarksVariant } from '../slotOverrides';
+import { hasAllMarksVariant } from '../marks';
 import { codexFor, datasheetCodex } from '../detachment';
 import { namedOwnText } from '../loadout';
 import { markAbilityLine } from '../../lib/markMods';
@@ -11,9 +11,9 @@ export const SACRED_NUMBERS: Record<string, number> = {
 };
 
 /** The units each archetype of the god reaches: "Your HQ models", "each model with the Mark of Khorne", "Psychic powers", "Your units". */
-const ARCHETYPE_REACHES: Record<string, (u: { hq: boolean; mark: string | null | undefined; psyker: boolean }) => boolean> = {
+const ARCHETYPE_REACHES: Record<string, (u: { hq: boolean; marks: string[]; psyker: boolean }) => boolean> = {
   'Figureheads of The Dark Princeˢ': u => u.hq,
-  'Goretideᴷ': u => u.mark === 'Khorne',
+  'Goretideᴷ': u => u.marks.includes('Khorne'),
   'Host Duplicitousᵀ': u => u.psyker,
   'Popping Plagueᴺ': () => true,
 };
@@ -67,7 +67,7 @@ export const cdResolve: FactionResolverFn = (base, item, unit, state, data) => {
 
   // ── What its archetype does to this unit, in the sheet's own words ────────────
   const archetype = effectiveArchetypeFor(item, state);
-  const reached = ARCHETYPE_REACHES[archetype]?.({ hq: effectiveSlot === 'HQ', mark: base.effectiveMark, psyker: base.effectivePsyker });
+  const reached = ARCHETYPE_REACHES[archetype]?.({ hq: effectiveSlot === 'HQ', marks: base.marks, psyker: base.effectivePsyker });
   const says = reached && codexFor(item, state.alliedFaction, data).archetypes.find(a => a.name === archetype)?.desc;
   if (says) injectedRuleNotes.push(`${archetype}: ${says.replace(/^\s*-\s*/, '')}`);
 

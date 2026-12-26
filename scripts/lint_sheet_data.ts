@@ -86,7 +86,7 @@ const LIMIT_LIKE = /\b(only one|only \d+|may only (?:be )?(?:take|select|include
         for (const r of g.replaces ?? []) if (!known(r)) add(fk, uname, 'replaces', `group ${gi} replaces "${r}", which is not a weapon of the unit`);
         for (const c of g.choices ?? []) {
           for (const r of c.effect?.removes_weapons ?? []) if (!known(r)) add(fk, uname, 'replaces', `choice "${c.name}" removes "${r}", which is not a weapon of the unit`);
-          for (const gw of c.effect?.grants_weapons ?? []) if (!wset.has(gw) && !armoryWeapons.has(gw) && armoryWeapons.size) add(fk, uname, 'grants', `choice "${c.name}" grants "${gw}", found neither on the unit nor in the armory`);
+          for (const gw of c.effect?.grants_weapons ?? []) if (!known(gw) && !armoryWeapons.has(gw) && armoryWeapons.size) add(fk, uname, 'grants', `choice "${c.name}" grants "${gw}", found neither on the unit nor in the armory`);
         }
         // a limit sentence the app does not read
         if ((g.choices ?? []).length === 0 && typeof g.header === 'string' && LIMIT_LIKE.test(g.header)) {

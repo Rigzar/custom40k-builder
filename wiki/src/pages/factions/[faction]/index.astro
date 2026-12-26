@@ -4,8 +4,8 @@ import { localiseAbility } from '../../../vendor/src/data/coreRules';
 import { ALL_FACTIONS } from '../../../lib/factions';
 import { getFactionExtras } from '../../../lib/factionExtras';
 import { getFactionDescription, getFactionVersion } from '../../../lib/factionMeta';
-import { ARMY_RULES } from '../../../lib/armyRules';
-import { wt, wtContent } from '../../../lib/i18n';
+import { armyRulesOf } from '../../../lib/armyRules';
+import { wt } from '../../../lib/i18n';
 import { wn, wp } from '../../../lib/loc';
 
 export async function getStaticPaths() {
@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 
 const { faction: factionKey } = Astro.params;
 const config = ALL_FACTIONS.find(f => f.key === factionKey)!;
-const { armoryGeneral, armoryFaction, archetypes, legacies, traits, disciplines, prayers, pacts, animosity, canticles } = await getFactionExtras(factionKey!);
+const { armoryGeneral, armoryFaction, archetypes, legacies, traits, disciplines, prayers, pacts, animosity } = await getFactionExtras(factionKey!);
 
 const hasArmory = armoryGeneral.weapons.length > 0 || armoryGeneral.equipment.length > 0
   || (armoryGeneral.daemon_weapons && armoryGeneral.daemon_weapons.length > 0)
@@ -70,10 +70,8 @@ const rivalPairs: [string, string][] = (() => {
   return pairs;
 })();
 
-const baseCanticles = canticles?.filter(c => c.type === 'base') ?? [];
-const legacyCanticles = canticles?.filter(c => c.type === 'legacy') ?? [];
 
-const armyRules = ARMY_RULES[factionKey!] ?? [];
+const armyRules = armyRulesOf(factionKey!);
 const TAG_LABELS: Record<string, string> = {
   signature: 'Signature',
   universal: 'Army-wide',
@@ -129,7 +127,7 @@ const TAG_COLORS: Record<string, string> = {
                   </span>
                 )}
               </div>
-              <p class="rule-desc">{wtContent('armyRules', `${factionKey}::${rule.name}`, rule.description)}</p>
+              {rule.lines.map(line => <p class="rule-desc">{localiseAbility(line)}</p>)}
             </div>
           ))}
         </div>
@@ -140,7 +138,6 @@ const TAG_COLORS: Record<string, string> = {
     {animosity && rivalPairs.length > 0 && (
       <section class="army-rules reveal">
         <h2 class="rules-heading">{wp('Chaos Marks Animosity')}</h2>
-        <p class="rules-note" set:html={wp('Units bearing rival Marks <strong>cannot share a squad</strong>. All other Mark combinations — and any unit with the Undivided / Without Mark — are freely compatible.')} />
         <div class="rival-grid">
           {rivalPairs.map(([a, b]) => (
             <div class="rival-row">
@@ -160,52 +157,6 @@ const TAG_COLORS: Record<string, string> = {
             </div>
           ))}
         </div>
-      </section>
-    )}
-
-    {/* ── Canticles of the Omnissiah (AdMech) ── */}
-    {canticles && canticles.length > 0 && (
-      <section class="army-rules reveal">
-        <div class="skull-heading">
-          <img src="/servo-skull.png" class="skull-heading-img" alt="" />
-          <h2 class="rules-heading">{wp('Canticles of the Omnissiah')}</h2>
-        </div>
-        <p class="rules-note">{wp('At the start of each battle round, roll a d6 for each AdMech unit. On a 4+ the unit may use one base canticle. Legacy canticles require the matching Legacy.')}</p>
-
-        {baseCanticles.length > 0 && (
-          <>
-            <h3 class="sub-heading">{wp('Base Canticles')}</h3>
-            <table class="canticle-table">
-              <thead><tr><th>{wp('Canticle')}</th><th>{wp('Effect')}</th></tr></thead>
-              <tbody>
-                {baseCanticles.map(c => (
-                  <tr>
-                    <td class="canticle-name">{wn(c.name)}</td>
-                    <td>{localiseAbility(c.effect)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </>
-        )}
-
-        {legacyCanticles.length > 0 && (
-          <>
-            <h3 class="sub-heading">{wp('Legacy Canticles')}</h3>
-            <table class="canticle-table">
-              <thead><tr><th>{wp('Canticle')}</th><th>{wp('Granted by')}</th><th>{wp('Effect')}</th></tr></thead>
-              <tbody>
-                {legacyCanticles.map(c => (
-                  <tr>
-                    <td class="canticle-name">{wn(c.name)}</td>
-                    <td class="legacy-name">{wn(c.grantedByLegacy)}</td>
-                    <td>{localiseAbility(c.effect)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </>
-        )}
       </section>
     )}
 
@@ -425,10 +376,9 @@ const TAG_COLORS: Record<string, string> = {
     opacity: 0.85;
   }
 
-  /* ── Army rules sections (animosity/canticles) ── */
+  /* ── Army rules sections (animosity) ── */
   .army-rules { width: 100%; max-width: 42rem; margin-bottom: 1.6rem; text-align: left; }
   .rules-heading { font-size: 1rem; margin: 0 0 0.4rem; border-bottom: none; padding-bottom: 0; animation: none; }
-  .sub-heading { font-size: 0.82rem; margin: 0.9rem 0 0.35rem; border-bottom: none; animation: none; color: var(--c40k-steel, #394950); }
   .rules-note { font-size: 0.78rem; opacity: 0.7; margin: 0 0 0.8rem; font-style: italic; }
 
   /* ── Animosity rival pairs ── */
@@ -477,15 +427,7 @@ const TAG_COLORS: Record<string, string> = {
     text-align: center;
   }
 
-  /* ── Canticles table ── */
-  .canticle-table { font-size: 0.82rem; margin: 0 0 0.5rem; }
-  .canticle-table th { text-align: left; }
-  .canticle-name { font-family: var(--font-ui, sans-serif); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; }
-  .legacy-name { font-size: 0.78rem; opacity: 0.75; white-space: nowrap; }
 
-  /* ── Skull heading (canticles) ── */
-  .skull-heading { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
-  .skull-heading-img { width: 36px; height: 36px; object-fit: contain; filter: drop-shadow(0 1px 6px rgba(180,83,9,0.35)); }
 
   /* ── Nav ── */
   .hub-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; animation: fade-up 0.8s 0.9s both; }

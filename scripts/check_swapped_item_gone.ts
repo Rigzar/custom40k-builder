@@ -17,11 +17,11 @@ const eq = (l: string, a: unknown, b: unknown) => { if (JSON.stringify(a) !== JS
   const g = 'Galatus Contemptor Dreadnought';
   const base = run(g, {}, 1);
   eq('no swap: the datasheet line stays', base.equippedWithNow, undefined);
-  eq('no swap: the shield ability is shown', base.hiddenUpgradeAbilityLabels.includes('Galatus shield'), false);
+  eq('no swap: the shield ability is shown', base.upgradeLines.missing.some((l: string) => l.startsWith('Galatus shield:')), false);
   const sw = run(g, { 0: { 0: 1 } }, 1);
   eq('swapped: Galatus shield and warblade are gone from the line', /Galatus/.test(sw.equippedWithNow ?? ''), false);
   eq('swapped: the dreadspear and incinerators are named', /Achillus dreadspear; 2 Infernus incinerators/.test(sw.equippedWithNow ?? ''), true);
-  eq('swapped: the shield ability line is hidden', sw.hiddenUpgradeAbilityLabels.includes('Galatus shield'), true);
+  eq('swapped: the shield ability line is hidden', sw.upgradeLines.missing.some((l: string) => l.startsWith('Galatus shield:')), true);
   const sw2 = run(g, { 0: { 0: 1 }, 1: { 0: 1 } }, 1);
   eq('one incinerator swapped again: 1 left plus the storm bolter', /Infernus incinerator; Lastrum storm bolter\./.test(sw2.equippedWithNow ?? ''), true);
   // Storm shield bundle

@@ -34,6 +34,3 @@ export const MARK_GLYPHS: Record<string, ChaosMark> = {
   'ᴺ': 'Nurgle',
   'ᶻ': 'Tzeentch',
 } as const;
-
-/** All mark glyph characters as a set — for fast trailing-char lookup. */
-export const MARK_GLYPH_SET = new Set(Object.keys(MARK_GLYPHS));

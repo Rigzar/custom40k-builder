@@ -70,7 +70,7 @@
       ],
       "desc": "The model gains +1\" Movement when equipped with a Jump pack.",
       "p_unit": 2,
-      "p_char": null
+      "p_char": 2
     },
     {
       "name": "Marked for Death",
@@ -94,7 +94,7 @@
       ],
       "desc": "The model and its attatched unit may consolidate +3\".",
       "p_unit": 3,
-      "p_char": null
+      "p_char": 3
     },
     {
       "name": "The Armor of Shadows",

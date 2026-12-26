@@ -5,6 +5,7 @@ import { findPowerByName, powerMetaLine } from './psychicFormat';
 import { factionForEntry, resolveUnit } from '../engine/points';
 import { codexFor, datasheetCodex, stateFor } from '../engine/detachment';
 import { legacyPowers } from '../engine/legacies';
+import { resolveUnitProfile } from '../engine/resolver';
 
 /**
  * The "book" at the end of a list: every psychic power, prayer and pact the army uses, ONCE, with its full text.
@@ -96,9 +97,12 @@ export function collectPowerBook(army: RosterEntry[], armyData: FactionData | nu
   };
 }
 
-export function armyHasGeneralDisciplines(army: RosterEntry[], data: FactionData): boolean {
+export function armyHasGeneralDisciplines(army: RosterEntry[], data: FactionData, state: ArmyState): boolean {
   // Only Psykers in the Necron faction are C'tan Shards, which do not have access to the General disciplines.
-  return army.some(i => !factionForEntry(i, data).match(/\bNecrons\b/i) && resolveUnit(i, data)?.is_psyker);
+  return army.some(i => {
+    const u = factionForEntry(i, data).match(/\bNecrons\b/i) ? null : resolveUnit(i, data);
+    return !!u && resolveUnitProfile(i, u, state, data).effectivePsyker;
+  });
 }
 
 export const powerBookIsEmpty = (b: PowerBook) => b.powers.length === 0 && b.prayers.length === 0 && b.pacts.length === 0;

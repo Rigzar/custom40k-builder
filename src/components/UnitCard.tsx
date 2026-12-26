@@ -1,15 +1,17 @@
 import { broughtFrom, codexFor, datasheetCodex, hostCodex, stateFor } from '../engine/detachment';
 import { isAlliedEntry } from '../types/army';
+import { itemPrice } from '../engine/itemPrice';
 import type { RosterEntry, ArmorySelection, TraitSelection } from '../types/army';
 import { useState, useEffect, useRef } from 'react';
 import { armoryDataFor } from '../engine/armorySource';
 import type { Model, Unit, Weapon, Choice, ArmoryItem, FactionData } from '../types/data';
 import { useArmyStore, computeTraitSelections, isOptInTrait, optInTraitApplies } from '../store/army';
 import type { ArmyStore } from '../store/army';
-import { resolveUnit, liveArmoryPoints, effectiveArchetypeFor, unitLegaciesOf, groupConstraint, unitMatchesKeyword, variantPromotionCap, inlinePerModelCap, swarmControllersBonus as swarmControllersBonusFor } from '../engine/points';
+import { resolveUnit, liveArmoryPoints, effectiveArchetypeFor, unitLegaciesOf, groupConstraint, unitMatchesKeyword, variantPromotionCap, inlinePerModelCap } from '../engine/points';
 import { localiseAbility, parseAbility } from '../data/coreRules';
-import { isWeaponTrait, extractWeaponGains, isOrkKustomJob } from '../engine/equipMods';
-import { resolveUnitProfile, isOptionAvailable, loadoutClause, resolveClauseItems, findArmoryItem, removedAbilityNames, dropRemovedAbilities } from '../engine/resolver';
+import { isWeaponTrait, extractWeaponGains } from '../engine/equipMods';
+import { isOrkKustomJob } from '../data/armoryColumns';
+import { resolveUnitProfile, isOptionAvailable, loadoutClause, resolveClauseItems, findArmoryItem } from '../engine/resolver';
 import { armoryItemsLostByDeselecting, dropLegacyArmory, markArmoryLost } from '../utils/armoryGuard';
 import { usesReputations, factionSymbolFile } from '../utils/factionLabel';
 import { powerMetaByName, powerEffectByName, powerMetaLine } from '../utils/psychicFormat';
@@ -18,12 +20,13 @@ import { resolveChoiceWeapons } from '../utils/weaponName';
 import { getArchetypeRule, promotionFragment } from '../engine/archetypes';
 import { isSupportSystemGroup, supportSystemsOwned } from '../lib/supportSystems';
 import { choicesTaken, isWholeUnitChoice, swapRoom } from '../engine/swapPool';
-import { optionGroupCap } from '../engine/optionCaps';
+import { armyExtra, optionGroupCap } from '../engine/optionCaps';
 import { markAccess } from '../lib/markAccess';
-import { hasAllMarksVariant, ascendedKeywordLine } from '../engine/slotOverrides';
-import { armoryTypeHolders } from '../lib/battleProfile';
+import { allMarksOf, hasAllMarksVariant } from '../engine/marks';
+import { advisorExemptIds, fillsItsSlot } from '../engine/slotUsage';
+import { armoryTypeHolders, listsAbility, ownAbilityLines } from '../lib/battleProfile';
 import { isPlatoonMemberUnit, listPlatoonAnchors, PLATOON_ANCHOR_UNIT } from '../engine/codex_imperial_guard/platoon';
-import { IG_INFANTRY_ORDERS, IG_VEHICLE_ORDERS, IG_LEGACY_ORDERS } from '../engine/codex_imperial_guard/special-abilities';
+import { IG_INFANTRY_ORDERS, IG_VEHICLE_ORDERS, IG_LEGACY_ORDERS } from '../engine/codex_imperial_guard/officerOrders';
 import { getArmySymbolUrl } from '../utils/getArmySymbolUrl';
 import { SACRED_NUMBERS } from '../engine/codex_chaos_daemons/resolver';
 import { unitSubfactions, DE_SUBFACTIONS } from '../engine/codex_dark_eldar/subfaction';
@@ -49,7 +52,6 @@ import { AbilityTokens, WeaponTypeTip, RuleText, UnitTypeTip, KeywordTip } from 
 import { knowsEveryPower } from '../engine/knownPowers';
 import { championHasArmoryAccess, squadLeaderHasArmoryAccess, variantHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 import { ArmoryButton, VehicleEquipmentButton, VeteranButton } from './ActionButton';
-import { CHAOS_MARKS_GOD } from '../types/keywords';
 import type { ChaosMark } from '../types/keywords';
 import { MARK_ICON, MARK_STYLE, STAT_ICONS, WEAPON_TYPE_ICONS, STAT_ICON_FILTER, TYPE_ICON_FILTER, STAT_KEYS_INF, STAT_KEYS_VEH } from './unitCardIcons';
 import { EquippedWeaponStats, ModelProfileRow, WeaponTable } from './UnitCardTables';
@@ -147,14 +149,19 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
     pts, effectiveSlot,
     effectiveMark, markIsForced, statModMark, markUsesVetSlot, vetMax,
     variant, variantActive, modelsToShow, referenceModels,
-    effectivePsyker, madePsykerLine, psykerGroupIdx,
+    effectivePsyker, effectivePriest, madePsykerLine,
     isFavored, effectiveHasVetAbilities, equippedWith, weaponsToShow, weaponGroups, weaponTraitMap,
-    injectedAbilities, hiddenUpgradeAbilityLabels, hiddenUpgradeAbilityLines, injectedRuleNotes, equipMods, traitEquipMods,
+    injectedAbilities, injectedRuleNotes, equipMods, traitEquipMods,
     traitStatMods, traitAbilities,
     blackCrusadeChampion,
     optionStatSets, optionAddedUnitTypes, optionSetUnitType, optionAbilities,
     attachedDrones, keywords
   } = rp;
+  const fillsSlot = fillsItsSlot(item, effectiveSlot);
+  // Whether THIS copy is one of the free ones: one per HQ selection of its detachment, and none in Skirmish. The same answer the slot count uses.
+  const advisorFree = !!u.advisor && !fillsSlot && store.engagement !== 'skirmish' && advisorExemptIds(army, armyData, rule, alliedFaction ?? undefined).has(item.id);
+  // "It knows Smite and 1 power...": said by the datasheet's own psyker line, once the unit is a psyker (the +5 of a Daemon prince included).
+  const knowsSmite = effectivePsyker && ownAbilityLines(u, item, rp).some(a => /(psyker|shaman):/i.test(a) && /smite/i.test(a));
   const givenMarkLine = statModMark ? injectedAbilities.find(l => l.startsWith(`Mark of ${statModMark}: `)) : undefined;
   const baseTypeDisplay = optionSetUnitType ?? u.unit_type;
   const unitTypeDisplay = [baseTypeDisplay, ...optionAddedUnitTypes].filter(Boolean).join(', ');
@@ -230,7 +237,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   const gate = { archetype: itemArchetype, legacies: unitLegacies, traitPool, unit: u.name };
   const hasMarkGroup = u.option_groups.some(g =>
     g.constraint.type === 'mark' &&
-    isOptionAvailable(g.available_if, effectiveMark ?? null, keywords, host.faction, itemArchetype, !!item.blackCrusadeHQ || hasAllMarksVariant(item, u)));
+    isOptionAvailable(g.available_if, effectiveMark ?? null, keywords, host.faction, itemArchetype, allMarksOf(item, u)));
   // Whether this unit may be given a Mark, and which ones. NOT `data.animosity` alone: that
   // table exists only for CSM and Chaos Daemons, so the two archetypes whose whole point is
   // letting a non-Chaos army buy Marks could never show a button. See lib/markAccess.ts.
@@ -451,9 +458,9 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                   ? <><span>{unitTypeLabel(uiLang, u.unit_type)}</span><span className="text-violet-400">, {unitTypeLabel(uiLang, optionAddedUnitTypes.join(', '))}</span></>
                   : <UnitTypeTip lang={uiLang} raw={unitTypeDisplay} />}
             </span>
-            {blackCrusadeChampion ? (
+            {rp.marks.length > 1 ? (
               <span className="inline-flex items-center gap-0.5 ml-1">
-                {CHAOS_MARKS_GOD.map(m => (
+                {rp.marks.map(m => (
                   <MarkBadge key={m} mark={m} />
                 ))}
                 <span className="text-[10px] text-amber-400 ml-0.5">⚜</span>
@@ -639,16 +646,16 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
               <div className={`w-3.5 h-3.5 border flex-shrink-0 flex items-center justify-center transition-colors ${checked ? 'bg-amber-700 border-amber-600' : 'bg-zinc-900 border-zinc-600'}`}>
                 {checked && <span className="text-[8px] text-white leading-none">✓</span>}
               </div>
-              <span className="text-zinc-300">↳ {itemArchetype}: HQ selection</span>
+              <span className="text-zinc-300">↳ {tpl(t('hqPickLabel'), { archetype: nm(itemArchetype ?? '') })}</span>
             </label>
             {otherActive && !checked && (
-              <span className="text-[10px] text-red-400/80">Another {frag} already has it</span>
+              <span className="text-[10px] text-red-400/80">{tpl(t('hqPickTaken'), { unit: nm(frag) })}</span>
             )}
             {tooBig && !checked && (
-              <span className="text-[10px] text-red-400/80">Single model only</span>
+              <span className="text-[10px] text-red-400/80">{t('hqPickSingle')}</span>
             )}
             {checked && missingChoice && (
-              <span className="text-[10px] text-amber-400/80">Needs “{needed}”</span>
+              <span className="text-[10px] text-amber-400/80">{tpl(t('hqPickNeeds'), { item: nm(needed) })}</span>
             )}
           </div>
         );
@@ -1054,17 +1061,17 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
           )}
 
           {/* Advisor ("does not take up a slot") is optional: a player may still want the unit to fill its slot. */}
-          {u.advisor && item.unitName !== 'Tyrant Guard Brood' && (
+          {u.advisor && (
             <div className="mb-2">
               <button
-                onClick={() => store.setDeclineFreeSlot(item.id, !item.declineFreeSlot)}
+                onClick={() => store.setDeclineFreeSlot(item.id, !fillsSlot)}
                 className={`w-full text-left text-[11px] px-3 py-1.5 border transition-colors
-                  ${item.declineFreeSlot
+                  ${fillsSlot
                     ? 'bg-amber-900/40 border-amber-600 text-amber-300 font-semibold'
                     : 'bg-zinc-900 border-zinc-600 text-zinc-400 hover:border-amber-700 hover:text-amber-400'
                   }`}
               >
-                {item.declineFreeSlot ? t('advisorDeclineActiveLabel') : t('advisorDeclineToggleOff')}
+                {fillsSlot ? t('advisorDeclineActiveLabel') : t(advisorFree ? 'advisorDeclineToggleOff' : 'advisorNoFreeCopy')}
               </button>
               <div className="text-[10px] text-zinc-500 mt-0.5 pl-2 border-l border-amber-900">
                 {t('advisorDeclineDesc')}
@@ -1328,7 +1335,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
             // "if part of a Space Marine army" option is hidden under a Chaos Space Marine host.
             // Unit-scope conditions stay visible-but-disabled below (validated UX); force-scope is hidden.
             if ((g.available_if?.scope === 'force' || g.available_if?.scope === 'archetype') &&
-                !isOptionAvailable(g.available_if, effectiveMark ?? null, keywords, host.faction, itemArchetype, !!item.blackCrusadeHQ || hasAllMarksVariant(item, u))) return null;
+                !isOptionAvailable(g.available_if, effectiveMark ?? null, keywords, host.faction, itemArchetype, allMarksOf(item, u))) return null;
 
             // A swap for a weapon the model does not start with: hidden until something you picked
             // actually gives you one (see OptionGroup.requires_choice).
@@ -1476,7 +1483,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
               const active = !!(item.optionQty?.[realGi]?.['__inline']);
               // Keyword-gated availability (BSData condition primitive). effectiveMark is the
               // resolver output — covers locked mark, archetype-forced mark, and chosen mark.
-              const blocked = !isOptionAvailable(g.available_if, effectiveMark ?? null, keywords, host.faction, itemArchetype, !!item.blackCrusadeHQ || hasAllMarksVariant(item, u));
+              const blocked = !isOptionAvailable(g.available_if, effectiveMark ?? null, keywords, host.faction, itemArchetype, allMarksOf(item, u));
               // "One Guardsman PER Heavy Weapons Team may take a Vox": a count, not a tick-box.
               // "Can be equipped with a Staff of change" on a unit of two: each model may take it, so it is a count too (GH#313/#318).
               const perModelCap = inlinePerModelCap(u, g, item.size);
@@ -1529,11 +1536,11 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
             const isPerN = gc.type === 'per_n';
             const isEvery = gc.type === 'every';
             const isFixedMax = gc.type === 'fixed_max';
-            // Drone controller groups (their choices are all named Tau Drones, see computeAttachedDrones) get +1 to their fixed_max when
-            // "Swarm Controllers" is active. Everything else about the limit lives in optionCaps.ts / swapPool.ts, shared with the army check.
-            const swarmControllersBonus = isFixedMax ? swarmControllersBonusFor(g, effectiveArmData.drones, traitPool) : 0;
+            // What the rest of the army adds to the limit (a third drone, one more weapon per HQ). All limits live in optionCaps.ts / swapPool.ts, shared
+            // with the army check.
+            const extra = isFixedMax && data ? armyExtra(item, g, effectiveArmData.drones, traitPool, { army: store.army, data, rule: getArchetypeRule(store.archetype), alliedFaction }) : 0;
             const supportGroup = isSupportSystemGroup(g) && !!data;
-            const groupMax = optionGroupCap(u, item, g, data, traitPool, swarmControllersBonus);
+            const groupMax = optionGroupCap(u, item, g, data, traitPool, extra);
             // "every"/"fixed_max" groups (not just per_n) share a combined budget across all their
             // choices — e.g. Kroot Farstalkers' Kroot pistol/Kroot scattergun swap, or Raptors'
             // "two Raptors may swap their chainsword+pistol for Flamer/Meltagun/Plasma gun" can't
@@ -1591,7 +1598,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
               // Detect "(X only)" mark restrictions embedded in choice names
               const choiceMarkReq = c.name.match(/\((\w+)\s+only\)/i)?.[1] ?? null;
               const choiceMarkBlocked = choiceMarkReq != null
-                && choiceMarkReq.toLowerCase() !== (effectiveMark ?? '').toLowerCase();
+                && !rp.marks.some(m => m.toLowerCase() === choiceMarkReq.toLowerCase());
               // Keyword gate (Tyranid bioforms): the choice stays in the list so saved lists keep
               // their indices, but a unit without the keyword cannot buy it. Unlike the mark gate
               // this leaves "−" live, so a selection made before the keyword existed can be
@@ -1839,7 +1846,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
           <div className="flex flex-wrap gap-1.5 pt-2 border-t-2 border-zinc-800/80 mt-1">
             {showArmory && (<ArmoryButton onClick={() => {setArmoryOpen(true)}} num={armoryCount} />)}
             {specialAmmunition && !showArmory && (() => {
-              const ammoPts = (u.is_character ? (specialAmmunition.p_char ?? specialAmmunition.p_unit) : specialAmmunition.p_unit) ?? 0;
+              const ammoPts = itemPrice(specialAmmunition, { character: !!u.is_character, hq: false, monster: false, psyker: false, keywords: [] }) ?? 0;
               // "Each model may receive the 'Special ammunition' equipment" — this toggle covers
               // the whole unit at once, so its cost scales with the unit's model count (scaling:
               // 'perModel', same live-recompute as veteran abilities) rather than a single flat
@@ -1902,14 +1909,14 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
               const hasDiscs = Object.keys(sheetData.disciplines ?? {}).length > 0
                 || Object.keys(GENERAL_DISCIPLINES).length > 0;
               const hasPowers = effectivePsyker && hasDiscs;
-              const hasPrayers = u.is_priest && (sheetData.prayers ?? []).length > 0;
+              const hasPrayers = effectivePriest && (sheetData.prayers ?? []).length > 0;
               const hasPacts = u.uses_pacts && (sheetData.pacts ?? []).length > 0;
               if (!hasPowers && !hasPrayers && !hasPacts) return null;
               const pactCount = (item.pacts ?? []).length;
               const realPowers = item.powers.filter(p => p.powerName !== '__discipline__').length;
               const hasChosenDisc = item.powers.some(p => p.powerName === '__discipline__');
               const chosenDiscName = item.powers.find(p => p.powerName === '__discipline__')?.disciplineName;
-              const knowsSmiteUnit = u.is_psyker && (u.abilities ?? []).some(a => /(psyker|shaman):/i.test(a) && a.toLowerCase().includes('smite'));
+              const knowsSmiteUnit = knowsSmite;
               const totalCount = realPowers + item.prayers.length + pactCount;
               const hasAny = totalCount > 0;
               const label = hasPacts && !hasPowers && !hasPrayers
@@ -2078,11 +2085,11 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
           )}
 
           {/* Powers list */}
-          {(u.is_psyker || item.powers.length > 0) && (
+          {(effectivePsyker || item.powers.length > 0) && (
             <div className="space-y-1">
               <div className="text-[10px] text-amber-700 uppercase tracking-widest">{t('psychicPowers')}</div>
               {/* Smite — always known, shown as fixed (not removable) */}
-              {u.is_psyker && (u.abilities ?? []).some(a => /(psyker|shaman):/i.test(a) && a.toLowerCase().includes('smite')) && (
+              {knowsSmite && (
                 <div className="flex justify-between items-center bg-amber-900/20 border border-amber-800/40 px-2 py-1 text-[11px]">
                   <span className="text-amber-400">{nm('Smite')} <span className="text-amber-700">{t('smiteAlwaysKnownSuffix')}</span></span>
                 </div>
@@ -2195,9 +2202,10 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
 
           {/* Abilities */}
           {(() => {
+            const filteredAbilities = ownAbilityLines(u, item, rp, true);
             // Equipment-granted abilities (veterans, daemonic items) — deduplicated vs base abilities
             const equipAbilities = equipMods.grantedAbilities.filter(
-              ab => !u.abilities.some(a => a.toLowerCase().includes(ab.toLowerCase()))
+              ab => !listsAbility(filteredAbilities, ab)
             );
             // injectedAbilities (choice.abilities, e.g. Chaos Marks) is usually text that ISN'T
             // already in the base datasheet abilities — but a choice whose OWN ability text is
@@ -2208,71 +2216,8 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
             // already guards against this (`injectedAbilities.filter(ab => !u.abilities.some(...))`)
             // — mirror that same dedup here.
             const dedupedInjectedAbilities = injectedAbilities.filter(
-              ab => !u.abilities.some(a => a.toLowerCase().includes(ab.toLowerCase()))
+              ab => !listsAbility(filteredAbilities, ab)
             );
-            // Filter base abilities: hide unselected-weapon abilities, choice-gated abilities not yet
-            // purchased, and psyker ability when the optional psyker upgrade hasn't been bought.
-            const _shownWeaponBaseNames = new Set(weaponsToShow.map(w => w.name.split(' - ')[0]));
-            const _unselectedOptionalWeapons = new Set<string>();
-            const _allChoiceAbilityTexts = new Set<string>();
-            for (const g of u.option_groups) {
-              for (const c of g.choices) {
-                const parts = c.name.split(/\s*(?:&|\band\b)\s*/i).filter(Boolean);
-                for (const part of (parts.length > 1 ? parts : [c.name])) {
-                  if (u.weapons.some(w => w.name.split(' - ')[0] === part) && !_shownWeaponBaseNames.has(part)) {
-                    _unselectedOptionalWeapons.add(part.toLowerCase());
-                  }
-                }
-                for (const ab of (c.abilities ?? [])) {
-                  _allChoiceAbilityTexts.add(ab.toLowerCase());
-                }
-              }
-            }
-            const _selectedChoiceAbilityTexts = new Set(injectedAbilities.map(a => a.toLowerCase()));
-            const _hasPsykerOption = psykerGroupIdx >= 0 && !effectivePsyker;
-            // Henchman Warband: its 24 abilities are each conditional on a SPECIFIC specialist
-            // type being present ("While a Penitent is alive...", "Every Servitor has...") — all
-            // 17 possible specialists' rule text prints regardless of which were actually taken.
-            // Discord (Stu, on the same "Squadron" report thread): "the abilities page is just a
-            // bit of a mess due to the complexity of the warband... probably only be for that
-            // unit" — Rigzar confirmed wanting it looked at ("esto se resolvio a fondo?"). This is
-            // NOT the same shape as Stu's own comparison (a CSM Sorcerer showing both its base and
-            // Master Sorcerer upgrade abilities correctly, unconditionally, to explain what ONE
-            // model's upgrade does) — Henchman Warband's 17 specialists are independent unit
-            // choices, not one model's upgrade tree, so showing all of them regardless of squad
-            // composition is genuinely just noise, not documentation of an available upgrade.
-            // Scoped to this one unit by name (same convention as its weapon-list gating,
-            // ki-henchman-warband-weapon-list-not-gated-01) — a line is hidden only when it names
-            // a specific specialist AND that specialist has zero models in the built unit; a line
-            // naming no specialist at all (e.g. "Narthecium") always shows, so this can never hide
-            // something it isn't sure about.
-            const _henchmanSpecialistNames = u.name === 'Henchman Warband' ? u.models.map(m => m.name) : [];
-            const _henchmanAbilityKeep = (ab: string) => {
-              if (_henchmanSpecialistNames.length === 0) return true;
-              const mentioned = _henchmanSpecialistNames.filter(name => {
-                const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-                return new RegExp(`\\b${esc}s?\\b`, 'i').test(ab);
-              });
-              return mentioned.length === 0 || mentioned.some(name => (item.modelSizes?.[name] ?? 0) > 0);
-            };
-            const ascendedAll = hasAllMarksVariant(item, u);
-            const filteredAbilities = u.abilities.map(ab => dropRemovedAbilities(ab, removedAbilityNames(u, item))).map(ab => (ascendedAll ? ascendedKeywordLine(ab) : ab)).filter(ab => {
-              if (ab === '') return false;
-              if (/^\d+$/.test(ab.trim()) || ab.trim() === '-') return false;
-              // An ability the sheet marks "Only with the X archetype" (Horus Heresy) is shown only with that archetype.
-              { const ga = ab.match(/Only with the (Legacy of [^.]+)./); if (ga && !unitLegacies.includes(ga[1].trim())) return false; }
-              const ci = ab.indexOf(':');
-              const label = ci > 0 ? ab.substring(0, ci).trim().toLowerCase() : ab.trim().toLowerCase();
-              if (_unselectedOptionalWeapons.has(label)) return false;
-              // An upgrade's own rules text, printed under the upgrade's name, when that upgrade
-              // has not been bought (GH#149).
-              if (hiddenUpgradeAbilityLabels.some(h => h.toLowerCase() === label)) return false;
-              if (hiddenUpgradeAbilityLines.includes(ab)) return false;
-              if (_allChoiceAbilityTexts.has(ab.toLowerCase()) && !_selectedChoiceAbilityTexts.has(ab.toLowerCase())) return false;
-              if (_hasPsykerOption && label === 'psyker') return false;
-              if (!_henchmanAbilityKeep(ab)) return false;
-              return true;
-            });
             const totalAbilityCount = filteredAbilities.length + traitAbilities.length + dedupedInjectedAbilities.length + injectedRuleNotes.length + optionAbilities.length + equipAbilities.length;
             if (totalAbilityCount === 0) return null;
             return (
@@ -2289,13 +2234,6 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
               <div className="mt-2 space-y-2">
                 {filteredAbilities.flatMap((a, i) =>
                   parseAbility(a).map((part, j) => {
-                    // Canticles of the Omnissiah is a round-by-round Command-phase choice, not a
-                    // build-time pick — there's nothing to "select" in the army list. Surface the
-                    // 6 base Canticles' verbatim name+effect as reference text instead, so the
-                    // player knows their options at the table (ki-admech-canticles-unwired-01).
-                    const baseCanticles = part.displayName.toLowerCase() === 'canticles of the omnissiah'
-                      ? (sheetData.canticles ?? []).filter(c => c.type === 'base')
-                      : [];
                     return (
                       <div key={`n-${i}-${j}`} className="border-b border-zinc-700/40 pb-1.5">
                         <div className="text-[11px] text-zinc-200 font-medium">{nm(part.displayName)}</div>
@@ -2316,19 +2254,12 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                                 <div className="text-[9px] uppercase tracking-widest text-amber-700">{label}</div>
                                 <ul className="text-[10px] text-zinc-500 leading-relaxed space-y-0.5 list-none">
                                   {list.map(o => (
-                                    <li key={o.name}><span className="text-zinc-400">{nm(o.name)}</span> <span className="italic">{o.when}</span> {o.effect}</li>
+                                    <li key={o.name}><span className="text-zinc-400">{nm(o.name)}</span> <span className="italic">{localiseAbility(o.when)}</span> {localiseAbility(o.effect)}</li>
                                   ))}
                                 </ul>
                               </div>
                             ))}
                           </div>
-                        )}
-                        {baseCanticles.length > 0 && (
-                          <ul className="text-[10px] text-zinc-500 mt-1 leading-relaxed space-y-0.5 list-none">
-                            {baseCanticles.map(c => (
-                              <li key={c.name}><span className="text-zinc-400">{nm(c.name)}:</span> {localiseAbility(c.effect)}</li>
-                            ))}
-                          </ul>
                         )}
                       </div>
                     );
@@ -2428,7 +2359,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
       {vetOpen && <ArmoryModal item={item} unit={u} effectiveHasVetAbilities={effectiveHasVetAbilities} vetMax={vetMax} effectiveSlot={effectiveSlot} filterCategory="veteran" onClose={() => setVetOpen(false)} />}
       {vehOpen && <ArmoryModal item={item} unit={u} effectiveSlot={effectiveSlot} filterCategory="vehicle" onClose={() => setVehOpen(false)} />}
       {traitsOpen && <TraitsModal item={item} unit={u} markUsesSlot={markUsesVetSlot} onClose={() => setTraitsOpen(false)} />}
-      {psyOpen && <PsychicModal item={item} unit={effectivePsyker && !u.is_psyker ? { ...u, is_psyker: true, abilities: madePsykerLine ? [...(u.abilities ?? []), madePsykerLine] : u.abilities } : u} onClose={() => setPsyOpen(false)} />}
+      {psyOpen && <PsychicModal item={item} unit={{ ...u, is_psyker: effectivePsyker, is_priest: effectivePriest, abilities: madePsykerLine ? [...(u.abilities ?? []), madePsykerLine] : u.abilities }} onClose={() => setPsyOpen(false)} />}
     </div>
   );
 }

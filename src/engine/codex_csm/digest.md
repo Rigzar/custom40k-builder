@@ -165,7 +165,7 @@ These are finer gates the columns don't capture; parser can't derive cleanly, ne
     hostiles within 18", -2 within 9".
   - **Tzeentch:** "Warded" ability; a character from the HQ slot or a Monstrous Creature becomes a psyker (1 power any discipline),
     or if already psyker manifests+denies +1 power/turn (CSM 1.13); Vehicles get a Warpflamer (9", Assault 4,
-    S4, AP-1, D1, Flames).
+    S4, AP-1, D1, Auto Hit, Sunder(1)).
   - **Undivided** (`Mark of Chaos Undivided`): progressive kill-based benefits — 1st kill = one
     Mark benefit (non-char level), 2nd = character-level benefit, 3rd = one Daemon weapon ability
     of chosen god, 4th = base stats replaced by a Daemon Prince of chosen god. If it loses its last
@@ -401,7 +401,7 @@ logic text-only · ❌ not modeled.
 - **Eightbound** — locked Khorne; `one` Champion (Eightbound Goremonger) swap · ✅; `every` "upgrade
   to Exalted Eightbound +20" (→+1W +Daemon) · `every`+choice→stat/keyword 🟡 (pts ✅, +1W/Daemon
   injection ❌). No armory.
-- **Foetid Virion** — Character, advisor (5 per HQ) ✅; `one required:true` "Must be
+- **Foetid Virion** — Character, advisor (1 per HQ) ✅; `one required:true` "Must be
   upgraded to one of" 5 specialisations, each with `abilities[]` · forced-`one`+choice→ability
   🟡 (forces pick & pts ✅; ability effects text-only ❌). armory ✅.
 - **Flawless Blades** — locked Slaanesh; Daemon / Parry; NO options. vet_max 1.

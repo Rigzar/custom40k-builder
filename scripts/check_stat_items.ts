@@ -55,5 +55,15 @@ check(o.armorSave === 5, 'Subcutaneous Armor: 5+ save');
 o = parseOptionText('The model gains +1 Strength and +1 Toughness.', new Set(['T']));
 check(o.statDeltas.S === 1 && o.statDeltas.T === undefined, 'a stat the option already declares is not added twice');
 
+// what a text takes AWAY counts as much as what it adds
+m = eq('Grot Mega armor', 'The model gains -1 Toughness, a 2+ armor save, and the special rules "Massive(1)" and "Unyielding". It changes its BS and WS to 4+, loses the "Ork" keyword, and gains the "Grot" keyword. Nobz only.');
+check(m.statDeltas.T === -1 && m.armorSave === 2, 'Grot Mega armor: -1 T and a 2+ save');
+m = eq('Thrill Seeker', 'The Model and its attached unit gain +1 to all Wound rolls and suffer -1 Toughness.');
+check(m.statDeltas.T === -1 && m.statDeltas.W === undefined, 'Thrill Seeker: -1 T, and Wound ROLLS are not Wounds');
+o = parseOptionText('The model gains +1 Toughness, +1 Wound and -1 Initiative.', new Set());
+check(o.statDeltas.T === 1 && o.statDeltas.W === 1 && o.statDeltas.I === -1, 'Mukaali-Rider: +1 T, +1 W, -1 I');
+for (const [name, desc] of [['Stasis Oubliette', 'Enemy units engaged with this model get -3 Initiative. Unique. Shadowkeepers only.'], ['Sacrifactum Autorepulsor', 'Enemy units receive a -2" movement penalty when charging the model or its attached unit.']])
+  check(Object.keys(eq(name, desc).statDeltas).length === 0, `${name}: the minus is the enemy's`);
+
 console.log(failed ? `\n${failed} failure(s)` : '\nall ok');
 process.exit(failed ? 1 : 0);

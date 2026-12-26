@@ -5,7 +5,8 @@ const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
-const files = execSync('git ls-files scripts src', { cwd: root, encoding: 'utf8' }).split('\n').filter(f => /\.(cjs|mjs|js|ts|tsx)$/.test(f));
+const files = execSync('git ls-files scripts src', { cwd: root, encoding: 'utf8' }).split('\n').filter(f => /\.(cjs|mjs|js|ts|tsx)$/.test(f))
+  .filter(f => fs.existsSync(path.join(root, f)));   // a file deleted and not committed yet is still in the list
 const RE = /[A-Za-z]:[\\/]+Users[\\/]+[A-Za-z0-9._-]+[\\/]/;
 let bad = 0;
 for (const f of files) {

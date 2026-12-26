@@ -374,8 +374,8 @@ export function PsychicModal({ item, unit, onClose }: Props) {
                 <div className="text-[10px] text-zinc-500 mt-0.5">
                   {t('castLabel')} {unit.fixed_power.cast_value}
                   {unit.fixed_power.complexity ? ` · ${complexityLabel(unit.fixed_power.complexity)}` : ''}
-                  {unit.fixed_power.range && unit.fixed_power.range !== '-' ? ` · ${unit.fixed_power.range}` : ''}
-                  {unit.fixed_power.duration ? ` · ${unit.fixed_power.duration}` : ''}
+                  {unit.fixed_power.range && unit.fixed_power.range !== '-' ? ` · ${localiseAbility(unit.fixed_power.range)}` : ''}
+                  {unit.fixed_power.duration ? ` · ${localiseAbility(unit.fixed_power.duration)}` : ''}
                   {unit.fixed_power.effect ? ` — ${localiseAbility(unit.fixed_power.effect)}` : ''}
                 </div>
               </div>

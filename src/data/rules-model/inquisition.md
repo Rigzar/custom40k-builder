@@ -189,6 +189,7 @@ these.
    BASE-CODEX Heavy Support entry (smaller profiles/costs, no LoW gating) — both coexist.
    Added the 3 weapon profiles, a new "Sanctioned Bombardement" option group, and a matching
    "Plotting" ability line to `inquisitor.ts`.
+   **Update 2026-12-26:** the Massive Orbital Strike is its own Lord of War card (`units/lords_of_war/massive_orbital_strike.json`), one weapon per HQ selection.
 5. **Henchman Warband restructure — user-confirmed, NOT YET DONE.** New `Henchman Warband`
    sheet: "An Inquisitor may select up to 6 specialist models for their Warband. An
    Inquisitor Lord may select up to 12." All 18 individual specialist sheets match the model

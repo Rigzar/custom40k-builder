@@ -1,9 +1,8 @@
 // Advanced Biomorph price follows the buyer's own bioform tier (Discord, tick 2026-12-04: Acid Blood cost a Trygon +1 instead of +5).
-// The price is picked in ArmoryModal.getItemPts from `_effectiveKws`, which is the LOWER-CASED effectiveKeywords() list. This guard
-// pins both halves: the keyword list a Trygon / Neurogaunt really gets, and that the modal compares against the lower-case name.
-import { source } from './_sources';
-import { readFileSync } from 'fs';
+// The price is picked by itemPrice() from the LOWER-CASED effectiveKeywords() list. This pins the keyword list a Trygon / Neurogaunt
+// really gets and the price each one pays.
 import { FACTION_LOADERS } from '../src/data/loaders';
+import { itemPrice } from '../src/engine/itemPrice';
 import { effectiveKeywords } from '../src/engine/keywords';
 console.warn = () => {}; console.log = (() => { const l = console.log; return (...a: unknown[]) => { if (!String(a[0]).startsWith('checking unitMatchesKeyword')) l(...a); }; })();
 type Any = any;
@@ -17,8 +16,10 @@ const ok = (c: boolean, m: string) => { if (!c) { bad++; console.log('FAIL', m);
   ok(trygon.includes('advanced bioform'), 'Trygon lacks "advanced bioform"');
   ok(!trygon.includes('Advanced Bioform'), 'effectiveKeywords is expected to be lower case');
   ok(neuro.includes('basic bioform') && !neuro.includes('advanced bioform'), 'Neurogaunt Brood tier wrong');
-  const src = source('src/components/ArmoryModal.tsx');
-  ok(/isAdvancedBiomorph\(arm\.desc\)\) return _effectiveKws\.includes\('advanced bioform'\) \? cp : up/.test(src), 'getItemPts must compare _effectiveKws against the lower-case "advanced bioform"');
+  // Every buyer pays its own column, through the one function that picks a price.
+  const acid: Any = data.armory_general.equipment.find((a: Any) => a.name === 'Acid Blood');
+  const price = (unitName: string) => itemPrice(acid, { character: false, hq: false, monster: false, psyker: false, keywords: effectiveKeywords(data.units[unitName], entry, null) });
+  ok(price('Trygon') === acid.p_char && price('Neurogaunt Brood') === acid.p_unit && acid.p_char !== acid.p_unit, `Acid Blood: Trygon ${price('Trygon')}, Neurogaunt ${price('Neurogaunt Brood')}`);
   // Real resolver: the tiered grants must also read the lower-case keyword (they never matched, so every buyer got the Basic text).
   const { resolveUnitProfile } = await import('../src/engine/resolver');
   const { useArmyStore } = await import('../src/store/army');

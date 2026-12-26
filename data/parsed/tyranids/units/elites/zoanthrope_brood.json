@@ -73,15 +73,6 @@
                             }
                         ]
                     }
-                },
-                {
-                    "name": "Resonator",
-                    "points": 3,
-                    "effect": {
-                        "grants_abilities": [
-                            "Resonator: The unit gains a 6+ ward save while within 6\" of a unit with the \"Synapse\" ability. Can be within range of itself, if it has the \"Synapse\" ability."
-                        ]
-                    }
                 }
             ],
             "inline_pts": null,

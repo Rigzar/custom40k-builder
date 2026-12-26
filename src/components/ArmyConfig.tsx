@@ -9,6 +9,7 @@ import { ENGAGEMENTS } from '../engine/engagements';
 import { subChoiceKey, takesSecondLegacy, traitSlots as traitSlotsOf } from '../engine/detachment';
 import { forcedTraits } from '../engine/forcedTraits';
 import { getArchetypeRule, getEffectiveSlotFor, cleanArchetypeName } from '../engine/archetypes';
+import { archetypeTablesOf } from '../data/factionIndexRules';
 import { archetypeRequiredLegacy } from '../lib/legacyGatedChoices';
 import { ALLEGIANCES, HH_ALLEGIANCE_CHOICE_KEY, HH_LEGION_CHOICE_KEY, legionsOfBook } from '../engine/codex_horus_heresy/legions';
 import { heresyGroups, heresyGroupView } from '../engine/validation/heresyRules';
@@ -94,9 +95,9 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                   </button>
                 ))}
               </div>
-              {ENGAGEMENTS[engagement].notes && (
+              {engNotes(t, engagement) && (
                 <div className="mt-2 text-[10px] text-zinc-500 border-l-2 border-amber-900/50 pl-2 leading-relaxed">
-                  {engNotes(t, engagement, ENGAGEMENTS[engagement].notes)}
+                  {engNotes(t, engagement)}
                 </div>
               )}
             </div>
@@ -131,6 +132,7 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
   }
 
   const rule = getArchetypeRule(archetype);
+  const archetypeDesc = data.archetypes.find(a => a.name === archetype)?.desc ?? '';
   const hasFullEngine = true;
   const engKeys = Object.keys(ENGAGEMENTS) as EngagementType[];
 
@@ -214,9 +216,9 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                 </button>
               ))}
             </div>
-            {ENGAGEMENTS[engagement].notes && (
+            {engNotes(t, engagement) && (
               <div className="mt-2 text-[10px] text-zinc-500 border-l-2 border-amber-900/50 pl-2 leading-relaxed">
-                {engNotes(t, engagement, ENGAGEMENTS[engagement].notes)}
+                {engNotes(t, engagement)}
               </div>
             )}
           </div>
@@ -284,8 +286,8 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                     )}
                     {archetype && (
                       <div className={`mt-2 border-l-2 ${data.archetypes.find(a => a.name === archetype)?.alpha ? 'border-purple-500' : accentBorder} pl-3 space-y-0.5`}>
-                        <div className="text-[10px] text-zinc-400 leading-relaxed">
-                          {localiseAbility(data.archetypes.find(a => a.name === archetype)?.desc ?? "")}
+                        <div className="text-[10px] text-zinc-400 leading-relaxed whitespace-pre-line">
+                          {localiseAbility(archetypeDesc)}
                         </div>
                         {getArchetypeMark(archetype) && (
                           <div className={`text-[10px] ${isAllied ? 'text-emerald-600/80' : 'text-amber-600/80'}`}>
@@ -294,25 +296,21 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                         )}
                       </div>
                     )}
-                    {rule && rule.notes.length > 0 && (
-                      <ul className="mt-2 space-y-0.5">
-                        {rule.notes.map((n, i) => (
-                          <li key={i} className={`text-[10px] ${accentText}/80 pl-3 border-l ${isAllied ? 'border-emerald-900' : 'border-amber-900'}`}>
-                            {n}
-                          </li>
-                        ))}
-                        {/* Twelve archetype notes in the game promise "Objective secured!", and the
-                            Core Rules' Allies section says an allied detachment can NEVER use it.
-                            The engine already withholds the ability (resolver.ts gates all three
-                            routes), so without this line the panel promised something the card
-                            then did not show, with no explanation. Only rendered for the allied
-                            detachment, and only when a note actually raises the subject. */}
-                        {isAllied && rule.notes.some(n => /objective secured/i.test(n)) && !(store.data && someAllyKeepsSecured(stateFor({ factionSource: store.alliedFaction }, store, store.data))) && (
-                          <li className="text-[10px] text-amber-500/90 pl-3 border-l border-amber-700 italic">
-                            {t('alliedNoObjectiveSecured')}
-                          </li>
-                        )}
-                      </ul>
+                    {/* The tables the sheet prints for this archetype (Daemonkin: one per god), in the sheet's words. */}
+                    {archetypeTablesOf(data.faction, archetype).map(tb => (
+                      <details key={tb.name} className="mt-1.5 text-[10px]">
+                        <summary className="cursor-pointer text-amber-500/90 hover:text-amber-300">{nm(tb.name)} ({nm(tb.mark)})</summary>
+                        <div className="mt-1 pl-3 border-l border-amber-900 text-zinc-400 leading-relaxed space-y-1">
+                          {tb.lines.map(l => <div key={l} className="whitespace-pre-line">{localiseAbility(l)}</div>)}
+                        </div>
+                      </details>
+                    ))}
+                    {/* An archetype may promise "Objective secured!", and the Core Rules' Allies section says an allied detachment can NEVER use it: the
+                        engine withholds it, so the allied panel says why the card does not show it. */}
+                    {isAllied && /objective secured/i.test(archetypeDesc) && !(store.data && someAllyKeepsSecured(stateFor({ factionSource: store.alliedFaction }, store, store.data))) && (
+                      <div className="text-[10px] text-amber-500/90 mt-1 pl-3 border-l border-amber-700 italic">
+                        {t('alliedNoObjectiveSecured')}
+                      </div>
                     )}
                   </div>
                 )}
@@ -592,9 +590,9 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                           const costParts = traitCostParts(tr, t);
                           return (
                             <div key={name} className="pl-3 border-l-2 border-amber-900 text-[10px]">
-                              <span className="text-amber-400 font-semibold">{name}</span>
+                              <span className="text-amber-400 font-semibold">{nm(name)}</span>
                               {costParts.length === 0 ? (
-                                <span className="text-blue-400 ml-1.5">(army effect)</span>
+                                <span className="text-blue-400 ml-1.5">{t('traitArmyEffect')}</span>
                               ) : (
                                 <span className="text-amber-600 ml-1.5">{costParts.join(' · ')}</span>
                               )}

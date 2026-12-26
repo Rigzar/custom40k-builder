@@ -30,7 +30,7 @@
       "term_compat": false,
       "range": "-",
       "type": "Melee",
-      "s": "T",
+      "s": "U",
       "ap": "-1",
       "d": "1",
       "abilities": "-",
@@ -191,7 +191,7 @@
       "s": "2",
       "ap": "-4",
       "d": "1",
-      "abilities": "Extra Attack(1), Limit(1), hits automatically wound the target.",
+      "abilities": "Extra Attack(1), Limit(1). Hits with this weapon automatically wound.",
       "p_unit": null,
       "p_char": 5
     },
@@ -259,8 +259,8 @@
       "name": "Hand flamer",
       "term_compat": false,
       "range": "6\"",
-      "type": "Pistol 4",
-      "s": "4",
+      "type": "Pistol 2",
+      "s": "3",
       "ap": "0",
       "d": "1",
       "abilities": "Auto Hit, Sunder(1)",
@@ -383,7 +383,7 @@
       "s": "8",
       "ap": "-5",
       "d": "2",
-      "abilities": "AT(3), Armorbane(3)",
+      "abilities": "AT(2), Armorbane(3)",
       "p_unit": 5,
       "p_char": 5
     },
@@ -516,7 +516,7 @@
       "term_compat": true,
       "range": "-",
       "type": "Melee",
-      "s": "T",
+      "s": "U",
       "ap": "-3",
       "d": "1",
       "abilities": "Always wounds psykers on 2+.",
@@ -695,7 +695,7 @@
       "s": "5",
       "ap": "-2",
       "d": "2",
-      "abilities": "Piercing(5+), Suppression(6). Attacks with this weapon receive a +1 bonus to their BS value.",
+      "abilities": "Piercing(5+), Sniper, Suppression(6)",
       "p_unit": 18,
       "p_char": 23
     }
@@ -831,7 +831,7 @@
     {
       "name": "Bionics",
       "term_compat": false,
-      "desc": "The model gains a 6+ ward save.",
+      "desc": "The model gains Ward(6+).",
       "p_unit": 1,
       "p_char": 5
     },
@@ -897,13 +897,6 @@
       "p_char": 2
     },
     {
-      "name": "Plate armour",
-      "term_compat": false,
-      "desc": "The model gains a 4+ save.",
-      "p_unit": 3,
-      "p_char": null
-    },
-    {
       "name": "Power amor",
       "term_compat": false,
       "desc": "The model gains a 3+ save.",
@@ -927,7 +920,7 @@
     {
       "name": "Refractor field",
       "term_compat": false,
-      "desc": "The model gains a 5+ ward save.",
+      "desc": "The model gains Ward(5+).",
       "p_unit": 5,
       "p_char": 10
     },
@@ -990,7 +983,7 @@
     {
       "name": "Terminator armor",
       "term_compat": false,
-      "desc": "The model gains +1 Toughness, +1 Attack, 2+ armor save, 5+ ward save, and the abilities \"Massive(1)\", \"Deep strike\" and \"Unyielding.\" Infantry only.",
+      "desc": "The model gains +1 Toughness, +1 Attack, 2+ armor save and the abilities \"Massive(1)\", \"Deep strike\", \"Unyielding\" and \"Ward(5+)\". Infantry only.",
       "p_unit": null,
       "p_char": 43
     },
@@ -1013,14 +1006,6 @@
       "desc": "The model gains a cumulative instance of the \"Terrifying(-1)\" ability.",
       "p_unit": 5,
       "p_char": 5
-    },
-    {
-      "name": "Universal anathema",
-      "term_compat": true,
-      "requires_army_item": "Ordo Xenos",
-      "desc": "All melee weapons of the model gain the Poison(2+) ability.",
-      "p_unit": null,
-      "p_char": 10
     },
     {
       "name": "Additional armor",
@@ -1072,7 +1057,7 @@
     {
       "name": "Conversion field",
       "term_compat": true,
-      "desc": "The model gains a 4+ ward save.",
+      "desc": "The model gains Ward(4+).",
       "p_unit": null,
       "p_char": 20
     },

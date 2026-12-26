@@ -89,7 +89,7 @@
       "name": "Mhara Gal",
       "term_compat": false,
       "category": "vehicle",
-      "desc": "The model gains a 5+ ward save. Only for Walkers.",
+      "desc": "The model gains Ward(5+). Only for Walkers.",
       "p_unit": 45
     }
   ],

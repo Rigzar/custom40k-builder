@@ -1,6 +1,6 @@
 /**
  * Guard: the two things the Core Book's "Allies" section hands the LIST BUILDER, besides the
- * matrix itself (which has its own guard, check_ally_matrix_vs_core.cjs).
+ * matrix itself (which has its own guard, check_rulebook_sections.cjs).
  *
  * Core Rules 1.264, Allies:
  *   1. "Allies use their own Army Organization Plan (AOP), which includes: 0-1 HQ / 1-2 Troops /
@@ -27,8 +27,8 @@ let failures = 0;
 const fail = (m: string) => { failures++; console.log('  WRONG ' + m); };
 
 /** Exactly what the Core Book's allied AOP list says. [0,3] on Dedicated Transport is the same
- *  placeholder the main AOP uses: the real cap is the dynamic one-per-Infantry-selection rule,
- *  applied in validators.ts via countInfantrySelections(..., true). */
+ *  placeholder the main AOP uses: the real cap is one per unit able to ride in a
+ *  transport (dedicatedTransportCap in slotUsage.ts). */
 const CORE_ALLIED_AOP: Record<string, [number, number]> = {
   HQ: [0, 1],
   Troops: [1, 2],

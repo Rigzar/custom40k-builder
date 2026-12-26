@@ -219,7 +219,7 @@ export function ChangelogModal({ onClose }: Props) {
                       {STATUS_LABEL[language][issue.status]}
                     </span>
                   </div>
-                  <p className="text-zinc-500 text-[12px] leading-snug">{ts(issue.description, language)}</p>
+                  <p className="text-zinc-500 text-[12px] leading-snug whitespace-pre-line">{ts(issue.description, language)}</p>
                 </div>
               ))}
             </div>
@@ -237,7 +237,7 @@ export function ChangelogModal({ onClose }: Props) {
                         {STATUS_LABEL[language][issue.status]}
                       </span>
                     </div>
-                    <p className="text-zinc-500 text-[12px] leading-snug">{ts(issue.description, language)}</p>
+                    <p className="text-zinc-500 text-[12px] leading-snug whitespace-pre-line">{ts(issue.description, language)}</p>
                   </div>
                 ))}
               </div>
@@ -255,7 +255,7 @@ export function ChangelogModal({ onClose }: Props) {
                       {STATUS_LABEL[language][issue.status]}
                     </span>
                   </div>
-                  <p className="text-zinc-600 text-[12px] leading-snug">{ts(issue.description, language)}</p>
+                  <p className="text-zinc-600 text-[12px] leading-snug whitespace-pre-line">{ts(issue.description, language)}</p>
                 </div>
               ))}
             </div>

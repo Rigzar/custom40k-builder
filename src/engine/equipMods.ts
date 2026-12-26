@@ -1,4 +1,5 @@
 import { readChosenWeaponEffect } from './chosenWeaponText';
+import { AURA_PHRASES, bearerSentences, bearerText, grantedRuleNames, permanentText, quotedNames } from './grantText';
 import { abilitiesGranted, readWeaponBoost } from './weaponBoostText';
 
 // Shared equipment-mod parsing used by both UnitCard (live view) and PrintView.
@@ -40,6 +41,31 @@ const EQUIP_STAT_MAP: [RegExp, string, number][] = [
   [/\+(\d+)\s+weapon\s+skill/i,    'WS', -1],
 ];
 
+const STAT_WORDS: [RegExp, string][] = [
+  [/^toughness/i, 'T'], [/^attacks?/i, 'A'], [/^strength/i, 'S'], [/^wounds?\b(?! rolls)/i, 'W'], [/^movement/i, 'M'], [/^initiative/i, 'I'],
+  [/^leadership/i, 'LD'], [/^ballistic\s+skill/i, 'BS'], [/^weapon\s+skill/i, 'WS'],
+];
+/**
+ * The characteristic changes a text gives its bearer: `always` is the part that is always true (grantText.ts), read for what it adds, and the
+ * bearer's own sentences for what they take away ("The model gains -1 Toughness", Grot Mega armor; "gain +1 to all Wound rolls and suffer
+ * -1 Toughness", Thrill Seeker). A minus in a sentence about the enemy is the enemy's.
+ */
+function statChangesIn(always: string, text: string, declared: Set<string>): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [re, key, sign] of EQUIP_STAT_MAP) {
+    const m = declared.has(key) ? null : always.match(re);
+    if (m) out[key] = parseInt(m[1]) * sign;
+  }
+  for (const s of bearerSentences(text)) {
+    const verb = /\benem(?:y|ies)\b/i.test(s) ? null : /\b(?:gains?|suffers?)\b/i.exec(s);
+    if (verb) for (const m of s.slice(verb.index).matchAll(/(?:^|\s)[-−–](\d+)["”″]?\s+/g)) {
+      const key = STAT_WORDS.find(([re]) => re.test(s.slice(verb.index + m.index + m[0].length)))?.[1];
+      if (key && !declared.has(key)) out[key] = (out[key] ?? 0) + parseInt(m[1]) * (key === 'BS' || key === 'WS' ? 1 : -1);
+    }
+  }
+  return out;
+}
+
 /**
  * NOTE: Eldar's "Paragon of war"/"Paragon of fate" have a shared-prefix stat grant ("+1 Strength,
  * Toughness, Wounds and Attacks") that EQUIP_STAT_MAP's per-stat regexes can only catch the FIRST
@@ -54,21 +80,6 @@ const EQUIP_STAT_MAP: [RegExp, string, number][] = [
  * checking the item's own `effect.stat_mod` first.
  */
 
-// Descriptions that indicate the bonus applies to OTHER units/a WEAPON, not the bearer's stat block.
-// "one weapon of the model gains" → bonus goes to a single weapon (e.g. Artifact of Gork ... or Mork),
-// not to the model's base stats.
-// "friendly <Canoptek> or <Necron> creature unit" too: the Necron Atomic Energy Manipulator boosts ANOTHER unit and its bearer got the +1 S/T (Sophtym, Discord 2026-11-17).
-// "+5 Strength for these attacks" (Iron Warriors Siege Breaker, GH#305) is an optional, per-attack trade
-// ("may choose to make some or all melee attacks at Initiative 1"), not a bonus to the bearer's profile.
-const AURA_PHRASES = /\+\d+ \w+ for (?:these|those) (?:melee |ranged )?attacks|attached unit|friendly unit|friendly [^.]{0,60}?\bunits?\b|roll 1d6 during each [a-z]+ phase\. if the result|friendly model|enemy unit|enemy model|the target|all models of|models in the target|models from an|(?:one|all) (?:melee |ranged )?weapons? of (?:the|this) model/i;
-
-/**
- * Words that make a bonus temporary or conditional. TEMPORARY ones do so wherever they stand in the sentence ("+1 Attack until the end of
- * the battle round, when they perform a Charge"); POSITIONAL ones only when they come BEFORE the bonus ("If the model manifested a power, it
- * gains +1 Initiative" is conditional, "The model gains +1 Leadership, but loses this bonus if it ever flees" is part of the profile).
- */
-const TEMPORARY = /\b(?:until|when|whenever|during|once per|at the start|at the end|everytime|every time|each time|for the rest|may activate)\b/i;
-const POSITIONAL = /\b(?:if|as long as|may choose|can choose|may gain|instead|roll \d*d\d)\b/i;
 /**
  * Does this text state a ward save, and which one? "a 4+ ward save", "a 4+ ward saving throw" (Orks, Fortress on Wheels) and the
  * "Ward(4+)" ability spelling the sheets now use. Every place that asks "does this item/datasheet already give a ward save" goes
@@ -76,63 +87,18 @@ const POSITIONAL = /\b(?:if|as long as|may choose|can choose|may gain|instead|ro
  */
 export const WARD_SAVE_TEXT = /(\d)\+\s+(?:ward|invulnerab(?:le|ility))\s+sav(?:e|ing throw)|\bWard\((\d)\+\)/i;
 /**
- * A ward save a sentence grants only in a moment or against some attacks is not the model's ward save: "gets a 5+ ward saving throw as
- * long as she is within 3" of a mission objective" (Dogmata, GH#349), "...while within 6" of a unit with Synapse" (Resonator),
- * "a 6+ ward save against ranged attacks" (Cameleoline, Gorgon prow). Read as a flat value they printed a better save than the model has.
- * The sentence's own text is judged, so the NEXT sentence ("Melee hit rolls against vehicles...", Wildork) cannot taint a plain grant.
- */
-const CONDITIONAL_WARD = /\b(?:as long as|while|within \d|against|in melee|whenever|when|if|until|during|once per|may (?:gain|activate))\b/i;
-/**
  * The ward save a text states WITHOUT a condition: the one reader every "does this give a ward save, and which one" question goes
  * through (the unit card, the Skirmish and archetype rules, the traits that skip a model that already has one). Both spellings, "a 5+
  * ward save" and "Ward(5+)", are judged by the same sentence rule; the best value wins.
  */
 export function wardSaveIn(text: string | null | undefined): number | null {
   let best: number | null = null;
-  // Some lines miss the period: "Necrodermis: The model gains Ward(4+) If it loses its last wound, it explodes...". A capital If / When starts a sentence.
-  const sentences = (text ?? '').replace(/\)\s+(?=(?:If|When|While|Once|Additionally)\b)/g, '). ').match(/[^.!?]+[.!?]?/g) ?? [];
-  for (const sentence of sentences) {
-    if (CONDITIONAL_WARD.test(sentence)) continue;
-    for (const m of sentence.matchAll(new RegExp(WARD_SAVE_TEXT.source, 'gi'))) {
-      const v = parseInt(m[1] ?? m[2]);
-      if (best === null || v < best) best = v;
-    }
+  // Judged sentence by sentence, so the NEXT one ("Melee hit rolls against vehicles...", Wildork) cannot taint a plain grant.
+  for (const m of permanentText(text).matchAll(new RegExp(WARD_SAVE_TEXT.source, 'gi'))) {
+    const v = parseInt(m[1] ?? m[2]);
+    if (best === null || v < best) best = v;
   }
   return best;
-}
-/** The first bonus a sentence states: "+1 Strength", "+1" Movement", "a 4+ ward save", "Ward(4+)". */
-const BONUS = /\+\d|\d\+\s+(?:armou?r|ward|invulnerab\w+)\s+sav(?:e|ing throw)|\bgains an? \d\+ save|\bWard\(\d\+\)/i;
-
-/** Is the bonus of this sentence only conditional / temporary? */
-function isConditional(sentence: string): boolean {
-  // "gains +1" Movement when equipped with a Jump pack" names the gear that has to be there, not a moment of the game.
-  const s = sentence.replace(/\bwhen equipped with\b[^.]*/i, '');
-  if (TEMPORARY.test(s)) return true;
-  const c = s.search(POSITIONAL);
-  if (c < 0) return false;
-  const bonus = s.search(BONUS);
-  return bonus < 0 || c < bonus;
-}
-
-/** The sentences of an item's text whose bonus is always true (see isConditional). */
-function permanentText(desc: string): string {
-  return (desc.match(/[^.!?]+[.!?]?/g) ?? []).filter(x => !isConditional(x)).join(' ');
-}
-
-/**
- * The sentences of an item's text that are about the bearer himself: no condition, and no aura on others. "The model and its attached
- * unit gain +1 Strength" counts (the model is the bearer, the unit gets it too: not modelled); "The attached unit gains..." and
- * "friendly units within 12" gain..." do not.
- */
-function bearerSentences(desc: string): string {
-  const sentences = desc.match(/[^.!?]+[.!?]?/g) ?? [];
-  return sentences.filter(s => {
-    if (isConditional(s)) return false;
-    // The outcomes of a roll or a choice ("Roll 1D3: 1 - The unit gains +1 Strength. 2 - ...") are lines of a list, not the bearer's own bonus.
-    if (/^\s*(?:\d+\s*[-–:)]|[-•–]\s)/.test(s)) return false;
-    if (/\b(?:this|the) model and (?:its|an|the) (?:attached )?unit\b/i.test(s)) return true;
-    return !AURA_PHRASES.test(s);
-  }).join(' ');
 }
 
 /**
@@ -150,13 +116,8 @@ export function armourSaveIn(text: string): number | null {
  * and for an aura ("The model and its attached unit...") the bearer's own part. Stats the option already declares in effect.stat_mod are skipped.
  */
 export function parseOptionText(text: string, declaredStats: Set<string>): { statDeltas: Record<string, number>; armorSave: number | null; armourValues: Record<string, string> } {
-  const src = AURA_PHRASES.test(text) ? bearerSentences(text) : permanentText(text);
-  const statDeltas: Record<string, number> = {};
-  for (const [re, key, sign] of EQUIP_STAT_MAP) {
-    if (declaredStats.has(key)) continue;
-    const m = src.match(re);
-    if (m) statDeltas[key] = parseInt(m[1]) * sign;
-  }
+  const src = AURA_PHRASES.test(text) ? bearerText(text) : permanentText(text);
+  const statDeltas = statChangesIn(src, text, declaredStats);
   // "'Eavy plates increases its front and side armor to 12.", "The vehicle's front armour value increases to 13."
   const armourValues: Record<string, string> = {};
   const av = src.match(/\b((?:(?:front|side|rear)(?:, | and )?)+) armou?r(?: value)?(?: increases)? to (\d+)/i);
@@ -245,13 +206,9 @@ export function parseEquipMods(
     // +1 Initiative. It may never use ... the nearest enemy unit"; Banner of the Eagle / Crusade of Wrath / Household banner: "The model and its
     // attached unit gain +1 Strength"). The bearer's own sentences still count: read them one by one, skipping the conditional and aura ones.
     if (!isArmourSwap && !forWeapons && AURA_PHRASES.test(desc)) {
-      const bearerText = bearerSentences(desc);
+      const own = bearerText(desc);
       const declared = new Set((it.typeEffect?.stat_mod ?? []).map(sm => String(sm.stat).toUpperCase()));
-      for (const [re, key, sign] of EQUIP_STAT_MAP) {
-        if (declared.has(String(key).toUpperCase())) continue;
-        const m = bearerText.match(re);
-        if (m) mods.statDeltas[key] = (mods.statDeltas[key] ?? 0) + parseInt(m[1]) * sign;
-      }
+      for (const [key, delta] of Object.entries(statChangesIn(own, desc, declared))) mods.statDeltas[key] = (mods.statDeltas[key] ?? 0) + delta;
     }
     // Only apply stat deltas when the bonus clearly applies to the bearer, not an aura for other units
     if (!isArmourSwap && !forWeapons && !AURA_PHRASES.test(desc)) {
@@ -263,11 +220,7 @@ export function parseEquipMods(
       // describes another in prose keeps both.
       const declared = new Set((it.typeEffect?.stat_mod ?? []).map(sm => String(sm.stat).toUpperCase()));
       // Positive stat deltas: "gains +N Stat"
-      for (const [re, key, sign] of EQUIP_STAT_MAP) {
-        if (declared.has(String(key).toUpperCase())) continue;
-        const m = permanent.match(re);
-        if (m) mods.statDeltas[key] = (mods.statDeltas[key] ?? 0) + parseInt(m[1]) * sign;
-      }
+      for (const [key, delta] of Object.entries(statChangesIn(permanent, desc, declared))) mods.statDeltas[key] = (mods.statDeltas[key] ?? 0) + delta;
       // SET stat: "improves its X value to Y" / "improves its X to Y" (e.g. Living vehicle "WS to 4+")
       // Applied only when the new value is better (lower number for saves/skills).
       // SOURCE patterns: "improves its WS value to 4+, unless it is already better"
@@ -330,108 +283,33 @@ export function parseEquipMods(
     // An optional per-attack trade ("may choose ... but gains +5 Strength for these attacks", Siege Breaker, GH#305)
     // is not added to the stat block (see AURA_PHRASES); show it as a described ability so the card still says what
     // the player can pick.
-    const optionalTrade = desc.match(/\bmay choose to ([^.]*?),? but gains (\+\d+ \w+) for (?:these|those) (?:melee |ranged )?attacks/i);
+    const optionalTrade = desc.match(/[^.\n]*\bmay choose to [^.]*?,? but gains \+\d+ \w+ for (?:these|those) (?:melee |ranged )?attacks\./i);
     if (optionalTrade) {
-      const line = `${it.name}: ${optionalTrade[1].replace(/^make /i, 'Makes ')} (your choice), ${optionalTrade[2].replace(/\s+/, ' ')} for those attacks`;
+      const line = `${it.name}: ${optionalTrade[0].trim()}`;
       if (!mods.grantedAbilities.includes(line)) mods.grantedAbilities.push(line);
     }
-    // "All [type] weapons gain 'X'" → handled by the weapon table injection in resolver.ts.
-    // Don't also add to grantedAbilities — that would duplicate the display.
-    const isGlobalWeaponAbility = /\bAll\s+\w*\s*(?:weapons?|attacks)\b.*\b(?:gain|have)\b/i.test(desc);
-    if (!isGlobalWeaponAbility) {
-      // Ability names appear in quotes, e.g. gains the ability "Deep strike" / 'Feel no pain'.
-      // Match double- and single-quoted names SEPARATELY so an opening ' never pairs with a later
-      // " — and guard single quotes so a contraction apostrophe (model's, it's) is NOT read as an
-      // opening quote. The old combined /["']…["']/ regex captured a whole sentence fragment from
-      // e.g. Shamblerot's desc ("…the model'␣s acitvation, if an enemy vehicle is within 6"…").
-      // NO LOOKBEHIND. Safari only learned `(?<!…)` in 16.4, and an unsupported regex is a SYNTAX
-      // error, not a runtime one — it kills the whole bundle before a line of it runs. Every
-      // browser on iPadOS is WebKit, so an older iPad showed a white page and so did "Firefox" on
-      // it, while desktop Firefox and Brave were fine (Discord 2026-08-06).
-      // Same rule, expressed forwards: capture the character before the quote and require it to be
-      // a non-alphanumeric, so a contraction apostrophe (model's, it's) is not read as an opening
-      // quote. `(^|[^A-Za-z0-9])` needs the match to start one character earlier, which is why the
-      // captured group is m[2] here.
-      // An inches mark is a double quote too. `The model gains +6" movement and the "Jump pack"
-      // rule.` made the scanner pair the inches quote with the one that opens "Jump pack", so the
-      // item granted an ability literally called `" movement and the "` and the real rule name was
-      // never seen. A quote straight after a digit is a measurement, never an opening quote —
-      // swap those for the prime character before scanning.
-      const quotable = desc.replace(/(\d)"/g, '$1″');
-      const quoted = [
-        ...Array.from(quotable.matchAll(/"([^"]+)"/g), m => m[1]),
-        ...Array.from(quotable.matchAll(/(^|[^A-Za-z0-9])'([^']+?)'(?![A-Za-z0-9])/g), m => m[2]),
-      ];
-      // "The model gains Regeneration(1).": the same grant with the quotes left out.
-      if (!quoted.length && !forWeapons && !requiresWeaponTarget(desc)) {
-        // Without quotes only a name with its value, or one followed by the word "ability", is surely a rule: "gains a Heavy stubber" is a weapon.
-        for (const m of permanent.matchAll(/(\bof )?\b(?:the|this) model(?: and (?:its|any) attached unit)? gains? ([^.]*)/gi)) {
-          if (m[1]) continue;   // "Melee attacks OF THE MODEL gain ..." is for the weapons
-          const named = /^(?:the )?([A-Z][\w' -]*?) abilit(?:y|ies)\b/.exec(m[2])?.[1];
-          quoted.push(...abilitiesGranted(m[2]).filter(a => a === named || /\(\d+\+?\)$/.test(a)));
-        }
+    const quoted = grantedRuleNames(desc);
+    // "The model gains Regeneration(1).": the same grant with the quotes left out.
+    if (!quotedNames(desc).length && !forWeapons && !requiresWeaponTarget(desc)) {
+      // Without quotes only a name with its value, or one followed by the word "ability", is surely a rule: "gains a Heavy stubber" is a weapon.
+      for (const m of permanent.matchAll(/(\bof )?\b(?:the|this) model(?: and (?:its|any) attached unit)? gains? ([^.]*)/gi)) {
+        if (m[1]) continue;   // "Melee attacks OF THE MODEL gain ..." is for the weapons
+        const named = /^(?:the )?([A-Z][\w' -]*?) abilit(?:y|ies)\b/.exec(m[2])?.[1];
+        quoted.push(...abilitiesGranted(m[2]).filter(a => a === named || /\(\d+\+?\)$/.test(a)));
       }
-      // A quoted type-word is excluded from the granted-abilities list ONLY when THIS item's own
-      // effect actually grants it as a type — not whenever the word merely LOOKS like a type name.
-      // Some factions' canon phrases the same word as a plain ability instead of a type change (Dark
-      // Eldar's Skybike: "...and the 'Jetbike' ability", no unit-type change at all, confirmed
-      // verbatim against the .ods) — excluding it unconditionally by string match would silently
-      // drop it from display with nothing granting it as a type either. Checked against the item's
-      // own `typeEffect` (adds_unit_types/set_unit_type) rather than the historical global
-      // UNIT_TYPE_WORDS list, which conflated "is a type-shaped word" with "this item grants it as
-      // a type" and both under- and over-matched across factions.
-      const itemGrantedTypeWords = new Set([
-        ...(it.typeEffect?.adds_unit_types ?? []),
-        ...(it.typeEffect?.set_unit_type ? [it.typeEffect.set_unit_type] : []),
-      ].map(t => t.toLowerCase().trim()));
-      // A quoted name the sentence NEGATES is not something the model gains -- it is something
-      // the item protects it from. Reported on Discord (2026-09-11) for a Leman Russ Tank
-      // Commander whose card listed "Crew Shaken" and "Engine damage" among its ABILITIES: it
-      // had bought Additional armor ("ignores the first 'Crew Shaken' vehicle damage each
-      // round") and a Chain guard ("ignores 'Engine damage' ... on a roll of 4+"), so the card
-      // advertised the two damage results the tank is RESISTANT to as though it suffered them.
-      // 19 items in 14 factions read this way -- every faction's Additional armor, plus Eldar and
-      // Harlequin Spirit stones and Tau Decoy launchers.
-      // Scoped to one clause (no '.' or ';' between the verb and the quote) so a later sentence
-      // that genuinely grants something is unaffected.
-      const negated = new Set(Array.from(
-        quotable.matchAll(/\b(?:ignores?|immune to|cannot suffer|does not suffer|is not affected by|never suffers?|prevents?)\b[^.;]*?"([^"]+)"/gi),
-        m => m[1].replace(/[,.;:]+$/, '').trim().toLowerCase()));
-      // A quoted name immediately followed by "order" NAMES a game order the sentence is
-      // referencing ("...as if it had been given the 'Stand & Shoot' order"), not an ability the
-      // model gains — the unit already has whatever order-related rule this grants, spelled out
-      // in the rest of the sentence. Reported on Discord for Tyranid Heightened Reflexes, whose
-      // card listed "Stand & Shoot" itself among its abilities; the same sentence (word for word)
-      // sits in Adeptus Sororitas, Imperial Guard, Inquisition and Space Marines' own Armories.
-      const orderNames = new Set(Array.from(
-        quotable.matchAll(/"([^"]+)"\s+orders?\b/gi),
-        m => m[1].replace(/[,.;:]+$/, '').trim().toLowerCase()));
-      // A quoted name followed by "attack" is something that HAPPENS ("Psykers within 18" suffer a "Perils of the Warp" attack",
-      // the Rune of brass, Empyric Overcharger, Baleful tome), not a rule the bearer gains: it showed up as a bare "Perils of the Warp"
-      // ability with no description in the battle view (Urza, 2026-11-22).
-      const attackNames = new Set(Array.from(
-        quotable.matchAll(/"([^"]+)"\s+attacks?\b/gi),
-        m => m[1].replace(/[,.;:]+$/, '').trim().toLowerCase()));
-      for (const raw of quoted) {
-        // Some descriptions put the sentence punctuation INSIDE the quotes — Exo-armor reads
-        // `the abilities "Massive(1)," "Shock Troops," and "Unyielding."` — so the captured name
-        // arrives as `Shock Troops,` and was displayed with the comma. Trim trailing sentence
-        // punctuation only; a closing bracket is part of the name (Massive(1), Frenzy(1")).
-        const ab = raw.replace(/[,.;:]+$/, '').trim();
-        if (!ab) continue;
-        // …the item shields the model from this, it does not confer it. The full rule text is
-        // still shown under the wargear entry itself, so nothing is hidden from the player.
-        if (negated.has(ab.toLowerCase())) continue;
-        if (orderNames.has(ab.toLowerCase())) continue;
-        if (attackNames.has(ab.toLowerCase())) continue;
-        // A quoted unit-type word THIS ITEM grants as a type is handled by the type system, not
-        // shown as an ability too. Still guarded by UNIT_TYPE_WORDS so an unrelated quoted phrase
-        // that happens to coincide with a real type name isn't swallowed by a data mistake.
-        if (UNIT_TYPE_WORDS.has(ab.toLowerCase().trim()) && itemGrantedTypeWords.has(ab.toLowerCase().trim())) continue;
-        // Only add what the model doesn't already have (don't re-grant a base ability).
-        if (baseSet.has(norm(ab))) continue;
-        if (!mods.grantedAbilities.includes(ab)) mods.grantedAbilities.push(ab);
-      }
+    }
+    // A quoted type-word is left out of the granted abilities ONLY when THIS item's own effect grants it as a type, not whenever the word merely
+    // LOOKS like a type name: Dark Eldar's Skybike gains "the 'Jetbike' ability" with no change of type (confirmed on the sheet), and leaving
+    // that out would drop it with nothing granting it as a type either.
+    const itemGrantedTypeWords = new Set([
+      ...(it.typeEffect?.adds_unit_types ?? []),
+      ...(it.typeEffect?.set_unit_type ? [it.typeEffect.set_unit_type] : []),
+    ].map(t => t.toLowerCase().trim()));
+    for (const ab of quoted) {
+      if (UNIT_TYPE_WORDS.has(ab.toLowerCase()) && itemGrantedTypeWords.has(ab.toLowerCase())) continue;
+      // Only add what the model doesn't already have (don't re-grant a base ability).
+      if (baseSet.has(norm(ab))) continue;
+      if (!mods.grantedAbilities.includes(ab)) mods.grantedAbilities.push(ab);
     }
   }
   return mods;
@@ -488,28 +366,40 @@ export function isUnwieldyItem(desc: string | undefined): boolean {
   return /\bUnwieldy\b/.test(desc ?? '');
 }
 
-/** Whether an equipment item must target a specific weapon when purchased.
- *  SOURCE patterns (Armory.html):
- *   "One weapon of the model gains..."         → Chaos artifact, Cursed blade
- *   "One melee weapon of the model gains..."   → Cursed blade
- *   "The model may re-roll...Must be purchased for each weapon separately." → Master-crafted
- *   "The model gains Deadly(x+) on one of its weapons." → Obsidian blade
- *   "A melee weapon of the model gains..."     → Frost weapon (Space Wolves) — same single-
- *     target shape as "one weapon", just phrased with the indefinite article "a/an" instead of
- *     "one". Found via an armory-wide modifier audit: these 2 items' numeric stat deltas
- *     (+1 Strength, -1 AP/+1 Damage/Overheating) were silently never applied anywhere, because
- *     this check — the gate that makes ArmoryModal show a target-weapon picker at all — never
- *     recognized the wording as needing one in the first place.
+/** Which weapons an item that improves ONE weapon may be pointed at. */
+export type WeaponTargetKind = 'melee' | 'ranged' | 'bolt' | 'pistol' | 'slow' | 'all';
+
+/**
+ * The subject of a sentence that improves ONE weapon, in every wording the sheets use:
+ *   "One weapon of the model gains...", "A melee weapon of the model gains...", "One melee weapon gains "Shred"" (Grey Knights),
+ *   "One Bolt weapon of the model gains...", 'A "Bolt" weapon...', 'A "Pistol" type weapon...', "One weapon of the vehicle gains...",
+ *   "One weapon of the model reduces its "Slow(x)" value by 1", "One bolt weapon of the model ignores cover".
+ * An item whose wording is not read here is paid for and does nothing: the Armory never asks which weapon. `check_weapon_target_items.ts` looks for those.
  */
-/** Which weapons a weapon-target item may be pointed at: "One ranged weapon of the model gains +1 Strength"
- *  (Maelstrom Weapon) only ranged, "One melee weapon..." (Reaver Weapon) only melee, anything else any. */
-export function weaponTargetKind(desc: string | undefined): 'melee' | 'ranged' | 'all' {
-  const m = (desc ?? '').match(/(?:one|a|an) (melee|ranged) weapon of the model/i);
-  return m ? (m[1].toLowerCase() as 'melee' | 'ranged') : 'all';
+const ONE_WEAPON = /\b(?:one|an?) (?:["“]?(melee|ranged|bolt|pistol)["”]? )?(?:type )?weapon(?: of the (?:model|vehicle))? (?:gains?|gets|increases its|(reduces its ["“]?Slow)|ignores)\b/i;
+
+/** Which weapons a weapon-target item may be pointed at: "One ranged weapon..." (Maelstrom Weapon) only ranged, "One melee weapon..." (Reaver Weapon) only melee, else any. */
+export function weaponTargetKind(desc: string | undefined): WeaponTargetKind {
+  const m = ONE_WEAPON.exec(desc ?? '');
+  return m?.[2] ? 'slow' : ((m?.[1]?.toLowerCase() ?? 'all') as WeaponTargetKind);
 }
 
+/** Whether a weapon (one row of it) is of that kind. The one answer to "is this a Bolt weapon": the sheets never print a list, the name carries it (Boltgun, Bolter, Heavy bolt rifle). */
+export function weaponIsKind(w: { name: string; type?: string; range?: string; abilities?: string }, kind: WeaponTargetKind): boolean {
+  const melee = /melee/i.test(w.type ?? '') || !w.range || w.range === '-';
+  switch (kind) {
+    case 'melee': return melee;
+    case 'ranged': return !melee;
+    case 'bolt': return !melee && /bolt/i.test(`${w.name} ${w.type ?? ''}`);
+    case 'pistol': return /pistol/i.test(w.type ?? '');
+    case 'slow': return /\bSlow\(/i.test(w.abilities ?? '');
+    default: return true;
+  }
+}
+
+/** Whether an equipment item must be pointed at one weapon when it is bought. */
 export function requiresWeaponTarget(desc: string | undefined): boolean {
-  return /\b(?:one|a|an) (?:melee |ranged )?weapon of the model (?:gains|increases its)|on one of its weapons/i.test(desc ?? '') || isPerWeaponPurchase(desc);
+  return ONE_WEAPON.test(desc ?? '') || /on one of its weapons/i.test(desc ?? '') || isPerWeaponPurchase(desc);
 }
 
 /** Whether a weapon-target item's benefit is a PICK from an enumerated list ("gains one of the
@@ -609,6 +499,8 @@ export interface ChosenWeaponEffect {
   apDelta?: number;
   dDelta?: number;
   rangeDelta?: number;
+  /** "Reduces its Slow(x) value by 1" (Spineshiver Blade): taken off whatever the weapon has. */
+  slowDelta?: number;
   /** +N to the weapon's shot count — the trailing number in its `type` field ("Assault 3" → 5),
    *  not a separate characteristic. Ork "More Dakka!" (SOURCE: "increases its number of shots
    *  by 2"). */
@@ -808,23 +700,8 @@ export function multiplesPerModel(desc: string | undefined): number {
  * does not.
  */
 export function isPerWeaponPurchase(desc: string | undefined): boolean {
-  return /purchased\s+(?:separately\s+)?for\s+each\s+weapon|for\s+each\s+weapon\s+separately|for\s+each\s+weapon\s+seperately/i
+  return /purchased\s+(?:separately\s+)?for\s+each\s+(?:bolt\s+)?weapon|for\s+each\s+weapon\s+separately|for\s+each\s+weapon\s+seperately/i
     .test(desc ?? '');
-}
-
-/** The 16 named Ork "Kustom Job" armory items (Armory.html, unit-gated by prose — "Vehicle only" /
- *  "Mek only" / "Walker only" / "Spanna only" / "Warbuggy only" — not by a structural data field, so
- *  there's no other way to identify them than this canonical name list). The "Waaagh! Coast
- *  Kustoms" Army Trait lets each be taken one additional time — see isOrkKustomJob's only caller. */
-const ORK_KUSTOM_JOB_NAMES = new Set([
-  'Bionik Oiler', 'Da Booma', 'Eavy armour cabin', 'Enhanced Runt-Sucker', 'Extra-Kustom Weapon',
-  'Fortress on Wheels', 'Gyroscopic Whirlygig', 'More Dakka', 'Nitro Squigs', 'Press the Button',
-  'Shokka Hull', 'Smoky Gubbinz', 'Souped-up Speshul', 'Squig-hide Tyres', 'Stompamatic Pistons',
-  'Zzapkrumpaz',
-]);
-
-export function isOrkKustomJob(name: string): boolean {
-  return ORK_KUSTOM_JOB_NAMES.has(name);
 }
 
 /** Whether what the item gives its weapon is "Master-crafted", said by name ("gains the ability") or in prose ("may re-roll one to hit roll"). */
@@ -871,9 +748,9 @@ const NUMBER_WORDS: Record<string, number> = {
  * corruption=4+, Warded=6+ (or improves existing), etc.
  * Returns the numeric value (e.g. 5 for "5+") or null if none found.
  */
-/** How many instances of the "Warded" ability these lines carry (a "...while within 6" of an objective" line is a moment, not a ward save, so it does not count). */
+/** How many of these lines give the model "Warded" all the time (Emperor's Grace hands it to a chosen unit for a round, a force field only against shooting: neither counts). */
 export function countWarded(abilities: string[]): number {
-  return abilities.filter(ab => /(^|[^A-Za-z])Warded\b/i.test(ab) && !/\b(?:while|when|if)\b[^.]*\bwithin\b/i.test(ab)).length;
+  return abilities.filter(ab => /(^|[^A-Za-z])Warded\b/i.test(permanentText(ab))).length;
 }
 
 /**
@@ -916,7 +793,6 @@ export function parseInvSaveFromAbilities(abilities: string[], includeWarded = t
   // word "Warded" appeared beside it with nothing behind it (Discord report).
   // It has to be applied AFTER the flat sources above, because what it improves is whatever they
   // settled on — and counted, not just detected, since two instances stack.
-  // "...gain the Warded ability while within 6" of an objective" is a condition of a moment, not a ward save the unit has: it does not count here.
   const warded = includeWarded ? countWarded(abilities) : 0;
   if (warded > 0) {
     // No ward save yet: the first instance grants 6+, and each further one improves it.

@@ -108,7 +108,7 @@ found in the Armory sections.
 - "Disciplines of Chaos" (6 disciplines incl. Cult Powers) — matches `psychic/disciplines.json`
   1:1, no fixes needed. "General psychic disciplines" sheet is just a hyperlink, no content to
   audit.
-- Daemonkin tables (4 gods) — Khorne/Slaanesh/Nurgle match `psychic/daemonkin.json`; Tzeentch
+- Daemonkin tables (4 gods) — Khorne/Slaanesh/Nurgle matched the old `psychic/daemonkin.json` (removed 2026-12-26: the tables are read from the sheet, `ARCHETYPE_TABLES`); Tzeentch
   "Cabbalistic Rituals" had 2 missing + 2 mis-mapped effects, fixed v0.62. Added missing
   Khorne/Slaanesh description paragraphs (Nurgle's was already present).
 - Infernal Pacts (6) and Prayers to the Dark Gods (10, incl. "Lower prayers") — match

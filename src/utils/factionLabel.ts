@@ -40,11 +40,6 @@ export const FACTION_NAMES: Record<string, string> = {
   horus_heresy_mechanicum: 'Horus Heresy: Mechanicum',
 };
 
-/** Loader key → display name, for the reverse lookup a save path needs. */
-export const FACTION_KEYS: Record<string, string> = Object.fromEntries(
-  Object.entries(FACTION_NAMES).map(([k, v]) => [v, k]),
-);
-
 /**
  * Whatever a stored row holds — a loader key, a display name, null — rendered as a display name.
  *
