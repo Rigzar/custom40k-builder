@@ -81,8 +81,8 @@ async function main() {
     ['src/components/PlayView.tsx', 'the Battle View'],
   ] as const) {
     const code = source(file);
-    check(`${label} imports lib/wardSave`, /from '\.\.\/lib\/wardSave'/.test(code), true);
-    check(`${label} calls it`, /\bward(Save|Sources)\s*\(/.test(code), true);
+    // Each line of the profile table has its own (lib/modelStats.ts, which asks lib/wardSave.ts): a bionic arm is one model's.
+    check(`${label} asks for the ward save of each line`, /\browWards?\s*\(/.test(code) && /from '\.\.\/lib\/modelStats'/.test(code), true);
     // The exact regression: taking the ward save STRAIGHT off equipment. Passing equipment into
     // the shared function is the correct use, in either spelling, so strip that first.
     // Comments first: the note explaining this very bug names both `equipMods.invulnSave` and

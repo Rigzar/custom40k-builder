@@ -22,21 +22,16 @@
  *   'infantry' → non-vehicle, non-monster, non-character
  */
 
-import type { TraitEffect } from '../traitEffects';
+import type { TraitRule } from '../traitEffects';
 
-export const SM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
+export const SM_TRAIT_EFFECTS: Record<string, TraitRule[]> = {
 
   // SOURCE — Blitz Attack:
   // "The unit can fire Assault weapons, Grenades and Pistols without a to hit penalty
   //  with Advance and Charge orders."
   // COST: 5 | 0 | 5
   'Blitz Attack': [
-    {
-      type: 'unit_ability',
-      name: 'Blitz Attack',
-      desc: 'The unit can fire Assault weapons, Grenades and Pistols without a to hit penalty with Advance and Charge orders.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Bolter Drill:
@@ -49,12 +44,7 @@ export const SM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // Conditional on the state of the ENEMY unit at the moment of the fight, so there is nothing the
   // builder can apply — it is carried as a note, the same shape as Red Thirst.
   'Blood Hunger': [
-    {
-      type: 'unit_ability',
-      name: 'Blood Hunger',
-      desc: 'The unit gains +1 to hit and +1 to wound in melee against units with at least one Battleshock token, or if the enemy unit is outnumbered.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   'Bolter Drill': [
@@ -90,42 +80,24 @@ export const SM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // NOTE: the five sub-options are a player choice — builder shows them as description only;
   //       the specific improvement cannot be enforced in the builder without a chooser UI.
   'Cursed Founding': [
-    {
-      type: 'unit_ability',
-      name: 'Cursed Founding',
-      desc: 'Select one improvement: Apparitions (Deep Strike + Warded), Aura of Doom (Terrifying(-2)), Berserkers (Blind Rage), Immolation (Retribution(2)), or Ossific Blades weapon.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Forged in Battle:
   // "The unit can re-roll one armor penetration or wound roll per activation."
   // COST: 5 | 0 | 5
   'Forged in Battle': [
-    {
-      type: 'unit_ability',
-      name: 'Forged in Battle',
-      desc: 'The unit can re-roll one armor penetration or wound roll per activation.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Knowledge is Power:
   // "The model can re-roll one psychic test per activation. Only for Psykers."
   // COST: - | 0 | 5   (normal infantry excluded — "-" means unavailable)
   'Knowledge is Power': [
-    {
-      type: 'unit_ability',
-      name: 'Knowledge is Power',
-      desc: 'The model can re-roll one psychic test per activation. Only for Psykers.',
-      applies_to: 'psyker',
-    },
+    { type: 'own_text', applies_to: 'psyker' },
   ],
 
-  // SOURCE — Path of Damnation:
-  // "One model of the army must gain the 'Demon weapon' equipment from the 'Chaos Space Marines'
-  //  codex to enhance one of its weapons. The Demon weapon ability can be from any Armory."
-  // COST: - | Special | -   (army-level one-model rule — no per-unit effect in builder)
+  // Lends the army one item: `engine/borrowedDaemonWeapon.ts`.
   'Path of Damnation': [],
 
   // SOURCE — Purity above All:
@@ -133,24 +105,14 @@ export const SM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  an Apothecary and gains the 'Narthecium' ability."
   // COST: 5 | - | -   (infantry only)
   'Purity above All': [
-    {
-      type: 'unit_ability',
-      name: 'Purity above All',
-      desc: 'One non-character model per squad with access to the Armory can be upgraded to an Apothecary and gains the "Narthecium" ability.',
-      applies_to: 'infantry',
-    },
+    { type: 'own_text', applies_to: 'infantry' },
   ],
 
   // SOURCE — Rapid Deployment:
   // "The unit gains the 'Haste(2\")' ability."
   // COST: 5 | 0 | 5
   'Rapid Deployment': [
-    {
-      type: 'unit_ability',
-      name: 'Haste(2")',
-      desc: 'The unit gains the "Haste(2")" ability.',
-      applies_to: 'all',
-    },
+    { type: 'unit_ability', name: 'Haste(2")', applies_to: 'all' },
   ],
 
   // SOURCE — Red Thirst:
@@ -158,24 +120,14 @@ export const SM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  until the end of the current battle round."
   // COST: 5 | 0 | 5
   'Red Thirst': [
-    {
-      type: 'unit_ability',
-      name: 'Red Thirst',
-      desc: 'If the unit uses a Charge order or gets charged, it gains +1 Strength until the end of the current battle round.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Righteous Wrath:
   // "The unit gains the 'Frenzy(1\")' ability."
   // COST: 5 | 0 | 5
   'Righteous Wrath': [
-    {
-      type: 'unit_ability',
-      name: 'Frenzy(1")',
-      desc: 'The unit gains the "Frenzy(1")" ability.',
-      applies_to: 'all',
-    },
+    { type: 'unit_ability', name: 'Frenzy(1")', applies_to: 'all' },
   ],
 
   // SOURCE — Siege Experts:
@@ -195,48 +147,28 @@ export const SM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  a Techmarine and gains the 'Blessing of the Omnissiah' ability."
   // COST: 5 | - | -   (infantry only)
   'Sons of Mars': [
-    {
-      type: 'unit_ability',
-      name: 'Sons of Mars',
-      desc: 'One non-character model per squad with access to the Armory can be upgraded to a Techmarine and gains the "Blessing of the Omnissiah" ability.',
-      applies_to: 'infantry',
-    },
+    { type: 'own_text', applies_to: 'infantry' },
   ],
 
   // SOURCE — Stalwart:
   // "The unit can reroll one armor save per battle round."
   // COST: 5 | 0 | 5
   'Stalwart': [
-    {
-      type: 'unit_ability',
-      name: 'Stalwart',
-      desc: 'The unit can re-roll one armor save per battle round.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Stoic:
   // "The unit does not suffer the to hit penalty from Defensive Fire."
   // COST: 5 | 0 | 5
   'Stoic': [
-    {
-      type: 'unit_ability',
-      name: 'Stoic',
-      desc: 'The unit does not suffer the to hit penalty from Defensive Fire.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Strike from the Shadows:
   // "The unit gains the benefit of light cover until its first activation."
   // COST: 3 | 0 | 3
   'Strike from the Shadows': [
-    {
-      type: 'unit_ability',
-      name: 'Strike from the Shadows',
-      desc: 'The unit gains the benefit of light cover until its first activation.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — The Flesh is Weak:
@@ -246,12 +178,7 @@ export const SM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // COST: 2* | 0 | 5*   (* = per Wound / Hull Point)
   'The Flesh is Weak': [
     { type: 'inv_save', value: 6, applies_to: 'creature' },
-    {
-      type: 'unit_ability',
-      name: 'The Flesh is Weak',
-      desc: 'Vehicles repair either one Engine Damage or Weapon Damage on themselves during each Rally phase.',
-      applies_to: 'vehicle',
-    },
+    { type: 'own_text', applies_to: 'vehicle' },
   ],
 
   // SOURCE — Unleashed Hunters:
@@ -259,12 +186,7 @@ export const SM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  hit rolls until the end of the current battle round."
   // COST: 5 | 0 | 5
   'Unleashed Hunters': [
-    {
-      type: 'unit_ability',
-      name: 'Unleashed Hunters',
-      desc: 'If the unit uses a Charge order or gets charged, it gains +1 to melee hit rolls until the end of the current battle round.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
 };

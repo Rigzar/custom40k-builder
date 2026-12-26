@@ -11,7 +11,7 @@
  */
 import type { FactionData, Model, Unit, Weapon } from '../types/data';
 import type { RosterEntry } from '../types/army';
-import { traitsFor } from '../utils/weaponName';
+import { carriersOf, gainsOf } from './weaponRows';
 import { championHasArmoryAccess, hasDirectArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 
 /** The subset of `resolveUnitProfile`'s result this module needs. */
@@ -149,9 +149,9 @@ export interface BattleWeaponGroup {
 export function battleWeapons(rp: BattleProfileInput): BattleWeaponGroup[] {
   return rp.weaponGroups.map(g => {
     const traits = g.traitMap ?? rp.weaponTraitMap;
-    const countOf = (w: Weapon) => g.countOverrides?.get(w.name) ?? g.count;
+    const countOf = (w: Weapon) => carriersOf(g, w);
     const merge = (w: Weapon): Weapon => {
-      const extra = traitsFor(traits, w.name);
+      const extra = gainsOf(w, traits);
       const n = countOf(w);
       const name = n != null ? `${n}x ${w.name}` : w.name;
       if (!extra.length) return { ...w, name };

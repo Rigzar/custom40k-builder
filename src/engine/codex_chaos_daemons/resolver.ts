@@ -2,9 +2,20 @@ import type { FactionResolverFn } from '../resolver';
 import { findArmoryItem } from '../resolver';
 import { effectiveArchetypeFor, resolveUnit } from '../points';
 import { hasAllMarksVariant } from '../slotOverrides';
+import { codexFor, datasheetCodex } from '../detachment';
+import { namedOwnText } from '../loadout';
+import { markAbilityLine } from '../../lib/markMods';
 
 export const SACRED_NUMBERS: Record<string, number> = {
   Khorne: 8, Nurgle: 7, Slaanesh: 6, Tzeentch: 9,
+};
+
+/** The units each archetype of the god reaches: "Your HQ models", "each model with the Mark of Khorne", "Psychic powers", "Your units". */
+const ARCHETYPE_REACHES: Record<string, (u: { hq: boolean; mark: string | null | undefined; psyker: boolean }) => boolean> = {
+  'Figureheads of The Dark Princeˢ': u => u.hq,
+  'Goretideᴷ': u => u.mark === 'Khorne',
+  'Host Duplicitousᵀ': u => u.psyker,
+  'Popping Plagueᴺ': () => true,
 };
 
 export const cdResolve: FactionResolverFn = (base, item, unit, state, data) => {
@@ -29,13 +40,8 @@ export const cdResolve: FactionResolverFn = (base, item, unit, state, data) => {
 
   // Favored: auto-grant Personal Icon to squad leader
   if (isFavored) {
-    injectedAbilities.push(
-      'Personal Icon (Favored): Daemon units deep striking within 3″ of this unit\'s squad leader do not scatter. Same-mark units may instead deploy within 6″.',
-    );
+    injectedAbilities.push(namedOwnText(datasheetCodex(item, state.alliedFaction, data), 'Personal icon'));
   }
-  const isVeh     = unit.is_vehicle;
-  const isChar    = unit.is_character;
-  const isMonster = unit.is_monster;
 
   // ── Ascended Daemon Prince ────────────────────────────────────────────────────
   // When the variant is active the DP moves from Heavy Support → HQ and gains
@@ -47,57 +53,6 @@ export const cdResolve: FactionResolverFn = (base, item, unit, state, data) => {
     base.variant?.name === 'Ascended Daemon Prince'
   ) {
     effectiveSlot = 'HQ';
-    injectedRuleNotes.push(
-      'Ascended: uses HQ slot (highest-pts HQ for Animosity), has all Marks, Greater Daemon, Fearless, Terrifying(−2)',
-    );
-  }
-
-  // ── Mark ability injection ───────────────────────────────────────────────────
-  // Only for units that CHOOSE their mark (Daemon Prince, Soul Grinder, Daemon Brutes).
-  // statModMark is null for locked-mark units — their benefits are already in their profile.
-  if (base.statModMark) {
-    switch (base.statModMark) {
-      case 'Tzeentch':
-        if (isVeh) {
-          injectedAbilities.push('Mark of Tzeentch: Gains a Warpflamer (9″ Assault4 S4 AP−1)');
-        } else {
-          if (!unit.abilities.some(a => a.toLowerCase().includes('warded'))) {
-            injectedAbilities.push('Warded');
-          }
-          if (isChar || isMonster) {
-            if (base.effectivePsyker) {
-              injectedAbilities.push('Mark of Tzeentch: +1 power to manifest and deny per turn');
-            } else {
-              injectedAbilities.push('Mark of Tzeentch: Becomes a Psyker — knows 1 power from any discipline');
-            }
-          }
-        }
-        break;
-      case 'Khorne':
-        if (isVeh) {
-          injectedAbilities.push('Mark of Khorne: Tank Shock causes double hits');
-        } else {
-          injectedAbilities.push('Mark of Khorne: +1 Attack');
-          if (isChar || isMonster) injectedAbilities.push('Mark of Khorne: +1 Strength');
-        }
-        break;
-      case 'Nurgle':
-        if (isVeh) {
-          injectedAbilities.push('Mark of Nurgle: Recover damage during Reinforce (2D6, 7+)');
-        } else {
-          injectedAbilities.push('Mark of Nurgle: +1 Toughness');
-          if (isChar || isMonster) injectedAbilities.push('Mark of Nurgle: +1 Wound');
-        }
-        break;
-      case 'Slaanesh':
-        if (isVeh) {
-          injectedAbilities.push('Mark of Slaanesh: Enemy units within 18″ suffer -1 Leadership (−2 within 9″)');
-        } else {
-          injectedAbilities.push('Mark of Slaanesh: +1 Initiative');
-          if (isChar || isMonster) injectedAbilities.push('Mark of Slaanesh: +2″ Movement');
-        }
-        break;
-    }
   }
 
   // ── Ascended Daemon Prince: all Marks ─────────────────────────────────────────
@@ -106,40 +61,15 @@ export const cdResolve: FactionResolverFn = (base, item, unit, state, data) => {
   // knows 1 power from any discipline. If the model is already a psyker, instead it can manifest and
   // deny an additional power per turn." (Reported 2026-10-08: it was psyker 1 or none, never 2.)
   if (hasAllMarksVariant(item, unit)) {
-    if (!unit.abilities.some(a => a.toLowerCase().includes('warded'))) injectedAbilities.push('Warded');
-    injectedAbilities.push(base.isOptionalPsyker
-      ? 'Mark of Tzeentch: +1 power to manifest and deny per turn (psyker 2)'
-      : 'Mark of Tzeentch: Becomes a Psyker — knows 1 power from any discipline');
+    const line = markAbilityLine('Tzeentch', unit, { hq: true, psyker: !!base.isOptionalPsyker });
+    if (line) injectedAbilities.push(line);
   }
 
-  // ── Archetype effect notes ────────────────────────────────────────────────────
-  // Archetype names include god superscripts (ˢ/ᴷ/ᵀ/ᴺ) — must match JSON keys exactly.
-  switch (effectiveArchetypeFor(item, state)) {
-    case 'Figureheads of The Dark Princeˢ':
-      // HQ units get +1 Attack while not within 12" of another friendly HQ
-      if (effectiveSlot === 'HQ') {
-        injectedRuleNotes.push('Figureheads: +1 Attack while not within 12″ of another friendly HQ');
-      }
-      break;
-
-    case 'Goretideᴷ':
-      // Roll 1D6 on death in melee; on 5+ causes automatic Wound with one of their weapons
-      injectedRuleNotes.push('Goretide: on death in melee, roll 1D6 — on a 5+ cause 1 automatic Wound (one of this unit\'s weapons) against an enemy in base contact');
-      break;
-
-    case 'Popping Plagueᴺ':
-      // All units explode on death like a vehicle
-      injectedRuleNotes.push('Popping Plague: explodes on death (roll as vehicle explosion)');
-      break;
-
-    case 'Host Duplicitousᵀ':
-      // Psykers only: no increased cast value for repeating same power
-      // Use base.effectivePsyker to include units that bought the optional psyker upgrade
-      if (base.effectivePsyker) {
-        injectedRuleNotes.push('Host Duplicitous: psychic powers do not increase their casting values for being manifested multiple times per round');
-      }
-      break;
-  }
+  // ── What its archetype does to this unit, in the sheet's own words ────────────
+  const archetype = effectiveArchetypeFor(item, state);
+  const reached = ARCHETYPE_REACHES[archetype]?.({ hq: effectiveSlot === 'HQ', mark: base.effectiveMark, psyker: base.effectivePsyker });
+  const says = reached && codexFor(item, state.alliedFaction, data).archetypes.find(a => a.name === archetype)?.desc;
+  if (says) injectedRuleNotes.push(`${archetype}: ${says.replace(/^\s*-\s*/, '')}`);
 
   // ── Locus auras (joined Herald → attached unit) ──────────────────────────────
   // Every god Herald's "Locus of X" ability (Bloodmaster/Poxbringer/Tranceweaver/Changecaster)

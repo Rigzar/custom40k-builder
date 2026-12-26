@@ -1,3 +1,4 @@
+import { withDaemonWeapon } from '../engine/borrowedDaemonWeapon';
 import { isAlliedEntry } from '../types/army';
 import { entryHasKeyword, isSmLegionSupplementEntry } from '../engine/keywords';
 import { create } from 'zustand';
@@ -6,14 +7,15 @@ import type { ArmyState, RosterEntry, EngagementType, ArmorySelection, TraitSele
 import type { FactionData, Trait, Unit, Armory } from '../types/data';
 import { ENGAGEMENTS } from '../engine/engagements';
 import { resolveUnit, inlinePerModelCap, effectiveArchetypeFor, effectiveLegacyFor, effectiveRuleFor } from '../engine/points';
-import { broughtFrom, codexFor, datasheetCodex, settle, subChoiceKey, takesSecondLegacy, type Customisation } from '../engine/detachment';
+import { surplusCopies } from '../engine/armoryCopies';
+import { broughtFrom, codexFor, datasheetCodex, settle, stateFor, subChoiceKey, takesSecondLegacy, type Customisation } from '../engine/detachment';
 import { isWholeUnitChoice } from '../engine/swapPool';
 import { everyCap, perNCap } from '../engine/optionCaps';
 import { paysNoTraitPoints } from '../engine/textLimits';
 import { forcedTraitsPrice, pinnedPool, traitsOfUnitLegacy } from '../engine/forcedTraits';
 import { traitTakenByUpTo } from '../engine/traitText';
 import { getArchetypeRule, currentArchetypeName, currentLegacyName } from '../engine/archetypes';
-import { dataForArchetype } from '../engine/archetypes/dataPatch';
+import { dataForArchetype, printedUnit } from '../engine/archetypes/dataPatch';
 import { withKnownPowers } from '../engine/knownPowers';
 import { applyUnitRenames, applyArmoryRenames, applyOptionGroupRemovals, migrateTyranidBiomorphsToArmory, isPreArmoryTyranidList } from '../engine/unitRenames';
 import { traitReaches } from '../engine/traitScope';
@@ -191,7 +193,9 @@ function entryUnderArchetype(e: RosterEntry, from: string, to: string, before: F
   if (!!next.ctanYngirUpgrade !== yngir) next = { ...next, ctanYngirUpgrade: yngir };
   // A choice only the old archetype offered (Jungle Fighters: a Heavy flamer beside the Lascannon) is taken off: what stays is what the same place still says.
   if (unit && next.optionQty) {
-    const same = (gi: number, ci: number) => { const g = unit.option_groups[gi], old = was?.option_groups[gi]; return !old || (g?.header === old.header && g.choices[ci]?.name === old.choices[ci]?.name); };
+    // The printed lists are the same under every archetype (All is Dust only renames "Combi-flamer"); what an archetype added is compared by name.
+    const sheet = printedUnit(unit), printed = !!was && printedUnit(was) === sheet;
+    const same = (gi: number, ci: number) => { const g = unit.option_groups[gi], old = was?.option_groups[gi]; return !old || (printed && !!sheet.option_groups[gi]?.choices[ci]) || (g?.header === old.header && g.choices[ci]?.name === old.choices[ci]?.name); };
     const kept = Object.fromEntries(Object.entries(next.optionQty).map(([gi, picks]) => [gi, Object.fromEntries(Object.entries(picks).filter(([ci]) => /^\d+$/.test(ci) ? same(+gi, +ci) : same(+gi, 0)))]));
     if (JSON.stringify(kept) !== JSON.stringify(next.optionQty)) next = { ...next, optionQty: kept };
   }
@@ -312,6 +316,8 @@ export interface ArmyStore extends ArmyState {
   updateModelSize: (id: string, modelName: string, newCount: number) => void;
   setOptionQty: (id: string, gi: number, ci: string | number, qty: number) => void;
   addArmoryItem: (id: string, item: ArmorySelection) => void;
+  /** The same purchase `times` more, for as many models. */
+  copyArmoryItem: (id: string, armoryId: string, times: number) => void;
   removeArmoryItem: (id: string, armoryId: string) => void;
   addPower: (id: string, disciplineName: string, powerName: string) => void;
   removePower: (id: string, disciplineName: string, powerName: string) => void;
@@ -327,10 +333,14 @@ export interface ArmyStore extends ArmyState {
    */
   /** Units of another faction, with its whole codex, so what is bought on them resolves. */
   injectArchetypeFaction: (key: string, factionData: FactionData, sharedArmoryLabel?: string, side?: Side) => void;
+  /** A Legacy-style armoury printed in another codex, opened to the whole army by its archetype (Ynnari). A codex that has it keeps its own. */
+  injectLegionArmory: (key: string, armory: Armory | undefined, side?: Side) => void;
   /** `armoryOnlyFaction` (Traitor Guard -> CSM, Brood Brothers -> GSC, Gue'vesa -> Tau): the Armory without the units. Null clears it. */
   injectArchetypeArmory: (factionData: FactionData | null, grantsMarks?: boolean, side?: Side) => void;
   /** `foreignTraitFaction` (Renegades -> Chaos Space Marines): the Traits, tagged with their faction so the picker can count them. Null clears them. */
   injectForeignTraits: (traits: Trait[] | null, factionName?: string, side?: Side) => void;
+  /** Path of Damnation: the Daemon weapon of the Chaos codex, sold by the army's own General Armory. Null takes it back. */
+  injectDaemonWeapon: (chaos: FactionData | null, side?: Side) => void;
   /** Armouries one ITEM may borrow a single entry from (Reaver Lord, I.O.U): no tab, nothing purchasable by itself. Null clears them. */
   injectBorrowableArmories: (armories: Record<string, Armory> | null, side?: Side) => void;
   importRoster: (json: string) => void;
@@ -654,7 +664,7 @@ export const useArmyStore = create<ArmyStore>()(
         const newArmy = s.army.map((e: RosterEntry) => {
           if (e.id !== id) return e;
           const next = { ...e, ...patch };
-          const sized = 'size' in patch && s.data ? clampOptionsToSize(next, s.data) : next;
+          const sized = 'size' in patch && s.data ? fitToSize(next, s) : next;
           // A Mark's Armoury goes with the Mark (Discord 2026-12-03); UnitCard asks first.
           return ('mark' in patch) && s.data ? dropMarkArmory(sized, resolveUnit(sized, s.data)) : sized;
         });
@@ -691,7 +701,7 @@ export const useArmyStore = create<ArmyStore>()(
             return e
           }
           const sized = { ...e, modelSizes: newModelSizes, size: newTotal };
-          return s.data ? clampOptionsToSize(sized, s.data) : sized;
+          return s.data ? fitToSize(sized, s) : sized;
         }),
       })),
 
@@ -741,6 +751,12 @@ export const useArmyStore = create<ArmyStore>()(
 
       addArmoryItem: (id: string, item: ArmorySelection) => set((s: S) => ({
         army: s.army.map((e: RosterEntry) => e.id !== id ? e : { ...e, armory: [...e.armory, item] }),
+      })),
+      copyArmoryItem: (id: string, armoryId: string, times: number) => set((s: S) => ({
+        army: s.army.map((e: RosterEntry) => {
+          const sel = e.id === id ? e.armory.find(a => a.id === armoryId) : undefined;
+          return sel ? { ...e, armory: [...e.armory, ...Array.from({ length: Math.max(0, times) }, () => ({ ...sel, id: newId() }))] } : e;
+        }),
       })),
       // Removing a selection also removes anything BORROWED through it — the Red Corsairs
       // "Reaver Lord" buys the right to one item out of another Armory, so dropping the Lord and
@@ -803,12 +819,21 @@ export const useArmyStore = create<ArmyStore>()(
         return { ...codex, archetype_armory: { general: factionData.armory_general, marks: factionData.armory_marks, disciplines: factionData.disciplines ?? {}, grantsMarks } };
       })),
 
+      injectDaemonWeapon: (chaos: FactionData | null, side = 'main') => set((s: S) => withCodex(s, side, codex => {
+        const own = codex.own_armory_general;
+        if (!chaos) return own ? { ...codex, armory_general: own, own_armory_general: undefined } : codex;
+        return own ? codex : { ...codex, own_armory_general: codex.armory_general, armory_general: withDaemonWeapon(codex.armory_general, chaos) };
+      })),
+
       injectBorrowableArmories: (armories: Record<string, Armory> | null, side = 'main') => set((s: S) => withCodex(s, side, codex => {
         const cur = codex.borrowable_armories;
         // This runs from an effect: the same keys again must be the same object, or it loops.
         const same = !!cur && !!armories && Object.keys(cur).length === Object.keys(armories).length && Object.keys(armories).every(k => k in cur);
         return same || (!armories && !cur) ? codex : { ...codex, borrowable_armories: armories ?? undefined };
       })),
+
+      injectLegionArmory: (key: string, armory: Armory | undefined, side = 'main') => set((s: S) => withCodex(s, side, codex =>
+        !armory || codex.armory_legions[key] ? codex : { ...codex, armory_legions: { ...codex.armory_legions, [key]: armory } })),
 
       injectArchetypeFaction: (key: string, factionData: FactionData, sharedArmoryLabel?: string, side = 'main') => set((s: S) => ({
         ...withCodex(s, side, codex => ({
@@ -949,6 +974,14 @@ export const useArmyStore = create<ArmyStore>()(
     }
   )
 );
+
+/** A squad that shrinks loses what its models no longer carry: the swaps (clampOptionsToSize) and the copies bought in the Armory. */
+function fitToSize(e: RosterEntry, s: ArmyStore): RosterEntry {
+  const next = clampOptionsToSize(e, s.data!), unit = resolveUnit(next, s.data!);
+  if (!unit) return next;
+  const lost = new Set(surplusCopies(next, unit, codexFor(next, s.alliedFaction, s.data!), stateFor(next, s, s.data!).traitPool).flatMap(x => x.ids));
+  return lost.size ? { ...next, armory: next.armory.filter(a => !lost.has(a.id) && !(a.borrowedVia && lost.has(a.borrowedVia))) } : next;
+}
 
 /** Shrinking a squad used to leave size-scaled swaps at their old count (15 Gauss reapers on a
  *  10-model Warriors squad, still charged, no warning). Trim "every"/"per_n" groups back to what

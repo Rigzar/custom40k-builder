@@ -11,15 +11,15 @@ import { resolveUnit } from '../engine/points';
 import { slotLabel } from '../utils/slotLabel';
 import { unitTypeLabel } from '../utils/unitTypeLabel';
 import { unitPowerSummary } from '../utils/powerBook';
-import { modelStat } from '../lib/modelStats';
+import { modelStat, profileRows, rowWards } from '../lib/modelStats';
 import type { StatSource } from '../lib/statPipeline';
 import { SLOT_ICONS } from '../assets/slotIcons';
 import { localiseAbility } from '../data/coreRules';
 import { isWeaponTrait, isGrantWeapon } from '../engine/equipMods';
-import { wardSave, ownWardAbilities, markWardedCount } from '../lib/wardSave';
 import { resolveUnitProfile, removedAbilityNames, dropRemovedAbilities } from '../engine/resolver';
 import { selectedAbilities } from '../lib/battleProfile';
-import { weaponBaseName, weaponMode, isModeRow, traitsFor } from '../utils/weaponName';
+import { weaponBaseName, weaponMode, isModeRow } from '../utils/weaponName';
+import { carriersOf, gainsOf, sameWeapon } from '../lib/weaponRows';
 import { nm, rl, eqText } from '../utils/localName';
 import { hhDisciplineLabel } from '../utils/hhDisciplineLabel';
 import { getCardSymbol, getThemeColor, MARK_ICON, STAT_KEYS_INF, STAT_KEYS_VEH, STAT_LABEL, highlightRules, findArmoryItem, HDR_BG, PARCHMENT, PARCH_ALT, CONDUIT, buildModelCountLabel } from './printTheme';
@@ -211,15 +211,8 @@ export function UnitPrintCard({ item, data, armoryData }: { item: RosterEntry; d
   const rp = resolveUnitProfile(item, u, storeState, data);
   // injectedAbilities / optionAbilities / effectivePsyker / psykerGroupIdx are no longer pulled
   // out here: selectedAbilities() reads them straight off `rp`.
-  const { pts, variant, effectiveMark, equipMods, weaponTraitMap, optionStatSets, attachedDrones, optionAbilities, traitAbilities, keywords } = rp;
-  // This card used to read `equipMods.invulnSave` alone, so a ward save that came from the
-  // DATASHEET printed nowhere at all -- 163 of 666 datasheets state one, every faction
-  // affected. Same derivation as the unit card now.
-  const effectiveInvSv = wardSave({
-    abilities: ownWardAbilities(u, item), equipInvSave: equipMods.invulnSave, optionAbilities, traitAbilities,
-    equipAbilities: equipMods.grantedAbilities,
-    markWarded: markWardedCount(effectiveMark, rp.blackCrusadeChampion, u.abilities),
-  });
+  const { pts, variant, effectiveMark, weaponTraitMap, optionStatSets, attachedDrones, keywords } = rp;
+  const rows = profileRows(rp, u), wards = rowWards(rp, u, item, rows);
   const color = getThemeColor(data.faction, effectiveMark);
 
   // Same rule as the unit card: an option that gives a vehicle a WS ("Reinforced forelimbs") adds the column.
@@ -227,13 +220,11 @@ export function UnitPrintCard({ item, data, armoryData }: { item: RosterEntry; d
     ? (optionStatSets?.WS || rp.modelsToShow.some(m => m.stats?.WS && m.stats.WS !== '-') ? ['M','WS','BS','S','FRONT','SIDE','REAR','I','A','HP'] : STAT_KEYS_VEH)
     : STAT_KEYS_INF;
   const symbolUrl = getCardSymbol(data.faction, archetype, legacy, legacy2);
-  const modelsToShow = rp.modelsToShow;
-  // counts now come from rp.modelRowCounts
 
   const armEquip:  { name: string; desc: string }[] = [];
 
   function mergeTraits(w: Weapon, traitMap: Map<string, string[]> = weaponTraitMap): Weapon {
-    const extra = traitsFor(traitMap, w.name);
+    const extra = gainsOf(w, traitMap);
     if (extra.length === 0) return w;
     const base = (w.abilities && w.abilities !== '-') ? w.abilities : '';
     return { ...w, abilities: [base, ...extra].filter(Boolean).join(', ') };
@@ -277,7 +268,7 @@ export function UnitPrintCard({ item, data, armoryData }: { item: RosterEntry; d
   const weaponGroupsPrint = rp.weaponGroups.map(g => {
     const tm     = g.traitMap ?? weaponTraitMap;
     const prefixFor = (w: Weapon) => {
-      const c = g.countOverrides?.get(w.name) ?? g.count;
+      const c = carriersOf(g, w);
       return c != null ? `${c}x ` : '';
     };
     // A weapon with several firing modes is stored as one entry per mode. Print it the way the
@@ -285,24 +276,23 @@ export function UnitPrintCard({ item, data, armoryData }: { item: RosterEntry; d
     // never the full name and the quantity repeated on every mode.
     // The quantity belongs to the WEAPON, not to one of its firing modes, so the header row
     // takes it from whichever profile actually carries one instead of the first one blindly.
-    const groupPrefix = (list: Weapon[], base: string) => {
-      const owner = list.find(x => weaponBaseName(x.name) === base
-        && g.countOverrides?.get(x.name) !== undefined);
-      return prefixFor(owner ?? list.find(x => weaponBaseName(x.name) === base)!);
+    const groupPrefix = (list: Weapon[], w: Weapon) => {
+      const modes = list.filter(x => sameWeapon(x, w));
+      return prefixFor(modes.find(x => g.countOverrides?.get(x.name) !== undefined) ?? modes[0]);
     };
     const withCounts = (list: Weapon[]) => list.flatMap((w, i) => {
       const base = weaponBaseName(w.name);
       if (!isModeRow(list, i)) return [{ ...mergeTraits(w, tm), name: prefixFor(w) + w.name }];
       const row = { ...mergeTraits(w, tm), name: `— ${weaponMode(w.name)}` };
-      const prevSame = i > 0 && weaponBaseName(list[i - 1].name) === base;
+      const prevSame = i > 0 && sameWeapon(list[i - 1], w);
       return prevSame
         ? [row]
-        : [{ ...mergeTraits(w, tm), name: groupPrefix(list, base) + base, range: '', type: '', s: '', ap: '', d: '', abilities: '', isProfileHeader: true }, row];
+        : [{ ...mergeTraits(w, tm), name: groupPrefix(list, w) + base, range: '', type: '', s: '', ap: '', d: '', abilities: '', isProfileHeader: true }, row];
     });
     const ranged = withCounts(g.weapons
-      .filter(w => w.range && w.range !== 'Melee' && w.range !== '-' && w.range !== '' && (g.countOverrides?.get(w.name) ?? g.count) !== 0));
+      .filter(w => w.range && w.range !== 'Melee' && w.range !== '-' && w.range !== '' && carriersOf(g, w) !== 0));
     const melee = withCounts(g.weapons
-      .filter(w => (w.range === 'Melee' || w.type === 'Melee' || w.range === '-') && (g.countOverrides?.get(w.name) ?? g.count) !== 0));   // a '-' range with no Melee type (an explosion: Scarab explosion, Spore mine) still has to print, as the battle view does
+      .filter(w => (w.range === 'Melee' || w.type === 'Melee' || w.range === '-') && carriersOf(g, w) !== 0));   // a '-' range with no Melee type (an explosion: Scarab explosion, Spore mine) still has to print, as the battle view does
     return { label: g.label, ranged, melee };
   }).concat(attachedDrones.map(({ drone, count }) => ({
     label: `${count}x ${nm(drone.name)}`,
@@ -317,7 +307,7 @@ export function UnitPrintCard({ item, data, armoryData }: { item: RosterEntry; d
   const abilitiesList = selectedAbilities(u, item, rp as any);
   const traitList  = item.traits.map(t => t.name);
   // Names only on the card; the full text of every power and prayer is in the book at the end of the list (utils/powerBook.ts).
-  const psy = unitPowerSummary(item, data, useArmyStore.getState().alliedFaction);
+  const psy = unitPowerSummary(item, data, useArmyStore.getState());
   const powerList  = [...psy.wholeDisciplines.map(d => `${nm(hhDisciplineLabel(d))} (${tFn(lang, 'bookAll')})`), ...psy.names.map(n => nm(n))];
   const prayerList = [...psy.prayers, ...psy.pacts];
   const hasAbilities = abilitiesList.length > 0 || traitList.length > 0 || powerList.length > 0 || prayerList.length > 0;
@@ -453,14 +443,15 @@ export function UnitPrintCard({ item, data, armoryData }: { item: RosterEntry; d
               you have to drag on a phone is a poor answer; wrapping never triggers where the row
               fits, so print and desktop are untouched. */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 3, marginTop: 5 }}>
-            {modelsToShow.map((m, mi) => {
+            {rows.map((row, mi) => {
+              const ward = wards.same && mi > 0 ? null : wards.each[mi];
               return (
                 <div key={mi} style={{ display: 'flex', alignItems: 'flex-end', flexWrap: 'wrap' }}>
-                  <StatRow keys={statKeys} stat={k => modelStat(rp, u, m, k)} showLabels={mi === 0}
-                    modelLabel={`${rp.modelRowCounts[mi]}× ${nm(m.name)}`}
+                  <StatRow keys={statKeys} stat={k => modelStat(rp, u, row, k)} showLabels={mi === 0}
+                    modelLabel={`${row.count}× ${nm(row.model.name)}`}
                     color={color} />
-                  {mi === 0 && effectiveInvSv !== null && (
-                    <FancyShield value={effectiveInvSv} color={color} />
+                  {ward !== null && (
+                    <FancyShield value={ward} color={color} />
                   )}
                 </div>
               );
@@ -674,7 +665,7 @@ export function SimpleUnitCard({ item, data, armoryData }: { item: RosterEntry; 
   // Armory-bought weapons are already folded into rp.weaponGroups by resolver.ts's
   // pushGrantedWeapon — do not re-derive them here too (GH#19 duplicate-weapons bug).
   function mergeTraits(w: Weapon, traitMap: Map<string, string[]> = weaponTraitMap): Weapon {
-    const extra = traitsFor(traitMap, w.name);
+    const extra = gainsOf(w, traitMap);
     if (extra.length === 0) return w;
     const base = (w.abilities && w.abilities !== '-') ? w.abilities : '';
     return { ...w, abilities: [base, ...extra].filter(Boolean).join(', ') };
@@ -685,7 +676,7 @@ export function SimpleUnitCard({ item, data, armoryData }: { item: RosterEntry; 
     // part of everyone's kit (GitHub #207). With more than one row group, each line names its group.
     const tag = rp.weaponGroups.length > 1 && g.label ? ` (${nm(g.label)})` : '';
     const prefixFor = (w: Weapon) => {
-      const c = g.countOverrides?.get(w.name) ?? g.count;
+      const c = carriersOf(g, w);
       return c != null ? `${c}x ` : '';
     };
     // A weapon with several firing modes is stored as one entry per mode. Print it the way the
@@ -693,24 +684,23 @@ export function SimpleUnitCard({ item, data, armoryData }: { item: RosterEntry; 
     // never the full name and the quantity repeated on every mode.
     // The quantity belongs to the WEAPON, not to one of its firing modes, so the header row
     // takes it from whichever profile actually carries one instead of the first one blindly.
-    const groupPrefix = (list: Weapon[], base: string) => {
-      const owner = list.find(x => weaponBaseName(x.name) === base
-        && g.countOverrides?.get(x.name) !== undefined);
-      return prefixFor(owner ?? list.find(x => weaponBaseName(x.name) === base)!);
+    const groupPrefix = (list: Weapon[], w: Weapon) => {
+      const modes = list.filter(x => sameWeapon(x, w));
+      return prefixFor(modes.find(x => g.countOverrides?.get(x.name) !== undefined) ?? modes[0]);
     };
     const withCounts = (list: Weapon[]) => list.flatMap((w, i) => {
       const base = weaponBaseName(w.name);
       if (!isModeRow(list, i)) return [{ ...mergeTraits(w, tm), name: prefixFor(w) + w.name + tag }];
       const row = { ...mergeTraits(w, tm), name: `— ${weaponMode(w.name)}` };
-      const prevSame = i > 0 && weaponBaseName(list[i - 1].name) === base;
+      const prevSame = i > 0 && sameWeapon(list[i - 1], w);
       return prevSame
         ? [row]
-        : [{ ...mergeTraits(w, tm), name: groupPrefix(list, base) + base + tag, range: '', type: '', s: '', ap: '', d: '', abilities: '', isProfileHeader: true }, row];
+        : [{ ...mergeTraits(w, tm), name: groupPrefix(list, w) + base + tag, range: '', type: '', s: '', ap: '', d: '', abilities: '', isProfileHeader: true }, row];
     });
     const ranged = withCounts(g.weapons
-      .filter(w => w.range && w.range !== 'Melee' && w.range !== '-' && w.range !== '' && (g.countOverrides?.get(w.name) ?? g.count) !== 0));
+      .filter(w => w.range && w.range !== 'Melee' && w.range !== '-' && w.range !== '' && carriersOf(g, w) !== 0));
     const melee = withCounts(g.weapons
-      .filter(w => (w.range === 'Melee' || w.type === 'Melee' || w.range === '-') && (g.countOverrides?.get(w.name) ?? g.count) !== 0));   // a '-' range with no Melee type (an explosion: Scarab explosion, Spore mine) still has to print, as the battle view does
+      .filter(w => (w.range === 'Melee' || w.type === 'Melee' || w.range === '-') && carriersOf(g, w) !== 0));   // a '-' range with no Melee type (an explosion: Scarab explosion, Spore mine) still has to print, as the battle view does
     return { ranged, melee };
   });
   const ranged = weaponGroupsPrint.flatMap(g => g.ranged).concat(
@@ -789,13 +779,13 @@ export function SimpleUnitCard({ item, data, armoryData }: { item: RosterEntry; 
           </tr>
         </thead>
         <tbody>
-          {modelsToShow.map((m, mi) => {
+          {profileRows(rp, u).map((row, mi) => {
             return (
               <tr key={mi}>
                 <td style={{ ...simpleTd, textAlign: 'left' }}>
-                  {`${rp.modelRowCounts[mi]}× ${nm(m.name)}`}
+                  {`${row.count}× ${nm(row.model.name)}`}
                 </td>
-                {statKeys.map(k => <td key={k} style={simpleTd}>{modelStat(rp, u, m, k).display}</td>)}
+                {statKeys.map(k => <td key={k} style={simpleTd}>{modelStat(rp, u, row, k).display}</td>)}
               </tr>
             );
           })}

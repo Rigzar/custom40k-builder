@@ -24,6 +24,9 @@ import { CRUSADE_WEAPON_ENHANCEMENTS, parsePrice, isWeaponCostSpecial, targetsFo
 export const ArmoryCountsContext = createContext<{
   countOf: (selId: string) => number;
   capOf: (arm: ArmoryItem, selId: string) => number;
+  /** How many more copies fit right now, and the purchase of all of them: what the first copy has, for every model. */
+  roomFor: (arm: ArmoryItem, selId: string) => number;
+  buyForAll: (arm: ArmoryItem, selId: string) => void;
   /** Why this item cannot be added to the weapon table right now, in words (null when it can). */
   reasonOf: (arm: ArmoryItem) => string | null;
   /** The weapons this item has already been bought for (a per-weapon purchase may not be repeated on the same gun). */
@@ -80,6 +83,8 @@ interface EquipGroupsProps {
    *  (CSM's General/Mark tab); the row-name check below is a no-op everywhere else. */
   daemonWeapon?: {
     pool: ArmoryItem[];
+    /** How many abilities its copies of the item allow. */
+    cap: number;
     selections: { id: string; itemName: string; targetWeapon?: string }[];
     dwTargetWeapon: Record<string, string>;
     onSetTargetWeapon: (itemName: string, weaponName: string) => void;
@@ -277,7 +282,7 @@ export function EquipmentGroups({
                 {daemonWeapon && (arm.name === 'Daemon weapon' || arm.name === 'Greater Daemon weapon') && getSelId?.(arm.name) && (
                   <DaemonWeaponPicker
                     pool={daemonWeapon.pool}
-                    cap={arm.name === 'Greater Daemon weapon' ? 2 : 1}
+                    cap={daemonWeapon.cap}
                     selections={daemonWeapon.selections}
                     lastAdded={lastAdded}
                     availableWeapons={availableWeapons}
@@ -572,7 +577,7 @@ function DaemonWeaponPicker({
       ) : pool.map((arm, i) => {
         const sel = selections.find(s => s.itemName === arm.name);
         const takenElsewhere = isTakenElsewhere(arm);
-        const unique = isUniqueItem(arm.desc);
+        const unique = isUniqueItem(arm);
         const needsWeapon = isWeaponTrait(arm.desc);
         const chosenWeapon = dwTargetWeapon[arm.name] ?? '';
         const canAdd = !sel && !takenElsewhere && !capReached && (!needsWeapon || chosenWeapon !== '');
@@ -663,9 +668,13 @@ function ArmoryDesc({ text }: { text: string }) {
   return <RuleText text={text} see={see} />;
 }
 
-function CopyStepper({ count, cap, canAdd, onAdd, onRemove, addLabel, removeLabel }: {
+function CopyStepper({ arm, selId, count, cap, canAdd, onAdd, onRemove, addLabel, removeLabel }: {
+  arm: ArmoryItem; selId: string;
   count: number; cap: number; canAdd: boolean; onAdd: () => void; onRemove: () => void; addLabel: string; removeLabel: string;
 }) {
+  const t = useT(), counts = useContext(ArmoryCountsContext);
+  // Four Chosen with the same kit were four clicks per item, and one copy looked like enough for the squad.
+  const room = canAdd && counts ? counts.roomFor(arm, selId) : 0;
   return (
     <div className="inline-flex items-center border border-zinc-600 bg-zinc-900 shrink-0">
       <button type="button" onClick={e => { e.stopPropagation(); onRemove(); }} title={removeLabel} aria-label={removeLabel}
@@ -673,6 +682,10 @@ function CopyStepper({ count, cap, canAdd, onAdd, onRemove, addLabel, removeLabe
       <span className="min-w-[2.6rem] text-center text-[11px] font-mono text-amber-300 select-none">{count}/{Number.isFinite(cap) ? cap : '∞'}</span>
       <button type="button" onClick={e => { e.stopPropagation(); if (canAdd) onAdd(); }} disabled={!canAdd} title={addLabel} aria-label={addLabel}
         className="w-6 h-6 text-sm leading-none text-emerald-300 hover:bg-emerald-900/60 disabled:opacity-30 disabled:cursor-not-allowed">+</button>
+      {room > 1 && (
+        <button type="button" onClick={e => { e.stopPropagation(); counts!.buyForAll(arm, selId); }} title={t('armForAllHint').replace('{n}', String(count + room))} aria-label={t('armForAllHint').replace('{n}', String(count + room))}
+          className="h-6 px-1.5 text-[10px] uppercase leading-none border-l border-zinc-600 text-emerald-300 hover:bg-emerald-900/60">{t('armForAll')}</button>
+      )}
     </div>
   );
 }
@@ -752,7 +765,7 @@ export function ArmoryItemRow({
         <div className="flex flex-col items-end gap-1 shrink-0">
           <span className="font-bold text-sm whitespace-nowrap text-zinc-500">{displayPrice}</span>
           {copyCapacity > 1 ? (
-            <CopyStepper count={copyCount} cap={copyCapacity} canAdd={!disabled} onAdd={onAdd}
+            <CopyStepper arm={arm} selId={selectedArmoryId} count={copyCount} cap={copyCapacity} canAdd={!disabled} onAdd={onAdd}
               onRemove={() => onRemove(selectedArmoryId)} addLabel={t('addAnotherButton')} removeLabel={t('armRemoveOne')} />
           ) : (
             <button
@@ -939,7 +952,7 @@ export function ArmoryWeaponTable({
                     the click meant to buy a second Big choppa returned the first (GH#170/#171). */}
                 <td className="py-1.5 pl-2">
                   {owned && counts && counts.capOf(arm, selId!) > 1 ? (
-                    <CopyStepper count={count} cap={counts.capOf(arm, selId!)} canAdd={!blocked}
+                    <CopyStepper arm={arm} selId={selId!} count={count} cap={counts.capOf(arm, selId!)} canAdd={!blocked}
                       onAdd={() => onAdd(arm)} onRemove={() => onRemove(selId!)}
                       addLabel={t('addAnotherButton')} removeLabel={t('armRemoveOne')} />
                   ) : (

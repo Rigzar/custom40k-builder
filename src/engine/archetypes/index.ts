@@ -211,7 +211,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
   },
 
   // "Adeptus Custodes retain all benefits from their "Shield Host" rule as allies."
-  'Visitors from the webway': { ...BASE,
+  'Visitors from the webway': { ...BASE, alliesKeepIndexRule: 'Shield Host',
     notes: ['Adeptus Custodes retain all benefits from their "Shield Host" rule as allies.'],
   },
 
@@ -266,12 +266,10 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
   // the archetype STRING rather than on this object, which is why the rest went unnoticed.)
   // The two old objects were identical apart from a parenthetical, so one entry serves both.
   //
-  // `sharedSupplementArmory` is the existing mechanism for "this archetype opens an armoury to
-  // the whole army"; Eldar already loads the file under exactly this key. Dark Eldar does not
-  // ship an Ynnari armoury of its own and its sheet says "(see Eldar)" -- that cross-faction
-  // half is recorded in known-issues rather than guessed at here.
+  // One entry serves both codices. The armoury is Eldar's; Dark Eldar's sheet says "(see Eldar)", so it is fetched from there (useSupportCodices.ts).
+  // The Revenant discipline opens with it (disciplineAccess.ts); no Dark Eldar datasheet is a psyker, so there it changes nothing.
   'Ynnari': { ...BASE, noLegacy: true,
-    sharedSupplementArmory: 'Ynnari',
+    sharedSupplementArmory: 'Ynnari', sharedArmoryFrom: 'eldar',
     // Both codices say it, each pointing at the other: Eldar's "Ynnari become \"Battle Brothers\"
     // for Dark Eldar", Dark Eldar's "...for Eldar". One entry serves both armies, so it carries
     // both keys; the one that names its own faction is a harmless no-op.
@@ -414,6 +412,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
 
   'Whiteshields': { ...BASE,
     troopsRatioCap: { anchorUnit: 'Conscript Infantry Platoon', perAnchor: 1 },
+    waivesRequiredUnit: ['Conscript Infantry Platoon'],
     notes: [
       'Conscript Infantry Platoons may be taken without a Platoon Command Squad.',
       'Only one other Troop selection is allowed per Conscript Infantry Platoon in the army.',
@@ -670,7 +669,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
     // Tyranids 1.10 added: "The model gains the 'Fearless' and 'Synapse' abilities" and "The model costs +36 points".
     // "The model gains access to the Hive Fleet Armory": grantsArmoryAccess. It is the same armory a Hive Tyrant
     // reaches with "May additionally select items from the Hive Fleet Armory" -- the Legacy's, not all five (Discord, Unwise 2026-10-21).
-    hqPromotion: { unitNameContains: 'Carnifex', requiresChoice: 'Regeneration', abilityUpgrade: { from: 'Regeneration(1)', to: 'Regeneration(2)' },
+    hqPromotion: { unitNameContains: 'Carnifex', requiresChoice: 'Regeneration', required: true, abilityUpgrade: { from: 'Regeneration(1)', to: 'Regeneration(2)' },
       extraPoints: 36, grantsAbilities: ['Fearless', 'Synapse'], grantsArmoryAccess: true },
     notes: [
       'One Carnifex with the Regeneration(1) Special Biomorph becomes an HQ selection.',
@@ -685,7 +684,7 @@ const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
   'Subterranean Assault': { ...BASE,
     troopsRemap: ['Ravener Brood', 'Mawloc'], troopsCount: 'remap',
     // "One Trygon must be taken with the Trygon Prime upgrade and it becomes a HQ selection."
-    hqPromotion: { unitNameContains: 'Trygon', requiresChoice: 'Trygon Prime', grantsArmoryAccess: true },
+    hqPromotion: { unitNameContains: 'Trygon', requiresChoice: 'Trygon Prime', required: true, grantsArmoryAccess: true },
     // "For every 4 Ravener models, one Mawloc can be taken as Troops." Models, not units.
     troopsModelRatioCap: { sourceUnits: ['Ravener Brood'], modelsPerUnit: 4, cappedUnit: 'Mawloc' },
     notes: [
@@ -766,7 +765,8 @@ export function currentArchetypeName(archetype: string): string {
 }
 
 /** Strip trailing god superscripts (ˢ ᴷ ᵀ ᴺ) from archetype names for display. */
-export function cleanArchetypeName(name: string): string {
+export function cleanArchetypeName(name: string | null | undefined): string {
+  if (!name) return '';
   // The Space Marines and Chaos Space Marines sheets both call their Horus Heresy archetype "Legiones Astartes"; the app keeps
   // two internal names (the rule table is keyed by name) and shows the sheet's.
   if (name === 'Legion SM' || name === 'Legion CSM') return 'Legiones Astartes';

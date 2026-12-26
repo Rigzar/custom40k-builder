@@ -5,7 +5,8 @@
 import { Fragment } from 'react';
 import { mergeWeaponAbilities } from '../engine/abilityMerge';
 import type { Weapon, ArmoryItem, Model } from '../types/data';
-import { weaponBaseName, weaponMode, isModeRow, traitsFor } from '../utils/weaponName';
+import { weaponBaseName, weaponMode, isModeRow } from '../utils/weaponName';
+import { carriersOf, gainsOf, sameWeapon } from '../lib/weaponRows';
 import { ArmoryWeaponTag } from './ArmoryWeaponTag';
 import { useT } from '../i18n';
 import { nm } from '../utils/localName';
@@ -156,7 +157,7 @@ export function WeaponTable({ weapons, traitMap, count, countOverrides }: { weap
         </thead>
         <tbody>
           {weapons.map((w: Weapon, i: number) => {
-            const rowCountRaw = countOverrides?.get(w.name) ?? count;
+            const rowCountRaw = carriersOf({ count: count ?? null, countOverrides }, w);
             if (rowCountRaw === 0) return null;
             // A weapon with several firing modes is stored as one entry per mode ("Knight melee
             // weapon - Strike"/"- Sweep", "Plasma cannon - Standard"/"- Overcharged"). Present it
@@ -166,10 +167,10 @@ export function WeaponTable({ weapons, traitMap, count, countOverrides }: { weap
             // what counts as a firing mode -- they used to, for every "(Standard)"-style name.
             const base = weaponBaseName(w.name);
             const modeRow = isModeRow(weapons, i);
-            const startsModeGroup = modeRow && !(i > 0 && weaponBaseName(weapons[i - 1].name) === base);
+            const startsModeGroup = modeRow && !(i > 0 && sameWeapon(weapons[i - 1], w));
             const rowCount = modeRow ? null : rowCountRaw;
             const displayName = modeRow ? `— ${nm(weaponMode(w.name))}` : nm(w.name);
-            const extraTraits = traitsFor(traitMap, w.name);
+            const extraTraits = gainsOf(w, traitMap);
             const baseAbilities = (w.abilities && w.abilities !== '-') ? w.abilities : '';
             // Merge: keeps best value per ability type. Returns improved (replaced) + added (new).
             // Both get ◆ marker so the player knows the source.

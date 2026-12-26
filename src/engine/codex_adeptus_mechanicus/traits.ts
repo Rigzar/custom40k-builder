@@ -10,9 +10,9 @@
  * doesn't need (or use) a TraitEffect entry.
  */
 
-import type { TraitEffect } from '../traitEffects';
+import type { TraitRule } from '../traitEffects';
 
-export const ADMECH_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
+export const ADMECH_TRAIT_EFFECTS: Record<string, TraitRule[]> = {
 
   // SOURCE — Accelerated Actuators:
   // "This unit gains the 'Frenzy(1)' ability."
@@ -26,12 +26,7 @@ export const ADMECH_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  use it on themselves and only for repairs."
   // COST: - | 0 | 5 | -
   'Autosavant Spirits': [
-    {
-      type: 'unit_ability',
-      name: 'Blessing of the Omnissiah',
-      desc: 'Vehicles gain the "Blessing of the Omnissiah" ability (see Tech-priest), but may only use it on themselves and only for repairs.',
-      applies_to: 'vehicle',
-    },
+    { type: 'own_text', applies_to: 'vehicle' },
   ],
 
   // SOURCE — Combined Explorator Fleet:
@@ -55,12 +50,7 @@ export const ADMECH_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // "This unit gets +1 to Canticle of the Omnissiah rolls."
   // COST: 5 | - | - | -
   'Masters of the Forge': [
-    {
-      type: 'unit_ability',
-      name: 'Masters of the Forge',
-      desc: 'This unit gets +1 to Canticle of the Omnissiah rolls.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Phased-Plasma Coils:
@@ -68,24 +58,14 @@ export const ADMECH_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  weapon's Overheating ability."
   // COST: 5 | 0 | 5 | -
   'Phased-Plasma Coils': [
-    {
-      type: 'unit_ability',
-      name: 'Phased-Plasma Coils',
-      desc: 'This unit may roll their ward save against any wound caused by a plasma weapon\'s Overheating ability.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Purgation Protocols:
   // "This unit can re-roll one armor penetration or wound roll per activation."
   // COST: 5 | 0 | 5 | -
   'Purgation Protocols': [
-    {
-      type: 'unit_ability',
-      name: 'Purgation Protocols',
-      desc: 'This unit can re-roll one armor penetration or wound roll per activation.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Refusal to Yield:
@@ -107,12 +87,7 @@ export const ADMECH_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  hit rolls until the end of the current battle round."
   // COST: 5 | 0 | 5 | -
   'Red in Cog and Claw': [
-    {
-      type: 'unit_ability',
-      name: 'Red in Cog and Claw',
-      desc: 'If this unit uses a Charge order or is charged, it gains +1 to melee hit rolls until the end of the current battle round.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Rugged Explorators:
@@ -120,12 +95,7 @@ export const ADMECH_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  Advance and Charge orders."
   // COST: 5 | 0 | 5 | -
   'Rugged Explorators': [
-    {
-      type: 'unit_ability',
-      name: 'Rugged Explorators',
-      desc: 'This unit can fire Assault weapons, Grenades and Pistols without a to hit penalty with Advance and Charge orders.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Scarifying Weaponry:
@@ -143,36 +113,21 @@ export const ADMECH_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // "This unit gains the benefit of light cover until its first activation."
   // COST: 3 | 0 | 3 | -
   'Shroud Protocols': [
-    {
-      type: 'unit_ability',
-      name: 'Shroud Protocols',
-      desc: 'This unit gains the benefit of light cover until its first activation.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Solar Blessing:
   // "This unit can reroll one armor save per battle round."
   // COST: 5 | 0 | 5 | -
   'Solar Blessing': [
-    {
-      type: 'unit_ability',
-      name: 'Solar Blessing',
-      desc: 'This unit can re-roll one armor save per battle round.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Staunch Defenders:
   // "This unit does not suffer the to hit penalty from Defensive Fire."
   // COST: 5 | 0 | 5 | -
   'Staunch Defenders': [
-    {
-      type: 'unit_ability',
-      name: 'Staunch Defenders',
-      desc: 'This unit does not suffer the to hit penalty from Defensive Fire.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Veteran Maniple:

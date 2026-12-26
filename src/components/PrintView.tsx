@@ -3,7 +3,7 @@ import type { RosterEntry } from '../types/army';
 import { useState, useRef, useLayoutEffect, Fragment } from 'react';
 import { createPortal } from 'react-dom';
 import type { FactionData } from '../types/data';
-import { useLanguage, t as tFn } from '../i18n';
+import { useLanguage, t as tFn, tpl } from '../i18n';
 import { usePaperSize, PaperSizeCss, PaperSizeToggle } from './PaperSize';
 import { useArmyStore } from '../store/army';
 import { resolveUnit } from '../engine/points';
@@ -15,6 +15,7 @@ import { collectPowerBook, powerBookIsEmpty, armyHasGeneralDisciplines } from '.
 import { downloadTtsExport } from '../utils/ttsExport';
 import { lookupRuleGeneric, lookupWeaponType, localiseAbility } from '../data/coreRules';
 import { indexRulesOf } from '../data/factionIndexRules';
+import { armyResource } from '../engine/indexEffects';
 import { experimentalRulesFor } from '../data/experimentalRules';
 import { lookupUnitType } from '../data/unitTypeRules';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
@@ -62,6 +63,9 @@ export function PrintView({ onClose }: { onClose: () => void }) {
 
   // The printed rules come once for each detachment that has units: the ally's archetype, Traits and codex rules are as much needed at the table.
   const detachments = detachmentsOf(useArmyStore.getState(), data).filter(d => !d.ally || d.state.army.length > 0);
+  /** How many tokens, markers or points a rule gives this detachment, with what its Traits add. */
+  const resourceOf = (d: (typeof detachments)[number], text: string) => armyResource(text, d.state.pointLimit,
+    d.state.traitPool.map(n => d.codex.traits.find(tr => tr.name === n)?.desc ?? ''), d.state.engagement);
   const ally = detachments.find(d => d.ally);
   const boxTitle = (key: Parameters<typeof tFn>[1], d: Detachment) => tFn(rootLang, key) + (d.ally ? ` — ${nm(d.codex.faction)}` : '');
 
@@ -390,12 +394,13 @@ export function PrintView({ onClose }: { onClose: () => void }) {
             Core Rules reference material that belongs in the standalone Field Manual instead. */}
 
         {/* The army-wide rules of the codex (its Index "Special rules": Tyranids' Shadow in the Warp, Orks' Waaagh!...). They are not on any unit card, so a printed list never showed them. */}
-        {detachments.map(d => ({ d, rules: indexRulesOf(d.codex, getArchetypeRule(d.state.archetype)?.alliedFaction) })).filter(x => x.rules.length).map(({ d, rules }) => (
+        {detachments.map(d => ({ d, rules: indexRulesOf(d.codex, getArchetypeRule(d.state.archetype)?.alliedFaction, d.state.army.flatMap(e => e.factionSource ?? [])) })).filter(x => x.rules.length).map(({ d, rules }) => (
           <RulesBox key={String(d.ally)} title={boxTitle('prArmyRules', d)} color={primaryColor} body={{ padding: '6px 14px', background: PARCHMENT, columnCount: 2, columnGap: 20 }}>
               {rules.map(r => (
                 <div key={r.name} style={{ breakInside: 'avoid', fontSize: '.77em', lineHeight: 1.3, color: '#222', marginBottom: 7, paddingLeft: 6, borderLeft: `2px solid ${primaryColor}55` }}>
-                  <div style={{ fontWeight: 700 }}>{nm(r.name)}</div>
+                  <div style={{ fontWeight: 700 }}>{nm(r.name)}{resourceOf(d, r.text) !== null && ` (${tpl(tFn(rootLang, 'ruleCountAtSize'), { n: resourceOf(d, r.text)!, pts: d.state.pointLimit })})`}</div>
                   <div style={{ color: '#555' }}>{localiseAbility(r.text)}</div>
+                  {r.more?.map(line => <div key={line} style={{ color: '#555' }}>{localiseAbility(line)}</div>)}
                 </div>
               ))}
           </RulesBox>
@@ -465,7 +470,7 @@ export function PrintView({ onClose }: { onClose: () => void }) {
 
         {/* Psychic powers, prayers and pacts: the full text, once each */}
         {(() => {
-          const book = collectPowerBook(army, data, alliedFaction);
+          const book = collectPowerBook(army, data, useArmyStore.getState());
           if (powerBookIsEmpty(book)) return null;
           const block = (title: string, entries: Array<{ name: string; meta: string; effect: string }>) => (
             <div key={title} style={{ marginBottom: 8 }}>

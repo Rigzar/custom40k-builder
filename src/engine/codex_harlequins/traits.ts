@@ -11,18 +11,10 @@
  * the same way Imperial Guard's Gland Warriors does. Twilight is a plain ability.
  */
 
-import type { TraitEffect } from '../traitEffects';
+import type { TraitRule } from '../traitEffects';
 
-export const HARLEQUIN_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
-  'Dark': [{
-    type: 'unit_ability', name: 'Dark',
-    desc: 'The unit gains +1 to hit and +1 to wound in melee against units with at least one Battleshock token or if the enemy unit is outnumbered.',
-    applies_to: 'all',
-  }],
-  'Light': [{
-    type: 'unit_ability', name: 'Light',
-    desc: 'The unit automatically regroups during the Rally phase or when it reaches the edge of the board.',
-    applies_to: 'all',
-  }],
+export const HARLEQUIN_TRAIT_EFFECTS: Record<string, TraitRule[]> = {
+  'Dark': [{ type: 'own_text', applies_to: 'all' }],
+  'Light': [{ type: 'own_text', applies_to: 'all' }],
   'Twilight': [{ type: 'unit_ability', name: 'Counter-attack', applies_to: 'all' }],
 };

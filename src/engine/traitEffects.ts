@@ -62,7 +62,14 @@ export type TraitEffect =
    */
   | { type: 'grant_option_group'; replaces: string; into: string[]; header: string;      applies_to: AppliesTo };
 
-function effectApplies(effect: TraitEffect, unit: Unit): boolean {
+/**
+ * A line of a codex's Trait table: an effect, or `own_text`, which shows the Trait's own sentence as the sheet prints it (for a rule that is played
+ * at the table and changes no number). The tables never carry a rule text of their own: an ability the Trait hands out is given by NAME, and its text
+ * is the one every other card uses. `scripts/check_trait_texts.ts` holds them to it.
+ */
+export type TraitRule = TraitEffect | { type: 'own_text'; applies_to: AppliesTo };
+
+function effectApplies(effect: TraitRule, unit: Unit): boolean {
   switch (effect.applies_to) {
     case 'all':       return true;
     case 'creature':  return !unit.is_vehicle;
@@ -81,11 +88,11 @@ function effectApplies(effect: TraitEffect, unit: Unit): boolean {
  * ArmyState.traitSubChoices; until one is picked the trait keeps its summary text and gives nothing.
  * The option names and texts are the sheet's own (data/parsed/<faction>/archetypes.json).
  */
-export const TRAIT_SUB_EFFECTS: Record<string, Record<string, TraitEffect[]>> = {
+export const TRAIT_SUB_EFFECTS: Record<string, Record<string, TraitRule[]>> = {
   // Space Marines
   'Cursed Founding': {
     'Apparitions': [
-      { type: 'unit_ability', name: 'Apparitions', desc: "The unit must use \"Deep Strike\" during the DEPLOYMENT PHASE instead of being set up as normal. It may deep strike anywhere that isn't the enemy's deployment zone, but may scatter into it.", applies_to: 'creature' },
+      { type: 'own_text', applies_to: 'creature' },
       { type: 'unit_ability', name: 'Deep Strike', applies_to: 'creature' },
       { type: 'unit_ability', name: 'Warded', applies_to: 'creature' },
     ],
@@ -100,7 +107,7 @@ export const TRAIT_SUB_EFFECTS: Record<string, Record<string, TraitEffect[]>> = 
     'Beasts': [{ type: 'unit_ability', name: 'Furious Charge', applies_to: 'creature' }],
     'Gland Warriors': [
       { type: 'stat_mod', stat: 'S', delta: 2, applies_to: 'creature' },
-      { type: 'unit_ability', name: 'Gland Warriors', desc: 'During every activation the unit needs to pass a Dangerous Terrain test.', applies_to: 'creature' },
+      { type: 'own_text', applies_to: 'creature' },
     ],
     'Nightsiders': [{ type: 'unit_ability', name: 'Acute Senses', applies_to: 'creature' }],
     'Slave Levies': [{ type: 'unit_ability', name: 'Unyielding', applies_to: 'creature' }],
@@ -131,16 +138,24 @@ export function getTraitEffects(traitName: string, unit: Unit, subChoice?: strin
     const desc = codex.traits.find(t => t.name === traitName)?.desc;
     return desc ? traitTextEffects(traitName, desc, unit, subChoice, codex) : [];
   }
-  const effects = (subChoice && TRAIT_SUB_EFFECTS[traitName]?.[subChoice]) || TRAIT_EFFECTS[traitName];
-  if (!effects) return [];
-  return effects.filter(e => effectApplies(e, unit));
+  const picked = subChoice ? TRAIT_SUB_EFFECTS[traitName]?.[subChoice] : undefined;
+  const rules = picked ?? TRAIT_EFFECTS[traitName] ?? [];
+  return rules.filter(e => effectApplies(e, unit)).map(e => e.type !== 'own_text' ? e
+    : { type: 'unit_ability', name: picked ? subChoice! : traitName, desc: traitOwnText(codex, traitName, picked ? subChoice : undefined), applies_to: e.applies_to });
+}
+
+/** The sentence the sheet prints for a Trait, or for the one improvement picked from its list ("- Gland Warriors: The unit gains ..."). */
+export function traitOwnText(codex: Pick<FactionData, 'traits'> | undefined, traitName: string, option?: string): string | undefined {
+  const desc = codex?.traits.find(t => t.name === traitName)?.desc;
+  if (!desc || !option) return desc;
+  return desc.split('\n').find(l => l.startsWith(`- ${option}:`))?.slice(option.length + 3).trim() ?? desc;
 }
 
 /**
  * All faction trait effects, keyed by trait name.
  * Each faction lives in its own file under engine/traits/.
  */
-export const TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
+export const TRAIT_EFFECTS: Record<string, TraitRule[]> = {
   ...CSM_TRAIT_EFFECTS,
   ...CD_TRAIT_EFFECTS,
   ...SM_TRAIT_EFFECTS,

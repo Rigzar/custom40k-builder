@@ -4,7 +4,6 @@ import type { ValidationItem } from '../validators';
 import { detachmentsOf } from '../detachment';
 import { getArchetypeRule } from '../archetypes';
 import { findArmoryItem } from '../loadout';
-import { legionArmoryKeys } from '../legionArmories';
 import { resolveUnit } from '../points';
 import { traitTakenByUpTo } from '../traitText';
 import { heresyProblems, heresyUnits, heresyView, hhLegionKey, isHeresyBook, legionsOfUnit, HH_LEGION_CHOICE_KEY, type Allegiance, type HeresyView } from '../codex_horus_heresy/legions';
@@ -67,11 +66,6 @@ export function validateHeresyRules(state: ArmyState, data: FactionData, items: 
     for (const p of heresyProblems(g.book, g.choices, units, g.host?.faction, g.hostArchetype)) say(of + p);
     if (!g.supplement) {
       const own = { ...state, ...g.choices, traitPool: detachmentTraits(state, g) };
-      for (const e of g.entries) {
-        // "... may access that Legacy's Armory": what was bought from the Armory of a Legion the unit or the army has left.
-        const open = legionArmoryKeys(e, own, g.codex), shut = e.armory.filter(a => a.source in g.codex.armory_legions && !open.includes(a.source));
-        if (shut.length) say(`${of}${e.unitName} has no access to the Armory of ${shut.map(a => `${a.source} (${a.itemName})`).join(', ')}.`);
-      }
       for (const name of own.traitPool) {
         const max = traitTakenByUpTo(g.codex.traits.find(t => t.name === name)?.desc), takers = g.entries.filter(e => (e.optInTraits ?? []).includes(name));
         if (max !== null && takers.length > max) say(`${of}up to ${max} units may take ${name}, and ${takers.length} have it: ${takers.map(e => e.unitName).join(', ')}.`);

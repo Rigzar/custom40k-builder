@@ -429,7 +429,7 @@ scripts/        開発ツールとガード（.gitignore対象；中核部分は
 | `validation/platoonRatios.ts` | 帝国防衛軍の Platoon の編成比率(ki-45b) |
 | `archetypes/base.ts` | `ArchetypeRule` の形（アーキタイプが設定できるすべてのフラグ）＋デフォルトの `BASE` — 全勢力で共通 |
 | `archetypes/index.ts` | `ARCHETYPE_RULES` — 全勢力の全アーキタイプを名前で引く |
-| `legacies.ts` | `getLegacyStructuredNotes(faction, name)` / `getLegacyExtraPower(faction, name)` — 各勢力の `codex_<faction>/legacies.ts` を読む勢力横断のディスパッチャー |
+| `legacies.ts` | `legacyPowers(codex, legacies)`：各レガシーが全サイカーに与えるサイキックパワーを、その文章から読み取ります；`isLegacyPowerList`：それらのパワーが載っているグループで、選択できるディシプリンではありません；`getLegacyStructuredNotes(faction, name)` は各勢力の `codex_<faction>/legacies.ts` を読みます |
 | `codex_<faction>/` | 勢力ごとのエンジンモジュール（勢力に1つ） — その勢力のエンジンのファイルはすべてここにあります：`legacies.ts`、`traits.ts`、`resolver.ts`、`validator.ts`、`archetypes/{index.ts,rules.ts}`（勢力が必要とする場合）、さらに `special-abilities.ts`（勢力のルールを一字一句そのまま保持し、`scripts/audit_faction_rule_coverage.cjs` が読む）と監査用の参照 `digest.md` |
 | `dataOverrides.ts` | 読み込み時に適用される管理者の修正；シートが書く勢力では無視される（シートが優先） |
 | `slotOverrides.ts` | ロスターのエントリに依存するスロット／バリアントのルール（`hasAllMarksVariant`、`ascendedKeywordLine`、…） |
@@ -771,7 +771,7 @@ npx tsx scripts/check_unit_types.ts
 - **Ward save。** 読み取りは `wardSaveIn`（`src/engine/equipMods.ts`）の一か所です。特定のタイミングや一部の攻撃にしか効かないward（"as long as"、"while within 3\""、"against ranged attacks"、"once per game"）はモデルのward saveではなく、文章のまま残します。
 - **特性による射程ボーナス。** `weapon_range`（すべての射撃武器）か `weapon_range_by_name`（シートが名指しする武器を武器名で照合）を使います。射程の増加を `unit_ability` の文章だけにしないでください。
 - **"They do not pay points for any army traits"。** `paysNoTraitPoints`（`src/engine/textLimits.ts`）がデータシートの文を読みます。ユニットは特性を持ったまま、ポイントは払いません。
-- **"Can not be selected without having an Overlord in the army."** この文があるデータシートすべてで読み取ります(`requires`、一覧への登録は不要)。"upgraded to an Overlord" を購入したLordはOverlordとして数えます(`entryNames`)。`check_sheets_vs_data.cjs` はデータに無い制限行を報告します("rule line not in the app")。その行をユニットの `option_groups` の末尾に追加してください。
+- **"Can not be selected without having an Overlord in the army."** この文があるデータシートすべてで読み取ります(`requires`、一覧への登録は不要)。"upgraded to an Overlord" を購入したLordはOverlordとして数えます(`entryNames`)。`check_sheets_vs_data.cjs` はデータに無い制限行を報告します("rule line not in the app")。その行をユニットの `option_groups` の末尾に追加してください。 "Can't be selected without a Platoon Command Squad." は、そのユニットとリンクが必要な場合の同じ文です。`platoonRatios.ts` がリンクを確認し、アーキタイプは `waivesRequiredUnit` で免除します。
 - **特性を指定するレガシー**（The Holy Trinity）。`src/engine/forcedTraits.ts` に特性名と一括価格を追加します。ストア、選択画面、同盟軍はすべてここを読みます。
 - **併用できないアイテム**（"Can not be taken together with other plagues"、"Limit one crest per model"）。`src/engine/itemFamilies.ts` がアイテム自身の文から種類を読みます。Armory とバリデーターの両方が使うので、新しいアイテムにはその文があれば十分です。
 - **バリデーターのメッセージ**は `T('key', {...})` を通し、5言語の文を用意します。コードに英語を直接書くと `scripts/check_validator_messages_translated.cjs` が失敗します。
@@ -790,6 +790,23 @@ npx tsx scripts/check_unit_types.ts
 ### 大きなファイルの移動先
 
 `resolver.ts` にはユニットのプロファイルが残ります。`loadout.ts` はユニットが持つ武器を決め、`weaponGroups.ts` は武器表を作り、`weaponBoosts.ts` はその行を変更します。`ArmoryModal.tsx` は `ArmoryRows.tsx` と `armoryPrices.ts` を、`UnitCard.tsx` は `UnitCardTables.tsx` と `unitCardIcons.ts` を、`PrintView.tsx` は `PrintCards.tsx`、`PrintPages.tsx`、`printTheme.ts`(勢力のシンボルと色)を使います。`resolver.ts` がエクスポートしていたものは、引き続きそこからインポートできます。
+
+### 購入は、支払った分のモデルにだけ反映する
+
+ユニット内の複数のモデルが購入できる場合、Armoryの1個はモデル1体分で、リーダーから順に割り当てます。`src/engine/armoryCopies.ts` は誰が買うか、何個まで買えるか、どれが余るかを決めます。`src/engine/weaponShares.ts` は武器の行を、強化のあるモデルとないモデルに分けます。`src/lib/weaponRows.ts` はカード、バトルビュー、印刷リスト、Tabletop用エクスポートに同じ行を渡します。アイテムを `item.size` 体に適用しないでください。チェック: `npx tsx scripts/check_armory_copies.ts` はすべてのコデックスの全ユニットでアイテムを購入します。
+
+Armory画面のチェック: `npx tsx scripts/check_armory_windows_open.ts` はArmory、ベテラン、ビークル装備のボタンをすべて開き、空の画面があれば失敗します。
+
+### 軍ルール、Trait、アーキタイプはシートの文章のまま
+
+Indexルール、Trait、レガシー、アーキタイプの効果はその文章から読み取り、カードにはその文章を表示します。ルールの要約をコードに書かないでください。
+
+- `src/engine/indexEffects.ts`：Indexの「Special rules」（`src/data/factionIndexRules.ts`。`fetch_codex.cjs` の後に `node scripts/gen_index_rules.cjs --write` で生成）。`armyResource` は「for every 500 points of game size」を数えます。`src/engine/alliedSecured.ts`：同盟軍の「Objective secured!」。チェック：`check_index_rules.ts`。
+- Traitの表（`codex_<faction>/traits.ts`）：効果のみ。`{ type: 'own_text' }` はシートの文章を表示します。`namedOwnText`（`src/engine/loadout.ts`）はアイテムやパワー、`markAbilityLine`（`src/lib/markMods.ts`）はMarkについて同じことをします。チェック：`check_own_words.ts`。
+- `src/engine/closedArmory.ts`：もう開いていないArmory（Mark、レガシー、Trait、アーキタイプ）から購入したもの。全コーデックスと両方の分遣隊が対象です。チェック：`check_closed_armories.ts`。
+- `src/engine/borrowedDaemonWeapon.ts`：「Path of Damnation」のDaemon weapon。
+- `src/engine/archetypes/dataPatch.ts`：アーキタイプが変更した後のデータシート。`weaponExchanges` は「must upgrade their X to a Y for +N points」を読み、YのプロファイルをArmoryから取ります。`validation/archetypeComposition.ts` はアーキタイプの要求を確認します。チェック：`check_archetype_demands.ts`。
+- 翻訳は1文ずつです（`localiseAbility`）：変更された文だけを `src/data/abilityTexts.<lang>.json` に追加してください。不足分は `check_own_words.ts` が一覧にします。
 
 ### 2つの部隊、1つのルール
 
@@ -905,8 +922,7 @@ npx tsx scripts/_gitfinda_time_test.ts    # 夏時間の境目を含むタイム
   - 制限をかけるべき新しいSMのレガシーのディシプリンを追加する（ディシプリン名→必要なレガシー名を対応づける `SM_LEGACY_DISC_MAP` に追加）。
   - Legacy of the Crusaderでのみ現れる新しい祈りを追加する（`SM_CRUSADER_PRAYERS` に追加）。
   - 既存のSMのレガシーやディシプリンの名前を変える。
-- **`codex_grey_knights/legacies.ts`** — レガシーがGKのサイカーに常に与えるパワーを変えるときに編集します（`getGKLegacyPower`）。
-- **`codex_genestealer_cults/legacies.ts`** — GSCの同じ仕組み：各レガシーは全サイカーに追加のパワーを1つ教えます（`getGSCLegacyPowerName`）。保存するのはレガシー→パワーの名前だけです；パワーのテキストはコーデックス自身の「Legacy Psychic Powers」ディシプリンから解決されるので、ここにテキストをコピーしないでください。
+- **「All Psykers know the "X" psychic power in addition.」**（Grey Knights、Genestealer Cults）：編集するものはありません。最上位の `legacies.ts` の `legacyPowers` が文章を読み、コーデックスからパワーを見つけます。チェック：`check_legacy_powers.ts`。
 - **`codex_<faction>/legacies.ts`** — 勢力のレガシーのアーモリーのアクセスルールやマークの制限のために編集します（例：`codex_csm/legacies.ts` の `CSM_LEGACY_NOTES`）。
 
 レガシーで制限されたディシプリンを持つ新しい勢力を追加するなら、同じパターンで `codex_<faction>/legacies.ts` ファイルを作り、`PsychicModal.tsx` に配線し、構造化されたメモの表示も必要なら最上位の `legacies.ts` の `FACTION_LEGACY_NOTES` マップに登録してください。

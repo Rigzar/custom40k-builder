@@ -8,7 +8,7 @@
 import { numberOf } from '../utils/numberWords';
 import type { FactionData, Unit, ArmoryItem } from '../types/data';
 import type { RosterEntry } from '../types/army';
-import { findArmoryItem } from '../engine/resolver';
+import { findArmoryItem } from '../engine/loadout';
 
 type Group = Unit['option_groups'][number];
 

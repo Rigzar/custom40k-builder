@@ -1034,14 +1034,41 @@ export function abilityKey(text: string): string {
   return `ab.${(h >>> 0).toString(36)}`;
 }
 
+/** The sentences of a line of rules text. The space after each one is what is cut, so putting them back together gives the same line. */
+const sentences = (line: string): string[] => line.replace(/([.!?]["”)]?)\s+(?=["A-Z])/g, '$1\u0000').split('\u0000');
+/** Only names ("Flayed Ones", "Boss, Mek, Painboy", "Plague Surgeon:"): the same in every language. */
+const onlyNames = (text: string): boolean => /^[A-Z]/.test(text) && !/[.!?]|(^|[\s(])[a-z]{3,}/.test(text);
+
+/**
+ * A rules text in the active language, or null when some part of it has no translation. A text is looked up whole; then "Name: sentence" by its sentence
+ * (a named item, Trait, Mark or archetype printed with its sheet's words); then line by line and sentence by sentence. So a sentence is translated ONCE
+ * wherever a sheet repeats it, and an author who edits one line of an archetype does not send the whole archetype back to English.
+ */
+function translated(text: string): string | null {
+  const has = (s: string) => { const k = abilityKey(s); return RULE_OVERRIDES[RULE_LANG]?.[k] || BUILTIN_AB[RULE_LANG]?.[k]; };
+  const whole = has(text) || has(`- ${text}`)?.replace(/^\s*-\s*/, '') || (/[.!?:"]$/.test(text) ? undefined : has(`${text}.`)?.replace(/[.。]$/, ''));
+  if (whole) return whole;
+  if (/\n|^\s*-\s/.test(text)) {
+    const out = text.split('\n').map(line => { const rest = line.replace(/^\s*-\s+/, '').trim(), t = rest ? translated(rest) : ''; return t === null ? null : (/^\s*-\s/.test(line) ? '- ' : '') + t; });
+    return out.includes(null) ? null : out.join('\n');
+  }
+  if (onlyNames(text)) return text;
+  const [, name, said] = /^([^:.\n]{1,70}): (.+)$/.exec(text) ?? [];
+  const own = said ? translated(said) : null;
+  if (own) return `${name}: ${own}`;
+  const parts = sentences(text);
+  if (parts.length < 2) return null;
+  const out = parts.map(translated);
+  return out.includes(null) ? null : out.join(RULE_LANG === 'ja' ? '' : ' ');
+}
+
 /** The translated datasheet ability, or the English original when there is none. */
 export function localiseAbility(raw: string): string {
   // Data fields are optional at runtime (an Armory item with no desc): hand them back untouched
   // rather than crash the modal that renders them (GH#199).
   if (typeof raw !== 'string') return raw;
-  const k = abilityKey(raw);
-  const found = RULE_OVERRIDES[RULE_LANG]?.[k] || BUILTIN_AB[RULE_LANG]?.[k];
-  if (!found) return raw;
+  const found = translated(raw);
+  if (!found || found === raw) return raw;
   return RULE_LANG === 'ja' ? jaProse(found) : found;
 }
 

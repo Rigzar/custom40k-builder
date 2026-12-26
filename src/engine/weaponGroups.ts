@@ -2,18 +2,20 @@
  * The weapon table of a unit: one row per weapon, with how many models carry it and what changes its profile.
  * Split out of resolver.ts without changing a line of logic.
  */
+import { profileRows, strengthOf } from '../lib/modelStats';
 import { leadingCount, numberOf, withoutCount } from '../utils/numberWords';
 import type { Unit, Weapon } from '../types/data';
 import type { RosterEntry } from '../types/army';
 import { getActiveVariant, getPromotedModel } from './points';
 import { weaponCopiesPerModel } from './equipMods';
 import { mergeWeaponAbilities } from './abilityMerge';
-import { weaponBaseName, traitsFor } from '../utils/weaponName';
+import { weaponBaseName, weaponKey, traitsFor } from '../utils/weaponName';
 import { championHasArmoryAccess } from '../data/armoryAccess';
 import type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
 import { ownerModels } from './swapPool';
 import { loadoutNames } from './loadoutText';
-import { getBuiltInChampion, splitLoadoutClause, resolveClauseItems, loadoutClauseFor } from './loadout';
+import { getBuiltInChampion, splitLoadoutClause, resolveClauseItems, loadoutClause } from './loadout';
+import { loadoutByModel } from './loadoutText';
 import { applyWeaponBoosts, applyDaBoomaBoost, applyStrengthSevenAT, applyFlamingVengeance, applyTraitRangeBoost, applyBiomorphRangeBoosts, applyChosenWeaponStatBoosts, applyExarchAllWeaponsRangeBoost } from './weaponBoosts';
 
 
@@ -65,7 +67,7 @@ export function dropRemovedAbilities(line: string, removed: string[]): string {
   return kept.join(', ');
 }
 
-export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: ResolvedProfile): WeaponGroup[] {
+export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: ResolvedProfile, strength: number | null = strengthOf(profile, unit, profileRows(profile, unit)[0])): WeaponGroup[] {
   const baseName = (n: string) => n.split(' - ')[0];
 
   const builtInChampion = getBuiltInChampion(unit);
@@ -120,10 +122,10 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
   // Bolters") — never the Champion's. Computed before the groups are built because it decides both
   // what the Champion's row may show and, mirrored just below, what the squad's row may show.
   const squadOnlyGrantedNames = new Set<string>();
-  if (builtInChampion) {
+  if (builtInChampion || variantArmoryActive) {
     // The Champion's own name ("Veteran Sergeant" -> "sergeant"): a group that does not name him and is not for one named model is the squad's, whether it
     // swaps a weapon or ADDS one ("Up to three Veterans may be equipped with a Special weapon" - his row printed the squad's Flamers, Birdy 2026-11-05).
-    const champWord = (builtInChampion.name ?? '').toLowerCase().split(/s+/).pop() ?? '';
+    const champWord = ((builtInChampion ?? profile.variant)?.name ?? '').toLowerCase().split(/\s+/).pop() ?? '';
     for (const [gi, g] of unit.option_groups.entries()) {
       if (ownerModels(unit, g)) continue;
       if (!g.replaces?.length && (!champWord || String(g.header).toLowerCase().includes(champWord))) continue;
@@ -150,14 +152,16 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
   // both a squad swap and a Nurgle armoury item), so they are not in `championExtraWeapons` and,
   // left alone, the Champion's purchase silently vanished into the squad's line and the Champion
   // got no row of its own at all.
-  const championBought = builtInChampion
+  const buyerModel = builtInChampion ?? (variantArmoryActive ? profile.variant : null);
+  const championBought = buyerModel
     ? remaining.filter(w => grantedSet.has(w.name) && datasheetNames.has(w.name))
     : [];
   // Of those, the ones the squad never bought for itself belong to the Champion alone and must be
   // kept off the squad's row.
   // A weapon the whole squad already carries by default (the Intercessors' Heavy bolt pistol) is not the Champion's alone just because he bought another copy:
   // it stays on the squad's row too (Birdy 2026-11-05: "if I give a sgt a bolt pistol from the armory, the squad has none").
-  const inDefaultLoadout = (name: string) => weaponCopiesPerModel(unit.equipped_with ?? '', weaponBaseName(name)) > 0;
+  const loadout = new Set((unit.equipped_with ?? '').split(/[;:.,]|\band\b/i).map(x => weaponKey(x.trim())));
+  const inDefaultLoadout = (name: string) => loadout.has(weaponKey(name));
   const championOnlyWeapons = championBought.filter(w => !squadOnlyGrantedNames.has(weaponBaseName(w.name)) && !inDefaultLoadout(w.name));
   const squadWeapons = remaining.filter(w => !championOnlyWeapons.includes(w));
   // AND THE MIRROR OF THAT, which was missing: a weapon the SQUAD bought through one of its own
@@ -185,19 +189,7 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
   // prints a real second clause for an attached companion (Y'vahra/R'varna Battlesuit: "Every
   // Missile Drone is equipped with: Missile pod.") actually reach 2 matched clauses instead of 1,
   // which is what routes it into the per-clause split below instead of the flattened fallback.
-  // T'au Drone Swarm (sheet 1.11) writes its loadouts in the plural: "Gun Drones are equipped with: Twin pulse carbine." and
-  // "Shield Drones, Stealth Drones and Warscaper Drones are equipped with: -.". Read as "Every Gun Drone is equipped with:" when
-  // each subject is a model row of the unit; clauses that equip nothing ("-") are dropped.
-  const equippedForClauses = unit.equipped_with.replace(
-    /([A-Z][^.:]*?) are equipped with:\s*([^.]+)\./g,
-    (whole: string, subj: string, items: string) => {
-      if (items.trim() === '-') return '';
-      const rows = subj.split(/,\s*|\s+and\s+/).map(x => x.trim().replace(/s$/i, ''));
-      // Only for drones: the other plural sheets (Kroot Carnivores, Farstalkers, Custodes) have always been read as one loadout.
-      const named = rows.filter(r => / Drone$/i.test(r) && unit.models.some(m => m.name.toLowerCase() === r.toLowerCase()));
-      return named.length === rows.length ? named.map(r => `Every ${r} is equipped with: ${items}.`).join(' ') : whole;
-    });
-  const clauses = [...equippedForClauses.matchAll(
+  const clauses = [...loadoutByModel(unit).matchAll(
     /(?:Every|Each|The|An?) ([^.]+?) is (?:a single character model and |a single model and |a single model |a single character and |a character model and |a character and |)equipped with:(?!\s*-\s*$)\s*([^.]+)(?:\.|$)/g
   )];
   // Ghostkeel Battlesuits has no second clause at all (its 2 Stealth Drones carry no weapons of
@@ -337,6 +329,8 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
             traitMap: champTraitMap,
           };
           variantSplitFromFirstClause = ci === 0;
+          // The one Sister Superior IS the Veteran Superior now: his row takes the place of the clause's, which would read as the whole squad's.
+          if (!m && clauseModel?.max === 1 && groups[groups.length - 1]?.label === label) groups.pop();
           groups.push(variantGroup);
         }
       }
@@ -359,11 +353,14 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
         }
       }
     }
+    // The row of the model who buys: the promoted one's when the datasheet gives him a sentence, else the leader's.
+    const buyersRow = () => groups.find(g => profile.variantActive && g.label === profile.variant?.name) ?? groups.find(g => g.label === builtInChampion?.name);
     const unclaimed = remaining.filter(w => !used.has(w.name));
     if (unclaimed.length > 0 && groups.length > 0) {
       for (const w of unclaimed) {
         const owner = ownerOfWeapon.get(bareWeapon(w.name));
-        const target = owner ? groups.find(g => g.label === owner) : undefined;
+        const target = owner && !championOnlyWeapons.includes(w) ? groups.find(g => g.label === owner)
+          : championOnlyWeapons.includes(w) ? variantGroup ?? buyersRow() : undefined;
         if (target) { target.weapons.push(w); continue; }
         groups[0].weapons.push(w);
         if (variantGroup && variantSplitFromFirstClause) variantGroup.weapons.push(w);
@@ -409,7 +406,10 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
     // twice. `variantGroup` is only ever set when that fold ran, so this can never swallow a
     // weapon that has nowhere else to render.
     if (championExtraWeapons.length > 0 && builtInChampion && !variantGroup) {
-      groups.push({ label: builtInChampion.name, count: null, weapons: championExtraWeapons, traitMap: profile.weaponTraitMap });
+      // On his own row when the datasheet gives him one; without a count of its own the row read "5x", the whole squad's.
+      const his = buyersRow();
+      if (his) his.weapons = [...his.weapons, ...championExtraWeapons.filter(w => !his.weapons.includes(w))];
+      else groups.push({ label: builtInChampion.name, count: 1, weapons: championExtraWeapons, traitMap: profile.weaponTraitMap });
     }
   } else if (builtInChampion && unit.models[0].max > 1) {
     const championCount = 1;
@@ -436,7 +436,8 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
       ];
     }
   } else {
-    groups = [{ label: null, count: null, weapons: remaining, traitMap: profile.weaponTraitMap }];
+    // What he bought is on his row below; the squad keeps what it has or took itself.
+    groups = [{ label: null, count: null, weapons: buyerModel ? squadWeapons : remaining, traitMap: profile.weaponTraitMap }];
     // The model that bought them: the datasheet's own champion, or the PROMOTED model of a one-row squad (Hernkyn Pioneers' Theyn: "gains access to
     // weapons and gear from the Armory") - his Plasma spear never reached a weapon table, in the builder or the print view (TeCrisis 2026-11-05).
     // A unit with no champion row (Chosen) where ONE model buys a bike: the Combi-bolter it brings belongs to that model, not to
@@ -453,9 +454,9 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
       }
       if (ov.size > 0) groups[0].countOverrides = ov;
     }
-    const buyer = builtInChampion ?? (variantArmoryActive ? profile.variant : null);
-    if (championExtraWeapons.length > 0 && buyer) {
-      groups.push({ label: buyer.name, count: builtInChampion ? null : 1, weapons: championExtraWeapons, traitMap: profile.weaponTraitMap });
+    const his = [...championBought, ...championExtraWeapons];
+    if (his.length > 0 && buyerModel) {
+      groups.push({ label: buyerModel.name, count: 1, weapons: his, traitMap: profile.weaponTraitMap });
     }
   }
 
@@ -847,7 +848,7 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
         // take what follows "is equipped with:" — splitting the raw sentence left the first item
         // glued to that prefix and it matched nothing.
         const groupClause = grp.label
-          ? unit.equipped_with.match(loadoutClauseFor(grp.label))?.[1]
+          ? loadoutClause(unit, grp.label)
           // Not "is equipped with" — the Rhino reads "A Rhino is a single model AND equipped
           // with: Storm bolter", and anchoring on "is" missed it entirely.
           : unit.equipped_with.match(/equipped with:\s*([^.]+)\./i)?.[1];
@@ -981,6 +982,6 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
   rows = applyBiomorphRangeBoosts(unit, item, rows);
   rows = applyTraitRangeBoost(profile.traitRangeDelta, profile.traitRangeByName, rows);
   rows = applyDaBoomaBoost(unit, item, rows);
-  rows = applyStrengthSevenAT(unit, profile, rows);
+  rows = applyStrengthSevenAT(strength, rows);
   return applyFlamingVengeance(item, rows);
 }

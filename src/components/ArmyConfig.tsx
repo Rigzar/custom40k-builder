@@ -3,6 +3,8 @@ import { nm } from '../utils/localName';
 import { useState } from 'react';
 import { localiseAbility } from '../data/coreRules';
 import { useArmyStore } from '../store/army';
+import { stateFor } from '../engine/detachment';
+import { someAllyKeepsSecured } from '../engine/alliedSecured';
 import { ENGAGEMENTS } from '../engine/engagements';
 import { subChoiceKey, takesSecondLegacy, traitSlots as traitSlotsOf } from '../engine/detachment';
 import { forcedTraits } from '../engine/forcedTraits';
@@ -305,7 +307,7 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                             routes), so without this line the panel promised something the card
                             then did not show, with no explanation. Only rendered for the allied
                             detachment, and only when a note actually raises the subject. */}
-                        {isAllied && rule.notes.some(n => /objective secured/i.test(n)) && (
+                        {isAllied && rule.notes.some(n => /objective secured/i.test(n)) && !(store.data && someAllyKeepsSecured(stateFor({ factionSource: store.alliedFaction }, store, store.data))) && (
                           <li className="text-[10px] text-amber-500/90 pl-3 border-l border-amber-700 italic">
                             {t('alliedNoObjectiveSecured')}
                           </li>
@@ -508,6 +510,7 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                         excludedNames={traitSlots
                           .filter(s => s !== openTraitSlot)
                           .map(s => traitPool[s])
+                          .concat(archetype)   // "Can't be combined with "Jungle Fighters"" names an archetype
                           .filter((n): n is string => !!n)}
                         currentValue={traitPool[openTraitSlot] ?? ''}
                         slotLabel={`${t('traitSlotLabel')} ${openTraitSlot + 1}`}

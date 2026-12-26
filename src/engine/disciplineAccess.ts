@@ -1,3 +1,4 @@
+import { isLegacyPowerList } from './legacies';
 import type { FactionData, Power, Unit } from '../types/data';
 import type { RosterEntry } from '../types/army';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
@@ -38,6 +39,7 @@ export function allowedDisciplines(
   const grant = data.archetype_armory?.grantsMarks ? data.archetype_armory : null;
 
   const own = Object.entries((grant ? grant.disciplines : data.disciplines) ?? {}).filter(([name]) => {
+    if (isLegacyPowerList(data, name)) return false;   // known through the Legacy, never chosen
     if (isCultOnlyDiscipline(name)) return canTakeCultPowers;
     if (cultPowersOnly) return false;
     const god = CHAOS_MARKS_GOD_STUBS.find(m => only(name, m));

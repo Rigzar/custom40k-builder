@@ -44,7 +44,7 @@ check(m.statDeltas.A === undefined, 'Aura of Fervor: temporary');
 // vehicles take Movement (and BS / WS), nothing else
 const none = { statDeltas: {}, statSets: {}, armorSave: null, invulnSave: null, grantedAbilities: [] };
 const tank: any = { is_vehicle: true, has_armory_access: true, option_groups: [], models: [{ name: 'Tank', min: 1, max: 1, stats: { M: '12"', S: '7', A: '1' } }] };
-const v = modelStats({ modelsToShow: tank.models, equipMods: { ...none, statDeltas: { M: 2, S: 1, A: 1 } }, traitEquipMods: none } as any, tank, tank.models[0]);
+const v = modelStats({ modelsToShow: tank.models, traitEquipMods: none } as any, tank, { model: tank.models[0], index: 0, count: 1, kit: { ...none, statDeltas: { M: 2, S: 1, A: 1 } } });
 check(v.M === '14"' && v.S === '7' && v.A === '1', 'vehicle: +2" Movement applies, +1 S / +1 A do not');
 
 // options that state their change only as text

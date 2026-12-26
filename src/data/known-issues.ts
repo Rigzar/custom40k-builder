@@ -2,6 +2,72 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-armory-copies-per-model-01",
+    status: "fixed",
+    title: "One copy of an Armory item improved every model of the squad",
+    description: "FIXED 2026-12-26, found in a player's list whose two Chosen squads carried the note \"x4, 432 points\". Where several models may buy, one copy was charged once and shown on all of them. Each copy now goes to one model, on the card, the weapon table, the Battle View, the printed list and the Tabletop export; the \"all\" button buys one for every model. What a Sergeant or Champion buys stays on his own row. A check buys items in every unit of every codex and compares price, profile and weapon rows.",
+  },
+  {
+    id: "ki-legion-of-the-damned-armory-01",
+    status: "fixed",
+    title: "Legion of the Damned units had an empty Armory (GH#358, GH#359, GH#360)",
+    description: "FIXED 2026-12-26. The supplement prints no Armory of its own because its units use the Space Marines' one; the window opened on the empty list. A check now opens every Armory, Veteran and Vehicle equipment window of every codex and supplement, in the main army and as an ally.",
+  },
+  {
+    id: "ki-conscripts-need-platoon-01",
+    status: "fixed",
+    title: "Conscript Infantry Platoons were accepted without a Platoon Command Squad (GH#357)",
+    description: "FIXED 2026-12-26. The sentence \"Can't be selected without a Platoon Command Squad.\" is now read from the datasheet of every unit that prints it, for the main army and for an allied detachment, and the Whiteshields archetype lifts it for the Conscripts.",
+  },
+  {
+    id: "ki-index-rules-not-applied-01",
+    status: "fixed",
+    title: "Army rules of the Index that the app did not apply",
+    description: "FIXED 2026-12-26, after reading the Index page of every codex next to the app. Chaos Space Marines cult archetypes accepted any number of Chaos Daemons units per slot. An allied detachment filled its Troops minimum with units that say they can't be mandatory. T'au Support Turrets were accepted without the unit they need, and the Imperial Navy's Warrant of Trade was not checked. An Orks squadron paid Tellyporta once instead of per vehicle. Printed lists lost the table rows of a rule and the rules of the books an archetype brings.",
+  },
+  {
+    id: "ki-archetype-demands-01",
+    status: "fixed",
+    title: "Archetypes did not ask for everything their sheet demands",
+    description: "FIXED 2026-12-26. 1st Company did not count its characters, did not ask for their compulsory upgrades and left Deathwing Knights out of the Troops; Forlorn Brothers accepted any Dreadnought; Exemplars of the Shrines did not ask for two Exarch powers; Megafauna and Subterranean Assault did not ask for their HQ monster; Freeblade did not ask for one Scion and one Knight. The army check now names each demand, for the main army and for an allied detachment.",
+  },
+  {
+    id: "ki-closed-armory-purchases-01",
+    status: "fixed",
+    title: "A relic stayed legal after changing the Legacy it belongs to",
+    description: "FIXED 2026-12-26. In eleven codices an item bought from the Armory of one Legacy, Mark, Trait or archetype stayed on the unit without any message after changing to another. The item still stays where it is, nothing is deleted, but the army check now says it can no longer be bought. Relics of Ulthwe, Goff and Evil Sunz were open to every Legacy because the sheet and the Legacy spell the name differently; both spellings are read now.",
+  },
+  {
+    id: "ki-legacy-psychic-powers-01",
+    status: "fixed",
+    title: "The psychic power a Legacy gives was missing on the card, and all of them could be chosen",
+    description: "FIXED 2026-12-26. \"All Psykers know the ... psychic power in addition\" (Grey Knights and Genestealer Cults) was only shown in the powers window, and never for a second Legacy. It is now on the card, in the printed list, in the Battle View and in the Tabletop export. The group those powers are printed in was also offered as a discipline, so one Librarian could take the powers of every Brotherhood; it no longer is. If a saved list used it, choose a discipline again.",
+  },
+  {
+    id: "ki-path-of-damnation-01",
+    status: "fixed",
+    title: "Path of Damnation had no Daemon weapon to buy",
+    description: "FIXED 2026-12-26. The Space Marines Trait says one model of the army must gain the Demon weapon equipment of the Chaos Space Marines codex, with an ability from any Armory. The app had the Trait and nothing to buy. It is now in the Armory of the detachment with the Trait, and the army check asks for exactly one. The Ynnari Armory was missing in the same way for a Dark Eldar army with that archetype.",
+  },
+  {
+    id: "ki-chaos-weapon-exchanges-01",
+    status: "fixed",
+    title: "All is Dust and Plaguehost renamed weapons without changing their profile",
+    description: "FIXED 2026-12-26. An Inferno combi-bolter of a vehicle kept the AP of a normal one and a Warpflamer kept AP0; they now have the profile printed in the Armory and the price of the archetype. Plaguehost had stopped exchanging Frag grenades for Blight grenades when the sheets began to write the name in the plural. Vehicles with a bought Mark of Tzeentch show their Warpflamer as a weapon.",
+  },
+  {
+    id: "ki-paraphrased-rules-01",
+    status: "fixed",
+    title: "Some cards showed our summary of a rule instead of the sheet's text",
+    description: "FIXED 2026-12-26. Traits, Marks, eight Exarch powers, four Chaos Daemons archetypes and the Personal icon of a Favored unit were short summaries written in the app. They did not follow changes of the sheets, stayed in English, and the one of the Personal icon mentioned a 6 inch range no sheet has. They now show the sheet's own sentences, translated into German, Spanish, Russian and Japanese.",
+  },
+  {
+    id: "ki-bike-squad-missing-weapons-01",
+    status: "fixed",
+    title: "Space Marines Bike Squads showed only the chainsword",
+    description: "FIXED 2026-12-26. The loadout sentence of the bikers did not name them exactly like their row in the table and the rest of their weapons was dropped. The reader now matches each sentence to its model, and also corrects the number of weapons of the Outrider Bikes, the Flesh Hounds and the Dark Commune.",
+  },
+  {
     id: "ki-allied-unit-screens-01",
     status: "fixed",
     title: "The screens of allied units left things out",

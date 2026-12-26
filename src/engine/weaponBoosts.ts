@@ -11,8 +11,6 @@ import { mergeWeaponAbilities } from './abilityMerge';
 import { weaponBaseName } from '../utils/weaponName';
 import { readWeaponBoost } from './weaponBoostText';
 import type { WeaponBoost } from './weaponBoostText';
-import { markStatMods } from '../lib/markMods';
-import { modsForModel } from '../lib/modelStats';
 import type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
 import { findArmoryItem, getBuiltInChampion } from './loadout';
 
@@ -160,20 +158,8 @@ export function applyDaBoomaBoost(unit: Unit, item: RosterEntry, groups: WeaponG
  * never gain automatic AT. I usually put AT on them if they have enough S, though. Some weapons don't have AT on purpose."
  * The document says "melee" in both sentences, and now so does the code (see the type check below).
  */
-export function applyStrengthSevenAT(
-  unit: Unit,
-  profile: ResolvedProfile,
-  groups: WeaponGroup[],
-): WeaponGroup[] {
-  // The model's CURRENT Strength: printed value plus every source the card already applies.
-  const base = parseInt(String((unit.models?.[0]?.stats as Record<string, string>)?.S ?? ''), 10);
-  if (!Number.isFinite(base)) return groups;
-  let modelS = base;
-  for (const m of markStatMods(profile.statModMark, unit)) if (m.stat === 'S') modelS += m.delta;
-  for (const m of modsForModel(profile.traitStatMods, unit, unit.models[0], profile.variant)) if (m.stat === 'S') modelS += m.delta;
-  for (const m of profile.optionStatMods ?? []) if (m.stat === 'S') modelS += m.delta;
-  modelS += profile.equipMods?.statDeltas?.S ?? 0;
-  modelS += profile.traitEquipMods?.statDeltas?.S ?? 0;
+export function applyStrengthSevenAT(modelS: number | null, groups: WeaponGroup[]): WeaponGroup[] {
+  if (modelS === null) return groups;
 
   /** A weapon's effective Strength, in the four shapes a profile writes it. */
   const weaponStrength = (raw: string): number | null => {
@@ -187,21 +173,15 @@ export function applyStrengthSevenAT(
     return flat ? parseInt(flat[1], 10) : null;   // "D" and anything else: not a number
   };
 
-  return groups.map(g => ({
-    ...g,
-    weapons: g.weapons.map(w => {
-      // "unless it is already better" -- AT(1) is the weakest AT there is, so ANY stated AT wins.
-      if (/\bAT\(\d+\)/i.test(String(w.abilities ?? ''))) return w;
-      // Core Rules, Strength: "If the model's (modified) Strength is 7 or higher, its MELEE attacks automatically gain AT(1)".
-      // Ranged weapons are left alone (a Tesla destructor at Strength 7 does not gain it; Night Scythe / Doom Scythe report, 2026-10-23).
-      if (!/melee/i.test(String(w.type ?? ''))) return w;
-      const s = weaponStrength(w.s as string);
-      if (s === null || s < 7) return w;
-      const had = String(w.abilities ?? '').trim();
-      const abilities = !had || had === '-' ? 'AT(1)' : `AT(1), ${had}`;
-      return { ...w, abilities };
-    }),
-  }));
+  return groups.map(g => ({ ...g, weapons: g.weapons.map(w => {
+    // "unless it is already better" -- AT(1) is the weakest AT there is, so ANY stated AT wins.
+    if (/\bAT\(\d+\)/i.test(String(w.abilities ?? ''))) return w;
+    // Core Rules, Strength: "If the model's (modified) Strength is 7 or higher, its MELEE attacks automatically gain AT(1)".
+    // Ranged weapons are left alone (a Tesla destructor at Strength 7 does not gain it; Night Scythe / Doom Scythe report, 2026-10-23).
+    if (!/melee/i.test(String(w.type ?? '')) || (weaponStrength(w.s as string) ?? 0) < 7) return w;
+    const had = String(w.abilities ?? '').trim();
+    return { ...w, abilities: !had || had === '-' ? 'AT(1)' : `AT(1), ${had}` };
+  }) }));
 }
 
 /**

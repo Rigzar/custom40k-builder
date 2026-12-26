@@ -51,6 +51,11 @@ export interface Weapon {
    * Armory weapon gives extra attacks), so the card, the print and the battle view mark it (Sophtym, Discord 2026-12-03).
    */
   fromArmory?: boolean;
+  /**
+   * Set on the rows of a resolved weapon group when only some of its models have the weapon like this (engine/weaponShares.ts): how many, the
+   * abilities added to theirs, which rows are the firing modes of the same copies, whether they are the unimproved ones, and the first model that has them.
+   */
+  carried?: { count: number; gains: string[]; set: number; plain: boolean; holder: string };
 }
 
 export interface Choice {
@@ -561,6 +566,8 @@ export interface ArmoryItem {
   p_char?: number | null;
   /** veteran = counts toward veteran_max slot; vehicle = only for vehicle units; null = regular */
   category?: 'veteran' | 'vehicle' | null;
+  /** How many the whole army may hold, when the rule that lends the item says so ("One model of the army must gain ..."). */
+  army_limit?: number;
   /** T'au SUPPORT SYSTEMS section of the Armory: counted against the datasheet's "up to two SUPPORT SYSTEMS" (GH#243). */
   support_system?: boolean;
   /** Per-wound/HP cost for veteran abilities taken by vehicles or monsters (null = not available to them). */
@@ -808,6 +815,8 @@ export interface FactionData {
   /** Factions of `intrinsic_allies` whose units cannot be the MANDATORY HQ selection (Eldar / Dark Eldar "Visitors of the Black
    *  Library": "Harlequins can not be the mandatory HQ selection"). They still fill HQ slots. */
   intrinsic_allies_not_mandatory_hq?: string[];
+  /** The codex's own General Armory while a Trait lends it an item (Path of Damnation), to give it back. */
+  own_armory_general?: Armory;
   /**
    * Armory of a FOREIGN faction that the primary archetype grants access to without granting
    * any of its units — `ArchetypeRule.armoryOnlyFaction` (IG "Traitor Guard" / AdMech "Dark

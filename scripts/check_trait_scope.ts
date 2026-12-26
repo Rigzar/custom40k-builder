@@ -5,7 +5,9 @@
  *   npx tsx scripts/check_trait_scope.ts
  */
 import { FACTION_LOADERS } from '../src/data/loaders';
-import { readTraitRestriction, traitRestriction } from '../src/engine/traitScope';
+import { readTraitRestriction, traitClash, traitReaches, traitRestriction } from '../src/engine/traitScope';
+import { validateArmy } from '../src/engine/validators';
+import { armyResource } from '../src/engine/indexEffects';
 import { resolveUnitProfile } from '../src/engine/resolver';
 import { computeWeaponGroups } from '../src/engine/weaponGroups';
 import { useArmyStore } from '../src/store/army';
@@ -62,6 +64,21 @@ const is = (what: string, got: unknown, want: unknown) => { n++; if (JSON.string
   is(`Heavy Infantry before and after buying ${plate.name}`, [before !== null, price('Company Command Squad')], [true, null]);
   S().removeArmoryItem(S().army[0].id, 'x');
   is('...and after giving it back', price('Company Command Squad'), before);
+
+  // Whole kinds of unit a Trait's sentence takes in or leaves out ("any creature unit (except Halflings and Ogryns)", "Vehicles ...").
+  const reach = async (faction: string, trait: string) => { const c = await (FACTION_LOADERS as Any)[faction](), x = c.traits.find((y: Any) => y.name === trait), all = Object.values(c.units) as Any[]; const r = all.filter(u => traitReaches(x.desc, u, undefined, c)); return { veh: r.filter(u => u.is_vehicle).length, inf: r.filter(u => !u.is_vehicle).length, out: all.filter(u => !u.is_vehicle && !r.includes(u)).map(u => u.name) }; };
+  let r = await reach('space_marines', 'Cursed Founding'); is('Cursed Founding: vehicles, creatures left out', [r.veh, r.inf > 40], [0, true]);
+  r = await reach('imperial_guard', 'Abhuman Auxiliaries'); is('Abhuman Auxiliaries leaves out Ogryns and Halflings', [r.veh, r.out.length, r.out.includes('Ratlings'), r.out.filter(x => /gryn/i.test(x)).length], [0, 5, true, 4]);
+  for (const [f, x] of [['imperial_guard', 'Jury-rigged repairs'], ['eldar', 'Students of Vaul'], ['orks', 'Big Red Button'], ['adeptus_mechanicus', 'Autosavant Spirits']]) { r = await reach(f, x); is(`${x}: only vehicles`, [r.inf, r.veh > 0], [0, true]); }
+
+  // "Can't be combined with ...", and a second Legacy for the Traits that give one.
+  const errors = async (faction: string, pool: string[]) => { S().clearArmy(); S().setData(await (FACTION_LOADERS as Any)[faction]()); S().setTraitPool(pool); return validateArmy(S(), S().data, null).filter((x: Any) => x.type === 'error').map((x: Any) => x.text).join('\n'); };
+  const necrons = await (FACTION_LOADERS as Any).necrons(); is('Immovable Phalanx + Merciless Hunters', !!traitClash(['Immovable Phalanx', 'Merciless Hunters'], necrons.traits), true);
+  is('...is an error of the army', /can't be combined/.test(await errors('necrons', ['Immovable Phalanx', 'Merciless Hunters'])), true);
+  for (const [f, x] of [['space_marines', 'Expanded Armory'], ['genestealer_cults', 'Splinter Cult']]) is(`${x} asks for a second Legacy`, /second|two different/i.test(await errors(f, [x])), true);
+  is('Path of Damnation asks for its Daemon weapon only once there is an army', /Path of Damnation: one model/.test(await errors('space_marines', ['Path of Damnation'])), false);
+  const markers = 'For each started 500 points of game size, one "Ambush marker" may be set up', more = (await (FACTION_LOADERS as Any).genestealer_cults()).traits.filter((x: Any) => x.name === 'Subterranean Ambushers').map((x: Any) => x.desc);
+  is('Ambush markers with Subterranean Ambushers', [['skirmish', 750], ['pitched', 2000], ['epic', 4000]].map(([e, p]: Any) => armyResource(markers, p, more, e)! - armyResource(markers, p)!), [1, 2, 3]);
 
   if (!bad) console.log(`OK  ${n} Trait restrictions read, and the units they leave out do not pay`);
   process.exit(bad ? 1 : 0);

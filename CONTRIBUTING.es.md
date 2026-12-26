@@ -433,7 +433,7 @@ que llegue un jugador tiene que tener una salida visible que no destruya su trab
 | `validation/platoonRatios.ts` | Proporciones de agrupación del Platoon de la Guardia Imperial (ki-45b) |
 | `archetypes/base.ts` | Forma de `ArchetypeRule` (cada flag que un arquetipo puede setear) + el default `BASE` |
 | `archetypes/index.ts` | `ARCHETYPE_RULES` — todos los arquetipos de todas las facciones, indexados por nombre |
-| `legacies.ts` | `getLegacyStructuredNotes(faction, name)` / `getLegacyExtraPower(faction, name)` — dispatcher cross-facción que lee el `codex_<facción>/legacies.ts` de cada facción |
+| `legacies.ts` | `legacyPowers(codex, legacies)`: el poder psíquico que cada Legado da a todos los psykers, leído de su frase; `isLegacyPowerList`: el grupo donde están impresos esos poderes, que nunca es una disciplina elegible; `getLegacyStructuredNotes(faction, name)` lee el `codex_<facción>/legacies.ts` de cada facción |
 | `codex_<facción>/` | Módulo del motor por facción (uno por facción) — acá vive todo el código del motor de esa facción: `legacies.ts`, `traits.ts`, `resolver.ts`, `validator.ts`, `archetypes/{index.ts,rules.ts}` (cuando la facción los necesita), más `special-abilities.ts` (las reglas de la facción literales, que lee `scripts/audit_faction_rule_coverage.cjs`) y un `digest.md` de referencia de auditoría |
 | `dataOverrides.ts` | Correcciones del admin aplicadas al cargar; se ignoran en las facciones escritas desde las hojas (gana la hoja) |
 | `slotOverrides.ts` | Reglas de slot / variante que dependen de la entrada del roster (`hasAllMarksVariant`, `ascendedKeywordLine`, …) |
@@ -787,8 +787,7 @@ Un ejército montado aquí todavía se puede exportar como archivo para Tabletop
   - Añadís una nueva disciplina de legado SM que deba estar bloqueada (agregala a `SM_LEGACY_DISC_MAP` mapeando nombre de disciplina → nombre del legado requerido).
   - Añadís una nueva plegaria que solo aparezca con el Legacy of the Crusader (agregala a `SM_CRUSADER_PRAYERS`).
   - Renombrás un legado o disciplina SM existente.
-- **`codex_grey_knights/legacies.ts`** — Editá este archivo si cambiás qué poder otorga siempre un Legado a los psykers GK (`getGKLegacyPower`).
-- **`codex_genestealer_cults/legacies.ts`** — El mismo mecanismo para GSC: cada Legado enseña un poder extra a todos los Psykers (`getGSCLegacyPowerName`). Guarda solo el NOMBRE del poder; el texto se resuelve desde la disciplina "Legacy Psychic Powers" del propio códex, así que nunca copies el texto aquí.
+- **"All Psykers know the "X" psychic power in addition."** (Grey Knights, Genestealer Cults): no hay nada que editar. `legacyPowers`, en el `legacies.ts` de arriba, lee la frase y busca el poder en el códex. Comprobación: `check_legacy_powers.ts`.
 - **`codex_<facción>/legacies.ts`** — Editá este archivo para las reglas de acceso a armería de Legados de una facción o restricciones de marca (p. ej. `CSM_LEGACY_NOTES` en `codex_csm/legacies.ts`).
 
 Si añadís una nueva facción con disciplinas bloqueadas por legado, creá un archivo `codex_<facción>/legacies.ts` siguiendo el mismo patrón, conectalo en `PsychicModal.tsx`, y registralo en el mapa `FACTION_LEGACY_NOTES` de `legacies.ts` (top-level) si también necesita mostrarse como nota estructurada.
@@ -1032,7 +1031,7 @@ Tres herramientas detectan una regresión antes que un jugador. Ninguna modifica
 - **Ward save.** `wardSaveIn` (`src/engine/equipMods.ts`) es el único lector. Un ward que solo vale en un momento o contra ciertos ataques ("as long as", "while within 3\"", "against ranged attacks", "once per game") no es el ward de la miniatura y queda como texto.
 - **Bonus de alcance de un trait.** Usa `weapon_range` (todas las armas a distancia) o `weapon_range_by_name` (las armas que nombra la hoja, comparadas con el nombre del arma). No dejes un aumento de alcance solo como frase `unit_ability`.
 - **"They do not pay points for any army traits".** `paysNoTraitPoints` (`src/engine/textLimits.ts`) lee la frase de la ficha; la unidad conserva los traits y no los paga.
-- **"Can not be selected without having an Overlord in the army."** Se lee en cualquier ficha que la imprima (`requires`), sin lista a la que apuntarse. Un Lord que compró "upgraded to an Overlord" cuenta como Overlord (`entryNames`). `check_sheets_vs_data.cjs` avisa de una línea de restricción que falte en los datos ("rule line not in the app"): añádela a `option_groups` de la unidad, al final.
+- **"Can not be selected without having an Overlord in the army."** Se lee en cualquier ficha que la imprima (`requires`), sin lista a la que apuntarse. Un Lord que compró "upgraded to an Overlord" cuenta como Overlord (`entryNames`). `check_sheets_vs_data.cjs` avisa de una línea de restricción que falte en los datos ("rule line not in the app"): añádela a `option_groups` de la unidad, al final. "Can't be selected without a Platoon Command Squad." es la misma frase para una unidad que tiene que ir vinculada a él: `platoonRatios.ts` comprueba el vínculo y un arquetipo la levanta con `waivesRequiredUnit`.
 - **Una Legacy que nombra sus Traits** (The Holy Trinity). Se añade en `src/engine/forcedTraits.ts` (nombres y precio fijo); la store, el selector y el destacamento aliado lo leen de ahí.
 - **Objetos que se excluyen entre sí** ("Can not be taken together with other plagues", "Limit one crest per model"). `src/engine/itemFamilies.ts` lee la familia del texto del propio objeto; la Armería y el validador lo usan, así que un objeto nuevo solo necesita la frase.
 - **Los mensajes del validador** pasan por `T('clave', {...})` con el texto en los cinco idiomas; `scripts/check_validator_messages_translated.cjs` falla si hay inglés escrito en el código.
@@ -1051,6 +1050,23 @@ Cada ficha de unidad, el cuadro de validación, las ventanas grandes y la págin
 ### Dónde está ahora lo de los archivos grandes
 
 `resolver.ts` conserva el perfil de la unidad; `loadout.ts` dice qué armas lleva, `weaponGroups.ts` monta la tabla de armas y `weaponBoosts.ts` cambia sus filas. `ArmoryModal.tsx` usa `ArmoryRows.tsx` y `armoryPrices.ts`; `UnitCard.tsx` usa `UnitCardTables.tsx` y `unitCardIcons.ts`; `PrintView.tsx` usa `PrintCards.tsx`, `PrintPages.tsx` y `printTheme.ts` (símbolos y colores de facción). Lo que exportaba `resolver.ts` se puede seguir importando desde ahí.
+
+### Una compra llega a tantas miniaturas como se han pagado
+
+Cuando pueden comprar varias miniaturas de una unidad, cada copia de la Armory es para una sola, empezando por los líderes. `src/engine/armoryCopies.ts` dice quién compra, cuántas copias caben y cuáles sobran; `src/engine/weaponShares.ts` reparte una fila de arma entre las miniaturas que tienen la mejora y las que no; `src/lib/weaponRows.ts` da las mismas filas a la ficha, la vista de batalla, la lista impresa y la exportación a Tabletop. No apliques nunca un objeto a `item.size` miniaturas. Comprobación: `npx tsx scripts/check_armory_copies.ts` compra objetos en todas las unidades de todos los códices.
+
+Comprobación de las ventanas de la Armory: `npx tsx scripts/check_armory_windows_open.ts` abre todos los botones de Armory, Veterano y Equipo de vehículo y falla si alguno sale vacío.
+
+### Reglas de ejército, Traits y arquetipos con las palabras de la hoja
+
+Lo que hace una regla del Index, un Trait, un Legado o un arquetipo se lee de su frase, y lo que imprime la ficha es esa frase. Nunca escribas en el código un resumen de una regla.
+
+- `src/engine/indexEffects.ts`: las "Special rules" del Index (`src/data/factionIndexRules.ts`, que genera `node scripts/gen_index_rules.cjs --write` después de `fetch_codex.cjs`). `armyResource` cuenta "for every 500 points of game size". `src/engine/alliedSecured.ts`: el "Objective secured!" del aliado. Comprobación: `check_index_rules.ts`.
+- Tablas de Traits (`codex_<facción>/traits.ts`): solo efectos. `{ type: 'own_text' }` imprime la frase de la hoja; `namedOwnText` (`src/engine/loadout.ts`) hace lo mismo con un objeto o un poder, y `markAbilityLine` (`src/lib/markMods.ts`) con una Mark. Comprobación: `check_own_words.ts`.
+- `src/engine/closedArmory.ts`: lo comprado en una Armory que ya no está abierta (Mark, Legado, Trait, arquetipo), en todos los códices y en los dos destacamentos. Comprobación: `check_closed_armories.ts`.
+- `src/engine/borrowedDaemonWeapon.ts`: la Daemon weapon de "Path of Damnation".
+- `src/engine/archetypes/dataPatch.ts`: las hojas de datos tal como las cambia un arquetipo. `weaponExchanges` lee "must upgrade their X to a Y for +N points" y toma el perfil de Y de la Armory. `validation/archetypeComposition.ts` comprueba lo que exige un arquetipo. Comprobación: `check_archetype_demands.ts`.
+- Las traducciones van frase por frase (`localiseAbility`): añade a `src/data/abilityTexts.<lang>.json` solo las frases que cambiaron. `check_own_words.ts` lista las que faltan.
 
 ### Dos destacamentos, un solo juego de reglas
 

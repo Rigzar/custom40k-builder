@@ -1,5 +1,5 @@
 ﻿import { numberOf } from '../utils/numberWords';
-import { datasheetCodex, stateFor } from '../engine/detachment';
+import { codexFor, datasheetCodex, stateFor } from '../engine/detachment';
 import { useState } from 'react';
 import { nm } from '../utils/localName';
 import { localiseAbility } from '../data/coreRules';
@@ -13,7 +13,7 @@ import { getArchetypeRule } from '../engine/archetypes';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
 import { SM_CRUSADER_PRAYERS } from '../engine/codex_space_marines/legacies';
 import { CSM_LOWER_PRAYERS } from '../engine/codex_csm/legacies';
-import { getLegacyExtraPower } from '../engine/legacies';
+import { legacyPowers } from '../engine/legacies';
 import { powerMetaLine, complexityLabel, effectivePowerRange } from '../utils/psychicFormat';
 import { useT } from '../i18n';
 import { hhDisciplineLabel } from '../utils/hhDisciplineLabel';
@@ -45,10 +45,8 @@ export function PsychicModal({ item, unit, onClose }: Props) {
   const rule = getArchetypeRule(archetype);
   const keywords = effectiveKeywords(unit, item, rule);
 
-  // Legacy power: the legacy grants all psykers one fixed always-known power, displayed the
-  // same way as Smite ("Always known" badge). Grey Knights and Genestealer Cults both have it;
-  // the GSC powers live in the codex's own discipline list, hence passing `data.disciplines`.
-  const legacyPower = getLegacyExtraPower(data.faction, legacy ?? legacy2 ?? '', data.disciplines);
+  // The powers its Legacies give every psyker, shown the same way as Smite ("Always known" badge).
+  const known = primaryData ? legacyPowers(codexFor(item, store.alliedFaction, primaryData), [legacy, legacy2]) : [];
 
   // Smite is read from the data like every other power. It used to be a hardcoded string that
   // still described the OLD Smite ("1D3 Mortal Wounds") long after the Core Rules changed it,
@@ -383,19 +381,19 @@ export function PsychicModal({ item, unit, onClose }: Props) {
               </div>
             )}
 
-            {/* Legacy power — always known, granted by active legacy (GK only) */}
-            {legacyPower && (
-              <div className="px-3 py-2 bg-amber-900/20 border border-amber-800/60 rounded-sm">
+            {/* Legacy powers: always known, granted by the detachment's Legacies */}
+            {known.map(({ power }) => (
+              <div key={power.name} className="px-3 py-2 bg-amber-900/20 border border-amber-800/60 rounded-sm">
                 <div className="flex items-center gap-2">
                   <span className="text-[9px] bg-amber-800 text-amber-200 px-1.5 py-px uppercase tracking-wide font-bold">{t('alwaysKnownBadge')}</span>
-                  <span className="text-amber-300 font-semibold text-sm">{nm(legacyPower.name)}</span>
+                  <span className="text-amber-300 font-semibold text-sm">{nm(power.name)}</span>
                   <span className="text-[9px] text-zinc-500 ml-auto">{t('legacyTag')}</span>
                 </div>
                 <div className="text-[10px] text-zinc-500 mt-0.5">
-                  {t('castLabel')} {legacyPower.details.cast_value} · {localiseAbility(legacyPower.details.type)} · {complexityLabel(legacyPower.details.complexity)} · {localiseAbility(legacyPower.details.duration)} — {localiseAbility(legacyPower.details.effect)}
+                  {t('castLabel')} {power.cast_value} · {localiseAbility(power.type)} · {complexityLabel(power.complexity)} · {localiseAbility(power.duration)} — {localiseAbility(power.effect)}
                 </div>
               </div>
-            )}
+            ))}
 
             {/* Mode indicator — explains the selection rule from the psyker ability */}
             {psykerMode === 'all_from_one' && (

@@ -120,6 +120,25 @@ const free = (d: Any) => { const st: Any = S(); return computeFreeSlotAdjustment
     ok(free(d).elites === 6, '7 Plasmacytes at 2750 points: 6 are free'); }
   { const d = await load('space_marines'); fresh(d); S().addUnit('Legion of the Damned', 'Elites'); ok(errs(d, /Legion of the Damned: only 1/).length === 0, 'one Legion of the Damned unit is fine');
     S().addUnit('Legion of the Damned', 'Elites'); ok(errs(d, /Legion of the Damned: only 1/).length === 1, 'a second one is an error'); }
+  // "Can only be selected if at least one other "Troops" unit is being taken." (Support Turrets): an allied detachment has no minimum of Troops to catch it.
+  { const tau = await load('tau_empire'), ig = await load('imperial_guard');
+    for (const ally of [false, true]) {
+      fresh(ally ? ig : tau); const src = ally ? 'tau_empire' : undefined; if (ally) { S().setAlliedFaction('tau_empire'); S().setAlliedData(tau); }
+      const said = () => errs(S().data, /Support Turrets: can only be selected if/).length;
+      S().addUnit('Support Turrets', 'Troops', src); S().addUnit('Support Turrets', 'Troops', src); ok(said() === 1, `${ally ? 'allied' : 'main'} Support Turrets on their own are an error`);
+      S().addUnit('Strike Team', 'Troops', src); ok(said() === 0, `${ally ? 'allied' : 'main'} Support Turrets beside a Strike Team are fine`);
+    } }
+  // "Can't be selected without a Platoon Command Squad." is printed on two datasheets; the app read it for one of them (GH#357).
+  { const ig = await load('imperial_guard'), sm = await load('space_marines');
+    for (const ally of [false, true]) for (const arch of ['', 'Whiteshields']) {
+      fresh(ally ? sm : ig); const src = ally ? 'imperial_guard' : undefined, who = `${ally ? 'allied' : 'main'} ${arch || 'Guard'}`;
+      if (ally) { S().setAlliedFaction('imperial_guard'); S().setAlliedData(ig); S().setAlliedArchetype(arch); } else S().setArchetype(arch);
+      S().addUnit('Conscript Infantry Platoon', 'Troops', src); S().addUnit('Infantry Squad', 'Troops', src);
+      ok(errs(S().data, /Conscript Infantry Platoon not linked/).length === (arch ? 0 : 1), `${who}: Conscripts without a platoon ${arch ? 'are allowed' : 'are an error'}`);
+      ok(errs(S().data, /Infantry Squad not linked/).length === 1, `${who}: an Infantry Squad without a platoon is an error`);
+      S().addUnit('Platoon Command Squad', 'Troops', src); const army = S().army; S().setPlatoonLink(army[0].id, army[2].id);
+      ok(errs(S().data, /Conscript Infantry Platoon not linked/).length === 0, `${who}: linked Conscripts are fine`);
+    } }
   console.log(failures ? `\n${failures} FAILED` : '\nall passed');
   process.exit(failures ? 1 : 0);
 })();

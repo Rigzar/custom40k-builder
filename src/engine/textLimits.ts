@@ -3,7 +3,8 @@
  *
  *   unique  "Only one Shield-Captain per army."                                    -> a second copy is an error
  *   cap     "For every Dracon (HQ) selection, the army may include one Kabalite Trueborn unit."  -> at most one per HQ
- *   requires "Can not be selected without having an Overlord in the army."               -> an error without one (every unit, no opt-in list)
+ *   requires "Can not be selected without having an Overlord in the army.", "Can't be selected without a Platoon Command Squad."
+ *                                                                                       -> an error without one (every unit, no opt-in list)
  *   free    "For each HQ selection, one Preacher may be selected that does not occupy an Elite slot."  -> no slot used
  *
  * Until now the engine enforced these four ways, every one written by hand per unit: a flag on the option group
@@ -29,6 +30,8 @@ export type TextLimit =
   | { kind: 'unique'; label: string }
   | { kind: 'cap'; anchor: Anchor }
   | { kind: 'requires'; anchor: Anchor }
+  /** "Can only be selected if at least one other "Troops" unit is being taken." (Tau Support Turrets) */
+  | { kind: 'beside'; slot: 'Troops' }
   | { kind: 'free'; anchor: Anchor; slot: SlotKey }
   /** "If an Overlord is present, up to four Crypteks can be chosen that do not occupy an HQ slot. If a Lord is present, up to two ..." */
   | { kind: 'court'; steps: Array<{ present: string; upTo: number }>; slot: SlotKey }
@@ -96,7 +99,8 @@ export function textLimitsOf(unit: Unit): TextLimit[] {
     // sentence and shares ONE cap with the rest of the family, like BattleScribe's `shared` constraints.
     if (m && (norm(m[1]) === me || me.startsWith(norm(m[1]) + ' '))) { out.push({ kind: 'unique', label: m[1].trim() }); continue; }
     // "Can not be selected without having an Overlord in the army. Does not use up an HQ slot." (Catacomb Command Barge, Big Mek Dakkarig)
-    m = h.match(/^Can ?not be (?:selected|taken) without having an? (.+?) in the army\b/i);
+    // and "Can't be selected without a Platoon Command Squad." (Infantry Squad, Conscript Infantry Platoon).
+    m = h.match(/^Can(?: ?not|['’]t) be (?:selected|taken) without (?:having )?an? ([^.]+?)(?: in the army\b|\.|$)/i);
     if (m) {
       const anchor = parseAnchor(m[1]);
       out.push({ kind: 'requires', anchor });
@@ -104,6 +108,8 @@ export function textLimitsOf(unit: Unit): TextLimit[] {
       if (slot) out.push({ kind: 'free', anchor, slot: SLOT_WORD[slot[1].toLowerCase()] });
       continue;
     }
+    m = h.match(/^Can only be (?:selected|taken) if at least one other ["“]?(Troops)["”]? unit is being taken/i);
+    if (m) { out.push({ kind: 'beside', slot: 'Troops' }); continue; }
     // The same exemption is worded four ways across the sheets; every wording names the subject, the anchor and the slot.
     const SLOT = '(Elite|Fast Attack|Heavy Support|HQ)s?[ -]slot';
     const freeForms: Array<[RegExp, number, number, number]> = [

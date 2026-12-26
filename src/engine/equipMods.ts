@@ -474,9 +474,12 @@ export function extractGrantedWeaponName(desc: string): string | null {
   return null;
 }
 
-/** Whether an item may only be taken once (has "Unique" in description). */
-export function isUniqueItem(desc: string | undefined): boolean {
-  return /\bUnique\b/.test(desc ?? '');
+/**
+ * Core Rules, Unique: "The weapon or wargear may only be included once per army." The sheets write it in the item's text or, for 24 weapons
+ * (Dawn blade, Titansword, Holy Orb...), among the weapon's abilities, where nothing used to look.
+ */
+export function isUniqueItem(arm: { desc?: string; abilities?: string; profiles?: { abilities?: string }[] } | null | undefined): boolean {
+  return [arm?.desc, arm?.abilities, ...(arm?.profiles ?? []).map(p => p.abilities)].some(x => /\bUnique\b/.test(x ?? ''));
 }
 
 /** Whether an item carries the "Unwieldy" weapon ability — Core Rules glossary: "each model may
@@ -681,9 +684,10 @@ export const CRUSADE_WEAPON_EFFECTS: Record<string, ChosenWeaponEffect> = {
  *    across models for a per-weapon numeric delta); noted in the known issue.
  */
 export interface ExarchPowerEffect {
-  /** A granted ability shown on the model — a real named ability, OR a plain descriptive
-   *  reminder for a purely procedural/conditional power with nothing to persistently apply. */
+  /** A named ability it gives. */
   unitAbility?: string;
+  /** Nothing on the profile changes (a re-roll, a condition): the card shows the power with the sheet's own sentence. */
+  ownText?: true;
   /** "(Ranged|Melee) weapons of the model gain X" — applies to every weapon of that type. */
   allWeapons?: {
     type: 'melee' | 'ranged' | 'all';
@@ -701,7 +705,7 @@ export const EXARCH_POWER_EFFECTS: Record<string, ExarchPowerEffect> = {
   'Augurs of Weakness': { allWeapons: { type: 'all', ability: 'Armorbane(1)' } },
   'Icons of Resolve': { unitAbility: 'Parry' },
   'Slayers of Kings': { allWeapons: { type: 'melee', ability: 'Precision(6+)' } },
-  'Hunters of Beasts': { unitAbility: 'A single wound roll against a Monstrous creature can be re-rolled' },
+  'Hunters of Beasts': { ownText: true },
   'Reapers of Hosts': { allWeapons: { type: 'melee', ability: 'Extra Attack(1)' } },
   'Breakers of Witches': { allWeapons: { type: 'melee', ability: 'Psi-shock' } },
   // SOURCE: "The model and its unit trigger the 'Shuriken' special rule on each to wound roll."
@@ -709,25 +713,25 @@ export const EXARCH_POWER_EFFECTS: Record<string, ExarchPowerEffect> = {
   // SOURCE: "Ranged weapons of the model gain an additional -1 AP against units in cover." —
   // conditional (only vs. units in cover), so shown as text rather than a blanket AP delta that
   // would apply even outside cover.
-  'Burning heat': { unitAbility: 'Ranged weapons gain -1 AP against units in cover' },
+  'Burning heat': { ownText: true },
   // SOURCE: "One ranged weapon of the model gets the 'Seeking' ability each round." — the
   // player's own tactical pick each round, not a fixed weapon chosen at list-building time.
-  'Crack shot': { unitAbility: 'One ranged weapon gains Seeking each round (player\'s choice)' },
+  'Crack shot': { ownText: true },
   // SOURCE: "The model may re-roll one to wound or armor penetration roll in melee."
-  'Crushing blows': { unitAbility: 'Re-roll one to-wound/armor-penetration roll in melee' },
+  'Crushing blows': { ownText: true },
   // SOURCE: "The model may use Defensive fire twice when getting charged."
-  'Defensive stance': { unitAbility: 'May use Defensive fire twice when charged' },
+  'Defensive stance': { ownText: true },
   // SOURCE: "Ranged weapons of the model gain a cumulative AT(1)."
   "Dragon's bite": { allWeapons: { type: 'ranged', atDelta: 1 } },
   // SOURCE: "The model and its unit got a 4+ ward save against melee attacks." — conditional
   // (melee only), so shown as text rather than the unconditional invulnSave field.
-  'Graceful avoidance': { unitAbility: '4+ ward save against melee attacks (model and unit)' },
+  'Graceful avoidance': { ownText: true },
   // SOURCE: "Melee attacks of the model gain Deadly(5+). If the model already has the rule,
   // increase Deadly(x+) by 1."
   Heartstrike: { allWeapons: { type: 'melee', deadlyStack: true } },
   // SOURCE: "The model and its unit may consolidate 6\" after winning a melee combat. If it
   // consolidates into an enemy unit, that unit may not use Defensive Fire."
-  'Lightning attacks': { unitAbility: 'Consolidate 6" after winning melee; target loses Defensive Fire' },
+  'Lightning attacks': { ownText: true },
   // SOURCE: "Melee attacks of the model gain Armor piercing(5+)."
   'Piercing strike': { allWeapons: { type: 'melee', ability: 'Piercing(5+)' } },   // the sheet writes Piercing(5+) since the rename
   // SOURCE: "The model and its unit gain the 'Hit & Run' ability."
@@ -745,7 +749,7 @@ export const EXARCH_POWER_EFFECTS: Record<string, ExarchPowerEffect> = {
   // SOURCE: "If the model used the 'Shunting' ability this round, it may shoot one additional
   // time with each equipped Death spinner. If the model used the 'Sky dive' ability this round,
   // it doubles their shots with a Hawk's talon or Lasblaster." — purely situational.
-  'Surprise assault': { unitAbility: 'Extra shots after Shunting (Death spinner) or Sky dive (Hawk\'s talon/Lasblaster)' },
+  'Surprise assault': { ownText: true },
 };
 
 /** Whether an equipment item explicitly allows multiple copies per unit.

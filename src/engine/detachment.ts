@@ -67,7 +67,7 @@ export function stateFor(item: Entry, state: ArmyState, data: FactionData): Army
   return {
     ...state,
     faction: data.allied?.[state.alliedFaction!]?.faction ?? state.faction,
-    archetype: state.alliedArchetype ?? '', legacy: state.alliedLegacy ?? '', legacy2: state.alliedLegacy2 ?? '', legacy3: state.alliedLegacy3 ?? '',
+    host: { faction: data.faction, archetype: state.archetype }, archetype: state.alliedArchetype ?? '', legacy: state.alliedLegacy ?? '', legacy2: state.alliedLegacy2 ?? '', legacy3: state.alliedLegacy3 ?? '',
     traitPool: state.alliedTraitPool ?? [], traitSubChoices: alliedSubChoices(state.traitSubChoices), hqMark: state.alliedHqMark ?? 'Undivided', campaignTraitBonus: 0,
   };
 }

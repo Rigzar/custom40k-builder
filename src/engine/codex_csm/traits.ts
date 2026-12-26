@@ -21,20 +21,15 @@
  *   'infantry' → non-vehicle, non-monster, non-character
  */
 
-import type { TraitEffect } from '../traitEffects';
+import type { TraitRule } from '../traitEffects';
 
-export const CSM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
+export const CSM_TRAIT_EFFECTS: Record<string, TraitRule[]> = {
 
   // SOURCE — 10.000 Years of Horror:
   // "The unit ignores negative leadership modificators. Only for creature units."
   // COST: 5 | 0 | 5   (pts_veh = 5, vehicle pays even though effect is creature-only)
   '10.000 Years of Horror': [
-    {
-      type: 'unit_ability',
-      name: 'Hardened by Millennia',
-      desc: 'This unit ignores all negative modifiers to its Leadership.',
-      applies_to: 'creature',
-    },
+    { type: 'own_text', applies_to: 'creature' },
   ],
 
   // SOURCE — Black Crusade:
@@ -47,12 +42,7 @@ export const CSM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  hit rolls until the end of the current battle round."
   // COST: 5 | 0 | 5
   'Blood Feud': [
-    {
-      type: 'unit_ability',
-      name: 'Blood Feud',
-      desc: '+1 to hit rolls in melee if this unit charged or was charged this turn.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Desecration:
@@ -63,24 +53,14 @@ export const CSM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //       applies_to:'creature' (non-vehicle) so characters are included.
   //       Pure monsters/vehicles get cost "-" → never reach this effect.
   'Desecration': [
-    {
-      type: 'unit_ability',
-      name: 'Desecration',
-      desc: 'This unit has a 5+ ward save while within 6" of an objective marker. Does not work against weapons with Strength 8 or above.',
-      applies_to: 'creature',
-    },
+    { type: 'own_text', applies_to: 'creature' },
   ],
 
   // SOURCE — Fallen:
   // "The unit gains the 'They Shall Know No Fear' ability (See Space Marines). Only for creature units."
   // COST: 5 | 0 | 5
   'Fallen': [
-    {
-      type: 'unit_ability',
-      name: 'They Shall Know No Fear',
-      desc: 'This unit automatically passes Morale tests and never flees.',
-      applies_to: 'creature',
-    },
+    { type: 'unit_ability', name: 'They Shall Know No Fear', applies_to: 'creature' },
   ],
 
   // SOURCE — Hatred Unleashed:
@@ -100,12 +80,7 @@ export const CSM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  Battleshock token or if the enemy unit is outnumbered."
   // COST: 5 | 0 | 5
   'Horrors of the Night': [
-    {
-      type: 'unit_ability',
-      name: 'Horrors of the Night',
-      desc: '+1 to hit and wound rolls in melee against Shocked or Outnumbered enemy units.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Iron Within, Iron Without:
@@ -119,12 +94,7 @@ export const CSM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
       value: 6,
       applies_to: 'creature',
     },
-    {
-      type: 'unit_ability',
-      name: 'Iron Repair',
-      desc: 'This vehicle repairs either one Engine Damage or one Weapon Damage during each Rally phase.',
-      applies_to: 'vehicle',
-    },
+    { type: 'own_text', applies_to: 'vehicle' },
   ],
 
   // SOURCE — Laboratory Experiments:
@@ -134,12 +104,8 @@ export const CSM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   'Laboratory Experiments': [
     { type: 'stat_mod', stat: 'S', delta: 1, applies_to: 'infantry' },
     { type: 'stat_mod', stat: 'M', delta: 1, applies_to: 'infantry' },
-    {
-      type: 'unit_ability',
-      name: 'Berserk(5+)',
-      desc: 'When this unit rolls a 5+ to hit in melee, it may make one additional attack against the same target. At the end of each activation roll 1D6 per model — each roll of 1 inflicts 1 Mortal Wound on this unit.',
-      applies_to: 'infantry',
-    },
+    { type: 'unit_ability', name: 'Berserk(5+)', applies_to: 'infantry' },
+    { type: 'own_text', applies_to: 'infantry' },
   ],
 
   // SOURCE — Malicious Volley:
@@ -158,12 +124,7 @@ export const CSM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // "The unit gains the benefit of light cover until its first activation."
   // COST: 3 | 0 | 3
   'Masters of Deception': [
-    {
-      type: 'unit_ability',
-      name: 'Masters of Deception',
-      desc: 'This unit counts as being in light cover until the first time it activates.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Mixed Warband:
@@ -175,12 +136,7 @@ export const CSM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // "The unit gains the 'Blind Rage' ability. Only for creature units."
   // COST: 5 | 0 | 5
   'Profane Zeal': [
-    {
-      type: 'unit_ability',
-      name: 'Blind Rage',
-      desc: 'This unit must move toward the nearest enemy during its activation and must charge if able.',
-      applies_to: 'all',
-    },
+    { type: 'unit_ability', name: 'Blind Rage', applies_to: 'all' },
   ],
 
   // SOURCE — Siege Experts:
@@ -199,12 +155,7 @@ export const CSM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // "The unit reduces any negative to hit modificators by 1."
   // COST: 5 | 0 | 5
   'Superior Battle Tactics': [
-    {
-      type: 'unit_ability',
-      name: 'Superior Battle Tactics',
-      desc: 'Reduce any negative modifier to hit rolls for this unit by 1 (minimum 0).',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Terror Tactics:
@@ -213,24 +164,14 @@ export const CSM_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // COST: 5 | 0 | 5
   'Terror Tactics': [
     { type: 'weapon_ability', name: 'Gruesome', weapon_type: 'melee', applies_to: 'all' },
-    {
-      type: 'unit_ability',
-      name: 'Terrifying(-1)',
-      desc: 'Enemy units within 6" of this unit suffer -1 to their Leadership.',
-      applies_to: 'all',
-    },
+    { type: 'unit_ability', name: 'Terrifying(-1)', applies_to: 'all' },
   ],
 
   // SOURCE — Warp Pirates:
   // "The unit gains the 'Frenzy(1\")' ability."
   // COST: 5 | 0 | 5
   'Warp Pirates': [
-    {
-      type: 'unit_ability',
-      name: 'Frenzy(1")',
-      desc: 'After this unit finishes a melee attack, it may move up to 1" and make an additional attack against another eligible target.',
-      applies_to: 'all',
-    },
+    { type: 'unit_ability', name: 'Frenzy(1")', applies_to: 'all' },
   ],
 
 };

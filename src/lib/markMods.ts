@@ -22,6 +22,9 @@
  *   "Mark of Tzeentch*: ... the \"Warded\" ability. A character model or Monstrous Creature becomes
  *    a psyker ..."  — no stat change, so Tzeentch has no entry here.
  */
+import { FACTION_INDEX_RULES } from '../data/factionIndexRules';
+import type { Weapon } from '../types/data';
+
 export interface MarkStatMod { stat: string; delta: number }
 
 /** Everyone with the Mark gets this. */
@@ -60,6 +63,45 @@ export function markStatMods(
   if (g) out.push(g);
   return out;
 }
+
+/** The sentences of a Mark in the Index: what every model gains, a character or Monstrous Creature besides, a psyker instead of that, and a vehicle. */
+function markSentences(mark: string) {
+  const text = FACTION_INDEX_RULES['Chaos Space Marines']?.find(r => r.name === `Mark of ${mark}`)?.text ?? '';
+  const all = (text.match(/[^.]+\.(?=\s|$)/g) ?? []).map(s => s.trim()).filter(s => !/^Counts as a veteran ability/.test(s));
+  const veh = all.findIndex(s => s.startsWith('Vehicles'));
+  const creature = veh < 0 ? all : all.slice(0, veh);
+  return { every: creature[0], greater: creature.find(s => s.startsWith('A character model')), psyker: creature.find(s => s.startsWith('If the model is already a psyker')), vehicle: veh < 0 ? '' : all.slice(veh).join(' ') };
+}
+
+/**
+ * The line a unit's card prints for a Mark it was GIVEN (bought, or forced by the archetype): the sentences of the Index that are about this unit. One
+ * text for every army that can give one: Chaos Space Marines and Chaos Daemons each had their own copy, and the Marks a Traitor Guard, Dark Mechanicum
+ * or Chaos Knights unit buys had none, so its printed datasheet never said what the Mark does.
+ */
+export function markAbilityLine(
+  mark: string, unit: { is_character?: boolean; is_monster?: boolean; is_vehicle?: boolean; abilities?: string[] | null },
+  o: { hq: boolean; psyker: boolean },
+): string | null {
+  const says = markSentences(mark), tzeentch = mark === 'Tzeentch';
+  if (!says.every) return null;
+  // "A character model FROM THE HQ SLOT or a Monstrous Creature becomes a psyker ... If the model is already a psyker, instead ..."
+  const greater = tzeentch ? (unit.is_character && o.hq) || unit.is_monster : takesGreaterMarkBonus(unit);
+  const parts = unit.is_vehicle ? [tzeentch ? says.every : '', says.vehicle] : [says.every, greater ? (o.psyker && says.psyker) || says.greater : ''];
+  // Warded is not said twice when the datasheet has it.
+  const own = tzeentch && (unit.abilities ?? []).some(a => /(^|[^A-Za-z])Warded\b/i.test(a)) ? parts.slice(1) : parts;
+  const line = own.filter(Boolean).join(' ');
+  return line ? `Mark of ${mark}: ${line}` : null;
+}
+
+/**
+ * "Vehicles get a Warpflamer weapon (Range: 9", Type: Assault 4, S: 4, AP: -1, Dmg: 1, Auto Hit, Sunder(1))": the row a vehicle with a bought Mark
+ * of Tzeentch fires, read from the Index sentence. It was only ever a note next to the Mark, so no card, print or export had the weapon.
+ */
+export const MARK_VEHICLE_WEAPON: Weapon | null = (() => {
+  const text = FACTION_INDEX_RULES['Chaos Space Marines']?.find(r => r.name === 'Mark of Tzeentch')?.text ?? '';
+  const x = /Vehicles get an? (.+?) weapon \(Range: ([^,]+), Type: ([^,]+), S: ([^,]+), AP: ([^,]+), Dmg: ([^,]+), (.+?)\)\.(?:\s|$)/.exec(text);
+  return x ? { name: x[1], range: x[2], type: x[3], s: x[4], ap: x[5], d: x[6], abilities: x[7] } : null;
+})();
 
 /** Does this Mark change any stat on this unit at all? Used to decide whether to show the note. */
 export function hasMarkStatMods(

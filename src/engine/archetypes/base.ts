@@ -141,6 +141,12 @@ export interface ArchetypeRule {
    */
   alliedUnitsOnly?: string[];
   allowedUnitsOnly: string[];
+  /** ... and any creature unit that carries this item, whatever its datasheet (Forlorn Brothers: "Creature units with the "Black Rage" equipment"). */
+  allowedWithItem?: string;
+  /** "1x Captain Dreadnought or 1x Lieutenant" (1st Company): of the datasheets of a list the army may have so many, all together. */
+  unitCaps?: Array<{ units: string[]; max: number }>;
+  /** "HQ models must gain their "once per army" upgrade, if possible" (1st Company): the Lieutenant becomes a Captain, the Chaplain a Master of Sanctity. */
+  hqMustUpgrade?: boolean;
   /**
    * The PRIMARY faction's own roster is closed: none of its units may be taken, only what the archetype injects (Space Marines "Legion of
    * the Damned": only the supplement's units). Replaces a whitelist holding a name no unit has, which the data health check rightly flagged.
@@ -163,6 +169,8 @@ export interface ArchetypeRule {
    * NOT used for unit-only grants like Daemonkin (daemons keep their own codex armory, no cross-access).
    */
   sharedSupplementArmory?: string;
+  /** The codex that armoury is printed in, when the army's own codex does not have it (Dark Eldar's Ynnari: "access to the Ynnari Armory ... (see Eldar)"). */
+  sharedArmoryFrom?: string;
   /**
    * A free, mandatory ability every eligible unit gains while this archetype is active — no
    * opt-out (Brood Brothers' Ambush, Gue'vesa's Supporting Fire; both ods-verbatim: "All
@@ -283,6 +291,8 @@ export interface ArchetypeRule {
    */
   hqPromotion?: {
     unitNameContains: string; requiresChoice?: string;
+    /** "One Carnifex must be taken with ...": the army may not do without it. Farsight Enclave only says "can be taken". */
+    required?: boolean;
     /**
      * Further unit names the sheet promotes under the same rule, each claimed by ITS OWN entry
      * (Tau Farsight Enclave: "One unit each of Broadside Battlesuits and Riptide Battlesuits can
@@ -323,6 +333,13 @@ export interface ArchetypeRule {
    * built around the anchor unit, not just capped overall like `slotCapOverride`.
    */
   troopsRatioCap?: { anchorUnit: string; perAnchor: number } | null;
+  /** Units taken without the unit their datasheet asks for (Whiteshields: "Conscript Infantry Platoons can be taken without a Platoon Command Squad"). */
+  waivesRequiredUnit?: string[];
+  /**
+   * An allied detachment of this army keeps "Objective secured!" where the named Index rule gives it (Harlequins, Visitors from the webway:
+   * "Adeptus Custodes retain all benefits from their "Shield Host" rule as allies"). Without it no allied unit ever has it (Core Rules, Allies).
+   */
+  alliesKeepIndexRule?: string;
   /**
    * Caps how many `cappedUnit` selections may count as Troops (via `troopsRemap`, which is
    * otherwise unconditional), scaled by the TOTAL MODEL COUNT (sum of `RosterEntry.size`, not

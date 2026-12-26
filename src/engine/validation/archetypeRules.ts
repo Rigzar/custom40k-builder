@@ -19,13 +19,14 @@ import { SLOT_ORDER } from '../engagements';
 import { getArchetypeRule, getEffectiveSlotFor, getEffectiveHqLimits, countsTroops, cleanArchetypeName } from '../archetypes';
 import { applyVariantSlotOverride, hasAllMarksVariant } from '../slotOverrides';
 import { textLimitsOf, textDriven, anchorCount, entryNames } from '../textLimits';
-import { markArmoryLost } from '../../utils/armoryGuard';
+import { PLATOON_ANCHOR_UNIT } from '../codex_imperial_guard/platoon';
+import { closedPurchases } from '../closedArmory';
 import { findArmoryItem, isOptionAvailable } from '../resolver';
 import { enhancementsUniquePerArmy } from '../equipMods';
 import { getAssassinAccessAlignment } from '../keywords';
 import { FACTION_NAMES } from '../../utils/factionLabel';
 import { applyPlatoonSlotOverride } from '../codex_imperial_guard/platoon';
-import { ASSASSIN_NAMES, getSlotUsage, getAopState } from '../slotUsage';
+import { ASSASSIN_NAMES, getSlotUsage, getAopState, summoningExclusions } from '../slotUsage';
 import { CTAN_SHARD_NAMES, computeFreeSlotAdjustments } from '../freeSlots';
 
 export interface ValidateArchetypeRulesCtx {
@@ -81,6 +82,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
       const u = resolveUnit(item, d);
       const lim = u ? textLimitsOf(u).find(l => l.kind === 'requires') : undefined;
       if (!u || !lim || lim.kind !== 'requires' || !('units' in lim.anchor)) continue;
+      if (lim.anchor.units.includes(PLATOON_ANCHOR_UNIT)) continue;   // has to be IN the platoon, not only next to it: platoonRatios.ts
       const own = state.army.filter(e => (e.factionSource ?? '') === src).map(e => ({ ...e, factionSource: undefined }));
       if (anchorCount(lim.anchor, own, () => false, true, e => entryNames(e, resolveUnit(e, d))) === 0) {
         items.push({ type: 'error', text: T('valNeedsInArmy', { unit: u.name, needs: lim.anchor.units.join(' / ') }) });
@@ -171,16 +173,11 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
     }
   }
 
-  // A Mark's Armoury is open only while the unit carries that Mark (DemonGyro, Discord 2026-12-03:
-  // Khorne + Slaanesh gear left on a Nurgle Chaos Lord, no error). The store drops these when the Mark
-  // changes; this catches a list saved or imported before it did.
+  // What was bought from an Armory that is no longer open to the unit. The store drops a Mark's when the Mark changes (DemonGyro, Discord 2026-12-03);
+  // everything else stays on the unit, so the player can change back, and is reported here.
   for (const entry of state.army) {
-    const lost = markArmoryLost(entry, resolveUnit(entry, data));
-    if (lost.length === 0) continue;
-    items.push({
-      type: 'error',
-      text: T('valMarkArmoryStale', { unit: entry.unitName, items: lost.map(a => `${a.itemName} (${a.source})`).join(', ') }),
-    });
+    const closed = closedPurchases(entry, state, data);
+    if (closed.length) items.push({ type: 'error', text: T('valArmoryClosed', { unit: entry.customName || entry.unitName, items: [...new Set(closed.map(a => `${a.itemName} (${a.source})`))].join(', ') }) });
   }
 
   // Legacy of the Alien Hunters: RETIRED v0.71 — the 2026-06-14 .ods redefined this Legacy to
@@ -516,9 +513,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
   // Allied Detachment, so they aren't caught by the state.alliedFaction/countAllied exclusion
   // above) must not count toward these minimums. Daemonkin explicitly "ignores Summoning"
   // (its ≥1-HQ-from-each-codex rule requires the Daemon HQ to count), so it's exempted.
-  const summoningExcl = (data.faction === 'Chaos Space Marines' && state.archetype !== 'Daemonkin')
-    ? ['chaos_daemons']
-    : undefined;
+  const summoningExcl = summoningExclusions(data.faction, state.archetype);
   const aopState = getAopState(state.army, data, state.engagement, rule, state.alliedFaction,
     state.engagement === 'skirmish' ? undefined : freeSlots, state);
   const aopMult = aopState.taken;
@@ -644,5 +639,5 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
       items.push({ type: 'ok', text: T('valTroopsRatioOk', { label, havePts: troopsPts, needPts, limit: ratioBase }) });
     }
   }
-  return { summoningExcl, freeSlots, aopState, aopMult };
+  return { freeSlots, aopState, aopMult };
 }

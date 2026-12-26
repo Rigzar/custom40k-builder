@@ -6,9 +6,9 @@ import { withoutCount } from '../utils/numberWords';
 import type { Unit, Model, Weapon, ArmoryItem, FactionData, OptionCondition } from '../types/data';
 import type { RosterEntry, ArmorySelection } from '../types/army';
 import { getActiveVariant, getPromotedModel } from './points';
-import { loadoutClauseFor, loadoutNames } from './loadoutText';
+import { flatName, loadoutByModel, loadoutClause, loadoutClauseFor, loadoutNames } from './loadoutText';
 import { modelsCarrying, swapCopiesPerModel } from './swapPool';
-export { loadoutClauseFor } from './loadoutText';
+export { loadoutClause, loadoutClauseFor } from './loadoutText';
 import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 import { CHAOS_MARKS_GOD_STUBS } from '../types/keywords';
 import type { ResolvedProfile } from './resolvedProfile';
@@ -86,6 +86,14 @@ export function findArmoryItem(
     }
   }
   return undefined;
+}
+
+/** "Crack shot: One ranged weapon of the model gets ...": an Exarch power (or any item, or one line of an item's list) with the sentence the sheet prints for it. */
+export function namedOwnText(data: FactionData, name: string): string {
+  const items = armorySources(data).flatMap(a => a.equipment ?? []);
+  const text = items.find(i => i.name === name)?.desc
+    ?? items.flatMap(i => (i.desc ?? '').split('\n')).find(line => line.replace(/^\s*-\s*/, '').startsWith(`${name}:`))?.replace(/^\s*-\s*/, '').slice(name.length + 1);
+  return text ? `${name}: ${text.trim()}` : name;
 }
 
 /** Armoury items whose stored name changed, old → new. See findArmoryItem. */
@@ -188,19 +196,15 @@ export function splitLoadoutClause(text: string): string[] {
  * kit onto the squad's first row. That is why an Indomitus Sword Brother, whose entire printed
  * loadout is "Frag grenades; Krak grenades", got no row of its own.
  *
- * The singular is only tried when the exact name matches nothing; checked across every datasheet,
- * no plural form is itself a real weapon, so this cannot turn one weapon into another. An item that
+ * The looser comparison (`flatName`: plural either way, hyphens, both apostrophes) is only tried when the exact name matches nothing. An item that
  * still matches nothing (a multi-profile parent like "Twin bolt rifle", or kit such as "Bionics")
  * comes back untouched, exactly as before.
  */
 export function resolveClauseItems(text: string, weapons: { name: string }[]): string[] {
-  const byLower = new Map<string, string>();
-  for (const w of weapons) byLower.set(w.name.toLowerCase(), w.name);
-  return splitLoadoutClause(text).map(item => {
-    const exact = byLower.get(item.toLowerCase());
-    if (exact) return exact;
-    return byLower.get(item.replace(/s$/i, '').toLowerCase()) ?? item;
-  });
+  const byLower = new Map<string, string>(), byFlat = new Map<string, string>();
+  for (const w of weapons) { byLower.set(w.name.toLowerCase(), w.name); byFlat.set(flatName(w.name), w.name); }
+  // "2 Bolt pistols" names the Bolt pistol; how many each model has is `weaponCopiesPerModel`'s to say.
+  return splitLoadoutClause(text).map(item => byLower.get(item.toLowerCase()) ?? byFlat.get(flatName(item)) ?? byFlat.get(flatName(withoutCount(item))) ?? item);
 }
 
 
@@ -222,10 +226,9 @@ export function armoryWeaponTargets(unit: Unit, item: RosterEntry, profile: Reso
   const model = profile.variantActive && profile.variant ? profile.variant : getBuiltInChampion(unit);
   if (!model) return profile.weaponsToShow;
   const names = [model.name, ...(active ? [getPromotedModel(unit, active).name] : [])];
-  const eq = unit.equipped_with ?? '';
   let clause: string | undefined;
-  for (const n of names) { clause = eq.match(loadoutClauseFor(n))?.[1]; if (clause) break; }
-  if (!clause) clause = eq.match(/equipped with:\s*([^.]+)\./i)?.[1];
+  for (const n of names) { clause = loadoutClause(unit, n); if (clause) break; }
+  if (!clause) clause = loadoutByModel(unit).match(/equipped with:\s*([^.]+)\./i)?.[1];
   if (!clause) return profile.weaponsToShow;
   const carried = new Set(resolveClauseItems(clause, unit.weapons).map(base));
   const bought = new Set((item.armory ?? []).filter(a => a.section === 'weapons').map(a => base(a.itemName)));
@@ -428,7 +431,7 @@ const optionalWeapons = new Map<string, Set<string>>();
     // The Corsair Voidscarred specialists read "A Shade Runner is equipped with:", so matching only
     // "Every" left those clauses parsed by nothing and the specialists' weapons showed on a squad
     // that had taken none of them — hence the shared matcher.
-    const equipText = unit.equipped_with.match(loadoutClauseFor(m.name))?.[1];
+    const equipText = loadoutClause(unit, m.name);
     if (!equipText) continue;
     for (const name of resolveClauseItems(equipText, unit.weapons)) {
       zeroCountModelWeapons.add(name);
@@ -442,8 +445,7 @@ const optionalWeapons = new Map<string, Set<string>>();
     for (const m of unit.models) {
       const present = (item.modelSizes?.[m.name] ?? m.min) > 0;
       if (!present) continue;
-      const match = unit.equipped_with.match(loadoutClauseFor(m.name, true));
-      for (const name of resolveClauseItems(match?.[1] ?? '', unit.weapons)) {
+      for (const name of resolveClauseItems(loadoutClause(unit, m.name, true) ?? '', unit.weapons)) {
         zeroCountModelWeapons.delete(name);
       }
     }

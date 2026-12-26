@@ -7,7 +7,7 @@
  *
  * Anti-duplication discipline: the 12 named Sanctity/Dominus psychic powers stay canonical in
  * `psychic/disciplines.json`; the 8 Legacy bonus powers (20 total named GK powers) stay
- * canonical in `engine/legacies/grey_knights.ts` (GK_LEGACY_POWER_DETAILS), keyed by the legacy
+ * canonical in the codex's own disciplines (read by `engine/legacies.ts`), keyed by the legacy
  * that grants each one; the 10 named Prayers stay canonical in `psychic/prayers.json`. Archetype
  * AOP-shuffles + Legacy bonus-power grants stay canonical in `archetypes.json` — this file
  * documents access/existence/structure only, mirrors the [[project_inquisition_codex_migration]]
@@ -164,7 +164,7 @@ export const GK_SPECIAL_ABILITIES: GkSpecialAbilityEntry[] = [
       'Lodestone / Wardmakers→Projection of Purity. All 8 named powers verified present in ' +
       '`Grey Knight psychic discipline.html`\'s dedicated "Legacy" row-group (12 Sanctity/Dominus ' +
       'core powers in disciplines.json + 8 Legacy bonus powers in ' +
-      '`engine/legacies/grey_knights.ts` = 20 total named GK powers — not duplicated here).',
+      'the "Legacy" discipline = 20 total named GK powers — not duplicated here).',
   },
 
   // --- §5 confirmed absence ---

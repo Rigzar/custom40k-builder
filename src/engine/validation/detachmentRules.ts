@@ -3,6 +3,8 @@
  * army and once for the allied detachment, each read as an army of its own (engine/detachment.ts, `detachmentsOf`), so a rule written here holds
  * for both and there is no allied copy to forget. What is counted over the whole army (uniques, the Army Organisation Plan) is not here.
  */
+import { traitClash } from '../traitScope';
+import { borrowsDaemonWeapon, daemonWeaponsIn } from '../borrowedDaemonWeapon';
 import { validateArchetypeComposition } from './archetypeComposition';
 import { takesSecondLegacy, traitSlots } from '../detachment';
 import { forcedTraits } from '../forcedTraits';
@@ -15,7 +17,7 @@ import type { FactionData, Unit } from '../../types/data';
 import type { ArmyState, RosterEntry } from '../../types/army';
 import { resolveUnit, effectiveArchetypeFor } from '../points';
 import { t } from '../../i18n';
-import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade, deploymentUpgradeCap } from '../deploymentUpgrades';
+import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade, deploymentUpgradeCap, deploymentUpgradeUses } from '../deploymentUpgrades';
 import { getArchetypeRule, getEffectiveSlotFor, cleanArchetypeName } from '../archetypes';
 import { textLimitsOf, textDriven, anchorCount } from '../textLimits';
 import { resolveUnitProfile } from '../resolver';
@@ -67,7 +69,20 @@ export function validateDetachmentRules({ rule, items, T, state, data, isSupplIt
       if (u.name === 'Scion') scions++;
     }
     if (knights > scions) items.push({ type: 'error', text: T('valPilotScion', { knights, scions }) });
-    if (state.archetype === 'Freeblade' && (knights > 1 || scions > 1)) items.push({ type: 'error', text: T('valFreebladeSingle', { scions, knights }) });
+    if (state.archetype === 'Freeblade' && knights + scions > 0 && (knights !== 1 || scions !== 1)) items.push({ type: 'error', text: T('valFreebladeSingle', { scions, knights }) });
+  }
+
+  // "Can only be selected if at least one other "Troops" unit is being taken.": another datasheet of that slot, one that does not itself
+  // need a companion. The main army's minimum of Troops hid it; an allied detachment has none.
+  {
+    const needy = (i: RosterEntry) => { const u = resolveUnit(i, data); return u ? textLimitsOf(u).find(l => l.kind === 'beside') : undefined; };
+    const seen = new Set<string>();
+    for (const i of state.army) {
+      const lim = i.factionSource || seen.has(i.unitName) ? undefined : needy(i);
+      if (!lim || lim.kind !== 'beside') continue;
+      seen.add(i.unitName);
+      if (!state.army.some(o => getEffectiveSlotFor(o, rule) === lim.slot && !needy(o))) items.push({ type: 'error', text: T('valNeedsOtherInSlot', { unit: i.unitName, slot: lim.slot }) });
+    }
   }
 
   if (rule) {
@@ -211,42 +226,6 @@ export function validateDetachmentRules({ rule, items, T, state, data, isSupplIt
       }
     }
 
-    // Legionnaire Warband: every eligible unit must have at least 1 veteran ability selected.
-    // Marks of Chaos do not count (rule 4). Vet abilities live in item.armory with category='veteran'.
-    if (state.archetype === 'Legionnaire Warband') {
-      for (const item of state.army) {
-        if (item.factionSource) continue;
-        const u = resolveUnit(item, data);
-        if (!u?.has_veteran_abilities) continue; // already caught by requireVetAbilities above
-        const vetCount = item.armory.filter(a => {
-          const found = data.armory_general.equipment.find(e => e.name === a.itemName);
-          return found?.category === 'veteran';
-        }).length;
-        if (vetCount < 1) {
-          items.push({ type: 'warn', text: T('valWarbandVet', { unit: item.unitName }) });
-        }
-      }
-    }
-
-    // Whiteshields: "only one other Troop selection per Conscript Infantry Platoon" (rules-owner
-    // clarification 2026-06-22: 1 OTHER Troops slot PER CIP, not a single flat +1 — 2 CIPs allow
-    // 2 other Troops selections; the CIP itself doesn't count toward that "other" total).
-    if (state.archetype === 'Whiteshields') {
-      const cipCount = state.army.filter(i => !i.factionSource && i.unitName === 'Conscript Infantry Platoon').length;
-      const otherTroopsCount = state.army.filter(i =>
-        !i.factionSource &&
-        i.unitName !== 'Conscript Infantry Platoon' &&
-        getEffectiveSlotFor(i, rule) === 'Troops' &&
-        countsTowardOwnSlot(i, state.army)
-      ).length;
-      if (otherTroopsCount > cipCount) {
-        items.push({
-          type: 'error',
-          text: T('valWhiteshields', { n: otherTroopsCount, platoons: cipCount }),
-        });
-      }
-    }
-
     // No legacy/traits when archetype forbids them
     if (rule.noLegacy && (state.legacy || state.legacy2)) {
       items.push({ type: 'error', text: T('valNoLegacyAllowed', { archetype: cleanArchetypeName(state.archetype) }) });
@@ -292,7 +271,7 @@ export function validateDetachmentRules({ rule, items, T, state, data, isSupplIt
       );
       if (state.army.length > 0 && !(hasMainHq && hasAlliedHq)) {
         items.push({
-          type: 'warn',
+          type: 'error',
           text: T('valDaemonkinHq'),
         });
       }
@@ -613,11 +592,10 @@ export function validateDetachmentRules({ rule, items, T, state, data, isSupplIt
   // would report an over-spend the player is not being charged for.
   const deployUpRule = getDeploymentUpgrade(data.faction);
   if (deployUpRule) {
-    const taken = state.army.filter(i => {
-      if (!i.deploymentUpgrade) return false;
-      const u = resolveUnit(i, data);
-      return !!u && unitMayTakeDeploymentUpgrade(u, deployUpRule);
-    }).length;
+    const taken = state.army.reduce((n, i) => {
+      const u = i.deploymentUpgrade ? resolveUnit(i, data) : null;
+      return u && unitMayTakeDeploymentUpgrade(u, deployUpRule) ? n + deploymentUpgradeUses(u, i.size, deployUpRule) : n;
+    }, 0);
     const cap = deploymentUpgradeCap(state.pointLimit, deployUpRule);
     if (taken > cap) {
       items.push({
@@ -660,6 +638,15 @@ export function validateDetachmentRules({ rule, items, T, state, data, isSupplIt
     }
   }
 
+  // "One model of the army must gain the "Demon weapon" equipment" (Path of Damnation)
+  const lent = state.traitPool.find(n => borrowsDaemonWeapon(data.traits.find(t => t.name === n)?.desc));
+  const carriers = lent && state.army.length ? daemonWeaponsIn(state.army.filter(i => !i.factionSource)) : 1;
+  if (carriers !== 1) items.push({ type: 'error', text: T('valOneDaemonWeapon', { trait: lent!, n: carriers }) });
+
+  // "Can't be combined with ..." (Necron Immovable Phalanx and Merciless Hunters)
+  const clash = traitClash([...state.traitPool, cleanArchetypeName(state.archetype)], data.traits);
+  if (clash) items.push({ type: 'error', text: T('valTraitsNotTogether', { a: clash[0], b: clash[1] }) });
+
   // Traits and the second Legacy, by the same rules and the same slot count as the picker and the store (detachment.ts).
   for (const tn of state.traitPool) {
     const tr = data.traits.find(t => t.name === tn);
@@ -680,5 +667,9 @@ export function validateDetachmentRules({ rule, items, T, state, data, isSupplIt
       items.push({ type: 'error', text: T('valMinistorumThirdTraitPerUnit', { trait: state.traitPool[2] }) });
     }
   }
-  if (state.legacy2 && !takesSecondLegacy(data, state.archetype, state.traitPool)) items.push({ type: 'error', text: T('val2ndLegacyRequiresTrait') });
+  const two = takesSecondLegacy(data, state.archetype, state.traitPool);
+  if (state.legacy2 && !two) items.push({ type: 'error', text: T('val2ndLegacyRequiresTrait') });
+  // "The army must select a second Legacy." (Mixed Warband, Expanded Armory, Combined Regiments ...)
+  const asks = state.traitPool.find(n => data.traits.find(t => t.name === n)?.enables_second_legacy);
+  if (two && asks && (!state.legacy || !state.legacy2 || state.legacy === state.legacy2)) items.push({ type: 'error', text: T('valTraitNeedsTwoLegacies', { trait: asks }) });
 }

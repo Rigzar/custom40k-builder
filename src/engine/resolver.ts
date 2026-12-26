@@ -24,17 +24,25 @@ import { cdResolve } from './codex_chaos_daemons/resolver';
 import { smResolve } from './codex_space_marines/resolver';
 import { admechResolve } from './codex_adeptus_mechanicus/resolver';
 import { hiddenUpgradeLines } from '../lib/upgradeGroups';
+import { equipTargetsModel } from '../lib/battleProfile';
+import { givesTheUnit, kitsOf } from './armoryCopies';
 import { expandWholeUnitChoices } from './swapPool';
 import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 import type { ChaosMark } from '../types/keywords';
 import type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
-import { armorySources, findArmoryItem, getBuiltInChampion, computeWeaponsToShow } from './loadout';
+import { armorySources, findArmoryItem, getBuiltInChampion, computeWeaponsToShow, namedOwnText } from './loadout';
 import { computeWeaponGroups } from './weaponGroups';
+import { shareOutWeapons } from './weaponShares';
+import { carriersOf } from '../lib/weaponRows';
 import { readChosenWeaponEffect } from './chosenWeaponText';
 import { readAllWeaponsAbility, readWeaponBoost } from './weaponBoostText';
+import { indexGrants } from './indexEffects';
+import { alliedKeepsIndexRule, alliedTroopsKeepSecured } from './alliedSecured';
+import { MARK_VEHICLE_WEAPON, markAbilityLine } from '../lib/markMods';
+import { CHAOS_MARKS_GOD } from '../types/keywords';
 import { boughtWeaponBoosts, isNamedChoiceActive, allWeaponsWargearGrants, parseWeaponAbilityGrant, parseOptionLineGrants, PER_UNIT_OPTION_ALL_WEAPONS_ABILITY_GRANTS, getActiveExarchPowers } from './weaponBoosts';
 export type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
-export { findArmoryItem, isOptionAvailable, splitLoadoutClause, resolveClauseItems, loadoutClauseFor, armoryWeaponTargets, computeWeaponsToShow } from './loadout';
+export { findArmoryItem, isOptionAvailable, splitLoadoutClause, resolveClauseItems, loadoutClause, armoryWeaponTargets, computeWeaponsToShow } from './loadout';
 export { removedAbilityNames, dropRemovedAbilities, computeWeaponGroups } from './weaponGroups';
 export { addStrength, parseWeaponAbilityGrant } from './weaponBoosts';
 
@@ -361,7 +369,6 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // Armory items handed over by an army Trait (IG "Heavy Infantry" → Krak grenades + Plate
   // armor). Weapons join the profile; equipment is collected here and fed to parseEquipMods
   // below alongside the bought items, so its desc text ("4+ armor save") moves the stat.
-  type EquipInput = { name: string; desc: string; armourKeyword?: string; typeEffect?: { adds_unit_types?: string[]; set_unit_type?: string } };
   const traitGrantedEquip: EquipInput[] = [];
   for (const itemName of traitGrantedItems) {
     const lc = itemName.toLowerCase();
@@ -434,23 +441,13 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // (see equipModsScopedToChampion in UnitCard.tsx). Mixing them into one EquipMods object meant
   // Heavy Infantry's save bonus only ever showed up on the unit's Sergeant row, same as if the
   // Sergeant alone had bought Plate armor (ki-ig-heavy-infantry-trait-champion-only-01).
-  const equipItems = item.armory
-    .filter(a => {
-      const ai = findArmoryItem(data, a, !!unit.is_vehicle);
-      if (a.section === 'daemon_weapons') return !isWeaponTrait(ai?.desc) && !isGrantWeapon(ai?.desc);
-      if (a.section === 'equipment') return !isGrantWeapon(ai?.desc); // exclude weapon-granting upgrades
-      return false;
-    })
-    .map((a): EquipInput => {
-      const found = findArmoryItem(data, a, !!unit.is_vehicle);
-      return { name: a.itemName, desc: found?.desc ?? '', armourKeyword: found?.armourKeyword, typeEffect: found?.effect };
-    });
-  const equipMods: EquipMods = parseEquipMods(equipItems, unit.armourKeyword, unit.abilities);
+  const equipMods: EquipMods = boughtMods(item.armory, unit, data);
   const traitEquipMods: EquipMods = parseEquipMods(traitGrantedEquip, unit.armourKeyword, unit.abilities);
   if (traitEquipMods.invulnSave !== null && (equipMods.invulnSave === null || traitEquipMods.invulnSave < equipMods.invulnSave)) {
     equipMods.invulnSave = traitEquipMods.invulnSave;
   }
   equipMods.grantedAbilities.push(...traitEquipMods.grantedAbilities);
+  let issuedWard = traitEquipMods.invulnSave;
 
   // Default gear is parsed SEPARATELY and contributes only its rule text and its ward save.
   // A datasheet's printed statline is authored with the default loadout already on the model —
@@ -463,6 +460,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     if (dm.invulnSave !== null && (equipMods.invulnSave === null || dm.invulnSave < equipMods.invulnSave)) {
       equipMods.invulnSave = dm.invulnSave;
     }
+    if (dm.invulnSave !== null && (issuedWard === null || dm.invulnSave < issuedWard)) issuedWard = dm.invulnSave;
     equipMods.grantedAbilities.push(...dm.grantedAbilities);
   }
 
@@ -481,6 +479,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // faction, not on factionSource alone: injected-supplement units (Assassins, Horus Heresy) carry
   // their own factionSource without being an allied detachment in the rules sense.
   const isAlliedDetachmentUnit = !!(state.alliedFaction && isAlliedEntry(item, state.alliedFaction));
+  const losesSecured = isAlliedDetachmentUnit && !(effectiveSlot === 'Troops' && alliedTroopsKeepSecured(state));
   const activeExarchPowers = getActiveExarchPowers(unit, item);
   const exarchAlone = !!activeVariant && totalModels > 1;
   // Ability-text grants (unitAbility, and allWeapons' named ability/Deadly-stacking) are handled
@@ -491,14 +490,12 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     const ep = EXARCH_POWER_EFFECTS[powerName];
     if (!ep) continue;
     if (ep.unitAbility) equipMods.grantedAbilities.push(ep.unitAbility);
+    if (ep.ownText) equipMods.grantedAbilities.push(namedOwnText(data, powerName));
     // "Melee attacks OF THE MODEL gain Piercing(5+)": the Exarch's own weapons. In a squad the weapon rows are shared by every model, so
     // writing the grant on them made all the squad's weapons look upgraded (TeCrisis, Discord). Until the Exarch has a row of his own it is
     // shown as what it is, an ability of the Exarch.
     if (exarchAlone && ep.allWeapons && powerName !== "Reaper's reach") {   // Reaper's reach says "of the model AND ITS ATTACHED UNIT": the whole squad
-      const aw = ep.allWeapons;
-      const what = aw.type === 'all' ? 'weapons' : `${aw.type} weapons`;
-      const gives = [aw.ability, aw.deadlyStack ? 'Deadly(5+)' : '', aw.atDelta ? `+${aw.atDelta} AT` : '', aw.rangeDelta ? `+${aw.rangeDelta}" range` : ''].filter(Boolean).join(', ');
-      if (gives) equipMods.grantedAbilities.push(`${powerName} (the Exarch only): his ${what} gain ${gives}`);
+      equipMods.grantedAbilities.push(namedOwnText(data, powerName));
       continue;
     }
     if (ep.allWeapons?.ability || ep.allWeapons?.deadlyStack || ep.allWeapons?.atDelta) {
@@ -895,6 +892,13 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
       else if (weapons.some(w => w.name.toLowerCase() === grantedName.toLowerCase())) armoryGrantedWeapons.push(weapons.find(w => w.name.toLowerCase() === grantedName.toLowerCase())!.name);
     }
   }
+  // Marks the unit was GIVEN (a fixed one is already in its datasheet). A Black Crusade champion has the four gods' (Birdy, Discord 2026-11-19).
+  const givenMarks = item.blackCrusadeHQ ? CHAOS_MARKS_GOD : statModMark ? [statModMark] : [];
+  for (const m of givenMarks) {
+    const line = markAbilityLine(m, unit, { hq: effectiveSlot === 'HQ', psyker: !!unit.is_psyker || isOptionalPsyker || !!traitPsyker });
+    if (line) choiceAbilities.push(line);
+  }
+  if (unit.is_vehicle && MARK_VEHICLE_WEAPON && givenMarks.some(m => m === 'Tzeentch') && !weapons.some(w => w.name === MARK_VEHICLE_WEAPON.name)) weapons.push({ ...MARK_VEHICLE_WEAPON });
   injectTraitWeaponAbilities(weapons);   // the weapons added just above (and by option choices) get the army traits too
   applyChosenWeaponGrants();   // and an "Apply to" item aimed at one of them (Master-crafted on the bike's Twin bolt rifle)
 
@@ -1001,7 +1005,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
 
   // The absolute half of the same rule: whatever route granted it -- an Exarch power, an armoury
   // item's quoted ability, a trait -- an allied-detachment unit does not keep "Objective secured!".
-  if (isAlliedDetachmentUnit) {
+  if (losesSecured) {
     equipMods.grantedAbilities = equipMods.grantedAbilities.filter(a => !/objective secured/i.test(a));
   }
 
@@ -1048,9 +1052,18 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   }
 
   const ruleNotes: string[] = [];
-  if (effectiveSlot === 'Troops' && !isAlliedDetachmentUnit) {
+  if (effectiveSlot === 'Troops' && !losesSecured) {
     ruleNotes.push('Objective secured!');
   }
+  // What the army-wide rules named on the datasheet always give (Shield Host, Steady Advance), read from the Index tab's own sentence.
+  const fromIndex = indexGrants(unit.abilities);
+  for (const g of fromIndex.byRule) for (const a of g.abilities) {
+    const secured = /objective secured/i.test(a);
+    if (secured && losesSecured && !alliedKeepsIndexRule(state, g.rule)) continue;
+    const label = secured ? 'Objective secured!' : a;
+    if (!ruleNotes.includes(label) && !(unit.abilities ?? []).some(x => x.toLowerCase().includes(label.toLowerCase()))) ruleNotes.push(label);
+  }
+  for (const a of fromIndex.weaponAbilities) for (const w of weapons) weaponTraitMap.set(w.name, [...(weaponTraitMap.get(w.name) ?? []), a]);
   // Archetype-forced mandatory ability (Brood Brothers' Ambush, Gue'vesa's Supporting Fire) —
   // no opt-out, so it's always shown, never a toggle. `rule` is already scoped to THIS item's own
   // detachment (effectiveArchetypeFor above), so an Allied Detachment whose OWN archetype forces
@@ -1076,7 +1089,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     if (limited && !g.units?.includes(item.unitName) && !(g.keyword && entryHasKeyword(unit, item, g.keyword, rule))) continue;
     if (g.slot && effectiveSlot !== g.slot) continue;
     for (const a of g.abilities) {
-      if (isAlliedDetachmentUnit && /objective secured/i.test(a)) continue;   // the Allies rule, see above
+      if (losesSecured && /objective secured/i.test(a)) continue;   // the Allies rule, see above
       if (!ruleNotes.includes(a) && !printed.has(a.toLowerCase())) ruleNotes.push(a);
     }
   }
@@ -1118,7 +1131,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     hiddenUpgradeAbilityLines: hiddenUpgradeLines(unit, item),
     injectedRuleNotes: ruleNotes,
     equipMods,
-    traitEquipMods,
+    traitEquipMods, issuedWard, kits: [], sharedMods: equipMods, sharedItems: [],
     traitStatMods, traitAbilities, traitWeaponAbilities,
     blackCrusadeChampion,
     optionStatMods, optionStatSets, optionStatExact, optionAddedUnitTypes, optionSetUnitType, optionAbilities,
@@ -1210,6 +1223,25 @@ export function resolveUnitProfile(
   state: ArmyState,
   data: FactionData,
 ): ResolvedProfile {
+  const whole = resolveEquipment(item, unit, state, data), { profile } = whole;
+  const groups = computeWeaponGroups(unit, whole.item, profile);
+  // Mark what came from the Armory (and is not already a datasheet weapon of the unit) on the rows the views draw.
+  const datasheetNames = new Set(unit.weapons.map(w => w.name));
+  const boughtNames = new Set(profile.armoryGrantedWeapons.filter(n => !datasheetNames.has(n)));
+  if (boughtNames.size) {
+    for (const g of groups) g.weapons = g.weapons.map(w => boughtNames.has(w.name) ? { ...w, fromArmory: true } : w);
+  }
+  profile.weaponGroups = groups;
+  fillMissingWeaponCounts(unit, whole.item, groups);
+  applyGueVesaSwaps(whole.item, profile);
+  profile.weaponGroups = shareOutWeapons(unit, whole, whole.data, profile.weaponGroups, armory => resolveEquipment({ ...item, armory }, unit, state, data));
+  applyFuriosoAttacks(unit, whole.item, profile);
+  profile.attachedDrones = attachedDrones(unit, whole.item, datasheetCodex(whole.item, state.alliedFaction, whole.data));
+  return profile;
+}
+
+/** Everything the unit has, up to its weapon tables. */
+function resolveEquipment(item: RosterEntry, unit: Unit, state: ArmyState, data: FactionData): { item: RosterEntry; data: FactionData; profile: ResolvedProfile } {
   // From here on `state` and `data` are the unit's OWN detachment: an allied unit sees its codex, archetype, Legacies and Traits in the places
   // where a unit of the main army sees the main army's. Nothing below has to ask which detachment it is in to read them.
   const codex = codexFor(item, state.alliedFaction, data);
@@ -1231,9 +1263,6 @@ export function resolveUnitProfile(
   const armoryOnly = new Set<string>();
   for (const src of armorySources(data)) for (const sec of [src.equipment, src.weapons, src.daemon_weapons].filter(Boolean) as any[][]) for (const it of sec) for (const gw of it.effect?.grants_weapons ?? []) armoryOnly.add(gw);
   profile.weaponsToShow = computeWeaponsToShow(profile.weapons, unit, item, profile.armoryGrantedWeapons, armoryOnly);
-  // Cosmetic archetype renames/ability-injections apply AFTER gating (see weaponDisplayOverride
-  // doc) so they never interfere with matching choice names against original weapon names.
-  if (profile.weaponDisplayOverride) profile.weaponsToShow = profile.weaponDisplayOverride(profile.weaponsToShow);
   // A selected choice that REPLACES a weapon (C'tan Spear / Scythe replace the Fists) removes that row.
   const removedByChoice = new Set<string>();
   for (const [gi, ch] of Object.entries(item.optionQty ?? {})) {
@@ -1245,19 +1274,46 @@ export function resolveUnitProfile(
     }
   }
   if (removedByChoice.size) profile.weaponsToShow = profile.weaponsToShow.filter(w => !removedByChoice.has(w.name.toLowerCase()));
-  profile.weaponGroups = computeWeaponGroups(unit, item, profile);
-  // Mark what came from the Armory (and is not already a datasheet weapon of the unit) on the rows the views draw.
-  const datasheetNames = new Set(unit.weapons.map(w => w.name));
-  const boughtNames = new Set(profile.armoryGrantedWeapons.filter(n => !datasheetNames.has(n)));
-  if (boughtNames.size) {
-    for (const g of profile.weaponGroups) g.weapons = g.weapons.map(w => boughtNames.has(w.name) ? { ...w, fromArmory: true } : w);
-  }
   profile.modelRowCounts = computeModelRowCounts(unit, item, profile);
-  fillMissingWeaponCounts(unit, item, profile.weaponGroups);
-  applyGueVesaSwaps(item, profile);
-  applyFuriosoAttacks(unit, item, profile);
-  profile.attachedDrones = attachedDrones(unit, item, datasheetCodex(item, state.alliedFaction, data));
-  return profile;
+  shareOutPurchases(unit, item, data, profile);
+  return { item, data, profile };
+}
+
+type EquipInput = Parameters<typeof parseEquipMods>[0][number];
+
+/** What these Armory purchases change in a model's profile. */
+function boughtMods(armory: RosterEntry['armory'], unit: Unit, data: FactionData): EquipMods {
+  const inputs = armory.flatMap((a): EquipInput[] => {
+    const found = findArmoryItem(data, a, !!unit.is_vehicle);
+    // an item that improves or grants a WEAPON changes the weapon rows, not the statline
+    const counts = a.section === 'daemon_weapons' ? !isWeaponTrait(found?.desc) && !isGrantWeapon(found?.desc) : a.section === 'equipment' && !isGrantWeapon(found?.desc);
+    return counts ? [{ name: a.itemName, desc: found?.desc ?? '', armourKeyword: found?.armourKeyword, typeEffect: found?.effect }] : [];
+  });
+  return parseEquipMods(inputs, unit.armourKeyword, unit.abilities);
+}
+
+/**
+ * Each purchase to the models that carry it (`kits`), and what the unit's text gives to the models that buy nothing (`sharedMods`). `equipMods` holds
+ * everything bought plus what other rules added to it on the way here; a kit is that sum without the purchases its models do not have.
+ */
+function shareOutPurchases(unit: Unit, item: RosterEntry, data: FactionData, profile: ResolvedProfile): void {
+  const everything = boughtMods(item.armory, unit, data), sum = profile.equipMods;
+  const without = (own: EquipMods): EquipMods => {
+    const statDeltas = { ...own.statDeltas };
+    for (const [k, v] of Object.entries(sum.statDeltas)) {
+      const added = (v ?? 0) - (everything.statDeltas[k] ?? 0);
+      if (added) statDeltas[k] = (own.statDeltas[k] ?? 0) + added;
+    }
+    const lost = everything.grantedAbilities.filter(x => !own.grantedAbilities.includes(x));
+    const grantedAbilities = sum.grantedAbilities.filter(x => { const at = lost.indexOf(x); if (at >= 0) lost.splice(at, 1); return at < 0; });
+    const wards = [own.invulnSave, profile.issuedWard].filter((w): w is number => w !== null);
+    return { ...own, statDeltas, grantedAbilities, invulnSave: wards.length ? Math.min(...wards) : null };
+  };
+  const buyers = profile.modelsToShow.reduce((n, m, i) => n + (equipTargetsModel(unit, m, profile.variant) ? profile.modelRowCounts[i] ?? 1 : 0), 0);
+  const kits = kitsOf(item, unit, data, Math.max(1, buyers)).map(k => ({ ...k, equipMods: without(boughtMods(k.items, unit, data)) }));
+  profile.kits = kits.length > 1 ? kits : [{ ...kits[0], equipMods: sum }];
+  profile.sharedItems = item.armory.filter(a => givesTheUnit(findArmoryItem(data, a, !!unit.is_vehicle)?.desc));
+  profile.sharedMods = without(boughtMods(profile.sharedItems, unit, data));
 }
 
 /**
@@ -1273,13 +1329,15 @@ function applyFuriosoAttacks(unit: Unit, item: RosterEntry, profile: ResolvedPro
   for (const g of profile.weaponGroups) {
     for (const w of g.weapons) {
       if (!/^melee/i.test(w.type ?? '')) continue;
-      melee += g.countOverrides?.get(w.name) ?? g.count ?? models;
+      melee += carriersOf(g, w) ?? models;
     }
   }
   if (melee < models * 2) return;
   const delta = parseInt(m[1], 10);
-  const eq = profile.equipMods;
-  profile.equipMods = { ...eq, statDeltas: { ...(eq?.statDeltas ?? {}), A: (eq?.statDeltas?.A ?? 0) + delta } } as typeof eq;
+  const stronger = (m: EquipMods): EquipMods => ({ ...m, statDeltas: { ...m.statDeltas, A: (m.statDeltas.A ?? 0) + delta } });
+  profile.equipMods = stronger(profile.equipMods);
+  profile.kits = profile.kits.map(k => ({ ...k, equipMods: stronger(k.equipMods) }));
+  profile.sharedMods = stronger(profile.sharedMods);
 }
 
 /**

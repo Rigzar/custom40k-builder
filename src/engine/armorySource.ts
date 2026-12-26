@@ -34,8 +34,12 @@ import type { ArchetypeRule } from './archetypes/base';
  */
 function withParentArmory(supp: FactionData, data: FactionData): FactionData {
   if (!supp.inherits_parent_armory) return supp;
+  const own = supp.armory_general;
   return {
     ...supp,
+    // A supplement that prints no Armory (Legion of the Damned) buys from the host's as its own: a tab of its own had nothing in it, and it was
+    // the one the window opened on (GH#358, #359, #360).
+    ...(own.weapons.length + own.equipment.length + (own.daemon_weapons?.length ?? 0) === 0 ? { armory_general: data.armory_general, inherits_parent_armory: false } : {}),
     armory_marks: { ...data.armory_marks, ...supp.armory_marks },
     armory_legions: { ...data.armory_legions, ...supp.armory_legions },
   };

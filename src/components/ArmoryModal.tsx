@@ -8,9 +8,10 @@ import { weaponBaseName } from '../utils/weaponName';
 import { getArchetypeRule } from '../engine/archetypes';
 import { codexFor, stateFor, broughtFrom, hostCodex } from '../engine/detachment';
 import { legionArmoryKeys } from '../engine/legionArmories';
-import { getActiveVariant, gameSizePrice, liveArmoryPoints } from '../engine/points';
+import { archetypeArmorySource, AUTHORITY_SOURCE } from '../engine/closedArmory';
+import { getActiveVariant, gameSizePrice, liveArmoryPoints, unitLegaciesOf } from '../engine/points';
 import { armoryDataFor, withArmoryUnlocks } from '../engine/armorySource';
-import { isUniqueItem, isUnwieldyItem, isMultipleAllowed, multiplesPerModel, isPerWeaponPurchase, requiresWeaponTarget, isOrkKustomJob, isEnumerableWeaponChoice, enhancementsUniquePerArmy, isBiomorph, isAdvancedBiomorph } from '../engine/equipMods';
+import { isUnwieldyItem, isPerWeaponPurchase, requiresWeaponTarget, isOrkKustomJob, isEnumerableWeaponChoice, enhancementsUniquePerArmy, isAdvancedBiomorph } from '../engine/equipMods';
 import { findArmoryItem, resolveUnitProfile, armoryWeaponTargets } from '../engine/resolver';
 import { boughtFamilies, itemFamily } from '../engine/itemFamilies';
 import { FACTION_LOADERS } from '../data/loaders';
@@ -18,9 +19,9 @@ import { stripMarkGlyph, isTerminatorArmourName, modelRestrictsToTermSubset, mod
 import { legacyItemAllowed } from '../lib/legacyGate';
 import { useT } from '../i18n';
 import { nm } from '../utils/localName';
-import { armoryAccessorCount, championArmoryBuyers, armoryTypeHolders } from '../lib/battleProfile';
-import { supportSystemCap, supportSystemsOwned, isSupportSystemGroup } from '../lib/supportSystems';
-import { unitHasArmoryAccess } from '../data/armoryAccess';
+import { armyLimit, copyLimit, daemonAbilityLimit } from '../engine/armoryCopies';
+import { buyersHolding } from '../lib/modelStats';
+import { supportSystemCap, supportSystemsOwned } from '../lib/supportSystems';
 import { CHAOS_MARKS_GOD } from '../types/keywords';
 import { parsePrice, isWeaponCostSpecial, resolveEldarCharPrice } from './armoryPrices';
 import { ArmoryCountsContext, EquipmentGroups, ArmoryItemRow, ArmoryWeaponTable } from './ArmoryRows';
@@ -57,7 +58,6 @@ const XENOS_AUTHORITY_FACTIONS: { key: string; label: string }[] = [
   { key: 'tau_empire',        label: 'Tau Empire' },
   { key: 'tyranids',          label: 'Tyranids' },
 ];
-const AUTHORITY_SOURCE = 'Authority of the Inquisition';
 
 /**
  * Eldar "Paragon of war" (general armory, p_char-only — ki-eldar-paragon-of-war-partial-stats-01):
@@ -120,9 +120,9 @@ export function ArmoryModal(props: Props) {
 function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetAbilities, vetMax, data }: Props & { data: FactionData }) {
   // Retrieve army store and resolve unit profile
   const store = useArmyStore();
-  const { alliedData, alliedFaction, supplementData, addArmoryItem, removeArmoryItem, setLegacyArmoryLock, army, pointLimit } = store;
+  const { alliedData, alliedFaction, supplementData, addArmoryItem, copyArmoryItem, removeArmoryItem, setLegacyArmoryLock, army, pointLimit } = store;
   // The Army Customisation of the unit's OWN detachment: an ally buys by its archetype, Legacies and Traits, never by the main army's.
-  const { archetype, legacy, legacy2, traitPool } = stateFor(item, store, data);
+  const { archetype, legacy, traitPool } = stateFor(item, store, data);
   const codex = codexFor(item, alliedFaction, data);
   const unitProfile = resolveUnitProfile(item, unit, store, data);
 
@@ -186,6 +186,8 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   // native unit already shows its host Armory and an archetype-granted foreign Armory as two
   // clean separate tabs; an HH-sourced unit should look the same, not one flattened list).
   const inheritsHostArmory = isAllied && !!activeData.inherits_parent_armory;
+  /** The brought unit's supplement prints no Armory: what it opens is the host's General one. */
+  const buysFromHost = isAllied && activeData.armory_general.name === data.armory_general.name && activeData.inherits_parent_armory === false;
   const host = hostCodex(item, alliedFaction, data);
   // Every armory_general this unit can actually buy from, for LOOKUPS (Terminator-armour
   // conflict, veteran-slot counting, Daemon-weapon gateway pool) — not for display, where the
@@ -215,50 +217,10 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   const authorityFactions = isXenarite ? XENOS_AUTHORITY_FACTIONS : item.retinue ? IMPERIAL_AUTHORITY_FACTIONS
     : archetype === 'Heretic' ? CHAOS_AUTHORITY_FACTIONS : archetype === 'Iconoclast' ? XENOS_AUTHORITY_FACTIONS : IMPERIAL_AUTHORITY_FACTIONS;
 
-  // Level 1 — once per model: blocked once the squad already holds one copy per model (item.size),
-  // unless desc says "Can be taken multiple times". For a true Character (is_character:true) or any
-  // single-model entry, item.size is 1 so this still means "can't add the same item twice" as before.
-  // For a multi-model squad where every model individually has Armory access (canonical OPTIONS text
-  // "All models got access to weapons and gear from the Armory", e.g. Orks Nobz — GitHub #3), each
-  // model may carry its own copy, so the cap scales with squad size.
-  // For champion-only access (champion_has_armory:true without has_armory_access:true), only 1 model
-  // (the sergeant/champion) has access — cap is 1 regardless of squad size. Vehicles always use
-  // item.size so vehicle squadrons can equip each vehicle individually (ki-armory-champion-cap-01).
-  // "Waaagh! Coast Kustoms" Army Trait (ki-orks-waaaghcoastkustoms-unmodelled-01): "Each Kustom
-  // job can be taken one additional time" — raises the per-vehicle cap on the 16 named Kustom Job
-  // items by +1.
-  /** How many copies of this item the unit may hold (Infinity when the item says it can be taken multiple times). */
-  function copyCap(arm: ArmoryItem, _sec: Section): number {
-    if (isMultipleAllowed(arm.desc)) return Infinity;
-    // Biomorphs are bought once for the WHOLE unit no matter its size or squadron count (the
-    // codex's own "Point costs are paid per unit/model" is about price, never quantity) — never
-    // scale the cap by item.size the way an ordinary has_armory_access squad's gear would.
-    if (isBiomorph(arm.desc)) return 1;
-    // A veteran ability is ONE purchase for the whole unit: the sheet says "Point costs must be paid for every model in the unit and per
-    // Wound or Hull point of the model", and liveArmoryPoints() already multiplies by the squadron size. A vehicle squadron used to be
-    // allowed one copy per vehicle, which then charged each copy for every vehicle (GH#342).
-    if (isVehicle && arm.category === 'veteran') return 1;
-    const accessorCount = isVehicle ?
-        item.size : 
-        (!unitHasArmoryAccess(unit) && unit.armory_model_types?.length) ? 
-            armoryTypeHolders(unit, item.modelSizes) : 
-            (unitHasArmoryAccess(unit) || (unit.option_groups ?? []).some(g => isSupportSystemGroup(g))) ? 
-                armoryAccessorCount(unit, item.size) : 
-                championArmoryBuyers(unit, item.modelSizes);
-    const cap = (isOrkKustomJob(arm.name) && traitPool?.includes('Waaagh! Coast Kustoms'))
-      ? accessorCount + 1
-      // "Must be purchased separately for each weapon" (Master-crafted weapon, Forgewrought
-      // weapon): the cap is one purchase per WEAPON the model can point it at, not one per model.
-      // Reported for Imperial Guard - the second purchase was refused although the item's own
-      // text invites it. `availableWeapons` is the very list the "apply to" picker offers, so the
-      // cap can never allow a purchase the player has nowhere to put.
-      : isPerWeaponPurchase(arm.desc)
-        ? accessorCount * Math.max(1, availableWeapons.length)
-        : accessorCount * multiplesPerModel(arm.desc);
-    return cap;
-  }
+  /** How many copies of this item the unit may hold (engine/armoryCopies.ts, the same limit the army check and a squad that shrinks go by). */
+  const copyCap = (arm: ArmoryItem): number => copyLimit(arm, unit, item, traitPool ?? []);
   function oncePerModelBlocked(arm: ArmoryItem, sec: Section): boolean {
-    const cap = copyCap(arm, sec);
+    const cap = copyCap(arm);
     if (cap === Infinity) return false;
     const owned = currentArmory.filter(a => a.itemName === arm.name && a.section === sec).length;
     return owned >= cap;
@@ -282,11 +244,10 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   }
 
   function uniqueArmyBlocked(arm: ArmoryItem, sec: Section): boolean {
-    // "Every Kustom job is unique." — the Orks Armory prints that once at the FOOT of the KUSTOM
-    // JOBS section rather than on each of the sixteen entries, so `isUniqueItem(arm.desc)` never
-    // saw it and the same Kustom job could be bought by every unit in the army.
-    if (!isUniqueItem(arm.desc) && !isOrkKustomJob(arm.name)) return false;
-    return army.filter(e => e.id !== item.id).some(e => e.armory.some(a => a.itemName === arm.name && a.section === sec));
+    const most = armyLimit(arm, traitPool ?? []);
+    const copies = (e: RosterEntry) => e.armory.filter(a => a.itemName === arm.name && a.section === sec).length;
+    const others = army.filter(e => e.id !== item.id).reduce((n, e) => n + copies(e), 0);
+    return others > 0 && others + currentArmory.filter(a => a.itemName === arm.name && a.section === sec).length >= most;
   }
   // "Can get one Kustom job." — the datasheet line grants exactly one, whatever the unit's size.
   // Without this a Trukk could buy all sixteen, since each is a different item and so never trips
@@ -385,10 +346,10 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   const _effectiveKws = [...unitProfile.keywords, ..._boughtArmourKws];
 
   // "Can not be taken together with other plagues", "Limit one crest per model": see engine/itemFamilies.ts.
-  function familyBlocked(arm: ArmoryItem, sec: Section): boolean {
+  function familyBlocked(arm: ArmoryItem): boolean {
     const family = itemFamily(arm.desc);
     if (!family || !activeData) return false;
-    return (boughtFamilies(item, activeData).get(family)?.length ?? 0) >= copyCap(arm, sec);
+    return (boughtFamilies(item, activeData).get(family)?.length ?? 0) >= copyCap(arm);
   }
 
   // T'au support systems stop at the datasheet's cap ("up to two SUPPORT SYSTEMS from the armory", GH#243).
@@ -438,7 +399,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   function isAddBlocked(arm: ArmoryItem, sec: Section): boolean {
     if (structuralReason(arm, sec)) return true;
     if (oncePerModelBlocked(arm, sec)) return true;
-    if (familyBlocked(arm, sec)) return true;
+    if (familyBlocked(arm)) return true;
     if (supportCapBlocked(arm, sec)) return true;
     if (uniqueArmyBlocked(arm, sec)) return true;
     if (kustomJobSlotFull(arm)) return true;
@@ -462,8 +423,8 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   function blockReason(arm: ArmoryItem, sec: Section): string | null {
     const structural = structuralReason(arm, sec);
     if (structural) return structural;
-    if (oncePerModelBlocked(arm, sec)) return t('armReasonCap').replace('{n}', String(copyCap(arm, sec)));
-    if (familyBlocked(arm, sec)) return t('armReasonFamily').replace('{x}', itemFamily(arm.desc) ?? '');
+    if (oncePerModelBlocked(arm, sec)) return t('armReasonCap').replace('{n}', String(copyCap(arm)));
+    if (familyBlocked(arm)) return t('armReasonFamily').replace('{x}', itemFamily(arm.desc) ?? '');
     if (supportCapBlocked(arm, sec)) return t('armReasonSupport').replace('{n}', String(supportSystemCap(unit, item, activeData!, traitPool) ?? 0));
     if (uniqueArmyBlocked(arm, sec)) return t('armReasonUnique');
     if (kustomJobSlotFull(arm)) return t('armReasonKustom');
@@ -796,20 +757,14 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
 
   // The Legacy armouries of the unit's own detachment. A unit its archetype brought (Horus Heresy, Legio Titanicus, Daemonkin) shops there
   // too (ki-hh-legacy-armory-ungated-01).
-  const legacyLegionKeys = legionArmoryKeys(item, stateFor(item, store, data), codex);
-  // A supplement-granting archetype (e.g. Legion → 'Horus Heresy') exposes its armory to the
-  // whole army as a legion tab — gated by access only, no mark. Mirrors a Legacy grant.
-  const archetypeArmoryKey = itemRule?.sharedSupplementArmory;
-  const grantedArchetypeKeys = archetypeArmoryKey && archetypeArmoryKey in codex.armory_legions
-    ? [archetypeArmoryKey] : [];
-  const activeLegionKeys = [...legacyLegionKeys, ...grantedArchetypeKeys];
+  const activeLegionKeys = legionArmoryKeys(item, stateFor(item, store, data), codex);
   const hasLegion = activeLegionKeys.length > 0;
   // Eight factions keep every Legacy armoury in ONE file and separate the items with a line in
   // the item's own text ("Alaitoc only.", "Ymyr Conglomerate only."). Nothing enforced it, so
   // picking any Legacy handed you all of them. The mapping comes from each Legacy's own
   // description, and only gates naming one of THIS faction's Legacy armouries are enforced --
   // "Psyker only." and "One use only." are different restrictions and must pass through.
-  const allowedByLegacy = legacyItemAllowed(codex.legacies ?? [], [legacy, legacy2].filter(Boolean));
+  const allowedByLegacy = legacyItemAllowed(codex.legacies ?? [], unitLegaciesOf(item, stateFor(item, store, data)));
 
   // Mixed Warband: when 2 legacy armories are active, each unit may only use ONE.
   // Scoped to the item's OWN detachment — an allied unit reads its ally trait pool + faction data,
@@ -844,16 +799,10 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
     // See inheritsHostArmory: the host's own General armory, kept as its own tab rather than
     // merged into the supplement's.
     if (tab === 'hostGeneral') return host.armory_general;
-    // The Veteran Ability picker (filterCategory='veteran') has no tab bar of its own — the whole
-    // block above is hidden behind `!filterCategory` — so it can never reach the "hostGeneral" tab
-    // a Horus Heresy/Legio Titanicus unit would otherwise need. Its OWN armory_general never
-    // carries veteran items (armorySource.ts keeps it deliberately un-merged with the host's, so
-    // the two stay separate tabs instead of one mixed list) — only the host codex's General armory
-    // has them. Without this, the ★ Veteran button opened on nothing for every such unit (found
-    // 2026-08-26 testing Legion Terminator Cataphractii Squad). Safe to merge here specifically:
-    // this view already filters down to category 'veteran' rows only, so there is no "mixed list"
-    // to avoid the way there is when browsing the full armoury.
-    if (filterCategory === 'veteran' && inheritsHostArmory) {
+    // The Veteran and the Vehicle equipment pickers have no tab bar, so they can never reach the "hostGeneral" tab, and a supplement's own
+    // list prints neither: read only there, a Legion vehicle's equipment and a Legion squad's Veteran abilities opened on nothing. Safe to
+    // merge here: the picker shows one category of rows, so the two lists are not mixed the way they would be when browsing.
+    if (filterCategory && inheritsHostArmory) {
       return {
         ...activeData.armory_general,
         weapons: [...activeData.armory_general.weapons, ...host.armory_general.weapons],
@@ -884,6 +833,12 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
     ...carriedTargets.filter(cannotMc).map(w => weaponBaseName(w.name)),
     ...item.armory.filter(a => a.section === 'weapons').filter(a => cannotMc(findArmoryItem(data, a) as never)).map(a => weaponBaseName(a.itemName)),
   ])];
+
+  /** The weapons every buyer that carries one has already bought this item for. */
+  function weaponsTaken(armName: string): string[] {
+    const aimed = currentArmory.filter(a => a.itemName === armName && a.targetWeapon).map(a => a.targetWeapon as string);
+    return [...new Set(aimed)].filter(w => aimed.filter(x => x === w).length >= Math.max(1, buyersHolding(unitProfile, unit, w)));
+  }
 
   function add(arm: ArmoryItem, src: string, sec: Section, targetWeapon?: string, chosenPower?: string) {
     let pts: number;
@@ -936,12 +891,9 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
         if (match) pts = getItemPts(match) ?? 0;
       }
     }
-    // A per-weapon item may be bought several times, but never twice for the SAME weapon -
-    // raising the cap without this would let one gun be master-crafted five times over.
-    if (isPerWeaponPurchase(arm.desc) && targetWeapon
-      && currentArmory.some(a => a.itemName === arm.name && a.section === sec && a.targetWeapon === targetWeapon)) {
-      return;
-    }
+    // A per-weapon item may be bought several times, but never twice for the SAME weapon of a model: one gun cannot be master-crafted five times
+    // over, while four Chosen with four Power fists may have the four of them improved.
+    if (isPerWeaponPurchase(arm.desc) && targetWeapon && weaponsTaken(arm.name).includes(targetWeapon)) return;
     addArmoryItem(item.id, {
       id: selId(),
       itemName: arm.name,
@@ -1155,10 +1107,22 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
     },
     capOf: (arm: ArmoryItem, selId: string) => {
       const sel = currentArmory.find(a => a.id === selId);
-      return sel ? copyCap(arm, sel.section as Section) : 1;
+      return sel ? copyCap(arm) : 1;
     },
+    // Every limit that counts copies: the item's own, the T'au support systems of the datasheet, one of a family per model.
+    roomFor: (arm: ArmoryItem, selId: string) => {
+      const sel = currentArmory.find(a => a.id === selId), family = itemFamily(arm.desc);
+      if (!sel || !Number.isFinite(copyCap(arm))) return 0;
+      const systems = arm.support_system ? supportSystemCap(unit, item, activeData!, traitPool) : null;
+      return Math.min(
+        copyCap(arm) - currentArmory.filter(a => a.itemName === sel.itemName && a.section === sel.section).length,
+        systems === null ? Infinity : systems - supportSystemsOwned(unit, item, activeData!),
+        family ? copyCap(arm) - (boughtFamilies(item, activeData!).get(family)?.length ?? 0) : Infinity,
+      );
+    },
+    buyForAll: (arm: ArmoryItem, selId: string) => copyArmoryItem(item.id, selId, countsCtx.roomFor(arm, selId)),
     reasonOf: (arm: ArmoryItem) => (isAddBlocked(arm, 'weapons') ? blockReason(arm, 'weapons') : null),
-    targetsTakenOf: (armName: string) => currentArmory.filter(a => a.itemName === armName && a.targetWeapon).map(a => a.targetWeapon as string),
+    targetsTakenOf: weaponsTaken,
   };
 
   // "You carry": every bought item once, with its copies, its price and a way to take it off, at the top of the
@@ -1241,7 +1205,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                   : 'border-transparent text-zinc-500 hover:text-zinc-300'
                 }`}
             >
-              {brought || inheritsHostArmory ? `${activeData.faction} ${t('armourySuffix')}` : t('generalLabel')}
+              {(brought || inheritsHostArmory) && !buysFromHost ? `${activeData.faction} ${t('armourySuffix')}` : t('generalLabel')}
             </button>
           ))}
           {/* Host General tab — Horus Heresy/Legio Titanicus units only. The host codex's own basic
@@ -1637,7 +1601,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                     ? ((archetypeArmoryData.armory_marks[effectiveMark].daemon_weapons ?? []) as ArmoryItem[])
                     : []),
                 ];
-                const foreignSrcLabel = `${archetype} — ${archetypeArmoryData.faction} Armoury`;
+                const foreignSrcLabel = archetypeArmorySource(archetype, archetypeArmoryData.faction);
                 // Respect the WEAPONS/EQUIPMENT sub-tab like every other armoury source does —
                 // this used to render both sections stacked regardless of which sub-tab was
                 // active (Discord: "en la app se ven todos los items da igual cual [tab]").
@@ -1680,7 +1644,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
                       // Mechanicum, which reach the CSM Armory only through this tab.
                       daemonWeapon={{
                         pool: foreignDaemonPool,
-                        selections: daemonWeaponSelections,
+                        selections: daemonWeaponSelections, cap: daemonAbilityLimit(currentArmory),
                         dwTargetWeapon,
                         onSetTargetWeapon: (n, w) => setDwTargetWeapon(prev => ({ ...prev, [n]: w })),
                         isTakenElsewhere: arm => uniqueArmyBlocked(arm, 'daemon_weapons'),
@@ -1740,7 +1704,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
               onSetEqExarchPower={(name, p) => setEqExarchPower(prev => ({ ...prev, [name]: p }))}
               daemonWeapon={{
                 pool: getDaemonWeaponPool(),
-                selections: daemonWeaponSelections,
+                selections: daemonWeaponSelections, cap: daemonAbilityLimit(currentArmory),
                 dwTargetWeapon,
                 onSetTargetWeapon: (n, w) => setDwTargetWeapon(prev => ({ ...prev, [n]: w })),
                 isTakenElsewhere: arm => uniqueArmyBlocked(arm, 'daemon_weapons'),

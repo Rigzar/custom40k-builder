@@ -221,6 +221,8 @@ export interface RosterEntry {
 }
 
 export interface ArmyState {
+  /** Only on the state of an allied detachment (engine/detachment.ts): the main army, for the few rules of it that speak about its allies. */
+  host?: { faction: string; archetype: string };
   armyName: string;
   faction: string;
   engagement: EngagementType;

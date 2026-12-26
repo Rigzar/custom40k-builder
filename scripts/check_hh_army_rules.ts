@@ -24,7 +24,7 @@ import { HH_ALLEGIANCE_CHOICE_KEY, HH_LEGION_CHOICE_KEY, legionOfLegacy, legions
 import { traitLines, traitTextReaches } from '../src/engine/traitText';
 import { resolveUnitProfile } from '../src/engine/resolver';
 import { validateArmy } from '../src/engine/validators';
-import { isLeaderModel, modelStats } from '../src/lib/modelStats';
+import { isLeaderModel, modelStats, profileRows } from '../src/lib/modelStats';
 import { computeTraitSelections, useArmyStore } from '../src/store/army';
 
 console.warn = () => {};
@@ -282,7 +282,7 @@ interface Setup { archetype?: string; legacies?: string[]; traits?: string[]; su
     S().updateUnit(vets.id, { leaderPick: '+1 Strength' });
     ok(`${who}, Blackshields: ... and answered`, !says(/choose the bonus/, 'warn'), errors('warn'));
     { const { u, rp } = live(vets.id); const num = (x: string) => parseInt(x, 10);
-      for (const m of u.models) { const s: Any = modelStats(rp, u, m), p: Any = m.stats, lead = isLeaderModel(u, m, rp.variant);
+      for (const row of profileRows(rp, u)) { const m = row.model, s: Any = modelStats(rp, u, row), p: Any = m.stats, lead = isLeaderModel(u, m, rp.variant);
         ok(`${who}, Blackshields: ${m.name} ${lead ? '+1 W, +1 LD, +1 S' : '-1 LD'}`, num(s.LD) - num(p.LD) === (lead ? 1 : -1) && num(s.W) - num(p.W) === (lead ? 1 : 0) && num(s.S) - num(p.S) === (lead ? 1 : 0), [p, s]); }
       ok(`${who}, Blackshields: the squad has a leader and others`, u.models.some(m => isLeaderModel(u, m)) && u.models.some(m => !isLeaderModel(u, m)));
       ok(`${who}, Blackshields: Rending(5+) in melee, Poison(4+) on bolt weapons`, ['Rending(5+)', 'Poison(4+)'].every(x => JSON.stringify([...rp.weaponTraitMap]).includes(x)), [...rp.weaponTraitMap]); }

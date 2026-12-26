@@ -9,6 +9,7 @@ import type { ValidationItem } from '../validators';
 import type { t } from '../../i18n';
 import { cleanArchetypeName, getEffectiveSlotFor } from '../archetypes';
 import { resolveUnit } from '../points';
+import { findArmoryItem } from '../loadout';
 import { movementBlockReason } from '../transportGate';
 import { ASSASSIN_NAMES } from '../slotUsage';
 
@@ -36,7 +37,26 @@ export function validateArchetypeComposition(rule: ArchetypeRule, state: ArmySta
 
   // Only some units allowed (Krumpa Kompany, Tempestus Scions), or none at all of this codex (Legion of the Damned)
   if (rule.allowedUnitsOnly.length > 0 || rule.closedPrimaryRoster) {
-    for (const item of units) if (rule.closedPrimaryRoster || !rule.allowedUnitsOnly.includes(item.unitName)) say('valArchetypeNotInAllowedList', { unit: item.unitName });
+    const byItem = (item: RosterEntry) => !!rule.allowedWithItem && item.armory.some(a => a.itemName === rule.allowedWithItem) && !resolveUnit(item, data)?.is_vehicle;
+    for (const item of units) if (rule.closedPrimaryRoster || (!rule.allowedUnitsOnly.includes(item.unitName) && !byItem(item))) {
+      if (rule.allowedWithItem) say('valArchetypeAllowedWithItem', { unit: item.unitName, item: rule.allowedWithItem });
+      else say('valArchetypeNotInAllowedList', { unit: item.unitName });
+    }
+  }
+
+  // "1x Captain Dreadnought or 1x Lieutenant" (1st Company)
+  for (const { units: names, max } of rule.unitCaps ?? []) {
+    const n = units.filter(i => names.includes(i.unitName)).length;
+    if (n > max) say('valArchetypeUnitCap', { units: names.join(' / '), max, n });
+  }
+
+  // "HQ models must gain their "once per army" upgrade, if possible" (1st Company)
+  if (rule.hqMustUpgrade) {
+    for (const item of units.filter(isHq)) {
+      const groups = resolveUnit(item, data)?.option_groups ?? [];
+      const gi = groups.findIndex(g => !!g.variant_link && /^One .+ per army (?:can|may) be upgraded to/i.test(g.header));
+      if (gi >= 0 && !item.optionQty?.[gi]?.['__inline']) say('valArchetypeMustUpgrade', { unit: item.unitName, upgrade: groups[gi].variant_link! });
+    }
   }
 
   // Slots left out (War Hawks: no Heavy Support)
@@ -68,11 +88,34 @@ export function validateArchetypeComposition(rule: ArchetypeRule, state: ArmySta
     if (!units.some(item => isHq(item) && named(item, unitNameContains) && hasUpgrade(item, choiceName))) say('valArchetypeRequiresHqUpgrade', { hqUnit: unitNameContains, upgrade: choiceName });
   }
 
-  // Units without veteran abilities stay out (Legionnaire Warband), unless the archetype gives them to everyone
-  if (rule.requireVetAbilities && !rule.grantVetAbilitiesToAll) {
+  // The unit it lifts to HQ, when the sheet says the army must take it (Megafauna: a Carnifex with Regeneration(1); Subterranean Assault: a Trygon Prime)
+  if (rule.hqPromotion?.required && units.length > 0) {
+    const { unitNameContains, requiresChoice } = rule.hqPromotion;
+    if (!units.some(item => isHq(item) && named(item, unitNameContains) && (!requiresChoice || hasUpgrade(item, requiresChoice)))) {
+      say('valArchetypeRequiresHqUpgrade', { hqUnit: unitNameContains, upgrade: requiresChoice ?? 'HQ' });
+    }
+  }
+
+  // "All units in the army must be given at least one Veteran ability" (Legionnaire Warband, Veteran Company). A unit that cannot take one stays out,
+  // unless the archetype gives them to everyone. A Mark of Chaos is not one of them.
+  if (rule.requireVetAbilities) {
     for (const item of units) {
       const u = resolveUnit(item, data);
-      if (u && !u.has_veteran_abilities) say('valArchetypeNoVetAbilities', { unit: item.unitName });
+      if (!u) continue;
+      if (!u.has_veteran_abilities && !rule.grantVetAbilitiesToAll) say('valArchetypeNoVetAbilities', { unit: item.unitName });
+      else if (!item.armory.some(a => findArmoryItem(data, a, u.is_vehicle)?.category === 'veteran')) say('valWarbandVet', { unit: item.unitName });
+    }
+  }
+
+  // "All Exarchs must gain two Exarch powers" (Exemplars of the Shrines)
+  if (rule.exarchPowersCount) {
+    for (const item of units) {
+      const u = resolveUnit(item, data);
+      const gi = u?.option_groups.findIndex(g => /Exarch Power/i.test(g.header)) ?? -1;
+      const promoted = u?.option_groups.some((g, i) => /upgraded to an Exarch/i.test(g.header) && !!item.optionQty?.[i]?.['__inline']) || u?.models[0]?.name.includes('Exarch');
+      if (!u || gi < 0 || !promoted) continue;
+      const n = Object.entries(item.optionQty?.[gi] ?? {}).filter(([k, q]) => k !== '__inline' && Number(q) > 0).length;
+      if (n < rule.exarchPowersCount) say('valArchetypeExarchPowers', { unit: item.unitName, need: rule.exarchPowersCount, n });
     }
   }
 

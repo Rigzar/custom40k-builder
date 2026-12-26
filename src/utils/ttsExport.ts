@@ -1,12 +1,12 @@
+import { legacyPowersOf } from './powerBook';
 import type { ArmyState } from '../types/army';
 import type { FactionData, Power, Unit, Weapon } from '../types/data';
 import type { RosterEntry } from '../types/army';
-import { traitsFor } from './weaponName';
+import { carriersOf, gainsOf, sameWeapon } from '../lib/weaponRows';
 import { resolveUnit } from '../engine/points';
 import { resolveUnitProfile, findArmoryItem, type WeaponGroup, type ResolvedProfile } from '../engine/resolver';
-import { modelStats } from '../lib/modelStats';
+import { linesOfGroup, modelStats, profileRows, rowWards } from '../lib/modelStats';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
-import { wardSave, ownWardAbilities, markWardedCount } from '../lib/wardSave';
 import { isAttendantModel } from '../lib/battleProfile';
 import { lookupRule, getRuleLanguage } from '../data/coreRules';
 import { TTS_GAME } from '../data/ttsGame';
@@ -110,7 +110,6 @@ function lookupAll(names: string[] | undefined, pools: Power[][]): Power[] {
 }
 
 const slug = (n: string) => n.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'weapon';
-const eqi = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 const bareName = (n: string) => n.split(' - ')[0].replace(/\s*\([^)]*\)\s*$/, '').trim().toLowerCase();
 
 interface Loadout { name: string; count: number; weapons: { w: Weapon; copies: number }[] }
@@ -129,7 +128,7 @@ interface Loadout { name: string; count: number; weapons: { w: Weapon; copies: n
  */
 function splitGroup(g: WeaponGroup, n: number, unit: Unit, label: string, notes: string[]): Loadout[] {
   if (n <= 0) return [];
-  const countOf = (w: Weapon) => g.countOverrides?.get(w.name) ?? g.count ?? n;
+  const countOf = (w: Weapon) => carriersOf(g, w) ?? n;
   const live = g.weapons.filter(w => countOf(w) !== 0);
   const shared = live.filter(w => countOf(w) >= n);
   const variable = live.filter(w => countOf(w) < n);
@@ -146,8 +145,12 @@ function splitGroup(g: WeaponGroup, n: number, unit: Unit, label: string, notes:
   };
   // Kit named in the unit's own "equipped with" sentence comes standard, even when a choice also mentions it.
   const standardText = (unit.equipped_with ?? '').toLowerCase();
-  const added = variable.filter(w => choiceOf(w) && !standardText.includes(bareName(w.name)));
-  const base = variable.filter(w => !choiceOf(w));       // the weapons that got REDUCED by a swap
+  // The copies somebody improved (engine/weaponShares.ts) are in his hands in place of the plain ones.
+  const improved = (w: Weapon) => !!w.carried && !w.carried.plain;
+  // A weapon bought from the Armory is its buyer's as well, not what the rest of the squad is left with.
+  const extra = (w: Weapon) => improved(w) || !!w.fromArmory;
+  const added = variable.filter(w => extra(w) || (choiceOf(w) && !standardText.includes(bareName(w.name))));
+  const base = variable.filter(w => !choiceOf(w) && !extra(w));       // the weapons that got REDUCED by a swap
 
   // Rows that are profiles of one weapon ("Plasma gun - Standard" / "- Overcharged"), and weapons
   // bought together ("Shuriken pistol and Power sword"), are ONE taker.
@@ -155,7 +158,7 @@ function splitGroup(g: WeaponGroup, n: number, unit: Unit, label: string, notes:
   const find = (w: Weapon): Weapon => { let r = w; while (parent.get(r) && parent.get(r) !== r) r = parent.get(r)!; return r; };
   const union = (x: Weapon, y: Weapon) => { const rx = find(x), ry = find(y); if (rx !== ry) parent.set(rx, ry); };
   for (const w of added) {
-    const twin = added.find(x => x !== w && bareName(x.name) === bareName(w.name) && countOf(x) === countOf(w));
+    const twin = added.find(x => x !== w && (sameWeapon(x, w) || (improved(x) && improved(w) && bareName(x.name) !== bareName(w.name) && !choiceOf(x) && !choiceOf(w))) && countOf(x) === countOf(w));
     if (twin) union(w, twin);
     const ch = choiceOf(w);
     if (ch) {
@@ -173,9 +176,9 @@ function splitGroup(g: WeaponGroup, n: number, unit: Unit, label: string, notes:
     used += k;
     const replaced = new Set((choiceOf(ws[0])?.og.replaces ?? []).map(r => bareName(r)));
     // With no `replaces` on the option, drop the base weapons cut by exactly this many models.
-    const dropped = (w: Weapon) => (replaced.size ? replaced.has(bareName(w.name)) : countOf(w) === n - k);
+    const dropped = (w: Weapon) => ws.some(x => bareName(x.name) === bareName(w.name)) || (replaced.size ? replaced.has(bareName(w.name)) : countOf(w) === n - k);
     // Named after the OPTION taken ("Combi-flamer"), not after every sub-profile row it brought.
-    const optName = [...new Set(ws.map(w => choiceOf(w)?.c.name ?? w.name))].join(' + ');
+    const optName = [...new Set(ws.map(w => choiceOf(w)?.c.name ?? w.name.split(' - ')[0]))].join(' + ');
     out.push({ name: optName, count: k,
       weapons: [...asRows(shared), ...asRows(base.filter(w => !dropped(w))), ...asRows(ws)] });
   }
@@ -265,7 +268,7 @@ export function buildTtsExport(state: ArmyState, data: FactionData): TtsExport {
     const idOf = new Map<string, string>();
     const taken = new Set<string>();
     const weaponId = (w: Weapon, traits: Map<string, string[]>): string => {
-      const extra = traitsFor(traits, w.name);
+      const extra = gainsOf(w, traits);
       const base = (w.abilities && w.abilities !== '-') ? w.abilities : '';
       const abil = [base, ...extra].filter(Boolean).join(', ') || '-';
       const key = [w.name, w.range, w.type, w.s, w.ap, w.d, abil].join('\u0001');
@@ -285,55 +288,44 @@ export function buildTtsExport(state: ArmyState, data: FactionData): TtsExport {
     const traitsOf = new Map<Weapon, Map<string, string[]>>();
     for (const g of rp.weaponGroups) for (const w of g.weapons) { traitsOf.set(w, g.traitMap ?? rp.weaponTraitMap); weaponId(w, g.traitMap ?? rp.weaponTraitMap); }
 
-    // The ward save, derived exactly like the unit card and Print View do (src/lib/wardSave.ts).
-    const wardValue = wardSave({
-      abilities: ownWardAbilities(unit, item), equipInvSave: rp.equipMods.invulnSave,
-      optionAbilities: rp.optionAbilities, traitAbilities: rp.traitAbilities, equipAbilities: rp.equipMods.grantedAbilities,
-      markWarded: markWardedCount(rp.effectiveMark, rp.blackCrusadeChampion, unit.abilities),
+    // The lines of the profile table, the same the live card and the printed sheet show: a model that bought more than the others is a line of its own.
+    const lines = profileRows(rp, unit), wards = rowWards(rp, unit, item, lines).each;
+    const rows = lines.map((l, i) => {
+      const stats = modelStats(rp, unit, l);
+      return { name: l.model.name, stats, statKeys: Object.keys(stats), wardSave: isAttendantModel(unit, l.model) || wards[i] === null ? null : `${wards[i]}+` };
     });
-    const ward = wardValue !== null ? `${wardValue}+` : null;
-
-    // Final stats, the same the live card and the printed sheet show.
-    const rows = rp.modelsToShow.map(m => {
-      const stats = modelStats(rp, unit, m);
-      return { name: m.name, stats, statKeys: Object.keys(stats), wardSave: isAttendantModel(unit, m) ? null : ward };
-    });
-    const rowCounts = modelCountsOf(rp, item);
+    const own = rows.filter((_, i) => !isAttendantModel(unit, lines[i].model));
+    const perModel = modelCountsOf(rp, item);
+    const rowCounts = lines.map(l => (l.count === rp.modelRowCounts[l.index] ? perModel[l.index] : l.count));
+    /** The size of a kind of model, all its lines together. */
+    const kindCount = (i: number) => lines.reduce((n, l, k) => n + (l.index === lines[i].index ? rowCounts[k] : 0), 0);
+    const kindOf = (i: number) => rows.map((_, k) => k).filter(k => lines[k].index === lines[i].index);
     const notes: string[] = [];
 
-    // Which weapon group belongs to which model row: by label (or span), else the one unlabelled
-    // group covers every row.
-    const rowsOfGroup = (g: WeaponGroup): number[] => {
-      if (g.models?.length) return rows.map((r, i) => (g.models!.some(n => eqi(n, r.name)) ? i : -1)).filter(i => i >= 0);
-      if (g.label) {
-        let i = rows.findIndex(r => eqi(r.name, g.label!));
-        // The model was promoted ("Sister Superior" -> "Veteran Superior"): its row now carries the
-        // promoted name while the loadout clause still names the original.
-        if (i < 0 && rp.variantActive && rp.variant && unit.models.some(m => eqi(m.name, g.label!))) {
-          i = rows.findIndex(r => eqi(r.name, rp.variant!.name));
-        }
-        return i >= 0 ? [i] : [];
-      }
-      return rows.map((_, i) => i);
-    };
     const loadoutsOf = new Map<number, { lo: Loadout; take: number }[]>();
     for (const g of rp.weaponGroups) {
-      const idxs = rowsOfGroup(g).sort((a, b) => rowCounts[b] - rowCounts[a] || a - b);
+      const idxs = linesOfGroup(g, rp, unit, lines).sort((a, b) => kindCount(b) - kindCount(a) || a - b);
       if (!idxs.length) { notes.push(`weapon group "${g.label}" matches no model row`); continue; }
-      const room = idxs.map(i => rowCounts[i]);
-      const n = room.reduce((x, y) => x + y, 0);
-      let slot = 0;
-      for (const lo of splitGroup(g, n, unit, g.label ?? rows[idxs[0]].name, notes)) {
+      const taken = (i: number) => (loadoutsOf.get(i) ?? []).reduce((n, x) => n + x.take, 0);
+      // The leader's purchases have a table of their own after the squad's: they go on the models already armed there, he is not one more model.
+      if (idxs.every(i => taken(i) >= rowCounts[i])) {
+        const more = g.weapons.filter(w => carriersOf(g, w) !== 0).map(w => ({ w, copies: 1 }));
+        for (const i of idxs) loadoutsOf.set(i, loadoutsOf.get(i)!.map(x => ({ ...x, lo: { ...x.lo, name: rows[i].name, weapons: [...x.lo.weapons, ...more] } })));
+        continue;
+      }
+      const room = new Map(idxs.map(i => [i, rowCounts[i]]));
+      const n = [...room.values()].reduce((x, y) => x + y, 0);
+      // An improved weapon goes to the model that paid for it, before the others take their places.
+      const holderOf = (lo: Loadout) => lo.weapons.find(x => x.w.carried && !x.w.carried.plain && x.w.carried.count < n)?.w.carried?.holder;
+      const loadouts = splitGroup(g, n, unit, g.label ?? rows[idxs[0]].name, notes);
+      for (const lo of [...loadouts.filter(holderOf), ...loadouts.filter(x => !holderOf(x))]) {
+        const holder = holderOf(lo);
         let left = lo.count;
-        while (left > 0 && slot < idxs.length) {
-          const t = Math.min(left, room[slot]);
-          if (t > 0) {
-            const arr = loadoutsOf.get(idxs[slot]) ?? [];
-            arr.push({ lo, take: t });
-            loadoutsOf.set(idxs[slot], arr);
-            room[slot] -= t; left -= t;
-          }
-          if (room[slot] === 0) slot++;
+        for (const i of holder ? [...idxs.filter(k => rows[k].name === holder), ...idxs.filter(k => rows[k].name !== holder)] : idxs) {
+          const t = Math.min(left, room.get(i)!);
+          if (t <= 0) continue;
+          loadoutsOf.set(i, [...(loadoutsOf.get(i) ?? []), { lo, take: t }]);
+          room.set(i, room.get(i)! - t); left -= t;
         }
       }
     }
@@ -356,8 +348,9 @@ export function buildTtsExport(state: ArmyState, data: FactionData): TtsExport {
     });
     // Per ROW as well as in total: each model row must add up to what the player chose for it.
     rows.forEach((r, i) => {
+      if (kindOf(i)[0] !== i) return;
       const got = models.filter(m => m.name === r.name).reduce((x, m) => x + m.count, 0);
-      if (got !== rowCounts[i]) notes.push(`${r.name}: ${got} in the loadouts, ${rowCounts[i]} in the roster`);
+      if (got !== kindCount(i)) notes.push(`${r.name}: ${got} in the loadouts, ${kindCount(i)} in the roster`);
     });
     const sum = models.reduce((x, m) => x + m.count, 0);
     if (sum !== item.size) notes.push(`model counts add up to ${sum}, unit size is ${item.size}`);
@@ -397,7 +390,8 @@ export function buildTtsExport(state: ArmyState, data: FactionData): TtsExport {
         const desc = findArmoryItem(data, a)?.desc ?? '';
         return /\b(attached unit|its unit|the unit it (?:has )?joined|its attached)/i.test(desc) ? [{ source: a.itemName, text: desc }] : [];
       }),
-      wardSave: ward,
+      // The unit's, when all its models have the same; otherwise each model says its own.
+      wardSave: own.every(r => r.wardSave === own[0].wardSave) ? own[0]?.wardSave ?? null : null,
       equippedWith: rp.equippedWith ?? '',
       weapons,
       abilities,
@@ -409,7 +403,7 @@ export function buildTtsExport(state: ArmyState, data: FactionData): TtsExport {
       prayers: lookupAll(item.prayers, pools),
       pacts: lookupAll(item.pacts, pools),
       // item.powers is PowerSelection[] ({ disciplineName, powerName }), not plain names.
-      powers: lookupAll((item.powers ?? []).filter(p => p.powerName !== '__discipline__').map(p => p.powerName), pools),
+      powers: lookupAll([...legacyPowersOf(item, data, state).map(k => k.power.name), ...(item.powers ?? []).filter(p => p.powerName !== '__discipline__').map(p => p.powerName)], pools),
     });
   }
 

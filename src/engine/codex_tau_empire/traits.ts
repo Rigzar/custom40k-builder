@@ -12,21 +12,16 @@
  * a numeric stat_mod/unit_ability that would auto-apply to ineligible units too.
  */
 
-import type { TraitEffect } from '../traitEffects';
+import type { TraitRule } from '../traitEffects';
 
-export const TAU_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
+export const TAU_TRAIT_EFFECTS: Record<string, TraitRule[]> = {
 
   // SOURCE — Advanced Miniaturization:
   // "Every model with access to a SUPPORT SYSTEM may pick one additional SUPPORT SYSTEM at
   //  the regular cost."
   // COST: 0 | 0 | 0 | 0
   'Advanced Miniaturization': [
-    {
-      type: 'unit_ability',
-      name: 'Advanced Miniaturization',
-      desc: 'Every model with access to a Support System may pick one additional Support System at the regular cost.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Blacklight Markers:
@@ -34,12 +29,7 @@ export const TAU_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  one Markerlight."
   // COST: 3 | 0 | 3 | 3
   'Blacklight Markers': [
-    {
-      type: 'unit_ability',
-      name: 'Blacklight Markers',
-      desc: 'All markerlights of the unit increase their range by 12". Only for units with at least one Markerlight.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
     { type: 'weapon_range_by_name', weapons: [{ name: /markerlight/i, delta: 12 }], applies_to: 'all' },
   ],
 
@@ -47,24 +37,14 @@ export const TAU_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // "The unit does not suffer the to hit penalty from Defensive Fire."
   // COST: 5 | 0 | 5 | 5
   'Calm under Pressure': [
-    {
-      type: 'unit_ability',
-      name: 'Calm under Pressure',
-      desc: 'The unit does not suffer the to hit penalty from Defensive Fire.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Camouflage Experts:
   // "The unit gains the benefit of light cover until its first activation."
   // COST: 3 | 0 | 3 | 3
   'Camouflage Experts': [
-    {
-      type: 'unit_ability',
-      name: 'Camouflage Experts',
-      desc: 'The unit gains the benefit of light cover until its first activation.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Combined Expansion:
@@ -76,12 +56,7 @@ export const TAU_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // "The unit's 'Supporting Fire' ability increases its range to 12\"."
   // COST: 5 | 0 | 5 | 5
   'Defenders of the Cause': [
-    {
-      type: 'unit_ability',
-      name: 'Defenders of the Cause',
-      desc: 'The unit\'s "Supporting Fire" ability increases its range to 12".',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Defensive Doctrines:
@@ -89,12 +64,7 @@ export const TAU_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  AT by 1 to a minimum of 0."
   // COST: 5 | 0 | 5 | 5
   'Defensive Doctrines': [
-    {
-      type: 'unit_ability',
-      name: 'Defensive Doctrines',
-      desc: 'If the unit gets charged, all enemy melee weapons reduce their AP and AT by 1 to a minimum of 0.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Disengangement Protocols:
@@ -102,12 +72,7 @@ export const TAU_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  base contact suffers the result as automatic wounds with S:4 AP:0 D:1."
   // COST: 5 | 0 | 5 | 5
   'Disengangement Protocols': [
-    {
-      type: 'unit_ability',
-      name: 'Disengangement Protocols',
-      desc: 'Roll 1D6 every time the unit tries to flee from melee combat. One enemy unit in direct base contact suffers the result as automatic wounds with S:4 AP:0 D:1.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Evasive Maneuvers:
@@ -115,12 +80,7 @@ export const TAU_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  battle round, all models gain the 'Deflect' ability. Only for Jump Pack units."
   // COST: 5 | 0 | 5 | 5
   'Evasive Maneuvers': [
-    {
-      type: 'unit_ability',
-      name: 'Evasive Maneuvers',
-      desc: 'If the unit moved at least 12" away from its current position at the beginning of the battle round, all models gain the "Deflect" ability. Only for Jump Pack units.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Fire Caste Marksman:
@@ -134,12 +94,7 @@ export const TAU_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // "Burst weapons gain a +1 bonus to hit rolls against targets within 12\"."
   // COST: 5 | 0 | 5 | 5
   'Fire Saturation': [
-    {
-      type: 'unit_ability',
-      name: 'Fire Saturation',
-      desc: 'Burst weapons gain a +1 bonus to hit rolls against targets within 12".',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Loyal to the End:
@@ -153,12 +108,7 @@ export const TAU_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // "The unit can re-roll one armor penetration or wound roll per activation."
   // COST: 5 | 0 | 5 | 5
   'Reliable Weaponry': [
-    {
-      type: 'unit_ability',
-      name: 'Reliable Weaponry',
-      desc: 'The unit can re-roll one armor penetration or wound roll per activation.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Signature Evolutionary Adaption:
@@ -167,12 +117,7 @@ export const TAU_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  (Frenzy(2")), Ork Hybrid (+1 Toughness), Sixth Sense (6+ ward save)."
   // COST: 5 | 0 | 5 | 5
   'Signature Evolutionary Adaption': [
-    {
-      type: 'unit_ability',
-      name: 'Signature Evolutionary Adaption',
-      desc: 'Select one Adaptation for all Kroot units: Bold (+1 Leadership), Chameleon (Deflect), Fast Reflexes (+1 Initiative), Hyperactive Nymune Organ (Frenzy(2")), Ork Hybrid (+1 Toughness), or Sixth Sense (6+ ward save).',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Strike Swiftly:

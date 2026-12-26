@@ -873,39 +873,42 @@
       "term_compat": false,
       "desc": "The model gains the ability \"Counter-attack\".",
       "p_unit": 1,
-      "p_char": 2,
+      "p_char": null,
       "category": "veteran",
       "effect": {
         "grants_abilities": [
           "Counter-Attack"
         ]
-      }
+      },
+      "p_veh": 2
     },
     {
       "name": "Favoured enemy",
       "term_compat": false,
       "desc": "The model gains the ability \"Favoured enemy\".",
       "p_unit": 1,
-      "p_char": 2,
+      "p_char": null,
       "category": "veteran",
       "effect": {
         "grants_abilities": [
           "Favoured Enemy"
         ]
-      }
+      },
+      "p_veh": 2
     },
     {
       "name": "Furious charge",
       "term_compat": false,
       "desc": "The model gains the ability \"Furious charge\".",
       "p_unit": 1,
-      "p_char": 2,
+      "p_char": null,
       "category": "veteran",
       "effect": {
         "grants_abilities": [
           "Furious Charge"
         ]
-      }
+      },
+      "p_veh": 2
     },
     {
       "name": "Infiltrator",
@@ -925,40 +928,43 @@
       "term_compat": false,
       "desc": "The model gains the ability \"Outflank\".",
       "p_unit": 1,
-      "p_char": 2,
+      "p_char": null,
       "category": "veteran",
       "effect": {
         "grants_abilities": [
           "Outflank"
         ]
-      }
+      },
+      "p_veh": 2
     },
     {
       "name": "Tank hunter",
       "term_compat": false,
       "desc": "The model gains the ability \"Tank hunter\".",
       "p_unit": 1,
-      "p_char": 2,
+      "p_char": null,
       "category": "veteran",
       "effect": {
         "grants_abilities": [
           "Tank Hunter"
         ]
-      }
+      },
+      "p_veh": 2
     },
     {
       "name": "Terrain expert",
       "term_compat": false,
       "desc": "The model gains the abilities \"Move through cover\" and \"Use cover\".",
       "p_unit": 1,
-      "p_char": 2,
+      "p_char": null,
       "category": "veteran",
       "effect": {
         "grants_abilities": [
           "Move Through Cover",
           "Use Cover"
         ]
-      }
+      },
+      "p_veh": 2
     },
     {
       "name": "Vanguard",

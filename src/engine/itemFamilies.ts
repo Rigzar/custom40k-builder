@@ -6,7 +6,7 @@
  */
 import type { FactionData } from '../types/data';
 import type { RosterEntry } from '../types/army';
-import { findArmoryItem } from './resolver';
+import { findArmoryItem } from './loadout';
 
 /** "plague", "crest", or null when the item belongs to no family. */
 export function itemFamily(desc: string | undefined | null): string | null {

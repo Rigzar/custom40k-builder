@@ -1,4 +1,4 @@
-import type { TraitEffect } from '../traitEffects';
+import type { TraitRule } from '../traitEffects';
 
 /**
  * Chaos Daemons trait effects.
@@ -11,6 +11,6 @@ import type { TraitEffect } from '../traitEffects';
  * future supplement, add entries here following the same format as
  * engine/traits/csm.ts: 'Trait Name': [ { type, applies_to, ... }, ... ]
  */
-export const CD_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
+export const CD_TRAIT_EFFECTS: Record<string, TraitRule[]> = {
   // No traits defined for Chaos Daemons
 };

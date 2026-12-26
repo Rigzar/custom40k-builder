@@ -13,7 +13,7 @@
 import type { Unit, OptionGroup } from '../types/data';
 import type { RosterEntry } from '../types/army';
 import { weaponCopiesPerModel } from './equipMods';
-import { loadoutClauseFor, loadoutNames } from './loadoutText';
+import { loadoutClause, loadoutNames } from './loadoutText';
 import { weaponBaseName } from '../utils/weaponName';
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -34,7 +34,7 @@ export function ownerModels(unit: Unit, g: OptionGroup): string[] | null {
   const who = /^(?:the|an?|every)\s+(.+?)\s+(?:can|may)\b/i.exec((g.header ?? '').trim())?.[1].toLowerCase();
   if (!who || unit.models.some(m => m.name.toLowerCase() === who)) return null;
   const promoted = (unit.variant_models ?? []).find(v => v.name.toLowerCase() === who || v.name.toLowerCase().endsWith(` ${who}`));
-  return promoted && loadoutClauseFor(promoted.name).test(unit.equipped_with ?? '') ? [promoted.name] : null;
+  return promoted && loadoutClause(unit, promoted.name) !== undefined ? [promoted.name] : null;
 }
 
 const countOf = (item: RosterEntry, names: string[]) => names.reduce((s, n) => s + (item.modelSizes?.[n] ?? 0), 0);
@@ -52,7 +52,7 @@ export function modelsCarrying(unit: Unit, item: RosterEntry, weapons: string[])
   if (!item.modelSizes || unit.models.length < 2 || !weapons.length) return item.size;
   let total = 0, named = false;
   for (const m of unit.models) {
-    const clause = (unit.equipped_with ?? '').match(loadoutClauseFor(m.name))?.[1];
+    const clause = loadoutClause(unit, m.name);
     const has = clause === undefined || weapons.every(w => loadoutNames(clause, weaponBaseName(w)));
     if (clause !== undefined && has) named = true;
     if (has) total += item.modelSizes[m.name] ?? 0;

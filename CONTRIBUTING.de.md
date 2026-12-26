@@ -436,7 +436,7 @@ sichtbaren Ausgang, der seine Arbeit nicht zerstoert.
 | `validation/platoonRatios.ts` | Gruppierungsverhältnisse des Imperial-Guard-Platoons (ki-45b) |
 | `archetypes/base.ts` | `ArchetypeRule`-Form (jedes Flag, das ein Archetyp setzen kann) + der `BASE`-Standard |
 | `archetypes/index.ts` | `ARCHETYPE_RULES` – jeder Archetyp jeder Fraktion, nach Namen indiziert |
-| `legacies.ts` | `getLegacyStructuredNotes(faction, name)` / `getLegacyExtraPower(faction, name)` – fraktionsübergreifender Dispatcher, der das `codex_<fraktion>/legacies.ts` jeder Fraktion liest |
+| `legacies.ts` | `legacyPowers(codex, legacies)`: die Psikraft, die jedes Legacy allen Psykern gibt, aus seinem Satz gelesen; `isLegacyPowerList`: die Gruppe, in der diese Kräfte stehen, nie eine wählbare Disziplin; `getLegacyStructuredNotes(faction, name)` liest das `codex_<fraktion>/legacies.ts` jeder Fraktion |
 | `codex_<fraktion>/` | Fraktionsspezifisches Engine-Modul (eines pro Fraktion) – hier lebt der gesamte Engine-Code dieser Fraktion: `legacies.ts`, `traits.ts`, `resolver.ts`, `validator.ts`, `archetypes/{index.ts,rules.ts}` (falls benötigt), plus `special-abilities.ts` (die Regeln der Fraktion wörtlich, gelesen von `scripts/audit_faction_rule_coverage.cjs`) und eine `digest.md`-Audit-Referenz |
 | `dataOverrides.ts` | Admin-Korrekturen beim Laden; für blattgeschriebene Fraktionen ignoriert (das Blatt gewinnt) |
 | `slotOverrides.ts` | Slot-/Varianten-Regeln, die vom Roster-Eintrag abhängen (`hasAllMarksVariant`, `ascendedKeywordLine`, …) |
@@ -800,8 +800,7 @@ Eine hier gebaute Armee lässt sich weiterhin als Datei für Tabletop Simulator 
   - Eine neue SM-Legacy-Disziplin hinzugefügt wird, die gesperrt sein soll (in `SM_LEGACY_DISC_MAP` eintragen: Disziplinname → erforderlicher Legacy-Name).
   - Ein neues Gebet hinzugefügt wird, das nur mit dem Legacy of the Crusader erscheinen soll (zu `SM_CRUSADER_PRAYERS` hinzufügen).
   - Ein bestehendes SM-Legacy oder eine Disziplin umbenannt wird.
-- **`codex_grey_knights/legacies.ts`** – Diese Datei bearbeiten, wenn sich ändert, welche Kraft ein Legacy GK-Psykern immer gewährt (`getGKLegacyPower`).
-- **`codex_genestealer_cults/legacies.ts`** – Derselbe Mechanismus für GSC: jedes Legacy lehrt allen Psionikern eine zusätzliche Kraft (`getGSCLegacyPowerName`). Dort steht nur der NAME der Kraft; der Text wird aus der codexeigenen Disziplin "Legacy Psychic Powers" aufgelöst — den Text also nie hierher kopieren.
+- **"All Psykers know the "X" psychic power in addition."** (Grey Knights, Genestealer Cults): nichts zu bearbeiten. `legacyPowers` im obersten `legacies.ts` liest den Satz und findet die Kraft im Codex. Prüfung: `check_legacy_powers.ts`.
 - **`codex_<fraktion>/legacies.ts`** – Diese Datei bearbeiten für Legacy-Rüstkammer-Zugriffsregeln oder Markierungsbeschränkungen einer Fraktion (z. B. `CSM_LEGACY_NOTES` in `codex_csm/legacies.ts`).
 
 Wenn eine neue Fraktion mit Legacy-gesperrten Disziplinen hinzugefügt wird, eine Datei `codex_<fraktion>/legacies.ts` nach demselben Muster erstellen, in `PsychicModal.tsx` einbinden, und – falls auch eine strukturierte Notiz angezeigt werden soll – in der `FACTION_LEGACY_NOTES`-Map von `legacies.ts` (oberste Ebene) registrieren.
@@ -1045,7 +1044,7 @@ Drei Werkzeuge fangen eine Regression ab, bevor ein Spieler sie sieht. Keines ve
 - **Ward-Save.** `wardSaveIn` (`src/engine/equipMods.ts`) ist der einzige Leser. Ein Ward, der nur in einem Moment oder gegen bestimmte Angriffe gilt ("as long as", "while within 3\"", "against ranged attacks", "once per game"), ist nicht der Ward des Modells und bleibt Text.
 - **Reichweitenbonus eines Traits.** `weapon_range` (alle Fernkampfwaffen) oder `weapon_range_by_name` (die vom Datenblatt genannten Waffen, verglichen mit dem Waffennamen) verwenden. Eine Reichweitenerhöhung nicht nur als `unit_ability`-Satz stehen lassen.
 - **"They do not pay points for any army traits".** `paysNoTraitPoints` (`src/engine/textLimits.ts`) liest den Satz vom Datenblatt; die Einheit behält die Traits und zahlt sie nicht.
-- **"Can not be selected without having an Overlord in the army."** Wird auf jedem Datenblatt gelesen, das den Satz druckt (`requires`), ohne Liste. Ein Lord mit "upgraded to an Overlord" zählt als Overlord (`entryNames`). `check_sheets_vs_data.cjs` meldet eine Einschränkung, die in den Daten fehlt ("rule line not in the app"): die Zeile am Ende von `option_groups` der Einheit ergänzen.
+- **"Can not be selected without having an Overlord in the army."** Wird auf jedem Datenblatt gelesen, das den Satz druckt (`requires`), ohne Liste. Ein Lord mit "upgraded to an Overlord" zählt als Overlord (`entryNames`). `check_sheets_vs_data.cjs` meldet eine Einschränkung, die in den Daten fehlt ("rule line not in the app"): die Zeile am Ende von `option_groups` der Einheit ergänzen. "Can't be selected without a Platoon Command Squad." ist derselbe Satz für eine Einheit, die damit verknüpft sein muss: `platoonRatios.ts` prüft die Verknüpfung, und ein Archetyp hebt sie mit `waivesRequiredUnit` auf.
 - **Eine Legacy, die ihre Traits nennt** (The Holy Trinity). In `src/engine/forcedTraits.ts` eintragen (Namen und Pauschalpreis); Store, Auswahl und verbündetes Kontingent lesen es von dort.
 - **Gegenstände, die einander ausschließen** ("Can not be taken together with other plagues", "Limit one crest per model"). `src/engine/itemFamilies.ts` liest die Familie aus dem Text des Gegenstands; Armory und Validator nutzen beide diese Stelle, ein neuer Gegenstand braucht also nur den Satz.
 - **Validator-Meldungen** laufen über `T('key', {...})` mit Text in den fünf Sprachen; `scripts/check_validator_messages_translated.cjs` schlägt bei Englisch im Code fehl.
@@ -1064,6 +1063,23 @@ Jede Einheitenkarte, das Prüffeld, die großen Fenster und die ganze Seite lieg
 ### Wohin die großen Dateien gewandert sind
 
 `resolver.ts` behält das Einheitenprofil; `loadout.ts` sagt, welche Waffen eine Einheit trägt, `weaponGroups.ts` baut die Waffentabelle und `weaponBoosts.ts` ändert ihre Zeilen. `ArmoryModal.tsx` nutzt `ArmoryRows.tsx` und `armoryPrices.ts`; `UnitCard.tsx` nutzt `UnitCardTables.tsx` und `unitCardIcons.ts`; `PrintView.tsx` nutzt `PrintCards.tsx`, `PrintPages.tsx` und `printTheme.ts` (Fraktionssymbole und -farben). Was `resolver.ts` exportierte, lässt sich weiterhin von dort importieren.
+
+### Ein Kauf erreicht so viele Modelle, wie bezahlt wurden
+
+Dürfen mehrere Modelle einer Einheit kaufen, gilt ein Armory-Exemplar für ein Modell, Anführer zuerst. `src/engine/armoryCopies.ts` sagt, wer kauft, wie viele Exemplare passen und welche übrig sind; `src/engine/weaponShares.ts` teilt eine Waffenzeile zwischen Modellen mit und ohne Verbesserung; `src/lib/weaponRows.ts` gibt Karte, Schlachtansicht, Ausdruck und Tabletop-Export dieselben Zeilen. Wende einen Gegenstand nie auf `item.size` Modelle an. Prüfung: `npx tsx scripts/check_armory_copies.ts` kauft Gegenstände in jeder Einheit jedes Codex.
+
+Prüfung für die Armory-Fenster: `npx tsx scripts/check_armory_windows_open.ts` öffnet jeden Knopf für Armory, Veteranen und Fahrzeugausrüstung und schlägt fehl, wenn eines leer ist.
+
+### Armeeregeln, Traits und Archetypen in den Worten des Blatts
+
+Was eine Index-Regel, ein Trait, ein Legacy oder ein Archetyp bewirkt, wird aus seinem Satz gelesen, und die Karte druckt genau diesen Satz. Schreibe nie eine Zusammenfassung einer Regel in den Code.
+
+- `src/engine/indexEffects.ts`: die "Special rules" des Index (`src/data/factionIndexRules.ts`, erzeugt mit `node scripts/gen_index_rules.cjs --write` nach `fetch_codex.cjs`). `armyResource` zählt "for every 500 points of game size". `src/engine/alliedSecured.ts`: das "Objective secured!" des Verbündeten. Prüfung: `check_index_rules.ts`.
+- Trait-Tabellen (`codex_<fraktion>/traits.ts`): nur Effekte. `{ type: 'own_text' }` druckt den Satz des Blatts; `namedOwnText` (`src/engine/loadout.ts`) macht dasselbe für einen Gegenstand oder eine Kraft, `markAbilityLine` (`src/lib/markMods.ts`) für eine Mark. Prüfung: `check_own_words.ts`.
+- `src/engine/closedArmory.ts`: was aus einem Armory gekauft wurde, das nicht mehr offen ist (Mark, Legacy, Trait, Archetyp), für jeden Codex und beide Detachments. Prüfung: `check_closed_armories.ts`.
+- `src/engine/borrowedDaemonWeapon.ts`: die Daemon weapon von "Path of Damnation".
+- `src/engine/archetypes/dataPatch.ts`: Datenblätter, wie ein Archetyp sie ändert. `weaponExchanges` liest "must upgrade their X to a Y for +N points" und nimmt das Profil von Y aus dem Armory. `validation/archetypeComposition.ts` prüft, was ein Archetyp verlangt. Prüfung: `check_archetype_demands.ts`.
+- Übersetzt wird Satz für Satz (`localiseAbility`): nur die geänderten Sätze in `src/data/abilityTexts.<lang>.json` ergänzen. `check_own_words.ts` listet die fehlenden auf.
 
 ### Zwei Kontingente, ein Regelwerk
 

@@ -50,7 +50,7 @@ export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCt
     for (const item of state.army) {
       for (const sel of item.armory) {
         const ai = findArmoryItem(codexFor(item, state.alliedFaction, data), sel);
-        if (ai && isUniqueItem(ai.desc)) {
+        if (ai && isUniqueItem(ai)) {
           uniqueArmoryCount[ai.name] = (uniqueArmoryCount[ai.name] ?? 0) + 1;
         }
       }

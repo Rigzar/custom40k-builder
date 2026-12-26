@@ -40,12 +40,13 @@ export function legacyArmouryName(legacy: Pick<Trait, 'desc'>): string | null {
   return plain ? plain[1].trim() : null;
 }
 
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+/** Words without accents and without the plural: the sheets write "Ulthwé", "Goff" and "Goffs", "Evil Sunz" and "Evil Suns" for one place. */
+const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').map(w => w.replace(/([^s])[sz]$/, '$1')).join(' ');
 
 /** Every "<name> only." clause in an item's text. An item can carry several. */
 function gatesOf(item: ArmoryItem): string[] {
   const text = `${(item as { abilities?: string }).abilities ?? ''} ${item.desc ?? ''}`;
-  return [...text.matchAll(/([A-Z][A-Za-z'’ -]+?)\s+only\./g)].map(m => norm(m[1]));
+  return [...text.matchAll(/(\p{Lu}[\p{L}'’ -]+?)\s+only\./gu)].map(m => norm(m[1]));
 }
 
 /**

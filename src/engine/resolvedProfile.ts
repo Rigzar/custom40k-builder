@@ -3,6 +3,7 @@
  * Split out of resolver.ts without changing a line of logic.
  */
 import type { Model, Weapon, DroneType } from '../types/data';
+import type { ArmorySelection } from '../types/army';
 import type { ChosenWeaponEffect, EquipMods } from './equipMods';
 import type { WeaponBoost } from './weaponBoostText';
 import type { ChaosMark } from '../types/keywords';
@@ -83,12 +84,6 @@ export interface ResolvedProfile {
   /** `equippedWith` after a single-model unit's swaps (the Print View line): swapped-out items gone, new ones named. Undefined when nothing changed. */
   equippedWithNow?: string;
   weapons: Weapon[];
-  /** Archetype-driven cosmetic rename/ability-injection (e.g. Plaguehost's "Combi-flamer" →
-   * "Combi-plague belcher" + Poison) applied AFTER computeWeaponsToShow's gating, never before —
-   * gating matches choice names against the unit's ORIGINAL weapon names, so renaming first would
-   * break the match and leave the weapon either always-shown or always-hidden. Used both for the
-   * live equipped-weapons list and the option-picker's per-choice weapon rows. */
-  weaponDisplayOverride?: (weapons: Weapon[]) => Weapon[];
   /**
    * The weapons to actually display: built-in gear plus only the optional/choice
    * weapons that were selected. A weapon that also appears as a choice in an option
@@ -137,6 +132,13 @@ export interface ResolvedProfile {
    *  of gating them to the Champion/promoted-variant row the way a real per-model Armory
    *  purchase is gated (ki-ig-heavy-infantry-trait-champion-only-01). */
   traitEquipMods: EquipMods;
+  /** The ward save every model has from a Trait's item or its default gear. */
+  issuedWard: number | null;
+  /** The models that buy from the Armory, grouped by what they carry (engine/armoryCopies.ts): one group when all carry the same. `equipMods` is the best equipped one. */
+  kits: { count: number; equipMods: EquipMods; items: ArmorySelection[] }[];
+  /** What the models that buy nothing get from the purchases of the others ("the unit gains ..."). */
+  sharedMods: EquipMods;
+  sharedItems: ArmorySelection[];
 
   // Trait effects
   traitStatMods: StatMod[];

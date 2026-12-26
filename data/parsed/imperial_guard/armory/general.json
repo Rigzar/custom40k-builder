@@ -606,7 +606,7 @@
       "term_compat": false,
       "desc": "The model gains the ability \"Counter-attack\".",
       "p_unit": 1,
-      "p_char": 2,
+      "p_char": null,
       "category": "veteran",
       "p_veh": 2,
       "effect": {
@@ -620,7 +620,7 @@
       "term_compat": false,
       "desc": "The model gains the ability \"Favoured enemy\".",
       "p_unit": 1,
-      "p_char": 2,
+      "p_char": null,
       "category": "veteran",
       "p_veh": 2,
       "effect": {
@@ -634,7 +634,7 @@
       "term_compat": false,
       "desc": "The model gains the ability \"Furious charge\".",
       "p_unit": 1,
-      "p_char": 2,
+      "p_char": null,
       "category": "veteran",
       "p_veh": 2,
       "effect": {
@@ -662,7 +662,7 @@
       "term_compat": false,
       "desc": "The model gains the ability \"Outflank\".",
       "p_unit": 1,
-      "p_char": 2,
+      "p_char": null,
       "category": "veteran",
       "p_veh": 2,
       "effect": {
@@ -676,7 +676,7 @@
       "term_compat": false,
       "desc": "The model gains the ability \"Tank hunter\".",
       "p_unit": 1,
-      "p_char": 2,
+      "p_char": null,
       "category": "veteran",
       "p_veh": 2,
       "effect": {
@@ -690,7 +690,7 @@
       "term_compat": false,
       "desc": "The model gains the abilities \"Move through cover\" and \"Use cover\".",
       "p_unit": 1,
-      "p_char": 2,
+      "p_char": null,
       "category": "veteran",
       "p_veh": 2,
       "effect": {

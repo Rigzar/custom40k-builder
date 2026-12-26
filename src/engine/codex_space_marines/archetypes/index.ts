@@ -29,16 +29,25 @@ export const SM_ARCHETYPES: Record<string, ArchetypeRule> = {
   //  - Honor Guard units are not limited to 1x per HQ selection anymore.
   //  - All units gain the special rule 'Objective secured!'."
   //
-  // ENGINE STATUS: troopsRemap correct. Restricted unit list validated by
-  // validators/space_marines.ts (ALLOWED_1ST set). 'Objective secured!' informational —
-  // not separately computed (it's the default Troops rule; 1st Company grants it army-wide).
+  // The Honor Guard's own two sentences (squad of 5, never Squadron) are in codex_space_marines/validator.ts.
   '1st Company': { ...BASE,
-    troopsRemap: ['Honor Guard', 'Terminator Squad'],
+    troopsRemap: ['Deathwing Knights', 'Honor Guard', 'Terminator Squad'],
+    allowedUnitsOnly: [
+      'Captain Dreadnought', 'Lieutenant', 'Chaplain', 'Chaplain Dreadnought', "Emperor's Champion", 'Librarian', 'Librarian Dreadnought',
+      'Ancient', 'Apothecary', 'Deathwing Knights', 'Dreadnought', 'Ironclad Dreadnought', 'Redemptor Dreadnought', 'Honor Guard', 'Judicar',
+      'Company Champion', 'Terminator Squad', 'Techmarine',
+      'Land Raider', 'Land Raider Ares', 'Land Raider Crusader', 'Land Raider Redeemer', 'Repulsor', 'Repulsor Executioner', 'Drop Pod',
+    ],
+    unitCaps: [
+      ['Captain Dreadnought', 'Lieutenant'], ['Chaplain', 'Chaplain Dreadnought'], ["Emperor's Champion"], ['Librarian', 'Librarian Dreadnought'],
+      ['Ancient'], ['Apothecary'], ['Judicar'], ['Company Champion'], ['Techmarine'],
+    ].map(units => ({ units, max: 1 })),
+    hqMustUpgrade: true,
     notAdvisors: ['Honor Guard'],
     grants: [{ abilities: ['Objective secured!'] }],
     notes: [
       'Restricted to: 1x Captain Dreadnought or Lieutenant, 1x Chaplain (or Dreadnought), 1x Emperor\'s Champion, 1x Librarian (or Dreadnought), 1x Ancient, 1x Apothecary, 1x Company Champion, Deathwing Knights, Dreadnoughts, Honor Guard, 1x Judicar, 1x Techmarine, Terminator Squads, Land Raiders, Repulsors, Drop Pods.',
-      'Honor Guard and Terminator Squads count as Troops.',
+      'Deathwing Knights, Honor Guard and Terminator Squads count as Troops.',
       'Honor Guard units are no longer limited to 1 per HQ selection, but need a squad of at least 5 models and can never use Squadron.',
       'All units gain "Objective secured!".',
       'HQ models must gain their "once per army" upgrade if possible.',
@@ -72,10 +81,11 @@ export const SM_ARCHETYPES: Record<string, ArchetypeRule> = {
   //  - Drop Pods, Impulsors, Razorbacks, Rhinos.
   //  - Death Company units can be taken as Troops and are not limited to one per army anymore."
   //
-  // ENGINE STATUS: troopsRemap + Forlorn Brothers composition validated by
-  // validators/space-marines.ts (FORLORN_ALLOWED set + Black Rage check).
+  // The Death Company carries Black Rage on its datasheet, so it is named here.
   'Forlorn Brothers': { ...BASE,
     troopsRemap: ['Death Company'],
+    allowedUnitsOnly: ['Death Company', 'Dreadnought', 'Redemptor Dreadnought', 'Drop Pod', 'Impulsor', 'Razorback', 'Rhino'],
+    allowedWithItem: 'Black Rage',
     notes: [
       'Restricted to units with the "Black Rage" equipment, Dreadnoughts, and transports.',
       'Death Company count as Troops and are no longer limited to one unit per army.',

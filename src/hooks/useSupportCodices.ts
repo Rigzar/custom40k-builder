@@ -8,6 +8,7 @@ import { getAssassinAccessAlignment, chamberMilitantOrdo } from '../engine/keywo
 import { retinueFactionKeys } from '../engine/legendaryRetinue';
 import { broughtFactionKeys } from '../engine/broughtUnits';
 import { ironLordGuardKeys } from '../engine/ironLordGuard';
+import { borrowsDaemonWeapon } from '../engine/borrowedDaemonWeapon';
 
 const loaders = FACTION_LOADERS as Record<string, () => Promise<FactionData>>;
 
@@ -58,7 +59,7 @@ export function useSupportCodices(side: Side, canSeeAlpha: boolean): void {
   }, [ally, side, faction, archetype, legacy, legacy2]);
 
   // The Armory of another codex without its units (Traitor Guard and Dark Mechanicum -> Chaos Space Marines, Brood Brothers -> Genestealer Cults,
-  // Gue'vesa -> Tau Empire), and its Traits (Renegades -> Chaos Space Marines).
+  // Gue'vesa -> Tau Empire), its Traits (Renegades -> Chaos Space Marines), or one of its Legacy armouries (Dark Eldar Ynnari -> Eldar).
   useEffect(() => {
     if (!faction) return;
     const store = useArmyStore.getState();
@@ -70,8 +71,24 @@ export function useSupportCodices(side: Side, canSeeAlpha: boolean): void {
     };
     from(rule?.armoryOnlyFaction, m => store.injectArchetypeArmory(m, !!rule?.grantsMarkPurchase, side));
     from(rule?.foreignTraitFaction, m => store.injectForeignTraits(m?.traits ?? null, m?.faction, side));
+    const shared = rule?.sharedSupplementArmory;
+    if (shared) from(rule?.sharedArmoryFrom, m => store.injectLegionArmory(shared, m?.armory_legions[shared], side));
     return () => { live = false; };
   }, [side, faction, archetype]);
+
+  // The one item a Trait lends from the Chaos codex (Path of Damnation).
+  const daemonWeapon = useArmyStore(s => {
+    const codex = ally ? s.alliedData : s.data, pool = (ally ? s.alliedTraitPool : s.traitPool) ?? [];
+    return !!codex && pool.some(n => borrowsDaemonWeapon(codex.traits.find(t => t.name === n)?.desc));
+  });
+  useEffect(() => {
+    if (!faction) return;
+    const store = useArmyStore.getState();
+    if (!daemonWeapon) { store.injectDaemonWeapon(null, side); return; }
+    let live = true;
+    loaders.chaos_space_marines().then(m => { if (live) store.injectDaemonWeapon(m, side); }).catch(e => console.error(`Error loading chaos_space_marines for the ${side} detachment`, e));
+    return () => { live = false; };
+  }, [side, faction, daemonWeapon]);
 
   // Items that borrow ONE entry from another codex's Armory. Red Corsairs "Reaver Lord" (CSM, Legacy of the Tyrant): "Select a single item from
   // any Space Marine or Chaos Space Marine Armory for the stated cost." Blood Ravens "I.O.U" (SM, Legacy of Aurelia): "Select one weapon or

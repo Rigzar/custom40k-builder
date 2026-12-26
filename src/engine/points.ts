@@ -1,7 +1,6 @@
 import { isAlliedEntry } from '../types/army';
 import type { Unit, Model, FactionData, OptionGroup, Constraint } from '../types/data';
 import type { RosterEntry, ArmorySelection, ArmyState } from '../types/army';
-import { computeVehicleCombiSurcharge } from './codex_csm/archetypes/weapon-overrides';
 import { getArchetypeRule, promotionFragment } from './archetypes';
 import { hasAllMarksVariant } from './slotOverrides';
 import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade, deploymentUpgradeCost } from './deploymentUpgrades';
@@ -190,13 +189,13 @@ export function unitMatchesKeyword(
 
 /**
  * Tau "Swarm Controllers": "Models with access to drones may buy up to three drones in any combination
- * instead of two." Raises the fixed_max of a group whose choices are all Tau Drones by one. Shared by the
+ * instead of two." Raises a group of two whose choices are all Tau Drones by one (the Tidewall Droneport's four are not "two"). Shared by the
  * unit card (the stepper's cap) and the validator, which used to keep the printed 2 and flag the third drone.
  */
 export function swarmControllersBonus(
   group: OptionGroup, drones: ReadonlyArray<{ name: string }> | undefined, traitPool: readonly string[],
 ): number {
-  if (group.constraint?.type !== 'fixed_max' || !drones?.length || !traitPool.includes('Swarm Controllers')) return 0;
+  if (group.constraint?.type !== 'fixed_max' || group.constraint.max !== 2 || !drones?.length || !traitPool.includes('Swarm Controllers')) return 0;
   return group.choices.length > 0 && group.choices.every(c => drones.some(d => d.name === c.name)) ? 1 : 0;
 }
 
@@ -455,7 +454,6 @@ export function computeUnitPoints(item: RosterEntry, unit: Unit, archetype: stri
     }
   }
 
-  total += computeVehicleCombiSurcharge(item, unit, archetype);
 
   const fa = forcedAbilityOf(getArchetypeRule(archetype), unit, faction);
   if (fa) {

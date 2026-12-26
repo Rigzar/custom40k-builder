@@ -47,11 +47,46 @@ function readTerm(term: string): Test | null {
   return /^[A-Z][\w']+$/.test(t) ? named(t) : null;   // a single proper name: "Gretchins"
 }
 
-/** The restriction a Trait's text states, as written, or null when it is for everyone. */
+/**
+ * The restriction a Trait's text states, as written, or null when it is for everyone. A sentence whose subject is the vehicles ("Vehicles can fire one
+ * additional weapon...", "The unit ignores temporary vehicle damage...") says it too: nothing else gets anything from it.
+ */
 export function traitRestriction(desc: string): string | null {
+  const pool = desc.match(/\bapplied to (?:any|all) (\w+) units?\b/i)?.[1];
   return desc.match(/(?:^|[.\n])\s*(?:Only for|Can only be used by) ([^.\n]+?)(?= that do(?:es)? not\b|[.\n]|$)/)?.[1]
     ?? desc.match(/(?:^|[.\n]\s*)([A-Za-z]+) only(?=[.\n]|$)/)?.[1]
-    ?? (desc.match(/\bapplied to all (\w+) units\b/i) ? `<${desc.match(/\bapplied to all (\w+) units\b/i)![1]}>` : null);
+    ?? (pool ? (/^creature$/i.test(pool) ? 'creature units' : `<${pool}>`) : null)
+    ?? (/^Vehicles?\b/.test(desc) || /^The unit ignores (?:temporary )?vehicle damage\b/.test(desc) ? 'vehicles' : null);
+}
+
+/**
+ * Families of units a Trait leaves out by a name no datasheet carries: "(except Halflings and Ogryns)". The members are the ones the Imperial Guard sheet
+ * itself puts together: the Ogryn Regiment and the units a Ratling Company may not select.
+ */
+const FAMILIES: Record<string, string[]> = {
+  halflings: ['Ratlings'],
+  ogryns: ['Ogryns', 'Bullgryns', 'Ogryn Bodyguard', 'Ogryn Brutes'],
+};
+
+/** The units "(except X and Y)" names. */
+export function traitExceptions(desc: string): string[] {
+  const names = desc.match(/\(except ([^)]+)\)/i)?.[1].split(/\s*(?:,|\band\b|\bor\b)\s*/i).filter(Boolean) ?? [];
+  return names.flatMap(n => FAMILIES[n.toLowerCase()] ?? [n]);
+}
+
+/** The Traits this one "Can't be combined with", as its text names them. */
+export function traitExcludes(desc: string | null | undefined): string[] {
+  return [...(desc ?? '').matchAll(/Can(?:'|’)?(?:no)?t be combined with "([^"]+)"/gi)].map(m => m[1]);
+}
+
+/** Two Traits of a pool that may not be together, or null. The sheets do not always write the other name with the same capitals. */
+export function traitClash(pool: readonly string[], traits: ReadonlyArray<{ name: string; desc: string }>): [string, string] | null {
+  for (const name of pool) {
+    const barred = traitExcludes(traits.find(t => t.name === name)?.desc).map(n => n.toLowerCase());
+    const other = pool.find(p => p !== name && barred.includes(p.toLowerCase()));
+    if (other) return [name, other];
+  }
+  return null;
 }
 
 /** The tests of a restriction, any of which is enough; null when part of it is a wording nobody taught this module. */
@@ -80,6 +115,7 @@ export function traitReaches(desc: string | null | undefined, unit: Unit, item?:
   if (desc && data && readsTraitText(data.faction)) return traitTextReaches('', desc, unit);
   const restriction = desc ? traitRestriction(desc) : null;
   if (!restriction) return true;
+  if (traitExceptions(desc!).includes(unit.name)) return false;
   // "Only for creature models ... Vehicles repair either one Engine Damage..." (The Flesh is Weak) has a part for vehicles too.
   if (unit.is_vehicle && /^creat/i.test(restriction) && /\bvehicles?\b/i.test(desc!.replace(restriction, ''))) return true;
   if (!unit.is_vehicle && alreadyHas(desc!, unit, item, data)) return false;

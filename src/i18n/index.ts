@@ -79,10 +79,10 @@ export type TranslationKey =
   | 'armoryLostOnMarkChangeConfirm'
   | 'armoryWeaponTag'
   | 'armoryWeaponTip'
-  | 'valMarkArmoryStale'
+  | 'valArmoryClosed'
   | 'transportCapacityLabel'
   | 'reaverLordPickLabel' | 'reaverLordChosenLabel' | 'reaverLordSearch' | 'iouPickLabel' | 'iouChosenLabel'
-  | 'noCustomisationOptions' | 'battleSetup' | 'armyDoctrine' | 'notAvailableInSkirmish' | 'onlyForArmiesWithMarkOf' | 'alliedNoObjectiveSecured' | 'deploymentUpgradeLabel' | 'deploymentUpgradeFull' | 'takenLabel'
+  | 'noCustomisationOptions' | 'battleSetup' | 'armyDoctrine' | 'notAvailableInSkirmish' | 'onlyForArmiesWithMarkOf' | 'alliedNoObjectiveSecured' | 'deploymentUpgradeLabel' | 'deploymentUpgradeFull' | 'ruleCountAtSize' | 'takenLabel'
   | 'legaciesNotAvailableWithArchetype' | 'secondLegacyNone' | 'secondLegacyUnlockedByTrait'
   | 'traitsForcedByLegacy'
   | 'chooseUpToTraitsPrefix' | 'chooseUpToTraitsSuffix' | 'csmTraitsKeywordNote' | 'traitSlotPrefix' | 'traitSlotSuffix'
@@ -172,13 +172,13 @@ export type TranslationKey =
   | 'viewingCopyOf' | 'editMyCopy'
   | 'filterByEvent' | 'filterAnyEvent' | 'filterClear' | 'noEventArmies'
   | 'valPointsToGo'
-  | 'valOverPointsLimit' | 'valWithinLimit' | 'valSelectionRequired' | 'prOrdersInfantry' | 'prOrdersVehicles' | 'prOrdersLegacy' | 'valSelectionIncomplete' | 'valSelectionOneListOnly' | 'valOnlyOneArmour' | 'valOnlyOneFamily' | 'valAbaddonMarks' | 'valMustSelectMark' | 'valPointsCapUnit' | 'valPilotScion' | 'valFreebladeSingle' | 'valUnitNeedsLegacy' | 'valUnitNeedsArchetype' | 'valSpecOpsVet' | 'valSpecOpsInfiltrator' | 'valWarbandVet' | 'valWhiteshields' | 'valDaemonkinMark' | 'valDaemonkinHq' | 'valDaemonkinBalance' | 'valDaemonkinAbility' | 'valPerHqCap' | 'valPoxwalkers' | 'valArchetypeNeedsLegacy' | 'valOnlyWithArchetype' | 'valTraitNeedsLegacy' | 'valSecondTraitGate' | 'valTraitSubChoice' | 'valThirdLegacy' | 'valLegacyMarkRestricted' | 'valChoiceNeedsKeyword' | 'valOnePerArmy' | 'valNeedsInArmy' | 'valOnePerArmyTotal' | 'valUpgradeOncePerArmy' | 'valChoiceOncePerArmy' | 'valUnitChoiceOncePerArmy' | 'valVariantOncePerArmy' | 'valDeployCap' | 'valEnhancementUnique' | 'valSpecialWeaponNoTeam' | 'valOneCtan' | 'valLegacyExtraSelection' | 'valJoinOtherFaction' | 'valPowersNotPsyker'
+  | 'valOverPointsLimit' | 'valWithinLimit' | 'valSelectionRequired' | 'prOrdersInfantry' | 'prOrdersVehicles' | 'prOrdersLegacy' | 'valSelectionIncomplete' | 'valSelectionOneListOnly' | 'valOnlyOneArmour' | 'valTooManyCopies' | 'valUniqueTwice' | 'armForAll' | 'armForAllHint' | 'valOnlyOneFamily' | 'valAbaddonMarks' | 'valMustSelectMark' | 'valPointsCapUnit' | 'valPilotScion' | 'valFreebladeSingle' | 'valUnitNeedsLegacy' | 'valUnitNeedsArchetype' | 'valSpecOpsVet' | 'valSpecOpsInfiltrator' | 'valWarbandVet' | 'valDaemonkinMark' | 'valDaemonkinHq' | 'valDaemonkinBalance' | 'valDaemonkinAbility' | 'valPerHqCap' | 'valPoxwalkers' | 'valArchetypeNeedsLegacy' | 'valOnlyWithArchetype' | 'valTraitNeedsLegacy' | 'valSecondTraitGate' | 'valTraitSubChoice' | 'valThirdLegacy' | 'valLegacyMarkRestricted' | 'valChoiceNeedsKeyword' | 'valOnePerArmy' | 'valNeedsInArmy' | 'valNeedsOtherInSlot' | 'valOnePerArmyTotal' | 'valUpgradeOncePerArmy' | 'valChoiceOncePerArmy' | 'valUnitChoiceOncePerArmy' | 'valVariantOncePerArmy' | 'valDeployCap' | 'valEnhancementUnique' | 'valSpecialWeaponNoTeam' | 'valOneCtan' | 'valLegacyExtraSelection' | 'valJoinOtherFaction' | 'valPowersNotPsyker'
   | 'valOnlyOneCharacterAttached' | 'valArchetypeUnitNotAllowed' | 'valUnitNotOpened' | 'valUnitNeedsChaosArchetype' | 'valEnforcerOneExtra' | 'valArchetypeAlliedOnly' | 'valArchetypeNotInAllowedList'
   | 'valArchetypeSlotNotAllowed' | 'valArchetypeMovement' | 'valArchetypeRequiresItem' | 'valArchetypeOneAssassin' | 'valArchetypeRequiresHqUnit' | 'valArchetypeRequiresHqUpgrade'
   | 'valArchetypeTroopsRatioCap' | 'valArchetypeRequiresEscort' | 'valArchetypeTroopsModelRatioCap'
   | 'valArchetypeNoVetAbilities' | 'valArchetypeHqNotAllowed' | 'valArchetypeForcedMarkConflict'
   | 'valNoLegacyAllowed' | 'valNoTraitsAllowed' | 'valChoiceMarkRestriction' | 'valOptionNotAvailableMark' | 'valOptionRequiresMark'
-  | 'valOptionRequiresArchetype' | 'valOptionRequiresChoice' | 'valInquisitorOneUpgrade' | 'valOptionOnlyInArmy' | 'val2ndLegacyRequiresTrait' | 'valAssassinSelectionRule'
+  | 'valOptionRequiresArchetype' | 'valOptionRequiresChoice' | 'valInquisitorOneUpgrade' | 'valOptionOnlyInArmy' | 'val2ndLegacyRequiresTrait' | 'valArchetypeMustUpgrade' | 'valOneDaemonWeapon' | 'valArchetypeAllowedWithItem' | 'valArchetypeUnitCap' | 'valArchetypeExarchPowers' | 'valTraitsNotTogether' | 'valTraitNeedsTwoLegacies' | 'valAssassinSelectionRule'
   | 'valNeedAtLeastSlot' | 'valSummoningNoMandatoryAop' | 'valSkirmishHqOncePerArmy' | 'valTroopsRatioFail' | 'valTroopsRatioOk'
   | 'valSkirmishNoFreeSlots'
  
@@ -189,7 +189,7 @@ export type TranslationKey =
   | 'valSkirmishArmourSaveBase' | 'valSkirmishInvSaveBase' | 'valSkirmishToughnessBase'
   | 'valSkirmishDamageGain' | 'valSkirmishDamageBase' | 'valPerNExceeded' | 'valFixedMaxExceeded' | 'valDisjointSquadSize'
   | 'valRatioPerNExceeded' | 'valCrossGroupPoolExceeded' | 'valMustPickWeapon' | 'valLowEpicOnly' | 'valLowExceeds33' | 'valLowOk'
-  | 'valPlatoonLinkedCount' | 'valPlatoonUnlinkedInfantry' | 'valSlotOverMax' | 'valUsingAops' | 'valSecondAopNeedsFull' | 'valAlliedNeedAtLeast'
+  | 'valPlatoonLinkedCount' | 'valPlatoonUnlinked' | 'valSlotOverMax' | 'valUsingAops' | 'valSecondAopNeedsFull' | 'valAlliedNeedAtLeast'
   | 'valAlliedDetachmentPrefix' | 'valAlliedTransportOverMax' | 'valAlliedSlotNotAllowed' | 'valAlliedSlotOverMax' | 'valAlliedRatioExceedsTroops'
   | 'valMarkNotAllowedHq' | 'valLockedMarkIncompatibleHq'
   | 'valOnlyTwoTraits' | 'valSectorLordAcolytes' | 'valScarabsAsTroopsCap' | 'valUnitNotInCodex' | 'valUnitRemovedFromCodex' | 'valMinistorumThirdTraitPerUnit'
@@ -202,7 +202,7 @@ export type TranslationKey =
   | 'valOrdoMinorisExcess'
   | 'valHenchmanWarbandCap' | 'valHenchmanWarbandCapLord' | 'valHenchmanWarbandCapMajoris' | 'valBroughtMin' | 'valBroughtMax' | 'valBroughtOrphan' | 'broughtNeedsBringer' | 'broughtFull' | 'broughtByLabel' | 'valNavyWarbandPerTrader' | 'valSectorProtectorWarbandMin'
   | 'valCsmLegacyKhorne' | 'valCsmLegacyUnitRestrict'
-  | 'valSm1stCompanyHonorGuardMin' | 'valSm1stCompanyHonorGuardSquadron' | 'valSm1stCompanyForbidden' | 'valSmForlornBrothers' | 'valSmExpandedArmory'
+  | 'valSm1stCompanyHonorGuardMin' | 'valSm1stCompanyHonorGuardSquadron' | 'valSmExpandedArmory'
   | 'valSmOneCaptain' | 'valSmOneMasterOfSanctity' | 'valSmOneChiefLibrarian'
   | 'valDeCoordRaidTraitCoven' | 'valDeCoordRaidTraitKabal' | 'valDeCoordRaidTraitCult'
   // Social modal tabs
@@ -808,6 +808,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     referenceModelTag: 'reference',
     gfFocusGone: 'That game is no longer open (it was matched, cancelled or has passed). Here are the open ones.',
     armReasonCap: 'Limit reached ({n})',
+    armForAll: 'all',
+    armForAllHint: 'One for every model ({n})',
     armReasonUnique: 'Unique: another unit in the army already has it',
     armReasonKustom: 'This unit already has its Kustom job',
     armReasonUnwieldy: 'The model already carries an Unwieldy item',
@@ -881,7 +883,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     transportCapacityLabel: 'Transport',
     armoryLostOnDowngradeConfirm: 'Only the upgraded model has access to the Armory, so removing the upgrade also REMOVES the {count} item(s) bought for it: {items}. Continue?',
     armoryLostOnMarkChangeConfirm: 'A Mark\'s Armoury is only open while the unit carries that Mark, so this change also REMOVES the {count} item(s) bought from it: {items}. Continue?',
-    valMarkArmoryStale: '{unit}: {items} come from a Mark armoury the unit no longer has the Mark for. Remove them or give the unit that Mark again.',
+    valArmoryClosed: '{unit}: {items} can no longer be bought: the Mark, Legacy, Trait or archetype that opened that Armory is not selected any more. Remove them or select it again.',
     armoryWeaponTag: 'Armory',
     armoryWeaponTip: 'Bought from the Armory. A model fires all the weapons on its datasheet OR one Armory weapon, and only one Armory weapon can give it extra attacks.',
     campaign: 'Campaign',
@@ -911,6 +913,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     alliedNoObjectiveSecured: "Not in an allied detachment: allied units can never use “Objective secured!” (Core Rules, Allies).",
     deploymentUpgradeLabel: 'Set up with {ability} ({rule}) — +{pts} pts',
     deploymentUpgradeFull: 'Army limit reached at this game size',
+    ruleCountAtSize: '{n} at {pts} points',
     takenLabel: 'already taken in this army',
     legaciesNotAvailableWithArchetype: 'Legacies not available with archetype',
     secondLegacyNone: '— 2nd Legacy (none) —',
@@ -1298,6 +1301,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSelectionOneListOnly: '{unit}: "{header}" — take the weapons from ONE of the two lists, not both (two arms).',
     valOnlyOneArmour: '{unit}: only one armour per model ({armours}).',
     valOnlyOneFamily: '{unit}: only one {family} per model ({items}).',
+    valTooManyCopies: '{unit}: {n} × {item}, but only {max} of its models can carry one.',
+    valUniqueTwice: '{item} is unique: {n} in the army ({units}), {max} allowed.',
     valAbaddonMarks: 'Abaddon\'s Chosen: four HQ selections must each have a different Mark of Chaos ({n} different so far).',
     valMustSelectMark: '{scope}: {unit} must select the Mark of {mark}.',
     valPointsCapUnit: '{unit}: only {cap} allowed at {pts} points (one for each full {step}); the list has {n}.',
@@ -1307,8 +1312,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valUnitNeedsArchetype: '{unit} can only be selected with the {archetype} archetype.',
     valSpecOpsVet: 'Special Operations: Cultists need 2 veteran abilities (have {n}).',
     valSpecOpsInfiltrator: 'Special Operations: Cultists must include the "Infiltrator" ability.',
-    valWarbandVet: 'Legionnaire Warband: {unit} must have at least 1 veteran ability (Marks of Chaos do not count).',
-    valWhiteshields: 'Whiteshields: only 1 other Troop selection per Conscript Infantry Platoon (have {n} other Troops, {platoons} Conscript Infantry Platoon).',
+    valWarbandVet: '{archetype}: {unit} must have at least 1 veteran ability (Marks of Chaos do not count).',
     valDaemonkinMark: 'Daemonkin: all units must share the same Chaos Mark (found: {marks}).',
     valDaemonkinHq: 'Daemonkin: requires at least 1 HQ from each Codex (CSM and Daemons).',
     valDaemonkinBalance: 'Daemonkin: {more} has {n} more unit(s) than {less} — max difference is 1.',
@@ -1325,6 +1329,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valChoiceNeedsKeyword: '{unit}: "{option}" needs the {keyword} keyword — remove it.',
     valOnePerArmy: '{unit}: only 1 allowed per army (have {n}).',
     valNeedsInArmy: '{unit}: can not be selected without {needs} in the army.',
+    valNeedsOtherInSlot: '{unit}: can only be selected if at least one other {slot} unit is taken.',
     valOnePerArmyTotal: '{units}: only 1 allowed per army in total (have {n}).',
     valUpgradeOncePerArmy: '{unit}: only 1 may take this upgrade per army (have {n}): {option}',
     valChoiceOncePerArmy: 'Only 1 "{option}" is allowed per army (have {n}).',
@@ -1353,7 +1358,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valArchetypeTroopsRatioCap: 'Archetype "{archetype}": only {allowed} other Troop selection(s) allowed (have {have}) for {anchorCount} {anchorUnit}.',
     valArchetypeRequiresEscort: 'Archetype "{archetype}": each {troopsUnit} taken as Troops needs an accompanying {escortUnit} (have {troopsCount} {troopsUnit}, {escortCount} {escortUnit}).',
     valArchetypeTroopsModelRatioCap: 'Archetype "{archetype}": only {allowed} {cappedUnit} unit(s) may count as Troops (have {have}) for {sourceModels} {sourceUnits} model(s) (1 per {modelsPerUnit}).',
-    valArchetypeNoVetAbilities: 'Legionnaire Warband: {unit} has no veteran abilities and cannot be included.',
+    valArchetypeNoVetAbilities: '{archetype}: {unit} has no veteran abilities and cannot be included.',
     valArchetypeHqNotAllowed: 'Archetype "{archetype}": {unit} cannot be HQ (only {allowed}).',
     valArchetypeForcedMarkConflict: 'Archetype "{archetype}": {unit} has a locked mark ({lockedMark}) incompatible with {forcedMark}.',
     valNoLegacyAllowed: 'Archetype "{archetype}": no Legacy is allowed.',
@@ -1366,6 +1371,13 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valInquisitorOneUpgrade: '{unit}: an Inquisitor may be upgraded to a Priest OR a Psyker, not both.',
     valOptionOnlyInArmy: '{unit}: "{header}" is only available in a {keyword} army — deselect one.',
     val2ndLegacyRequiresTrait: '2nd Legacy requires the second-legion trait to be active.',
+    valArchetypeMustUpgrade: "{archetype}: {unit} must be upgraded to {upgrade}.",
+    valOneDaemonWeapon: "{trait}: one model of the army must have the \"Daemon weapon\" equipment (the list has {n}).",
+    valArchetypeAllowedWithItem: "Archetype \"{archetype}\": {unit} is not in the allowed unit list and does not carry \"{item}\".",
+    valArchetypeUnitCap: "Archetype \"{archetype}\": only {max}x {units} (the list has {n}).",
+    valArchetypeExarchPowers: "Archetype \"{archetype}\": the Exarch of {unit} must gain {need} Exarch powers (it has {n}).",
+    valTraitsNotTogether: "{a} can't be combined with {b}.",
+    valTraitNeedsTwoLegacies: "{trait}: the army must select a second Legacy.",
     valAssassinSelectionRule: '"{ruleName}": select either a single Assassin (Callidus/Culexus/Eversor/Vindicare) or one of each — no other combination.',
     valNeedAtLeastSlot: 'Need at least {min} {slot} (have {used}).',
     valSummoningNoMandatoryAop: 'Summoning: Chaos Daemons units cannot fill mandatory AOP selections, so your Daemon {slot} does not count towards the minimum. The Daemonkin archetype ignores this rule.',
@@ -1402,7 +1414,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valLowExceeds33: 'Lords of War exceed 33% of points ({pts}/{cap}).',
     valLowOk: 'Lords of War: {pts} pts (≤33% = {cap}).',
     valPlatoonLinkedCount: '{pcs}: {count} linked {member} (allowed {min}-{max}).',
-    valPlatoonUnlinkedInfantry: '{count} Infantry Squad(s) are not linked to a Platoon Command Squad — every Infantry Squad must belong to a platoon (2-5 per Platoon Command Squad). Add a Platoon Command Squad, then pick it in the "↳ Platoon" dropdown on each squad.',
+    valPlatoonUnlinked: '{count}x {member} not linked to a Platoon Command Squad — its datasheet says it can\'t be selected without one ({min}-{max} per Platoon Command Squad). Add a Platoon Command Squad, then pick it in the "↳ Platoon" dropdown on the unit.',
     valSlotOverMax: '{slot} over maximum ({used}/{max}).',
     valUsingAops: 'Using {n} AOPs.',
     valSecondAopNeedsFull: 'A second AOP only opens once the whole first one is filled: {list} (slots this army has no unit for count as filled; Transports, Fortifications and Flyers do not have to be).',
@@ -1453,10 +1465,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valNavyWarbandPerTrader: 'Henchman Warband: each Rogue Trader may select a single Warband ({warbands} Warbands, {traders} Rogue Traders).',
     valCsmLegacyKhorne: '{armory} armory — "{item}": only for models with the Mark of Khorne ({unit} has Mark of {mark}).',
     valCsmLegacyUnitRestrict: '{armory} armory — "{item}": {restriction} (cannot be equipped on {unit}).',
-    valSm1stCompanyForbidden: '1st Company: "{unit}" is not allowed in this archetype.',
     valSm1stCompanyHonorGuardMin: '1st Company: an Honor Guard squad needs at least 5 models (it has {n}).',
     valSm1stCompanyHonorGuardSquadron: '1st Company: an Honor Guard unit can never use Squadron. The Wolf Guard upgrade also gives Bodyguard and Command Squad, which it can use.',
-    valSmForlornBrothers: 'Forlorn Brothers: "{unit}" requires the "Black Rage" equipment (Blood Angels Legacy) or must be a Dreadnought/transport.',
     valSmExpandedArmory: 'Expanded Armory: {unit} has items from multiple legacy armories. Each unit may only use one.',
     valSmOneCaptain: 'Only one Captain or Captain Dreadnought per army.',
     valSmOneMasterOfSanctity: 'Only one Master of Sanctity or Chaplain Dreadnought per army.',
@@ -2110,6 +2120,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     referenceModelTag: 'Referenz',
     gfFocusGone: 'Dieses Spiel ist nicht mehr offen (vergeben, abgesagt oder vorbei). Hier die offenen.',
     armReasonCap: 'Limit erreicht ({n})',
+    armForAll: 'alle',
+    armForAllHint: 'Eines für jedes Modell ({n})',
     armReasonUnique: 'Einzigartig: eine andere Einheit der Armee hat es schon',
     armReasonKustom: 'Diese Einheit hat ihren Kustom job schon',
     armReasonUnwieldy: 'Das Modell trägt schon einen Unwieldy-Gegenstand',
@@ -2183,7 +2195,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     transportCapacityLabel: 'Transport',
     armoryLostOnDowngradeConfirm: 'Nur das verbesserte Modell hat Zugriff auf die Armory. Wird die Verbesserung entfernt, verschwinden auch die {count} dafür gekauften Gegenstände: {items}. Fortfahren?',
     armoryLostOnMarkChangeConfirm: 'Die Rüstkammer eines Mals steht nur offen, solange die Einheit dieses Mal trägt. Diese Änderung ENTFERNT daher auch die {count} daraus gekauften Gegenstände: {items}. Fortfahren?',
-    valMarkArmoryStale: '{unit}: {items} stammen aus einer Mal-Rüstkammer, deren Mal die Einheit nicht mehr trägt. Entferne sie oder gib der Einheit das Mal zurück.',
+    valArmoryClosed: '{unit}: {items} kann nicht mehr gekauft werden: Das Mal, die Legacy, das Merkmal oder der Archetyp, der diese Rüstkammer geöffnet hat, ist nicht mehr gewählt. Entferne es oder wähle es wieder.',
     armoryWeaponTag: 'Armory',
     armoryWeaponTip: 'Aus der Armory gekauft. Ein Modell schießt mit allen Waffen seines Datenblatts ODER mit einer Armory-Waffe, und nur eine Armory-Waffe kann ihm Extra Attacks geben.',
     campaign: 'Feldzug',
@@ -2213,6 +2225,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     alliedNoObjectiveSecured: "Nicht in einer verbündeten Abordnung: verbündete Einheiten können „Objective secured!“ nie nutzen (Core Rules, Allies).",
     deploymentUpgradeLabel: 'Aufstellen mit {ability} ({rule}) — +{pts} Pkt.',
     deploymentUpgradeFull: 'Armeelimit bei dieser Spielgröße erreicht',
+    ruleCountAtSize: '{n} bei {pts} Punkten',
     takenLabel: 'in dieser Armee bereits vergeben',
     legaciesNotAvailableWithArchetype: 'Vermächtnisse nicht verfügbar mit Archetyp',
     secondLegacyNone: '— 2. Vermächtnis (keines) —',
@@ -2598,6 +2611,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSelectionOneListOnly: '{unit}: „{header}" — Waffen aus EINER der beiden Listen wählen, nicht aus beiden (zwei Arme).',
     valOnlyOneArmour: '{unit}: nur eine Rüstung pro Modell ({armours}).',
     valOnlyOneFamily: '{unit}: nur ein(e) {family} pro Modell ({items}).',
+    valTooManyCopies: '{unit}: {n} × {item}, aber nur {max} Modell(e) können es tragen.',
+    valUniqueTwice: '{item} ist einzigartig: {n} in der Armee ({units}), {max} erlaubt.',
     valAbaddonMarks: 'Abaddon\'s Chosen: Vier HQ-Auswahlen müssen jeweils eine andere Mark of Chaos haben (bisher {n} verschiedene).',
     valMustSelectMark: '{scope}: {unit} muss die Mark of {mark} wählen.',
     valPointsCapUnit: '{unit}: nur {cap} bei {pts} Punkten erlaubt (eine je volle {step}); die Liste hat {n}.',
@@ -2607,8 +2622,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valUnitNeedsArchetype: '{unit} kann nur mit dem Archetyp {archetype} gewählt werden.',
     valSpecOpsVet: 'Special Operations: Cultists brauchen 2 Veteranenfähigkeiten (haben {n}).',
     valSpecOpsInfiltrator: 'Special Operations: Cultists müssen die Fähigkeit „Infiltrator“ haben.',
-    valWarbandVet: 'Legionnaire Warband: {unit} braucht mindestens 1 Veteranenfähigkeit (Marks of Chaos zählen nicht).',
-    valWhiteshields: 'Whiteshields: nur 1 andere Troop-Auswahl pro Conscript Infantry Platoon ({n} andere Troops, {platoons} Conscript Infantry Platoon).',
+    valWarbandVet: '{archetype}: {unit} braucht mindestens 1 Veteranenfähigkeit (Marks of Chaos zählen nicht).',
     valDaemonkinMark: 'Daemonkin: Alle Einheiten müssen dieselbe Chaos Mark haben (gefunden: {marks}).',
     valDaemonkinHq: 'Daemonkin: benötigt mindestens 1 HQ aus jedem Codex (CSM und Daemons).',
     valDaemonkinBalance: 'Daemonkin: {more} hat {n} Einheit(en) mehr als {less} — höchstens 1 Unterschied.',
@@ -2625,6 +2639,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valChoiceNeedsKeyword: '{unit}: „{option}“ benötigt das Keyword {keyword} — entferne es.',
     valOnePerArmy: '{unit}: nur 1 pro Armee erlaubt (hast {n}).',
     valNeedsInArmy: '{unit}: kann nicht ohne {needs} in der Armee gewählt werden.',
+    valNeedsOtherInSlot: '{unit}: nur wählbar, wenn mindestens eine andere {slot}-Einheit aufgestellt wird.',
     valOnePerArmyTotal: '{units}: insgesamt nur 1 pro Armee erlaubt (hast {n}).',
     valUpgradeOncePerArmy: '{unit}: Nur 1 darf diese Aufwertung pro Armee nehmen (hast {n}): {option}',
     valChoiceOncePerArmy: 'Nur 1 „{option}“ pro Armee erlaubt (hast {n}).',
@@ -2653,7 +2668,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valArchetypeTroopsRatioCap: 'Archetyp „{archetype}": nur {allowed} weitere Truppen-Auswahl(en) erlaubt (haben {have}) für {anchorCount} {anchorUnit}.',
     valArchetypeRequiresEscort: 'Archetyp „{archetype}": jede(r) {troopsUnit} als Truppen benötigt eine begleitende {escortUnit} (haben {troopsCount} {troopsUnit}, {escortCount} {escortUnit}).',
     valArchetypeTroopsModelRatioCap: 'Archetyp „{archetype}": nur {allowed} {cappedUnit}-Einheit(en) dürfen als Truppen zählen (haben {have}) für {sourceModels} {sourceUnits}-Modell(e) (1 pro {modelsPerUnit}).',
-    valArchetypeNoVetAbilities: 'Legionnaire Warband: {unit} hat keine Veteranenfähigkeiten und kann nicht aufgenommen werden.',
+    valArchetypeNoVetAbilities: '{archetype}: {unit} hat keine Veteranenfähigkeiten und kann nicht aufgenommen werden.',
     valArchetypeHqNotAllowed: 'Archetyp „{archetype}": {unit} darf nicht HQ sein (nur {allowed}).',
     valArchetypeForcedMarkConflict: 'Archetyp „{archetype}": {unit} hat ein gesperrtes Mal ({lockedMark}), unvereinbar mit {forcedMark}.',
     valNoLegacyAllowed: 'Archetyp „{archetype}": kein Legacy erlaubt.',
@@ -2666,6 +2681,13 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valInquisitorOneUpgrade: '{unit}: ein Inquisitor darf zum Priester ODER zum Psioniker aufgewertet werden, nicht zu beidem.',
     valOptionOnlyInArmy: '{unit}: „{header}" ist nur in einer {keyword}-Armee verfügbar — bitte abwählen.',
     val2ndLegacyRequiresTrait: '2. Legacy erfordert die aktivierte Eigenschaft der zweiten Legion.',
+    valArchetypeMustUpgrade: "{archetype}: {unit} muss zu {upgrade} aufgewertet werden.",
+    valOneDaemonWeapon: "{trait}: Ein Modell der Armee muss die Ausrüstung „Daemon weapon“ haben (die Liste hat {n}).",
+    valArchetypeAllowedWithItem: "Archetyp „{archetype}“: {unit} steht nicht auf der erlaubten Einheitenliste und trägt „{item}“ nicht.",
+    valArchetypeUnitCap: "Archetyp „{archetype}“: nur {max}x {units} (die Liste hat {n}).",
+    valArchetypeExarchPowers: "Archetyp „{archetype}“: Der Exarch von {unit} muss {need} Exarch Powers erhalten (hat {n}).",
+    valTraitsNotTogether: "{a} kann nicht mit {b} kombiniert werden.",
+    valTraitNeedsTwoLegacies: "{trait}: Die Armee muss ein zweites Legacy wählen.",
     valAssassinSelectionRule: '„{ruleName}": wähle entweder einen einzelnen Assassinen (Callidus/Culexus/Eversor/Vindicare) oder einen von jedem — keine andere Kombination.',
     valNeedAtLeastSlot: 'Mindestens {min} {slot} benötigt (haben {used}).',
     valSummoningNoMandatoryAop: 'Beschwörung: Einheiten aus dem Chaos-Daemons-Codex können keine PFLICHT-Slots der AOP füllen, dein Dämonen-{slot} zählt also nicht zum Minimum. Der Archetyp Daemonkin ignoriert diese Regel.',
@@ -2702,7 +2724,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valLowExceeds33: 'Lords of War überschreiten 33% der Punkte ({pts}/{cap}).',
     valLowOk: 'Lords of War: {pts} Pkt (≤33% = {cap}).',
     valPlatoonLinkedCount: '{pcs}: {count} verknüpfte {member} (erlaubt {min}-{max}).',
-    valPlatoonUnlinkedInfantry: '{count} Infanterietrupp(s) sind mit keinem Zugkommandotrupp verknüpft — jeder Infanterietrupp muss zu einem Zug gehören (2-5 pro Zugkommandotrupp). Stelle einen Zugkommandotrupp auf und wähle ihn dann im Feld „↳ Zug" jedes Trupps aus.',
+    valPlatoonUnlinked: '{count}x {member} ohne Verknüpfung mit einem Platoon Command Squad — laut Datenblatt nicht ohne eines wählbar ({min}-{max} pro Platoon Command Squad). Stelle ein Platoon Command Squad auf und wähle es dann im Feld „↳ Zug“ der Einheit aus.',
     valSlotOverMax: '{slot} über Maximum ({used}/{max}).',
     valUsingAops: 'Verwendet {n} AOPs.',
     valSecondAopNeedsFull: 'Ein zweiter AOP öffnet sich erst, wenn der gesamte erste gefüllt ist: {list} (Plätze, für die diese Armee keine Einheit hat, gelten als gefüllt; Transporter, Festungen und Flieger müssen nicht gefüllt sein).',
@@ -2753,10 +2775,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valNavyWarbandPerTrader: 'Gefolgsleute-Warband: Jeder Rogue Trader darf nur eine Warband wählen ({warbands} Warbands, {traders} Rogue Trader).',
     valCsmLegacyKhorne: '{armory}-Rüstkammer — „{item}": nur für Modelle mit der Mark des Khorne ({unit} hat Mark des {mark}).',
     valCsmLegacyUnitRestrict: '{armory}-Rüstkammer — „{item}": {restriction} (nicht ausrüstbar für {unit}).',
-    valSm1stCompanyForbidden: '1. Kompanie: „{unit}" ist in diesem Archetyp nicht erlaubt.',
     valSm1stCompanyHonorGuardMin: '1. Kompanie: Eine Honor-Guard-Einheit braucht mindestens 5 Modelle (hat {n}).',
     valSm1stCompanyHonorGuardSquadron: '1. Kompanie: Eine Honor-Guard-Einheit darf nie Squadron nutzen. Das Wolf-Guard-Upgrade gibt auch Bodyguard und Command Squad, die sie nutzen darf.',
-    valSmForlornBrothers: 'Verlorene Brüder: „{unit}" benötigt das Ausrüstungsstück „Schwarze Wut" (Blood-Angels-Vermächtnis) oder muss ein Dreadnought/Transport sein.',
     valSmExpandedArmory: 'Erweiterte Rüstkammer: {unit} hat Gegenstände aus mehreren Legionsrüstkammern. Jede Einheit darf nur eine verwenden.',
     valSmOneCaptain: 'Nur ein Captain oder Dreadnought-Captain pro Armee.',
     valSmOneMasterOfSanctity: 'Nur ein Meister der Heiligkeit oder Kaplan-Dreadnought pro Armee.',
@@ -3410,6 +3430,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     referenceModelTag: 'referencia',
     gfFocusGone: 'Esa partida ya no está abierta (se emparejó, se canceló o ya pasó). Aquí están las abiertas.',
     armReasonCap: 'Límite alcanzado ({n})',
+    armForAll: 'todos',
+    armForAllHint: 'Uno para cada modelo ({n})',
     armReasonUnique: 'Único: otra unidad del ejército ya lo tiene',
     armReasonKustom: 'Esta unidad ya tiene su Kustom job',
     armReasonUnwieldy: 'El modelo ya lleva un objeto Unwieldy',
@@ -3483,7 +3505,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     transportCapacityLabel: 'Transporte',
     armoryLostOnDowngradeConfirm: 'Solo el modelo mejorado tiene acceso a la armería, así que quitar la mejora ELIMINA también los {count} objeto(s) comprados para él: {items}. ¿Continuar?',
     armoryLostOnMarkChangeConfirm: 'La armería de una Marca solo está abierta mientras la unidad lleva esa Marca, así que este cambio ELIMINA también los {count} objeto(s) comprados en ella: {items}. ¿Continuar?',
-    valMarkArmoryStale: '{unit}: {items} vienen de una armería de Marca que la unidad ya no tiene. Quítalos o devuélvele esa Marca.',
+    valArmoryClosed: '{unit}: {items} ya no se puede comprar: la Marca, el Legado, el Rasgo o el arquetipo que abría esa armería ya no está elegido. Quítalo o vuelve a elegirlo.',
     armoryWeaponTag: 'Armería',
     armoryWeaponTip: 'Comprada en la armería. Un modelo dispara con todas las armas de su hoja O con una arma de armería, y solo una arma de armería puede darle ataques extra.',
     campaign: 'Campaña',
@@ -3513,6 +3535,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     alliedNoObjectiveSecured: "No en un destacamento aliado: las unidades aliadas nunca pueden usar «Objective secured!» (Core Rules, Allies).",
     deploymentUpgradeLabel: 'Desplegar con {ability} ({rule}) — +{pts} ptos',
     deploymentUpgradeFull: 'Límite del ejército alcanzado para este tamaño de partida',
+    ruleCountAtSize: '{n} a {pts} puntos',
     takenLabel: 'ya cogida en este ejército',
     legaciesNotAvailableWithArchetype: 'Legados no disponibles con el arquetipo',
     secondLegacyNone: '— 2º Legado (ninguno) —',
@@ -3898,6 +3921,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSelectionOneListOnly: '{unit}: "{header}" — elige las armas de UNA de las dos listas, no de ambas (dos brazos).',
     valOnlyOneArmour: '{unit}: solo una armadura por modelo ({armours}).',
     valOnlyOneFamily: '{unit}: solo un {family} por modelo ({items}).',
+    valTooManyCopies: '{unit}: {n} × {item}, pero solo {max} de sus modelos pueden llevarlo.',
+    valUniqueTwice: '{item} es único: {n} en el ejército ({units}), se permite {max}.',
     valAbaddonMarks: 'Abaddon\'s Chosen: cuatro selecciones de HQ deben tener cada una una Mark of Chaos distinta (de momento {n} distintas).',
     valMustSelectMark: '{scope}: {unit} debe elegir la Mark of {mark}.',
     valPointsCapUnit: '{unit}: solo se permiten {cap} a {pts} puntos (una por cada {step} completos); la lista tiene {n}.',
@@ -3907,8 +3932,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valUnitNeedsArchetype: '{unit} solo se puede elegir con el arquetipo {archetype}.',
     valSpecOpsVet: 'Special Operations: los Cultists necesitan 2 habilidades de veterano (tienen {n}).',
     valSpecOpsInfiltrator: 'Special Operations: los Cultists deben incluir la habilidad «Infiltrator».',
-    valWarbandVet: 'Legionnaire Warband: {unit} debe tener al menos 1 habilidad de veterano (las Marks of Chaos no cuentan).',
-    valWhiteshields: 'Whiteshields: solo 1 otra selección de Troops por cada Conscript Infantry Platoon (hay {n} Troops distintas y {platoons} Conscript Infantry Platoon).',
+    valWarbandVet: '{archetype}: {unit} debe tener al menos 1 habilidad de veterano (las Marks of Chaos no cuentan).',
     valDaemonkinMark: 'Daemonkin: todas las unidades deben compartir la misma Chaos Mark (hay: {marks}).',
     valDaemonkinHq: 'Daemonkin: requiere al menos 1 HQ de cada Codex (CSM y Daemons).',
     valDaemonkinBalance: 'Daemonkin: {more} tiene {n} unidad(es) más que {less}; la diferencia máxima es 1.',
@@ -3925,6 +3949,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valChoiceNeedsKeyword: '{unit}: «{option}» necesita la keyword {keyword}; quítalo.',
     valOnePerArmy: '{unit}: solo 1 por ejército (tienes {n}).',
     valNeedsInArmy: '{unit}: no se puede elegir sin {needs} en el ejército.',
+    valNeedsOtherInSlot: '{unit}: solo se puede elegir si se lleva al menos otra unidad de {slot}.',
     valOnePerArmyTotal: '{units}: solo 1 por ejército en total (tienes {n}).',
     valUpgradeOncePerArmy: '{unit}: solo 1 puede tomar esta mejora por ejército (tienes {n}): {option}',
     valChoiceOncePerArmy: 'Solo se permite 1 «{option}» por ejército (tienes {n}).',
@@ -3953,7 +3978,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valArchetypeTroopsRatioCap: 'Arquetipo "{archetype}": solo {allowed} selección(es) de Tropas adicionales permitidas (tienes {have}) por {anchorCount} {anchorUnit}.',
     valArchetypeRequiresEscort: 'Arquetipo "{archetype}": cada {troopsUnit} elegido como Tropas necesita un {escortUnit} acompañante (tienes {troopsCount} {troopsUnit}, {escortCount} {escortUnit}).',
     valArchetypeTroopsModelRatioCap: 'Arquetipo "{archetype}": solo {allowed} unidad(es) de {cappedUnit} pueden contar como Tropas (tienes {have}) por {sourceModels} modelo(s) de {sourceUnits} (1 por {modelsPerUnit}).',
-    valArchetypeNoVetAbilities: 'Legionnaire Warband: {unit} no tiene habilidades veteranas y no puede incluirse.',
+    valArchetypeNoVetAbilities: '{archetype}: {unit} no tiene habilidades veteranas y no puede incluirse.',
     valArchetypeHqNotAllowed: 'Arquetipo "{archetype}": {unit} no puede ser HQ (solo {allowed}).',
     valArchetypeForcedMarkConflict: 'Arquetipo "{archetype}": {unit} tiene una marca bloqueada ({lockedMark}) incompatible con {forcedMark}.',
     valNoLegacyAllowed: 'Arquetipo "{archetype}": no se permite ningún Legado.',
@@ -3966,6 +3991,13 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valInquisitorOneUpgrade: '{unit}: un Inquisidor puede mejorarse a Sacerdote O a Psíquico, no a los dos.',
     valOptionOnlyInArmy: '{unit}: "{header}" solo está disponible en un ejército {keyword} — deselecciónalo.',
     val2ndLegacyRequiresTrait: 'El 2º Legado requiere que el rasgo de la segunda legión esté activo.',
+    valArchetypeMustUpgrade: "{archetype}: {unit} debe mejorarse a {upgrade}.",
+    valOneDaemonWeapon: "{trait}: una miniatura del ejército debe llevar el equipo \"Daemon weapon\" (la lista tiene {n}).",
+    valArchetypeAllowedWithItem: "Arquetipo \"{archetype}\": {unit} no está en la lista de unidades permitidas y no lleva \"{item}\".",
+    valArchetypeUnitCap: "Arquetipo \"{archetype}\": solo {max}x {units} (la lista tiene {n}).",
+    valArchetypeExarchPowers: "Arquetipo \"{archetype}\": el Exarch de {unit} debe tener {need} Exarch powers (tiene {n}).",
+    valTraitsNotTogether: "{a} no se puede combinar con {b}.",
+    valTraitNeedsTwoLegacies: "{trait}: el ejército debe elegir un segundo Legado.",
     valAssassinSelectionRule: '"{ruleName}": elige un solo Asesino (Callidus/Culexus/Eversor/Vindicare) o uno de cada uno — ninguna otra combinación.',
     valNeedAtLeastSlot: 'Se necesitan al menos {min} {slot} (tienes {used}).',
     valSummoningNoMandatoryAop: 'Invocación: las unidades de Chaos Daemons no pueden cubrir selecciones obligatorias del AOP, así que tu {slot} demoníaco no cuenta para el mínimo. El arquetipo Daemonkin ignora esta regla.',
@@ -4002,7 +4034,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valLowExceeds33: 'Los Lords of War exceden el 33% de los puntos ({pts}/{cap}).',
     valLowOk: 'Lords of War: {pts} pts (≤33% = {cap}).',
     valPlatoonLinkedCount: '{pcs}: {count} {member} vinculados (permitido {min}-{max}).',
-    valPlatoonUnlinkedInfantry: '{count} Escuadra(s) de Infantería sin vincular a un Escuadrón de Mando de Pelotón — toda Escuadra de Infantería debe pertenecer a un pelotón (2-5 por Escuadrón de Mando). Añade un Escuadrón de Mando de Pelotón y elígelo en el desplegable "↳ Pelotón" de cada escuadra.',
+    valPlatoonUnlinked: '{count}x {member} sin vincular a un Platoon Command Squad — su hoja dice que no se puede elegir sin uno ({min}-{max} por Platoon Command Squad). Añade un Platoon Command Squad y elígelo en el desplegable "↳ Pelotón" de la unidad.',
     valSlotOverMax: '{slot} por encima del máximo ({used}/{max}).',
     valUsingAops: 'Usando {n} AOPs.',
     valSecondAopNeedsFull: 'Un segundo AOP solo se abre cuando el primero está completo: {list} (los huecos para los que este ejército no tiene unidad cuentan como llenos; Transportes, Fortificaciones y Voladores no hace falta llenarlos).',
@@ -4053,10 +4085,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valNavyWarbandPerTrader: 'Séquito: cada Rogue Trader puede elegir una sola banda ({warbands} bandas, {traders} Rogue Traders).',
     valCsmLegacyKhorne: 'Armería {armory} — "{item}": solo para modelos con la Marca de Khorne ({unit} tiene Marca de {mark}).',
     valCsmLegacyUnitRestrict: 'Armería {armory} — "{item}": {restriction} (no se puede equipar en {unit}).',
-    valSm1stCompanyForbidden: '1.ª Compañía: "{unit}" no está permitida en este arquetipo.',
     valSm1stCompanyHonorGuardMin: '1.ª Compañía: una escuadra de Honor Guard necesita al menos 5 modelos (tiene {n}).',
     valSm1stCompanyHonorGuardSquadron: '1.ª Compañía: una unidad de Honor Guard nunca puede usar Squadron. La mejora Wolf Guard también da Bodyguard y Command Squad, que sí puede usar.',
-    valSmForlornBrothers: 'Hermanos Perdidos: "{unit}" requiere el equipo "Black Rage" (Legado Blood Angels) o debe ser un Dreadnought/transporte.',
     valSmExpandedArmory: 'Armería Ampliada: {unit} tiene objetos de varias armerías de legión. Cada unidad solo puede usar una.',
     valSmOneCaptain: 'Solo un Captain o Captain Dreadnought por ejército.',
     valSmOneMasterOfSanctity: 'Solo un Master of Sanctity o Chaplain Dreadnought por ejército.',

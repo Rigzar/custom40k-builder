@@ -150,6 +150,13 @@ export function advisorExemptIds(
 }
 
 /**
+ * Summoning (Chaos Space Marines Index): "Chaos Daemons can not be used to fulfill mandatory AOP selections". The books an AOP MINIMUM does not count, for
+ * a detachment of this codex: the main army or an allied one. Daemonkin "ignores the Summoning rule".
+ */
+export const summoningExclusions = (codexFaction: string, archetype: string | null | undefined): string[] | undefined =>
+  codexFaction === 'Chaos Space Marines' && archetype !== 'Daemonkin' ? ['chaos_daemons'] : undefined;
+
+/**
  * How many slots of `slot` the roster occupies. Exported because SlotPanel draws the same number
  * on screen: it used to keep its own copy, the two drifted, and the panel ended up telling players
  * a Skirmish Elite slot was free while the validator called the list illegal.
@@ -177,7 +184,7 @@ export function getSlotUsage(
     for (const id of alliedCdFreeHeraldIds(army, data, alliedFaction, false, true)) exemptIds.add(id);
   }
   return army.filter(i => {
-    if (i.factionSource && excludeFactionSources?.includes(i.factionSource)) return false;
+    if (excludeFactionSources && [i.factionSource, i.nestedFaction].some(f => f && excludeFactionSources.includes(f))) return false;
     const isAllied = !!(i.factionSource && isAlliedEntry(i, alliedFaction));
     if (countAllied !== undefined && isAllied !== countAllied) return false;
     if (exemptIds.has(i.id)) return false;
@@ -391,7 +398,7 @@ export function getAopState(
 export function unitsUnderArchetype(names: string[], slot: string, rule?: Rule): string[] {
   if (!rule) return names;
   if (rule.bannedSlots?.includes(slot) || rule.closedPrimaryRoster) return [];
-  return names.filter(n => !rule.bannedUnits?.includes(n) && (!rule.allowedUnitsOnly?.length || rule.allowedUnitsOnly.includes(n)));
+  return names.filter(n => !rule.bannedUnits?.includes(n) && (!rule.allowedUnitsOnly?.length || !!rule.allowedWithItem || rule.allowedUnitsOnly.includes(n)));
 }
 
 /**

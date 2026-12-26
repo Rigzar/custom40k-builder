@@ -10,6 +10,9 @@ const ORIGINAL = new WeakMap<Unit, Unit>();
 /** Unit of the codex -> what each archetype makes of it, so that asking twice gives the same object. */
 const MADE = new WeakMap<Unit, Map<string, Unit>>();
 
+/** The datasheet as the codex prints it, before its archetype changed it. */
+export const printedUnit = (u: Unit): Unit => ORIGINAL.get(u) ?? u;
+
 function dropNames(line: string, names: string[]): string {
   if (names.length === 0 || line.includes(':')) return line;
   return line.split(',').map(x => x.trim()).filter(x => x && !names.includes(x.toLowerCase())).join(', ');
@@ -64,11 +67,63 @@ function withWeaponSwap(u: Unit, { from, to, points }: { from: string; to: strin
   return { ...u, option_groups: groups, weapons: u.weapons.some(w => weaponBaseName(w.name) === to) ? u.weapons : [...u.weapons, { name, range, type, s, ap, d, abilities } as Unit['weapons'][number]] };
 }
 
-function make(u: Unit, rule: ArchetypeRule | null, data: FactionData): Unit {
+interface Exchange { from: string; to: string; points: number; gains?: string; boltPartOnly: boolean; vehiclesOnly: boolean }
+
+/**
+ * The weapons an archetype exchanges by itself, read from its own sentences:
+ *   "Vehicles must upgrade Combi-bolters to Inferno combi-bolters for +2 points each, Combi-flamers to ... for +4 points each and Combi-melta ..."
+ *   "Vehicles must upgrade Combi-bolters for +2 points each to gain "Poison(4+)", ... to gain "Poison(4+)" on the bolter part."
+ *   "Frag grenades for all models are exchanged with Blight grenades at no additional cost."
+ */
+export function weaponExchanges(desc: string | undefined): Exchange[] {
+  const singular = (s: string) => s.trim().replace(/s$/, '');
+  return (desc ?? '').split('\n').flatMap((line): Exchange[] => {
+    const all = /^\s*-?\s*(.+?) for all models are exchanged with (.+?) at no additional cost/i.exec(line);
+    if (all) return [{ from: singular(all[1]), to: all[2], points: 0, boltPartOnly: false, vehiclesOnly: false }];
+    const must = /^\s*-?\s*Vehicles must upgrade (.+)$/i.exec(line);
+    if (!must) return [];
+    return [...must[1].matchAll(/(?:^|, |and )([A-Z][\w-]+?)(?: to (.+?))? for \+(\d+) points? each(?: to gain "([^"]+)"( on the bolter part)?)?/g)].map(m =>
+      ({ from: singular(m[1]), to: singular(m[2] ?? m[1]), points: +m[3], gains: m[4], boltPartOnly: !!m[5], vehiclesOnly: true }));
+  });
+}
+
+/** The unit with `from` exchanged wherever its datasheet has it: the loadout (paid with the model), the lists of options, and the profile, which is the one the codex's Armories print. */
+function withExchange(u: Unit, x: Exchange, data: FactionData): Unit {
+  if (x.vehiclesOnly && !u.is_vehicle) return u;
+  const has = (w: Unit['weapons'][number]) => [x.from, `${x.from}s`].some(n => weaponBaseName(w.name).toLowerCase() === n.toLowerCase());
+  const carries = loadoutNames(u.equipped_with ?? '', x.from) || loadoutNames(u.equipped_with ?? '', `${x.from}s`);
+  if (!u.weapons.some(has) && !carries) return u;
+  const word = new RegExp(`(^|[^\\w-])${x.from}(s?)(?![\\w-])`, 'gi'), renamed = (s: string) => s.replace(word, (_, before: string, plural: string) => before + x.to + (/s$/.test(x.to) ? '' : plural));
+  const row = x.to === x.from ? undefined : [data.armory_general, ...Object.values(data.armory_marks ?? {})].flatMap(a => a.weapons ?? []).find(w => w.name.toLowerCase() === x.to.toLowerCase());
+  const name = row?.name ?? x.to;
+  const isBolt = (n: string) => /bolter$/i.test(n);
+  const weapons = u.weapons.map(w => {
+    if (!has(w)) return w;
+    const part = w.name.slice(weaponBaseName(w.name).length).replace(/^ - /, '');
+    const printed = row && (row.profiles?.length ? row.profiles.find(p => isBolt(p.name ?? '') === isBolt(part)) : row);
+    const next = printed ? { ...w, name: row!.profiles?.length ? `${name} - ${printed.name}` : name, range: printed.range ?? w.range, type: printed.type ?? w.type, s: printed.s ?? w.s, ap: printed.ap ?? w.ap, d: printed.d ?? w.d, abilities: printed.abilities ?? w.abilities } : { ...w, name: renamed(w.name) };
+    if (!x.gains || (x.boltPartOnly && !isBolt(part))) return next;
+    return { ...next, abilities: [next.abilities, x.gains].filter(a => a && a !== '-').join(', ') };
+  });
+  const paid = carries ? x.points : 0;
+  return {
+    ...u, weapons,
+    equipped_with: u.equipped_with && renamed(u.equipped_with),
+    models: paid ? u.models.map(m => (m.max > 0 ? { ...m, points: m.points + paid } : m)) : u.models,
+    min_cost: u.min_cost + paid * u.default_size,
+    option_groups: u.option_groups.map(g => ({
+      ...g, header: renamed(g.header), replaces: g.replaces?.map(renamed),
+      choices: g.choices.map(c => (loadoutNames(c.name, x.from) ? { ...c, name: renamed(c.name), points: (Number(c.points) || 0) + x.points } : c)),
+    })),
+  };
+}
+
+function make(u: Unit, rule: ArchetypeRule | null, exchanges: Exchange[], data: FactionData): Unit {
   const patch = rule?.unitPatch;
   let out = patch?.units.includes(u.name) ? patchUnit(u, patch) : u;
   if (rule?.choiceBeside && offersBeside(out, rule.choiceBeside.beside)) out = withChoiceBeside(out, rule.choiceBeside, data);
   for (const swap of rule?.weaponSwaps ?? []) out = withWeaponSwap(out, swap, data);
+  for (const x of exchanges) out = withExchange(out, x, data);
   return out;
 }
 
@@ -78,14 +133,14 @@ function make(u: Unit, rule: ArchetypeRule | null, data: FactionData): Unit {
  * from the codex's own datasheet, whenever the archetype or the data changes. Returns the very same object when nothing changes.
  */
 export function dataForArchetype(data: FactionData, archetype: string): FactionData {
-  const rule = getArchetypeRule(archetype);
+  const rule = getArchetypeRule(archetype), exchanges = weaponExchanges(data.archetypes?.find(a => a.name === archetype)?.desc);
   const units: Record<string, Unit> = {};
   let changed = false;
   for (const [n, u] of Object.entries(data.units)) {
-    const printed = ORIGINAL.get(u) ?? u;
+    const printed = printedUnit(u);
     let made = MADE.get(printed)?.get(archetype);
     if (!made) {
-      made = make(printed, rule, data);
+      made = make(printed, rule, exchanges, data);
       if (made !== printed) { ORIGINAL.set(made, printed); MADE.set(printed, (MADE.get(printed) ?? new Map()).set(archetype, made)); }
     }
     units[n] = made;

@@ -453,7 +453,7 @@ screen a player can reach must have a visible way out that does not destroy thei
 | `validation/platoonRatios.ts` | Imperial Guard Platoon grouping ratios (ki-45b) |
 | `archetypes/base.ts` | `ArchetypeRule` shape (every flag an archetype can set) + the `BASE` default — shared by every faction |
 | `archetypes/index.ts` | `ARCHETYPE_RULES` — every archetype for every faction, keyed by name |
-| `legacies.ts` | `getLegacyStructuredNotes(faction, name)` / `getLegacyExtraPower(faction, name)` — cross-faction dispatcher that reads each faction's `codex_<faction>/legacies.ts` |
+| `legacies.ts` | `legacyPowers(codex, legacies)`: the psychic power each Legacy gives to all psykers, read from its sentence; `isLegacyPowerList`: the group those powers are printed in, never a discipline to choose; `getLegacyStructuredNotes(faction, name)` reads each faction's `codex_<faction>/legacies.ts` |
 | `codex_<faction>/` | Per-faction engine module (one per faction) — every engine file for that faction lives here: `legacies.ts`, `traits.ts`, `resolver.ts`, `validator.ts`, `archetypes/{index.ts,rules.ts}` (when the faction needs them), plus `special-abilities.ts` (the faction's rules verbatim, read by `scripts/audit_faction_rule_coverage.cjs`) and a `digest.md` audit reference |
 | `dataOverrides.ts` | Admin corrections applied on load; ignored for sheet-owned factions (the sheet wins) |
 | `slotOverrides.ts` | Slot / variant rules that depend on the roster entry (`hasAllMarksVariant`, `ascendedKeywordLine`, …) |
@@ -880,7 +880,7 @@ Three tools catch a regression before a player does. All of them are read-only a
 - **Ward save.** `wardSaveIn` (`src/engine/equipMods.ts`) is the one reader. A ward granted only in a moment or against some attacks ("as long as", "while within 3\"", "against ranged attacks", "once per game") is not the model's ward save and is left as text.
 - **Range bonus from a trait.** Use `weapon_range` (every ranged weapon) or `weapon_range_by_name` (the weapons the sheet names, matched against the weapon's own name). Do not leave a range increase as a `unit_ability` sentence only.
 - **"They do not pay points for any army traits".** `paysNoTraitPoints` (`src/engine/textLimits.ts`) reads the sentence from the datasheet; the unit keeps the traits and is not charged.
-- **"Can not be selected without having an Overlord in the army."** Read on every datasheet that prints it (`requires`), with no list to join. A Lord that bought "upgraded to an Overlord" counts as one (`entryNames`). `check_sheets_vs_data.cjs` reports a restriction line the app's data does not carry ("rule line not in the app"): add the line to the unit's `option_groups`, at the end.
+- **"Can not be selected without having an Overlord in the army."** Read on every datasheet that prints it (`requires`), with no list to join. A Lord that bought "upgraded to an Overlord" counts as one (`entryNames`). `check_sheets_vs_data.cjs` reports a restriction line the app's data does not carry ("rule line not in the app"): add the line to the unit's `option_groups`, at the end. "Can't be selected without a Platoon Command Squad." is the same sentence for a unit that must be linked to it: `platoonRatios.ts` checks the link, and an archetype lifts it with `waivesRequiredUnit`.
 - **A Legacy that names its Traits** (The Holy Trinity). Add it to `src/engine/forcedTraits.ts` (names and flat price); the store, the picker and the allied detachment all read it from there.
 - **Items that exclude each other** ("Can not be taken together with other plagues", "Limit one crest per model"). `src/engine/itemFamilies.ts` reads the family from the item's own text; the Armory and the validator both use it, so a new item only needs the sentence.
 - **Validator messages** go through `T('key', {...})` with the text in the five languages; `scripts/check_validator_messages_translated.cjs` fails on English written in the code.
@@ -899,6 +899,23 @@ Each unit card, the validation box, the big modals and the whole page sit inside
 ### Where the big files went
 
 `resolver.ts` keeps the unit profile; `loadout.ts` says which weapons a unit carries, `weaponGroups.ts` builds the weapon table and `weaponBoosts.ts` changes its rows. `ArmoryModal.tsx` uses `ArmoryRows.tsx` and `armoryPrices.ts`; `UnitCard.tsx` uses `UnitCardTables.tsx` and `unitCardIcons.ts`; `PrintView.tsx` uses `PrintCards.tsx`, `PrintPages.tsx` and `printTheme.ts` (faction symbols and colours). What `resolver.ts` exported can still be imported from it.
+
+### A purchase reaches as many models as it was paid for
+
+Where several models of a unit may buy, one Armory copy is for one model, leaders first. `src/engine/armoryCopies.ts` says who buys, how many copies fit and which are left over; `src/engine/weaponShares.ts` splits a weapon row between the models that have an improvement and those that do not; `src/lib/weaponRows.ts` gives the card, the Battle View, the printed list and the Tabletop export the same rows. Never apply an item to `item.size` models. Guard: `npx tsx scripts/check_armory_copies.ts` buys items in every unit of every codex.
+
+Guard for the Armory windows: `npx tsx scripts/check_armory_windows_open.ts` opens every Armory, Veteran and Vehicle equipment button and fails if one is empty.
+
+### Army rules, Traits and archetypes in the sheet's own words
+
+What an Index rule, Trait, Legacy or archetype does is read from its sentence, and what the card prints is that sentence. Never write a summary of a rule in the code.
+
+- `src/engine/indexEffects.ts`: the "Special rules" of the Index (`src/data/factionIndexRules.ts`, made by `node scripts/gen_index_rules.cjs --write` after `fetch_codex.cjs`). `armyResource` counts "for every 500 points of game size". `src/engine/alliedSecured.ts`: the ally's "Objective secured!". Guard: `check_index_rules.ts`.
+- Trait tables (`codex_<faction>/traits.ts`): only effects. `{ type: 'own_text' }` prints the sheet's sentence; `namedOwnText` (`src/engine/loadout.ts`) does the same for an item or a power, `markAbilityLine` (`src/lib/markMods.ts`) for a Mark. Guard: `check_own_words.ts`.
+- `src/engine/closedArmory.ts`: what was bought from an Armory that is no longer open (Mark, Legacy, Trait, archetype), for every codex and both detachments. Guard: `check_closed_armories.ts`.
+- `src/engine/borrowedDaemonWeapon.ts`: the Daemon weapon of "Path of Damnation".
+- `src/engine/archetypes/dataPatch.ts`: datasheets as an archetype changes them. `weaponExchanges` reads "must upgrade their X to a Y for +N points" and takes the profile of Y from the Armory. `validation/archetypeComposition.ts` checks what an archetype demands. Guard: `check_archetype_demands.ts`.
+- Translations go sentence by sentence (`localiseAbility`): add only the sentences that changed to `src/data/abilityTexts.<lang>.json`. `check_own_words.ts` lists the ones missing.
 
 ### Two detachments, one set of rules
 
@@ -1014,8 +1031,7 @@ npx tsx scripts/_gitfinda_time_test.ts    # the time zone maths, including the d
   - You add a new SM legacy discipline that should be gated (add it to `SM_LEGACY_DISC_MAP` mapping discipline name → required legacy name).
   - You add a new prayer that only appears with Legacy of the Crusader (add it to `SM_CRUSADER_PRAYERS`).
   - You rename an existing SM legacy or discipline.
-- **`codex_grey_knights/legacies.ts`** — Edit this if you change which power a Legacy always grants GK psykers (`getGKLegacyPower`).
-- **`codex_genestealer_cults/legacies.ts`** — Same mechanic for GSC: each Legacy teaches every Psyker one extra power (`getGSCLegacyPowerName`). It stores only the legacy → power NAME; the power's text is resolved from the codex's own "Legacy Psychic Powers" discipline, so never copy the text in here.
+- **"All Psykers know the "X" psychic power in addition."** (Grey Knights, Genestealer Cults): nothing to edit. `legacyPowers` in the top-level `legacies.ts` reads the sentence and finds the power in the codex. Guard: `check_legacy_powers.ts`.
 - **`codex_<faction>/legacies.ts`** — Edit this for a faction's Legacy armory-access rules or mark restrictions (e.g. `codex_csm/legacies.ts`'s `CSM_LEGACY_NOTES`).
 
 If you add a new faction with legacy-gated disciplines, create a `codex_<faction>/legacies.ts` file following the same pattern, wire it into `PsychicModal.tsx`, and register it in top-level `legacies.ts`'s `FACTION_LEGACY_NOTES` map if it also needs structured-note display.

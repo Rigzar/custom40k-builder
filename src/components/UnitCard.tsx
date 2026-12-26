@@ -9,11 +9,11 @@ import type { ArmyStore } from '../store/army';
 import { resolveUnit, liveArmoryPoints, effectiveArchetypeFor, unitLegaciesOf, groupConstraint, unitMatchesKeyword, variantPromotionCap, inlinePerModelCap, swarmControllersBonus as swarmControllersBonusFor } from '../engine/points';
 import { localiseAbility, parseAbility } from '../data/coreRules';
 import { isWeaponTrait, extractWeaponGains, isOrkKustomJob } from '../engine/equipMods';
-import { wardSources, ownWardAbilities, markWardedCount } from '../lib/wardSave';
-import { resolveUnitProfile, isOptionAvailable, loadoutClauseFor, resolveClauseItems, findArmoryItem, removedAbilityNames, dropRemovedAbilities } from '../engine/resolver';
+import { resolveUnitProfile, isOptionAvailable, loadoutClause, resolveClauseItems, findArmoryItem, removedAbilityNames, dropRemovedAbilities } from '../engine/resolver';
 import { armoryItemsLostByDeselecting, dropLegacyArmory, markArmoryLost } from '../utils/armoryGuard';
 import { usesReputations, factionSymbolFile } from '../utils/factionLabel';
-import { powerMetaByName, powerEffectByName } from '../utils/psychicFormat';
+import { powerMetaByName, powerEffectByName, powerMetaLine } from '../utils/psychicFormat';
+import { legacyPowersOf } from '../utils/powerBook';
 import { resolveChoiceWeapons } from '../utils/weaponName';
 import { getArchetypeRule, promotionFragment } from '../engine/archetypes';
 import { isSupportSystemGroup, supportSystemsOwned } from '../lib/supportSystems';
@@ -37,13 +37,13 @@ import { ArmoryModal } from './ArmoryModal';
 import { TraitsModal } from './TraitsModal';
 import { PsychicModal } from './PsychicModal';
 import { hasMarkStatMods } from '../lib/markMods';
-import { isLeaderModel, modelStat } from '../lib/modelStats';
+import { isLeaderModel, modelStat, profileRows, rowWard } from '../lib/modelStats';
 import { getFactionCat, HDR_BG, HDR_BORDER } from '../lib/factionTheme';
 import { useT, tpl, useLanguage } from '../i18n';
 import { slotLabel } from '../utils/slotLabel';
 import { unitTypeLabel } from '../utils/unitTypeLabel';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
-import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade, deploymentUpgradeCost, deploymentUpgradeCap } from '../engine/deploymentUpgrades';
+import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade, deploymentUpgradeCost, deploymentUpgradeCap, deploymentUpgradeUses } from '../engine/deploymentUpgrades';
 import { nm, eqText } from '../utils/localName';
 import { AbilityTokens, WeaponTypeTip, RuleText, UnitTypeTip, KeywordTip } from './AbilityTokens';
 import { knowsEveryPower } from '../engine/knownPowers';
@@ -57,14 +57,6 @@ import { EquippedWeaponStats, ModelProfileRow, WeaponTable } from './UnitCardTab
 
 // getFactionCat / HDR_BG / HDR_BORDER moved to lib/factionTheme.ts so the battle view wears the
 // same colours instead of a third copy of these hex values.
-
-const MARK_BONUSES: Record<ChaosMark, { inf: string; char: string; veh: string }> = {
-  Khorne:    { inf: '+1 Attack',       char: '+1 Strength (character)',          veh: 'Tank Shock: double hit' },
-  Nurgle:    { inf: '+1 Toughness',    char: '+1 Wound (character)',             veh: 'Recover damage in Reinforce (2D6, 7+)' },
-  Slaanesh:  { inf: '+1 Initiative',   char: '+2" Move (character)',             veh: '-1/-2 enemy Leadership (18"/9")' },
-  Tzeentch:  { inf: '"Warded"',        char: 'Psyker +1 power/turn (character)', veh: 'Warpflamer 9" Assault4 S4 AP-1' },
-  Undivided: { inf: 'Gains mark benefits when destroying enemy units', char: '', veh: '' },
-};
 
 interface Props {
   item: RosterEntry;
@@ -163,6 +155,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
     optionStatSets, optionAddedUnitTypes, optionSetUnitType, optionAbilities,
     attachedDrones, keywords
   } = rp;
+  const givenMarkLine = statModMark ? injectedAbilities.find(l => l.startsWith(`Mark of ${statModMark}: `)) : undefined;
   const baseTypeDisplay = optionSetUnitType ?? u.unit_type;
   const unitTypeDisplay = [baseTypeDisplay, ...optionAddedUnitTypes].filter(Boolean).join(', ');
   const factionCat = getFactionCat(data.faction);
@@ -193,26 +186,24 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   // The whole derivation lives in lib/wardSave.ts so the printed datacard and the Battle View
   // can run the same one. It used to be here and only here, which is why a Daemon printed a
   // card with no ward save on it (163 datasheets across all 18 factions).
-  const ward = wardSources({
-    abilities: ownWardAbilities(u, item), equipInvSave: equipMods.invulnSave,
-    optionAbilities, traitAbilities, equipAbilities: equipMods.grantedAbilities,
-    markWarded: markWardedCount(effectiveMark, blackCrusadeChampion, u.abilities),
+  const rows = profileRows(rp, u);
+  // Source markers for the ◆ indicator — the card's own tie-breaking: equipment claims a tie with the datasheet, a trait does not claim one with equipment.
+  const wards = rows.map(r => {
+    const w = rowWard(rp, u, item, r);
+    const equip = w.equipment !== null && (w.datasheet === null || w.equipment <= w.datasheet) && w.equipment === w.value;
+    return { value: w.value, equip, trait: w.trait !== null && w.trait === w.value && w.equipment !== w.value };
   });
-  const effectiveInvSv = ward.value;
-  // Source markers for the ◆ indicator — the card's own tie-breaking, unchanged: equipment
-  // claims a tie with the datasheet, a trait does not claim a tie with equipment.
-  const invSvFromEquip = ward.equipment !== null && (ward.datasheet === null || ward.equipment <= (ward.datasheet ?? 99)) && ward.equipment === effectiveInvSv;
-  const invSvFromTrait = ward.trait !== null && ward.trait === effectiveInvSv && ward.equipment !== effectiveInvSv;
+  const hasWard = wards.some(w => w.value !== null);
 
   // A vehicle can carry a ward save too (Daemonic possession gives it the Daemon ability's 5+): the column was only added for infantry,
   // so the save was bought and never shown (GH#316, Sophtym).
   const statKeys: readonly string[] = u.is_vehicle
-    ? [...(vehicleHasWS ? ['M','WS','BS','S','FRONT','SIDE','REAR','I','A','HP'] : STAT_KEYS_VEH), ...(effectiveInvSv !== null ? ['InvSv'] : [])]
-    : [...STAT_KEYS_INF, ...(effectiveInvSv !== null ? ['InvSv'] : [])];
+    ? [...(vehicleHasWS ? ['M','WS','BS','S','FRONT','SIDE','REAR','I','A','HP'] : STAT_KEYS_VEH), ...(hasWard ? ['InvSv'] : [])]
+    : [...STAT_KEYS_INF, ...(hasWard ? ['InvSv'] : [])];
   // The stat cell of a model profile shown OUTSIDE the main Profile table (the promotion / add-on model panels of the Build
   // section). It used to print the datasheet value: Aspiring Champion showed neither his Mark's bonus nor the Favoured +1
   // Attack, while the Profile table did (GH#309, DemonGyro). Same pipeline, same inputs.
-  const sideStat = (m: Model, favoured: boolean, carriesArmory: boolean) => (_raw: string, k: string) => modelStat(rp, u, m, k, { favoured, carriesArmory });
+  const sideStat = (m: Model, favoured: boolean, carriesArmory: boolean) => (_raw: string, k: string) => modelStat(rp, u, { model: m, favoured, carriesArmory }, k);
   const minSize = unitMinSize(u);
   // A Legendary Retinue member is taken at its MINIMUM size, never a bigger squad ("up to 4 models"): one model, or the pair a datasheet
   // fixes (Geminae Superia, Ethereal Guard), whatever size range its own datasheet has.
@@ -583,8 +574,11 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
         if (!up || !unitMayTakeDeploymentUpgrade(u, up)) return null;
         const checked = !!item.deploymentUpgrade;
         const cap = deploymentUpgradeCap((store as any).pointLimit ?? 0, up);
-        const taken = army.filter(e => e.deploymentUpgrade && isAlliedEntry(e, alliedFaction) === isTrueAllyUnit).length;
-        const atCap = !checked && taken >= cap;
+        const taken = army.reduce((n, e) => {
+          const eu = e.deploymentUpgrade && isAlliedEntry(e, alliedFaction) === isTrueAllyUnit ? resolveUnit(e, armyData) : null;
+          return eu ? n + deploymentUpgradeUses(eu, e.size, up) : n;
+        }, 0);
+        const atCap = !checked && taken + deploymentUpgradeUses(u, item.size, up) > cap;
         const pts = deploymentUpgradeCost(u, item.size, up);
         return (
           <div className="px-3 py-1.5 bg-zinc-900 border-b border-zinc-700 flex items-center gap-2">
@@ -907,28 +901,23 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                 </tr>
               </thead>
               <tbody>
-                {modelsToShow.map((m, i) => {
-                  const isVar = variant && m === variant;
-                  // Row count: variant-split count (modelCounts) takes priority, then per-group
-                  // size for multi-model units (Traitor Guard's Guardsman/Ogryn), then the plain
-                  // squad-size stepper for a single-model-row unit (e.g. Chaos Space Marines).
-                  // Single fixed-size characters (m.max === 1) stay uncounted — "1x" adds no value.
+                {rows.map((row, i) => {
+                  const { model: m, count: rowCount } = row, isVar = variant && m === variant;
                   // Always counted, even a lone character ("1x Overlord"): Rigzar, 2026-10-10.
-                  const rowCount = rp.modelRowCounts[i];
                   return (
                     <tr key={i} className={`border-b border-zinc-700/40 ${i % 2 !== 0 ? 'bg-zinc-800/40' : ''} ${isVar ? 'text-amber-300' : 'text-zinc-100'}`}>
-                      <td className="font-semibold py-2 px-2 whitespace-nowrap text-xs">{rowCount != null ? `${rowCount}x ` : ''}{nm(m.name)}{isVar ? ' ★' : ''}</td>
+                      <td className="font-semibold py-2 px-2 whitespace-nowrap text-xs">{rowCount}x {nm(m.name)}{isVar ? ' ★' : ''}</td>
                       {statKeys.map(k => {
                         // InvSv is a derived stat — not in m.stats, computed at unit level
                         if (k === 'InvSv') {
-                          const marker = invSvFromEquip ? '◆' : invSvFromTrait ? '†' : '';
+                          const w = wards[i], marker = w.equip ? '◆' : w.trait ? '†' : '';
                           return (
-                            <td key="InvSv" className={`text-center py-2 px-2 text-xs font-mono ${invSvFromEquip ? 'text-violet-300' : invSvFromTrait ? 'text-emerald-300' : 'text-amber-200'}`}>
-                              {effectiveInvSv}+{marker}
+                            <td key="InvSv" className={`text-center py-2 px-2 text-xs font-mono ${w.equip ? 'text-violet-300' : w.trait ? 'text-emerald-300' : w.value === null ? 'text-zinc-500' : 'text-amber-200'}`}>
+                              {w.value === null ? '-' : `${w.value}+${marker}`}
                             </td>
                           );
                         }
-                        const _sv = modelStat(rp, u, m, k);
+                        const _sv = modelStat(rp, u, row, k);
                         const display = _sv.display;
                         const markBoosted = _sv.source.mark;
                         const traitBoosted = _sv.source.trait;
@@ -1144,7 +1133,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
             // Same matcher/splitter the engine uses, so this preview can't disagree with the weapon
             // table it is previewing: matching only "Every" and splitting only on ";" showed no gear
             // at all for models whose clause opens with "A"/"The" or separates with commas.
-            const equipText = u.equipped_with.match(loadoutClauseFor(m.name))?.[1]?.trim();
+            const equipText = loadoutClause(u, m.name)?.trim();
             const equipNames = equipText ? resolveClauseItems(equipText, u.weapons) : [];
             const mWeapons = equipNames
               .map(n => u.weapons.find(w => w.name.toLowerCase() === n.toLowerCase()))
@@ -1306,15 +1295,10 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                   : t('allMarksInfantryBonus')
               }
             </div>
-          ) : statModMark && MARK_BONUSES[statModMark] ? (
+          ) : givenMarkLine ? (
             <div className="text-[10px] text-blue-400/80 border-l-2 border-blue-900 pl-2 mt-0.5">
               <span className="font-semibold">{t('mark')} {statModMark}:</span>{' '}
-              {u.is_vehicle
-                ? MARK_BONUSES[statModMark].veh
-                : u.is_character
-                  ? `${MARK_BONUSES[statModMark].inf}${MARK_BONUSES[statModMark].char ? ` · ${MARK_BONUSES[statModMark].char}` : ''}`
-                  : MARK_BONUSES[statModMark].inf
-              }
+              {givenMarkLine.replace(/^Mark of \w+: /, '')}
               {item.mark && !markIsForced && (
                 <span className="text-zinc-500"> {t('vetSlotSuffix')}</span>
               )}
@@ -1569,16 +1553,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
             // Choices that map to actual weapon profiles get rendered as a weapon-stat
             // table (Range/Type/S/AP/D/Abilities/Pts) instead of a plain chip — lets the
             // player compare the swap options without opening the Armory.
-            // Match choice names against the unit's ORIGINAL catalog weapons (u.weapons), never
-            // the archetype-renamed rp.weapons — renamed names ("Combi-plague belcher") no longer
-            // equal the choice's generic name ("Combi-flamer"), which would silently zero out the
-            // match. Apply the same display-only rename/ability injection AFTER resolving, so the
-            // picker shows the renamed weapon with its bonus ability without breaking the match.
-            const choiceWeaponsList = g.choices.map(c => {
-              const resolved = resolveChoiceWeapons(u.weapons, c.name);
-              const weapons = rp.weaponDisplayOverride ? rp.weaponDisplayOverride(resolved.weapons) : resolved.weapons;
-              return { weapons, compound: resolved.compound };
-            });
+            const choiceWeaponsList = g.choices.map(c => resolveChoiceWeapons(u.weapons, c.name));
             const groupHasWeapons = choiceWeaponsList.some(ws => ws.weapons.length > 0);
             // "Every model's X may be replaced by Y" — a single choice applying to the whole
             // unit gets ONE quantity control in the group header, not per-row.
@@ -2112,6 +2087,14 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                   <span className="text-amber-400">{nm('Smite')} <span className="text-amber-700">{t('smiteAlwaysKnownSuffix')}</span></span>
                 </div>
               )}
+              {/* The powers its detachment's Legacies give every psyker (Grey Knights, Genestealer Cults) */}
+              {legacyPowersOf(item, data, store).map(({ power }) => (
+                <div key={power.name} className="bg-amber-900/20 border border-amber-800/40 px-2 py-1 text-[11px]">
+                  <div className="text-amber-400">{nm(power.name)} <span className="text-amber-700">({t('legacy')})</span></div>
+                  <div className="text-[10px] text-amber-600/90 uppercase tracking-wide">{powerMetaLine(power, keywords)}</div>
+                  <div className="text-[10px] text-zinc-500 leading-snug">{localiseAbility(power.effect)}</div>
+                </div>
+              ))}
               {/* Selected powers — filter out internal __discipline__ marker */}
               {/* v1.70 gave prayers and pacts their full line here and POWERS WERE LEFT BEHIND:
                   the two blocks below format through `powerMetaByName`/`powerEffectByName` while
@@ -2351,17 +2334,17 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                     );
                   })
                 )}
-                {traitAbilities.map((ta, i) => (
-                  <div key={`ta-${i}`} className="border-b border-zinc-700/40 pb-1.5">
+                {traitAbilities.flatMap((ta, i) => (ta.desc ? [{ displayName: ta.name, description: localiseAbility(ta.desc) }] : parseAbility(ta.name)).map((part, j) => (
+                  <div key={`ta-${i}-${j}`} className="border-b border-zinc-700/40 pb-1.5">
                     <div className="text-[11px] text-zinc-200 font-medium flex items-center gap-1.5">
-                      {nm(ta.name)}
+                      {nm(part.displayName)}
                       <span className="text-[9px] bg-emerald-900/50 text-emerald-400 border border-emerald-800/50 px-1 py-px rounded-sm font-normal uppercase tracking-wide">{t('traitBadge')}</span>
                     </div>
-                    {ta.desc && (
-                      <div className="text-[10px] text-zinc-500 mt-0.5 leading-relaxed">{localiseAbility(ta.desc)}</div>
+                    {part.description && (
+                      <div className="text-[10px] text-zinc-500 mt-0.5 leading-relaxed whitespace-pre-line">{part.description}</div>
                     )}
                   </div>
-                ))}
+                )))}
                 {/* traitWeaponAbilities are now shown directly in the weapon table rows (◆ marker).
                     No separate Abilities section entry — avoids duplicate display. */}
                 {dedupedInjectedAbilities.flatMap((a, i) =>

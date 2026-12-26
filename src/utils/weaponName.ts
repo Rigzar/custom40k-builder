@@ -56,11 +56,11 @@ export function weaponMode(name: string | null): string | null {
  * one profile of such a weapon should print under its own full name, not as an orphan "— Standard"
  * row with the weapon it belongs to named nowhere.
  */
-export function isModeRow(weapons: { name: string }[], i: number): boolean {
+export function isModeRow(weapons: { name: string; carried?: { set: number } }[], i: number): boolean {
   if (weaponMode(weapons[i].name) == null) return false;
-  const base = weaponBaseName(weapons[i].name);
-  return (i > 0 && weaponBaseName(weapons[i - 1].name) === base)
-    || (i < weapons.length - 1 && weaponBaseName(weapons[i + 1].name) === base);
+  // Two rows of the same mode in different hands (one improved, one not) are two weapons, not two modes.
+  const same = (o: (typeof weapons)[number] | undefined) => !!o && weaponBaseName(o.name) === weaponBaseName(weapons[i].name) && o.carried?.set === weapons[i].carried?.set;
+  return same(weapons[i - 1]) || same(weapons[i + 1]);
 }
 
 /**

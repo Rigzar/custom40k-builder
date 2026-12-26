@@ -1,7 +1,8 @@
 import { nm } from '../utils/localName';
 import { useState } from 'react';
 import { localiseAbility } from '../data/coreRules';
-import { useT, type TranslationKey } from '../i18n';
+import { tpl, useT, type TranslationKey } from '../i18n';
+import { traitClash } from '../engine/traitScope';
 import type { Trait } from '../types/data';
 
 /** "5*" -> "+5 pts/W per unit", "0" -> "free (per unit)", "-"/null -> not shown at all. */
@@ -98,7 +99,9 @@ export function TraitPickerModal({ traits, excludedNames, currentValue, slotLabe
             <div className="text-zinc-500 italic text-[11px] py-4 text-center">{t('noResultsFound')}</div>
           ) : filtered.map(tr => {
             const isCurrent = tr.name === currentValue;
-            const isExcluded = !isCurrent && excludedNames.includes(tr.name);
+            const taken = !isCurrent && excludedNames.includes(tr.name);
+            const clash = taken ? null : traitClash([tr.name, ...excludedNames], traits);
+            const isExcluded = taken || (!isCurrent && !!clash?.includes(tr.name));
             const costParts = traitCostParts(tr, t);
             return (
               <div
@@ -119,7 +122,9 @@ export function TraitPickerModal({ traits, excludedNames, currentValue, slotLabe
                       <span className="text-[9px] bg-zinc-700 text-zinc-300 px-1 py-0.5 uppercase tracking-wide">{t('selectedBadge')}</span>
                     )}
                     {isExcluded && (
-                      <span className="text-[9px] bg-red-900/50 text-red-400 border border-red-800 px-1 py-0.5 uppercase tracking-wide">{t('traitTakenByOtherSlot')}</span>
+                      <span className="text-[9px] bg-red-900/50 text-red-400 border border-red-800 px-1 py-0.5 uppercase tracking-wide">
+                        {taken ? t('traitTakenByOtherSlot') : tpl(t('valTraitsNotTogether'), { a: nm(clash![0]), b: nm(clash![1]) })}
+                      </span>
                     )}
                     {/* A trait borrowed from another codex has to say so: the list is otherwise
                         indistinguishable from the army's own, and only one may be taken. */}

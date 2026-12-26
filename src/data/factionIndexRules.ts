@@ -6,11 +6,25 @@ import type { FactionData } from '../types/data';
  * because a player who only read the unit cards never saw them (Discord, Dave, 2026-11-13: "the Tyranid army wide rule doesn't appear").
  * Regenerate when a sheet's Index changes.
  */
-export interface IndexRule { name: string; text: string }
+export interface IndexRule {
+  name: string;
+  text: string;
+  /** The rows the sheet prints under the rule: a table, or a sentence that names no rule of its own. */
+  more?: string[];
+}
 
-/** The army-wide rules of a codex: those its data carries (the Horus Heresy drafts, with the book an archetype opens as a supplement), else the table below. */
-export function indexRulesOf(codex: Pick<FactionData, 'faction' | 'index_rules' | 'allied'>, supplement?: string | null): IndexRule[] {
-  return [...(codex.index_rules ?? FACTION_INDEX_RULES[codex.faction] ?? []), ...(supplement ? codex.allied?.[supplement]?.index_rules ?? [] : [])];
+/**
+ * The army-wide rules of a codex: those its data carries (the Horus Heresy drafts, with the book an archetype opens as a supplement), else the table
+ * below, and those of the other books it has units from (Legion of the Damned, Assassins, the Daemons of a cult army). A rule two books share is printed once.
+ */
+export function indexRulesOf(codex: Pick<FactionData, 'faction' | 'index_rules' | 'allied'>, supplement?: string | null, unitsFrom: string[] = []): IndexRule[] {
+  const own = [...(codex.index_rules ?? FACTION_INDEX_RULES[codex.faction] ?? []), ...(supplement ? codex.allied?.[supplement]?.index_rules ?? [] : [])];
+  const names = new Set(own.map(r => r.name));
+  const brought = [...new Set(unitsFrom)].filter(k => k !== supplement || !codex.allied?.[k]?.index_rules).flatMap(k => {
+    const book = codex.allied?.[k];
+    return book ? book.index_rules ?? FACTION_INDEX_RULES[book.faction ?? ''] ?? [] : [];
+  });
+  return [...own, ...brought.filter(r => !names.has(r.name) && !!names.add(r.name))];
 }
 
 export const FACTION_INDEX_RULES: Record<string, IndexRule[]> = {
@@ -31,6 +45,10 @@ export const FACTION_INDEX_RULES: Record<string, IndexRule[]> = {
     { name: "Pious", text: "The unit generates the specified number of Faith Points for the army once during the first Rally phase and then again immediately when it is removed as a casualty." },
     { name: "Shield of Faith", text: "The model receives Ward(6+)" },
   ],
+  "Assassins": [
+    { name: "Cults Abominatioe", text: "Any Chaos army may select either a single Assassin or one of each for a single Elite slot." },
+    { name: "Execution Force", text: "Any Imperial army may select either a single Assassin or one of each for a single Elite slot." },
+  ],
   "Chaos Daemons": [
     { name: "Favored Units", text: "If a unit has a Mark of Chaos and starts the game with a number of models equal to the deity's sacred number (or a multiple thereof), it counts as favored. Squad leaders receive +1 attack and a personal icon. Squad leaders are single models within a unit that have sole access to the armory. The sacred numbers are as follow: 9 for Tzeentch, 8 for Khorne, 7 for Nurgle and 6 for Slaanesh." },
     { name: "Mark of Khorne", text: "The model gains +1 Attack. A character model or Monstrous Creature gains additionally +1 Strength. Vehicles cause double hits when performing a Tank Shock. Counts as a veteran ability." },
@@ -50,7 +68,7 @@ export const FACTION_INDEX_RULES: Record<string, IndexRule[]> = {
   ],
   "Dark Eldar": [
     { name: "Combat drugs", text: "After all units have been set up, you may pick a combat drug for the unit. Its effect last for the remaining battle." },
-    { name: "Power through Pain", text: "Each time an enemy unit is destroyed, the army gains a \"Power Through Pain\" token, which is assigned a special rule from the list. Then distribute the token to any friendly unit with the \"Power Through Pain\" special rule. All models in a unit benefit from the bonus, but multiple markers with the same bonus don't stack. Effects: - Aegis(4+) - Berserk(5+) - Furious Charge - +1 Initiative - +1 Leadership - +1 Strength" },
+    { name: "Power through Pain", text: "Each time an enemy unit is destroyed, the army gains a \"Power Through Pain\" token, which is assigned a special rule from the list. Then distribute the token to any friendly unit with the \"Power Through Pain\" special rule. All models in a unit benefit from the bonus, but multiple markers with the same bonus don't stack. Effects: - Aegis(4+) - Berserk(5+) - Furious Charge - +1 Initiative - +1 Leadership - +1 Strength", more: ["Character models that join a unit pool their \"Power through Pain\" token together. Once they leave the unit, these tokens have to be split up evenly."] },
     { name: "Visitors of the Black Library", text: "The army has access to Harlequin units. Harlequins can not be the mandatory HQ selection." },
     { name: "Webway raid", text: "For each started 1000 points of game size, one infantry unit (including attached character models) may be set up using the rules for Infiltrators for +1 point per wound." },
   ],
@@ -88,12 +106,16 @@ export const FACTION_INDEX_RULES: Record<string, IndexRule[]> = {
   "Knight Households": [
     { name: "Allegiance", text: "Knight Households are treated like \"Imperial Guard\" in the ally matrix." },
     { name: "The Peasant's Duty", text: "Units with the <Feudal Levy> keyword gain a +1 bonus to their Leadership value if at least one <Noble> unit is within 12\" range, as long as that <Noble> unit does not possess 2 Battleshock tokens." },
-    { name: "Super-heavy Vehicle", text: "- Follows the rules for vehicles with the following exceptions. - The model does not have to use Meta orders or fight in melee, if charged by an enemy unit. If charged by another super-heavy or gargantuan model, then resolve Meta orders and melee as usual. - The model is never bound in melee combat unless it is engaged by another super-heavy or gargantuan model. - The model automatically wins melee combat with a total of +1, unless the actual result is already better and in its favour. If engaged by another super-heavy or gargantuan model the melee combat is resolved as usual. - The models ignores any movement penalty due to difficult terrain and automatically passes checks for dangerous terrain. - Ward saves against strength D weapons can only be taken by other gargantuan or super-heavy models. - The model can always shoot one more weapon than it would normally be allowed to in regards to the distance that it moved. - Roll 1D6 after the model loses its last Hull Point. On a 4+ it explodes. The explosion radius is 2D6\" and resolved at S: 7 AP: -2 D: 2. - Super-heavy vehicles use their own vehicle damage chart:" },
+    { name: "Super-heavy Vehicle", text: "- Follows the rules for vehicles with the following exceptions. - The model does not have to use Meta orders or fight in melee, if charged by an enemy unit. If charged by another super-heavy or gargantuan model, then resolve Meta orders and melee as usual. - The model is never bound in melee combat unless it is engaged by another super-heavy or gargantuan model. - The model automatically wins melee combat with a total of +1, unless the actual result is already better and in its favour. If engaged by another super-heavy or gargantuan model the melee combat is resolved as usual. - The models ignores any movement penalty due to difficult terrain and automatically passes checks for dangerous terrain. - Ward saves against strength D weapons can only be taken by other gargantuan or super-heavy models. - The model can always shoot one more weapon than it would normally be allowed to in regards to the distance that it moved. - Roll 1D6 after the model loses its last Hull Point. On a 4+ it explodes. The explosion radius is 2D6\" and resolved at S: 7 AP: -2 D: 2. - Super-heavy vehicles use their own vehicle damage chart:", more: ["D6 | Result","1 - Nothing happens","2 - Nothing happens","3 - Nothing happens","4 - Engine Damage - The vehicle reduces its movement speed by 1/6 of the starting profile value for the rest of the game. Completely immobilised vehicles can’t move anymore. If the movement speed cannot be reduced any further, the vehicle instead loses one Hull Point.","5 - Weapon Damage","6 - Structural Damage"] },
   ],
   "Leagues of Votann": [
-    { name: "Eye of the Ancestors", text: "Everytime a friendly unit is removed from the game, place a Judgement token next to the enemy unit that caused the last wound. An enemy unit can't have more than 2 Judgement tokens at the same time. All friendly units attacking a target with at least 1 Judgement token gain the following, cumulative benefits:" },
+    { name: "Eye of the Ancestors", text: "Everytime a friendly unit is removed from the game, place a Judgement token next to the enemy unit that caused the last wound. An enemy unit can't have more than 2 Judgement tokens at the same time. All friendly units attacking a target with at least 1 Judgement token gain the following, cumulative benefits:", more: ["Judgment tokens | Effect","1 | Re-roll 1 hit roll per activation","2 | Re-roll 1 wound roll per activation","Character models that join a unit pool their Judgement tokens together. Once they leave the unit, these tokens have to be split up evenly."] },
     { name: "Steady Advance", text: "The unit can never receive an \"Advance\" order and gains the \"Move through cover\" ability." },
     { name: "Void armor", text: "Enemy attacks reduce their AT and AP value by -1, to a minimum of 0 each." },
+  ],
+  "Legion of the Damned": [
+    { name: "Aid unlooked for", text: "Units from this codex can only attach to and be joined by characters from this codex." },
+    { name: "Flaming Vengeance", text: "All melee and ranged attacks made by units from this codex gain cumulative -1 AP and +1 AT." },
   ],
   "Necrons": [
     { name: "Gauss", text: "To wound rolls of 5+ against creatures are always successful. Armor penetration rolls of 5+ against vehicles gain a cumulative +1 AT and always inflict a Glancing Hit, unless the result is already sufficient for a Penetrating Hit." },

@@ -3,7 +3,7 @@
  *
  * Warrant of Trade: "Allied Troop units from 'Allies of Convenience' retain their 'Objective Secured!'
  * ability. Additionally, the army doubles its available slots for allied detachments." The first
- * sentence is a table rule; the second is a cap, applied here so the validator, the slot picker and
+ * sentence is applied in alliedSecured.ts; the second is a cap, applied here so the validator, the slot picker and
  * the Skirmish ally limits all read the same number.
  */
 export const WARRANT_ALLY_SLOT_FACTOR = 2;

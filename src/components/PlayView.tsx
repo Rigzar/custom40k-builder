@@ -23,8 +23,7 @@ import { useArmyStore } from '../store/army';
 import { resolveUnit } from '../engine/points';
 import { resolveUnitProfile } from '../engine/resolver';
 import { selectedAbilities, battleWeapons, selectedExtras } from '../lib/battleProfile';
-import { modelStat } from '../lib/modelStats';
-import { wardSave, ownWardAbilities, markWardedCount } from '../lib/wardSave';
+import { modelStat, profileRows, rowWards } from '../lib/modelStats';
 import { getFactionCat, entryFaction, HDR_BG, HDR_BORDER } from '../lib/factionTheme';
 import { unitPowerSummary, collectPowerBook, powerBookIsEmpty } from '../utils/powerBook';
 import { useT, useLanguage } from '../i18n';
@@ -93,18 +92,12 @@ function PlayCard({ item, data, defaultOpen }: {
   const abilities = selectedAbilities(u, item, rp);
   const groups = battleWeapons(rp);
   const extras = selectedExtras(item);
-  const psy = unitPowerSummary(item, data, useArmyStore.getState().alliedFaction);
-  const models = rp.modelsToShow ?? [];
+  const psy = unitPowerSummary(item, data, store);
   const statKeys = u.is_vehicle ? STAT_VEH : STAT_INF;
   // A ward save is the other number you roll at the table, and this view showed none at
   // all: the derivation lived inside the unit card, so a Daemon, a Custodian or a C'tan
   // came here with nothing. 163 of 666 datasheets state one.
-  const ward = wardSave({
-    abilities: ownWardAbilities(u, item), equipInvSave: rp.equipMods?.invulnSave,
-    optionAbilities: rp.optionAbilities, traitAbilities: rp.traitAbilities, equipAbilities: rp.equipMods?.grantedAbilities,
-    markWarded: markWardedCount(rp.effectiveMark, rp.blackCrusadeChampion, u.abilities),
-  });
-  const statOf = (m: any, _i: number, k: string) => modelStat(rp, u, m, k);
+  const rows = profileRows(rp, u), wards = rowWards(rp, u, item, rows);
 
   // `modelCounts` is an array PARALLEL to modelsToShow, not a map keyed by model name, and its
   // entries are null for a model whose count is simply the unit size. Reading it as a map printed
@@ -139,7 +132,7 @@ function PlayCard({ item, data, defaultOpen }: {
             <div className="text-[10px] text-zinc-500 uppercase tracking-wide mt-2"><UnitTypeTip lang={uiLang} raw={u.unit_type} /></div>
           )}
           {/* stats */}
-          {models.length > 0 && (
+          {rows.length > 0 && (
             <div className="overflow-x-auto mt-2">
               <table className="w-full text-[11px] border-collapse">
                 <thead>
@@ -149,13 +142,13 @@ function PlayCard({ item, data, defaultOpen }: {
                   </tr>
                 </thead>
                 <tbody>
-                  {models.map((m: any, i: number) => (
-                    <tr key={`${m.name}-${i}`} className="border-t border-zinc-800/70">
+                  {rows.map((row, i) => (
+                    <tr key={`${row.model.name}-${i}`} className="border-t border-zinc-800/70">
                       <td className="text-zinc-200 py-0.5 pr-1">
-                        {`${rp.modelRowCounts?.[i] ?? 1}x `}{nm(m.name)}
+                        {`${row.count}x `}{nm(row.model.name)}
                       </td>
                       {statKeys.map(k => {
-                        const { display, source } = statOf(m, i, k);
+                        const { display, source } = modelStat(rp, u, row, k);
                         // Same colour language as the unit card: blue Mark, green trait,
                         // violet wargear, cyan option.
                         const tone = source.mark ? 'text-blue-300'
@@ -179,10 +172,12 @@ function PlayCard({ item, data, defaultOpen }: {
               </table>
             </div>
           )}
-          {ward !== null && (
+          {wards.each.some(w => w !== null) && (
             <div className="mt-1 text-[10px] text-amber-300/90">
               <span className="uppercase tracking-wide text-zinc-500">{t('wardSaveLabel')}</span>{' '}
-              <span className="font-mono font-semibold">{ward}+</span>
+              <span className="font-mono font-semibold">
+                {wards.same ? `${wards.each[0]}+` : rows.map((r, i) => `${r.count}x ${nm(r.model.name)} ${wards.each[i] === null ? '-' : `${wards.each[i]}+`}`).join(' · ')}
+              </span>
             </div>
           )}
 
@@ -293,7 +288,7 @@ export function PlayView({ onClose }: { onClose: () => void }) {
 /** The end of the battle view: every power, prayer and pact of the list, once, with its full text. Closed until opened. */
 function PowerBookPanel({ army, data }: { army: RosterEntry[]; data: any }) {
   const t = useT();
-  const book = collectPowerBook(army, data, useArmyStore.getState().alliedFaction);
+  const book = collectPowerBook(army, data, useArmyStore.getState());
   if (powerBookIsEmpty(book)) return null;
   const Entry = ({ e }: { e: { name: string; meta: string; effect: string } }) => (
     <li className="text-[11px] leading-snug">

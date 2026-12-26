@@ -21,6 +21,7 @@ import { validateSpaceMarines } from './codex_space_marines/validator';
 import { validateDarkEldar } from './codex_dark_eldar/validator';
 import { findArmoryItem, resolveUnitProfile } from './resolver';
 import { boughtFamilies } from './itemFamilies';
+import { armyLimit, surplusCopies } from './armoryCopies';
 import { allowedDisciplines } from './disciplineAccess';
 
 export * from './slotUsage';
@@ -222,6 +223,23 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
     }
   }
 
+  // ── As many copies as models that carry them, and a Unique item once in the army ──
+  const everywhere = new Map<string, { units: string[]; n: number; most: number; name: string }>();
+  for (const item of state.army) {
+    const u = item.armory?.length ? resolveUnit(item, data) : undefined;
+    if (!u) continue;
+    const codex = codexFor(item, state.alliedFaction, data), traits = stateFor(item, state, data).traitPool, unit = item.customName || item.unitName;
+    const surplus = surplusCopies(item, u, codex, traits);
+    for (const x of surplus) items.push({ type: 'error', text: T('valTooManyCopies', { unit, item: x.name, n: x.n, max: x.max }) });
+    for (const sel of item.armory) {
+      const arm = findArmoryItem(codex, sel, !!u.is_vehicle), most = arm ? armyLimit(arm, traits) : Infinity;
+      if (!Number.isFinite(most) || surplus.some(x => x.ids.includes(sel.id))) continue;
+      const key = `${sel.section}::${sel.itemName}`, seen = everywhere.get(key) ?? { units: [], n: 0, most, name: sel.itemName };
+      everywhere.set(key, { ...seen, n: seen.n + 1, most: Math.max(seen.most, most), units: seen.units.includes(unit) ? seen.units : [...seen.units, unit] });
+    }
+  }
+  for (const x of everywhere.values()) if (x.n > x.most) items.push({ type: 'error', text: T('valUniqueTwice', { item: x.name, n: x.n, max: x.most, units: x.units.join(', ') }) });
+
   // ── One item of a family per model ("other plagues", "one crest per model") ──
   for (const item of state.army) {
     if ((item.armory?.length ?? 0) < 2) continue;
@@ -299,7 +317,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
   }
 
   // ── validateArchetypeRules: see src/engine/validation/archetypeRules.ts ──
-  const { summoningExcl, freeSlots, aopState, aopMult } = validateArchetypeRules({ rule, items, T, state, data, isSupplItem, alliedData, eng, alliesShareAop, total });
+  const { freeSlots, aopState, aopMult } = validateArchetypeRules({ rule, items, T, state, data, isSupplItem, alliedData, eng, alliesShareAop, total });
 
   // ── The rules of one detachment, asked for the main army and for the allied one: see src/engine/validation/detachmentRules.ts ──
   for (const d of detachmentsOf(state, data, isIntegratedSuppl)) {
@@ -376,7 +394,7 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
   }
 
   // ── validatePlatoonRatios: see src/engine/validation/platoonRatios.ts ──
-  validatePlatoonRatios({ state, items, T, rule, eng, data, alliesShareAop, summoningExcl, freeSlots, isIntegratedSuppl, aopState, aopMult, language, alliedData });
+  validatePlatoonRatios({ state, items, T, rule, eng, data, alliesShareAop, freeSlots, isIntegratedSuppl, aopState, aopMult, language, alliedData });
 
   // ── F1: Psychic discipline-scope validation ───────────────────────────────
   // Guards against pasted/imported JSON with powers on non-psykers or from

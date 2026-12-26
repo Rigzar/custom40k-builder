@@ -11,20 +11,15 @@
  * silently claimed as wired. Tracked as a follow-up, not blocking the other 13.
  */
 
-import type { TraitEffect } from '../traitEffects';
+import type { TraitRule } from '../traitEffects';
 
-export const ORKS_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
+export const ORKS_TRAIT_EFFECTS: Record<string, TraitRule[]> = {
 
   // SOURCE — 'orrible Gitz:
   // "The unit gains the 'Deflect' ability. Only for Gretchins."
   // COST: 5 | - | - | -
   '\'orrible Gitz': [
-    {
-      type: 'unit_ability',
-      name: 'Deflect',
-      desc: 'The unit gains the "Deflect" ability. Only for Gretchins.',
-      applies_to: 'all',
-    },
+    { type: 'unit_ability', name: 'Deflect', applies_to: 'all' },
   ],
 
   // SOURCE — Armed To Da Teeth:
@@ -44,12 +39,7 @@ export const ORKS_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  hit rolls until the end of the current battle round."
   // COST: 5 | 0 | 5 | 5
   'Big Krumpaz': [
-    {
-      type: 'unit_ability',
-      name: 'Big Krumpaz',
-      desc: 'If the unit uses a Charge order or gets charged, it gains +1 to melee hit rolls until the end of the current battle round.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Big Red Button:
@@ -57,48 +47,28 @@ export const ORKS_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  2D6 and pick any result while doing so. Explosions are resolved at Strength 7."
   // COST: - | - | 5 | 5
   'Big Red Button': [
-    {
-      type: 'unit_ability',
-      name: 'Big Red Button',
-      desc: 'Vehicle units can roll on the Ramshackle table at any time during their activation, roll 2D6 and pick any result. Explosions are resolved at Strength 7.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Boom Boyz:
   // "Weapons with the 'Barrage' or 'Explosive' ability can hit up to one more model per unit."
   // COST: 5 | 0 | 5 | 5
   'Boom Boyz': [
-    {
-      type: 'unit_ability',
-      name: 'Boom Boyz',
-      desc: 'Weapons with the "Blast(x)" ability can hit up to one more model per unit.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Flyboyz:
   // "The unit gains the 'Deflect' ability. Only for Flyers."
   // COST: - | - | 5 | 5
   'Flyboyz': [
-    {
-      type: 'unit_ability',
-      name: 'Deflect',
-      desc: 'The unit gains the "Deflect" ability. Only for Flyers.',
-      applies_to: 'all',
-    },
+    { type: 'unit_ability', name: 'Deflect', applies_to: 'all' },
   ],
 
   // SOURCE — Lucky Gitz:
   // "The unit can re-roll one hit or wound roll per battle round."
   // COST: 5 | 0 | 5 | 5
   'Lucky Gitz': [
-    {
-      type: 'unit_ability',
-      name: 'Lucky Gitz',
-      desc: 'The unit can re-roll one hit or wound roll per battle round.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Mixed Warband:
@@ -122,12 +92,7 @@ export const ORKS_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // "All weapons with the 'Flames' ability cause 1 additional hit."
   // COST: 5 | 0 | 5 | 5
   'Pyromaniacs': [
-    {
-      type: 'unit_ability',
-      name: 'Pyromaniacs',
-      desc: 'All weapons with the "Auto Hit" ability cause 1 additional hit.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Rascals:
@@ -146,12 +111,7 @@ export const ORKS_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   // "The unit gains the benefit of light cover until its first activation."
   // COST: 3 | 0 | 3 | 3
   'Taktiks': [
-    {
-      type: 'unit_ability',
-      name: 'Taktiks',
-      desc: 'The unit gains the benefit of light cover until its first activation.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — The Old Ways:
@@ -159,12 +119,7 @@ export const ORKS_TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
   //  until the end of the current battle round."
   // COST: 5 | 0 | 5 | 5
   'The Old Ways': [
-    {
-      type: 'unit_ability',
-      name: 'The Old Ways',
-      desc: 'If the unit uses a Charge order or gets charged, it gains +1 Strength until the end of the current battle round.',
-      applies_to: 'all',
-    },
+    { type: 'own_text', applies_to: 'all' },
   ],
 
   // SOURCE — Waaagh! Coast Kustoms:

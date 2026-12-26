@@ -18,7 +18,7 @@
  */
 import { source } from './_sources';
 import { capStat } from '../src/lib/statPipeline';
-import { modelStat } from '../src/lib/modelStats';
+import { modelStat, profileRows } from '../src/lib/modelStats';
 import { resolveUnit } from '../src/engine/points';
 import { resolveUnitProfile } from '../src/engine/resolver';
 
@@ -66,8 +66,8 @@ async function main() {
     alliedLegacy: '', alliedTraitPool: [], campaignTraitBonus: 0, faction: 'Eldar',
   };
   const rp: Any = resolveUnitProfile(e, unit, state, data);
-  const m = (unit.models ?? []).find((x: Any) => String(x.stats?.LD ?? '') === '10');
-  const shown = modelStat(rp, unit, m, 'LD');
+  const row = profileRows(rp, unit).find(r => String(r.model.stats?.LD ?? '') === '10')!;
+  const shown = modelStat(rp, unit, row, 'LD');
   check(`${host.name} with "${trait.name}"`, shown.display, '10');
   // The trait must still be REGISTERED as having applied, or the card stops colouring it and the
   // player cannot tell the trait is doing anything.

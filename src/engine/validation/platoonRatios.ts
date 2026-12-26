@@ -21,8 +21,9 @@ import { getArchetypeRule, getEffectiveHqLimits, archetypeSlotBonus } from '../a
 import { findArmoryItem } from '../resolver';
 import { csmLegacySlotBonus, legacySlotBonusOnly } from '../codex_csm/legacies';
 import { archetypeAllowedInSkirmish, legacyAllowedInSkirmish, SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX } from '../skirmishRules';
-import { PLATOON_ANCHOR_UNIT, PLATOON_MEMBER_LIMITS } from '../codex_imperial_guard/platoon';
-import { getSlotUsage, countEmbarkableSelections, dedicatedTransportCap, AOP_FILL_SLOTS, unitsUnderArchetype, slotUnitsFieldable } from '../slotUsage';
+import { PLATOON_ANCHOR_UNIT, PLATOON_MEMBER_LIMITS, isLinkedToExistingPlatoon, isPlatoonMemberUnit } from '../codex_imperial_guard/platoon';
+import { textLimitsOf } from '../textLimits';
+import { getSlotUsage, summoningExclusions, countEmbarkableSelections, dedicatedTransportCap, AOP_FILL_SLOTS, unitsUnderArchetype, slotUnitsFieldable } from '../slotUsage';
 import { computeAlliedFreeSlotAdjustments, freeSlotsFor } from '../freeSlots';
 
 export interface ValidatePlatoonRatiosCtx {
@@ -33,7 +34,6 @@ export interface ValidatePlatoonRatiosCtx {
   eng: Engagement;
   data: FactionData;
   alliesShareAop: boolean;
-  summoningExcl: string[];
   freeSlots: FreeSlotAdjustments;
   isIntegratedSuppl: boolean;
   aopState: AopState;
@@ -43,7 +43,7 @@ export interface ValidatePlatoonRatiosCtx {
 }
 
 export function validatePlatoonRatios(ctx: ValidatePlatoonRatiosCtx): void {
-  const { state, items, T, rule, eng, data, alliesShareAop, summoningExcl, freeSlots, isIntegratedSuppl, aopState, aopMult, language, alliedData } = ctx;
+  const { state, items, T, rule, eng, data, alliesShareAop, freeSlots, isIntegratedSuppl, aopState, aopMult, language, alliedData } = ctx;
   // ── Imperial Guard "Platoon" grouping ratios (ki-45b) ────────────────────────
   // Rules-owner clarification 2026-06-20: per Platoon Command Squad, 2-5 Infantry Squads,
   // 0-1 Conscript Infantry Platoon, 0-2 Special Weapon Squads, 0-3 Heavy Weapon Teams may be
@@ -51,19 +51,19 @@ export function validatePlatoonRatios(ctx: ValidatePlatoonRatiosCtx): void {
   // per PCS instance (unlinked members aren't part of any platoon, so they're not checked here
   // — they each cost their own normal slot per countsTowardOwnSlot()).
   {
-    // An Infantry Squad is a platoon member with min 2 — it has no legal existence outside a
-    // platoon, so an unlinked one is an error (reported on Discord 2026-07-18: they could sit in
-    // an "independent" Troops slot forever). The other three members have min 0 and their own
-    // printed slot, so unlinked copies of those stay legal.
-    // Allied Guard detachments are checked too. They used to be skipped entirely, which is why the
-    // whole platoon mechanism was missing for them (player report); the anchor still has to be in
-    // the SAME detachment, so the id match below does the scoping on its own.
-    const orphanInfantry = state.army.filter(i =>
-      i.unitName === 'Infantry Squad' &&
-      !state.army.some(p => p.id === i.platoonId && p.unitName === PLATOON_ANCHOR_UNIT)
-    ).length;
-    if (orphanInfantry > 0) {
-      items.push({ type: 'error', text: T('valPlatoonUnlinkedInfantry', { count: orphanInfantry }) });
+    // "Can't be selected without a Platoon Command Squad." is printed on the Infantry Squad AND on the Conscript Infantry Platoon: read from the
+    // datasheet, so an unlinked one of either is an error in both detachments (GH#357; the rule used to name the Infantry Squad only). The
+    // Special Weapon Squad and the Heavy Weapon Squad print no such line, so unlinked copies of those stay legal in their own slot.
+    const orphans = new Map<string, number>();
+    for (const i of state.army) {
+      if (!isPlatoonMemberUnit(i.unitName) || i.broughtBy || isLinkedToExistingPlatoon(i, state.army)) continue;
+      const u = resolveUnit(i, data);
+      if (!u || !textLimitsOf(u).some(l => l.kind === 'requires' && 'units' in l.anchor && l.anchor.units.includes(PLATOON_ANCHOR_UNIT))) continue;
+      const own = getArchetypeRule(isAlliedEntry(i, state.alliedFaction) ? state.alliedArchetype : state.archetype);
+      if (!own?.waivesRequiredUnit?.includes(i.unitName)) orphans.set(i.unitName, (orphans.get(i.unitName) ?? 0) + 1);
+    }
+    for (const [member, count] of orphans) {
+      items.push({ type: 'error', text: T('valPlatoonUnlinked', { count, member, ...PLATOON_MEMBER_LIMITS[member] }) });
     }
 
     const pcsUnits = state.army.filter(i => i.unitName === PLATOON_ANCHOR_UNIT);
@@ -85,7 +85,9 @@ export function validatePlatoonRatios(ctx: ValidatePlatoonRatiosCtx): void {
     if (slot === 'Lords of War') continue; // Escalation: handled by the dedicated block above
     const hqLimits = getEffectiveHqLimits(rule, eng.aop.HQ);
     const engMax = slot === 'HQ' ? hqLimits[1] : eng.aop[slot][1];
-    const rawUsed = getSlotUsage(state.army, data, slot, rule, state.alliedFaction, alliesShareAop ? undefined : false, state.engagement, summoningExcl, undefined, state);
+    // Summoning only keeps the Daemons out of the MINIMUM ("can not be used to fulfill mandatory AOP selections"): they fill the slot like any other
+    // unit. Leaving them out here too let a cult army field any number of Greater Daemons in one AOP.
+    const rawUsed = getSlotUsage(state.army, data, slot, rule, state.alliedFaction, alliesShareAop ? undefined : false, state.engagement, undefined, undefined, state);
     // Skirmish (Missions, Unit Restrictions): "All units occupy an Army Organisation slot, even if
     // their rules state otherwise." That is every free-slot mechanism in the game, not only the
     // Advisor one getSlotUsage already switches off — Royal Court, the Daemon heralds, Geminae
@@ -190,8 +192,10 @@ export function validatePlatoonRatios(ctx: ValidatePlatoonRatiosCtx): void {
         // Imperial Navy, Warrant of Trade: the army doubles its available slots for allied detachments.
         const max = baseMax * alliedSlotFactor(data.faction);
         const used = alliedUsed(slot);
-        if (min > 0 && used < min && alliedFieldable(slot)) {
-          items.push({ type: 'error', text: T('valAlliedNeedAtLeast', { min, slot, used }) });
+        // The minimum counts like the main army's: a unit whose datasheet says it can't be a mandatory selection fills the slot, not the minimum.
+        const forMinimum = min > 0 ? getSlotUsage(state.army, data, slot, allyRuleForAop, state.alliedFaction, true, state.engagement, summoningExclusions(alliedData?.faction ?? '', state.alliedArchetype), true) : 0;
+        if (min > 0 && forMinimum < min && alliedFieldable(slot)) {
+          items.push({ type: 'error', text: T('valAlliedNeedAtLeast', { min, slot, used: forMinimum }) });
         }
         if (slot === 'Dedicated Transport') {
           const alliedMax = dedicatedTransportCap(state, data, allyRuleForAop, true);

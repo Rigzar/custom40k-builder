@@ -52,8 +52,7 @@
     {
       "name": "The Holy Trinity",
       "trait_slot_bonus": 1,
-      "desc": "The army gains access to a third trait and must select these traits: Raging Fervour, Rites of Fire and Unshakeable Vengeance. All traits combined cost 10 points for each non-character unit. Can't be selected in Skirmish games.",
-      "armory_key": "Order"
+      "desc": "The army gains access to a third trait and must select these traits: Raging Fervour, Rites of Fire and Unshakeable Vengeance. All traits combined cost 10 points for each non-character unit. Can't be selected in Skirmish games."
     }
   ],
   "traits": [
