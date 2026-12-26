@@ -1,12 +1,7 @@
 [
- "can only be selected with an archetype of the ${needPrimarch}",
- "An army may contain units with <Traitor> or <Loyalist>, not both",
- "${e.unitName} has the <${ks.map(legionName)",
- "Units of different Legions in one army: ${withLegion.map(e => `${e.unitName} (",
- "which a Horus Heresy supplement to the",
- "must have the Mark of ${need[lg]}",
- "${e.unitName} has the <${unitLegions(e).map(legionName)",
- "Units of different Legions in one army: ${withLegion.map(e => e.unitName)",
  "select a Legacy. The Legion of that Legacy is the Legion of the whole army",
- "Cybernetica units need ${need} model"
+ "Cybernetica units need ${need} model",
+ "may not take an Allied Detachment",
+ "choose three Legacies. Every unit then belongs to one of the three",
+ "choose the bonus of its characters and champions"
 ]

@@ -4,7 +4,7 @@ import { BASE, fastArchetype, dropPodArchetype } from './base';
 import { CSM_ARCHETYPES } from '../codex_csm/archetypes/index';
 import { CD_ARCHETYPES } from '../codex_chaos_daemons/archetypes/index';
 import { SM_ARCHETYPES } from '../codex_space_marines/archetypes/index';
-import { HH_ARCHETYPES, HH_LEGACY_TROOPS } from '../codex_horus_heresy/archetypes';
+import { HH_ARCHETYPES } from '../codex_horus_heresy/archetypes';
 import { KNIGHT_HOUSEHOLD_ARCHETYPES } from '../codex_knight_households/archetypes';
 
 const ARCHETYPE_RULES: Record<string, ArchetypeRule> = {
@@ -755,20 +755,9 @@ export function currentLegacyName(legacy: string): string {
   return RENAMED_LEGACIES[legacy] ?? legacy;
 }
 
-const withLegacyCache = new Map<string, ArchetypeRule>();
-/**
- * The rule of an archetype. Horus Heresy: the units a Legacy makes Troops (the Mark of its Legion) are added to the archetype's own, so the slot code,
- * which only reads `troopsRemap`, needs nothing else.
- */
-export function getArchetypeRule(archetype: string, legacy?: string | null, legacy2?: string | null, legacy3?: string | null): ArchetypeRule | null {
-  const own = ARCHETYPE_RULES[archetype] ?? ARCHETYPE_RULES[RENAMED_ARCHETYPES[archetype]] ?? null;
-  const extraRaw = [...(legacy ? HH_LEGACY_TROOPS[legacy] ?? [] : []), ...(legacy2 && own?.twoLegacies ? HH_LEGACY_TROOPS[legacy2] ?? [] : []), ...(legacy3 && own?.threeLegacies ? HH_LEGACY_TROOPS[legacy3] ?? [] : [])];
-  const extra = extraRaw.length ? extraRaw : undefined;
-  if (!extra) return own;
-  const key = archetype + '|' + legacy + '|' + (own?.twoLegacies ? legacy2 : '') + '|' + (own?.threeLegacies ? legacy3 : '');
-  let merged = withLegacyCache.get(key);
-  if (!merged) { merged = { ...(own ?? BASE), troopsRemap: [...(own?.troopsRemap ?? []), ...extra] }; withLegacyCache.set(key, merged); }
-  return merged;
+/** The rule of an archetype. */
+export function getArchetypeRule(archetype: string): ArchetypeRule | null {
+  return ARCHETYPE_RULES[archetype] ?? ARCHETYPE_RULES[RENAMED_ARCHETYPES[archetype]] ?? null;
 }
 
 /** The current name for an archetype, for saved armies written before a rename. */
@@ -896,12 +885,7 @@ export function countsTroops(
   return true;
 }
 
-/**
- * The Legacies whose Legion UNLOCKS units, benefits and disciplines. Both, except in the Blackshields: their second Legacy is only the Armory of one Legion
- * (Oath of Moment "Panoply of Old"), so it opens no special unit, no Legion benefit and no discipline.
- */
+/** The Legacies that open units, benefits and disciplines to the army (three for the Shattered Legions). */
 export function unlockingLegacies(archetype: string | null | undefined, legacy: string | null | undefined, legacy2: string | null | undefined, legacy3?: string | null): string[] {
-  const rule = getArchetypeRule(archetype ?? '');
-  const armoryOnly = !!rule?.legacy2ArmoryOnly;
-  return [legacy, armoryOnly ? '' : legacy2, rule?.threeLegacies ? legacy3 : ''].filter(Boolean) as string[];
+  return [legacy, legacy2, getArchetypeRule(archetype ?? '')?.threeLegacies ? legacy3 : ''].filter(Boolean) as string[];
 }

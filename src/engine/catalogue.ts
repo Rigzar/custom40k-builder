@@ -1,11 +1,11 @@
 import type { ArmyState, RosterEntry } from '../types/army';
 import type { FactionData, Unit } from '../types/data';
-import { cleanArchetypeName, getEffectiveSlot, isUnitAllowed, unlockingLegacies, type ArchetypeRule } from './archetypes';
+import { cleanArchetypeName, getEffectiveSlot, isUnitAllowed, type ArchetypeRule } from './archetypes';
 import { SLOT_ORDER } from './engagements';
 import { assassinAccessGroupLabel, chamberMilitantOrdo, getAssassinAccessAlignment, isArmyItemGateBlocked, openedOrdos } from './keywords';
 import { ctanShardCapBlockReason, engagementGateBlockReason, pointCapBlockReason } from './freeSlots';
 import { movementBlockReason } from './transportGate';
-import { archetypeOpensUnit, primarchOpened, unitRequiredArchetype, unitRequiredLegacy } from '../lib/legacyGatedChoices';
+import { heresyAllows, heresyUnits, heresyView, isHeresyBook } from './codex_horus_heresy/legions';
 
 export interface SlotEntry {
   name: string;
@@ -26,12 +26,33 @@ export interface SlotEntry {
 }
 
 /**
+ * The other codices a detachment takes units from, and what opens each: its archetype (`brought`), a Legacy, the codex or Chamber Militant
+ * (`granted`), allies it always has (`always`), the Assassins' own grant (`side`) or an archetype that takes one Assassin (`single`).
+ */
+export function openedCodices(codex: FactionData, state: Pick<ArmyState, 'archetype' | 'legacy' | 'legacy2'>, rule: ArchetypeRule | null) {
+  const brought = rule?.alliedFaction;
+  const granted = [state.legacy, state.legacy2].map(name => codex.legacies?.find(l => l.name === name)?.grants_faction).find(k => !!k && k !== brought)
+    ?? codex.intrinsic_allies?.find(k => k !== brought) ?? (chamberMilitantOrdo(codex.faction, state.archetype) ? 'inquisition' : undefined);
+  return { brought, granted, always: codex.base_allied ?? [], side: getAssassinAccessAlignment(codex.faction), single: rule?.grantsAssassin };
+}
+
+/**
+ * The units of another codex that nothing opens to this detachment any more: the archetype or the Legacy that brought them was changed and they
+ * stayed on the list, legal to every other check. (A Legendary Retinue, the Iron Lord's guard and what another unit brings have checks of their own.)
+ */
+export function strandedUnits(codex: FactionData, state: ArmyState, rule: ArchetypeRule | null): RosterEntry[] {
+  const { brought, granted, always, side, single } = openedCodices(codex, state, rule);
+  const open = new Set([brought, granted, ...always, ...(side || single ? ['assassins'] : [])]);
+  return state.army.filter(e => e.factionSource && !e.retinue && !e.ironLordGuard && !e.broughtBy && !open.has(e.factionSource));
+}
+
+/**
  * The units a detachment may choose, by slot: its codex, what its archetype, Legacy or codex brings from another one, and the Assassins. The main
  * army and the allied detachment both ask here (`state` is the detachment's own, see detachment.ts stateFor), so an archetype opens and closes the
- * same units in either. What only the main army's plan has (Legendary Retinue, units brought by a unit, the Iron Lord's vehicle) is added by the panel.
+ * same units in either. `host` is the main army an allied detachment stands with (the Horus Heresy books leave units out by it). What only the main army's plan has (Legendary Retinue, units brought by a unit, the Iron Lord's vehicle) is added by the panel.
  */
-export function detachmentUnits(codex: FactionData, state: ArmyState, rule: ArchetypeRule | null, own: RosterEntry[]): Record<string, SlotEntry[]> {
-  const { archetype, legacy, legacy2, legacy3 } = state;
+export function detachmentUnits(codex: FactionData, state: ArmyState, rule: ArchetypeRule | null, own: RosterEntry[], host?: { faction: string; archetype: string }): Record<string, SlotEntry[]> {
+  const { archetype } = state;
   const out: Record<string, SlotEntry[]> = Object.fromEntries(SLOT_ORDER.map(s => [s, []]));
   const put = (name: string, printedSlot: string, u: Unit, extra: Partial<SlotEntry> = {}) =>
     out[getEffectiveSlot(name, printedSlot, rule)]?.push({ name, minCost: u.min_cost, ...extra });
@@ -41,22 +62,29 @@ export function detachmentUnits(codex: FactionData, state: ArmyState, rule: Arch
 
   // Item names across the whole roster (ArmoryItem.requires_army_item: an "Ordo Xenos" Inquisitor opens the gated units), plus the Ordos that
   // the Legacy or the "Chamber Militant" archetype opens by itself.
-  const militant = chamberMilitantOrdo(codex.faction, archetype);
   const ordos = openedOrdos(state.army, codex.faction, state);
 
+  // Horus Heresy: a unit of another Legion, or of the other Allegiance, than the detachment's is not offered.
+  const heresyGate = (book: Pick<FactionData, 'units'> & Partial<Pick<FactionData, 'legacies' | 'faction'>> | undefined, slug: string | undefined, choices: Parameters<typeof heresyView>[1], by: { faction: string; archetype: string } | undefined) => {
+    if (!isHeresyBook(book?.faction)) return () => true;
+    const taken = heresyUnits(own.filter(e => (e.factionSource ?? '') === (slug ?? '')), e => book!.units[e.unitName], () => []);
+    const heresyBook = { legacies: book!.legacies ?? [] };
+    const view = heresyView(heresyBook, choices, taken, by?.faction, by?.archetype);
+    return (u: Unit) => heresyAllows(u, heresyBook, view);
+  };
+  const mayServe = heresyGate(codex, undefined, state, host);
+
   each(codex, (name, slot, u) => {
-    if (!isUnitAllowed(name, u, rule, slot) || isArmyItemGateBlocked(u, ordos)) return;
-    const needLegacy = unitRequiredLegacy(u), needArchetype = unitRequiredArchetype(u);
-    if (needLegacy && !unlockingLegacies(archetype, legacy, legacy2, legacy3).includes(needLegacy)) return;
-    if (needArchetype && !archetypeOpensUnit(needArchetype, archetype, legacy, codex.archetypes)) return;
-    if (u.requires_primarch_legacy && !primarchOpened(u.requires_primarch_legacy, archetype, legacy, codex.archetypes)) return;
+    if (!isUnitAllowed(name, u, rule, slot) || isArmyItemGateBlocked(u, ordos) || !mayServe(u)) return;
     put(name, slot, u, { disabledReason: movementBlockReason(u, rule) ?? ctanShardCapBlockReason(name, codex.faction, own)
       ?? pointCapBlockReason(u, state.pointLimit, own) ?? engagementGateBlockReason(u, state.engagement) ?? undefined });
   });
 
   // Brought by the archetype.
-  const brought = rule?.alliedFaction;
+  const { brought, granted, always, side, single } = openedCodices(codex, state, rule);
+  const mayBeBrought = heresyGate(brought ? codex.allied?.[brought] : undefined, brought ?? undefined, { ...state, archetype: '', legacy: '', legacy2: '', legacy3: '' }, { faction: codex.faction, archetype: archetype ?? '' });
   if (brought) each(codex.allied?.[brought], (name, slot, u) => {
+    if (!mayBeBrought(u)) return;
     if (rule.alliedUnitsOnly?.length && !rule.alliedUnitsOnly.includes(name)) return;
     if (rule.alliedMarkFilter === 'forced' && (!u.locked_mark || u.locked_mark !== rule.forcedMark)) return;
     // Until an HQ carries a Mark the army's is the default 'Undivided', which would hide every Mark-locked Daemon (Daemonkin, GH#271). The validator demands one shared Mark.
@@ -65,18 +93,15 @@ export function detachmentUnits(codex: FactionData, state: ArmyState, rule: Arch
   });
 
   // Granted "as if they were part of the army": by a Legacy (Legacy of the Alien Hunters -> Inquisition), by the codex (Witch hunters) or by Chamber Militant.
-  const granted = [legacy, legacy2].map(name => codex.legacies?.find(l => l.name === name)?.grants_faction).find(k => !!k && k !== brought)
-    ?? codex.intrinsic_allies?.find(k => k !== brought) ?? (militant ? 'inquisition' : undefined);
   if (granted) each(codex.allied?.[granted], (name, slot, u) => put(name, slot, u, { factionSource: granted, injected: true }));
 
   // Always available, as allies.
-  for (const key of codex.base_allied ?? []) {
+  for (const key of always) {
     if (key !== brought && key !== granted) each(codex.allied?.[key], (name, slot, u) => put(name, slot, u, { factionSource: key }));
   }
 
   // The Assassins' own grant: "Cults Abominatioe" (any Chaos army) / "Execution Force" (any Imperial army). See getAssassinAccessAlignment.
-  const side = getAssassinAccessAlignment(codex.faction), temple = codex.allied?.['assassins'];
-  const single = rule?.grantsAssassin;   // LIIVI: only that one
+  const temple = codex.allied?.['assassins'];
   if ((side || single) && temple) for (const name of side ? temple.slot_to_units['Elites'] ?? [] : [single!]) {
     const u = temple.units[name];
     if (u) put(name, 'Elites', u, { factionSource: 'assassins', injected: true, groupLabel: side ? assassinAccessGroupLabel(side) : cleanArchetypeName(archetype ?? '') });

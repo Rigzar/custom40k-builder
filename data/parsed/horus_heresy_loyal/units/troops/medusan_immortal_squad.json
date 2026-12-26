@@ -202,7 +202,9 @@
         "Combat squads, Iron Hands Legion, Ward(5+)"
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Iron Hands Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,
@@ -216,6 +218,5 @@
     "advisor": false,
     "slot": "Troops",
     "default_size": 5,
-    "min_cost": 255,
-    "requires_legacy": "Legacy of the Gorgon"
+    "min_cost": 255
 }

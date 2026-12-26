@@ -11,6 +11,7 @@ import { computeUnitPoints, resolveUnit, effectiveArchetypeFor, effectiveLegacyF
 import { t } from '../../i18n';
 import { getEffectiveSlotFor } from '../archetypes';
 import { findArmoryItem, resolveUnitProfile } from '../resolver';
+import { modsForModel } from '../../lib/modelStats';
 import { enforcerWeaponBonus, enforcerCount, supportSystemCap, supportSystemsOwned } from '../../lib/supportSystems';
 import { wardSaveIn } from '../equipMods';
 import { parseEquipMods, isUniqueItem } from '../equipMods';
@@ -184,7 +185,7 @@ export function validateAlliedArchetypeRules(ctx: ValidateAlliedArchetypeRulesCt
         for (const bw of skirmishBigWeapons(rpSk)) {
           items.push({ type: 'error', text: T('valSkirmishDamageBase', { unit: item.unitName, weapon: bw.name, d: bw.d }) });
         }
-        const sumMods = (stat: string) => [...(rpSk.optionStatMods ?? []), ...(rpSk.traitStatMods ?? [])]
+        const sumMods = (stat: string) => [...(rpSk.optionStatMods ?? []), ...modsForModel(rpSk.traitStatMods, u, u.models[0], rpSk.variant)]
           .filter(m => m.stat === stat).reduce((n, m) => n + m.delta, 0);
         const culpritFor = (stat: string, sign: number): string => {
           const names: string[] = [];

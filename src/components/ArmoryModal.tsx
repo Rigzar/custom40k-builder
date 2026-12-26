@@ -7,8 +7,8 @@ import { useArmyStore } from '../store/army';
 import { weaponBaseName } from '../utils/weaponName';
 import { getArchetypeRule } from '../engine/archetypes';
 import { codexFor, stateFor, broughtFrom, hostCodex } from '../engine/detachment';
-import { hhMarkFor } from '../engine/codex_horus_heresy/archetypes';
-import { effectiveLegacyFor, getActiveVariant, gameSizePrice, liveArmoryPoints, vetPoolIsDoctrina } from '../engine/points';
+import { legionArmoryKeys } from '../engine/legionArmories';
+import { getActiveVariant, gameSizePrice, liveArmoryPoints } from '../engine/points';
 import { armoryDataFor, withArmoryUnlocks } from '../engine/armorySource';
 import { isUniqueItem, isUnwieldyItem, isMultipleAllowed, multiplesPerModel, isPerWeaponPurchase, requiresWeaponTarget, isOrkKustomJob, isEnumerableWeaponChoice, enhancementsUniquePerArmy, isBiomorph, isAdvancedBiomorph } from '../engine/equipMods';
 import { findArmoryItem, resolveUnitProfile, armoryWeaponTargets } from '../engine/resolver';
@@ -80,6 +80,8 @@ interface Props {
   filterCategory?: 'veteran' | 'vehicle';
   /** Overrides unit.has_veteran_abilities — used when an archetype grants vet access to a normally ineligible unit. */
   effectiveHasVetAbilities?: boolean;
+  /** Veteran abilities the unit may have, as its live profile counts them (Marks and Traits included). */
+  vetMax?: number;
   /** The unit's effective slot (post archetype/variant remap), as computed by resolveUnitProfile
    *  in UnitCard. Used for the Skirmish "HQ models may not take 'once per army' upgrades" check —
    *  see skirmishHqUniqueBlocked. */
@@ -115,12 +117,12 @@ export function ArmoryModal(props: Props) {
   return data ? <ArmoryModalBody {...props} data={data} /> : null;
 }
 
-function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetAbilities, data }: Props & { data: FactionData }) {
+function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetAbilities, vetMax, data }: Props & { data: FactionData }) {
   // Retrieve army store and resolve unit profile
   const store = useArmyStore();
   const { alliedData, alliedFaction, supplementData, addArmoryItem, removeArmoryItem, setLegacyArmoryLock, army, pointLimit } = store;
   // The Army Customisation of the unit's OWN detachment: an ally buys by its archetype, Legacies and Traits, never by the main army's.
-  const { archetype, legacy, legacy2, legacy3, traitPool } = stateFor(item, store, data);
+  const { archetype, legacy, legacy2, traitPool } = stateFor(item, store, data);
   const codex = codexFor(item, alliedFaction, data);
   const unitProfile = resolveUnitProfile(item, unit, store, data);
 
@@ -654,13 +656,6 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
 
   // Veteran slot tracking for armory items — independent of whether the faction has traits
   const armoryVetEnabled = effectiveHasVetAbilities ?? unit.has_veteran_abilities;
-  // Marks count as 1 veteran ability for ALL units — locked-mark units use veteran_max:1 in data instead
-  // grantsMarkPurchase is an archetype grant — read the archetype governing THIS item's own
-  // detachment (ally rule for a genuine allied-detachment unit only; a same-army supplement
-  // item like Horus Heresy/Legio Titanicus stays governed by the primary archetype).
-  const hasMarkGroup = unit.option_groups.some(g => g.constraint.type === 'mark') || !!itemRule?.grantsMarkPurchase;
-  const hhMarkUsesVet = codex.faction.startsWith('Horus Heresy:') && !brought && !unit.requires_legacy && !!hhMarkFor(effectiveLegacyFor(item, store), codex.faction, unit);
-  const markUsesVetSlot = (!!(hasMarkGroup && !unit.locked_mark && effectiveMark) || hhMarkUsesVet) && !vetPoolIsDoctrina(unit);
   // Henchman Warband: every specialist sheet grants "one Veteran ability" PER SPECIALIST TYPE
   // present in the unit, not a flat per-unit pool — count distinct model types with count > 0.
   const isHenchmanWarband = unit.name === 'Henchman Warband';
@@ -668,7 +663,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
     ? Object.values(item.modelSizes ?? {}).filter(n => n > 0).length
     : null;
   const armoryVetMax = armoryVetEnabled
-    ? (isHenchmanWarband ? (henchmanVetSlots ?? 0) : Math.max(0, (unit.veteran_max ?? 2) - (markUsesVetSlot ? 1 : 0)))
+    ? (isHenchmanWarband ? (henchmanVetSlots ?? 0) : vetMax ?? unit.veteran_max ?? 2)
     : null;
 
   // Abilities already baked into the unit's profile — these don't consume a veteran slot
@@ -801,12 +796,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
 
   // The Legacy armouries of the unit's own detachment. A unit its archetype brought (Horus Heresy, Legio Titanicus, Daemonkin) shops there
   // too (ki-hh-legacy-armory-ungated-01).
-  const twoLegaciesRule = getArchetypeRule(archetype)?.twoLegacies && !getArchetypeRule(archetype)?.legacy2ArmoryOnly;   // Blackshields: the second Legacy is the Armory of one Legion only
-  const unitOwnLegacy = twoLegaciesRule ? (item.unitLegacy && [legacy, legacy2, legacy3].includes(item.unitLegacy) ? item.unitLegacy : legacy) : null;
-  const legacyLegionKeys = (unitOwnLegacy ? [unitOwnLegacy] : [legacy, legacy2])
-    .filter(Boolean)
-    .map(name => codex.legacies.find(l => l.name === name)?.armory_key)
-    .filter((k): k is string => !!k && k in codex.armory_legions);
+  const legacyLegionKeys = legionArmoryKeys(item, stateFor(item, store, data), codex);
   // A supplement-granting archetype (e.g. Legion → 'Horus Heresy') exposes its armory to the
   // whole army as a legion tab — gated by access only, no mark. Mirrors a Legacy grant.
   const archetypeArmoryKey = itemRule?.sharedSupplementArmory;
@@ -832,7 +822,7 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   // always false for these units: the "pick one Legacy armory" lock never appeared, and both active
   // Legacies' items rendered together under a tab labelled with only the first Legacy's name — read
   // as "the second Legacy never got added" (Rigzar, live: Legion archetype + Hydra + Warmaster).
-  const isMixedWarband = !!twoLegaciesRule || traitPool?.some(n =>
+  const isMixedWarband = traitPool?.some(n =>
     codex.traits.find(t => t.name === n)?.enables_second_legacy
   );
   const hasTwoLegacies = activeLegionKeys.length >= 2;

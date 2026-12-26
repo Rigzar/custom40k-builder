@@ -285,12 +285,12 @@ export function countEmbarkableSelections(state: ArmyState, data: FactionData, c
  * isEmbarkableSelection), except under the drop-pod archetypes, whose rule is
  * "All units must start the game as passengers inside a Drop Pod": every unit of the army needs its pod, so every selection counts - a Captain
  * Dreadnought or a Character has no Infantry type and used to be left without one. The transports themselves, Fortifications and Flyers do not
- * ride a pod. See ArchetypeRule.everyUnitEmbarks.
+ * ride a pod. See ArchetypeRule.everyUnitEmbarks. `rule` is the archetype of the detachment asked about.
  */
 export function dedicatedTransportCap(state: ArmyState, data: FactionData, rule: Rule | undefined, countAllied: boolean): number {
-  if (!rule?.everyUnitEmbarks || countAllied) return countEmbarkableSelections(state, data, countAllied);
+  if (!rule?.everyUnitEmbarks) return countEmbarkableSelections(state, data, countAllied);
   const NOT_PASSENGERS = new Set(['Dedicated Transport', 'Fortification', 'Fortifications', 'Flyer', 'Flyers']);
-  return state.army.filter(i => !(i.factionSource && isAlliedEntry(i, state.alliedFaction)) && !NOT_PASSENGERS.has(i.slot)).length;
+  return state.army.filter(i => !!(i.factionSource && isAlliedEntry(i, state.alliedFaction)) === countAllied && !NOT_PASSENGERS.has(i.slot)).length;
 }
 
 /**

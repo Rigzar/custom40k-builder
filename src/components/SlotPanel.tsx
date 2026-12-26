@@ -11,7 +11,7 @@ import { retinueFactionKeys, retinueEligible, RETINUE_MAX_MODELS } from '../engi
 import { bringers, bringerWithRoom, broughtEligibleNames } from '../engine/broughtUnits';
 import { ironLordGuardKeys, ironLordGuardEligible } from '../engine/ironLordGuard';
 import { getArchetypeRule, getEffectiveHqLimits, archetypeSlotBonus } from '../engine/archetypes';
-import { computeFreeSlotAdjustments, computeAlliedFreeSlotAdjustments, freeSlotsFor, countEmbarkableSelections, dedicatedTransportCap, getSlotUsage, getAopState } from '../engine/validators';
+import { computeFreeSlotAdjustments, computeAlliedFreeSlotAdjustments, freeSlotsFor, dedicatedTransportCap, getSlotUsage, getAopState } from '../engine/validators';
 import type { FactionData, Unit } from '../types/data';
 import { SLOT_ICONS } from '../assets/slotIcons';
 import { useT, type TranslationKey } from '../i18n';
@@ -157,8 +157,9 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
   // The detachment this panel is for, as a codex and its own choices (engine/detachment.ts).
   const asEntry = { factionSource: isAllied ? alliedFactionKey : undefined };
   const own = stateFor(asEntry, store, store.data!);
-  const rule = getArchetypeRule(archetype, own.legacy, own.legacy2, own.legacy3);
-  const effectiveSlotUnits = detachmentUnits(data as FactionData, own, rule, army.filter(e => isAlliedEntry(e, alliedFaction) === isAllied));
+  const rule = getArchetypeRule(archetype);
+  const effectiveSlotUnits = detachmentUnits(data as FactionData, own, rule, army.filter(e => isAlliedEntry(e, alliedFaction) === isAllied),
+    isAllied ? { faction: store.data!.faction, archetype: store.archetype } : undefined);
 
   if (isAllied) {
     /*
@@ -219,7 +220,7 @@ export function SlotPanel({ scope = 'primary', alliedFactionKey }: { scope?: 'pr
           const effectiveMax = skirmishAlly
             ? (SKIRMISH_ALLY_EXTRA_SLOTS.includes(slot) ? used + Math.max(0, SKIRMISH_ALLY_EXTRA_MAX * aFactor - skirmishExtrasUsed) : max)
             : slot === 'Dedicated Transport'
-            ? countEmbarkableSelections(store, store.data as FactionData, true)
+            ? dedicatedTransportCap(store, store.data as FactionData, getArchetypeRule(archetype), true)
             : (slot === 'Elites' || slot === 'Fast Attack' || slot === 'Heavy Support')
             // Rules author 2026-11-06: ONE shared allowance equal to the Troop count, at most 1 per role.
             ? Math.min(max, used + Math.max(0, allyTroopCount * aFactor - allyExtrasUsed))

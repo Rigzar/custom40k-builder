@@ -194,7 +194,7 @@ export function validatePlatoonRatios(ctx: ValidatePlatoonRatiosCtx): void {
           items.push({ type: 'error', text: T('valAlliedNeedAtLeast', { min, slot, used }) });
         }
         if (slot === 'Dedicated Transport') {
-          const alliedMax = countEmbarkableSelections(state, data, true);
+          const alliedMax = dedicatedTransportCap(state, data, allyRuleForAop, true);
           if (used > alliedMax) {
             items.push({ type: 'error', text: T('valAlliedTransportOverMax', { used, max: alliedMax }) });
           }

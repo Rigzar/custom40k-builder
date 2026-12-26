@@ -11,15 +11,14 @@ import { resolveUnit } from '../engine/points';
 import { slotLabel } from '../utils/slotLabel';
 import { unitTypeLabel } from '../utils/unitTypeLabel';
 import { unitPowerSummary } from '../utils/powerBook';
-import { applyDelta, applyEquipDeltas } from '../utils/statMods';
+import { modelStat } from '../lib/modelStats';
+import type { StatSource } from '../lib/statPipeline';
 import { SLOT_ICONS } from '../assets/slotIcons';
 import { localiseAbility } from '../data/coreRules';
 import { isWeaponTrait, isGrantWeapon } from '../engine/equipMods';
 import { wardSave, ownWardAbilities, markWardedCount } from '../lib/wardSave';
-import { capStat } from '../lib/statPipeline';
 import { resolveUnitProfile, removedAbilityNames, dropRemovedAbilities } from '../engine/resolver';
-import { selectedAbilities, equipTargetsModel } from '../lib/battleProfile';
-import { markStatMods } from '../lib/markMods';
+import { selectedAbilities } from '../lib/battleProfile';
 import { weaponBaseName, weaponMode, isModeRow, traitsFor } from '../utils/weaponName';
 import { nm, rl, eqText } from '../utils/localName';
 import { hhDisciplineLabel } from '../utils/hhDisciplineLabel';
@@ -72,11 +71,14 @@ function FancyShield({ value, color }: { value: number; color: string }) {
 }
 
 // ── Stat row ──────────────────────────────────────────────────────────────────
-function StatRow({ keys, stats, mods, showLabels, modelLabel, color }: {
+/** A profile printed as the datasheet has it: a reference model, a drone. */
+const printed = (stats: object) => (k: string): StatShown => ({ display: (stats as Record<string, string>)[k] ?? '-' });
+interface StatShown { display: string; source?: StatSource }
+
+function StatRow({ keys, stat, showLabels, modelLabel, color }: {
   keys: readonly string[];
-  stats: Record<string, string>;
-  /** Every Mark bonus this model gets — a character or Monstrous Creature gets two. */
-  mods: { stat: string; delta: number }[];
+  /** The value to print; one a Mark changed is starred. */
+  stat: (k: string) => StatShown;
   showLabels: boolean;
   modelLabel?: string;
   color: string;
@@ -105,14 +107,8 @@ function StatRow({ keys, stats, mods, showLabels, modelLabel, color }: {
         </div>
       )}
       {keys.map((k) => {
-        const raw = stats[k] ?? '-';
-        const here = mods.filter(m => m.stat === k);
-        const boosted = here.length > 0;
-        // Capped at the Core Rules maximum for the stat: a +1 Leadership trait on a model
-        // already printed at Ld 10 used to show Ld 11.
-        const display = boosted
-          ? capStat(k, here.reduce((v, m) => applyDelta(v, m.delta), raw)) + '*'
-          : raw;
+        const { display: value, source } = stat(k), boosted = !!source?.mark;
+        const display = boosted ? `${value}*` : value;
         return (
           <div key={k} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             {showLabels && (
@@ -215,8 +211,7 @@ export function UnitPrintCard({ item, data, armoryData }: { item: RosterEntry; d
   const rp = resolveUnitProfile(item, u, storeState, data);
   // injectedAbilities / optionAbilities / effectivePsyker / psykerGroupIdx are no longer pulled
   // out here: selectedAbilities() reads them straight off `rp`.
-  const { pts, variant, effectiveMark, statModMark, equipMods, traitEquipMods, weaponTraitMap,
-          optionStatMods, optionStatSets, optionStatExact, attachedDrones, optionAbilities, traitAbilities, keywords } = rp;
+  const { pts, variant, effectiveMark, equipMods, weaponTraitMap, optionStatSets, attachedDrones, optionAbilities, traitAbilities, keywords } = rp;
   // This card used to read `equipMods.invulnSave` alone, so a ward save that came from the
   // DATASHEET printed nowhere at all -- 163 of 666 datasheets state one, every faction
   // affected. Same derivation as the unit card now.
@@ -231,9 +226,6 @@ export function UnitPrintCard({ item, data, armoryData }: { item: RosterEntry; d
   const statKeys: readonly string[] = u.is_vehicle
     ? (optionStatSets?.WS || rp.modelsToShow.some(m => m.stats?.WS && m.stats.WS !== '-') ? ['M','WS','BS','S','FRONT','SIDE','REAR','I','A','HP'] : STAT_KEYS_VEH)
     : STAT_KEYS_INF;
-  // One list, not a choice between two: the codex says a character or Monstrous Creature gains
-  // its bonus ADDITIONALLY, so both apply (GH#128).
-  const markMods  = markStatMods(statModMark, u);
   const symbolUrl = getCardSymbol(data.faction, archetype, legacy, legacy2);
   const modelsToShow = rp.modelsToShow;
   // counts now come from rp.modelRowCounts
@@ -462,23 +454,9 @@ export function UnitPrintCard({ item, data, armoryData }: { item: RosterEntry; d
               fits, so print and desktop are untouched. */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 3, marginTop: 5 }}>
             {modelsToShow.map((m, mi) => {
-              const modStats = applyEquipDeltas(equipTargetsModel(u, m, variant) ? applyEquipDeltas(m.stats as Record<string, string>, equipMods, u.is_vehicle) : { ...(m.stats as Record<string, string>) }, traitEquipMods, u.is_vehicle);
-              for (const sm of optionStatMods) {
-                if (modStats[sm.stat] !== undefined) modStats[sm.stat] = applyDelta(modStats[sm.stat], sm.delta);
-              }
-              // Absolute values an option sets ("Reinforced forelimbs: the model gains WS 3+"),
-              // which no delta can express on a profile that prints "-" (GH#151).
-              for (const [k, v] of Object.entries(optionStatSets ?? {})) {
-                if (modStats[k] === undefined || !v) continue;
-                const cur = String(modStats[k]).match(/^(\d+)\+/)?.[1];
-                const set = v.match(/^(\d+)\+/)?.[1];
-                if (!cur || modStats[k] === '-' || (set && parseInt(set, 10) < parseInt(cur, 10))) modStats[k] = v;
-              }
-              for (const [k, v] of Object.entries(optionStatExact ?? {})) if (modStats[k] !== undefined && v) modStats[k] = v;
               return (
                 <div key={mi} style={{ display: 'flex', alignItems: 'flex-end', flexWrap: 'wrap' }}>
-                  {/* A Favored unit's squad leader gains +1 Attack; the print listed the Mark on every row and never this (GH#309). */}
-                  <StatRow keys={statKeys} stats={modStats} mods={rp.isFavored && mi === rp.squadLeaderIdx ? [...markMods, { stat: 'A', delta: 1 }] : markMods} showLabels={mi === 0}
+                  <StatRow keys={statKeys} stat={k => modelStat(rp, u, m, k)} showLabels={mi === 0}
                     modelLabel={`${rp.modelRowCounts[mi]}× ${nm(m.name)}`}
                     color={color} />
                   {mi === 0 && effectiveInvSv !== null && (
@@ -490,12 +468,12 @@ export function UnitPrintCard({ item, data, armoryData }: { item: RosterEntry; d
             {/* A model the sheet lists at 0 (a Blue Horror's Brimstone Horror): reference only. */}
             {(rp.referenceModels ?? []).map(m => (
               <div key={'ref-' + m.name} style={{ display: 'flex', alignItems: 'flex-end', flexWrap: 'wrap', opacity: 0.6 }}>
-                <StatRow keys={statKeys} stats={m.stats as Record<string, string>} mods={[]} showLabels={false}
+                <StatRow keys={statKeys} stat={printed(m.stats)} showLabels={false}
                   modelLabel={`${nm(m.name)} (${tFn(lang, 'referenceModelTag')})`} color={color} />
               </div>
             ))}
             {attachedDrones.map(({ drone, count }) => (
-              <StatRow key={drone.name} keys={STAT_KEYS_INF} stats={drone.stats as Record<string, string>} mods={[]}
+              <StatRow key={drone.name} keys={STAT_KEYS_INF} stat={printed(drone.stats)}
                 showLabels={false} modelLabel={`${count}× ${nm(drone.name)}`} color={color} />
             ))}
           </div>
@@ -686,7 +664,7 @@ export function SimpleUnitCard({ item, data, armoryData }: { item: RosterEntry; 
 
   const storeState = useArmyStore.getState();
   const rp = resolveUnitProfile(item, u, storeState, data);
-  const { pts, variant, weaponTraitMap, injectedAbilities, hiddenUpgradeAbilityLabels, hiddenUpgradeAbilityLines, optionAbilities, equipMods, traitEquipMods,
+  const { pts, variant, weaponTraitMap, injectedAbilities, hiddenUpgradeAbilityLabels, hiddenUpgradeAbilityLines, optionAbilities, equipMods,
           effectivePsyker, psykerGroupIdx, attachedDrones, keywords } = rp;
   const modelsToShow = rp.modelsToShow;
   // Same rule as the unit card: a vehicle that has a printed WS (Greater Blight Drone, Soul Grinder) shows the column.
@@ -812,25 +790,12 @@ export function SimpleUnitCard({ item, data, armoryData }: { item: RosterEntry; 
         </thead>
         <tbody>
           {modelsToShow.map((m, mi) => {
-            const modStats = applyEquipDeltas(equipTargetsModel(u, m, variant) ? applyEquipDeltas(m.stats as Record<string, string>, equipMods, u.is_vehicle) : { ...(m.stats as Record<string, string>) }, traitEquipMods, u.is_vehicle);
-            // The full card applies what the OPTIONS change on the profile (Hardened Carapace +1 to the save, "Reinforced forelimbs: WS 3+", Grot Mega armor);
-            // the Simple view printed the unit's own stats without them (Discord, Dave, 2026-11-13).
-            for (const sm of rp.optionStatMods) {
-              if (modStats[sm.stat] !== undefined) modStats[sm.stat] = applyDelta(modStats[sm.stat], sm.delta);
-            }
-            for (const [k, v] of Object.entries(rp.optionStatSets ?? {})) {
-              if (modStats[k] === undefined || !v) continue;
-              const cur = String(modStats[k]).match(/^(\d+)\+/)?.[1];
-              const set = v.match(/^(\d+)\+/)?.[1];
-              if (!cur || modStats[k] === '-' || (set && parseInt(set, 10) < parseInt(cur, 10))) modStats[k] = v;
-            }
-            for (const [k, v] of Object.entries(rp.optionStatExact ?? {})) if (modStats[k] !== undefined && v) modStats[k] = v;
             return (
               <tr key={mi}>
                 <td style={{ ...simpleTd, textAlign: 'left' }}>
                   {`${rp.modelRowCounts[mi]}× ${nm(m.name)}`}
                 </td>
-                {statKeys.map(k => <td key={k} style={simpleTd}>{modStats[k] ?? '-'}</td>)}
+                {statKeys.map(k => <td key={k} style={simpleTd}>{modelStat(rp, u, m, k).display}</td>)}
               </tr>
             );
           })}

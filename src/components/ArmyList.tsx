@@ -70,7 +70,7 @@ function MissingUnitCard({ item, faction }: { item: RosterEntry; faction: string
  */
 export function ArmyList({ scope = 'primary' }: { scope?: 'primary' | 'allied' }) {
   const t = useT();
-  const { army, data, archetype, alliedFaction, alliedArchetype, pointLimit, legacy, legacy2, alliedLegacy, swapUnits, removeUnit } = useArmyStore();
+  const { army, data, archetype, alliedFaction, alliedArchetype, pointLimit, legacy, alliedLegacy, swapUnits, removeUnit } = useArmyStore();
   // Declared BEFORE the early return below: a hook under a `return null` is what took the whole
   // app down on 2026-09-21 (React #310). `npm run lint` catches it; so does putting it here.
   const [collapseSignal, setCollapseSignal] = useState(0);
@@ -92,7 +92,7 @@ export function ArmyList({ scope = 'primary' }: { scope?: 'primary' | 'allied' }
     );
   }
 
-  const rule = getArchetypeRule(effectiveArchetype, scope === 'allied' ? alliedLegacy : legacy, scope === 'allied' ? useArmyStore.getState().alliedLegacy2 : legacy2, scope === 'allied' ? undefined : useArmyStore.getState().legacy3);
+  const rule = getArchetypeRule(effectiveArchetype);
 
   return (
     <div>

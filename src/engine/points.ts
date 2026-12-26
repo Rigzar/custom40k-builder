@@ -3,13 +3,13 @@ import type { Unit, Model, FactionData, OptionGroup, Constraint } from '../types
 import type { RosterEntry, ArmorySelection, ArmyState } from '../types/army';
 import { computeVehicleCombiSurcharge } from './codex_csm/archetypes/weapon-overrides';
 import { getArchetypeRule, promotionFragment } from './archetypes';
-import { hhMarkFor } from './codex_horus_heresy/archetypes';
 import { hasAllMarksVariant } from './slotOverrides';
 import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade, deploymentUpgradeCost } from './deploymentUpgrades';
 import { expandWholeUnitChoices } from './swapPool';
 import { effectiveKeywords } from './keywords';
 import { weaponCopiesPerModel } from './equipMods';
 import { CHAOS_MARKS_GOD } from '../types/keywords';
+import { withOpenOptions } from './optionGate';
 
 /**
  * Live-recompute an armory selection's cost from the unit's CURRENT size/wounds, instead of
@@ -111,14 +111,21 @@ export function effectiveArchetypeFor(item: { factionSource?: string }, state: P
 /** Same scoping as {@link effectiveArchetypeFor}, for the first Legacy (the second is `stateFor(...).legacy2`). */
 export function effectiveLegacyFor(
   item: { factionSource?: string; unitLegacy?: string },
-  state: Pick<ArmyState, 'legacy' | 'alliedLegacy' | 'alliedFaction'> & { archetype?: string; legacy2?: string; legacy3?: string; alliedArchetype?: string; alliedLegacy2?: string },
+  state: Pick<ArmyState, 'legacy' | 'alliedLegacy' | 'alliedFaction'> & { archetype?: string; legacy2?: string; legacy3?: string; alliedArchetype?: string; alliedLegacy2?: string; alliedLegacy3?: string },
 ): string {
   const own = item.factionSource && isAlliedEntry(item, state.alliedFaction)
-    ? { archetype: state.alliedArchetype, legacy: state.alliedLegacy ?? '', legacy2: state.alliedLegacy2, legacy3: '' } : state;
-  // Shattered Legions / Blackshields: the unit belongs to the one of its detachment's Legacies it was given
+    ? { archetype: state.alliedArchetype, legacy: state.alliedLegacy ?? '', legacy2: state.alliedLegacy2, legacy3: state.alliedLegacy3 } : state;
+  // Shattered Legions: the unit belongs to the one of its detachment's Legacies it was given
   const rule = getArchetypeRule(own.archetype ?? '');
-  if (item.unitLegacy && rule?.twoLegacies && !rule.legacy2ArmoryOnly && [own.legacy, own.legacy2, rule.threeLegacies ? own.legacy3 : ''].includes(item.unitLegacy)) return item.unitLegacy;
+  if (item.unitLegacy && rule?.twoLegacies && [own.legacy, own.legacy2, rule.threeLegacies ? own.legacy3 : ''].includes(item.unitLegacy)) return item.unitLegacy;
   return own.legacy;
+}
+
+/** Every Legacy a unit draws on: both of its detachment (Mixed Warband), or only the one it was given in a Shattered Legions army. */
+export function unitLegaciesOf(item: Parameters<typeof effectiveLegacyFor>[0], state: Parameters<typeof effectiveLegacyFor>[1]): string[] {
+  const ally = item.factionSource && isAlliedEntry(item, state.alliedFaction);
+  const rule = getArchetypeRule((ally ? state.alliedArchetype : state.archetype) ?? '');
+  return [effectiveLegacyFor(item, state), rule?.twoLegacies ? '' : ally ? state.alliedLegacy2 : state.legacy2].filter((l): l is string => !!l);
 }
 
 /**
@@ -312,6 +319,7 @@ function getPromotedModel(unit: Unit, active: ActiveVariant): Model {
  * required means the compiler names every one of the ten places that sum unit points.
  */
 export function computeUnitPoints(item: RosterEntry, unit: Unit, archetype: string, faction: string, pointLimit: number, legacy: string = ''): number {
+  item = withOpenOptions(item, unit, { archetype, legacies: [legacy], unit: unit.name });   // an option of another archetype or Legacy is not bought
   item = expandWholeUnitChoices(item, unit);   // "All (remaining) models may ..." counts the models it covers
   let total = 0;
   const active = getActiveVariant(item, unit);
@@ -400,27 +408,11 @@ export function computeUnitPoints(item: RosterEntry, unit: Unit, archetype: stri
     }
   }
 
-  // Horus Heresy: the mark of the Legion is the Legion Army Trait of the sheet, on EVERY unit of the army (the Legion of its Legacy, or of the special unit itself). Like every Army Trait it is paid per unit
-  // (not per model): one price for a normal unit, one for a character model, one shared by Monstrous Creatures and vehicles (Army Customisation > LEGION TRAITS).
-  if (!item.factionSource) {
-    const lt = hhMarkFor(legacy, faction, unit)?.legionTerm;
-    if (lt) {
-      if (unit.is_vehicle) total += lt.vehicleFlat ?? 0;
-      else if (unit.is_character) total += lt.perCharacter ?? 0;
-      else if (unit.is_monster) total += lt.vehicleFlat ?? 0;
-      else total += lt.perModel ?? 0;
-    }
-  }
-
-
   for (const [gi, ch] of Object.entries(item.optionQty ?? {})) {
     const g = unit.option_groups[Number(gi)];
     if (!g || isMarkGroup(g)) continue;
     if (g.variant_link) continue;
-    if (g.requires_archetype && g.requires_archetype !== archetype) continue;   // an option of another archetype is not bought
-    if (g.requires_legacy && g.requires_legacy !== legacy) continue;            // an option of another Legacy is not bought
     for (const [ci, qty] of Object.entries(ch)) {
-      { const c0 = g.choices?.[Number(ci)]; if ((c0?.requires_archetype && c0.requires_archetype !== archetype) || (c0?.requires_legacy && c0.requires_legacy !== legacy)) continue; }   // a Legion choice of another archetype / Legacy is not bought
       if (ci === '__inline') {
         // Per-model inline upgrades ("…for +X points per model") scale with unit size; flat
         // one-off inline options (promote one Sergeant, etc.) are charged once. (per_model flag)

@@ -12,6 +12,7 @@ import { weaponBaseName } from '../utils/weaponName';
 import { readWeaponBoost } from './weaponBoostText';
 import type { WeaponBoost } from './weaponBoostText';
 import { markStatMods } from '../lib/markMods';
+import { modsForModel } from '../lib/modelStats';
 import type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
 import { findArmoryItem, getBuiltInChampion } from './loadout';
 
@@ -169,7 +170,7 @@ export function applyStrengthSevenAT(
   if (!Number.isFinite(base)) return groups;
   let modelS = base;
   for (const m of markStatMods(profile.statModMark, unit)) if (m.stat === 'S') modelS += m.delta;
-  for (const m of profile.traitStatMods ?? []) if (m.stat === 'S') modelS += m.delta;
+  for (const m of modsForModel(profile.traitStatMods, unit, unit.models[0], profile.variant)) if (m.stat === 'S') modelS += m.delta;
   for (const m of profile.optionStatMods ?? []) if (m.stat === 'S') modelS += m.delta;
   modelS += profile.equipMods?.statDeltas?.S ?? 0;
   modelS += profile.traitEquipMods?.statDeltas?.S ?? 0;

@@ -11,6 +11,7 @@ import { computeWeaponsToShow, findArmoryItem } from './loadout';
 import { attachedDrones } from './attachedDrones';
 import { armourSaveIn, parseInvSaveFromAbilities, wardSaveIn } from './equipMods';
 import { ownWardAbilities } from '../lib/wardSave';
+import { readsTraitText, traitTextReaches } from './traitText';
 
 type Test = (unit: Unit, item?: RosterEntry, data?: FactionData) => boolean;
 
@@ -75,6 +76,8 @@ function alreadyHas(desc: string, unit: Unit, item: RosterEntry | undefined, dat
 
 /** Does this Trait reach the unit? Give the roster entry when there is one: some Traits ask what the unit is carrying. */
 export function traitReaches(desc: string | null | undefined, unit: Unit, item?: RosterEntry, data?: FactionData): boolean {
+  // The Horus Heresy books say it line by line ("Infantry units ..., Jump Pack Infantry, Bike ... units ..."): the reader of those texts knows.
+  if (desc && data && readsTraitText(data.faction)) return traitTextReaches('', desc, unit);
   const restriction = desc ? traitRestriction(desc) : null;
   if (!restriction) return true;
   // "Only for creature models ... Vehicles repair either one Engine Damage..." (The Flesh is Weak) has a part for vehicles too.

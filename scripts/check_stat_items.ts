@@ -6,7 +6,7 @@
  * Bearer, Moment Shackle), vehicle Movement upgrades never showed, and 15 option upgrades paid for a stat they never gave.
  */
 import { parseEquipMods, parseOptionText } from '../src/engine/equipMods';
-import { applyEquipDeltas } from '../src/utils/statMods';
+import { modelStats } from '../src/lib/modelStats';
 let failed = 0;
 const check = (ok: boolean, msg: string) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!ok) failed++; };
 const eq = (name: string, desc: string) => parseEquipMods([{ name, desc }]);
@@ -42,7 +42,9 @@ m = eq('Aura of Fervor', 'The model and its attached unit gain +1 Attack until t
 check(m.statDeltas.A === undefined, 'Aura of Fervor: temporary');
 
 // vehicles take Movement (and BS / WS), nothing else
-const v = applyEquipDeltas({ M: '12"', S: '7', A: '1' }, { statDeltas: { M: 2, S: 1, A: 1 }, statSets: {}, armorSave: null, invulnSave: null, grantedAbilities: [] }, true);
+const none = { statDeltas: {}, statSets: {}, armorSave: null, invulnSave: null, grantedAbilities: [] };
+const tank: any = { is_vehicle: true, has_armory_access: true, option_groups: [], models: [{ name: 'Tank', min: 1, max: 1, stats: { M: '12"', S: '7', A: '1' } }] };
+const v = modelStats({ modelsToShow: tank.models, equipMods: { ...none, statDeltas: { M: 2, S: 1, A: 1 } }, traitEquipMods: none } as any, tank, tank.models[0]);
 check(v.M === '14"' && v.S === '7' && v.A === '1', 'vehicle: +2" Movement applies, +1 S / +1 A do not');
 
 // options that state their change only as text

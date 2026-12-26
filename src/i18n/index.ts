@@ -173,7 +173,7 @@ export type TranslationKey =
   | 'filterByEvent' | 'filterAnyEvent' | 'filterClear' | 'noEventArmies'
   | 'valPointsToGo'
   | 'valOverPointsLimit' | 'valWithinLimit' | 'valSelectionRequired' | 'prOrdersInfantry' | 'prOrdersVehicles' | 'prOrdersLegacy' | 'valSelectionIncomplete' | 'valSelectionOneListOnly' | 'valOnlyOneArmour' | 'valOnlyOneFamily' | 'valAbaddonMarks' | 'valMustSelectMark' | 'valPointsCapUnit' | 'valPilotScion' | 'valFreebladeSingle' | 'valUnitNeedsLegacy' | 'valUnitNeedsArchetype' | 'valSpecOpsVet' | 'valSpecOpsInfiltrator' | 'valWarbandVet' | 'valWhiteshields' | 'valDaemonkinMark' | 'valDaemonkinHq' | 'valDaemonkinBalance' | 'valDaemonkinAbility' | 'valPerHqCap' | 'valPoxwalkers' | 'valArchetypeNeedsLegacy' | 'valOnlyWithArchetype' | 'valTraitNeedsLegacy' | 'valSecondTraitGate' | 'valTraitSubChoice' | 'valThirdLegacy' | 'valLegacyMarkRestricted' | 'valChoiceNeedsKeyword' | 'valOnePerArmy' | 'valNeedsInArmy' | 'valOnePerArmyTotal' | 'valUpgradeOncePerArmy' | 'valChoiceOncePerArmy' | 'valUnitChoiceOncePerArmy' | 'valVariantOncePerArmy' | 'valDeployCap' | 'valEnhancementUnique' | 'valSpecialWeaponNoTeam' | 'valOneCtan' | 'valLegacyExtraSelection' | 'valJoinOtherFaction' | 'valPowersNotPsyker'
-  | 'valOnlyOneCharacterAttached' | 'valArchetypeUnitNotAllowed' | 'valUnitNeedsChaosArchetype' | 'valEnforcerOneExtra' | 'valArchetypeAlliedOnly' | 'valArchetypeNotInAllowedList'
+  | 'valOnlyOneCharacterAttached' | 'valArchetypeUnitNotAllowed' | 'valUnitNotOpened' | 'valUnitNeedsChaosArchetype' | 'valEnforcerOneExtra' | 'valArchetypeAlliedOnly' | 'valArchetypeNotInAllowedList'
   | 'valArchetypeSlotNotAllowed' | 'valArchetypeMovement' | 'valArchetypeRequiresItem' | 'valArchetypeOneAssassin' | 'valArchetypeRequiresHqUnit' | 'valArchetypeRequiresHqUpgrade'
   | 'valArchetypeTroopsRatioCap' | 'valArchetypeRequiresEscort' | 'valArchetypeTroopsModelRatioCap'
   | 'valArchetypeNoVetAbilities' | 'valArchetypeHqNotAllowed' | 'valArchetypeForcedMarkConflict'
@@ -819,10 +819,10 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     armReasonMark: 'Needs a different Mark of Chaos',
     armReasonNoPrice: 'Not sold on its own: it comes with a unit or an equipment item',
     armReasonVet: 'Veteran ability slots are full',
-    armReasonTerm: "Terminator armour: only items marked ᵀ",
-    armReasonGravis: "Gravis armour: only items marked ᴳ",
-    armReasonGlyph: "This armour only allows items marked {g}",
-    armReasonTau: "T'au models without a battlesuit can only use items marked ᴵ",
+    armReasonTerm: "Not for Terminator armour: this item is not marked ᵀ",
+    armReasonGravis: "Not for Gravis armour: this item is not marked ᴳ",
+    armReasonGlyph: "Not for this armour: this item is not marked {g}",
+    armReasonTau: "Only for battlesuits: this item is not marked ᴵ",
     armReasonVehicleShop: "Vehicles only take Vehicle upgrades from the Armory",
     armReasonMeleeOnly: "Melee weapons only, without Slow or Unwieldy",
     armReasonOrdo: "Locked until {x} is unlocked for the army",
@@ -1338,6 +1338,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valJoinOtherFaction: '{unit} cannot join {target}: characters may not attach to units from a different faction.',
     valPowersNotPsyker: '{unit}: has psychic powers selected but is not a psyker.',
     valOnlyOneCharacterAttached: '{unit}: only one character may be attached to a unit at a time (currently joined by {count}: {names}) — additional characters need the "Command Squad" ability.',
+    valUnitNotOpened: '{unit}: nothing in this army opens it any more. The archetype or Legacy that brought it is no longer selected.',
     valArchetypeUnitNotAllowed: 'Archetype "{archetype}": {unit} is not allowed.',
     valArchetypeAlliedOnly: 'Archetype "{archetype}" can only be taken as an allied detachment for {faction}.',
     valEnforcerOneExtra: '{unit}: an XV85 Enforcer suit may take ONE more weapon or support system, not one of each.',
@@ -2120,10 +2121,10 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     armReasonMark: 'Braucht ein anderes Mal des Chaos',
     armReasonNoPrice: 'Nicht einzeln erhältlich: gehört zu einer Einheit oder einem Ausrüstungsgegenstand',
     armReasonVet: 'Die Veteranenplätze sind voll',
-    armReasonTerm: "Terminatorrüstung: nur mit ᵀ markierte Gegenstände",
-    armReasonGravis: "Gravis-Rüstung: nur mit ᴳ markierte Gegenstände",
-    armReasonGlyph: "Diese Rüstung erlaubt nur mit {g} markierte Gegenstände",
-    armReasonTau: "T'au-Modelle ohne Battlesuit dürfen nur mit ᴵ markierte Gegenstände nutzen",
+    armReasonTerm: "Nicht für Terminatorrüstung: Dieser Gegenstand ist nicht mit ᵀ markiert",
+    armReasonGravis: "Nicht für Gravis-Rüstung: Dieser Gegenstand ist nicht mit ᴳ markiert",
+    armReasonGlyph: "Nicht für diese Rüstung: Dieser Gegenstand ist nicht mit {g} markiert",
+    armReasonTau: "Nur für Battlesuits: Dieser Gegenstand ist nicht mit ᴵ markiert",
     armReasonVehicleShop: "Fahrzeuge nehmen nur Fahrzeug-Upgrades aus der Armory",
     armReasonMeleeOnly: "Nur Nahkampfwaffen, ohne Slow oder Unwieldy",
     armReasonOrdo: "Gesperrt, bis {x} für die Armee freigeschaltet ist",
@@ -2637,6 +2638,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valJoinOtherFaction: '{unit} kann sich {target} nicht anschließen: Charaktere dürfen sich keinen Einheiten einer anderen Fraktion anschließen.',
     valPowersNotPsyker: '{unit}: hat psychische Kräfte gewählt, ist aber kein Psyker.',
     valOnlyOneCharacterAttached: '{unit}: nur ein Charakter darf gleichzeitig einer Einheit angeschlossen sein (derzeit angeschlossen von {count}: {names}) — weitere Charaktere benötigen die Fähigkeit „Command Squad".',
+    valUnitNotOpened: '{unit}: nichts in dieser Armee macht diese Einheit noch verfügbar. Der Archetyp oder das Vermächtnis, das sie brachte, ist nicht mehr gewählt.',
     valArchetypeUnitNotAllowed: 'Archetyp „{archetype}": {unit} ist nicht erlaubt.',
     valArchetypeAlliedOnly: 'Archetyp „{archetype}" kann nur als verbündetes Kontingent für {faction} genommen werden.',
     valEnforcerOneExtra: '{unit}: ein XV85 Enforcer darf EINE weitere Waffe oder ein weiteres Unterstützungssystem nehmen, nicht je eines.',
@@ -3419,10 +3421,10 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     armReasonMark: 'Necesita otra Marca del Caos',
     armReasonNoPrice: 'No se vende por separado: viene con una unidad o un objeto de equipo',
     armReasonVet: 'Los huecos de habilidades de veterano están llenos',
-    armReasonTerm: "Armadura de Terminator: solo objetos marcados con ᵀ",
-    armReasonGravis: "Armadura Gravis: solo objetos marcados con ᴳ",
-    armReasonGlyph: "Esta armadura solo permite objetos marcados con {g}",
-    armReasonTau: "Los modelos T'au sin battlesuit solo usan objetos marcados con ᴵ",
+    armReasonTerm: "No vale con armadura de Terminator: este objeto no lleva la marca ᵀ",
+    armReasonGravis: "No vale con armadura Gravis: este objeto no lleva la marca ᴳ",
+    armReasonGlyph: "No vale con esta armadura: este objeto no lleva la marca {g}",
+    armReasonTau: "Solo para battlesuits: este objeto no lleva la marca ᴵ",
     armReasonVehicleShop: "Los vehículos solo toman mejoras de vehículo de la Armería",
     armReasonMeleeOnly: "Solo armas cuerpo a cuerpo, sin Slow ni Unwieldy",
     armReasonOrdo: "Bloqueado hasta desbloquear {x} para el ejército",
@@ -3936,6 +3938,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valJoinOtherFaction: '{unit} no puede unirse a {target}: los personajes no pueden unirse a unidades de otra facción.',
     valPowersNotPsyker: '{unit}: tiene poderes psíquicos elegidos pero no es psyker.',
     valOnlyOneCharacterAttached: '{unit}: solo un personaje puede estar unido a una unidad a la vez (actualmente unidos {count}: {names}) — los personajes adicionales necesitan la habilidad "Command Squad".',
+    valUnitNotOpened: '{unit}: ya nada en este ejército da acceso a esta unidad. El arquetipo o Legado que la traía ya no está elegido.',
     valArchetypeUnitNotAllowed: 'Arquetipo "{archetype}": {unit} no está permitido.',
     valArchetypeAlliedOnly: 'El arquetipo "{archetype}" solo puede tomarse como destacamento aliado de {faction}.',
     valEnforcerOneExtra: '{unit}: un traje XV85 Enforcer puede tomar UN arma o sistema de apoyo más, no uno de cada.',

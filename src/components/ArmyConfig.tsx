@@ -4,11 +4,12 @@ import { useState } from 'react';
 import { localiseAbility } from '../data/coreRules';
 import { useArmyStore } from '../store/army';
 import { ENGAGEMENTS } from '../engine/engagements';
-import { takesSecondLegacy, traitSlots as traitSlotsOf } from '../engine/detachment';
+import { subChoiceKey, takesSecondLegacy, traitSlots as traitSlotsOf } from '../engine/detachment';
 import { forcedTraits } from '../engine/forcedTraits';
 import { getArchetypeRule, getEffectiveSlotFor, cleanArchetypeName } from '../engine/archetypes';
-import { archetypeRequiredLegacy, secondTraitGate } from '../lib/legacyGatedChoices';
-import { hhMarkFor, HH_LEGION_CHOICE_KEY } from '../engine/codex_horus_heresy/archetypes';
+import { archetypeRequiredLegacy } from '../lib/legacyGatedChoices';
+import { ALLEGIANCES, HH_ALLEGIANCE_CHOICE_KEY, HH_LEGION_CHOICE_KEY, legionsOfBook } from '../engine/codex_horus_heresy/legions';
+import { heresyGroups, heresyGroupView } from '../engine/validation/heresyRules';
 import { allowEngagementChange, commitPointsLimit } from '../utils/engagementGuard';
 import { archetypeAllowedInSkirmish, legacyAllowedInSkirmish } from '../engine/skirmishRules';
 import { useT } from '../i18n';
@@ -54,14 +55,17 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
   const [pointDraft, setPointDraft] = useState<string | null>(null);   // typing stays free text; the size is committed on blur / Enter
   const archetype = (isAllied ? store.alliedArchetype : store.archetype) ?? '';
   const legacy = (isAllied ? store.alliedLegacy : store.legacy) ?? '';
-  const legacy2 = isAllied ? '' : store.legacy2;
+  const legacy2 = (isAllied ? store.alliedLegacy2 : store.legacy2) ?? '';
   const traitPool = (isAllied ? store.alliedTraitPool : store.traitPool) ?? [];
   const setArchetype = isAllied ? store.setAlliedArchetype : store.setArchetype;
   const setLegacy = isAllied ? store.setAlliedLegacy : store.setLegacy;
   const setLegacy2 = isAllied ? store.setAlliedLegacy2 : store.setLegacy2;
-  const legacy3 = isAllied ? '' : (store.legacy3 ?? '');
-  const setLegacy3 = store.setLegacy3;
+  const legacy3 = (isAllied ? store.alliedLegacy3 : store.legacy3) ?? '';
+  const setLegacy3 = isAllied ? store.setAlliedLegacy3 : store.setLegacy3;
   const setTraitPool = isAllied ? store.setAlliedTraitPool : store.setTraitPool;
+  // What a Trait or a book asks the army to pick ("Select one improvement", the Legion, the Allegiance): kept apart for the two detachments.
+  const subChoice = (name: string) => store.traitSubChoices?.[subChoiceKey(name, isAllied)] ?? '';
+  const setSubChoice = (name: string, value: string) => store.setTraitSubChoice(name, value, isAllied ? 'ally' : 'main');
 
   const t = useT();
 
@@ -144,14 +148,11 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
   // otherwise Skirmish (capped at 1 Trait) would show two dropdowns and silently discard the
   // second pick. traitSlots is the one place that number is decided.
   const traitSlotCount = traitSlotsOf(data, { archetype, legacy }, engagement, campaignTraitBonus);
-  // "The army can only take a second trait if the first one is A or B" (the HH Legion archetypes): one slot that offers only those two; the rest open once one is taken.
-  const traitGate = secondTraitGate(data.archetypes.find(x => x.name === archetype));
-  const visibleTraitSlots = traitGate && !(traitPool[0] && traitGate.includes(traitPool[0])) ? Math.min(1, traitSlotCount) : traitSlotCount;
   // A Legacy that names its Traits (The Holy Trinity): all of them are shown, whatever the slot count, and none can be picked by hand.
   // Skirmish does not offer a Legacy it bars; one already on the list stays visible, with the error from the army check
   const offeredLegacies = data.legacies.filter(l => engagement !== 'skirmish' || l.name === legacy || l.name === legacy2 || l.name === legacy3 || legacyAllowedInSkirmish(data, l.name));
-  const namedTraits = forcedTraits(legacy);
-  const traitSlots = Array.from({ length: namedTraits ? namedTraits.length : visibleTraitSlots }, (_, i) => i);
+  const namedTraits = forcedTraits(data, { archetype, legacy });
+  const traitSlots = Array.from({ length: namedTraits ? namedTraits.length : traitSlotCount }, (_, i) => i);
 
   const ARCHETYPE_MARK: Record<string, ChaosMark> = {...MARK_GLYPHS, 'ᵀ': 'Tzeentch'}
   function getArchetypeMark(name: string): string | null {
@@ -314,23 +315,32 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                   </div>
                 )}
 
-                {/* Horus Heresy Legion of the army, for an army without a Legacy (Index: "An army detachment without a legacy may choose one of the following Legion keywords"). Admins and Servitors only. */}
-                {!isAllied && canSeeAlpha && (data.faction.startsWith('Horus Heresy:') || data.archetypes.find(a => a.name === archetype)?.alpha) && (() => {
-                  const src = data.faction.startsWith('Horus Heresy:') ? data : (store.supplementData?.[getArchetypeRule(archetype)?.alliedFaction ?? ''] ?? null);
-                  const legions = Array.from(new Set((src?.legacies ?? []).map(l => l.armory_key).filter((k): k is string => !!k && k !== 'Blackshields')));
-                  if (!legions.length) return null;
-                  const chosen = store.traitSubChoices?.[HH_LEGION_CHOICE_KEY] ?? '';
+                {/* Horus Heresy draft books, admins and Servitors only: the Legion of an army without a Legacy, and the Allegiance. */}
+                {canSeeAlpha && store.data && heresyGroups(store, store.data).filter(g => g.ally === isAllied).map(g => {
+                  const view = heresyGroupView(g), legions = [...legionsOfBook(g.book).values()];
+                  const legion = subChoice(HH_LEGION_CHOICE_KEY), side = subChoice(HH_ALLEGIANCE_CHOICE_KEY);
                   return (
-                    <div className="border-l-2 border-purple-500 pl-3">
-                      <div className="text-[10px] text-purple-300 uppercase tracking-widest mb-1.5">Legion of the army (draft)</div>
-                      <select value={chosen} onChange={e => store.setTraitSubChoice(HH_LEGION_CHOICE_KEY, e.target.value)} className={selectClass}>
-                        <option value="">No Legion chosen</option>
-                        {legions.map(l => <option key={l} value={l}>{l}</option>)}
-                      </select>
-                      <div className="text-[10px] text-zinc-500 mt-1">Used when the army has no Legacy. Every unit of the codex must belong to this Legion or to none.</div>
+                    <div key={g.book.faction} className="border-l-2 border-purple-500 pl-3 space-y-3">
+                      {legions.length > 0 && view.from !== 'legacy' && view.from !== 'archetype' && (
+                        <div>
+                          <div className="text-[10px] text-purple-300 uppercase tracking-widest mb-1.5">Legion (draft)</div>
+                          <select aria-label="Legion" value={legion} onChange={e => setSubChoice(HH_LEGION_CHOICE_KEY, e.target.value)} className={selectClass}>
+                            <option value="">No Legion chosen</option>
+                            {legions.map(l => <option key={l} value={l}>{l}</option>)}
+                          </select>
+                          <div className="text-[10px] text-zinc-500 mt-1">An army without a Legacy may choose its Legion: every unit gains the keyword, and units of another Legion may not be chosen.</div>
+                        </div>
+                      )}
+                      <div>
+                        <div className="text-[10px] text-purple-300 uppercase tracking-widest mb-1.5">Allegiance (draft)</div>
+                        <select aria-label="Allegiance" value={side} onChange={e => setSubChoice(HH_ALLEGIANCE_CHOICE_KEY, e.target.value)} className={selectClass}>
+                          <option value="">{view.allegiance && !side ? `${view.allegiance} (by its Legacy or its units)` : 'No Allegiance chosen'}</option>
+                          {ALLEGIANCES.filter(x => x !== view.banned || x === side).map(x => <option key={x} value={x}>{x}</option>)}
+                        </select>
+                      </div>
                     </div>
                   );
-                })()}
+                })}
 
                 {/* Legacy */}
                 {data.legacies.length > 0 && (
@@ -366,9 +376,6 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                       {legacy && (
                         <div className={`mt-2 text-[10px] text-zinc-400 border-l-2 ${accentBorder} pl-3 leading-relaxed`}>
                           {localiseAbility(data.legacies.find(l => l.name === legacy)?.desc ?? "")}
-                          {hhMarkFor(legacy, data.faction)?.legionTerm.note && (
-                            <div className="mt-1.5 text-zinc-300">{hhMarkFor(legacy, data.faction)!.legionTerm.note} Counts as a veteran ability.</div>
-                          )}
                         </div>
                       )}
 
@@ -381,18 +388,13 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                             className={selectClass}
                           >
                             <option value="">{t('secondLegacyNone')}</option>
-                            {offeredLegacies.filter(l => l.name !== legacy && !l.requires_archetype && (!rule?.legacy2ArmoryOnly || (l as any).armory_key)).map(l => (
+                            {offeredLegacies.filter(l => l.name !== legacy && !l.requires_archetype).map(l => (
                               <option key={l.name} value={l.name}>{nm(l.name)}</option>
                             ))}
                           </select>
                           {legacy2 && (
                             <div className="mt-2 text-[10px] text-zinc-400 border-l-2 border-amber-800 pl-3 leading-relaxed">
-                              {rule?.legacy2ArmoryOnly
-                                ? <>Armory of the {(data.legacies.find(l => l.name === legacy2) as any)?.armory_key} Legion only: no special units, no mark, no discipline.</>
-                                : localiseAbility(data.legacies.find(l => l.name === legacy2)?.desc ?? "")}
-                              {!rule?.legacy2ArmoryOnly && hhMarkFor(legacy2, data.faction)?.legionTerm.note && (
-                                <div className="mt-1.5 text-zinc-300">{hhMarkFor(legacy2, data.faction)!.legionTerm.note} Counts as a veteran ability.</div>
-                              )}
+                              {localiseAbility(data.legacies.find(l => l.name === legacy2)?.desc ?? "")}
                             </div>
                           )}
                           {/* Horus Heresy Shattered Legions: a third Legacy; every unit then picks which of the three Legions it belongs to */}
@@ -407,9 +409,6 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                               {legacy3 && (
                                 <div className="mt-2 text-[10px] text-zinc-400 border-l-2 border-amber-800 pl-3 leading-relaxed">
                                   {localiseAbility(data.legacies.find(l => l.name === legacy3)?.desc ?? "")}
-                                  {hhMarkFor(legacy3, data.faction)?.legionTerm.note && (
-                                    <div className="mt-1.5 text-zinc-300">{hhMarkFor(legacy3, data.faction)!.legionTerm.note} Counts as a veteran ability.</div>
-                                  )}
                                 </div>
                               )}
                             </div>
@@ -495,7 +494,7 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                     {openTraitSlot !== null && (
                       <TraitPickerModal
                         traits={(() => {
-                          const openTraits = data.traits.filter(t => (!t.requires_archetype || t.requires_archetype === archetype) && (!t.requires_legacy || t.requires_legacy === legacy || t.requires_legacy === legacy2) && !(traitGate && openTraitSlot === 0 && !traitGate.includes(t.name)));   // a trait the sheet writes "Blackshields only" is not offered to the other armies
+                          const openTraits = data.traits.filter(t => (!t.requires_archetype || t.requires_archetype === archetype) && (!t.requires_legacy || t.requires_legacy === legacy || t.requires_legacy === legacy2) && !t.legion);   // a Legion Army Trait comes with the Legacy that names it, never by hand
                           const own = openTraits.filter(t => !t.foreign_faction);
                           if (!foreignTraitMax) return own;
                           // This slot may still offer the borrowed list while the army is under
@@ -516,8 +515,7 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
                         onPick={val => {
                           const slot = openTraitSlot;
                           const allSlots = Array.from({ length: traitSlotCount }, (_, i) => i);
-                          let newPool = allSlots.map(s => (s === slot ? val : (traitPool[s] ?? ''))).filter(Boolean) as string[];
-                          if (traitGate && slot === 0 && !val) newPool = [];   // no first Trait, no second
+                          const newPool = allSlots.map(s => (s === slot ? val : (traitPool[s] ?? ''))).filter(Boolean) as string[];
                           setTraitPool(newPool);
                         }}
                         onClose={() => setOpenTraitSlot(null)}
@@ -526,16 +524,16 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
 
                     {/* "Select one improvement" traits (Cursed Founding, Abhuman Auxiliaries, Signature Evolutionary Adaption):
                         the army picks ONE option and its effect is applied (Dominic 2026-11-15). */}
-                    {traitPool.filter(n => traitSubOptions(n).length > 0).map(n => (
+                    {traitPool.filter(n => traitSubOptions(n, data).length > 0).map(n => (
                       <div key={`sub-${n}`}>
                         <div className={`text-[10px] uppercase tracking-widest mb-1 ${accentText}`}>{nm(n)}: {t('traitImprovementLabel')}</div>
                         <select
-                          value={store.traitSubChoices?.[n] ?? ''}
-                          onChange={e => store.setTraitSubChoice(n, e.target.value)}
+                          value={subChoice(n)}
+                          onChange={e => setSubChoice(n, e.target.value)}
                           className={selectClass}
                         >
                           <option value="">{t('traitImprovementNone')}</option>
-                          {traitSubOptions(n).map(o => <option key={o} value={o}>{o}</option>)}
+                          {traitSubOptions(n, data).map(o => <option key={o} value={o}>{o}</option>)}
                         </select>
                       </div>
                     ))}

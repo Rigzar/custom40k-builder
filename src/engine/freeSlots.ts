@@ -408,7 +408,7 @@ export function computeAlliedFreeSlotAdjustments(
   if (!alliedData || !alliedFaction || state.engagement === 'skirmish') return none;
   const allyArmy = army.filter(i => isAlliedEntry(i, alliedFaction)).map(i => ({ ...i, factionSource: undefined }));
   if (allyArmy.length === 0) return none;
-  const allyRule = getArchetypeRule(state.alliedArchetype ?? '', state.alliedLegacy);
+  const allyRule = getArchetypeRule(state.alliedArchetype ?? '');
   return computeFreeSlotAdjustments(allyArmy, alliedData, allyRule, { ...state, army: allyArmy }, true);
 }
 

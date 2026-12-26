@@ -88,6 +88,8 @@ const MATRIX: Record<string, Record<string, Relationship>> = {
 export interface AllySideRules {
   overrides?: Record<string, Relationship>;
   matrixAs?: string;
+  /** "When taken as an allied detachment, this army is always treated as Allies of Convenience": whatever the matrix or the main army says. */
+  asAlly?: Relationship;
 }
 
 const BETTER: Record<Relationship, number> = { G: 0, Y: 1, R: 2 };
@@ -97,10 +99,10 @@ const BETTER: Record<Relationship, number> = { G: 0, Y: 1, R: 2 };
  * now and `rule?.a, rule?.b` at four call sites is how one of them ends up half-updated.
  */
 export function allySide(
-  rule?: { alliedRelationshipOverrides?: Record<string, Relationship>; alliedMatrixAs?: string } | null,
+  rule?: { alliedRelationshipOverrides?: Record<string, Relationship>; alliedMatrixAs?: string; relationshipAsAlly?: Relationship } | null,
 ): AllySideRules | undefined {
   if (!rule) return undefined;
-  return { overrides: rule.alliedRelationshipOverrides, matrixAs: rule.alliedMatrixAs };
+  return { overrides: rule.alliedRelationshipOverrides, matrixAs: rule.alliedMatrixAs, asAlly: rule.relationshipAsAlly };
 }
 
 /**
@@ -122,6 +124,7 @@ export function getRelationship(
   a?: AllySideRules,
   b?: AllySideRules,
 ): Relationship | null {
+  if (b?.asAlly) return b.asAlly;   // `b` is the allied detachment
   const forced = [a?.overrides?.[factionKeyB], b?.overrides?.[factionKeyA]]
     .filter((r): r is Relationship => !!r)
     .sort((x, y) => BETTER[x] - BETTER[y])[0];

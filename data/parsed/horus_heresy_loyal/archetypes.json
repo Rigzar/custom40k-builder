@@ -599,239 +599,231 @@
       "pts_monster": "5",
       "pts_veh": null,
       "enables_second_legacy": false
+    },
+    {
+      "name": "Dark Angels Legion",
+      "enables_second_legacy": false,
+      "desc": "The unit does not suffer the to hit penalty from Defensive Fire.\nThe unit's melee attacks with swords re-roll to hit rolls of 1. (This includes: Chainswords, Power swords, Paragon blades, Calibanite warblade, Charbanal sabres, Terranic greatswords, Force swords, Close combat weapons modelled as swords).",
+      "pts_unit": "20",
+      "pts_char": "0",
+      "pts_monster": "20",
+      "pts_veh": null,
+      "legion": "Dark Angels",
+      "requires_legacy": "Legacy of the Lion"
+    },
+    {
+      "name": "White Scars Legion",
+      "enables_second_legacy": false,
+      "desc": "The unit may fire weapons with an Advance or Charge order, it may fire them without a to hit penalty.\nThe unit gains the \"Vanguard\" ability.",
+      "pts_unit": "20",
+      "pts_char": "0",
+      "pts_monster": "10",
+      "pts_veh": null,
+      "legion": "White Scars",
+      "requires_legacy": "Legacy of the Great Khan"
+    },
+    {
+      "name": "Space Wolves Legion",
+      "enables_second_legacy": false,
+      "desc": "The unit gains the \"Counter-Attack\" ability.\nIf the unit uses a Charge order or gets charged by an enemy unit, it gains +1 to melee hit rolls until the end of the current battle round. Only for creature models and Walkers.",
+      "pts_unit": "20",
+      "pts_char": "0",
+      "pts_monster": "10",
+      "pts_veh": null,
+      "legion": "Space Wolves",
+      "requires_legacy": "Legacy of the Wolf King"
+    },
+    {
+      "name": "Imperial Fists Legion",
+      "enables_second_legacy": false,
+      "desc": "The unit gains +1 to their To-Hit rolls with Bolt Weapons.\nThe unit gains +1 Leadership and can re-roll Leadership tests caused by suppression while it is in cover.",
+      "pts_unit": "20",
+      "pts_char": "0",
+      "pts_monster": "10",
+      "pts_veh": null,
+      "legion": "Imperial Fists",
+      "requires_legacy": "Legacy of the Praetorian of Terra"
+    },
+    {
+      "name": "Blood Angels Legion",
+      "enables_second_legacy": false,
+      "desc": "If the unit uses a Charge order or gets charged by an enemy unit, it gains +1 Strength until the end of the current battle round. Only for creature models and Walkers.\nThe unit gains the \"Frenzy(1\")\" ability. Only for creature models and Walkers.",
+      "pts_unit": "20",
+      "pts_char": "0",
+      "pts_monster": "10",
+      "pts_veh": null,
+      "legion": "Blood Angels",
+      "requires_legacy": "Legacy of the Angel"
+    },
+    {
+      "name": "Iron Hands Legion",
+      "enables_second_legacy": false,
+      "desc": "The unit reduces the strength of all shooting attacks that target it by -1. Only for creature models.\nThe unit may reroll one armor save per battle round. Only for creature models.\nVehicles repair either one Engine Damage or Weapon Damage on themselves during each Rally phase.",
+      "pts_unit": "20",
+      "pts_char": "0",
+      "pts_monster": "10",
+      "pts_veh": null,
+      "legion": "Iron Hands",
+      "requires_legacy": "Legacy of the Gorgon"
+    },
+    {
+      "name": "Ultramarines Legion",
+      "enables_second_legacy": false,
+      "desc": "Whenever the unit makes a shooting attack against a target which has already been successfully hit in the same battle round by another friendly unit from this detachment, it may re-roll To Wound and Armor Penetration rolls of 1.",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
+      "legion": "Ultramarines",
+      "requires_legacy": "Legacy of the Avenging Son"
+    },
+    {
+      "name": "Salamanders Legion",
+      "enables_second_legacy": false,
+      "desc": "The unit reduces the strength of all Flamer, Melta, Plasma and Volkite ranged attacks against it by -1. Additionally, vehicles repair either one Engine Damage or Weapon Damage on themselves during each Rally phase.",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "10",
+      "pts_veh": null,
+      "legion": "Salamanders",
+      "requires_legacy": "Legacy of the Lord of Drakes"
+    },
+    {
+      "name": "Raven Guard Legion",
+      "enables_second_legacy": false,
+      "desc": "Infantry units which do not have the \"Unyielding\" ability gain the \"Infiltrator\" ability.\nJump Pack Infantry, Bike, Jet Bike and Walker units gain the \"Furious Charge\" ability.\nThe unit gains the \"Deflect\" ability against ranged attacks from enemy units which are more than 12\" away.",
+      "pts_unit": "20",
+      "pts_char": "30",
+      "pts_monster": "10",
+      "pts_veh": null,
+      "legion": "Raven Guard",
+      "requires_legacy": "Legacy of the Liberator"
+    },
+    {
+      "name": "Emperor's Children Legion",
+      "enables_second_legacy": false,
+      "desc": "If the unit uses a Charge order, it gains +1 Initiative and may re-roll melee to hit rolls of 1 until the end of the current battle round. Only for creature models and Walkers.",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
+      "legion": "Emperor's Children",
+      "requires_legacy": "Legacy of the Phoenician"
+    },
+    {
+      "name": "Iron Warriors Legion",
+      "enables_second_legacy": false,
+      "desc": "The unit gains the \"Sunder(1)\" ability for all ranged attacks.\nThe unit's melee and ranged weapons with AT(X) gains Armorbane(1) if it does not already have Armorbane(X).",
+      "pts_unit": "20",
+      "pts_char": "0",
+      "pts_monster": "10",
+      "pts_veh": null,
+      "legion": "Iron Warriors",
+      "requires_legacy": "Legacy of the Lord of Iron"
+    },
+    {
+      "name": "Night Lords Legion",
+      "enables_second_legacy": false,
+      "desc": "The unit gains +1 to hit and +1 to wound in melee against units with at least one Battleshock token or if the enemy unit is outnumbered. When determining if a unit is outnumbered, models with the \"Massive(X) special rule count as a number of models equal to 1 + the value included as part of that special rule. Models with the Vehicle Unit Type count as a number of models equal to 3 x their hull points.",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "5",
+      "pts_veh": null,
+      "legion": "Night Lords",
+      "requires_legacy": "Legacy of the Night Haunter"
+    },
+    {
+      "name": "World Eaters Legion",
+      "enables_second_legacy": false,
+      "desc": "The unit gains the \"Berserk(5+)\" ability. At the end of each activation, roll a D6 for each unit with this rule that is not engaged in close combat. For each 1, remove one model from the unit. Only for creature units.",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "-",
+      "pts_veh": null,
+      "legion": "World Eaters",
+      "requires_legacy": "Legacy of the Lord of Red Sands"
+    },
+    {
+      "name": "Death Guard Legion",
+      "enables_second_legacy": false,
+      "desc": "At the beginning of its activation, the unit may choose to gain the \"Unyielding\" ability until its next activation.\nThe unit gains the \"Move through cover\" ability.",
+      "pts_unit": "20",
+      "pts_char": "0",
+      "pts_monster": "10",
+      "pts_veh": null,
+      "legion": "Death Guard",
+      "requires_legacy": "Legacy of the Death Lord"
+    },
+    {
+      "name": "Thousand Sons Legion",
+      "enables_second_legacy": false,
+      "desc": "Every character model, squad leader and a Monstrous Creature becomes a psyker and knows 1 power from any discipline. If the model is already a psyker, instead it can manifest and deny an additional power per battle round.",
+      "pts_unit": "5",
+      "pts_char": "13",
+      "pts_monster": "10",
+      "pts_veh": null,
+      "legion": "Thousand Sons",
+      "requires_legacy": "Legacy of the Crimson King"
+    },
+    {
+      "name": "Sons of Horus Legion",
+      "enables_second_legacy": false,
+      "desc": "If the unit uses a Charge order or gets charged by an enemy non-vehicle unit, reduce the strength of melee attacks that target this unit by -1. Only for creature models and walkers.\nIf this unit performs a Tank Shock, the target suffers +3 additional hits. Only for vehicles.",
+      "pts_unit": "10",
+      "pts_char": "0",
+      "pts_monster": "10",
+      "pts_veh": null,
+      "legion": "Sons of Horus",
+      "requires_legacy": "Legacy of the Warmaster"
+    },
+    {
+      "name": "Word Bearers Legion",
+      "enables_second_legacy": false,
+      "desc": "The unit may re-roll failed Leadership tests.\nThe unit gains +1d3 to its combat resolution in melee.",
+      "pts_unit": "20",
+      "pts_char": "0",
+      "pts_monster": "10",
+      "pts_veh": null,
+      "legion": "Word Bearers",
+      "requires_legacy": "Legacy of the Archtraitor"
+    },
+    {
+      "name": "Alpha Legion",
+      "enables_second_legacy": false,
+      "desc": "Mutable Tactics: Each creature unit may select one Veteran ability, or gain an additional one if it already has access to them.\nLies and Obfuscation: The unit gains the benefit of light cover until its first activation.",
+      "pts_unit": "20",
+      "pts_char": "0",
+      "pts_monster": "6",
+      "pts_veh": null,
+      "legion": "Alpha Legion",
+      "requires_legacy": "Legacy of the Hydra"
     }
   ],
   "special_traits": [],
-  "legion_marks": {
-    "Dark Angels": {
-      "abbr": "DA",
-      "note": "Mark of Dark Angels (DA): The unit does not suffer the to hit penalty from Defensive Fire. The unit's melee attacks with swords re-roll to hit rolls of 1. (This includes: Chainswords, Power swords, Paragon blades, Calibanite warblade, Charbanal sabres, Terranic greatswords, Force swords, Close combat weapons modelled as swords). Costs +20 points per unit, +0 per character model, +20 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 20,
-        "char": 0,
-        "vehicle": 20
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
+  "index_rules": [
+    {
+      "name": "They Shall Know No Fear",
+      "text": "A pinned or fleeing unit automatically regroups at the start of the turn or when it reaches the edge of the board. It may never use the \"Take cover\" Defensive reaction."
     },
-    "White Scars": {
-      "abbr": "WS",
-      "note": "Mark of White Scars (WS): The unit may fire weapons with an Advance or Charge order, it may fire them without a to hit penalty. The unit gains the \"Vanguard\" ability. Costs +20 points per unit, +0 per character model, +10 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 20,
-        "char": 0,
-        "vehicle": 10
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
+    {
+      "name": "Support Unit",
+      "text": "This unit occupies AOP slots but cannot fill mandatory slots."
     },
-    "Space Wolves": {
-      "abbr": "SW",
-      "note": "Mark of Space Wolves (SW): The unit gains the \"Counter-Attack\" ability. If the unit uses a Charge order or gets charged by an enemy unit, it gains +1 to melee hit rolls until the end of the current battle round. Only for creature models and Walkers. Costs +20 points per unit, +0 per character model, +10 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 20,
-        "char": 0,
-        "vehicle": 10
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
+    {
+      "name": "Battlesmith(X)",
+      "text": "At the end of its move, the model may attempt to repair a friendly vehicle within 6\". On a roll of X or higher, one \"Weapon destroyed\" or \"Engine damage\" result is removed from the vehicle, or 1 hull point is restored. Alternatively, a vehicle within 6\" can reroll a hit roll and a wound or armor penetration roll."
     },
-    "Imperial Fists": {
-      "abbr": "IF",
-      "note": "Mark of Imperial Fists (IF): The unit gains +1 to their To-Hit rolls with Bolt Weapons. The unit gains +1 Leadership and can re-roll Leadership tests caused by suppression while it is in cover. Costs +20 points per unit, +0 per character model, +10 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 20,
-        "char": 0,
-        "vehicle": 10
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
+    {
+      "name": "Legion",
+      "text": "Each legacy (Except Legacy of the Sundered) confers a Legion Keyword (see below). An army detachment without a legacy may choose one of the following Legion keywords:\n<Dark Angels Legion>, <White Scars Legion>, <Space Wolves Legion>, <Imperial Fists Legion>,\n<Blood Angels Legion>, <Iron Hands Legion>, <Ultramarines Legion>, <Salamanders Legion>,\n<Raven Guard Legion>, <Emperor's Children Legion>, <Iron Warriors Legion>, <Night Lords Legion>,\n<World Eaters Legion>, <Death Guard Legion>, <Thousand Sons Legion>, <Sons of Horus Legion>,\n<Word Bearers Legion> and <Alpha Legion>.\nA unit may not be chosen which already possesses a Legion keyword which does not match the rest of the army detachment. (For example, a <Sons of Horus Legion> army cannot include a Kakophoni Squad which has the <Emperors Children Legion> keyword)."
     },
-    "Blood Angels": {
-      "abbr": "BA",
-      "note": "Mark of Blood Angels (BA): If the unit uses a Charge order or gets charged by an enemy unit, it gains +1 Strength until the end of the current battle round. Only for creature models and Walkers. The unit gains the \"Frenzy(1\")\" ability. Only for creature models and Walkers. Costs +20 points per unit, +0 per character model, +10 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 20,
-        "char": 0,
-        "vehicle": 10
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
+    {
+      "name": "Allegiance",
+      "text": "- <Traitor> and <Loyalist> keywords are mutually exclusive. An army may contain units with either <Traitor> or <Loyalist> keywords but not both.\n- If an army contains any units with the <Traitor> keyword, it is a Traitor army.\n- If an army contains any units with the <Loyalist> keyword, it is a Loyalist army.\n- If an army does not contain any units with either <Traitor> or <Loyalist> keywords, it may be either a Traitor army or a Loyalist army.\n- If taken as a supplement or an Allied Detachment to the Chaos Space Marines codex, only units without <Loyalist> may be taken.\n- If taken as a supplement or an Allied Detachment to the Space Marines codex, only units without <Traitor> may be taken."
     },
-    "Iron Hands": {
-      "abbr": "IH",
-      "note": "Mark of Iron Hands (IH): The unit reduces the strength of all shooting attacks that target it by -1. Only for creature models. The unit may reroll one armor save per battle round. Only for creature models. Vehicles repair either one Engine Damage or Weapon Damage on themselves during each Rally phase. Costs +20 points per unit, +0 per character model, +10 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 20,
-        "char": 0,
-        "vehicle": 10
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
-    },
-    "Ultramarines": {
-      "abbr": "UM",
-      "note": "Mark of Ultramarines (UM): Whenever the unit makes a shooting attack against a target which has already been successfully hit in the same battle round by another friendly unit from this detachment, it may re-roll To Wound and Armor Penetration rolls of 1. Costs +10 points per unit, +0 per character model, +5 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 10,
-        "char": 0,
-        "vehicle": 5
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
-    },
-    "Salamanders": {
-      "abbr": "SAL",
-      "note": "Mark of Salamanders (SAL): The unit reduces the strength of all Flamer, Melta, Plasma and Volkite ranged attacks against it by -1. Additionally, vehicles repair either one Engine Damage or Weapon Damage on themselves during each Rally phase. Costs +10 points per unit, +0 per character model, +10 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 10,
-        "char": 0,
-        "vehicle": 10
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
-    },
-    "Raven Guard": {
-      "abbr": "RG",
-      "note": "Mark of Raven Guard (RG): Infantry units which do not have the \"Unyielding\" ability gain the \"Infiltrator\" ability. Jump Pack Infantry, Bike, Jet Bike and Walker units gain the \"Furious Charge\" ability. The unit gains the \"Deflect\" ability against ranged attacks from enemy units which are more than 12\" away. Costs +20 points per unit, +30 per character model, +10 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 20,
-        "char": 30,
-        "vehicle": 10
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
-    },
-    "Blackshields": {
-      "abbr": "BS",
-      "note": "Mark of Blackshields (BS): The unit gains the \"Warded\" and \"Blind Rage\" abilities. Costs +10 points per unit, +0 per character model, +5 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 10,
-        "char": 0,
-        "vehicle": 5
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
-    },
-    "Emperor's Children": {
-      "abbr": "EC",
-      "note": "Mark of Emperor's Children (EC): If the unit uses a Charge order, it gains +1 Initiative and may re-roll melee to hit rolls of 1 until the end of the current battle round. Only for creature models and Walkers. Costs +10 points per unit, +0 per character model, +5 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 10,
-        "char": 0,
-        "vehicle": 5
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
-    },
-    "Iron Warriors": {
-      "abbr": "IW",
-      "note": "Mark of Iron Warriors (IW): The unit gains the \"Sunder(1)\" ability for all ranged attacks. The unit's melee and ranged weapons with AT(X) gains Armorbane(1) if it does not already have Armorbane(X). Costs +20 points per unit, +0 per character model, +10 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 20,
-        "char": 0,
-        "vehicle": 10
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
-    },
-    "Night Lords": {
-      "abbr": "NL",
-      "note": "Mark of Night Lords (NL): The unit gains +1 to hit and +1 to wound in melee against units with at least one Battleshock token or if the enemy unit is outnumbered. When determining if a unit is outnumbered, models with the \"Massive(X) special rule count as a number of models equal to 1 + the value included as part of that special rule. Models with the Vehicle Unit Type count as a number of models equal to 3 x their hull points. Costs +10 points per unit, +0 per character model, +5 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 10,
-        "char": 0,
-        "vehicle": 5
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
-    },
-    "World Eaters": {
-      "abbr": "WE",
-      "note": "Mark of World Eaters (WE): The unit gains the \"Berserk(5+)\" ability. At the end of each activation, roll a D6 for each unit with this rule that is not engaged in close combat. For each 1, remove one model from the unit. Only for creature units. Costs +10 points per unit, +0 per character model, +0 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 10,
-        "char": 0,
-        "vehicle": 0
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
-    },
-    "Death Guard": {
-      "abbr": "DG",
-      "note": "Mark of Death Guard (DG): At the beginning of its activation, the unit may choose to gain the \"Unyielding\" ability until its next activation. The unit gains the \"Move through cover\" ability. Costs +20 points per unit, +0 per character model, +10 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 20,
-        "char": 0,
-        "vehicle": 10
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
-    },
-    "Thousand Sons": {
-      "abbr": "TS",
-      "note": "Mark of Thousand Sons (TS): Every character model, squad leader and a Monstrous Creature becomes a psyker and knows 1 power from any discipline. If the model is already a psyker, instead it can manifest and deny an additional power per battle round. Costs +5 points per unit, +13 per character model, +10 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 5,
-        "char": 13,
-        "vehicle": 10
-      },
-      "all": {},
-      "char": {
-        "makes_psyker": true
-      },
-      "veh": {}
-    },
-    "Sons of Horus": {
-      "abbr": "SoH",
-      "note": "Mark of Sons of Horus (SoH): If the unit uses a Charge order or gets charged by an enemy non-vehicle unit, reduce the strength of melee attacks that target this unit by -1. Only for creature models and walkers. If this unit performs a Tank Shock, the target suffers +3 additional hits. Only for vehicles. Costs +10 points per unit, +0 per character model, +10 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 10,
-        "char": 0,
-        "vehicle": 10
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
-    },
-    "Word Bearers": {
-      "abbr": "WB",
-      "note": "Mark of Word Bearers (WB): The unit may re-roll failed Leadership tests. The unit gains +1d3 to its combat resolution in melee. Costs +20 points per unit, +0 per character model, +10 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 20,
-        "char": 0,
-        "vehicle": 10
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
-    },
-    "Alpha Legion": {
-      "abbr": "AL",
-      "note": "Mark of Alpha Legion (AL): Mutable Tactics: Each creature unit may select one Veteran ability, or gain an additional one if it already has access to them. Lies and Obfuscation: The unit gains the benefit of light cover until its first activation. Costs +20 points per unit, +0 per character model, +6 per Monstrous Creature or vehicle.",
-      "cost": {
-        "unit": 20,
-        "char": 0,
-        "vehicle": 6
-      },
-      "all": {},
-      "char": {},
-      "veh": {}
+    {
+      "name": "Allied Supplements",
+      "text": "This army may be taken as a supplement to Chaos Space Marines and Space Marines with the \"Legiones Astartes\" Archetype.\n- When taken as a supplement to Space Marines, all Infantry squads gain the \"They Shall Know No Fear\" ability.\n- When taken as a supplement to Chaos Space Marines, all units gain access to Marks of Chaos. The units of the following legions must have their corresponding Mark of Chaos, and corresponding stat-changes are considered already applied.\n- <World Eaters Legion> units must have the Mark of Khorne.\n- <Emperors Children Legion> units must have the Mark of Slaanesh.\n- <Thousand Sons Legion> units must have the Mark of Tzeentch.\n- <Death Guard Legion> units must have the Mark of Nurgle.\n- <Night Lords Legion>, <Word Bearers Legion>, <Iron Warriors Legion>, <Alpha Legion> units must have the Mark of Chaos Undivided or no mark."
     }
-  }
+  ]
 }

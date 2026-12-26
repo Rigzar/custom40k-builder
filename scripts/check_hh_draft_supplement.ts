@@ -9,7 +9,7 @@ import { FACTION_LOADERS } from '../src/data/loaders';
 import { useArmyStore } from '../src/store/army';
 import { validateArmy } from '../src/engine/validators';
 import { resolveUnitProfile } from '../src/engine/resolver';
-import { HH_LEGION_CHOICE_KEY } from '../src/engine/codex_horus_heresy/archetypes';
+import { HH_LEGION_CHOICE_KEY } from '../src/engine/codex_horus_heresy/legions';
 import { getArchetypeRule } from '../src/engine/archetypes';
 console.warn = () => {};
 type Any = any;

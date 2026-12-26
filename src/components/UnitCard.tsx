@@ -3,10 +3,10 @@ import { isAlliedEntry } from '../types/army';
 import type { RosterEntry, ArmorySelection, TraitSelection } from '../types/army';
 import { useState, useEffect, useRef } from 'react';
 import { armoryDataFor } from '../engine/armorySource';
-import type { Unit, Weapon, Choice, ArmoryItem, FactionData } from '../types/data';
-import { useArmyStore, OPT_IN_TRAITS, optInTraitApplies } from '../store/army';
+import type { Model, Unit, Weapon, Choice, ArmoryItem, FactionData } from '../types/data';
+import { useArmyStore, computeTraitSelections, isOptInTrait, optInTraitApplies } from '../store/army';
 import type { ArmyStore } from '../store/army';
-import { resolveUnit, liveArmoryPoints, effectiveArchetypeFor, effectiveLegacyFor, groupConstraint, unitMatchesKeyword, variantPromotionCap, inlinePerModelCap, swarmControllersBonus as swarmControllersBonusFor } from '../engine/points';
+import { resolveUnit, liveArmoryPoints, effectiveArchetypeFor, unitLegaciesOf, groupConstraint, unitMatchesKeyword, variantPromotionCap, inlinePerModelCap, swarmControllersBonus as swarmControllersBonusFor } from '../engine/points';
 import { localiseAbility, parseAbility } from '../data/coreRules';
 import { isWeaponTrait, extractWeaponGains, isOrkKustomJob } from '../engine/equipMods';
 import { wardSources, ownWardAbilities, markWardedCount } from '../lib/wardSave';
@@ -21,7 +21,7 @@ import { choicesTaken, isWholeUnitChoice, swapRoom } from '../engine/swapPool';
 import { optionGroupCap } from '../engine/optionCaps';
 import { markAccess } from '../lib/markAccess';
 import { hasAllMarksVariant, ascendedKeywordLine } from '../engine/slotOverrides';
-import { isAttendantModel, armoryTypeHolders } from '../lib/battleProfile';
+import { armoryTypeHolders } from '../lib/battleProfile';
 import { isPlatoonMemberUnit, listPlatoonAnchors, PLATOON_ANCHOR_UNIT } from '../engine/codex_imperial_guard/platoon';
 import { IG_INFANTRY_ORDERS, IG_VEHICLE_ORDERS, IG_LEGACY_ORDERS } from '../engine/codex_imperial_guard/special-abilities';
 import { getArmySymbolUrl } from '../utils/getArmySymbolUrl';
@@ -29,13 +29,15 @@ import { SACRED_NUMBERS } from '../engine/codex_chaos_daemons/resolver';
 import { unitSubfactions, DE_SUBFACTIONS } from '../engine/codex_dark_eldar/subfaction';
 import { DARK_ELDAR_COMBAT_DRUGS, hasCombatDrugs } from '../engine/codex_dark_eldar/combatDrugs';
 import { freeVeteranCap, veteranAbilityItems } from '../engine/freeVeterans';
-import { hhMarkFor } from '../engine/codex_horus_heresy/archetypes';
+import { allegiancesOfUnit, legionsOfUnit } from '../engine/codex_horus_heresy/legions';
+import { traitsOfUnitLegacy } from '../engine/forcedTraits';
+import { optionOpen } from '../engine/optionGate';
 import { MarkBadge } from './MarkBadge';
 import { ArmoryModal } from './ArmoryModal';
 import { TraitsModal } from './TraitsModal';
 import { PsychicModal } from './PsychicModal';
 import { hasMarkStatMods } from '../lib/markMods';
-import { resolveStatValue } from '../lib/statPipeline';
+import { isLeaderModel, modelStat } from '../lib/modelStats';
 import { getFactionCat, HDR_BG, HDR_BORDER } from '../lib/factionTheme';
 import { useT, tpl, useLanguage } from '../i18n';
 import { slotLabel } from '../utils/slotLabel';
@@ -124,7 +126,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   // The codex and the Army Customisation of the unit's OWN detachment: everything the card shows or offers is read from these. `armyData`, the
   // main army's codex, is only for what works on the whole army (resolving, and the host of a supplement).
   const data = codexFor(item, alliedFaction, armyData);
-  const { archetype, legacy, legacy2, traitPool } = stateFor(item, store, armyData);
+  const { archetype, legacy, legacy2, legacy3, traitPool } = stateFor(item, store, armyData);
   /** Where the datasheet was printed, for what a unit has by itself: powers, prayers, pacts, Canticles. */
   const sheetData = datasheetCodex(item, alliedFaction, armyData);
   /** A unit of the detachment's own codex, not one its archetype or Legacy brought. */
@@ -152,16 +154,15 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   const {
     pts, effectiveSlot,
     effectiveMark, markIsForced, statModMark, markUsesVetSlot, vetMax,
-    variant, variantActive, modelsToShow, squadLeaderIdx, referenceModels,
-    effectivePsyker, psykerGroupIdx,
+    variant, variantActive, modelsToShow, referenceModels,
+    effectivePsyker, madePsykerLine, psykerGroupIdx,
     isFavored, effectiveHasVetAbilities, equippedWith, weaponsToShow, weaponGroups, weaponTraitMap,
     injectedAbilities, hiddenUpgradeAbilityLabels, hiddenUpgradeAbilityLines, injectedRuleNotes, equipMods, traitEquipMods,
     traitStatMods, traitAbilities,
     blackCrusadeChampion,
-    optionStatMods, optionStatSets, optionStatExact, optionAddedUnitTypes, optionSetUnitType, optionAbilities,
+    optionStatSets, optionAddedUnitTypes, optionSetUnitType, optionAbilities,
     attachedDrones, keywords
   } = rp;
-  const ctanYngirActive = keywords.some(k => k.match(/\byngir\b/i));
   const baseTypeDisplay = optionSetUnitType ?? u.unit_type;
   const unitTypeDisplay = [baseTypeDisplay, ...optionAddedUnitTypes].filter(Boolean).join(', ');
   const factionCat = getFactionCat(data.faction);
@@ -211,15 +212,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   // The stat cell of a model profile shown OUTSIDE the main Profile table (the promotion / add-on model panels of the Build
   // section). It used to print the datasheet value: Aspiring Champion showed neither his Mark's bonus nor the Favoured +1
   // Attack, while the Profile table did (GH#309, DemonGyro). Same pipeline, same inputs.
-  const sideStat = (leader: boolean, equip: boolean) => (raw: string, k: string) => resolveStatValue(raw, k, {
-    unit: u,
-    marks: blackCrusadeChampion ? CHAOS_MARKS_GOD : statModMark ? [statModMark] : [],
-    favouredLeader: leader,
-    traitStatMods, optionStatMods, optionStatSets, optionStatExact,
-    equipMods, traitEquipMods,
-    isEquipTarget: equip,
-    ctanYngirActive,
-  });
+  const sideStat = (m: Model, favoured: boolean, carriesArmory: boolean) => (_raw: string, k: string) => modelStat(rp, u, m, k, { favoured, carriesArmory });
   const minSize = unitMinSize(u);
   // A Legendary Retinue member is taken at its MINIMUM size, never a bigger squad ("up to 4 models"): one model, or the pair a datasheet
   // fixes (Geminae Superia, Ethereal Guard), whatever size range its own datasheet has.
@@ -240,8 +233,10 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   // (ally archetype for allied-scope units — e.g. Kroot Master Shaper's "Kroot Hunting Pack"
   // option when Tau is the ALLY), and scope 'force' the army it serves in (hostCodex).
   const itemArchetype = effectiveArchetypeFor(item, store);
-  const hhLegionMark = data.faction.startsWith('Horus Heresy:') && ofOwnCodex ? hhMarkFor(effectiveLegacyFor(item, store), data.faction, u) : null;
-  const itemLegacies = [effectiveLegacyFor(item, store), getArchetypeRule(itemArchetype ?? '')?.legacy2ArmoryOnly ? '' : legacy2].filter(Boolean) as string[];
+  // Horus Heresy: the Legion and the Allegiance of the unit, its own (locked) or those its army confers.
+  const heresyKeywords = [...legionsOfUnit({ keywords }, data), ...allegiancesOfUnit({ keywords })];
+  const unitLegacies = unitLegaciesOf(item, store);
+  const gate = { archetype: itemArchetype, legacies: unitLegacies, traitPool, unit: u.name };
   const hasMarkGroup = u.option_groups.some(g =>
     g.constraint.type === 'mark' &&
     isOptionAvailable(g.available_if, effectiveMark ?? null, keywords, host.faction, itemArchetype, !!item.blackCrusadeHQ || hasAllMarksVariant(item, u)));
@@ -480,11 +475,11 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                 />
               </span>
             ) : null}
-            {hhLegionMark && (
-              <span className="ml-1" title={hhLegionMark.legionTerm.note}>
-                <MarkBadge mark={hhLegionMark.legion} suffix={u.requires_legacy ? t('lockedSuffix') : undefined} />
+            {heresyKeywords.map(k => (
+              <span key={k} className="ml-1" title={data.traits.find(x => x.legion && x.name === k)?.desc}>
+                <MarkBadge mark={k} suffix={u.keywords?.includes(k) ? t('lockedSuffix') : undefined} />
               </span>
-            )}
+            ))}
             {isFavored && (
               <span className="text-[9px] bg-amber-900/60 text-amber-300 border border-amber-700/60 px-1.5 py-px uppercase tracking-wide font-semibold rounded-sm">
                 {t('favoredBadge')}
@@ -610,7 +605,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
       })()}
 
       {/* An opt-in trait (Purity above All) is paid for and applies only on the units that use it. */}
-      {ofOwnCodex && [...OPT_IN_TRAITS].filter(tn => traitPool.includes(tn) && optInTraitApplies(tn, u)).map(tn => {
+      {ofOwnCodex && traitPool.filter(tn => isOptInTrait(tn, data.traits.find(x => x.name === tn)?.desc) && optInTraitApplies(tn, u, data)).map(tn => {
         const def = data.traits.find(x => x.name === tn); const pts = parseInt(String(def?.pts_unit ?? ''), 10); const on = (item.optInTraits ?? []).includes(tn);
         return (
           <div key={tn} className="px-3 py-1.5 bg-zinc-900 border-b border-zinc-700">
@@ -812,23 +807,34 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
       {!collapsed && (
         <div className="space-y-0 md:grid md:grid-cols-2 md:items-start">
           {/* Horus Heresy Shattered Legions / Blackshields: which of the army's two Legacies (Legions) this unit belongs to. */}
-          {ofOwnCodex && getArchetypeRule(archetype ?? '')?.twoLegacies && !getArchetypeRule(archetype ?? '')?.legacy2ArmoryOnly && (
+          {ofOwnCodex && getArchetypeRule(archetype ?? '')?.twoLegacies && (
             <div className="md:col-span-2 px-3 py-1.5 bg-zinc-900 border-b border-zinc-700 flex items-center gap-2">
               <span className="text-[10px] text-zinc-500 uppercase tracking-widest shrink-0">{t('hhLegionLabel')}</span>
               <select
-                value={itemLegacies[0] ?? ''}
-                onChange={e => updateUnit(item.id, { unitLegacy: e.target.value || undefined })}
+                value={unitLegacies[0] ?? ''}
+                onChange={e => updateUnit(item.id, { unitLegacy: e.target.value || undefined, armory: dropLegacyArmory(item, data).armory })}
                 className="flex-1 bg-zinc-800 border border-zinc-600 text-zinc-300 text-[11px] px-1.5 py-0.5 focus:outline-none focus:border-amber-700"
               >
-                {[legacy, legacy2, getArchetypeRule(archetype ?? '')?.threeLegacies ? store.legacy3 : ''].filter(Boolean).map(l => {
-                  // the unit takes the Legion of this Legacy and pays its Legion Army Trait (once per unit)
-                  const lm = hhMarkFor(l, data.faction, u); const lt = lm?.legionTerm;
-                  const cost = !lt ? '' : (u.is_vehicle || (u.is_monster && !u.is_character)) ? lt.vehicleFlat : u.is_character ? lt.perCharacter : lt.perModel;
-                  return <option key={l} value={l}>{lm ? lm.legion : l}{cost ? ` (+${cost} pts)` : ''}</option>;
+                {[legacy, legacy2, legacy3].filter(Boolean).map(l => {
+                  // The unit takes the Legion Army Trait of the Legacy it belongs to, and pays for it.
+                  const names = traitsOfUnitLegacy(data, archetype, l);
+                  const cost = computeTraitSelections(u, item, names, data.traits, data).reduce((sum, x) => sum + x.points, 0);
+                  return <option key={l} value={l}>{names[0] ? nm(names[0]) : nm(l)}{cost ? ` (+${cost} pts)` : ''}</option>;
                 })}
               </select>
             </div>
           )}
+          {/* Horus Heresy Blackshields: "All Character and Champion models gain ... and one of the following" */}
+          {ofOwnCodex && u.models.some(m => isLeaderModel(u, m, variant)) && (picks => picks && (
+            <div className="md:col-span-2 px-3 py-1.5 bg-zinc-900 border-b border-zinc-700 flex items-center gap-2">
+              <span className="text-[10px] text-zinc-500 uppercase tracking-widest shrink-0">Leader bonus</span>
+              <select aria-label="Leader bonus" value={item.leaderPick ?? ''} onChange={e => updateUnit(item.id, { leaderPick: e.target.value || undefined })}
+                className="flex-1 bg-zinc-800 border border-zinc-600 text-zinc-300 text-[11px] px-1.5 py-0.5 focus:outline-none focus:border-amber-700">
+                <option value="">Choose one</option>
+                {picks.map(p => <option key={p.name} value={p.name}>{p.name}</option>)}
+              </select>
+            </div>
+          ))(getArchetypeRule(archetype ?? '')?.leaderBonus?.pick)}
           {/* Default loadout */}
           {equippedWith && (
             <div className="md:col-span-2 px-3 py-1.5 bg-zinc-800/50 border-b border-zinc-700/60 text-[11px] text-zinc-400">
@@ -903,12 +909,6 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
               <tbody>
                 {modelsToShow.map((m, i) => {
                   const isVar = variant && m === variant;
-                  // The model row actually entitled to the Armory's stat-mod effects (see
-                  // equipModsScopedToChampion above) — every row when access is unit-wide,
-                  // otherwise only the promoted variant / built-in champion row.
-                  const isEquipTarget = !isAttendantModel(u, m) && (u.armory_model_types?.length && !entireUnitHasArmory
-                    ? u.armory_model_types.includes(m.name)
-                    : (!equipModsScopedToChampion || isVar || m === builtInChampion));
                   // Row count: variant-split count (modelCounts) takes priority, then per-group
                   // size for multi-model units (Traitor Guard's Guardsman/Ogryn), then the plain
                   // squad-size stepper for a single-model-row unit (e.g. Chaos Space Marines).
@@ -928,22 +928,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                             </td>
                           );
                         }
-                        const raw = (m.stats as Record<string, string>)[k] ?? '-';
-                        // The whole chain lives in lib/statPipeline.ts so the battle view applies
-                        // exactly the same sources in the same order. Reported the day that view
-                        // shipped: Toxin Sacs raised Strength here and not there, because there
-                        // only Marks were applied.
-                        const _sv = resolveStatValue(raw, k, {
-                          unit: u,
-                          marks: blackCrusadeChampion
-                            ? CHAOS_MARKS_GOD
-                            : statModMark ? [statModMark] : [],
-                          favouredLeader: isFavored && i === squadLeaderIdx,
-                          traitStatMods, optionStatMods, optionStatSets, optionStatExact,
-                          equipMods, traitEquipMods,
-                          isEquipTarget,
-                          ctanYngirActive,
-                        });
+                        const _sv = modelStat(rp, u, m, k);
                         const display = _sv.display;
                         const markBoosted = _sv.source.mark;
                         const traitBoosted = _sv.source.trait;
@@ -1186,7 +1171,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                   {equipText && (
                     <div className="text-zinc-400 text-[11px]">{t('everyWord')} {nm(m.name)} {t('isEquippedWithSuffix')} {equipText}.</div>
                   )}
-                  <ModelProfileRow m={m} statKeys={STAT_KEYS_INF} resolve={sideStat(false, false)} />
+                  <ModelProfileRow m={m} statKeys={STAT_KEYS_INF} resolve={sideStat(m, false, false)} />
                   {mAbilities.length > 0 && (
                     <div>
                       <div className="text-[10px] text-amber-700 uppercase tracking-widest mb-0.5">{t('abilities')}</div>
@@ -1352,10 +1337,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
             // A group the datasheet only has because an army TRAIT grants it (IG Close Combat
             // Specialists). `realGi` below is an index into the unfiltered array, so hiding it
             // here moves nothing.
-            && (!g.requires_trait || traitPool.includes(g.requires_trait))
-            // A Legion option (Horus Heresy) is only shown with its own archetype.
-            && (!g.requires_archetype || g.requires_archetype === (effectiveArchetypeFor(item, store) ?? ''))
-            && (!g.requires_legacy || itemLegacies.includes(g.requires_legacy))).map((g) => {
+            && optionOpen(g, gate)).map((g) => {
             const realGi = u.option_groups.indexOf(g);
             if (isMarkGroup(g)) return null;
             // Host-gated branches (BSData condition, scope:'force') — e.g. a Horus Heresy squad's
@@ -1486,7 +1468,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                   {variantModel && (
                     <div className="px-2 pb-2 space-y-2">
                       <ModelProfileRow m={variantModel} statKeys={STAT_KEYS_INF}
-                        resolve={sideStat(isFavored && !!variant && variantModel === variant, !equipModsScopedToChampion || (!!variant && variantModel === variant))} />
+                        resolve={sideStat(variantModel, isFavored && !!variant && variantModel === variant, !equipModsScopedToChampion || (!!variant && variantModel === variant))} />
                       {/* A unit with unit-wide Armory access (Necron Lord, Lootas) already has the global button; repeating it here behind the promotion read as if the Overlord title unlocked the Armory. */}
                       {(championHasArmoryAccess(u) || /armory/i.test(g.header)) && (
                         <div className="text-[11px] text-zinc-400 flex items-center gap-2 flex-wrap">
@@ -1736,7 +1718,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                       </thead>
                       <tbody>
                         {g.choices.map((c: Choice, ci: number) => {
-                          if ((c.requires_archetype && c.requires_archetype !== (itemArchetype ?? '')) || (c.requires_legacy && !(/benefits of the Legion of the army/i.test(g.header) ? itemLegacies.slice(0, 1) : itemLegacies).includes(c.requires_legacy))) return null;
+                          if (!optionOpen(c, gate)) return null;
                           const { weapons, compound } = choiceWeaponsList[ci];
                           const { control, choiceMarkBlocked, blockTitle } = qtyControl(ci, c);
                           const ptsLabel = `${c.points >= 0 ? '+' : ''}${c.points}`;
@@ -1816,7 +1798,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                 ) : (
                   <div className="divide-y divide-zinc-800/60 -mx-2 -mb-2">
                     {g.choices.map((c: Choice, ci: number) => {
-                      if ((c.requires_archetype && c.requires_archetype !== (itemArchetype ?? '')) || (c.requires_legacy && !(/benefits of the Legion of the army/i.test(g.header) ? itemLegacies.slice(0, 1) : itemLegacies).includes(c.requires_legacy))) return null;
+                      if (!optionOpen(c, gate)) return null;
                       const { control, choiceMarkBlocked, blockTitle } = qtyControl(ci, c);
                       const active = (item.optionQty?.[realGi]?.[ci] ?? 0) > 0;
                       return (
@@ -2295,7 +2277,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
               if (ab === '') return false;
               if (/^\d+$/.test(ab.trim()) || ab.trim() === '-') return false;
               // An ability the sheet marks "Only with the X archetype" (Horus Heresy) is shown only with that archetype.
-              { const ga = ab.match(/Only with the (Legacy of [^.]+)./); if (ga && !itemLegacies.includes(ga[1].trim())) return false; }
+              { const ga = ab.match(/Only with the (Legacy of [^.]+)./); if (ga && !unitLegacies.includes(ga[1].trim())) return false; }
               const ci = ab.indexOf(':');
               const label = ci > 0 ? ab.substring(0, ci).trim().toLowerCase() : ab.trim().toLowerCase();
               if (_unselectedOptionalWeapons.has(label)) return false;
@@ -2459,11 +2441,11 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
         </div>
       )}
 
-      {armoryOpen && <ArmoryModal item={item} unit={u} effectiveHasVetAbilities={effectiveHasVetAbilities} effectiveSlot={effectiveSlot} onClose={() => setArmoryOpen(false)} />}
-      {vetOpen && <ArmoryModal item={item} unit={u} effectiveHasVetAbilities={effectiveHasVetAbilities} effectiveSlot={effectiveSlot} filterCategory="veteran" onClose={() => setVetOpen(false)} />}
+      {armoryOpen && <ArmoryModal item={item} unit={u} effectiveHasVetAbilities={effectiveHasVetAbilities} vetMax={vetMax} effectiveSlot={effectiveSlot} onClose={() => setArmoryOpen(false)} />}
+      {vetOpen && <ArmoryModal item={item} unit={u} effectiveHasVetAbilities={effectiveHasVetAbilities} vetMax={vetMax} effectiveSlot={effectiveSlot} filterCategory="veteran" onClose={() => setVetOpen(false)} />}
       {vehOpen && <ArmoryModal item={item} unit={u} effectiveSlot={effectiveSlot} filterCategory="vehicle" onClose={() => setVehOpen(false)} />}
       {traitsOpen && <TraitsModal item={item} unit={u} markUsesSlot={markUsesVetSlot} onClose={() => setTraitsOpen(false)} />}
-      {psyOpen && <PsychicModal item={item} unit={effectivePsyker && !u.is_psyker ? { ...u, is_psyker: true } : u} onClose={() => setPsyOpen(false)} />}
+      {psyOpen && <PsychicModal item={item} unit={effectivePsyker && !u.is_psyker ? { ...u, is_psyker: true, abilities: madePsykerLine ? [...(u.abilities ?? []), madePsykerLine] : u.abilities } : u} onClose={() => setPsyOpen(false)} />}
     </div>
   );
 }

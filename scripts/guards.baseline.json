@@ -9,7 +9,6 @@
     "check_ally_matrix_vs_core.cjs": "reads Codex/Custom40k Core Rules.docx, which is not in the repository",
     "check_summaries_vs_core.cjs": "reads Codex/Custom40k Core Rules.docx, which is not in the repository",
     "check_discord_2026_11_30.ts": "reads a shared army file kept in scratch_cx/, which is not in the repository",
-    "check_hh_legion_bonus.ts": "reads the converted Horus Heresy books kept in scratch_cx/hh_codex/, which are not in the repository",
     "check_sheets_vs_data.cjs": "reads the faction sheets in Codex/, which are not in the repository"
   },
   "also_run": [

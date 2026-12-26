@@ -5,12 +5,13 @@ import { persist, createJSONStorage } from 'zustand/middleware';
 import type { ArmyState, RosterEntry, EngagementType, ArmorySelection, TraitSelection } from '../types/army';
 import type { FactionData, Trait, Unit, Armory } from '../types/data';
 import { ENGAGEMENTS } from '../engine/engagements';
-import { resolveUnit, inlinePerModelCap, effectiveArchetypeFor, effectiveRuleFor } from '../engine/points';
-import { broughtFrom, codexFor, datasheetCodex, settle, takesSecondLegacy, type Customisation } from '../engine/detachment';
+import { resolveUnit, inlinePerModelCap, effectiveArchetypeFor, effectiveLegacyFor, effectiveRuleFor } from '../engine/points';
+import { broughtFrom, codexFor, datasheetCodex, settle, subChoiceKey, takesSecondLegacy, type Customisation } from '../engine/detachment';
 import { isWholeUnitChoice } from '../engine/swapPool';
 import { everyCap, perNCap } from '../engine/optionCaps';
 import { paysNoTraitPoints } from '../engine/textLimits';
-import { forcedTraitsPrice, pinnedPool } from '../engine/forcedTraits';
+import { forcedTraitsPrice, pinnedPool, traitsOfUnitLegacy } from '../engine/forcedTraits';
+import { traitTakenByUpTo } from '../engine/traitText';
 import { getArchetypeRule, currentArchetypeName, currentLegacyName } from '../engine/archetypes';
 import { dataForArchetype } from '../engine/archetypes/dataPatch';
 import { withKnownPowers } from '../engine/knownPowers';
@@ -49,7 +50,10 @@ function isArmyOnlyTrait(t: Trait): boolean {
 /** Shared trait→points resolution (Army Customisation cost table), faction-agnostic. */
 /** Traits that are an UPGRADE rather than a blanket bonus: "One non-character model per squad ... may be upgraded to an Apothecary"
  *  (Space Marines, Purity above All and Sons of Mars - the Techmarine). The cost is paid only on a unit that actually does the upgrade (Dyon / Dominic, 2026-10-23). */
-export const OPT_IN_TRAITS = new Set(['Purity above All', 'Sons of Mars', 'Abhuman Auxiliaries']);
+const OPT_IN_TRAITS = new Set(['Purity above All', 'Sons of Mars', 'Abhuman Auxiliaries']);
+
+/** Is the Trait taken unit by unit? By name, or because its text says so: "Up to six Infantry units (not characters) gain ..." (Horus Heresy). */
+export const isOptInTrait = (name: string, desc: string | null | undefined): boolean => OPT_IN_TRAITS.has(name) || traitTakenByUpTo(desc) !== null;
 
 /**
  * May this unit take an opt-in trait (offered as a tick-box on its card)?
@@ -57,18 +61,19 @@ export const OPT_IN_TRAITS = new Set(['Purity above All', 'Sons of Mars', 'Abhum
  * (Imperial Guard): "Select one improvement that can be applied to any creature unit (except Halflings and Ogryns)" — a
  * choice per unit, not a blanket bonus (GH#262, Dyon: it was applied to every creature unit automatically).
  */
-export function optInTraitApplies(name: string, unit: Unit): boolean {
+export function optInTraitApplies(name: string, unit: Unit, codex?: FactionData | null): boolean {
+  const desc = codex?.traits.find(t => t.name === name)?.desc;
+  if (traitTakenByUpTo(desc) !== null) return traitReaches(desc, unit, undefined, codex!);
   if (name === 'Abhuman Auxiliaries') return !unit.is_vehicle && !/ogryn|bullgryn|ratling|halfling/i.test(unit.name);
   return !unit.is_character && !unit.is_vehicle && !unit.is_monster && !!(unitHasArmoryAccess(unit) || championHasArmoryAccess(unit));
 }
 
-function computeTraitSelections(
+export function computeTraitSelections(
   unit: Unit, item: RosterEntry, names: string[], traits: Trait[], data: FactionData,
   freeTraitName?: string | null,
 ): TraitSelection[] {
   return names
     .map(name => {
-      if (OPT_IN_TRAITS.has(name) && !(item.optInTraits ?? []).includes(name)) return null;
       // Dark Eldar sub-faction gate: a ᴷ/ᶜᵒ/ᶜᵘ trait is only paid for by units of that sub-faction
       // (its keyword, or the player's pick for multi-keyword shared vehicles). Mirrors the effect
       // gate in resolver.ts — so a Raider picked as Kabal no longer pays for Coven/Cult traits.
@@ -81,6 +86,7 @@ function computeTraitSelections(
 
       const def = traits.find(t => t.name === name);
       if (!def) return null;
+      if (isOptInTrait(name, def.desc) && !(item.optInTraits ?? []).includes(name)) return null;
 
       // A unit the Trait's text leaves out neither gets it nor pays. Asked on every read, so a list saved before a rule was read heals itself.
       if (!traitReaches(def.desc, unit, item, data)) return null;
@@ -124,17 +130,17 @@ function computeTraitSelections(
  * Allied traits use the generic cost-table path, except under a Legacy that names its Traits and their price
  * (engine/forcedTraits.ts), which works for both. Black Crusade is a primary-only mechanic, not modelled for an ally.
  */
-function applyArmyTraits(s: Pick<ArmyStore, 'army' | 'data' | 'archetype' | 'legacy' | 'traitPool' | 'alliedFaction' | 'alliedData' | 'alliedArchetype' | 'alliedLegacy' | 'alliedTraitPool'>): RosterEntry[] {
+function applyArmyTraits(s: Pick<ArmyStore, 'army' | 'data' | 'archetype' | 'legacy' | 'legacy2' | 'legacy3' | 'traitPool' | 'alliedFaction' | 'alliedData' | 'alliedArchetype' | 'alliedLegacy' | 'alliedLegacy2' | 'alliedLegacy3' | 'alliedTraitPool'>): RosterEntry[] {
   const { data } = s;
   if (!data) return s.army;
   // The pools are pinned here too, so a list persisted before the Legacy kept its own Traits is priced right whichever action touches it first.
   const side = (codex: FactionData, archetype: string, legacy: string, pool: string[]) => {
-    const traitPool = pinnedPool(legacy, pool);
+    const traitPool = pinnedPool(codex, { archetype, legacy }, pool);
     return {
-      codex, traitPool,
+      codex, archetype, traitPool,
       // The detachment's grantsKeywords (Legion CSM: a Horus Heresy unit with a Mark is a Chaos Space Marine) decide who gets the Traits.
       rule: getArchetypeRule(archetype),
-      flatPrice: forcedTraitsPrice(legacy),
+      flatPrice: forcedTraitsPrice(codex, { archetype, legacy }),
       // See computeTraitSelections: Ministorum World makes the THIRD Trait cost nothing. Held by NAME, because `unitTraits` leaves the army-only
       // Traits out and its positions do not line up with the pool the player picked.
       freeTrait: legacy === 'Ministorum World' && traitPool.length >= 3 ? traitPool[2] : null,
@@ -162,14 +168,16 @@ function applyArmyTraits(s: Pick<ArmyStore, 'army' | 'data' | 'archetype' | 'leg
       // unit of a Legion CSM army that took a Mark has it (Dominic 2026-11-16). A Legiones Astartes unit of a Space Marines army gets the army's Traits.
       const eligible = d.codex.faction === 'Chaos Space Marines' ? entryHasKeyword(unit, item, 'Chaos Space Marine', d.rule)
         : own || isSmLegionSupplementEntry(d.codex.faction, { factionSource: brought });
-      return eligible && d.unitTraits.length ? computeTraitSelections(unit, item, d.unitTraits, d.codex.traits, d.codex, d.freeTrait) : [];
+      // Shattered Legions: each unit has the Trait of the one Legacy it belongs to, beside the army's own.
+      const names = [...d.unitTraits, ...traitsOfUnitLegacy(d.codex, d.archetype, effectiveLegacyFor(item, s))];
+      return eligible && names.length ? computeTraitSelections(unit, item, names, d.codex.traits, d.codex, d.freeTrait) : [];
     }
   });
 }
 
 /** What leaving one archetype for another does to a unit of the detachment that changes it. */
-function entryUnderArchetype(e: RosterEntry, from: string, to: string, data: FactionData, alliedFaction: string | undefined): RosterEntry {
-  const unit = resolveUnit(e, data);
+function entryUnderArchetype(e: RosterEntry, from: string, to: string, before: FactionData, data: FactionData, alliedFaction: string | undefined): RosterEntry {
+  const unit = resolveUnit(e, data), was = resolveUnit(e, before);
   const rule = getArchetypeRule(to);
   let next = e;
   if (rule?.forcedMark && !unit?.locked_mark) next = { ...next, mark: rule.forcedMark as ChaosMark };
@@ -181,9 +189,10 @@ function entryUnderArchetype(e: RosterEntry, from: string, to: string, data: Fac
   // Yngir: every C'tan Shard of the detachment is the HQ one (+85 points), and none is outside it.
   const yngir = to === 'Yngir' && !broughtFrom(e, alliedFaction) && /^C'tan Shard/.test(e.unitName);
   if (!!next.ctanYngirUpgrade !== yngir) next = { ...next, ctanYngirUpgrade: yngir };
-  // A choice only the old archetype offered (Jungle Fighters: a Heavy flamer beside the Lascannon) is taken off.
+  // A choice only the old archetype offered (Jungle Fighters: a Heavy flamer beside the Lascannon) is taken off: what stays is what the same place still says.
   if (unit && next.optionQty) {
-    const kept = Object.fromEntries(Object.entries(next.optionQty).map(([gi, picks]) => [gi, Object.fromEntries(Object.entries(picks).filter(([ci]) => !/^\d+$/.test(ci) || !unit.option_groups[+gi] || +ci < unit.option_groups[+gi].choices.length))]));
+    const same = (gi: number, ci: number) => { const g = unit.option_groups[gi], old = was?.option_groups[gi]; return !old || (g?.header === old.header && g.choices[ci]?.name === old.choices[ci]?.name); };
+    const kept = Object.fromEntries(Object.entries(next.optionQty).map(([gi, picks]) => [gi, Object.fromEntries(Object.entries(picks).filter(([ci]) => /^\d+$/.test(ci) ? same(+gi, +ci) : same(+gi, 0)))]));
     if (JSON.stringify(kept) !== JSON.stringify(next.optionQty)) next = { ...next, optionQty: kept };
   }
   return unit ? withKnownPowers(next, unit, datasheetCodex(e, alliedFaction, data), to) : next;
@@ -220,12 +229,12 @@ function customise(s: S, side: Side, change: Partial<Customisation>): Partial<Ar
   if (change.archetype !== undefined) {
     const rule = getArchetypeRule(now.archetype);
     const second = takesSecondLegacy(codex, now.archetype, now.traitPool);
-    if (ally) Object.assign(patch, { alliedLegacy2: second ? s.alliedLegacy2 : '' }, rule?.forcedMark ? { alliedHqMark: rule.forcedMark as ChaosMark } : {});
+    if (ally) Object.assign(patch, { alliedLegacy2: second ? s.alliedLegacy2 : '', alliedLegacy3: rule?.threeLegacies ? s.alliedLegacy3 : '' }, rule?.forcedMark ? { alliedHqMark: rule.forcedMark as ChaosMark } : {});
     else Object.assign(patch, { legacy2: second ? s.legacy2 : '', legacy3: rule?.threeLegacies ? s.legacy3 : '' }, rule?.forcedMark ? { hqMark: rule.forcedMark as ChaosMark } : {});
     if (s.data) {
       Object.assign(patch, patched({ ...s, ...patch }, s.data));
       const data = patch.data!;
-      patch.army = s.army.map(e => isAlliedEntry(e, s.alliedFaction) === ally ? entryUnderArchetype(e, was.archetype, now.archetype, data, s.alliedFaction) : e);
+      patch.army = s.army.map(e => isAlliedEntry(e, s.alliedFaction) === ally ? entryUnderArchetype(e, was.archetype, now.archetype, s.data!, data, s.alliedFaction) : e);
     }
   }
   return { ...patch, army: applyArmyTraits({ ...s, ...patch }) };
@@ -263,7 +272,7 @@ export interface ArmyStore extends ArmyState {
   setLegacy: (l: string) => void;
   setLegacy2: (l: string) => void;
   setLegacy3: (l: string) => void;
-  setTraitSubChoice: (trait: string, sub: string) => void;
+  setTraitSubChoice: (trait: string, sub: string, side?: Side) => void;
   /** Set the full army trait pool (max 2). Automatically syncs traits to all units. */
   setTraitPool: (pool: string[]) => void;
   /** Extra trait slots from a Planetary Assault campaign's "Features of.." bonus. */
@@ -275,6 +284,7 @@ export interface ArmyStore extends ArmyState {
   setAlliedArchetype: (a: string) => void;
   setAlliedLegacy: (l: string) => void;
   setAlliedLegacy2: (l: string) => void;
+  setAlliedLegacy3: (l: string) => void;
   /** Set the allied detachment's trait pool (max 2). Automatically syncs traits to allied units. */
   setAlliedTraitPool: (pool: string[]) => void;
   /** Per-unit override: which subset of army unit-traits this unit takes (conflict resolution). */
@@ -382,6 +392,7 @@ const defaultState: ArmyState = {
   alliedArchetype: '',
   alliedLegacy: '',
   alliedLegacy2: '',
+  alliedLegacy3: '',
   alliedTraitPool: [],
   experimental: false,
 };
@@ -431,12 +442,12 @@ export const useArmyStore = create<ArmyStore>()(
             supplementData: {},
           };
         }
-        return { ...patched(s, d), faction: d.faction };
+        return { ...patched(s, d), faction: d.faction, traitPool: pinnedPool(d, s, s.traitPool) };
       }),
 
       setAlliedData: (d) => set((s) => {
         if (!s.data) return { alliedData: d };
-        const codices = patched({ ...s, alliedData: d }, s.data);
+        const codices = { ...patched({ ...s, alliedData: d }, s.data), alliedTraitPool: pinnedPool(d, { archetype: s.alliedArchetype, legacy: s.alliedLegacy }, s.alliedTraitPool ?? []) };
         // A loaded list brings its allied Trait picks BEFORE the ally's data has been fetched, so its units are priced here, once the data is
         // in (Sophtym, 2026-12-02: "reselecting either trait fixes the issue").
         return { ...codices, army: applyArmyTraits({ ...s, ...codices, army: repaired(s.army, s, codices.data!) }) };
@@ -449,7 +460,7 @@ export const useArmyStore = create<ArmyStore>()(
         // an Archetype/Legacy/Trait name from the old ally faction won't exist on the new one.
         return {
           alliedFaction: key ?? undefined, alliedData: null, army,
-          alliedArchetype: '', alliedLegacy: '', alliedLegacy2: '', alliedTraitPool: [], alliedHqMark: 'Undivided' as ChaosMark,
+          alliedArchetype: '', alliedLegacy: '', alliedLegacy2: '', alliedLegacy3: '', alliedTraitPool: [], alliedHqMark: 'Undivided' as ChaosMark,
         };
       }),
 
@@ -481,10 +492,12 @@ export const useArmyStore = create<ArmyStore>()(
 
       setArchetype: (a: string) => set((s: S) => customise(s, 'main', { archetype: a })),
       setLegacy: (l: string) => set((s: S) => customise(s, 'main', { legacy: l })),
-      setLegacy2: (l: string) => set({ legacy2: l }),
-      setLegacy3: (l: string) => set({ legacy3: l }),
-      setAlliedLegacy2: (l: string) => set({ alliedLegacy2: l }),
-      setTraitSubChoice: (trait: string, sub: string) => set((s: S) => ({ traitSubChoices: { ...(s.traitSubChoices ?? {}), [trait]: sub } })),
+      // The other Legacies decide the Traits of the units that belong to them (Shattered Legions), so the units are priced again.
+      setLegacy2: (l: string) => set((s: S) => ({ legacy2: l, army: [...s.army] })),
+      setLegacy3: (l: string) => set((s: S) => ({ legacy3: l, army: [...s.army] })),
+      setAlliedLegacy2: (l: string) => set((s: S) => ({ alliedLegacy2: l, army: [...s.army] })),
+      setAlliedLegacy3: (l: string) => set((s: S) => ({ alliedLegacy3: l, army: [...s.army] })),
+      setTraitSubChoice: (trait: string, sub: string, side: Side = 'main') => set((s: S) => ({ traitSubChoices: { ...(s.traitSubChoices ?? {}), [subChoiceKey(trait, side === 'ally')]: sub } })),
 
       setCampaignTraitBonus: (n: number) => set({ campaignTraitBonus: Math.max(0, Math.round(n)) }),
       setCampaignLink: (campaignId: number | null, faction: string | null) => set({ campaignId, campaignFaction: faction }),
@@ -821,7 +834,7 @@ export const useArmyStore = create<ArmyStore>()(
           // and every `state.archetype === '...'` check in the validator would miss.
           if (newState.archetype) newState.archetype = currentArchetypeName(newState.archetype);
           if (newState.alliedArchetype) newState.alliedArchetype = currentArchetypeName(newState.alliedArchetype);
-          for (const k of ['legacy', 'legacy2', 'legacy3', 'alliedLegacy', 'alliedLegacy2'] as const) if (typeof newState[k] === 'string' && newState[k]) newState[k] = currentLegacyName(newState[k] as string);
+          for (const k of ['legacy', 'legacy2', 'legacy3', 'alliedLegacy', 'alliedLegacy2', 'alliedLegacy3'] as const) if (typeof newState[k] === 'string' && newState[k]) newState[k] = currentLegacyName(newState[k] as string);
           // Same for datasheets the author has renamed: a saved entry holds the unit NAME, and a
           // name that no longer resolves renders nothing and costs nothing (see unitRenames.ts).
           if (Array.isArray(newState.army)) {
@@ -837,11 +850,11 @@ export const useArmyStore = create<ArmyStore>()(
             if (legacyTyranid)
               newState.army = applyOptionGroupRemovals(newState.faction, newState.army as RosterEntry[]);
           }
-          newState.traitPool = pinnedPool(newState.legacy, newState.traitPool ?? []);
-          newState.alliedTraitPool = pinnedPool(newState.alliedLegacy, newState.alliedTraitPool ?? []);
+          newState.traitPool = pinnedPool(s.data, newState, newState.traitPool ?? []);
           // The ally's codex in the store may be the previous list's: its loader brings the right one, and setAlliedData finishes its units.
           if (newState.alliedFaction !== s.alliedFaction) newState.alliedData = null;
           else newState.alliedData = s.alliedData;
+          newState.alliedTraitPool = pinnedPool(newState.alliedData, { archetype: newState.alliedArchetype, legacy: newState.alliedLegacy }, newState.alliedTraitPool ?? []);
           if (s.data) Object.assign(newState, patched(newState, s.data));
           const army = newState.data ? applyArmyTraits({ ...newState, army: repaired(newState.army, newState, newState.data) }) : newState.army;
           set({ ...newState, army });
@@ -887,7 +900,7 @@ export const useArmyStore = create<ArmyStore>()(
           // archetype's previous name.
           if (typeof s.archetype === 'string') s.archetype = currentArchetypeName(s.archetype);
           if (typeof s.alliedArchetype === 'string') s.alliedArchetype = currentArchetypeName(s.alliedArchetype);
-          for (const k of ['legacy', 'legacy2', 'legacy3', 'alliedLegacy', 'alliedLegacy2']) if (typeof s[k] === 'string' && s[k]) s[k] = currentLegacyName(s[k] as string);
+          for (const k of ['legacy', 'legacy2', 'legacy3', 'alliedLegacy', 'alliedLegacy2', 'alliedLegacy3']) if (typeof s[k] === 'string' && s[k]) s[k] = currentLegacyName(s[k] as string);
           if (typeof s.faction === 'string' && Array.isArray(s.army)) {
             s.army = applyUnitRenames(s.faction, s.army as { unitName: string }[]);   // no data at rehydrate; the import path applies the upgrade
             s.army = applyArmoryRenames(s.faction, s.army as { armory?: { itemName: string }[] }[]) as typeof s.army;
@@ -930,7 +943,7 @@ export const useArmyStore = create<ArmyStore>()(
         // primary's — omitting these used to silently reset the ally's archetype/legacy/traits
         // on every page reload even though alliedFaction itself survived.
         alliedFaction: s.alliedFaction, alliedArchetype: s.alliedArchetype,
-        alliedLegacy: s.alliedLegacy, alliedLegacy2: s.alliedLegacy2, alliedTraitPool: s.alliedTraitPool, alliedHqMark: s.alliedHqMark,
+        alliedLegacy: s.alliedLegacy, alliedLegacy2: s.alliedLegacy2, alliedLegacy3: s.alliedLegacy3, alliedTraitPool: s.alliedTraitPool, alliedHqMark: s.alliedHqMark,
         experimental: s.experimental,
       }),
     }
@@ -977,7 +990,7 @@ export function getSerializableState(s: {
   legacy: string; legacy2: string; legacy3?: string; traitPool: string[]; traitSubChoices?: Record<string, string>; campaignTraitBonus?: number;
   campaignId?: number | null; campaignFaction?: string | null; army: RosterEntry[];
   alliedFaction?: string | null; alliedArchetype?: string;
-  alliedLegacy?: string; alliedLegacy2?: string; alliedTraitPool?: string[]; alliedHqMark?: ChaosMark; experimental?: boolean;
+  alliedLegacy?: string; alliedLegacy2?: string; alliedLegacy3?: string; alliedTraitPool?: string[]; alliedHqMark?: ChaosMark; experimental?: boolean;
 }): ArmyState {
   return {
     armyName: s.armyName, faction: s.faction, engagement: s.engagement,
@@ -986,7 +999,7 @@ export function getSerializableState(s: {
     campaignId: s.campaignId ?? null, campaignFaction: s.campaignFaction ?? null, army: s.army,
     savedFormat: 5,
     alliedFaction: s.alliedFaction ?? undefined, alliedArchetype: s.alliedArchetype ?? '',
-    alliedLegacy: s.alliedLegacy ?? '', alliedLegacy2: s.alliedLegacy2 ?? '', alliedTraitPool: s.alliedTraitPool ?? [],
+    alliedLegacy: s.alliedLegacy ?? '', alliedLegacy2: s.alliedLegacy2 ?? '', alliedLegacy3: s.alliedLegacy3 ?? '', alliedTraitPool: s.alliedTraitPool ?? [],
     alliedHqMark: s.alliedHqMark ?? ('' as ChaosMark),
     ...(s.experimental ? { experimental: true } : {}),
   };

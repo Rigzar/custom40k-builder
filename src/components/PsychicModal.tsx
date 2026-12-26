@@ -7,35 +7,21 @@ import type { RosterEntry } from '../types/army';
 import type { Unit, Power } from '../types/data';
 import { useArmyStore } from '../store/army';
 import { knowsEveryPower } from '../engine/knownPowers';
-import { hasAllMarksVariant } from '../engine/slotOverrides';
-import { getArchetypeRule, unlockingLegacies } from '../engine/archetypes';
+import { allowedDisciplines, isCultOnlyDiscipline } from '../engine/disciplineAccess';
+import { unitLegaciesOf } from '../engine/points';
+import { getArchetypeRule } from '../engine/archetypes';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
-import { SM_LEGACY_DISC_MAP, SM_CRUSADER_PRAYERS } from '../engine/codex_space_marines/legacies';
+import { SM_CRUSADER_PRAYERS } from '../engine/codex_space_marines/legacies';
 import { CSM_LOWER_PRAYERS } from '../engine/codex_csm/legacies';
 import { getLegacyExtraPower } from '../engine/legacies';
 import { powerMetaLine, complexityLabel, effectivePowerRange } from '../utils/psychicFormat';
 import { useT } from '../i18n';
 import { hhDisciplineLabel } from '../utils/hhDisciplineLabel';
 import { effectiveKeywords } from '../engine/keywords';
-import { CHAOS_MARKS_GOD_STUBS } from '../types/keywords';
 
 interface Props { item: RosterEntry; unit: Unit; onClose: () => void; }
 
 type ModalTab = 'powers' | 'prayers' | 'pacts';
-
-function isMarkOnlyDisc(name: string): boolean {
-  const lc = name.toLowerCase();
-  return CHAOS_MARKS_GOD_STUBS.some(m => lc.includes(m) && lc.includes('only'));
-}
-
-function isCultOnlyDisc(name: string): boolean {
-  const lc = name.toLowerCase();
-  return lc.includes('cult') && lc.includes('only');
-}
-
-function isLegacyDisc(name: string): boolean {
-  return name.includes('(Legacy)');
-}
 
 export function PsychicModal({ item, unit, onClose }: Props) {
   const t = useT();
@@ -47,7 +33,7 @@ export function PsychicModal({ item, unit, onClose }: Props) {
   // The disciplines, prayers and pacts of the codex the unit's datasheet is from (a Changecaster's are Chaos Daemons', in a Chaos Space Marines
   // army or in the ally's), and the archetype and Legacies of its own detachment.
   const data = primaryData && datasheetCodex(item, store.alliedFaction, primaryData);
-  const { archetype, legacy, legacy2, legacy3 } = primaryData ? stateFor(item, store, primaryData) : store;
+  const { archetype, legacy, legacy2 } = primaryData ? stateFor(item, store, primaryData) : store;
 
   // Above the `!data` guard on purpose: React matches state to the ORDER hooks are called in,
   // so a render that returns early must not skip one. The default tab can only be worked out
@@ -57,8 +43,6 @@ export function PsychicModal({ item, unit, onClose }: Props) {
   if (!data) return null;
 
   const rule = getArchetypeRule(archetype);
-  const effectiveMark = unit.locked_mark ?? rule?.forcedMark ?? item.mark;
-  const hasActiveLegacy = !!(legacy || legacy2);
   const keywords = effectiveKeywords(unit, item, rule);
 
   // Legacy power: the legacy grants all psykers one fixed always-known power, displayed the
@@ -105,115 +89,14 @@ export function PsychicModal({ item, unit, onClose }: Props) {
   // discipline it already had. Only the Dark Commune, which carries `is_cult_initiate` on its
   // DATASHEET, is a cult psyker that knows Cult Powers and nothing else.
   const cultPowersOnly = !!unit.is_cult_initiate;
-  const canTakeCultPowers = cultPowersOnly || hasCultInitiateItem;
 
   const defaultTab: ModalTab = hasPowers ? 'powers' : hasPrayers ? 'prayers' : 'pacts';
   const tab: ModalTab = pickedTab ?? defaultTab;
 
-  // ── Discipline filtering ──────────────────────────────────────────────────
-  // Cult initiates (Dark Commune) see ONLY Cult Powers — no General, no other faction discs
-  // All other psykers see General + faction discs EXCLUDING cult-only ones
-  // "Counts as Chaos" archetypes (IG Traitor Guard, AdMech Dark Mechanicum): every unit may buy a
-  // Mark of Chaos, and per the creator's ruling (2026-07-19) a unit that can take a Mark reaches
-  // the Chaos disciplines and LOSES its own Imperium ones — so the granting faction's disciplines
-  // REPLACE this faction's rather than adding to them. Allied units keep their own (they use their
-  // own detachment's Army Customisation). An allied detachment that is ITSELF Traitor Guard gets the same grant, held on alliedData.
-  const chaosGrant = data.archetype_armory?.grantsMarks ? data.archetype_armory : null;
-  const ownDisciplines = chaosGrant ? chaosGrant.disciplines : (data.disciplines ?? {});
-
-  const factionDiscs = Object.entries(ownDisciplines).filter(([name]) => {
-    if (isCultOnlyDisc(name)) return canTakeCultPowers;  // Cult Powers need the item or the flag
-    if (cultPowersOnly) return false;                    // datasheet cult psykers see ONLY those
-    if (isMarkOnlyDisc(name)) {
-      // An Ascended Daemon Prince has every Mark, so it reaches every god's discipline.
-      if (hasAllMarksVariant(item, unit)) return true;
-      if (!effectiveMark || effectiveMark === 'Undivided') return false;
-      const lc = name.toLowerCase();
-      return CHAOS_MARKS_GOD_STUBS.some(m => lc.includes(m) && effectiveMark.toLowerCase() === m);
-    }
-    if (isLegacyDisc(name)) {
-      if (isSMFaction) {
-        const required = SM_LEGACY_DISC_MAP[name];
-        if (!required) return hasActiveLegacy;
-        return legacy === required || legacy2 === required;
-      }
-      return hasActiveLegacy;
-    }
-    // Horus Heresy: a discipline written "Name (Legion)" (Diabolism (Word Bearers), Stormcalling (White Scars)...) is opened by the Legacy of that
-    // Legion, or by its archetype. The ones a datasheet names for itself (the Esoterist's, Lorgar's) are added below, whatever the Legacy.
-    // the two alpha books are named "Horus Heresy: …"; the public supplements ("Horus Heresy Legiones Astartes", "…Forces of the Machine God") are not touched
-    if (data.faction.startsWith('Horus Heresy:')) {
-      const legion = /\(([^)]+)\)\s*$/.exec(name)?.[1];
-      if (legion) {
-        // "Bladesinging (Khenetai upgrade)": only a unit that bought that upgrade. "Numerology (Legion Tactical Squad)": only that datasheet.
-        const upgrade = /^(.+) upgrade$/.exec(legion)?.[1];
-        if (upgrade) {
-          return unit.option_groups.some((g, gi) => g.choices.some((c, ci) => c.name === upgrade && (item.optionQty?.[gi]?.[ci] ?? 0) > 0));
-        }
-        if (legion === 'Anathemata') return true;                          // the Esoterist's own discipline is open to any psyker
-        if (legion === unit.name) return archetype === 'Thousand Sons';    // Numerology: the Legion Tactical Squad leader of the Thousand Sons archetype
-        const opened = unlockingLegacies(archetype, legacy, legacy2, legacy3).map(l => { const x = (data.legacies ?? []).find(y => y.name === l) as any; return x?.legion || x?.armory_key; }).filter(Boolean);
-        return opened.includes(legion) || archetype === legion;
-      }
-    }
-    return true;
-  });
-
-  // The 'General' discipline holds only Smite, which every psyker knows already (the "Always known" box above). Listed as a choice it showed
-  // an empty row that cost a player their one discipline pick for nothing (reported by Archon of the Obsidian Rose).
-  const generalDiscs = cultPowersOnly ? [] : Object.entries(GENERAL_DISCIPLINES).filter(([, ps]) => ps.some(pw => pw.name !== 'Smite'));
-  let allowedDiscs = [...generalDiscs, ...factionDiscs];
-
-  // CD: per-unit discipline access derived from psyker ability text.
-  // Each unit lists exactly which disciplines it knows — enforce that here.
-  // "Interdimensional Knowledge" (Mark of Tzeentch armoury): "The model may pick 2 additional psychic powers from any general psychic discipline."
-  // A Changecaster knows ONE discipline whole and has no general ones of its own, so the item has to open them (Discord, Sophtym).
-  const hasInterdimensional = item.armory.some(a => a.itemName === 'Interdimensional Knowledge');
-  // The general disciplines that are here ONLY because of that item: picked power by power, never "chosen" whole.
-  const itemOnlyGeneral = new Set<string>();
-  if (data.faction === 'Chaos Daemons' && hasPowers) {
-    const psykerLine = (unit.abilities ?? []).find(a => /^psyker:/i.test(a)) ?? '';
-    const lc = psykerLine.toLowerCase();
-    // "chosen discipline" (Daemon Prince) = no restriction — can pick any
-    if (!lc.includes('chosen discipline')) {
-      const nativeGenerals = lc.includes('all general disciplines');
-      const allowsGenerals = nativeGenerals || hasInterdimensional;
-      if (!nativeGenerals && hasInterdimensional) for (const [d] of generalDiscs) itemOnlyGeneral.add(d);
-      allowedDiscs = allowedDiscs.filter(([discName]) => {
-        // Is it a general discipline?
-        if (Object.prototype.hasOwnProperty.call(GENERAL_DISCIPLINES, discName)) return allowsGenerals;
-        // Faction (god-specific) discipline — check unit ability mentions it
-        const dn = discName.toLowerCase();
-        if (dn.includes('change')) return lc.includes('discipline of change');
-        if (dn.includes('decay'))  return lc.includes('discipline of decay');
-        if (dn.includes('excess')) return lc.includes('discipline of excess');
-        return true;
-      });
-    }
-  }
-
-  // Necrons: every is_psyker unit (C'tan Shards + named variants, Dynasty Phaeron, Tesseract
-  // Vault) is explicitly "Powers of the C'tan: ... knows all the powers from the list of C'tan
-  // powers" (ods-verbatim) — there is no generic-discipline-access wording for any of them, so
-  // unlike every other faction they never see GENERAL_DISCIPLINES at all, only their own "Powers".
-  if (data.faction === 'Necrons' && hasPowers) {
-    allowedDiscs = allowedDiscs.filter(([discName]) => !Object.prototype.hasOwnProperty.call(GENERAL_DISCIPLINES, discName));
-  }
-
-  // Eldar: each faction discipline is tagged "(X only)" in its key — enforce unit-identity
-  // restrictions so e.g. the Wraithseer only sees "Wraith (Wraithseer only)" and the Warlocks
-  // only see "Battle (Warlocks only)". Units with no matching tag (Spiritseer, Yncarne without
-  // Ynnari archetype) see only general disciplines, which is correct per the .ods.
-  if (data.faction === 'Eldar' && hasPowers) {
-    allowedDiscs = allowedDiscs.filter(([discName]) => {
-      const lc = discName.toLowerCase();
-      if (lc.includes('warlocks only')) return unit.name === 'Warlocks';
-      if (lc.includes('farseers only')) return unit.name === 'Farseer';
-      if (lc.includes('wraithseer only')) return unit.name === 'Wraithseer';
-      if (lc.includes('ynnari only')) return archetype === 'Ynnari';
-      return true;
-    });
-  }
+  // Which disciplines are open, and which of them only because of an Armory item (picked power by power, never "chosen" whole).
+  const access = allowedDisciplines(unit, item, data, { archetype, legacy, legacy2, unitLegacies: unitLegaciesOf(item, store) });
+  const itemOnlyGeneral = access.itemOnlyGeneral;
+  let allowedDiscs = access.disciplines;
 
   // ── Psyker mechanic from ability text ────────────────────────────────────────
   // SOURCE: core_rules_text.txt L1009-1012 — "If a psyker is limited in the number
@@ -237,10 +120,10 @@ export function PsychicModal({ item, unit, onClose }: Props) {
     .find(a => /^(psyker|shaman):/i.test(a))?.toLowerCase()
     ?? (madePsykerBy ? (unit.abilities ?? []).find(a => a.toLowerCase().startsWith(madePsykerBy.toLowerCase() + ':'))?.toLowerCase() : undefined)
     ?? (unit.abilities ?? []).find(a => /^[^:]{2,40}:\s*the model is a psyker\b/i.test(a))?.toLowerCase()
-    // Cult Arcana (Thousand Sons archetype): a unit made a Psyker by the archetype knows Smite and one power of the archetype's discipline
-    ?? (rule?.unitsArePsykers && !unit.is_character && !unit.is_monster && !unit.is_vehicle && !/monstrous/i.test(unit.unit_type ?? '') ? `psyker: it can cast 1 power per battle round. it knows smite and one power from the ${rule.unitsArePsykers.discipline.toLowerCase()} discipline.` : undefined)
     ?? '';
   // "It knows Smite and all powers from the Esoterist discipline": that one discipline of the book is all it knows besides Smite.
+  // The disciplines of the codex, or those a "counts as Chaos" archetype replaces them with.
+  const ownDisciplines = (data.archetype_armory?.grantsMarks ? data.archetype_armory.disciplines : data.disciplines) ?? {};
   const namedDiscipline = psykerAbilityText.match(/(?:all )?powers? (?:from|of) the ([a-z' ]+?) discipline\b/)?.[1]?.trim() ?? '';
   if (namedDiscipline) { const only = Object.entries(ownDisciplines).filter(([n]) => n.toLowerCase().includes(namedDiscipline)); if (only.length) allowedDiscs = only; }
 
@@ -315,7 +198,7 @@ export function PsychicModal({ item, unit, onClose }: Props) {
   // Cult Power on top of the discipline instead of having to give the discipline up (Sophtym, GH#314).
   const cultExchange = hasCultInitiateItem && !cultPowersOnly && psykerMode === 'all_from_one';
   const extraSlots = interdimensionalCount * 2 + trainingExtras + (cultExchange ? 1 : 0);
-  const extraPool = (disc: string) => extraSlots > 0 && (itemOnlyGeneral.has(disc) || (cultExchange && isCultOnlyDisc(disc)) || (trainingExtras > 0 && !!chosenDisc && chosenDisc !== disc));
+  const extraPool = (disc: string) => extraSlots > 0 && (itemOnlyGeneral.has(disc) || (cultExchange && isCultOnlyDiscipline(disc)) || (trainingExtras > 0 && !!chosenDisc && chosenDisc !== disc));
   // In this mode the only powers stored one by one ARE the extras (the chosen discipline is a marker).
   const extraPicked = item.powers.filter(p => p.powerName !== '__discipline__').length;
   // One discipline at a time. "from a chosen discipline" is ONE discipline (the sheet author and Dominic, Discord 2026-10-16), and

@@ -22,8 +22,8 @@ import { useState } from 'react';
 import { useArmyStore } from '../store/army';
 import { resolveUnit } from '../engine/points';
 import { resolveUnitProfile } from '../engine/resolver';
-import { selectedAbilities, battleWeapons, selectedExtras, equipTargetsModel } from '../lib/battleProfile';
-import { resolveStatValue } from '../lib/statPipeline';
+import { selectedAbilities, battleWeapons, selectedExtras } from '../lib/battleProfile';
+import { modelStat } from '../lib/modelStats';
 import { wardSave, ownWardAbilities, markWardedCount } from '../lib/wardSave';
 import { getFactionCat, entryFaction, HDR_BG, HDR_BORDER } from '../lib/factionTheme';
 import { unitPowerSummary, collectPowerBook, powerBookIsEmpty } from '../utils/powerBook';
@@ -34,7 +34,6 @@ import type { FactionData, Weapon } from '../types/data';
 import { nm } from '../utils/localName';
 import { hhDisciplineLabel } from '../utils/hhDisciplineLabel';
 import { AbilityTokens, WeaponTypeTip, UnitTypeTip } from './AbilityTokens';
-import { CHAOS_MARKS_GOD } from '../types/keywords';
 
 const STAT_INF = ['M', 'WS', 'BS', 'S', 'T', 'W', 'I', 'A', 'LD', 'SV'];
 const STAT_VEH = ['M', 'WS', 'BS', 'S', 'FRONT', 'SIDE', 'REAR', 'I', 'A', 'HP'];
@@ -105,28 +104,7 @@ function PlayCard({ item, data, defaultOpen }: {
     optionAbilities: rp.optionAbilities, traitAbilities: rp.traitAbilities, equipAbilities: rp.equipMods?.grantedAbilities,
     markWarded: markWardedCount(rp.effectiveMark, rp.blackCrusadeChampion, u.abilities),
   });
-  // At the table the number you roll against is the FINAL one, so this runs the whole chain the
-  // unit card runs — Marks, traits, wargear and options — not just the Marks. Reported the day
-  // this view shipped: Toxin Sacs raised Strength on the unit card and not here.
-  const marks: string[] = rp.blackCrusadeChampion
-    ? CHAOS_MARKS_GOD
-    : rp.statModMark ? [rp.statModMark] : [];
-  const statOf = (m: any, i: number, k: string) => resolveStatValue(m.stats?.[k] ?? '-', k, {
-    unit: u,
-    marks,
-    favouredLeader: !!rp.isFavored && i === rp.squadLeaderIdx,
-    traitStatMods: rp.traitStatMods ?? [],
-    optionStatMods: rp.optionStatMods ?? [],
-    optionStatSets: rp.optionStatSets ?? {},
-    optionStatExact: rp.optionStatExact ?? {},
-    equipMods: rp.equipMods,
-    traitEquipMods: rp.traitEquipMods,
-    // Only the row the Armory purchase belongs to: a Lieutenant's Plate armor is not the Guardsmen's
-    // (GitHub #208). This used to be `true` for every row on the grounds that the champion's
-    // purchases "already sit on the champion's row", which is exactly what they did not.
-    isEquipTarget: equipTargetsModel(u, m, rp.variant),
-    ctanYngirActive: rp.ctanYngirActive,
-  });
+  const statOf = (m: any, _i: number, k: string) => modelStat(rp, u, m, k);
 
   // `modelCounts` is an array PARALLEL to modelsToShow, not a map keyed by model name, and its
   // entries are null for a model whose count is simply the unit size. Reading it as a map printed

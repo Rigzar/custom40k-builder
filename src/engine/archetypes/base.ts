@@ -424,21 +424,25 @@ export interface ArchetypeRule {
    * `creatureOnly` skips vehicles, matching the codex's own "All Creature units" wording.
    */
   statMods?: { stat: string; delta: number; creatureOnly?: boolean; characterOnly?: boolean; characterOrMonsterOnly?: boolean; vehicleOnly?: boolean }[];
-  /**
-   * Horus Heresy: the Legion term the archetype gives to every unit of the army ("Legion: World Eaters (WE)"). Its bonuses
-   * that change a number go in `statMods`; `note` is the rule text, shown on every unit card like the Marks' reminders.
-   */
-  legionTerm?: { name: string; abbr: string; note: string; perWound: number; vehicleFlat?: number; perModel?: number; perCharacter?: number } | null;
-  /** Units whose own profile already has the term's stat bonus (the World Eaters Red Butcher Terminators): no second bonus and no charge. */
-  statModsExceptUnits?: string[];
-  /** Horus Heresy Thousand Sons (Cult Arcana): every unit that is not a character, a Monstrous Creature or a vehicle is a Psyker (Smite and one power of its discipline). */
-  unitsArePsykers?: { discipline: string } | null;
-  /** Horus Heresy Shattered Legions / Blackshields: the army has TWO Legacies (two Legions) and each unit chooses which of them it belongs to; no Primarch. */
+  /** Horus Heresy Shattered Legions: the army has several Legacies (Legions) and each unit chooses which of them it belongs to. */
   twoLegacies?: boolean;
-  /** Horus Heresy Blackshields: the second Legacy only opens its Legion's Armory (Oath of Moment "Panoply of Old"): the units do not belong to it, it gives no mark, no Legion benefit and no discipline. */
-  legacy2ArmoryOnly?: boolean;
   /** Horus Heresy Shattered Legions: a THIRD Legacy, and each unit picks which of the three it belongs to. */
   threeLegacies?: boolean;
+  /** "This army has no access to the special units of any Legion" (Horus Heresy Blackshields): no datasheet with a Legion keyword. */
+  noLegionUnits?: boolean;
+  /** "May not use an Allied Detachment" (Horus Heresy Skyhunter Phalanx, Fury of the Ancients). */
+  noAlliedDetachment?: boolean;
+  /** "When taken as an allied detachment, this army is always treated as Allies of Convenience" (Horus Heresy Blackshields): the relationship when this army is the ALLY. */
+  relationshipAsAlly?: 'G' | 'Y' | 'R';
+  /** Upgrades nobody may take: "Techmarines and Apothecaries cannot be promoted to a Forge Lord or a Primus Medicae" (Horus Heresy Legion Specialists). By the name of the unit and of the option. */
+  bannedChoices?: { units: string[]; names: string[] };
+  /** "Any model may exchange their Astartes chainswords for Fenrisian axes for +2 points each" (Horus Heresy Space Wolves): one more swap on every datasheet that has the weapon (dataPatch.ts). */
+  weaponSwaps?: { from: string; to: string; points: number }[];
+  /**
+   * Stat changes by who the model is: "All Character and Champion models gain +1 Wound, +1 Leadership and one of the following ...; non-character
+   * non-champion creature models have -1 Leadership" (Horus Heresy Blackshields). `pick` is the list the player chooses one from, per unit.
+   */
+  leaderBonus?: { leader: { stat: string; delta: number }[]; rest: { stat: string; delta: number }[]; pick: { name: string; stat: string; delta: number }[] };
 
   grantsKeywords?: Array<{ keyword: string; units?: string[]; factions?: string[]; ifKeywords?: string[] }>;
 }

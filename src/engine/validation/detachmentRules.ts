@@ -5,7 +5,6 @@
  */
 import { validateArchetypeComposition } from './archetypeComposition';
 import { takesSecondLegacy, traitSlots } from '../detachment';
-import { secondTraitGate } from '../../lib/legacyGatedChoices';
 import { forcedTraits } from '../forcedTraits';
 import { hasAllMarksVariant } from '../slotOverrides';
 import { allowedMarksFor } from '../validators';
@@ -17,11 +16,11 @@ import type { ArmyState, RosterEntry } from '../../types/army';
 import { resolveUnit, effectiveArchetypeFor } from '../points';
 import { t } from '../../i18n';
 import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade, deploymentUpgradeCap } from '../deploymentUpgrades';
-import { getArchetypeRule, getEffectiveSlotFor, cleanArchetypeName, unlockingLegacies } from '../archetypes';
+import { getArchetypeRule, getEffectiveSlotFor, cleanArchetypeName } from '../archetypes';
 import { textLimitsOf, textDriven, anchorCount } from '../textLimits';
-import { hhLegionKey, hhLegionKeys, hhLegionKeyOfLegacy } from '../codex_horus_heresy/archetypes';
 import { resolveUnitProfile } from '../resolver';
-import { archetypeRequiredLegacy, unitRequiredLegacy, unitRequiredArchetype, archetypeOpensUnit, primarchOpened } from '../../lib/legacyGatedChoices';
+import { isLeaderModel } from '../../lib/modelStats';
+import { archetypeRequiredLegacy } from '../../lib/legacyGatedChoices';
 import { ownWardAbilities, wardSave } from '../../lib/wardSave';
 import { CSM_LEGACY_ITEM_RESTRICTIONS } from '../codex_csm/legacies';
 import { entryHasKeyword } from '../keywords';
@@ -71,56 +70,21 @@ export function validateDetachmentRules({ rule, items, T, state, data, isSupplIt
     if (state.archetype === 'Freeblade' && (knights > 1 || scions > 1)) items.push({ type: 'error', text: T('valFreebladeSingle', { scions, knights }) });
   }
 
-  // Horus Heresy datasheets that "can only be selected if the army has the Legacy of X".
-  for (const item of state.army) {
-    if (item.factionSource) continue;
-    const need = unitRequiredLegacy(resolveUnit(item, data));
-    if (need && !unlockingLegacies(state.archetype, state.legacy, state.legacy2, state.legacy3).includes(need)) items.push({ type: 'error', text: T('valUnitNeedsLegacy', { unit: item.unitName, legacy: need }) });
-    const needArch = unitRequiredArchetype(resolveUnit(item, data));
-    if (needArch && !archetypeOpensUnit(needArch, state.archetype, state.legacy, data.archetypes)) items.push({ type: 'error', text: T('valUnitNeedsArchetype', { unit: item.unitName, archetype: needArch }) });
-    const needPrimarch = resolveUnit(item, data)?.requires_primarch_legacy;
-    if (needPrimarch && !primarchOpened(needPrimarch, state.archetype, state.legacy, data.archetypes)) items.push({ type: 'error', text: `${item.unitName} can only be selected with an archetype of the ${needPrimarch} (or Legion Specialists with it).` });
-  }
-
-  // Horus Heresy Allegiance: <Traitor> and <Loyalist> are mutually exclusive in one army
-  { const kwOf = (e: RosterEntry) => resolveUnit(e, data)?.keywords ?? [];
-    const traitor = state.army.filter(e => !e.factionSource && kwOf(e).includes('Traitor')), loyal = state.army.filter(e => !e.factionSource && kwOf(e).includes('Loyalist'));
-    if (traitor.length && loyal.length) items.push({ type: 'error', text: `An army may contain units with <Traitor> or <Loyalist>, not both: ${traitor.map(e => e.unitName).join(', ')} (Traitor) and ${loyal.map(e => e.unitName).join(', ')} (Loyalist).` }); }
-
-  // Horus Heresy Legion (Index of the Legiones Astartes sheet, 2026-12-20): "Each legacy (except Legacy of the Sundered) confers a Legion
-  // Keyword ... A unit may not be chosen which already possesses a Legion keyword which does not match the rest of the army detachment
-  // (a Sons of Horus Legion army cannot include a Kakophoni Squad, which has the Emperor's Children Legion keyword)."
-  // The Legion of the army is the Legion of each of its Legacies and, in a Legion archetype, the archetype's own. With none chosen yet the
-  // units must still share one Legion between them.
-  // Blackshields are the exception: the second Legacy only opens its Legion's Armory and the units do not belong to it.
-  if (data.faction?.startsWith('Horus Heresy:') && hhLegionKey(cleanArchetypeName(state.archetype ?? '')) !== 'blackshields') {
-    const legions = hhLegionKeys(data.faction);
-    if (legions.size) {
-      const unitLegions = (e: RosterEntry): string[] => (resolveUnit(e, data)?.keywords ?? []).map(hhLegionKey).filter(k => legions.has(k));
-      const army = new Set<string>();
-      for (const l of [state.legacy, state.legacy2, state.legacy3]) { const k = hhLegionKeyOfLegacy(data.faction, l); if (k) army.add(k); }
-      const archKey = hhLegionKey(cleanArchetypeName(state.archetype ?? ''));
-      if (legions.has(archKey)) army.add(archKey);
-      const legionName = (k: string) => k.replace(/\b\w/g, c => c.toUpperCase());
-      const withLegion = state.army.filter(e => !e.factionSource && unitLegions(e).length > 0);
-      if (army.size) {
-        for (const e of withLegion) {
-          const ks = unitLegions(e);
-          if (!ks.some(k => army.has(k))) items.push({ type: 'error', text: `${e.unitName} has the <${ks.map(legionName).join('> and <')} Legion> keyword, which does not match the Legion of the army (${Array.from(army).map(legionName).join(' / ')}).` });
-        }
-      } else if (withLegion.length > 1) {
-        let common: Set<string> | null = null;
-        for (const e of withLegion) { const ks = unitLegions(e); common = common ? new Set(ks.filter(k => common!.has(k))) : new Set(ks); }
-        if (common && common.size === 0) items.push({ type: 'error', text: `Units of different Legions in one army: ${withLegion.map(e => `${e.unitName} (${unitLegions(e).map(legionName).join(' / ')})`).join(', ')}. A unit may not be chosen whose Legion keyword does not match the rest of the army.` });
-      }
-    }
-  }
-
   if (rule) {
     // Which units it lets in, the HQ it needs and the Mark they carry.
     validateArchetypeComposition(rule, state, data, T, items);
 
     // Horus Heresy general archetypes: the Legion of the army is the Legion of its Legacy, so there must be one
+    if (rule.threeLegacies && new Set([state.legacy, state.legacy2, state.legacy3].filter(Boolean)).size < 3) {
+      items.push({ type: 'error', text: `${cleanArchetypeName(state.archetype)}: choose three Legacies. Every unit then belongs to one of the three.` });
+    }
+    // Horus Heresy Blackshields: "... and one of the following: +1 Initiative, +1 Strength, improve their BS by 1, or improve their WS by 1"
+    if (rule.leaderBonus) for (const item of state.army) {
+      const u = item.factionSource ? undefined : resolveUnit(item, data);
+      if (u && !rule.leaderBonus.pick.some(p => p.name === item.leaderPick) && u.models.some(m => isLeaderModel(u, m))) {
+        items.push({ type: 'warn', text: `${item.unitName}: choose the bonus of its characters and champions (${rule.leaderBonus.pick.map(p => p.name).join(', ')}).` });
+      }
+    }
     if (rule.requiresLegacy && !state.legacy) {
       items.push({ type: 'error', text: `${cleanArchetypeName(state.archetype)}: select a Legacy. The Legion of that Legacy is the Legion of the whole army.` });
     }
@@ -494,7 +458,8 @@ export function validateDetachmentRules({ rule, items, T, state, data, isSupplIt
   // a third Legacy only with an archetype that has three (Horus Heresy Shattered Legions)
   // "Select one improvement" traits: the effect only applies once the army has picked one (Dominic 2026-11-15).
   for (const tn of state.traitPool ?? []) {
-    if (traitSubOptions(tn).length && !state.traitSubChoices?.[tn]) items.push({ type: 'warn', text: T('valTraitSubChoice', { trait: tn, options: traitSubOptions(tn).join(', ') }) });
+    const options = traitSubOptions(tn, data);
+    if (options.length && !state.traitSubChoices?.[tn]) items.push({ type: 'warn', text: T('valTraitSubChoice', { trait: tn, options: options.join(', ') }) });
   }
   if (state.legacy3 && !rule?.threeLegacies) items.push({ type: 'error', text: T('valThirdLegacy', { legacy: state.legacy3 }) });
   // Legacy mark restriction: Alpha Legion, Iron Warriors, Night Lords can only take Undivided or no-mark units.
@@ -701,13 +666,9 @@ export function validateDetachmentRules({ rule, items, T, state, data, isSupplIt
     if (tr?.requires_archetype && tr.requires_archetype !== state.archetype) items.push({ type: 'error', text: T('valOnlyWithArchetype', { name: tn, archetype: tr.requires_archetype }) });
     if (tr?.requires_legacy && tr.requires_legacy !== state.legacy && tr.requires_legacy !== state.legacy2) items.push({ type: 'error', text: T('valTraitNeedsLegacy', { trait: tn, legacy: tr.requires_legacy }) });
   }
-  const traitGate = secondTraitGate(data.archetypes.find(x => x.name === state.archetype));
-  if (traitGate && state.traitPool.length > 1 && !traitGate.includes(state.traitPool[0])) {
-    items.push({ type: 'error', text: T('valSecondTraitGate', { archetype: state.archetype, a: traitGate[0], b: traitGate[1] }) });
-  }
   // a Legacy that Skirmish bars for the Traits it names is reported as such below, not as too many Traits
   const maxTraits = traitSlots(data, state, state.engagement, state.campaignTraitBonus ?? 0);
-  if (state.traitPool.length > maxTraits && !(state.engagement === 'skirmish' && forcedTraits(state.legacy))) {
+  if (state.traitPool.length > maxTraits && !(state.engagement === 'skirmish' && forcedTraits(data, state))) {
     items.push({ type: 'error', text: T('valOnlyTwoTraits', { count: state.traitPool.length, max: maxTraits }) });
   }
   // Imperial Guard "Ministorum World" (1.05): "The army must select two Traits and may then select a third Trait THAT IS PAID PER UNIT (NOT PER

@@ -17,7 +17,8 @@
  *   npx tsx scripts/check_stat_caps.ts
  */
 import { source } from './_sources';
-import { capStat, resolveStatValue } from '../src/lib/statPipeline';
+import { capStat } from '../src/lib/statPipeline';
+import { modelStat } from '../src/lib/modelStats';
 import { resolveUnit } from '../src/engine/points';
 import { resolveUnitProfile } from '../src/engine/resolver';
 
@@ -66,20 +67,19 @@ async function main() {
   };
   const rp: Any = resolveUnitProfile(e, unit, state, data);
   const m = (unit.models ?? []).find((x: Any) => String(x.stats?.LD ?? '') === '10');
-  const shown = resolveStatValue(m.stats.LD, 'LD', {
-    unit, marks: [], favouredLeader: false,
-    traitStatMods: rp.traitStatMods ?? [], optionStatMods: rp.optionStatMods ?? [],
-    equipMods: rp.equipMods, traitEquipMods: rp.traitEquipMods,
-    isEquipTarget: true, ctanYngirActive: rp.ctanYngirActive,
-  });
+  const shown = modelStat(rp, unit, m, 'LD');
   check(`${host.name} with "${trait.name}"`, shown.display, '10');
   // The trait must still be REGISTERED as having applied, or the card stops colouring it and the
   // player cannot tell the trait is doing anything.
   check('and the trait is still credited for it', shown.source.trait, true);
 
-  console.log('\nThe printed datacard caps too');
-  const print = source('src/components/PrintView.tsx');
-  check('StatRow routes its value through capStat', /capStat\(k,/.test(print), true);
+  // One calculation for every screen: the card, the battle view, both prints and the Tabletop Simulator export each used to add the bonuses up
+  // on their own, and no print showed what an army Trait changes.
+  console.log('\nEvery screen asks lib/modelStats.ts');
+  for (const f of ['src/components/UnitCard.tsx', 'src/components/PlayView.tsx', 'src/components/PrintCards.tsx', 'src/utils/ttsExport.ts']) {
+    const code = source(f);
+    check(`${f} uses it, and adds nothing up itself`, /from '\.\.\/lib\/modelStats'/.test(code) && !/\b(?:resolveStatValue|applyDelta|markStatMods)\(/.test(code), true);
+  }
 
   console.log(ok ? '\nAll checks passed.' : '\nSOME CHECKS FAILED.');
   process.exit(ok ? 0 : 1);

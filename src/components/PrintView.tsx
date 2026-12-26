@@ -14,7 +14,7 @@ import { SLOT_ORDER } from '../engine/engagements';
 import { collectPowerBook, powerBookIsEmpty, armyHasGeneralDisciplines } from '../utils/powerBook';
 import { downloadTtsExport } from '../utils/ttsExport';
 import { lookupRuleGeneric, lookupWeaponType, localiseAbility } from '../data/coreRules';
-import { FACTION_INDEX_RULES } from '../data/factionIndexRules';
+import { indexRulesOf } from '../data/factionIndexRules';
 import { experimentalRulesFor } from '../data/experimentalRules';
 import { lookupUnitType } from '../data/unitTypeRules';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
@@ -390,9 +390,9 @@ export function PrintView({ onClose }: { onClose: () => void }) {
             Core Rules reference material that belongs in the standalone Field Manual instead. */}
 
         {/* The army-wide rules of the codex (its Index "Special rules": Tyranids' Shadow in the Warp, Orks' Waaagh!...). They are not on any unit card, so a printed list never showed them. */}
-        {detachments.filter(d => FACTION_INDEX_RULES[d.codex.faction]?.length).map(d => (
+        {detachments.map(d => ({ d, rules: indexRulesOf(d.codex, getArchetypeRule(d.state.archetype)?.alliedFaction) })).filter(x => x.rules.length).map(({ d, rules }) => (
           <RulesBox key={String(d.ally)} title={boxTitle('prArmyRules', d)} color={primaryColor} body={{ padding: '6px 14px', background: PARCHMENT, columnCount: 2, columnGap: 20 }}>
-              {FACTION_INDEX_RULES[d.codex.faction].map(r => (
+              {rules.map(r => (
                 <div key={r.name} style={{ breakInside: 'avoid', fontSize: '.77em', lineHeight: 1.3, color: '#222', marginBottom: 7, paddingLeft: 6, borderLeft: `2px solid ${primaryColor}55` }}>
                   <div style={{ fontWeight: 700 }}>{nm(r.name)}</div>
                   <div style={{ color: '#555' }}>{localiseAbility(r.text)}</div>

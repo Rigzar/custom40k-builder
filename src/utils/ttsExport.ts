@@ -4,14 +4,12 @@ import type { RosterEntry } from '../types/army';
 import { traitsFor } from './weaponName';
 import { resolveUnit } from '../engine/points';
 import { resolveUnitProfile, findArmoryItem, type WeaponGroup, type ResolvedProfile } from '../engine/resolver';
-import { applyEquipDeltas, applyStatMods } from './statMods';
-import { markStatMods } from '../lib/markMods';
+import { modelStats } from '../lib/modelStats';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
 import { wardSave, ownWardAbilities, markWardedCount } from '../lib/wardSave';
 import { isAttendantModel } from '../lib/battleProfile';
 import { lookupRule, getRuleLanguage } from '../data/coreRules';
 import { TTS_GAME } from '../data/ttsGame';
-import { CHAOS_MARKS_GOD } from '../types/keywords';
 
 /**
  * Export the army as a SELF-CONTAINED, fully resolved document for Tabletop Simulator.
@@ -295,15 +293,9 @@ export function buildTtsExport(state: ArmyState, data: FactionData): TtsExport {
     });
     const ward = wardValue !== null ? `${wardValue}+` : null;
 
-    // Final printed stats: base model -> equipment mods -> option/trait stat mods, the same order
-    // the live card and the printed sheet apply them in.
+    // Final stats, the same the live card and the printed sheet show.
     const rows = rp.modelsToShow.map(m => {
-      let stats: Record<string, string> = { ...(m.stats as unknown as Record<string, string>) };
-      // The Mark the player chose (a Black Crusade champion carries all four): +1 Toughness for Nurgle and so on, as the card shows it.
-      const marks = rp.blackCrusadeChampion ? CHAOS_MARKS_GOD : rp.statModMark ? [rp.statModMark] : [];
-      stats = applyStatMods(stats, marks.flatMap(mk => markStatMods(mk, unit)));
-      stats = applyEquipDeltas(stats, rp.equipMods, unit.is_vehicle);
-      stats = applyStatMods(stats, [...rp.optionStatMods, ...rp.traitStatMods]);
+      const stats = modelStats(rp, unit, m);
       return { name: m.name, stats, statKeys: Object.keys(stats), wardSave: isAttendantModel(unit, m) ? null : ward };
     });
     const rowCounts = modelCountsOf(rp, item);

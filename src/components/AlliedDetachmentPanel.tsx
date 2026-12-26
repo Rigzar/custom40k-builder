@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useArmyStore } from '../store/army';
-import { getArchetypeRule } from '../engine/archetypes';
+import { cleanArchetypeName, getArchetypeRule } from '../engine/archetypes';
 import {
   getAlliableWith,
   getRelationship,
@@ -138,6 +138,7 @@ export function AlliedDetachmentPanel({ primaryFaction, canSeeAlpha }: {
       );
     }
 
+    if (getArchetypeRule(archetype)?.noAlliedDetachment) return <div className="text-[11px] text-zinc-500 italic">{cleanArchetypeName(archetype)} may not take an Allied Detachment.</div>;
     return (
       <button
         onClick={() => setShowPicker(true)}

@@ -21,7 +21,7 @@
  */
 import { markStatMods } from './markMods';
 
-export interface StatMod { stat: string; delta: number }
+export interface StatMod { stat: string; delta: number; /** Only the characters and champions of the unit, or only the others (lib/modelStats.ts). */ rows?: 'leaders' | 'others' }
 export interface EquipLike {
   statDeltas: Partial<Record<string, number>>;
   statSets: Record<string, string | undefined>;
@@ -49,7 +49,6 @@ export interface StatPipelineInput {
   traitEquipMods: EquipLike;
   /** Does this row actually carry the Armory purchases? (A champion's gear is the champion's.) */
   isEquipTarget: boolean;
-  ctanYngirActive?: boolean;
 }
 
 /**

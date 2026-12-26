@@ -1,3 +1,5 @@
+import type { FactionData } from '../types/data';
+
 /**
  * The army-wide rules each codex prints under "Special rules" on its Index tab (Tyranids: Instinctive Behaviour, Psychic Feedback,
  * Shadow in the Warp). Generated from the sheets by scripts/gen_index_rules.cjs; the Print view lists them in an "Army rules" card,
@@ -5,6 +7,12 @@
  * Regenerate when a sheet's Index changes.
  */
 export interface IndexRule { name: string; text: string }
+
+/** The army-wide rules of a codex: those its data carries (the Horus Heresy drafts, with the book an archetype opens as a supplement), else the table below. */
+export function indexRulesOf(codex: Pick<FactionData, 'faction' | 'index_rules' | 'allied'>, supplement?: string | null): IndexRule[] {
+  return [...(codex.index_rules ?? FACTION_INDEX_RULES[codex.faction] ?? []), ...(supplement ? codex.allied?.[supplement]?.index_rules ?? [] : [])];
+}
+
 export const FACTION_INDEX_RULES: Record<string, IndexRule[]> = {
   "Adeptus Custodes": [
     { name: "Lightning strike", text: "For each started 1000 points of game size, one Infantry/Walker unit may be set up using the rules for Deep Strike for +1/+4 point(s) per Wound/Hull Point." },

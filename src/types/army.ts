@@ -148,6 +148,8 @@ export interface RosterEntry {
   legacyArmoryLock?: string | null;
   /** Horus Heresy Shattered Legions / Blackshields: the Legacy (Legion) this unit belongs to, one of the two the army has. */
   unitLegacy?: string;
+  /** Horus Heresy Blackshields: the one bonus the unit's characters and champions chose (ArchetypeRule.leaderBonus.pick, by name). */
+  leaderPick?: string;
   /**
    * Per-model-group sizes for units with multiple model types (e.g. Jakhals:
    * { "Jakhal": 8, "Jakhal Pack Leader": 1, "Dishonored": 2 }).
@@ -260,6 +262,8 @@ export interface ArmyState {
   alliedLegacy?: string;
   /** The ally's second Legacy, when one of its Traits asks for it (Mixed Warband, Expanded Armory...). */
   alliedLegacy2?: string;
+  /** The ally's third Legacy (Shattered Legions). */
+  alliedLegacy3?: string;
   alliedTraitPool?: string[];
   /**
    * The Allied Detachment's OWN "army mark" for Animosity of the Gods (mirrors `hqMark`, which is

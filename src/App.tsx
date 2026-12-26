@@ -558,7 +558,7 @@ export default function App() {
     const stateSnapshot = {
       armyName: baseName, faction: savedFaction, engagement, pointLimit, hqMark, archetype, legacy, legacy2, legacy3: store.legacy3, traitSubChoices: store.traitSubChoices, traitPool, army,
       campaignTraitBonus: store.campaignTraitBonus, campaignId: store.campaignId, campaignFaction: store.campaignFaction,
-      alliedFaction, alliedArchetype, alliedLegacy, alliedLegacy2: store.alliedLegacy2, alliedTraitPool, alliedHqMark,
+      alliedFaction, alliedArchetype, alliedLegacy, alliedLegacy2: store.alliedLegacy2, alliedLegacy3: store.alliedLegacy3, alliedTraitPool, alliedHqMark,
     };
 
     if (loggedIn) {
@@ -608,7 +608,7 @@ export default function App() {
       savedAt: Date.now(),
       totalPts: total,
       unitCount: army.length,
-      state: getSerializableState({ armyName: name, faction: savedFaction, engagement, pointLimit, hqMark, archetype, legacy, legacy2, legacy3: store.legacy3, traitSubChoices: store.traitSubChoices, traitPool, army, campaignTraitBonus: store.campaignTraitBonus, campaignId: store.campaignId, campaignFaction: store.campaignFaction, alliedFaction, alliedArchetype, alliedLegacy, alliedLegacy2: store.alliedLegacy2, alliedTraitPool, alliedHqMark, experimental: store.experimental }),
+      state: getSerializableState({ armyName: name, faction: savedFaction, engagement, pointLimit, hqMark, archetype, legacy, legacy2, legacy3: store.legacy3, traitSubChoices: store.traitSubChoices, traitPool, army, campaignTraitBonus: store.campaignTraitBonus, campaignId: store.campaignId, campaignFaction: store.campaignFaction, alliedFaction, alliedArchetype, alliedLegacy, alliedLegacy2: store.alliedLegacy2, alliedLegacy3: store.alliedLegacy3, alliedTraitPool, alliedHqMark, experimental: store.experimental }),
     };
 
     saveArmy(entry);
@@ -1018,7 +1018,7 @@ export default function App() {
                   <AlliedDetachmentPanel primaryFaction={selectedFaction} canSeeAlpha={canSeeAlpha} />
                   {alliedFaction && (
                     <div className="pt-1 border-t border-zinc-800">
-                      <ArmyConfig scope="allied" alliedFactionLabel={alliedFactionLabel} />
+                      <ArmyConfig scope="allied" alliedFactionLabel={alliedFactionLabel} canSeeAlpha={canSeeAlpha} />
                     </div>
                   )}
                 </div>

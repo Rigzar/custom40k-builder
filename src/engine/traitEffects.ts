@@ -1,8 +1,9 @@
-import type { Unit } from '../types/data';
+import type { FactionData, Unit } from '../types/data';
+import { readsTraitText, traitPicksLegion, traitTextEffects } from './traitText';
+import { legionsOfBook } from './codex_horus_heresy/legions';
 import { CSM_TRAIT_EFFECTS } from './codex_csm/traits';
 import { CD_TRAIT_EFFECTS } from './codex_chaos_daemons/traits';
 import { SM_TRAIT_EFFECTS } from './codex_space_marines/traits';
-import { HH_TRAIT_EFFECTS } from './codex_horus_heresy/traits';
 import { SORORITAS_TRAIT_EFFECTS } from './codex_adeptus_sororitas/traits';
 import { ORKS_TRAIT_EFFECTS } from './codex_orks/traits';
 import { GSC_TRAIT_EFFECTS } from './codex_genestealer_cults/traits';
@@ -24,10 +25,16 @@ export type TraitEffect =
   /** `if_ability`: only weapons whose own abilities already name it (AdMech Scarifying Weaponry: "Radiation weapons (any weapon with
    *  the 'Rad' ability) gain Deadly(6+)"). */
   | { type: 'weapon_ability'; name: string; weapon_type?: 'ranged' | 'melee' | 'bolt'; if_ability?: string;
+      /** ... and that do not have this one yet: "weapons with AT(X) gains Armorbane(1) if it does not already have Armorbane(X)". */
+      unless_ability?: string;
       /** Only weapons whose NAME matches, and none of this type: "with Las weapons. Does not apply to 'Heavy' weapons." */
       weapon_name?: RegExp; not_type?: string; applies_to: AppliesTo }
   /** "The unit's weapons increase their range by 3\"" (Necron Solar Fury): added to every ranged weapon's range. */
   | { type: 'weapon_range'; delta: number; applies_to: AppliesTo }
+  /** The unit is a psyker that knows 1 power of its choice (Horus Heresy, Thousand Sons Legion). */
+  | { type: 'psyker'; applies_to: AppliesTo }
+  /** One Veteran ability more, or one for a unit that has none (Horus Heresy, Alpha Legion "Mutable Tactics"). */
+  | { type: 'veteran_ability'; applies_to: AppliesTo }
   /** A range increase named per weapon: "Hand flamers gain 1.5\" range, Flamers gain 3\" range and Heavy flamers gain 6\" range" (Sororitas Rites of
    *  Fire), "All markerlights of the unit increase their range by 12\"" (Tau Blacklight Markers). `name` is matched against the weapon's own name. */
   | { type: 'weapon_range_by_name'; weapons: Array<{ name: RegExp; delta: number }>; applies_to: AppliesTo }
@@ -109,13 +116,21 @@ export const TRAIT_SUB_EFFECTS: Record<string, Record<string, TraitEffect[]>> = 
   },
 };
 
-/** The options of a "Select one improvement" trait, in sheet order; [] for any other trait. */
-export function traitSubOptions(traitName: string): string[] {
+/** The options of a "Select one improvement" trait, in sheet order, or the Legions of a "Select one Legion keyword" one; [] for any other trait. */
+export function traitSubOptions(traitName: string, codex?: FactionData | null): string[] {
+  if (codex && readsTraitText(codex.faction)) return traitPicksLegion(codex.traits.find(t => t.name === traitName)?.desc) ? [...legionsOfBook(codex).values()] : [];
   return Object.keys(TRAIT_SUB_EFFECTS[traitName] ?? {});
 }
 
-/** Returns all TraitEffect entries for the given trait that apply to the given unit. */
-export function getTraitEffects(traitName: string, unit: Unit, subChoice?: string): TraitEffect[] {
+/**
+ * What a Trait of this codex gives the unit. The Horus Heresy books are read from the Trait's own text (traitText.ts); every other codex has its table,
+ * by Trait name.
+ */
+export function getTraitEffects(traitName: string, unit: Unit, subChoice?: string, codex?: FactionData): TraitEffect[] {
+  if (codex && readsTraitText(codex.faction)) {
+    const desc = codex.traits.find(t => t.name === traitName)?.desc;
+    return desc ? traitTextEffects(traitName, desc, unit, subChoice, codex) : [];
+  }
   const effects = (subChoice && TRAIT_SUB_EFFECTS[traitName]?.[subChoice]) || TRAIT_EFFECTS[traitName];
   if (!effects) return [];
   return effects.filter(e => effectApplies(e, unit));
@@ -126,7 +141,6 @@ export function getTraitEffects(traitName: string, unit: Unit, subChoice?: strin
  * Each faction lives in its own file under engine/traits/.
  */
 export const TRAIT_EFFECTS: Record<string, TraitEffect[]> = {
-  ...HH_TRAIT_EFFECTS,   // first, so a codex that has the same trait name keeps its own entry
   ...CSM_TRAIT_EFFECTS,
   ...CD_TRAIT_EFFECTS,
   ...SM_TRAIT_EFFECTS,

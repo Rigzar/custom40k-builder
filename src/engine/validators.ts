@@ -8,20 +8,20 @@ import { slotLabel } from '../utils/slotLabel';
 import { broughtProblems } from './broughtUnits';
 import { jaName } from '../utils/localName';
 import type { ArmyState, RosterEntry } from '../types/army';
-import { computeUnitPoints, resolveUnit, effectiveArchetypeFor, effectiveLegacyFor, effectiveRuleFor, groupConstraint, factionForEntry } from './points';
+import { computeUnitPoints, resolveUnit, effectiveArchetypeFor, effectiveLegacyFor, effectiveRuleFor, groupConstraint, factionForEntry, unitLegaciesOf } from './points';
 import { t, tpl, type Language } from '../i18n';
 import { engagementFor } from './engagements';
 import { getArchetypeRule, getEffectiveSlotFor } from './archetypes';
 import { applyVariantSlotOverride, hasSlotOptIn } from './slotOverrides';
 import { removedUnitNote } from './unitRenames';
 import { validateDetachmentRules } from './validation/detachmentRules';
+import { strandedUnits } from './catalogue';
+import { validateHeresyRules } from './validation/heresyRules';
 import { validateSpaceMarines } from './codex_space_marines/validator';
 import { validateDarkEldar } from './codex_dark_eldar/validator';
 import { findArmoryItem, resolveUnitProfile } from './resolver';
 import { boughtFamilies } from './itemFamilies';
-import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
-import { SM_LEGACY_DISC_MAP } from './codex_space_marines/legacies';
-import { CHAOS_MARKS_GOD_STUBS } from '../types/keywords';
+import { allowedDisciplines } from './disciplineAccess';
 
 export * from './slotUsage';
 export * from './freeSlots';
@@ -34,98 +34,6 @@ export interface ValidationItem {
    */
   type: 'error' | 'warn' | 'ok' | 'info';
   text: string;
-}
-
-
-// ── F1 helpers: mirrors PsychicModal's discipline-filtering logic ─────────────
-function _psyDiscIsMarkOnly(name: string): boolean {
-  const lc = name.toLowerCase();
-  return CHAOS_MARKS_GOD_STUBS.some(m => lc.includes(m) && lc.includes('only'));
-}
-function _psyDiscIsCultOnly(name: string): boolean {
-  const lc = name.toLowerCase();
-  return lc.includes('cult') && lc.includes('only');
-}
-function _psyDiscIsLegacy(name: string): boolean {
-  return name.includes('(Legacy)');
-}
-function _getAllowedDiscKeys(
-  unit: { name: string; abilities?: string[]; locked_mark?: string; is_cult_initiate?: boolean },
-  item: { mark?: string; armory: { itemName: string }[] },
-  data: FactionData,
-  archetype: string,
-  legacy: string,
-  legacy2: string,
-): Set<string> {
-  const rule = getArchetypeRule(archetype);
-  const effectiveMark = unit.locked_mark ?? rule?.forcedMark ?? item.mark;
-  const hasActiveLegacy = !!(legacy || legacy2);
-  // Mirrors PsychicModal (GH#85): the bought "Cult initiate" item ADDS Cult Powers (it exchanges
-  // one known power), while the datasheet flag marks a psyker that knows Cult Powers and nothing
-  // else. Conflating them made the validator reject every discipline a Sorcerer legally kept.
-  const cultPowersOnly = !!unit.is_cult_initiate;
-  const canTakeCultPowers = cultPowersOnly || item.armory.some(a => a.itemName === 'Cult initiate');
-  const isSMFaction = data.faction === 'Space Marines';
-
-  // Mirrors PsychicModal: a "counts as Chaos" archetype (Traitor Guard, Dark Mechanicum) REPLACES
-  // this faction's disciplines with the granting faction's.
-  const chaosGrant = data.archetype_armory?.grantsMarks ? data.archetype_armory : null;
-
-  const factionDiscs = Object.entries(chaosGrant ? chaosGrant.disciplines : (data.disciplines ?? {})).filter(([name]) => {
-    if (_psyDiscIsCultOnly(name)) return canTakeCultPowers;
-    if (cultPowersOnly) return false;
-    if (_psyDiscIsMarkOnly(name)) {
-      if (!effectiveMark || effectiveMark === 'Undivided') return false;
-      const lc = name.toLowerCase();
-      return CHAOS_MARKS_GOD_STUBS.some(m => lc.includes(m) && effectiveMark.toLowerCase() === m);
-    }
-    if (_psyDiscIsLegacy(name)) {
-      if (isSMFaction) {
-        const required = SM_LEGACY_DISC_MAP[name];
-        if (!required) return hasActiveLegacy;
-        return legacy === required || legacy2 === required;
-      }
-      return hasActiveLegacy;
-    }
-    return true;
-  });
-
-  const generalDiscs = cultPowersOnly ? [] : Object.entries(GENERAL_DISCIPLINES);
-  let allowed = [...generalDiscs, ...factionDiscs];
-
-  if (data.faction === 'Chaos Daemons') {
-    const psykerLine = (unit.abilities ?? []).find(a => /^psyker:/i.test(a)) ?? '';
-    const lc = psykerLine.toLowerCase();
-    if (!lc.includes('chosen discipline')) {
-      // Interdimensional Knowledge opens the general disciplines for a unit that has none of its own (mirrors PsychicModal)
-      const allowsGenerals = lc.includes('all general disciplines') || item.armory.some(a => a.itemName === 'Interdimensional Knowledge');
-      allowed = allowed.filter(([discName]) => {
-        if (Object.prototype.hasOwnProperty.call(GENERAL_DISCIPLINES, discName)) return allowsGenerals;
-        const dn = discName.toLowerCase();
-        if (dn.includes('change')) return lc.includes('discipline of change');
-        if (dn.includes('decay'))  return lc.includes('discipline of decay');
-        if (dn.includes('excess')) return lc.includes('discipline of excess');
-        return true;
-      });
-    }
-  }
-
-  if (data.faction === 'Necrons') {
-    allowed = allowed.filter(([discName]) => !Object.prototype.hasOwnProperty.call(GENERAL_DISCIPLINES, discName));
-  }
-
-  if (data.faction === 'Eldar') {
-    allowed = allowed.filter(([discName]) => {
-      const lc = discName.toLowerCase();
-      if (lc.includes('warlocks only')) return unit.name === 'Warlocks';
-      if (lc.includes('farseers only')) return unit.name === 'Farseer';
-      if (lc.includes('wraithseer only')) return unit.name === 'Wraithseer';
-      if (lc.includes('ynnari only')) return archetype === 'Ynnari';
-      return true;
-    });
-  }
-
-  return new Set(allowed.map(([discName]) => discName));
 }
 
 
@@ -143,7 +51,7 @@ function allowedMarksFor(mark: string, data: FactionData): string[] {
 
 export function validateArmy(state: ArmyState, data: FactionData, alliedData?: FactionData | null, language: Language = 'en'): ValidationItem[] {
   const eng = engagementFor(state.engagement, data.faction);
-  const rule = getArchetypeRule(state.archetype, state.legacy, state.legacy2, state.legacy3);
+  const rule = getArchetypeRule(state.archetype);
   const items: ValidationItem[] = [];
 
   // True when the primary archetype grants a supplement faction (HH, future similar supplements)
@@ -396,11 +304,14 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
   // ── The rules of one detachment, asked for the main army and for the allied one: see src/engine/validation/detachmentRules.ts ──
   for (const d of detachmentsOf(state, data, isIntegratedSuppl)) {
     const own: ValidationItem[] = [];
-    validateDetachmentRules({ rule: getArchetypeRule(d.state.archetype, d.state.legacy, d.state.legacy2, d.state.legacy3), items: own, T, state: d.state, data: d.codex, isSupplItem: i => !d.ally && isSupplItem(i) });
+    for (const e of strandedUnits(d.codex, d.state, getArchetypeRule(d.state.archetype))) own.push({ type: 'error', text: T('valUnitNotOpened', { unit: e.unitName }) });
+    validateDetachmentRules({ rule: getArchetypeRule(d.state.archetype), items: own, T, state: d.state, data: d.codex, isSupplItem: i => !d.ally && isSupplItem(i) });
     if (d.codex.faction === 'Space Marines') own.push(...validateSpaceMarines(d.state, d.codex, language));
     if (d.codex.faction === 'Dark Eldar') own.push(...validateDarkEldar(d.state, d.codex, language));
     items.push(...(d.ally ? own.map(i => ({ ...i, text: T('valOfTheAlly', { text: i.text }) })) : own));
   }
+
+  validateHeresyRules(state, data, items);
 
   // ── validateAlliedArchetypeRules: see src/engine/validation/alliedArchetypeRules.ts ──
   validateAlliedArchetypeRules({ state, items, T, data, eng });
@@ -487,7 +398,8 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
       continue;
     }
 
-    const allowedKeys = _getAllowedDiscKeys(u, entry, entryData, own.archetype, effectiveLegacyFor(entry, state), own.legacy2);
+    // 'General' (Smite) is an old pick that costs nothing and says nothing: kept, not reported.
+    const allowedKeys = new Set(['General', ...allowedDisciplines(u, entry, entryData, { archetype: own.archetype, legacy: own.legacy, legacy2: own.legacy2, unitLegacies: unitLegaciesOf(entry, state) }).disciplines.map(([name]) => name)]);
     for (const pw of entry.powers) {
       if (!allowedKeys.has(pw.disciplineName)) {
         items.push({

@@ -4,7 +4,6 @@ import type { FactionData } from '../types/data';
 import { getArchetypeRule } from './archetypes';
 import { maxArmyTraits } from './engagements';
 import { forcedTraits } from './forcedTraits';
-import { secondTraitGate, applySecondTraitGate } from '../lib/legacyGatedChoices';
 
 /**
  * An army has up to two detachments, the main army and the allied one, and each is a codex plus its own Army Customisation (Core Rules,
@@ -52,14 +51,24 @@ export function hostCodex(item: Entry, alliedFaction: string | null | undefined,
   return codex.inherits_parent_armory ? data : codex;
 }
 
+const ALLY_KEY = 'ally:';
+/** Where a detachment keeps the pick a Trait or a book asks for ("Select one improvement", the Legion, the Allegiance): the ally's own apart from the main army's. */
+export const subChoiceKey = (name: string, ally: boolean): string => ally ? ALLY_KEY + name : name;
+
+/** The ally's sub-choices under their plain names. A Trait pick saved before the two were kept apart was shared by both and still counts. */
+function alliedSubChoices(all: ArmyState['traitSubChoices']): Record<string, string> {
+  const entries = Object.entries(all ?? {});
+  return Object.fromEntries([...entries.filter(([k]) => !k.startsWith(ALLY_KEY) && !k.startsWith('__')), ...entries.filter(([k]) => k.startsWith(ALLY_KEY)).map(([k, v]) => [k.slice(ALLY_KEY.length), v])]);
+}
+
 /** The army state as the entry's own detachment sees it: for an allied unit the ally's archetype, Legacies, Traits and army Mark stand in the main army's places. */
 export function stateFor(item: Entry, state: ArmyState, data: FactionData): ArmyState {
   if (!isAlliedEntry(item, state.alliedFaction)) return state;
   return {
     ...state,
     faction: data.allied?.[state.alliedFaction!]?.faction ?? state.faction,
-    archetype: state.alliedArchetype ?? '', legacy: state.alliedLegacy ?? '', legacy2: state.alliedLegacy2 ?? '', legacy3: '',
-    traitPool: state.alliedTraitPool ?? [], hqMark: state.alliedHqMark ?? 'Undivided', campaignTraitBonus: 0,
+    archetype: state.alliedArchetype ?? '', legacy: state.alliedLegacy ?? '', legacy2: state.alliedLegacy2 ?? '', legacy3: state.alliedLegacy3 ?? '',
+    traitPool: state.alliedTraitPool ?? [], traitSubChoices: alliedSubChoices(state.traitSubChoices), hqMark: state.alliedHqMark ?? 'Undivided', campaignTraitBonus: 0,
   };
 }
 
@@ -102,15 +111,13 @@ export function settle(codex: FactionData | null | undefined, was: Customisation
   const { archetype } = next;
   const tied = codex?.legacies?.find(l => l.name === next.legacy)?.requires_archetype;
   const legacy = tied && tied !== archetype ? '' : next.legacy;
-  const named = forcedTraits(legacy);
+  const named = forcedTraits(codex, { archetype, legacy });
   if (named) return { archetype, legacy, traitPool: named };
-  if (legacy !== was.legacy && forcedTraits(was.legacy)) return { archetype, legacy, traitPool: [] };
+  if (forcedTraits(codex, was)) return { archetype, legacy, traitPool: [] };
   const borrows = !!getArchetypeRule(archetype)?.foreignTraitFaction;
   const open = next.traitPool.filter(n => {
     const t = codex?.traits?.find(x => x.name === n);
     return (!t?.requires_archetype || t.requires_archetype === archetype) && (!t?.foreign_faction || borrows);
   });
-  const traitPool = applySecondTraitGate(open.slice(0, traitSlots(codex, { archetype, legacy }, engagement, campaignBonus)),
-    secondTraitGate(codex?.archetypes?.find(x => x.name === archetype)));
-  return { archetype, legacy, traitPool };
+  return { archetype, legacy, traitPool: open.slice(0, traitSlots(codex, { archetype, legacy }, engagement, campaignBonus)) };
 }

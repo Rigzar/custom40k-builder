@@ -27,7 +27,6 @@ import { normaliseAbilityList } from './coreRules';
 import type { FactionData } from '../types/data';
 import { applyTextGates } from './textGates';
 import { applyModelRatios } from './modelRatios';
-import { registerHhMarks } from '../engine/codex_horus_heresy/archetypes';
 import { applyDataOverrides, type DataOverrides } from '../engine/dataOverrides';
 import { applyKnightHouseholdRules } from './knightRules';
 import { unitHasArmoryAccess } from './armoryAccess';
@@ -53,7 +52,7 @@ async function asm(
     archetypes: a?.archetypes ?? [],
     legacies: a?.legacies ?? [],
     traits: a?.traits ?? [],
-    legion_marks: a?.legion_marks,
+    index_rules: a?.index_rules,
     animosity: r?.animosity ?? {},
     allied: r?.allied ?? {},
     // Defaults must match the DECLARED type, not just be falsy-ish: `disciplines` is a
@@ -416,7 +415,6 @@ async function loadFaction(key: string): Promise<FactionData> {
         import('../../data/parsed/horus_heresy_loyal/armory/legion_blackshield.json'),
       ]);
       const hh = await asm(u, g, arch, noRules, {}, { "Dark Angels": l0, "White Scars": l1, "Space Wolves": l2, "Imperial Fists": l3, "Blood Angels": l4, "Iron Hands": l5, "Ultramarines": l6, "Salamanders": l7, "Raven Guard": l8, "Emperor's Children": l9, "Iron Warriors": l10, "Night Lords": l11, "World Eaters": l12, "Death Guard": l13, "Thousand Sons": l14, "Sons of Horus": l15, "Word Bearers": l16, "Alpha Legion": l17, "Blackshields": l18 }, { disciplines: discs, prayers });
-      registerHhMarks(hh.faction, hh.legacies, (hh as any).legion_marks);
       return hh;
     }
 

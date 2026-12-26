@@ -11,7 +11,8 @@ import { isAlliedEntry } from '../../types/army';
 import type { FactionData } from '../../types/data';
 import { retinueFactionKeys, retinueEligible, isUniqueEquipment, RETINUE_MAX_MODELS } from '../legendaryRetinue';
 import { factionLabel } from '../../utils/factionLabel';
-import type { ArmyState, RosterEntry } from '../../types/army';
+import type { ArmyState } from '../../types/army';
+import { isHeresyBook } from '../codex_horus_heresy/legions';
 import { computeUnitPoints, resolveUnit, effectiveArchetypeFor, effectiveLegacyFor, effectiveRuleFor, unitMatchesKeyword, factionForEntry } from '../points';
 import { t } from '../../i18n';
 import { SLOT_ORDER } from '../engagements';
@@ -19,7 +20,6 @@ import { getArchetypeRule, getEffectiveSlotFor, getEffectiveHqLimits, countsTroo
 import { applyVariantSlotOverride, hasAllMarksVariant } from '../slotOverrides';
 import { textLimitsOf, textDriven, anchorCount, entryNames } from '../textLimits';
 import { markArmoryLost } from '../../utils/armoryGuard';
-import { hhLegionKey, HH_LEGION_CHOICE_KEY } from '../codex_horus_heresy/archetypes';
 import { findArmoryItem, isOptionAvailable } from '../resolver';
 import { enhancementsUniquePerArmy } from '../equipMods';
 import { getAssassinAccessAlignment } from '../keywords';
@@ -53,6 +53,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
   {
     const onlyP = rule?.alliedOnlyTo;
     if (onlyP) items.push({ type: 'error', text: T('valArchetypeAlliedOnly', { archetype: cleanArchetypeName(state.archetype), faction: FACTION_NAMES[onlyP] ?? onlyP }) });
+    if (rule?.noAlliedDetachment && state.alliedFaction) items.push({ type: 'error', text: `${cleanArchetypeName(state.archetype)} may not take an Allied Detachment.` });
     const allyRuleO = state.alliedFaction ? getArchetypeRule(state.alliedArchetype) : null;
     const onlyA = allyRuleO?.alliedOnlyTo;
     if (onlyA && FACTION_NAMES[onlyA] !== data.faction) items.push({ type: 'error', text: T('valArchetypeAlliedOnly', { archetype: cleanArchetypeName(state.alliedArchetype), faction: FACTION_NAMES[onlyA] ?? onlyA }) });
@@ -66,37 +67,6 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
     const isAlly = !!item.factionSource && isAlliedEntry(item, state.alliedFaction);
     const r = isAlly ? getArchetypeRule(state.alliedArchetype) : rule;
     if (!(r?.unlocksUnits ?? []).includes(item.unitName)) items.push({ type: 'error', text: T('valUnitNeedsChaosArchetype', { unit: item.unitName }) });
-  }
-
-  // Draft "Legiones Astartes" supplement (admins and Servitors only): the new single Horus Heresy codex inside Space Marines or Chaos Space Marines.
-  //   Allegiance: "If taken as an Allied Detachment to the Chaos Space Marines codex, only units without <Loyalist> may be taken. ... to the
-  //   Space Marines codex, only units without <Traitor>." Legion: a unit may not carry a Legion keyword other than the army's; the army's Legion is
-  //   the one chosen in the army configuration (this supplement has no Legacy of its own to give one).
-  if (rule?.alliedFaction === 'horus_heresy_loyal') {
-    // The archetype injects the codex's units into the catalogue (factionSource), whatever the allied detachment panel says.
-    const supl = state.army.filter(e => e.factionSource === 'horus_heresy_loyal' && !e.ownArmy);
-    const kwOfS = (e: RosterEntry) => resolveUnit(e, data)?.keywords ?? [];
-    const banned = data.faction === 'Chaos Space Marines' ? 'Loyalist' : data.faction === 'Space Marines' ? 'Traitor' : '';
-    if (banned) for (const e of supl) if (kwOfS(e).includes(banned)) items.push({ type: 'error', text: `${e.unitName} has the <${banned}> keyword, which a Horus Heresy supplement to the ${data.faction} codex may not take.` });
-    const chosen = (state.traitSubChoices ?? {})[HH_LEGION_CHOICE_KEY] ?? '';
-    const legionName = (k: string) => k.replace(/\b\w/g, c => c.toUpperCase());
-    const unitLegions = (e: RosterEntry) => kwOfS(e).filter(k => /\bLegion$/i.test(k) || k === 'Alpha Legion').map(hhLegionKey);
-    const withLegion = supl.filter(e => unitLegions(e).length > 0);
-    // Marks of Chaos (Chaos Space Marines only): "World Eaters must have the Mark of Khorne, Emperor's Children Slaanesh, Thousand Sons Tzeentch, Death Guard Nurgle".
-    if (data.faction === 'Chaos Space Marines') {
-      const need: Record<string, string> = { 'world eaters': 'Khorne', 'emperors children': 'Slaanesh', 'thousand sons': 'Tzeentch', 'death guard': 'Nurgle' };
-      for (const e of supl) {
-        const lg = unitLegions(e).find(k => need[k]) ?? (chosen && need[hhLegionKey(chosen)] ? hhLegionKey(chosen) : '');
-        if (lg && e.mark !== need[lg]) items.push({ type: 'error', text: `${e.unitName} (${legionName(lg)}) must have the Mark of ${need[lg]}.` });
-      }
-    }
-    if (chosen) {
-      for (const e of withLegion) if (!unitLegions(e).includes(hhLegionKey(chosen))) items.push({ type: 'error', text: `${e.unitName} has the <${unitLegions(e).map(legionName).join('> and <')} Legion> keyword, which does not match the Legion of the army (${legionName(hhLegionKey(chosen))}).` });
-    } else if (withLegion.length > 1) {
-      let common: Set<string> | null = null;
-      for (const e of withLegion) { const ks = unitLegions(e); common = common ? new Set(ks.filter(k => common!.has(k))) : new Set(ks); }
-      if (common && common.size === 0) items.push({ type: 'error', text: `Units of different Legions in one army: ${withLegion.map(e => e.unitName).join(', ')}. Choose the Legion of the army.` });
-    }
   }
 
   // "Can not be selected without having an Overlord in the army." Read off any datasheet that prints it, for the primary army and, with
@@ -194,7 +164,7 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
   // Mixed Warband: each unit may only select items from ONE legacy armory
   for (const entry of state.army) {
     const own = stateFor(entry, state, data), codex = codexFor(entry, state.alliedFaction, data);
-    if (!own.legacy2 || !takesSecondLegacy(codex, own.archetype, own.traitPool)) continue;
+    if (isHeresyBook(codex.faction) || !own.legacy2 || !takesSecondLegacy(codex, own.archetype, own.traitPool)) continue;
     const keys = [own.legacy, own.legacy2].map(name => codex.legacies.find(l => l.name === name)?.armory_key);
     if (new Set(entry.armory.map(a => a.source).filter(src => src in codex.armory_legions && keys.includes(src))).size > 1) {
       items.push({ type: 'error', text: T('valMixedWarbandMultiLegacy', { unit: entry.unitName }) });

@@ -58,7 +58,7 @@ const where = (u: Any, choice: RegExp): [number, number] => { for (const [gi, g]
   const allowed = (n: string, a: string) => isUnitAllowed(n, M.units[n], getArchetypeRule(a), M.units[n].slot);
   ok(!allowed('Magos Reductor', ALL) && !allowed('Avenger Strike Fighter', ALL) && allowed('Magos Prime', ALL), 'it shuts out <Ordo Reductor> units and Flyers');
   ok(!allowed('Castellax Battle-Automata', 'Magii of the Macrotek') && !allowed('Castellax Battle-Automata', 'Magii of the Autokratoris') && allowed('Castellax Battle-Automata', 'Stataraga'), 'Macrotek and Autokratoris shut out <Cybernetica>');
-  ok(archetypeSlotBonus(getArchetypeRule('Magii of the Macrotek'), 'Fortification') === 1, 'Macrotek has one more Fortification');
+  ok(archetypeSlotBonus(getArchetypeRule('Magii of the Macrotek'), 'Fortifications') === 1, 'Macrotek has one more Fortification');
   const prime = M.units['Magos Prime'];
   const need = (a: string, order: RegExp | null) => errs({ archetype: a, army: [entry(prime, order ? pick(prime, [order]) : {})] }, M).some(e => /Magos Prime/.test(e) && /(Myrmidax|Makrotek|Ordinator)/.test(e));
   for (const [a, o] of [[ALL, /^Myrmidax$/], ['Magii of the Macrotek', /^Makrotek$/], ['Magii of the Autokratoris', /^Ordinator$/]] as const)

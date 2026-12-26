@@ -1,18 +1,20 @@
 import { isAlliedEntry } from '../types/army';
+import type { StatMod } from '../lib/statPipeline';
 import type { RosterEntry, ArmyState } from '../types/army';
 import { effectiveKeywords, entryHasKeyword, isSmLegionSupplementEntry } from './keywords';
 import type { Unit, Model, Weapon, FactionData, OptionEffect } from '../types/data';
 import { parseEquipMods, isWeaponTrait, extractWeaponGains, isGrantWeapon, extractGrantedWeaponName, weaponCopiesPerModel, isEnumerableWeaponChoice, parseEnhancementDelta, CRUSADE_WEAPON_EFFECTS, EXARCH_POWER_EFFECTS, parseOptionText } from './equipMods';
 import type { ChosenWeaponEffect, EquipMods } from './equipMods';
-import { computeUnitPoints, getActiveVariant, getPromotedModel, effectiveArchetypeFor, effectiveLegacyFor, factionForEntry, forcedAbilityOf, vetPoolIsDoctrina } from './points';
+import { computeUnitPoints, getActiveVariant, getPromotedModel, effectiveArchetypeFor, effectiveLegacyFor, factionForEntry, forcedAbilityOf, unitLegaciesOf, vetPoolIsDoctrina } from './points';
+import { withOpenOptions } from './optionGate';
 import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade } from './deploymentUpgrades';
 import { broughtFrom, codexFor, datasheetCodex, stateFor } from './detachment';
-import { getArchetypeRule, getEffectiveSlot, promotionFragment } from './archetypes';
-import { hhMarkFor } from './codex_horus_heresy/archetypes';
+import { getArchetypeRule, getEffectiveSlot, promotionFragment, type ArchetypeRule } from './archetypes';
+import { conferredKeywords } from './codex_horus_heresy/legions';
 import { applyPlatoonSlotOverride } from './codex_imperial_guard/platoon';
 import { variantIsHq, hasAllMarksVariant } from './slotOverrides';
 import { weaponBaseName } from '../utils/weaponName';
-import { getTraitEffects } from './traitEffects';
+import { getTraitEffects, type TraitEffect } from './traitEffects';
 import { attachedDrones } from './attachedDrones';
 import { effectiveSubfactions, traitRequiredSubfaction } from './codex_dark_eldar/subfaction';
 import { getCombatDrug } from './codex_dark_eldar/combatDrugs';
@@ -37,14 +39,36 @@ export { removedAbilityNames, dropRemovedAbilities, computeWeaponGroups } from '
 export { addStrength, parseWeaponAbilityGrant } from './weaponBoosts';
 
 
+/** What the Traits of the army give this unit: which detachment, which sub-faction and which units they reach is settled here, once. */
+function traitEffectsOn(item: RosterEntry, unit: Unit, state: ArmyState, data: FactionData, keywords: string[], rule: ArchetypeRule | null): Array<{ trait: string; effect: TraitEffect }> {
+  if (!item.traits.length) return [];
+  // CSM Traits only apply to models with the "Chaos Space Marine" keyword (not World Eaters, Death Guard, Thousand Sons, Emperor's Children); a unit
+  // brought from a supplement counts once it has the keyword, and a Legiones Astartes unit of a Space Marines army always does.
+  const brought = broughtFrom(item, state.alliedFaction);
+  const hasCSMKeyword = entryHasKeyword(unit, item, 'Chaos Space Marine', rule);
+  const apply = data.faction === 'Chaos Space Marines' ? hasCSMKeyword
+    : (!brought && item.unitName in data.units) || hasCSMKeyword || isSmLegionSupplementEntry(data.faction, { factionSource: brought });
+  if (!apply) return [];
+  // Dark Eldar traits are sub-faction-gated: a ᴷ/ᶜᵒ/ᶜᵘ trait only applies to a unit whose effective sub-faction (its keyword, or the player's pick for
+  // shared multi-keyword units) matches. Other codices' trait names carry no marker.
+  const sub = data.faction === 'Dark Eldar' ? effectiveSubfactions(keywords, item.subfaction) : null;
+  return item.traits.flatMap(t => {
+    const req = sub && traitRequiredSubfaction(t.name);
+    if (req && !sub.includes(req)) return [];
+    return getTraitEffects(t.name, unit, state.traitSubChoices?.[t.name], data).map(effect => ({ trait: t.name, effect }));
+  });
+}
+
 // ── Generic base resolver ─────────────────────────────────────────────────────
 
 function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: FactionData): ResolvedProfile {
   // Allied Detachment units use the allied faction's OWN Army Customisation (Core Rules: "Allies
   // may select their own Army Customisation options"), not the primary faction's archetype.
   const effectiveArchetype = effectiveArchetypeFor(item, state);
-  const rule = getArchetypeRule(effectiveArchetype, effectiveLegacyFor(item, state), state.legacy2);
-  const keywords = effectiveKeywords(unit, item, rule);
+  const rule = getArchetypeRule(effectiveArchetype);
+  // A unit brought from another book keeps out of this one's Legions: the Legacies of its host are not Legacies of its book.
+  const brought = broughtFrom(item, state.alliedFaction);
+  const keywords = effectiveKeywords(unit, item, rule, !brought ? conferredKeywords(data, unit, effectiveLegacyFor(item, state), state) : []);
 
   // Points & slot
   const pts = computeUnitPoints(item, unit, effectiveArchetype, factionForEntry(item, data), state.pointLimit, effectiveLegacyFor(item, state));
@@ -68,19 +92,21 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   const hasMarkGroup = unit.option_groups.some(g => g.constraint.type === 'mark') || !!rule?.grantsMarkPurchase;
   // The four god marks count as a veteran ability. Mark of Chaos Undivided does NOT (rule omits the clause).
   // Locked-mark units (e.g. Plague Marines) use veteran_max:1 in their data instead.
-  // Horus Heresy: the mark of the Legion counts as a veteran ability too (the Index: "Counts as a veteran ability"); a special unit's own locked mark does not take the slot.
-  const hhMarkUsesVet = data.faction.startsWith('Horus Heresy:') && !broughtFrom(item, state.alliedFaction) && !unit.requires_legacy && !!hhMarkFor(effectiveLegacyFor(item, state), data.faction, unit);
-  const markUsesVetSlot = ((hasMarkGroup && !unit.locked_mark && !!effectiveMark && effectiveMark !== 'Undivided') || hhMarkUsesVet) && !vetPoolIsDoctrina(unit);
+  const markUsesVetSlot = hasMarkGroup && !unit.locked_mark && !!effectiveMark && effectiveMark !== 'Undivided' && !vetPoolIsDoctrina(unit);
+  const traitEffects = traitEffectsOn(item, unit, state, data, keywords, rule);
   // AdMech "Veteran Maniple": "Any unit with the option to purchase a Doctrina Imperitive may
   // purchase a second one" — only for units with an explicit veteran_max (the Doctrina-eligible
   // roster), not units defaulting to the generic fallback of 2.
   const traitVetMaxBonus = unit.veteran_max != null
     ? state.traitPool.reduce((s, n) => s + ((data.traits ?? []).find(t => t.name === n)?.veteran_max_bonus ?? 0), 0)
     : 0;
-  const vetMax = Math.max(0, (unit.veteran_max ?? 2) - (markUsesVetSlot ? 1 : 0) + traitVetMaxBonus);
-  const effectiveHasVetAbilities = unit.has_veteran_abilities
+  // "Each creature unit may select one Veteran ability, or gain an additional one if it already has access to them" (Horus Heresy, Alpha Legion).
+  const extraVet = traitEffects.filter(x => x.effect.type === 'veteran_ability').length;
+  const ownVetAbilities = unit.has_veteran_abilities
     || !!rule?.grantVetAbilitiesToAll
     || !!(rule?.grantVetAbilities?.includes(item.unitName));
+  const vetMax = Math.max(0, (ownVetAbilities || !extraVet ? unit.veteran_max ?? 2 : 0) + extraVet - (markUsesVetSlot ? 1 : 0) + traitVetMaxBonus);
+  const effectiveHasVetAbilities = ownVetAbilities || extraVet > 0;
 
   // Models to display — variant replaces the model group it's promoted from (derived from
   // the option group's own wording, since that group isn't always last in unit.models —
@@ -154,11 +180,12 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // mark's rule still applies to it: the effective mark counts (GH#323, Sophtym).
   // CSM 1.13 / Chaos Daemons 1.4: "A character model FROM THE HQ SLOT or a Monstrous Creature becomes a psyker": a character in another slot does not.
   const isTzeentchPsyker = ((unit.is_character && effectiveSlot === 'HQ') || unit.is_monster) && !unit.is_psyker && (statModMark === 'Tzeentch' || effectiveMark === 'Tzeentch' || allMarks || !!item.blackCrusadeHQ);
-  // Horus Heresy Thousand Sons (Cult Arcana, part of the archetype): every unit that is not a character, a Monstrous Creature or a vehicle is a Psyker
-  const isArchetypePsyker = !!rule?.unitsArePsykers && !unit.is_psyker && !unit.is_character && !unit.is_monster && !unit.is_vehicle && !/monstrous/i.test(unit.unit_type ?? '');
-  // Horus Heresy: the mark of Thousand Sons / Word Bearers makes a character model or Monstrous Creature a psyker
-  const hhMarkPsyker = !!hhMarkFor(effectiveLegacyFor(item, state), data.faction, unit)?.makesPsykerChars && (unit.is_character || unit.is_monster);
-  const effectivePsyker = unit.is_psyker || isTzeentchPsyker || isOptionalPsyker || isArchetypePsyker || hhMarkPsyker;
+  // A Trait can do it too (Horus Heresy, Thousand Sons Legion: "Every character model, squad leader and a Monstrous Creature becomes a psyker").
+  const traitPsyker = traitEffects.find(x => x.effect.type === 'psyker');
+  const effectivePsyker = unit.is_psyker || isTzeentchPsyker || isOptionalPsyker || !!traitPsyker;
+  // What it knows when its datasheet does not say: the powers window reads the number of powers from this sentence.
+  const madePsykerLine = unit.is_psyker || isOptionalPsyker ? undefined
+    : traitPsyker || isTzeentchPsyker ? 'Psyker: The model knows 1 power from any discipline.' : undefined;
 
   // Weapons & loadout (unmodified — faction resolvers apply overrides)
   const equippedWith = unit.equipped_with ?? '';
@@ -222,58 +249,35 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // Trait effects — resolved BEFORE the weapon-grant loop and equipMods below, because a trait
   // can hand the unit an Armory item (IG "Heavy Infantry" → Krak grenades + Plate armor) that
   // has to flow through those same two paths to actually reach the profile.
-  // CSM Traits only apply to models with the "Chaos Space Marine" keyword (not World Eaters, Death Guard, Thousand Sons, Emperor's Children); a unit
-  // brought from a supplement counts once it has the keyword, and a Legiones Astartes unit of a Space Marines army always does.
-  const itemFactionForTraits = data.faction;
-  const brought = broughtFrom(item, state.alliedFaction);
-  const hasCSMKeyword = entryHasKeyword(unit, item, 'Chaos Space Marine', rule);
-  const traitsApply = data.faction === 'Chaos Space Marines' ? hasCSMKeyword
-    : (!brought && item.unitName in data.units) || hasCSMKeyword || isSmLegionSupplementEntry(data.faction, { factionSource: brought });
-  const traitStatMods: Array<{ stat: string; delta: number }> = [];
+  const traitStatMods: StatMod[] = [];
   // An archetype can change stats army-wide too (Ratling Company). Same list as the traits,
   // so the card, the print view and the TTS export all honour it with no second code path.
-  // Horus Heresy: the mark of the Legion (the Legion of the Legacy, or the locked one of a special unit) gives every unit its stats and abilities
-  const hhMark = hhMarkFor(effectiveLegacyFor(item, state), data.faction, unit);
-  const markRule = data.faction.startsWith('Horus Heresy:') ? hhMark : rule;
-  for (const sm of markRule?.statMods ?? []) {
+  for (const sm of rule?.statMods ?? []) {
     if (sm.creatureOnly && unit.is_vehicle) continue;
     if (sm.vehicleOnly && !unit.is_vehicle) continue;
     if (sm.characterOnly && !unit.is_character) continue;
     if (sm.characterOrMonsterOnly && !unit.is_character && !unit.is_monster) continue;
     traitStatMods.push({ stat: sm.stat, delta: sm.delta });
   }
-  const traitAbilities: Array<{ traitName: string; name: string; desc?: string }> = [];
-  if (hhMark && data.faction.startsWith('Horus Heresy:')) {
-    const markName = hhMark.legion;
-    const infantry = String(unit.unit_type).toLowerCase().includes('infantry');
-    for (const ab of unit.is_vehicle ? hhMark.vehicleAbilities : (!hhMark.infantryOnlyAbilities || infantry ? hhMark.creatureAbilities : [])) traitAbilities.push({ traitName: markName, name: ab });
+  // "All Character and Champion models gain +1 Wound, +1 Leadership and one of the following ... Non-character non-champion creature models have -1 Leadership." (Blackshields)
+  if (rule?.leaderBonus && !unit.is_vehicle) {
+    const { leader, rest, pick } = rule.leaderBonus, picked = pick.find(p => p.name === item.leaderPick);
+    for (const m of picked ? [...leader, picked] : leader) traitStatMods.push({ stat: m.stat, delta: m.delta, rows: 'leaders' });
+    for (const m of rest) traitStatMods.push({ stat: m.stat, delta: m.delta, rows: 'others' });
   }
-  const traitWeaponAbilities: Array<{ traitName: string; name: string; weapon_type?: string; if_ability?: string; weapon_name?: RegExp; not_type?: string }> = [];
+  const traitAbilities: Array<{ traitName: string; name: string; desc?: string }> = [];
+  const traitWeaponAbilities: Array<{ traitName: string; name: string; weapon_type?: string; if_ability?: string; unless_ability?: string; weapon_name?: RegExp; not_type?: string }> = [];
   let traitRangeDelta = 0;
   const traitRangeByName: Array<{ name: RegExp; delta: number }> = [];
   const traitGrantedItems: string[] = [];
-  // Dark Eldar traits are sub-faction-gated: a ᴷ/ᶜᵒ/ᶜᵘ trait only applies to a unit whose
-  // effective sub-faction (its keyword, or the player's pick for shared multi-keyword units)
-  // matches. Non-Dark-Eldar trait names carry no marker, so this never gates other factions.
-  const deEffectiveSub = itemFactionForTraits === 'Dark Eldar'
-    ? effectiveSubfactions(keywords, item.subfaction)
-    : null;
-  if (traitsApply && item.traits.length > 0) {
-    for (const t of item.traits) {
-      if (deEffectiveSub) {
-        const req = traitRequiredSubfaction(t.name);
-        if (req && !deEffectiveSub.includes(req)) continue;
-      }
-      for (const e of getTraitEffects(t.name, unit, state.traitSubChoices?.[t.name])) {
-        if (e.type === 'stat_mod')      traitStatMods.push({ stat: e.stat, delta: e.delta });
-        else if (e.type === 'inv_save') traitAbilities.push({ traitName: t.name, name: `${e.value}+ Ward Save` });
-        else if (e.type === 'unit_ability')   traitAbilities.push({ traitName: t.name, name: e.name, desc: e.desc });
-        else if (e.type === 'weapon_ability') traitWeaponAbilities.push({ traitName: t.name, name: e.name, weapon_type: e.weapon_type, if_ability: e.if_ability, weapon_name: e.weapon_name, not_type: e.not_type });
-        else if (e.type === 'weapon_range') traitRangeDelta += e.delta;
-        else if (e.type === 'weapon_range_by_name') traitRangeByName.push(...e.weapons);
-        else if (e.type === 'grant_armory_item') traitGrantedItems.push(e.item);
-      }
-    }
+  for (const { trait, effect: e } of traitEffects) {
+    if (e.type === 'stat_mod')      traitStatMods.push({ stat: e.stat, delta: e.delta });
+    else if (e.type === 'inv_save') traitAbilities.push({ traitName: trait, name: `${e.value}+ Ward Save` });
+    else if (e.type === 'unit_ability')   traitAbilities.push({ traitName: trait, name: e.name, desc: e.desc });
+    else if (e.type === 'weapon_ability') traitWeaponAbilities.push({ traitName: trait, name: e.name, weapon_type: e.weapon_type, if_ability: e.if_ability, unless_ability: e.unless_ability, weapon_name: e.weapon_name, not_type: e.not_type });
+    else if (e.type === 'weapon_range') traitRangeDelta += e.delta;
+    else if (e.type === 'weapon_range_by_name') traitRangeByName.push(...e.weapons);
+    else if (e.type === 'grant_armory_item') traitGrantedItems.push(e.item);
   }
 
   // Items that GRANT a new weapon to the model — daemon weapons, vehicle upgrades, and plain
@@ -538,7 +542,8 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
           (wa.weapon_type === 'melee'   &&  isMelee) ||
           (wa.weapon_type === 'ranged'  && !isMelee) ||
           (wa.weapon_type === 'bolt'    && /bolt/i.test(weapon.name));
-        const hasRequired = !wa.if_ability || new RegExp(`\\b${wa.if_ability.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(weapon.abilities ?? '');
+        const names = (ability: string) => new RegExp(`\\b${ability.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(weapon.abilities ?? '');
+        const hasRequired = (!wa.if_ability || names(wa.if_ability)) && !(wa.unless_ability && names(wa.unless_ability));
         const namedOne = (!wa.weapon_name || wa.weapon_name.test(weapon.name)) && !(wa.not_type && new RegExp(`^${wa.not_type}\\b`, 'i').test(weapon.type ?? ''));
         // Core Rules: Deflagrate(x+) and Precision(x+) do not work with Blast(x) weapons.
         const works = !(/^(deflagrate|precision)\b/i.test(wa.name) && /\bblast\(/i.test(weapon.abilities ?? ''));
@@ -1053,9 +1058,6 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // (and was redundant for supplement units, whose scoped rule is undefined anyway).
   const forced = forcedAbilityOf(rule, unit, factionForEntry(item, data));
   if (forced) ruleNotes.push(forced.name);
-  // Horus Heresy Legion term (World Eaters (WE), Death Guard (DG)...): the archetype puts it on every unit; the stat changes
-  // came in through `statMods` above, this is the reminder of the whole rule.
-  { const mk = data.faction.startsWith('Horus Heresy:') ? hhMarkFor(effectiveLegacyFor(item, state), data.faction, unit) : rule; if (mk?.legionTerm) ruleNotes.push(mk.legionTerm.note); }
   // Archetype-granted "Command squad" (e.g. Sorcerer Circle → Chaos Sorcerers, Librarian
   // Conclave → Librarians): surface the granted ability on the profile so the player can SEE it —
   // the join mechanics read the same grant (UnitCard dropdown + validator). Scoped via `rule`.
@@ -1107,7 +1109,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     effectiveMark, markIsForced, markIsLocked, statModMark, markUsesVetSlot, vetMax,
     variant, variantActive, modelsToShow, modelCounts, modelRowCounts: [], squadLeaderIdx,
     referenceModels: unit.models.filter(m => m.max === 0),
-    isTzeentchPsyker, isOptionalPsyker, psykerGroupIdx, effectivePsyker,
+    isTzeentchPsyker, isOptionalPsyker, psykerGroupIdx, effectivePsyker, madePsykerLine,
     isFavored: false,
     effectiveHasVetAbilities,
     equippedWith, equippedWithNow: equippedWithAfterSwaps(unit, item), weapons, weaponsToShow: weapons, weaponGroups: [], attachedDrones: [], armoryGrantedWeapons, weaponTraitMap, championWeaponTraitMap, championBoostSelIds, chosenWeaponEffects,
@@ -1213,28 +1215,7 @@ export function resolveUnitProfile(
   const codex = codexFor(item, state.alliedFaction, data);
   state = stateFor(item, state, data);
   data = codex;
-  // A group the datasheet only has because an ARMY TRAIT grants it (IG "Close Combat Specialists")
-  // must resolve to nothing while that trait is not in the pool. Dropped from the SELECTIONS here,
-  // once, rather than gated at each of the dozen places that walk `unit.option_groups` — so the
-  // weapon list, the counts, the points and the card cannot disagree about it. This is the same
-  // shape as a saved list keeping a Yngir upgrade after leaving the archetype: the selection
-  // survives in the save (so re-adding the trait restores it) and simply does not apply.
-  const gated = unit.option_groups.some(g => g.requires_trait || g.requires_archetype || g.requires_legacy || g.choices.some(c => c.requires_archetype || c.requires_legacy));
-  if (gated) {
-    const arch = state.archetype;
-    const pool = state.traitPool ?? [];
-    const legs = [effectiveLegacyFor(item, state), getArchetypeRule(arch ?? '')?.legacy2ArmoryOnly ? '' : state.legacy2].filter(Boolean) as string[];
-    const kept: Record<number, Record<string, number>> = {};
-    for (const [gi, ch] of Object.entries(item.optionQty ?? {})) {
-      const g = unit.option_groups[Number(gi)];
-      if (g?.requires_trait && !pool.includes(g.requires_trait)) continue;
-      if (g?.requires_archetype && g.requires_archetype !== arch) continue;
-      if (g?.requires_legacy && !legs.includes(g.requires_legacy)) continue;
-      // a Legion choice of a swap list (Horus Heresy) does not apply with another archetype
-      kept[Number(gi)] = Object.fromEntries(Object.entries(ch as Record<string, number>).filter(([ci]) => { const c0 = g?.choices?.[Number(ci)]; return (!c0?.requires_archetype || c0.requires_archetype === arch) && (!c0?.requires_legacy || legs.includes(c0.requires_legacy)); }));
-    }
-    item = { ...item, optionQty: kept };
-  }
+  item = withOpenOptions(item, unit, { archetype: state.archetype, legacies: unitLegaciesOf(item, state), traitPool: state.traitPool ?? [], unit: unit.name });
   item = expandWholeUnitChoices(item, unit);   // "All (remaining) models may ..." counts the models it covers
   const base = resolveBase(item, unit, state, data);
   // A second-level nested ally (factionSource = the Allied Detachment's own faction, nestedFaction

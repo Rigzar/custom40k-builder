@@ -6,6 +6,7 @@ import type { Model, Weapon, DroneType } from '../types/data';
 import type { ChosenWeaponEffect, EquipMods } from './equipMods';
 import type { WeaponBoost } from './weaponBoostText';
 import type { ChaosMark } from '../types/keywords';
+import type { StatMod } from '../lib/statPipeline';
 
 
 // ── Output type ───────────────────────────────────────────────────────────────
@@ -71,6 +72,8 @@ export interface ResolvedProfile {
   isOptionalPsyker: boolean;
   psykerGroupIdx: number;
   effectivePsyker: boolean;
+  /** What the unit knows when a Mark or a Trait made it a psyker and its datasheet does not say ("Psyker: The model knows 1 power from any discipline."). */
+  madePsykerLine?: string;
 
   // Display
   isFavored: boolean;
@@ -136,7 +139,7 @@ export interface ResolvedProfile {
   traitEquipMods: EquipMods;
 
   // Trait effects
-  traitStatMods: Array<{ stat: string; delta: number }>;
+  traitStatMods: StatMod[];
   traitAbilities: Array<{ traitName: string; name: string; desc?: string }>;
   traitWeaponAbilities: Array<{ traitName: string; name: string; weapon_type?: string; if_ability?: string }>;
   /** Inches added to every ranged weapon by army traits (Necron Solar Fury). */

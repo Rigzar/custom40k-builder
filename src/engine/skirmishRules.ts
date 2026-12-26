@@ -1,7 +1,7 @@
 import type { FactionData, Unit } from '../types/data';
 import { parseInvSaveFromAbilities } from './equipMods';
 import { ownWardAbilities } from '../lib/wardSave';
-import { forcedTraits } from './forcedTraits';
+import { traitsNamedByLegacy } from './forcedTraits';
 
 /**
  * Custom40k Missions (Skirmish), the Army Building Basics:
@@ -24,9 +24,9 @@ export function archetypeAllowedInSkirmish(data: Pick<FactionData, 'archetypes'>
  *  - its own text says so ("Can't be selected in Skirmish"), read from the sheet so another Legacy only needs the phrase.
  */
 const NOT_IN_SKIRMISH = /\b(?:can['’]t|can ?not|may not|not (?:available|allowed))\b[^.]*\bskirmish/i;
-export function legacyAllowedInSkirmish(data: Pick<FactionData, 'legacies'> | null | undefined, name: string | null | undefined): boolean {
+export function legacyAllowedInSkirmish(data: Pick<FactionData, 'legacies' | 'traits'> | null | undefined, name: string | null | undefined): boolean {
   if (!name) return true;
-  if ((forcedTraits(name)?.length ?? 0) > 1) return false;
+  if ((traitsNamedByLegacy(data, name)?.length ?? 0) > 1) return false;
   return !NOT_IN_SKIRMISH.test(data?.legacies.find(l => l.name === name)?.desc ?? '');
 }
 

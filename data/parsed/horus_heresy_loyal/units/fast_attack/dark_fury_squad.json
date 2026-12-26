@@ -84,7 +84,9 @@
         "Combat squads, Deep strike, Raven Guard Legion"
     ],
     "unit_type": "Jump pack infantry",
-    "keywords": [],
+    "keywords": [
+        "Raven Guard Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,
@@ -98,6 +100,5 @@
     "advisor": false,
     "slot": "Fast Attack",
     "default_size": 5,
-    "min_cost": 271,
-    "requires_legacy": "Legacy of the Liberator"
+    "min_cost": 271
 }

@@ -147,6 +147,5 @@
     "advisor": false,
     "slot": "Troops",
     "default_size": 5,
-    "min_cost": 220,
-    "requires_legacy": "Legacy of the Warmaster"
+    "min_cost": 220
 }

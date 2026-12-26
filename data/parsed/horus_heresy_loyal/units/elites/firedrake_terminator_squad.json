@@ -120,7 +120,9 @@
         "Salamanders Legion, Vanguard, Ward(4+)"
     ],
     "unit_type": "Infantry",
-    "keywords": [],
+    "keywords": [
+        "Salamanders Legion"
+    ],
     "is_vehicle": false,
     "is_character": false,
     "is_monster": false,
@@ -134,6 +136,5 @@
     "advisor": false,
     "slot": "Elites",
     "default_size": 5,
-    "min_cost": 450,
-    "requires_legacy": "Legacy of the Lord of Drakes"
+    "min_cost": 450
 }
