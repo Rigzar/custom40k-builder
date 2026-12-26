@@ -437,6 +437,7 @@ scripts/        開発ツールとガード（.gitignore対象；中核部分は
 | `itemPrice.ts` | この購入者にとってのArmoryアイテムの価格：価格列を選ぶ唯一の場所 |
 | `codex_imperial_guard/officerOrders.ts` | Imperial Guardの士官のOrders（シートと同じ分類） |
 | `grantText.ts` | ルール文が持ち主に常に与えるものと、一時的または他者に与えるものの判定 |
+| `namedRule.ts` | アイテムやTraitが名前だけで与えるルール（"Shunt"）の本文を、それを記載したデータシートから取得 |
 | `skirmishRules.ts`, `navyRules.ts`, `legendaryRetinue.ts` | Skirmish の同盟軍編成（Troops 1 + Elite / Fast Attack / Heavy Support のいずれか最大 1、`skirmish: true` のアーキタイプ）、Imperial Navy の「Warrant of Trade」（同盟軍の枠 ×2）、Legendary Retinue（Navy / Inquisition の HQ：他コーデックスの HQ 歩兵モデルを最大 4 体、HQ 枠 1 つで）; `skirmishPrintedStats` / `skirmishBarredAtStart`：Skirmish の上限（2+アーマーセーブ、4+ウォード、タフネス9以上、装甲値35以上）のうちデータシートで決まる部分。バリデーターとこのスイッチで共用し、食い違わないようにしている。 |
 | `transportGate.ts`、`deploymentUpgrades.ts`、`traitEffects.ts`、`engagements.ts`、`sourceCompare.ts` | 輸送の可否；Webway strike / Lightning strike / Tellyportaの価格；特性の効果；Skirmish / Pitched / Epicの上限；ユニットを出典と比較 |
 | `catalogueFilter.ts` | ユニットカタログのフィルターバー：データシートからキーワード、能力名、武器能力、マークの選択肢グループを読み取ります。`SlotPanel.tsx` が使用 |
@@ -773,6 +774,7 @@ npx tsx scripts/check_unit_types.ts
 
 - **Ward save。** 読み取りは `wardSaveIn`（`src/engine/equipMods.ts`）の一か所です。特定のタイミングや一部の攻撃にしか効かないward（"as long as"、"while within 3\""、"against ranged attacks"、"once per game"）はモデルのward saveではなく、文章のまま残します。
 - **誰のものか、いつ有効か。** `grantText.ts` は、アイテム、オプション、Trait、能力の文章を1文ずつ読みます。プロフィールに入るのは持ち主が常に持つものだけで、"a chosen unit gains..."、"once per game..."、"against ranged attacks" は文章のまま残ります。新しい書き方はここに追加し、誤表示している画面側では直しません。チェック：`check_own_ability_lines.ts`。
+- **何になったのか、そのルールは何をするのか。** Techmarine、Apothecary、サイカー、プリーストにアップグレードされたモデルは、1か所（`keywords.ts` の `addRole`）でその役割を得て、"Only for ..." の判定はすべてそれに従います。名前だけで与えられたルールの本文は `namedRule.ts` が補います。チェック: `check_named_rules.ts`。
 - **すべての画面で同じ能力一覧。** `ownAbilityLines`（`src/lib/battleProfile.ts`）が、ユニットの能力行の唯一の一覧です。データシートの行から未購入のアップグレード（`upgradeLines`、`src/lib/upgradeGroups.ts`）を除き、購入したものを加えます。カード、印刷、Battle View、Tabletop出力が使います。
 - **どのMarkを持つか。** `marksOf`（`src/engine/marks.ts`）に聞きます。`unit.locked_mark ?? item.mark` と書かないでください。Ascended Daemon PrinceとBlack Crusadeチャンピオンは4つすべてを持ちます。チェック：`check_marks_one_answer.ts`。
 - **いくらかかるか。** `itemPrice`（`src/engine/itemPrice.ts`）に聞きます。印刷された各価格が誰のものか（キャラクター、monstrous creature、車両、Dynasty Scionなど）は、各Armoryタブの見出しから写した `src/data/armoryColumns.ts` にあります。wikiも同じ見出しを表示します（`wiki/src/lib/armoryPrice.ts`）。チェック：`check_armory_columns.ts`。

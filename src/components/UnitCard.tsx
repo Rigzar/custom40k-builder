@@ -8,7 +8,7 @@ import type { Model, Unit, Weapon, Choice, ArmoryItem, FactionData } from '../ty
 import { useArmyStore, computeTraitSelections, isOptInTrait, optInTraitApplies } from '../store/army';
 import type { ArmyStore } from '../store/army';
 import { resolveUnit, liveArmoryPoints, effectiveArchetypeFor, unitLegaciesOf, groupConstraint, unitMatchesKeyword, variantPromotionCap, inlinePerModelCap } from '../engine/points';
-import { localiseAbility, parseAbility } from '../data/coreRules';
+import { localiseAbility, parseAbility, parseNamedAbility } from '../data/coreRules';
 import { isWeaponTrait, extractWeaponGains } from '../engine/equipMods';
 import { isOrkKustomJob } from '../data/armoryColumns';
 import { resolveUnitProfile, isOptionAvailable, loadoutClause, resolveClauseItems, findArmoryItem } from '../engine/resolver';
@@ -2265,7 +2265,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                     );
                   })
                 )}
-                {traitAbilities.flatMap((ta, i) => (ta.desc ? [{ displayName: ta.name, description: localiseAbility(ta.desc) }] : parseAbility(ta.name)).map((part, j) => (
+                {traitAbilities.flatMap((ta, i) => parseNamedAbility(ta.name, ta.desc).map((part, j) => (
                   <div key={`ta-${i}-${j}`} className="border-b border-zinc-700/40 pb-1.5">
                     <div className="text-[11px] text-zinc-200 font-medium flex items-center gap-1.5">
                       {nm(part.displayName)}

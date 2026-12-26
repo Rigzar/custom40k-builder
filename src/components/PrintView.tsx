@@ -14,7 +14,7 @@ import { armoryDataFor } from '../engine/armorySource';
 import { SLOT_ORDER } from '../engine/engagements';
 import { collectPowerBook, powerBookIsEmpty, armyHasGeneralDisciplines } from '../utils/powerBook';
 import { downloadTtsExport } from '../utils/ttsExport';
-import { lookupRuleGeneric, lookupWeaponType, localiseAbility } from '../data/coreRules';
+import { lookupRuleGeneric, lookupWeaponType, localiseAbility, parseNamedAbility } from '../data/coreRules';
 import { archetypeTablesOf, indexRulesOf } from '../data/factionIndexRules';
 import { armyResource } from '../engine/indexEffects';
 import { experimentalRulesFor } from '../data/experimentalRules';
@@ -150,7 +150,10 @@ export function PrintView({ onClose }: { onClose: () => void }) {
     for (const ab of rpForRules.equipMods.grantedAbilities) if (!/^\d+$/.test(ab.trim())) parseGeneric(ab);
     // Abilities a TRAIT hands out (Dark Eldar Torturous Efficiency: Rending(5+) on every weapon; Necron Awakened by Murder: Frenzy) are on the
     // cards but were never collected, so the Special Rules section did not explain them (Discord, 2026-10-24).
-    for (const ta of rpForRules.traitAbilities ?? []) parseGeneric(ta.desc ? `${ta.name}: ${ta.desc}` : ta.name);
+    for (const ta of rpForRules.traitAbilities ?? []) {
+      if (ta.desc) for (const p of parseNamedAbility(ta.name, ta.desc)) addRule(nm(p.displayName), p.description);
+      else parseGeneric(ta.name);
+    }
     for (const ta of rpForRules.traitWeaponAbilities ?? []) parseGeneric(ta.name);
     for (const m of [rpForRules.weaponTraitMap, rpForRules.championWeaponTraitMap])
       for (const list of (m ? [...m.values()] : [])) for (const ab of list) parseGeneric(ab);

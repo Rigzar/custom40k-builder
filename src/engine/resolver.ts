@@ -1,7 +1,8 @@
 import { isAlliedEntry } from '../types/army';
 import type { StatMod } from '../lib/statPipeline';
 import type { RosterEntry, ArmyState } from '../types/army';
-import { effectiveKeywords, entryHasKeyword, isSmLegionSupplementEntry } from './keywords';
+import { addRole, effectiveKeywords, entryHasKeyword, isSmLegionSupplementEntry, roleOfUpgrade } from './keywords';
+import { rulesGivenBy, withRuleText } from './namedRule';
 import type { Unit, Model, Weapon, FactionData, OptionEffect } from '../types/data';
 import { weaponIsKind, parseEquipMods, isWeaponTrait, extractWeaponGains, isGrantWeapon, extractGrantedWeaponName, weaponCopiesPerModel, isEnumerableWeaponChoice, parseEnhancementDelta, CRUSADE_WEAPON_EFFECTS, EXARCH_POWER_EFFECTS, parseOptionText } from './equipMods';
 import type { ChosenWeaponEffect, EquipMods } from './equipMods';
@@ -196,7 +197,8 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   const effectivePsyker = unit.is_psyker || isTzeentchPsyker || isOptionalPsyker || !!traitPsyker;
   const effectivePriest = !!unit.is_priest || unit.option_groups.some((g, gi) => g.inline_pts != null && /upgraded to a priest/i.test(g.header) && Number(item.optionQty?.[gi]?.['__inline'] ?? 0) > 0);
   // What it became counts for "Psyker only" and "Only for Dark Apostles" as much as what its datasheet says it is.
-  for (const [is, word] of [[effectivePsyker, 'Psyker'], [effectivePriest, 'Priest']] as const) if (is && !keywords.includes(word)) keywords.push(word);
+  for (const [is, word] of [[effectivePsyker, 'Psyker'], [effectivePriest, 'Priest']] as const) if (is) addRole(keywords, word);
+  for (const t of item.traits) { const role = roleOfUpgrade(data.traits.find(x => x.name === t.name)?.desc); if (role && traitEffects.some(x => x.trait === t.name)) addRole(keywords, role); }
   // What it knows when its datasheet does not say: the powers window reads the number of powers from this sentence.
   const madePsykerLine = unit.is_psyker || isOptionalPsyker ? undefined
     : traitPsyker || isTzeentchPsyker ? 'Psyker: The model knows 1 power from any discipline.' : undefined;
@@ -288,7 +290,11 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   for (const { trait, effect: e } of traitEffects) {
     if (e.type === 'stat_mod')      traitStatMods.push({ stat: e.stat, delta: e.delta });
     else if (e.type === 'inv_save') traitAbilities.push({ traitName: trait, name: `${e.value}+ Ward Save` });
-    else if (e.type === 'unit_ability')   traitAbilities.push({ traitName: trait, name: e.name, desc: e.desc });
+    else if (e.type === 'unit_ability') {
+      traitAbilities.push({ traitName: trait, name: e.name, desc: e.desc });
+      // The Trait's own sentence names a rule: the rule itself is shown too, with its text.
+      if (e.desc) traitAbilities.push(...rulesGivenBy(data, e.desc).map(r => ({ traitName: trait, ...r })));
+    }
     else if (e.type === 'weapon_ability') traitWeaponAbilities.push({ traitName: trait, name: e.name, weapon_type: e.weapon_type, if_ability: e.if_ability, unless_ability: e.unless_ability, weapon_name: e.weapon_name, not_type: e.not_type });
     else if (e.type === 'weapon_range') traitRangeDelta += e.delta;
     else if (e.type === 'weapon_range_by_name') traitRangeByName.push(...e.weapons);
@@ -1175,6 +1181,7 @@ export function resolveUnitProfile(
   applyGueVesaSwaps(whole.item, profile);
   profile.weaponGroups = shareOutWeapons(unit, whole, whole.data, profile.weaponGroups, armory => resolveEquipment({ ...item, armory }, unit, state, data));
   applyFuriosoAttacks(unit, whole.item, profile);
+  profile.equipMods.grantedAbilities = profile.equipMods.grantedAbilities.map(a => withRuleText(whole.data, a));
   profile.attachedDrones = attachedDrones(unit, whole.item, datasheetCodex(whole.item, state.alliedFaction, whole.data));
   return profile;
 }

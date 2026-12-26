@@ -14,7 +14,7 @@ const eq = (l: string, a: unknown, b: unknown) => { const x = JSON.stringify(a),
   const { FACTION_LOADERS } = await import('../src/data/loaders');
   const { useArmyStore } = await import('../src/store/army');
   const { marksOf, allMarksOf } = await import('../src/engine/marks');
-  const { effectiveKeywords, isItemMarkBlocked, MARK_GLYPHS } = await import('../src/engine/keywords');
+  const { effectiveKeywords, isItemMarkBlocked, isItemRequirementsBlocked, MARK_GLYPHS } = await import('../src/engine/keywords');
   const { allowedDisciplines } = await import('../src/engine/disciplineAccess');
   const { isOptionAvailable } = await import('../src/engine/loadout');
   const { resolveUnitProfile } = await import('../src/engine/resolver');
@@ -81,9 +81,9 @@ const eq = (l: string, a: unknown, b: unknown) => { const x = JSON.stringify(a),
   eq('Black Crusade champion', [c.marks, c.keywords, c.armouries, c.gods, c.psyker], [GODS, GODS, GODS, ['Change', 'Decay', 'Excess'], true]);
   eq('Black Crusade champion bought the Mark of Khorne: no +5 upgrade', c.upgrade, false);
 
-  // ── A role the datasheet sells counts once it is bought, for "Psyker only" too ──
+  // ── A role the datasheet sells counts once it is bought: the Armory sells it the "Psyker only" and "Priest only" items (GH#362) ──
   const inq = await start('inquisition'); S().addUnit('Inquisitor', 'HQ');
-  const role = (re: RegExp, on: number) => { const u = inq.units.Inquisitor; S().setOptionQty(S().army[0].id, u.option_groups.findIndex((g: Any) => re.test(g.header)), '__inline', on); const rp = resolveUnitProfile(S().army[0], u, S(), inq) as Any; return ['Psyker', 'Priest'].filter(k => rp.keywords.includes(k)); };
+  const role = (re: RegExp, on: number) => { const u = inq.units.Inquisitor; S().setOptionQty(S().army[0].id, u.option_groups.findIndex((g: Any) => re.test(g.header)), '__inline', on); const rp = resolveUnitProfile(S().army[0], u, S(), inq) as Any; return ['Psyker', 'Priest'].filter(k => !isItemRequirementsBlocked({ requires_keywords: [k] } as Any, rp.keywords)); };
   eq('a bare Inquisitor is neither', role(/psyker/i, 0), []); eq('an Inquisitor upgraded to a psyker', role(/psyker/i, 1), ['Psyker']);
   role(/psyker/i, 0); eq('an Inquisitor upgraded to a priest', role(/priest/i, 1), ['Priest']);
 

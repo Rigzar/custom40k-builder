@@ -790,7 +790,9 @@ const RULE_ALIASES: Record<string, string> = {
   'favored enemy': 'favoured enemy', // Americans...
   'armourbane': 'armorbane',      // Americans...
   'lance': 'armorbane',           // Old name of Armorbane({X}) (Core Rules 1.279 merged them)
-  'infiltrate': 'infiltrator'
+  'infiltrate': 'infiltrator',
+  'hit and run': 'hit & run',       // Custodes, Swiftsilver Talon
+  'combat squad': 'combat squads'    // Tyranids, Swarming Masses
 };
 const resolveAlias = (k: string) => RULE_ALIASES[k] ?? k;
 
@@ -1102,4 +1104,14 @@ export function parseAbility(raw: string): AbilityPart[] {
     }
     return { displayName: t, description: null, isCustom: false };
   }).filter(Boolean) as AbilityPart[];
+}
+
+/**
+ * A rule that comes as a name and its text (an Army Trait, or a rule the Trait gives). A datasheet's own line is translated whole, "Name: text";
+ * a Trait's sentence by itself.
+ */
+export function parseNamedAbility(name: string, desc: string | undefined): AbilityPart[] {
+  if (!desc) return parseAbility(name);
+  const line = `${name}: ${desc}`;
+  return localiseAbility(line) !== line ? parseAbility(line) : [{ displayName: name, description: localiseAbility(desc), isCustom: true }];
 }

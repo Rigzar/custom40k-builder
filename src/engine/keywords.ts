@@ -141,6 +141,18 @@ const ROLE_KW_FROM_NAME: Array<[RegExp, string]> = [
   [/\bshaper\b/i,     'Shaper'],
 ];
 
+/**
+ * What an upgrade turns a model into: "One non-character model per squad ... may be upgraded to a Techmarine and gains ..." (Space Marines, Sons
+ * of Mars and Purity above All). From then on "Only for Techmarines" is about that squad too (GH#362).
+ */
+export const roleOfUpgrade = (text: string | null | undefined): string | null =>
+  /\bupgraded to an? ([A-Z][\w' -]*?)(?=\s+(?:and|for|if|when)\b|[.,;:(]|$)/.exec(text ?? '')?.[1] ?? null;
+
+/** Adds what a model has BECOME to its keywords, in the lower case every keyword check compares with. */
+export function addRole(keywords: string[], role: string): void {
+  if (!keywords.includes(role.toLowerCase())) keywords.push(role.toLowerCase());
+}
+
 function roleKeywordsFromName(unitName: string): string[] {
   return ROLE_KW_FROM_NAME
     .filter(([re]) => re.test(unitName))

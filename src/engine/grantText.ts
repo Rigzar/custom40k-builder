@@ -120,7 +120,7 @@ export const quotedNames = (text: string | null | undefined): string[] => quoted
 
 const GIVES = /\b(?:gains?|gets?|receives?|has|have)\b/gi;
 /** Between the "gains" and the name the sentence has turned to something else: "...and ignores the first "Crew Shaken" vehicle damage". */
-const TURNS = /\b(?:ignores?|immune|suffers?|affected|prevents?|loses?|removes?|uses?|using|against|like|as if)\b/i;
+const TURNS = /\b(?:ignores?|immune|suffers?|affected|prevents?|loses?|removes?|uses?|using|against|like|as if|for (?:its|their))\b/i;
 /** A name that is not a rule of the model: a "Stand & Shoot" order, a "Perils of the Warp" attack, a "Kai gun" weapon. */
 const NOT_A_RULE = /^\s*(?:orders?|commands?|attacks?|keywords?|tokens?|results?|(?:\w+ )?weapons?)\b/i;
 
