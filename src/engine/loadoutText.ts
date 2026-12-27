@@ -24,8 +24,6 @@ export function loadoutClauseFor(modelName: string, loose = false): RegExp {
 
 const SUBJECT = /\b(Every|Each|An|A|The) ([^.:]+?) is equipped with:\s*([^.]+)(?:\.|$)/g;
 const ADDITIONALLY = /\b(?:Every|Each|An|A|The) ([^.:]+?) is additionally equipped with:\s*([^.]+)(?:\.|$)/g;
-/** "... equipped with: Injector pistol A Foul Blightspawn is additionally ..." (Foetid Virion): the full stop is missing on the sheet. */
-const NO_FULL_STOP = /([^.\s])\s+(?=(?:Every|Each|An?|The) [A-Z][^.;:]*? (?:is|are) [^.;:]*?equipped with:)/g;
 const cache = new WeakMap<object, string>();
 
 /**
@@ -44,7 +42,7 @@ export function loadoutByModel(unit: Pick<Unit, 'equipped_with' | 'models' | 'va
   const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
   // "A Repulsor is a single model and is equipped with", "A Succubus is a single character model and equipped with": the same sentence with an aside in it.
   const isRow = (s: string) => unit.models.some(m => same(m.name, s)), several = (unit.equipped_with ?? '').split('equipped with:').length > 2;
-  let text = (unit.equipped_with ?? '').replace(NO_FULL_STOP, '$1. ').replace(/\bis a (?:single )?(?:character )?(?:model )?(?:and )?(?:is )?equipped with:/g, 'is equipped with:').replace(/([A-Z][^.:]*?) are equipped with:\s*([^.]+)\./g, (whole: string, subj: string, items: string) => {
+  let text = (unit.equipped_with ?? '').replace(/\bis a (?:single )?(?:character )?(?:model )?(?:and )?(?:is )?equipped with:/g, 'is equipped with:').replace(/([A-Z][^.:]*?) are equipped with:\s*([^.]+)\./g, (whole: string, subj: string, items: string) => {
     if (items.trim() === '-') return '';
     const rows = subj.split(/,\s*|\s+and\s+/).map(x => x.trim().replace(/s$/i, ''));
     return several && rows.every(isRow) ? `Every ${rows.join(' and ')} is equipped with: ${items}.` : whole;
@@ -130,9 +128,7 @@ export const flatName = (s: string) => s
   // middle. Splitting first is what makes that reachable — once the spaces are gone there are no
   // word ends left to find.
   .map(w => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w))
-  .join('')
-  // "2 Twin lascannonn" (Land Raider): a letter typed twice is the same word.
-  .replace(/(.)\1+/g, '$1');
+  .join('');
 
 /** Copies by `flatName`, one map for every sentence of a text. */
 const listed = new Map<string, Map<string, number>[]>();
@@ -145,7 +141,7 @@ const listed = new Map<string, Map<string, number>[]>();
 function listedItems(text: string): Map<string, number>[] {
   const known = listed.get(text);
   if (known) return known;
-  const sentences = text.replace(NO_FULL_STOP, '$1. ').split('.');
+  const sentences = text.split('.');
   const out = sentences.map(sentence => {
     const items = new Map<string, number>();
     const add = (item: string) => { const name = flatName(withoutCount(item)); if (name) items.set(name, (items.get(name) ?? 0) + leadingCount(item)); };

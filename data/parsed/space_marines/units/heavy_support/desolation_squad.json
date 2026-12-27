@@ -136,7 +136,7 @@
     ],
     "option_groups": [
         {
-            "header": "The Desloation Sergeant may swap their Castellan missile launcher",
+            "header": "The Desolation Sergeant may swap their Castellan missile launcher",
             "constraint": {
                 "type": "one"
             },

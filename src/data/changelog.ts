@@ -64,6 +64,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       "WHAT A LEADER CAN IMPROVE. The Armory offers a squad's leader the weapons he really has: the Knight Master can improve his Flail or Relic blade, the Desolation Sergeant his Vengor launcher and the Red Butcher Champion his Twin chainfist, and no longer weapons that only the squad carries.",
       "ELDAR SHEET OF DECEMBER 27. The Exarch power \"Burning heat\" now gives the model's ranged weapons a cumulative Sunder(1): a weapon that already has Sunder(1) shows Sunder(2). Vypers and Crimson Hunter write Armorbane(2) and Armorbane(1). Exarch powers are read from the sheet's sentence, so the next change of wording reaches the weapons by itself.",
       "ONE ABILITIES COLUMN EVERYWHERE. The print, the battle view and the Tabletop export now show a weapon's abilities as the unit card does: 125 units printed the same ability twice with a Trait or item, such as \"Auto Hit, Sunder(1), Sunder(1)\" or \"Poison(2+), Quick(+1), Poison(4+)\". Only the better value is printed. Gains the sheets call cumulative (Dragon's bite, Hungering blade, Burning heat) are added to the best value the weapon has, whichever Trait or item gave it.",
+      "SHEET CORRECTIONS OF DECEMBER 27. Armorbane is written Armorbane(1) and Armorbane(2) on every Eldar and Escalation datasheet, without the plus. Corrected names: Foul Infusion (Foetid Virion), Twin lascannons (Land Raiders) and the Desolation Sergeant.",
     ],
   },
   {

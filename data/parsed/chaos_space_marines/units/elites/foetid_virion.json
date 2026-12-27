@@ -76,7 +76,7 @@
             "points": 70
         }
     ],
-    "equipped_with": "A Foetid Virion is equipped with: Blight grenades; Krak grenades; Plague knife. A Biologus Putrifier is additionally equipped with: Injector pistol A Foul Blightspawn is additionally equipped with: Plague sprayer. A Noxious Blightbringer is additionally equipped with: Cursed plague bell.",
+    "equipped_with": "A Foetid Virion is equipped with: Blight grenades; Krak grenades; Plague knife. A Biologus Putrifier is additionally equipped with: Injector pistol. A Foul Blightspawn is additionally equipped with: Plague sprayer. A Noxious Blightbringer is additionally equipped with: Cursed plague bell.",
     "weapons": [
         {
             "name": "Blight grenades",
@@ -189,7 +189,7 @@
         "Suite: Each specialisation can only be selected once per unit.",
         "Biologus Putrifier:",
         "Blight Racks: The Biologus Putrifier and any attached unit uses the \"Enhanced blight grenades\" profile for their Blight grenades.",
-        "Foul Infiusion: All melee attacks of the Biologus Putrifier and his attached unit gain the \"Deadly(5+)\" ability.",
+        "Foul Infusion: All melee attacks of the Biologus Putrifier and his attached unit gain the \"Deadly(5+)\" ability.",
         "Putrid Explosion: If the Biologus Putrifier is killed roll a die. On a 4+ he explodes like a vehicle with a 6\" radius.",
         "Foul Blightspawn:",
         "Putrefying Stink: All enemy models in the same melee combat with the Foul Blightspawn suffer a -1 penalty to their Initiative.",
