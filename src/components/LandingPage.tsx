@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v199_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v199a_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,11 +56,13 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: the app matches the current sheets again",
-    intro: "Prices, Marks, armouries and rule texts were compared line by line with the live sheets, and organisers can reopen registration.",
+    title: "{v}: every weapon on the model that carries it",
+    intro: "Weapon rows now count what each model really has, and a specialist shows only his own profile, weapons and rules.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Weapon counts (Birdy)", "What a model starts with, plus its options, plus the Armory, minus what it swapped. Every weapon option was checked."],
+        ["Squad leaders in the Armory", "They can improve the weapons they really carry, not the squad's."],
         ["Your saved lists", "Items that improve a weapon have to be bought again choosing the weapon, and items the sheet closes with a \"-\" can no longer be bought. The army check tells you."],
         ["Armory prices", "Each unit pays the price its sheet prints for it: characters, Crypteks, Greater Daemons, the HQ slot..."],
         ["Weapons", "The card shows the weapons you bought, and only those."],
@@ -82,21 +84,34 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Ascended Daemon Prince", "He counts as having all four Marks: psychic powers, the four Mark Armouries and their disciplines."],
       ] },
       { label: "Chaos Space Marines", rows: [
+        ["Foetid Virion specialists", "Each one has only his own weapons and rules; three of them have BS 5+ and SV 5+, as on the sheet."],
         ["Foetid Virion, Chosen", "One free Foetid Virion per HQ selection (it was five); more Chosen than the free ones can use a slot."],
       ] },
       { label: "Space Marines", rows: [
+        ["Deathwing Knights", "The Knight Master's Flail or Relic blade is only on his row."],
         ["Sons of Mars, Purity above All (GH#362)", "The squad counts as having its Techmarine or Apothecary, and the card explains what he does."],
       ] },
       { label: "Grey Knights", rows: [
         ["Soul imprint, Augurium scrolls, Deimos masterwork", "They did nothing; now they ask for the weapon and improve it."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Platoon Command Squad", "A Lieutenant with a weapon from the Armory no longer gets the squad's power sword or power fist too."],
         ["Commissar", "One free copy per HQ selection (it was one per Infantry unit)."],
       ] },
       { label: "Inquisition", rows: [
         ["Massive Orbital Strike", "Back as a Lord of War in Epic battles."],
       ] },
+      { label: "Orks", rows: [
+        ["Deff Dreads", "Extra Dread klaws add up to 3 and 4."],
+      ] },
+      { label: "T'au Empire", rows: [
+        ["Kroot Farstalkers", "Rifles on the Kroot, Ripping fangs on the Hounds."],
+      ] },
+      { label: "Genestealer Cults", rows: [
+        ["Atalan Jackals", "The Heavy stubber is only on the Wolfquads; only the Jackals take Demolition charges."],
+      ] },
       { label: "Necrons", rows: [
+        ["Cryptek specialists", "Shown as one model under their own name, also with a weapon from the Armory."],
         ["Crypteks", "They can buy from their Dynasty's Armory."],
       ] },
       { label: "Adeptus Custodes, Leagues of Votann", rows: [
@@ -106,11 +121,13 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Die App stimmt wieder mit den aktuellen Tabellen überein",
-    intro: "Preise, Marks, Armorys und Regeltexte wurden Zeile für Zeile mit den Live-Tabellen verglichen, und Organisatoren können die Anmeldung wieder öffnen.",
+    title: "{v}: Jede Waffe bei dem Modell, das sie trägt",
+    intro: "Die Waffenzeilen zählen jetzt, was jedes Modell wirklich hat, und ein Spezialist zeigt nur sein eigenes Profil, seine Waffen und Regeln.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
+        ["Waffenzahlen (Birdy)", "Startausrüstung plus Optionen plus Armory minus Getauschtes. Jede Waffenoption wurde geprüft."],
+        ["Truppanführer in der Armory", "Sie können die Waffen verbessern, die sie wirklich tragen, nicht die des Trupps."],
         ["Deine gespeicherten Listen", "Gegenstände, die eine Waffe verbessern, musst du neu kaufen und dabei die Waffe wählen; was die Tabelle mit \"-\" sperrt, ist nicht mehr käuflich. Die Armeeprüfung sagt es dir."],
         ["Armory-Preise", "Jede Einheit zahlt den Preis, den ihre Tabelle für sie nennt: Charaktere, Crypteks, Greater Daemons, HQ-Slot..."],
         ["Waffen", "Die Karte zeigt die Waffen, die du gekauft hast, und nur die."],
@@ -132,21 +149,34 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Ascended Daemon Prince", "Zählt, als hätte er alle vier Marks: Psikräfte, die vier Mark-Armorys und ihre Disziplinen."],
       ] },
       { label: "Chaos Space Marines", rows: [
+        ["Spezialisten des Foetid Virion", "Jeder hat nur seine eigenen Waffen und Regeln; drei von ihnen haben BS 5+ und SV 5+, wie in der Tabelle."],
         ["Foetid Virion, Chosen", "Ein freier Foetid Virion pro HQ-Auswahl (vorher fünf); weitere Chosen können einen Slot nutzen."],
       ] },
       { label: "Space Marines", rows: [
+        ["Deathwing Knights", "Flail oder Relic blade des Knight Master stehen nur in seiner Zeile."],
         ["Sons of Mars, Purity above All (GH#362)", "Der Trupp zählt als Trupp mit Techmarine oder Apothecary, und die Karte erklärt, was er tut."],
       ] },
       { label: "Grey Knights", rows: [
         ["Soul imprint, Augurium scrolls, Deimos masterwork", "Hatten keine Wirkung; jetzt fragen sie nach der Waffe und verbessern sie."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Platoon Command Squad", "Ein Lieutenant mit einer Waffe aus der Armory erhält nicht mehr zusätzlich Power sword oder Power fist des Trupps."],
         ["Commissar", "Ein freies Exemplar pro HQ-Auswahl (vorher eins pro Infantry-Einheit)."],
       ] },
       { label: "Inquisition", rows: [
         ["Massive Orbital Strike", "Wieder da als Lord of War in Epic-Schlachten."],
       ] },
+      { label: "Orks", rows: [
+        ["Deff Dreads", "Weitere Dread klaws ergeben 3 und 4."],
+      ] },
+      { label: "T'au Empire", rows: [
+        ["Kroot Farstalkers", "Gewehre bei den Kroot, Ripping fangs bei den Hounds."],
+      ] },
+      { label: "Genestealer Cults", rows: [
+        ["Atalan Jackals", "Der Heavy stubber gehört nur den Wolfquads; nur die Jackals nehmen Demolition charges."],
+      ] },
       { label: "Necrons", rows: [
+        ["Cryptek-Spezialisten", "Erscheinen als ein Modell mit eigenem Namen, auch mit einer Waffe aus der Armory."],
         ["Crypteks", "Können aus der Armory ihrer Dynasty kaufen."],
       ] },
       { label: "Adeptus Custodes, Leagues of Votann", rows: [
@@ -156,11 +186,13 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: la app vuelve a decir lo mismo que las hojas",
-    intro: "Precios, Marcas, armerías y textos de reglas comparados línea por línea con las hojas en vivo, y los organizadores pueden reabrir la inscripción.",
+    title: "{v}: cada arma en el modelo que la lleva",
+    intro: "Las filas de armas cuentan lo que de verdad lleva cada modelo, y un especialista muestra solo su perfil, sus armas y sus reglas.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Número de armas (Birdy)", "Lo que lleva el modelo de inicio, más sus opciones, más la Armería, menos lo que cambió. Se probaron todas las opciones de armas."],
+        ["Líderes de escuadra en la Armería", "Pueden mejorar las armas que de verdad llevan, no las de la escuadra."],
         ["Tus listas guardadas", "Los objetos que mejoran un arma hay que comprarlos otra vez eligiendo el arma, y lo que la hoja cierra con \"-\" ya no se puede comprar. La validación te avisa."],
         ["Precios de la Armería", "Cada unidad paga el precio que su hoja le pone: personajes, Crypteks, Greater Daemons, hueco de HQ..."],
         ["Armas", "La ficha muestra las armas que has comprado, y solo esas."],
@@ -182,21 +214,34 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Ascended Daemon Prince", "Cuenta como que tiene las cuatro Marcas: poderes psíquicos, las cuatro armerías y sus disciplinas."],
       ] },
       { label: "Chaos Space Marines", rows: [
+        ["Especialistas del Foetid Virion", "Cada uno tiene solo sus armas y reglas; tres de ellos tienen BS 5+ y SV 5+, como en la hoja."],
         ["Foetid Virion, Chosen", "Un Foetid Virion gratis por cada HQ (eran cinco); los Chosen de más pueden ocupar un hueco."],
       ] },
       { label: "Space Marines", rows: [
+        ["Deathwing Knights", "El Flail o la Relic blade del Knight Master salen solo en su fila."],
         ["Sons of Mars, Purity above All (GH#362)", "La escuadra cuenta como que tiene su Techmarine o Apothecary, y la ficha explica qué hace."],
       ] },
       { label: "Grey Knights", rows: [
         ["Soul imprint, Augurium scrolls, Deimos masterwork", "No hacían nada; ahora preguntan por el arma y la mejoran."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Platoon Command Squad", "Un Lieutenant con un arma de la Armería ya no recibe además la power sword o el power fist de la escuadra."],
         ["Commissar", "Una copia gratis por cada HQ (era una por unidad de Infantry)."],
       ] },
       { label: "Inquisition", rows: [
         ["Massive Orbital Strike", "Vuelve como Lord of War en batallas Epic."],
       ] },
+      { label: "Orks", rows: [
+        ["Deff Dreads", "Las Dread klaws extra suman 3 y 4."],
+      ] },
+      { label: "T'au Empire", rows: [
+        ["Kroot Farstalkers", "Rifles en los Kroot, Ripping fangs en los Hounds."],
+      ] },
+      { label: "Genestealer Cults", rows: [
+        ["Atalan Jackals", "El Heavy stubber es solo de los Wolfquads; solo los Jackals llevan Demolition charges."],
+      ] },
       { label: "Necrons", rows: [
+        ["Especialistas Cryptek", "Salen como un solo modelo con su propio nombre, también con un arma de la Armería."],
         ["Crypteks", "Pueden comprar en la Armería de su Dinastía."],
       ] },
       { label: "Adeptus Custodes, Leagues of Votann", rows: [
@@ -206,11 +251,13 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: приложение снова совпадает с актуальными таблицами",
-    intro: "Цены, Метки, Armory и тексты правил построчно сверены с живыми таблицами, а организаторы могут снова открыть регистрацию.",
+    title: "{v}: каждое оружие у той модели, что его носит",
+    intro: "Строки оружия считают то, что действительно есть у каждой модели, а специалист показывает только свой профиль, оружие и правила.",
     install: "",
     sections: [
       { label: "Общее", rows: [
+        ["Количество оружия (Birdy)", "Стартовое снаряжение плюс опции плюс Armory минус обменянное. Проверена каждая опция оружия."],
+        ["Командиры отрядов в Armory", "Могут улучшать оружие, которое действительно носят, а не оружие отряда."],
         ["Ваши сохранённые списки", "Предметы, улучшающие оружие, нужно купить заново, выбрав оружие, а то, что лист закрывает знаком \"-\", купить больше нельзя. Проверка армии подскажет."],
         ["Цены Armory", "Каждый отряд платит цену, указанную для него в листе: персонажи, Crypteks, Greater Daemons, слот HQ..."],
         ["Оружие", "Карточка показывает купленное оружие, и только его."],
@@ -232,21 +279,34 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Ascended Daemon Prince", "Считается имеющим все четыре Метки: психосилы, четыре Armory Меток и их дисциплины."],
       ] },
       { label: "Chaos Space Marines", rows: [
+        ["Специалисты Foetid Virion", "У каждого только своё оружие и правила; у троих BS 5+ и SV 5+, как в листе."],
         ["Foetid Virion, Chosen", "Один бесплатный Foetid Virion за выбор HQ (было пять); лишние Chosen могут занять слот."],
       ] },
       { label: "Space Marines", rows: [
+        ["Deathwing Knights", "Flail или Relic blade у Knight Master показаны только в его строке."],
         ["Sons of Mars, Purity above All (GH#362)", "Отряд считается имеющим Techmarine или Apothecary, а карточка объясняет, что он делает."],
       ] },
       { label: "Grey Knights", rows: [
         ["Soul imprint, Augurium scrolls, Deimos masterwork", "Ничего не делали; теперь просят выбрать оружие и улучшают его."],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Platoon Command Squad", "Lieutenant с оружием из Armory больше не получает вдобавок power sword или power fist отряда."],
         ["Commissar", "Одна бесплатная копия за выбор HQ (было по одной на отряд Infantry)."],
       ] },
       { label: "Inquisition", rows: [
         ["Massive Orbital Strike", "Вернулся как Lord of War в битвах Epic."],
       ] },
+      { label: "Orks", rows: [
+        ["Deff Dreads", "Дополнительные Dread klaws дают 3 и 4."],
+      ] },
+      { label: "T'au Empire", rows: [
+        ["Kroot Farstalkers", "Винтовки у Kroot, Ripping fangs у Hounds."],
+      ] },
+      { label: "Genestealer Cults", rows: [
+        ["Atalan Jackals", "Heavy stubber только у Wolfquads; Demolition charges берут только Jackals."],
+      ] },
       { label: "Necrons", rows: [
+        ["Специалисты Cryptek", "Показаны одной моделью под своим именем, даже с оружием из Armory."],
         ["Crypteks", "Могут покупать в Armory своей Династии."],
       ] },
       { label: "Adeptus Custodes, Leagues of Votann", rows: [
@@ -256,11 +316,13 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: アプリが最新のシートと再び一致しました",
-    intro: "ポイント、Mark、アーマリー、ルール文を公開中のシートと1行ずつ照合しました。主催者は登録を再開できます。",
+    title: "{v}: 武器は、それを持つモデルの行に",
+    intro: "武器の行は各モデルが実際に持つ数を表示し、スペシャリストには自分のプロフィール、武器、ルールだけが表示されます。",
     install: "",
     sections: [
       { label: "全般", rows: [
+        ["武器の数 (Birdy)", "初期装備+オプション+アーマリー−交換した分。すべての武器オプションを確認しました。"],
+        ["アーマリーでの分隊リーダー", "分隊の武器ではなく、本人が実際に持つ武器を強化できます。"],
         ["保存済みのリスト", "武器を強化するアイテムは、武器を選んで買い直す必要があります。シートで「-」になっているものは購入できなくなりました。アーミーチェックが知らせます。"],
         ["アーマリーのポイント", "各ユニットは、シートに書かれた自分用のポイントを支払います（キャラクター、Cryptek、Greater Daemon、HQ枠など）。"],
         ["武器", "カードには、購入した武器だけが表示されます。"],
@@ -282,21 +344,34 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Ascended Daemon Prince", "4つのMarkすべてを持つものとして扱われ、サイキックパワー、4つのMarkアーマリー、その系統を使えます。"],
       ] },
       { label: "Chaos Space Marines", rows: [
+        ["Foetid Virion のスペシャリスト", "各自の武器とルールだけを持ちます。うち3種はシートどおり BS 5+、SV 5+ です。"],
         ["Foetid Virion、Chosen", "無料のFoetid VirionはHQ選択1つにつき1ユニットです（以前は5）。無料枠を超えたChosenは枠を使って編成できます。"],
       ] },
       { label: "Space Marines", rows: [
+        ["Deathwing Knights", "Knight Master の Flail や Relic blade は本人の行だけに表示されます。"],
         ["Sons of Mars、Purity above All (GH#362)", "部隊にTechmarineまたはApothecaryがいるものとして扱われ、その効果がカードに表示されます。"],
       ] },
       { label: "Grey Knights", rows: [
         ["Soul imprint、Augurium scrolls、Deimos masterwork", "効果がありませんでしたが、武器を選んで強化できるようになりました。"],
       ] },
       { label: "Imperial Guard", rows: [
+        ["Platoon Command Squad", "アーマリーで武器を買った Lieutenant に、分隊の power sword や power fist が付かなくなりました。"],
         ["Commissar", "無料枠はHQ選択1つにつき1ユニットです（以前はInfantryユニットごと）。"],
       ] },
       { label: "Inquisition", rows: [
         ["Massive Orbital Strike", "EpicバトルのLord of Warとして復活しました。"],
       ] },
+      { label: "Orks", rows: [
+        ["Deff Dreads", "追加の Dread klaw は3本、4本と増えます。"],
+      ] },
+      { label: "T'au Empire", rows: [
+        ["Kroot Farstalkers", "ライフルは Kroot に、Ripping fangs は Hound に表示されます。"],
+      ] },
+      { label: "Genestealer Cults", rows: [
+        ["Atalan Jackals", "Heavy stubber は Wolfquad だけ、Demolition charge は Jackal だけが持てます。"],
+      ] },
       { label: "Necrons", rows: [
+        ["Cryptek のスペシャリスト", "アーマリーの武器を持っていても、自分の名前の1体として表示されます。"],
         ["Cryptek", "自分のDynastyのアーマリーから購入できます。"],
       ] },
       { label: "Adeptus Custodes, Leagues of Votann", rows: [
