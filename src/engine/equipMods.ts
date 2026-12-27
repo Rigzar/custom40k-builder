@@ -1,4 +1,5 @@
 import { readChosenWeaponEffect } from './chosenWeaponText';
+import { loadoutCopies } from './loadoutText';
 import { AURA_PHRASES, bearerSentences, bearerText, grantedRuleNames, permanentText, quotedNames } from './grantText';
 import { abilitiesGranted, readWeaponBoost } from './weaponBoostText';
 
@@ -709,38 +710,15 @@ export function givesMasterCrafted(item: { name: string; desc?: string }): boole
   return /master-crafted/i.test(item.desc ?? '') || !!readChosenWeaponEffect(item.desc)?.abilities?.includes('Master-crafted');
 }
 
-/** How many copies of a named weapon each model starts with, parsed from the unit's
- *  `equipped_with` text (e.g. "A Talos is equipped with: 2 Macro-scalpels; Twin splinter rifle."
- *  → 2 for "Macro-scalpel"). Defaults to 1 when no leading count is found — the overwhelmingly
- *  common case of a single copy per model. Needed because the `replaces` hide-threshold and the
- *  displayed remaining-count both assume 1 copy/model unless told otherwise (ki-replaces-swap-
- *  manual-review-01's Talos/Carnifex Brood — each has 2 copies of the same melee weapon per
- *  model, with independent swap groups for each copy). */
+/**
+ * How many copies of a named weapon each model starts with ("A Talos is equipped with: 2 Macro-scalpels" -> 2), at least 1: the `replaces` threshold
+ * and the remaining count both need a number even for a weapon the sentence does not list. `extraText`: a swap that needs another choice first
+ * (`requires_choice`, the Galatus Contemptor's "Achillus dreadspear & 2 Infernus incinerators") trades weapons only that choice's name counts.
+ */
 export function weaponCopiesPerModel(equippedWith: string | undefined, weaponName: string, extraText?: string[]): number {
-  const escaped = weaponName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  // Counts are written either as a digit ("2 Macro-scalpels", Talos) or as a word ("two Plague
-  // spewers", Plagueburst Crawler) — both forms appear across the codices, so accept both or the
-  // word-form datasheets silently fall back to 1 copy and lose their "2x" in the live profile.
-  const re = new RegExp(`\\b(\\d+|${Object.keys(NUMBER_WORDS).join('|')})\\s+${escaped}s?\\b`, 'i');
-  const fromText = (text: string | undefined): number | null => {
-    const m = text?.match(re);
-    if (!m) return null;
-    const raw = m[1].toLowerCase();
-    return NUMBER_WORDS[raw] ?? parseInt(raw, 10) ?? null;
-  };
-  // The weapon isn't always in the base loadout: a swap group gated by `requires_choice` (e.g.
-  // Galatus Contemptor Dreadnought's "Can swap each Infernus incinerator", only reachable after
-  // buying "Achillus dreadspear & 2 Infernus incinerators" from a DIFFERENT option group) grants
-  // weapons that never appear in `equipped_with` at all — the count only exists in the granting
-  // CHOICE's own name text. Callers pass `g.requires_choice` (the exact choice-name strings) as a
-  // fallback source to search when the base loadout has nothing.
-  return fromText(equippedWith) ?? (extraText ?? []).reduce<number | null>((found, t) => found ?? fromText(t), null) ?? 1;
+  return loadoutCopies(equippedWith, weaponName) || Math.max(1, ...(extraText ?? []).map(t => loadoutCopies(t, weaponName)));
 }
 
-/** Written-out counts used in `equipped_with` text. */
-const NUMBER_WORDS: Record<string, number> = {
-  two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
-};
 
 /**
  * Parse the best (lowest = strongest) ward save from a unit's base ability strings.

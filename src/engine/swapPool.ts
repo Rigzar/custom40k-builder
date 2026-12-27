@@ -13,8 +13,8 @@
 import type { Unit, OptionGroup } from '../types/data';
 import type { RosterEntry } from '../types/army';
 import { weaponCopiesPerModel } from './equipMods';
-import { loadoutClause, loadoutNames } from './loadoutText';
-import { weaponBaseName } from '../utils/weaponName';
+import { loadoutClause, loadoutNames, ownLoadout } from './loadoutText';
+import { weaponBaseName, weaponKey } from '../utils/weaponName';
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -63,15 +63,17 @@ export function modelsCarrying(unit: Unit, item: RosterEntry, weapons: string[])
 
 /**
  * "Every Attack Bike may swap their Heavy bolter": the model row the sentence starts with, when its own loadout sentence is where the weapon is.
- * A squad with one shared sentence ("Every model is equipped with ...") says nothing about its Sergeant, so there the count stays as it is.
+ * "Any Atalan Jackal may be equipped with": the row it names and the squad's leader, never the other kind of model (the Wolfquads).
+ * A squad and its Sergeant with one shared sentence say nothing about who is left out, so there the count stays as it is.
  */
 function rowInHeader(unit: Unit, g: OptionGroup): string[] | null {
   const who = /^(?:every|each|any|all|any number of)\s+(.+?)\s+(?:may|can)\b/i.exec((g.header ?? '').trim())?.[1].toLowerCase();
   const row = who && unit.models.find(m => m.name.toLowerCase() === who || `${m.name.toLowerCase()}s` === who);
-  if (!row || !g.replaces?.length) return null;
-  // "Every Atalan Wolfquad is additionally equipped with: ..." and "Servitor: ..." are sentences of its own too.
-  const own = (unit.equipped_with ?? '').split('.').map(x => x.split(':')).filter(([names]) => names.toLowerCase().includes(row.name.toLowerCase())).map(x => x[1] ?? '').join('; ');
-  return g.replaces.every(w => loadoutNames(own, weaponBaseName(w))) ? [row.name] : null;
+  if (!row) return null;
+  const own = ownLoadout(unit, row.name);
+  if (g.replaces?.length && own && g.replaces.every(w => loadoutNames(own, weaponBaseName(w)))) return [row.name];
+  const rows = unit.models.filter(m => m === row || (m.max <= 1 && ownLoadout(unit, m.name) === undefined));
+  return rows.length < unit.models.length ? rows.map(m => m.name) : null;
 }
 
 /** The model rows an option is written for, by the data or by its own sentence; null when it speaks to the whole unit. */
@@ -110,9 +112,9 @@ export function headerCopies(unit: Unit, g: OptionGroup): number {
  */
 export function swapCopiesPerModel(unit: Unit, g: OptionGroup, weapon: string): number {
   const perCopy = swapsPerCopy(g);
-  const copies = perCopy ? headerCopies(unit, g) : weaponCopiesPerModel(unit.equipped_with, weapon, g.requires_choice);
+  const copies = perCopy ? headerCopies(unit, g) : weaponCopiesPerModel(unit.equipped_with, weaponBaseName(weapon), g.requires_choice);
   if (copies <= 1 || /\bboth\b/i.test(g.header ?? '')) return 1;
-  const groups = unit.option_groups.filter(o => o.replaces?.includes(weapon)).length;
+  const key = weaponKey(weapon), groups = unit.option_groups.filter(o => o.replaces?.some(r => weaponKey(r) === key)).length;
   return perCopy || groups >= copies || /\b(one|the other|a)\b/i.test(g.header ?? '') ? copies : 1;
 }
 

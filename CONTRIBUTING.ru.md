@@ -950,7 +950,9 @@ npx tsx scripts/check_unit_types.ts
 - `ownerModels()` в `swapPool.ts` определяет, какой модели принадлежит опция в таблице оружия: строки из данных или повышенная модель, с которой начинается фраза ("The Exarch can swap..."). Проверка: `npx tsx scripts/check_promoted_model_rows.ts`.
 - `src/engine/validation/archetypeComposition.ts` — единственная проверка того, какие отряды допускает архетип, для основной армии и для союзников. Она судит только собственный кодекс архетипа, а не отряды, которые он приносит из дополнения. Проверка: `npx tsx scripts/check_archetype_composition.ts`.
 - `src/lib/wardSave.ts` — единственный расчёт ward-спасброска (`wardSave()` это `wardSources().value`). Проверка: `npx tsx scripts/check_ward_save.ts`.
-- `src/engine/loadoutText.ts` содержит чтение "Every X is equipped with: ...", которым пользуются оба.
+- `src/engine/loadoutText.ts` содержит чтение "Every X is equipped with: ..." (а также "Xs and Ys are ..." и "... is additionally equipped with"): `loadoutOf(unit, model)` — с чем модель начинает.
+- `src/engine/weaponLedger.ts` говорит, чьё это оружие: у строки есть то, с чем её модели начинают, плюс то, что дают опции (`weaponsOfChoice()` в `optionWeapons.ts`), плюс купленное, минус обменянное. Больше нигде не решайте, «принадлежит ли покупка командиру». Проверка: `npx tsx scripts/check_option_weapon_counts.ts`.
+- Вариант с именем строки таблицы профилей (`variant_models`) И ЕСТЬ эта модель (`choiceVariant()` в `points.ts`), а правила под именем специалиста принадлежат только ему (`upgradeGroups.ts`): не копируйте их в вариант.
 
 ### Предложения-ограничения в карточке отряда (`src/engine/textLimits.ts`)
 

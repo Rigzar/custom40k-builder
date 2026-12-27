@@ -152,45 +152,31 @@
             "choices": [
                 {
                     "name": "Noxious Blightbringer",
-                    "points": 8,
-                    "abilities": [
-                        "Bell of Demise: Enemy attempts at Hymns, Invocations, Prayers and Psychic powers within 21\" of the model get -1 penalty to succeed."
-                    ]
+                    "points": 8
                 },
                 {
                     "name": "Tallyman",
-                    "points": 5,
-                    "abilities": [
-                        "The Seven-fold Chant: Roll 2D6 each time the Tallyman is activated. On a roll of 7+, any of your own die may be re-rolled later in the game."
-                    ]
+                    "points": 5
                 },
                 {
                     "name": "Biologus Putrifier",
                     "points": 10,
-                    "abilities": [
-                        "Blight Racks: The Biologus Putrifier and any attached unit uses the \"Enhanced blight grenades\" profile for their Blight grenades.",
-                        "Foul Infusion: All melee attacks of the Biologus Putrifier and his attached unit gain the \"Deadly(5+)\" ability.",
-                        "Putrid Explosion: If the Biologus Putrifier is killed roll a die. On a 4+ he explodes like a vehicle with a 6\" radius."
-                    ],
                     "effect": {
                         "grants_weapons": [
                             "Enhanced blight grenades"
+                        ],
+                        "removes_weapons": [
+                            "Blight grenades"
                         ]
                     }
                 },
                 {
                     "name": "Foul Blightspawn",
-                    "points": 29,
-                    "abilities": [
-                        "Putrefying Stink: All enemy models in the same melee combat with the Foul Blightspawn suffer a -1 penalty to their Initiative."
-                    ]
+                    "points": 29
                 },
                 {
                     "name": "Plague Surgeon",
-                    "points": 5,
-                    "abilities": [
-                        "Tainted Narthecium: Once per battle round, the damage of a wound against the model or attached unit can be reduced by 1. The ability must be declared after armor and saving throws. Does not work against weapons with a Strength of 8 or higher."
-                    ]
+                    "points": 5
                 }
             ],
             "inline_pts": null,

@@ -955,7 +955,9 @@ Screens follow the same rule: `UnitCard`, `ArmoryModal`, `PsychicModal`, the pri
 - `ownerModels()` in `swapPool.ts` says which model an option belongs to in the weapon table: the rows in the data, or the promoted model its sentence starts with ("The Exarch can swap..."). Guard: `npx tsx scripts/check_promoted_model_rows.ts`.
 - `src/engine/validation/archetypeComposition.ts` is the one check of which units an archetype lets in, for the main army and for an allied detachment. It judges the archetype's own codex only, never the units it brings from a supplement. Guard: `npx tsx scripts/check_archetype_composition.ts`.
 - `src/lib/wardSave.ts` is the one calculation of the ward save (`wardSave()` is `wardSources().value`). Guard: `npx tsx scripts/check_ward_save.ts`.
-- `src/engine/loadoutText.ts` holds the reading of "Every X is equipped with: ..." used by both.
+- `src/engine/loadoutText.ts` holds the reading of "Every X is equipped with: ..." (also "Xs and Ys are ..." and "... is additionally equipped with"): `loadoutOf(unit, model)` is what one model starts with.
+- `src/engine/weaponLedger.ts` says whose weapon it is: a row has what its models start with, plus what the options give (`weaponsOfChoice()` in `optionWeapons.ts`), plus what was bought, minus what was traded away. Do not ask "is this purchase the leader's?" anywhere else. Guard: `npx tsx scripts/check_option_weapon_counts.ts`.
+- A choice with the name of a row of the profile table (`variant_models`) IS that model (`choiceVariant()` in `points.ts`), and the ability lines under a specialist's name belong to him alone (`upgradeGroups.ts`): do not copy them into the choice.
 
 ### Limit sentences a datasheet prints (`src/engine/textLimits.ts`)
 

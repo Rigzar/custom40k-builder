@@ -11,7 +11,8 @@ import { resolveUnit, liveArmoryPoints, effectiveArchetypeFor, unitLegaciesOf, g
 import { localiseAbility, parseAbility, parseNamedAbility } from '../data/coreRules';
 import { isWeaponTrait, extractWeaponGains } from '../engine/equipMods';
 import { isOrkKustomJob } from '../data/armoryColumns';
-import { resolveUnitProfile, isOptionAvailable, loadoutClause, resolveClauseItems, findArmoryItem } from '../engine/resolver';
+import { resolveUnitProfile, isOptionAvailable, loadoutClause, findArmoryItem } from '../engine/resolver';
+import { weaponsInLoadout } from '../engine/loadoutText';
 import { armoryItemsLostByDeselecting, dropLegacyArmory, markArmoryLost } from '../utils/armoryGuard';
 import { usesReputations, factionSymbolFile } from '../utils/factionLabel';
 import { powerMetaByName, powerEffectByName, powerMetaLine } from '../utils/psychicFormat';
@@ -1141,10 +1142,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
             // table it is previewing: matching only "Every" and splitting only on ";" showed no gear
             // at all for models whose clause opens with "A"/"The" or separates with commas.
             const equipText = loadoutClause(u, m.name)?.trim();
-            const equipNames = equipText ? resolveClauseItems(equipText, u.weapons) : [];
-            const mWeapons = equipNames
-              .map(n => u.weapons.find(w => w.name.toLowerCase() === n.toLowerCase()))
-              .filter((w): w is Weapon => !!w);
+            const mWeapons = equipText ? weaponsInLoadout(u.weapons, equipText) : [];
             const mRanged = mWeapons.filter(w => w.range && w.range !== '-' && w.type !== 'Melee');
             const mMelee = mWeapons.filter(w => !w.range || w.range === '-' || w.type === 'Melee');
             const mAbilities = u.abilities.filter(a => a.includes(`(${m.name}`));

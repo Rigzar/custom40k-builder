@@ -848,7 +848,9 @@ Indexルール、Trait、レガシー、アーキタイプの効果はその文�
 - `swapPool.ts` の `ownerModels()` は、武器表でオプションがどのモデルのものかを返します。データで指定された行、または文の主語になっている昇格モデル("The Exarch can swap...")です。チェック: `npx tsx scripts/check_promoted_model_rows.ts`。
 - `src/engine/validation/archetypeComposition.ts` は、アーキタイプが許可するユニットを調べる唯一のチェックで、メインアーミーと同盟分遣隊の両方に使います。対象はアーキタイプ自身のコデックスだけで、サプリメントから持ち込むユニットは対象外です。チェック: `npx tsx scripts/check_archetype_composition.ts`。
 - `src/lib/wardSave.ts` はウォードセーブの唯一の計算です(`wardSave()` は `wardSources().value`)。チェック: `npx tsx scripts/check_ward_save.ts`。
-- `src/engine/loadoutText.ts` は両方が使う "Every X is equipped with: ..." の読み取りです。
+- `src/engine/loadoutText.ts` は "Every X is equipped with: ..." の読み取りです("Xs and Ys are ..." と "... is additionally equipped with" も含む)。`loadoutOf(unit, model)` は1体の初期装備を返します。
+- `src/engine/weaponLedger.ts` は武器が誰のものかを決めます。行の数は、モデルの初期装備+オプションで得たもの(`optionWeapons.ts` の `weaponsOfChoice()`)+購入したもの−交換で手放したものです。「この購入はリーダーのものか」を他の場所で判断しないでください。チェック: `npx tsx scripts/check_option_weapon_counts.ts`。
+- プロフィール表の行(`variant_models`)と同じ名前の選択肢は、そのモデルそのものです(`points.ts` の `choiceVariant()`)。スペシャリストの名前の下に書かれたルールは本人だけのものです(`upgradeGroups.ts`)。選択肢にコピーしないでください。
 
 ### データシートが印字する制限文(`src/engine/textLimits.ts`)
 

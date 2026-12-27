@@ -2,6 +2,18 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-whose-weapon-01",
+    status: "fixed",
+    title: "Platoon Command Squad and Deff Dread: weapons counted on the wrong model, or not at all (Birdy)",
+    description: "FIXED 2026-12-27, reported on Discord. A Lieutenant who bought a weapon in the Armory also got the power sword or power fist taken by one of his Guardsmen, and a Deff Dread went from two Dread klaws to one, and back to two, when it took more. Five places decided on their own whose weapon a purchase was, each its own way. There is now one count per row: what its models start with, plus what the options give, plus what was bought, minus what was traded away. Every weapon option of every datasheet was taken once and twice against it, which found the same fault in the Deathwing Knights, Red Butchers, Kroot Farstalkers, Repulsor, Stormlord, Stompa, Techmarine, Servitors and others.",
+  },
+  {
+    id: "ki-specialist-own-sheet-01",
+    status: "fixed",
+    title: "Foetid Virion: every specialist had the others' weapons, and the wrong profile",
+    description: "FIXED 2026-12-27. The sheet gives the Noxious Blightbringer, the Biologus Putrifier and the Foul Blightspawn a line of their own in the profile table (BS 5+, SV 5+), a weapon each and rules under their name. The app kept the common profile, showed the Injector pistol and the Plague sprayer whoever was chosen, and one rule of the Biologus on all five. A choice with the name of a model on the datasheet is now that model, for the Necron Cryptek too.",
+  },
+  {
     id: "ki-one-weapon-items-did-nothing-01",
     status: "fixed",
     title: "Eleven Armory items that improve one weapon were paid for and did nothing",

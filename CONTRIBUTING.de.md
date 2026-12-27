@@ -1115,7 +1115,9 @@ Für die Ansichten gilt dieselbe Regel: `UnitCard`, `ArmoryModal`, `PsychicModal
 - `ownerModels()` in `swapPool.ts` sagt, zu welchem Modell eine Option in der Waffentabelle gehört: die Zeilen aus den Daten oder das beförderte Modell, mit dem ihr Satz beginnt ("The Exarch can swap..."). Prüfung: `npx tsx scripts/check_promoted_model_rows.ts`.
 - `src/engine/validation/archetypeComposition.ts` ist die einzige Prüfung, welche Einheiten ein Archetyp zulässt, für die Hauptarmee und für ein verbündetes Kontingent. Sie beurteilt nur den eigenen Codex des Archetyps, nie die Einheiten, die er aus einem Supplement mitbringt. Prüfung: `npx tsx scripts/check_archetype_composition.ts`.
 - `src/lib/wardSave.ts` ist die einzige Berechnung des Ward-Saves (`wardSave()` ist `wardSources().value`). Prüfung: `npx tsx scripts/check_ward_save.ts`.
-- `src/engine/loadoutText.ts` enthält das Lesen von "Every X is equipped with: ...", das beide nutzen.
+- `src/engine/loadoutText.ts` enthält das Lesen von "Every X is equipped with: ..." (auch "Xs and Ys are ..." und "... is additionally equipped with"): `loadoutOf(unit, model)` ist die Startausrüstung eines Modells.
+- `src/engine/weaponLedger.ts` sagt, wem eine Waffe gehört: Eine Zeile hat die Startausrüstung ihrer Modelle, plus was Optionen geben (`weaponsOfChoice()` in `optionWeapons.ts`), plus Gekauftes, minus Getauschtes. Frage nirgendwo sonst "gehört dieser Kauf dem Anführer?". Prüfung: `npx tsx scripts/check_option_weapon_counts.ts`.
+- Eine Auswahl mit dem Namen einer Zeile der Profiltabelle (`variant_models`) IST dieses Modell (`choiceVariant()` in `points.ts`), und die Regeln unter dem Namen eines Spezialisten gehören nur ihm (`upgradeGroups.ts`): Kopiere sie nicht in die Auswahl.
 
 ### Limit-Sätze, die ein Datenblatt druckt (`src/engine/textLimits.ts`)
 

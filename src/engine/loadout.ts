@@ -2,13 +2,14 @@
  * Which weapons a unit really carries: Armory lookup, the "is equipped with" sentence and the weapons left after the chosen options.
  * Split out of resolver.ts without changing a line of logic.
  */
-import { withoutCount } from '../utils/numberWords';
-import { weaponMode } from '../utils/weaponName';
+import { weaponKey as wkey, weaponMode, weaponsInChoice } from '../utils/weaponName';
 import type { Unit, Model, Weapon, ArmoryItem, FactionData, OptionCondition } from '../types/data';
 import type { RosterEntry, ArmorySelection } from '../types/army';
-import { getActiveVariant, getPromotedModel } from './points';
-import { flatName, loadoutByModel, loadoutClause, loadoutClauseFor, loadoutNames } from './loadoutText';
+import { getActiveVariant } from './points';
+import { additionalLoadout, loadoutClause, loadoutClauseFor, loadoutNames, weaponsInLoadout } from './loadoutText';
+import { weaponsOfChoice } from './optionWeapons';
 import { modelsCarrying, swapCopiesPerModel } from './swapPool';
+import { squadAndLeader } from './weaponLedger';
 export { loadoutClause, loadoutClauseFor } from './loadoutText';
 import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 import { CHAOS_MARKS_GOD_STUBS } from '../types/keywords';
@@ -179,38 +180,6 @@ export function isOptionAvailable(
   return cond.type === 'instanceOf' ? has : !has;
 }
 
-/**
- * Split the item list of a loadout clause ("Bolt pistol; Frag grenades; Krak grenades") into names.
- *
- * The author separates them with ";", with "and", and on 13 datasheets with a plain comma — the
- * Outrider Bikes sheet writes "Onslaught gatling cannon, Twin bolt rifle", which read as a single
- * name matched no weapon at all, so the Invader-Quad's gear could never be attributed to it.
- * Checked first: no weapon anywhere in the game has a comma in its name, so this cannot split one.
- * Kept in one place because five call sites parse these clauses and drifted regexes here are silent
- * — a name that fails to match simply attributes nothing.
- */
-export function splitLoadoutClause(text: string): string[] {
-  return text.split(/;|,|\band\b/i).map(s => s.trim()).filter(Boolean);
-}
-
-/**
- * Split a clause AND resolve each item to the weapon it names.
- *
- * The author writes loadouts in the plural — "Frag grenades" — while the weapon row is singular,
- * so 160 clause items across the game matched no weapon at all and were swept up as unattributed
- * kit onto the squad's first row. That is why an Indomitus Sword Brother, whose entire printed
- * loadout is "Frag grenades; Krak grenades", got no row of its own.
- *
- * The looser comparison (`flatName`: plural either way, hyphens, both apostrophes) is only tried when the exact name matches nothing. An item that
- * still matches nothing (a multi-profile parent like "Twin bolt rifle", or kit such as "Bionics")
- * comes back untouched, exactly as before.
- */
-export function resolveClauseItems(text: string, weapons: { name: string }[]): string[] {
-  const byLower = new Map<string, string>(), byFlat = new Map<string, string>();
-  for (const w of weapons) { byLower.set(w.name.toLowerCase(), w.name); byFlat.set(flatName(w.name), w.name); }
-  // "2 Bolt pistols" names the Bolt pistol; how many each model has is `weaponCopiesPerModel`'s to say.
-  return splitLoadoutClause(text).map(item => byLower.get(item.toLowerCase()) ?? byFlat.get(flatName(item)) ?? byFlat.get(flatName(withoutCount(item))) ?? item);
-}
 
 
 /**
@@ -219,25 +188,18 @@ export function resolveClauseItems(text: string, weapons: { name: string }[]): s
  * pointed at. The picker used to list every weapon on the datasheet, so a Champion who only carries a Bolter and a
  * Chainsword was offered the squad's Flamer, Heavy bolter and Plasma gun (Discord, 2026-10-11).
  *   - unit-wide access: what the unit carries after its options (`weaponsToShow`);
- *   - champion-only access: that model's own loadout clause (its name, else the promoted model's, else the shared
- *     "Every model is equipped with:") plus the weapons it bought from the Armory.
+ *   - champion-only access: what that model starts with or got from the unit's options and has not traded away (weaponLedger.ts), plus the weapons it
+ *     bought from the Armory.
  */
 export function armoryWeaponTargets(unit: Unit, item: RosterEntry, profile: ResolvedProfile): Weapon[] {
-  const base = (n: string) => n.split(' - ')[0].replace(/\s*\([^)]*\)\s*$/, '').trim().toLowerCase();
   const championOnly = !unitHasArmoryAccess(unit) &&
     (!!championHasArmoryAccess(unit) || unit.option_groups.some(g => g.variant_link && /armory/i.test(g.header)));
   if (!championOnly) return profile.weaponsToShow;
-  const active = getActiveVariant(item, unit);
   const model = profile.variantActive && profile.variant ? profile.variant : getBuiltInChampion(unit);
   if (!model) return profile.weaponsToShow;
-  const names = [model.name, ...(active ? [getPromotedModel(unit, active).name] : [])];
-  let clause: string | undefined;
-  for (const n of names) { clause = loadoutClause(unit, n); if (clause) break; }
-  if (!clause) clause = loadoutByModel(unit).match(/equipped with:\s*([^.]+)\./i)?.[1];
-  if (!clause) return profile.weaponsToShow;
-  const carried = new Set(resolveClauseItems(clause, unit.weapons).map(base));
-  const bought = new Set((item.armory ?? []).filter(a => a.section === 'weapons').map(a => base(a.itemName)));
-  const out = profile.weaponsToShow.filter(w => carried.has(base(w.name)) || bought.has(base(w.name)));
+  const his = squadAndLeader(unit, item, profile.modelsToShow.filter(m => m !== model).map(m => m.name), model.name, [...unit.weapons, ...profile.weaponsToShow]).leader;
+  const bought = new Set((item.armory ?? []).filter(a => a.section === 'weapons').map(a => wkey(a.itemName)));
+  const out = profile.weaponsToShow.filter(w => his.holds.has(wkey(w.name)) || bought.has(wkey(w.name)));
   return out.length ? out : profile.weaponsToShow;
 }
 
@@ -256,13 +218,6 @@ export function computeWeaponsToShow(weapons: Weapon[], unit: Unit, item: Roster
   // blastgun"), so match a choice against the weapon name BEFORE the " - " profile suffix.
   const baseName = (n: string) => n.split(' - ')[0];
 
-  // Normalised key for linking an option choice to the weapon it grants. Beyond the " - profile"
-  // strip above, drop a "(profile)" suffix, a leading count word/number ("two", "2", "a pair of")
-  // and a trailing plural "s", then lowercase. Without this, multi-profile weapons named with
-  // parentheses ("Plasma gun (Standard)") and count-phrased swap choices ("two Entropy cannons"
-  // -> weapon "Entropy cannon") never match their choice, so the weapon is treated as a fixed
-  // default and rendered in the live profile even when it was never bought (phantom weapon).
-  const wkey = (n: string) => withoutCount(baseName(n).replace(/\s*\([^)]*\)\s*$/, '').trim().toLowerCase()).replace(/s$/, '');
 
   // Map each weapon (by normalised key) granted by an option choice to the choice name(s) that
   // unlock it. Compound choices ("Chainsword & Laspistol") are split so both weapons are
@@ -296,30 +251,8 @@ const optionalWeapons = new Map<string, Set<string>>();
       continue;
     }
     for (const c of g.choices) {
-      // "with" joins a bundle exactly as "&" and "and" do — Grey Knights' Dreadnought is "Must be
-      // equipped with two of the following: Dreadnought close combat weapon WITH Storm bolter",
-      // two separate weapon rows, and the Orks write their grot-gunner mounts the same way
-      // ("Kustom mega-blasta with grot gunner", "Big shoota with Grot Gunner"). Without it those
-      // five weapons were claimed by no choice and rendered on every model for free. Safe because
-      // of the guard immediately below: a choice whose FULL name is itself a weapon row is never
-      // split, which is what protects the Tyranids' "Twin devourer with brainleech worms".
-      // "with" joins a bundle exactly as "&" and "and" do: Grey Knights' Dreadnought must be
-      // equipped with two of a list whose cheapest entry is "Dreadnought close combat weapon WITH
-      // Storm bolter" — two separate weapon rows. Without this the Storm bolter was claimed by no
-      // choice, so it counted as a fixed default and appeared on every Dreadnought for free.
-      // Safe because of the guard immediately below: a choice whose FULL name is itself a weapon
-      // row is never split, which is what protects the Tyranids' "Twin devourer with brainleech
-      // worms" and "Twin deathspitter with slimer maggots".
-      const rawParts = c.name.split(/\s*(?:&|\band\b|\bwith\b)\s*/i).filter(Boolean);
-      // A choice whose FULL name is a weapon row in its own right is ONE weapon, not a bundle, so
-      // it must not also be split. The Tyranid "Lash whip and Bonesword" has its own profile
-      // (Deadly(5+), Quick(+1)), and splitting it linked the separate "Boneswords" row — different
-      // weapon, different abilities — to the same choice, so buying the lash whip printed a pair
-      // of boneswords nobody had. Reported on the Warrior Brood; the Tyranid Prime had it too.
-      // Swept first: of the 57 compound choice names in the game these are the only two where the
-      // full name is a weapon row AND a part resolves to another one, so nothing else changes.
-      const parts = unit.weapons.some(w => wkey(w.name) === wkey(c.name)) ? [] : rawParts;
-      for (const part of parts.length > 1 ? [c.name, ...parts] : [c.name]) {
+      // What the choice names (utils/weaponName.ts): a bundle is cut in its weapons, a name that is a weapon of its own never is.
+      for (const key of weaponsInChoice(unit.weapons, c.name).keys()) {
         // A choice that just re-buys an ADDITIONAL copy of a weapon the unit is already
         // equipped with by default (e.g. Chaos Rhino's base "Combi-bolter" vs. its separate
         // "May be equipped with one of the following: Combi-flamer/Combi-bolter/Combi-melta"
@@ -329,25 +262,9 @@ const optionalWeapons = new Map<string, Set<string>>();
         // Bubonic axe/Power fist swapping out Balesword) must still be tracked as optional here
         // even though the group has a `replaces` link, since this map is what hides THEM (the
         // new weapon) until bought; `replaces` only handles removing the OLD weapon, separately.
-        if (!g.replaces?.length && loadoutNames(unit.equipped_with, part)) continue;
-        // A choice can name the CREW as well as the gun ("Kustom mega-blasta with grot gunner",
-        // "Twin-linked Big shoota with Grot Gunner") while the weapon row is just the gun. Try the
-        // full name first, and only if nothing matches fall back to the name without that trailing
-        // qualifier — otherwise the option never links to its weapon and the gun is treated as a
-        // fixed default, shown on the datasheet whether or not it was ever bought.
-        const full = wkey(part);
-        const stripped = full.replace(/\s+with\s+.+$/, '');
-        // Only fall back when the stripped name isn't itself part of the base loadout: a choice
-        // reading "Big shoota with Grot Gunner" must not hide a Big shoota the model already
-        // carries as standard.
-        const candidates = stripped !== full && !unit.equipped_with?.toLowerCase().includes(stripped)
-          ? [full, stripped] : [full];
-        for (const pk of candidates) {
-          if (!unit.weapons.some(w => wkey(w.name) === pk)) continue;
-          if (!optionalWeapons.has(pk)) optionalWeapons.set(pk, new Set());
-          optionalWeapons.get(pk)!.add(c.name);
-          break;
-        }
+        if (!g.replaces?.length && loadoutNames(unit.equipped_with, key)) continue;
+        if (!optionalWeapons.has(key)) optionalWeapons.set(key, new Set());
+        optionalWeapons.get(key)!.add(c.name);
       }
       // A choice's effect can grant a weapon under a COMPLETELY DIFFERENT name than the choice
       // itself (Necron Cryptek: choice "Astromancer" grants weapon "Staff of Time" via
@@ -374,22 +291,12 @@ const optionalWeapons = new Map<string, Set<string>>();
   // sprayer, only when upgraded to Foul Blightspawn). Tie it to the choice like any optional weapon,
   // and remember it so the "always show if in equipped_with" rule below skips it.
   const conditionalGrantWeapons = new Set<string>();
-  if (unit.equipped_with) {
-    const allChoiceNames = new Set(unit.option_groups.flatMap(g => g.choices.map(c => c.name)));
-    for (const m of unit.equipped_with.matchAll(/\bAn?\s+([^.]+?)\s+is additionally equipped with:\s*([^.]+)\./gi)) {
-      const who = m[1].trim();
-      if (!allChoiceNames.has(who)) continue;
-      for (const wname of resolveClauseItems(m[2], unit.weapons)) {
-        const bn = baseName(wname);
-        if (!unit.weapons.some(w => baseName(w.name) === bn)) continue;
-        conditionalGrantWeapons.add(bn);
-        // optionalWeapons is read back with wkey(), so it must be WRITTEN with wkey() too —
-        // keying by baseName here meant the lookup never matched and every "additionally equipped
-        // with" weapon was treated as a fixed default, shown on the datasheet from the start.
-        const ck = wkey(bn);
-        if (!optionalWeapons.has(ck)) optionalWeapons.set(ck, new Set());
-        optionalWeapons.get(ck)!.add(who);
-      }
+  for (const who of new Set(unit.option_groups.flatMap(g => g.choices.map(c => c.name)))) {
+    for (const w of weaponsInLoadout(unit.weapons, additionalLoadout(unit, who))) {
+      conditionalGrantWeapons.add(baseName(w.name));
+      const ck = wkey(w.name);
+      if (!optionalWeapons.has(ck)) optionalWeapons.set(ck, new Set());
+      optionalWeapons.get(ck)!.add(who);
     }
   }
 
@@ -405,8 +312,7 @@ const optionalWeapons = new Map<string, Set<string>>();
       for (const c of g.choices) {
         const granted = [...(g.effect?.grants_weapons ?? []), ...(c.effect?.grants_weapons ?? [])];
         if (granted.length === 0) continue;
-        const esc = String(c.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const clause = unit.equipped_with.match(new RegExp(`\\bAn?\\s+${esc}\\s+is equipped with:\\s*([^.]+)(?:\\.|$)`, 'i'))?.[1];   // the last sentence may have no full stop
+        const clause = loadoutClause(unit, c.name);
         if (!clause) continue;
         for (const gw of granted) {
           if (!unit.weapons.some(w => baseName(w.name) === baseName(gw))) continue;
@@ -438,9 +344,7 @@ const optionalWeapons = new Map<string, Set<string>>();
     // that had taken none of them — hence the shared matcher.
     const equipText = loadoutClause(unit, m.name);
     if (!equipText) continue;
-    for (const name of resolveClauseItems(equipText, unit.weapons)) {
-      zeroCountModelWeapons.add(name);
-    }
+    for (const w of weaponsInLoadout(unit.weapons, equipText)) zeroCountModelWeapons.add(w.name);
   }
   // A weapon the absent model SHARES with a model that IS present stays on the profile. The
   // Corsair Voidscarred specialists each carry a Plasma grenade, and so does every Voidscarred and
@@ -450,9 +354,7 @@ const optionalWeapons = new Map<string, Set<string>>();
     for (const m of unit.models) {
       const present = (item.modelSizes?.[m.name] ?? m.min) > 0;
       if (!present) continue;
-      for (const name of resolveClauseItems(loadoutClause(unit, m.name, true) ?? '', unit.weapons)) {
-        zeroCountModelWeapons.delete(name);
-      }
+      for (const w of weaponsInLoadout(unit.weapons, loadoutClause(unit, m.name, true))) zeroCountModelWeapons.delete(w.name);
     }
   }
 
@@ -503,9 +405,7 @@ const optionalWeapons = new Map<string, Set<string>>();
          */
         const soldSeparately = unit.option_groups.some(og =>
           !(og.replaces ?? []).some(r => wkey(r) === wkey(name))
-          && (og.choices ?? []).some(c => String(c.name)
-            .split(/\s*(?:&|\band\b)\s*/i)
-            .some(part => wkey(part.trim()) === wkey(name))));
+          && og.choices.some(c => weaponsInChoice(unit.weapons, c.name).has(wkey(name))));
         if (soldSeparately) continue;
         variantOnlyWeapons.add(name);
       }
@@ -597,38 +497,19 @@ const optionalWeapons = new Map<string, Set<string>>();
       if (choice) selectedChoiceNames.add(choice.name);
     }
   }
-  // Weapons in a `replaces` list that ALSO appear in the selected choice name are net-kept
-  // (e.g. "Power glaive & Shuriken pistol" replaces [Diresword, Shuriken pistol] but keeps
-  // Shuriken pistol — it appears in both the replaces list and the chosen name). Don't mark
-  // these as replaced.
+  // What a chosen option hands over stays, whoever traded it away: "Power glaive & Shuriken pistol" replaces the Diresword and the Shuriken pistol and
+  // gives the pistol back, and a Leman Russ that trades its hull Heavy bolter for a Lascannon and then buys "two Heavy bolters" has two (GH#152).
   const keptByChoice = new Set<string>();
   for (const [gi, ch] of Object.entries(item.optionQty ?? {})) {
     const g = unit.option_groups[Number(gi)];
-    if (!g?.choices?.length) continue;
     for (const [ci, qty] of Object.entries(ch)) {
-      if (!qty || ci === '__inline') continue;
-      const choice = g.choices[parseInt(ci)];
-      if (!choice) continue;
-      for (const part of choice.name.split(/\s*(?:&|\band\b)\s*/i).map(s => s.trim())) {
-        if (g.replaces?.includes(part)) { keptByChoice.add(part); continue; }
-        // A weapon one group swapped away is NOT gone if a DIFFERENT group's selected choice hands
-        // it back. A Leman Russ that trades its hull Heavy bolter for a Lascannon and then buys the
-        // "two Heavy bolters" sponsons ended up with no Heavy bolter at all: one group said
-        // "replaced" and nothing asked whether the player had since bought two more (GH#152). The
-        // choice's own multiplier and plural are stripped so "two Heavy bolters" reaches the
-        // weapon row "Heavy bolter".
-        const bare = withoutCount(part).trim().toLowerCase();
-        const hit = unit.weapons.find(w => {
-          const b = baseName(w.name).toLowerCase();
-          return b === bare || b + 's' === bare;
-        });
-        if (hit) keptByChoice.add(baseName(hit.name));
-      }
+      const choice = qty && ci !== '__inline' ? g?.choices[Number(ci)] : undefined;
+      if (choice) for (const key of weaponsOfChoice(unit, unit.weapons, g, choice).keys()) keptByChoice.add(key);
     }
   }
   const replacedWeaponNames = new Set<string>();
   for (const [name, qty] of replacedWeaponQty) {
-    if (qty >= (replacedWeaponThreshold.get(name) ?? swapsToEmpty.get(name) ?? item.size) && !keptByChoice.has(name)) {
+    if (qty >= (replacedWeaponThreshold.get(name) ?? swapsToEmpty.get(name) ?? item.size) && !keptByChoice.has(wkey(name))) {
       replacedWeaponNames.add(name);
     }
   }

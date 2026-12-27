@@ -14,21 +14,20 @@ const ok = (c: boolean, m: string) => { if (!c) { failed++; console.log('FAIL', 
 (async () => {
   const data: any = await (FACTION_LOADERS as any).imperial_guard();
   const u = data.units['Penal Legion Squad'];
-  const counts = (size: number, ci: number) => {
+  const counts = (size: number, ci: number, buys?: string) => {
     const r: any = resolveUnitProfile(
-      { id: 'e', unitName: 'Penal Legion Squad', slot: u.slot, size, mark: null, traits: [], optionQty: { 0: { [ci]: 1 } }, armory: [], powers: [], prayers: [], pacts: [], modelSizes: null } as any,
+      { id: 'e', unitName: 'Penal Legion Squad', slot: u.slot, size, mark: null, traits: [], optionQty: { 0: { [ci]: 1 } }, armory: buys ? [{ id: 'a', section: 'weapons', itemName: buys, points: 1 }] : [], powers: [], prayers: [], pacts: [], modelSizes: { 'Penal Legionnaire': size - 1, 'Penal Custodian': 1 } } as any,
       u, { ...useArmyStore.getState(), data, traitPool: [] } as any, data);
     const m = new Map<string, number>();
-    for (const g of r.weaponGroups) for (const w of g.weapons) m.set(`${g.label}|${w.name}`, g.countOverrides?.get(w.name) ?? g.count);
+    for (const g of r.weaponGroups) for (const w of g.weapons) { const n = g.countOverrides?.get(w.name) ?? g.count; m.set(`${g.label}|${w.name}`, n); m.set(w.name, (m.get(w.name) ?? 0) + n); }
     return m;
   };
-  for (const size of [10, 15]) {
-    const lg = counts(size, 1);
-    ok(lg.get('Penal Legionnaire|Lasgun') === size - 1, `size ${size}, Lasgun: ${size - 1} on the Legionnaires`);
-    ok(lg.get('Penal Custodian|Lasgun') === 1, `size ${size}, Lasgun: 1 on the Custodian (not 2)`);
-    const cp = counts(size, 0);
-    ok(cp.get('Penal Legionnaire|Close combat weapon') === size - 1 && cp.get('Penal Legionnaire|Las pistol') === size - 1, `size ${size}, CCW + Las pistol: ${size - 1} each`);
-    ok(cp.get('Penal Custodian|Close combat weapon') === 1 && cp.get('Penal Custodian|Las pistol') === 1, `size ${size}, CCW + Las pistol: 1 each on the Custodian`);
+  const picks: [number, string[]][] = [[1, ['Lasgun']], [0, ['Close combat weapon', 'Las pistol']]];
+  for (const size of [10, 15]) for (const [ci, weapons] of picks) for (const w of weapons) {
+    ok(counts(size, ci).get(w) === size, `size ${size}: ${size}x ${w}, one for every model`);
+    // With something of his own the Custodian has a row of his own: 9 and 1, never 1 and 2.
+    const apart = counts(size, ci, 'Chainsword');
+    ok(apart.get(`Penal Custodian|${w}`) === 1 && apart.get(w) === size, `size ${size}, the Custodian buys a Chainsword: 1x ${w} on his row, ${size - 1} on the others`);
   }
   console.log(failed ? `${failed} FAILED` : 'all passed');
   process.exit(failed ? 1 : 0);

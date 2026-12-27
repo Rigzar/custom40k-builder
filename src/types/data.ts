@@ -70,12 +70,8 @@ export interface Choice {
   /** Stat/type/ability effects active only while this choice is selected (ki-parser-02). */
   effect?: OptionEffect;
   /**
-   * Promotes the model to a `variant_models` entry when THIS SPECIFIC choice (not the whole
-   * group) is selected — e.g. Necrons Cryptek's 5-choice "one of the following" specialisation
-   * group, where only "Dynasty Scion" swaps the profile (the other 4 are plain ability grants).
-   * Distinct from `OptionGroup.variant_link`, which is for single-toggle promotion groups
-   * (choices:[], inline_pts set, e.g. Lord→Overlord) with no sibling choices to exclude.
-   * Must match a unit.variant_models[].name. getActiveVariant() (engine/points.ts) checks both.
+   * The `variant_models` entry this choice turns the model into, when it is NOT called like the choice. A choice with the name of one is that model
+   * without saying so here (engine/points.ts, choiceVariant). `OptionGroup.variant_link` is for the tick-box promotions (Lord -> Overlord).
    */
   variant_link?: string;
   /**

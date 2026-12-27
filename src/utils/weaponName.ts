@@ -1,4 +1,4 @@
-import { withoutCount } from './numberWords';
+import { leadingCount, withoutCount } from './numberWords';
 /**
  * Splitting a weapon name into its base weapon and its firing mode.
  *
@@ -76,6 +76,28 @@ export function weaponKey(name: string): string {
 }
 
 /**
+ * The pieces an option's name is made of: "Las pistol and power sword" -> both. "with" joins a bundle like "and" ("Dreadnought close combat weapon
+ * with Storm bolter"), and "in-built" is a word of the sheet, not of the weapon ("Leviathan siege claws with in-built Melta").
+ */
+export const choiceParts = (choiceName: string): string[] =>
+  choiceName.split(/\s*(?:&|\band\b|\bwith\b)\s*/i).map(x => x.replace(/^in-built\s+/i, '').trim()).filter(Boolean);
+
+/**
+ * The weapons an option's name hands over, by `weaponKey`, and how many copies of each: "2 Lascannons and 2 Twin heavy bolter" -> 2 and 2. A name that
+ * is a weapon of its own ("Lash whip and Bonesword", "Twin devourer with brainleech worms") is asked for first and is never cut in two.
+ */
+export function weaponsInChoice(weapons: { name: string }[], choiceName: string): Map<string, number> {
+  const known = new Set(weapons.map(w => weaponKey(w.name))), out = new Map<string, number>();
+  const add = (text: string): boolean => {
+    const key = weaponKey(text);
+    if (known.has(key)) out.set(key, (out.get(key) ?? 0) + leadingCount(text));
+    return known.has(key);
+  };
+  if (!add(choiceName)) choiceParts(choiceName).forEach(add);
+  return out;
+}
+
+/**
  * Resolve an option choice's display name to one or more weapon profiles from the unit's weapons[]: exact matches,
  * multi-profile weapons ("Plasma gun" -> "Plasma gun - Standard" / "- Overcharged"), the same weapon spelled with
  * other capitals, a count or a plural ("Two Grot bomms" -> "Grot bomm"), and compound choices ("X and Y" / "X & Y").
@@ -90,9 +112,7 @@ export function resolveChoiceWeapons<W extends { name: string }>(weapons: W[], c
   const key = weaponKey(choiceName);
   const loose = weapons.filter(w => weaponKey(w.name) === key);
   if (loose.length > 0) return { weapons: loose, compound: false };
-  // "with" joins a bundle like "and" ("Dreadnought close combat weapon with Storm bolter"), and "in-built" is a word of the sheet,
-  // not of the weapon ("Leviathan siege claws with in-built Melta").
-  const parts = choiceName.split(/\s*(?:&|\band\b|\bwith\b)\s*/i).map(x => x.replace(/^in-built\s+/i, '')).filter(Boolean);
+  const parts = choiceParts(choiceName);
   if (parts.length > 1) {
     const resolved = parts.map(p => resolveChoiceWeapons(weapons, p));
     if (resolved.every(r => r.weapons.length > 0)) {

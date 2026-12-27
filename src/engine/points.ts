@@ -6,7 +6,7 @@ import { hasAllMarksVariant } from './marks';
 import { getDeploymentUpgrade, unitMayTakeDeploymentUpgrade, deploymentUpgradeCost } from './deploymentUpgrades';
 import { expandWholeUnitChoices } from './swapPool';
 import { effectiveKeywords } from './keywords';
-import { weaponCopiesPerModel } from './equipMods';
+import { loadoutCopies } from './loadoutText';
 import { CHAOS_MARKS_GOD } from '../types/keywords';
 import { withOpenOptions } from './optionGate';
 
@@ -246,7 +246,7 @@ export function perOwnedWeaponCap(unit: Unit, item: RosterEntry, group: OptionGr
   if (!m || group.constraint?.type !== 'every' || !group.choices.length) return null;
   const name = m[1].trim().toLowerCase();
   if (!unit.weapons.some(w => w.name.toLowerCase() === name)) return null;
-  const carried = (unit.equipped_with ?? '').toLowerCase().includes(name) ? weaponCopiesPerModel(unit.equipped_with, m[1].trim()) : 0;
+  const carried = loadoutCopies(unit.equipped_with, m[1].trim());
   let total = carried * Math.max(1, item.size);
   unit.option_groups.forEach((other, oi) => {
     if (other === group) return;
@@ -273,6 +273,12 @@ export function variantPromotionCap(group: OptionGroup, size: number): number {
   return 1;
 }
 
+/** The model a choice turns the unit's model into: the line of the datasheet's profile table with the choice's name. Its price is the base model's plus the choice's. */
+export function choiceVariant(unit: Unit, choice: { name: string; variant_link?: string }): Model | undefined {
+  const name = (choice.variant_link ?? choice.name).toLowerCase();
+  return unit.variant_models?.find(v => v.name.toLowerCase() === name);
+}
+
 function getActiveVariant(item: RosterEntry, unit: Unit): ActiveVariant | null {
   for (const [gi, g] of unit.option_groups.entries()) {
     const qty = item.optionQty?.[gi];
@@ -283,12 +289,9 @@ function getActiveVariant(item: RosterEntry, unit: Unit): ActiveVariant | null {
       if (cap < 1) return null;
       return { variant, group: g, count: Math.max(1, Math.min(Number(qty['__inline']) || 1, cap)) };
     }
-    // Per-choice variant_link: a multi-choice group (e.g. Necrons Cryptek's 5-way "one of the
-    // following" specialisation pick) where only ONE named choice promotes the model to its
-    // own variant profile; sibling choices in the same group are plain ability grants.
+    // "Must be upgraded to one of the following: Foul Blightspawn, Tallyman ...": a choice with a statline of its own on the datasheet is that model.
     for (const [ci, choice] of g.choices.entries()) {
-      if (!choice.variant_link || !qty?.[ci]) continue;
-      const variant = unit.variant_models.find(v => v.name === choice.variant_link) ?? null;
+      const variant = qty?.[ci] ? choiceVariant(unit, choice) : undefined;
       if (variant) return { variant, group: g, count: 1 };
     }
   }
@@ -298,7 +301,7 @@ function getActiveVariant(item: RosterEntry, unit: Unit): ActiveVariant | null {
 /** The base model group a variant promotes from — derived from the option group's own
  * wording ("One Traitor Guardsman may be promoted to…") rather than array position, since
  * the promoted group isn't always last in `unit.models` (e.g. Traitor Guard's Ogryn group). */
-function getPromotedModel(unit: Unit, active: ActiveVariant): Model {
+function getPromotedModel(unit: Unit, active: Pick<ActiveVariant, 'variant' | 'group'>): Model {
   const { variant, group } = active;
   // Prefer the most specific (longest name) match — e.g. "Grey Hunter Pack Leader" over
   // "Grey Hunter" when both are substrings of the option-group header.
@@ -423,10 +426,8 @@ export function computeUnitPoints(item: RosterEntry, unit: Unit, archetype: stri
         continue;
       }
       const choice = g.choices[parseInt(ci)];
-      // A choice with its own `variant_link` (e.g. Cryptek's "Dynasty Scion") is already fully
-      // priced by `variant.points` in the `active` branch above — adding its own choice.points
-      // here would double-charge it.
-      if (choice?.variant_link && active) continue;
+      // A choice that is a model of its own is already priced by `variant.points` in the `active` branch above.
+      if (choice && active && choiceVariant(unit, choice) === active.variant) continue;
       // A choice-level `per_model` multiplies exactly like the group-level one. Both mean "this
       // one purchase covers the whole unit and is priced by headcount", which is what the Tyranid
       // Armory's own footnote says ("Point costs are paid per model") and what the author's worked

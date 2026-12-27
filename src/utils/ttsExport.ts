@@ -4,6 +4,8 @@ import type { FactionData, Power, Unit, Weapon } from '../types/data';
 import type { RosterEntry } from '../types/army';
 import { carriersOf, gainsOf, sameWeapon } from '../lib/weaponRows';
 import { resolveUnit } from '../engine/points';
+import { loadoutNames } from '../engine/loadoutText';
+import { weaponBaseName, weaponKey, weaponsInChoice } from './weaponName';
 import { resolveUnitProfile, findArmoryItem, type WeaponGroup, type ResolvedProfile } from '../engine/resolver';
 import { linesOfGroup, modelStats, profileRows, rowWards } from '../lib/modelStats';
 import { GENERAL_DISCIPLINES } from '../data/generalDisciplines';
@@ -110,7 +112,6 @@ function lookupAll(names: string[] | undefined, pools: Power[][]): Power[] {
 }
 
 const slug = (n: string) => n.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'weapon';
-const bareName = (n: string) => n.split(' - ')[0].replace(/\s*\([^)]*\)\s*$/, '').trim().toLowerCase();
 
 interface Loadout { name: string; count: number; weapons: { w: Weapon; copies: number }[] }
 
@@ -137,19 +138,17 @@ function splitGroup(g: WeaponGroup, n: number, unit: Unit, label: string, notes:
   if (!variable.length) return [{ name: label, count: n, weapons: asRows(shared) }];
 
   // The option choices that can put a weapon on a model, and the weapons each one takes away.
-  const choiceParts = (c: { name: string }) => c.name.split(/\s*(?:&|\band\b)\s*/i).map(x => x.trim()).filter(Boolean);
   const choiceOf = (w: Weapon) => {
     for (const og of unit.option_groups ?? []) for (const c of og.choices ?? [])
-      if (choiceParts(c).some(pt => pt.toLowerCase() === bareName(w.name))) return { og, c };
+      if (weaponsInChoice(unit.weapons, c.name).has(weaponKey(w.name))) return { og, c };
     return null;
   };
   // Kit named in the unit's own "equipped with" sentence comes standard, even when a choice also mentions it.
-  const standardText = (unit.equipped_with ?? '').toLowerCase();
   // The copies somebody improved (engine/weaponShares.ts) are in his hands in place of the plain ones.
   const improved = (w: Weapon) => !!w.carried && !w.carried.plain;
   // A weapon bought from the Armory is its buyer's as well, not what the rest of the squad is left with.
   const extra = (w: Weapon) => improved(w) || !!w.fromArmory;
-  const added = variable.filter(w => extra(w) || (choiceOf(w) && !standardText.includes(bareName(w.name))));
+  const added = variable.filter(w => extra(w) || (choiceOf(w) && !loadoutNames(unit.equipped_with, weaponBaseName(w.name))));
   const base = variable.filter(w => !choiceOf(w) && !extra(w));       // the weapons that got REDUCED by a swap
 
   // Rows that are profiles of one weapon ("Plasma gun - Standard" / "- Overcharged"), and weapons
@@ -158,12 +157,12 @@ function splitGroup(g: WeaponGroup, n: number, unit: Unit, label: string, notes:
   const find = (w: Weapon): Weapon => { let r = w; while (parent.get(r) && parent.get(r) !== r) r = parent.get(r)!; return r; };
   const union = (x: Weapon, y: Weapon) => { const rx = find(x), ry = find(y); if (rx !== ry) parent.set(rx, ry); };
   for (const w of added) {
-    const twin = added.find(x => x !== w && (sameWeapon(x, w) || (improved(x) && improved(w) && bareName(x.name) !== bareName(w.name) && !choiceOf(x) && !choiceOf(w))) && countOf(x) === countOf(w));
+    const twin = added.find(x => x !== w && (sameWeapon(x, w) || (improved(x) && improved(w) && weaponKey(x.name) !== weaponKey(w.name) && !choiceOf(x) && !choiceOf(w))) && countOf(x) === countOf(w));
     if (twin) union(w, twin);
     const ch = choiceOf(w);
     if (ch) {
-      const parts = choiceParts(ch.c);
-      if (parts.length > 1) for (const pt of parts) { const m = added.find(x => bareName(x.name) === pt.toLowerCase()); if (m) union(w, m); }
+      const parts = weaponsInChoice(unit.weapons, ch.c.name);
+      if (parts.size > 1) for (const key of parts.keys()) { const m = added.find(x => weaponKey(x.name) === key); if (m) union(w, m); }
     }
   }
   const bundles = new Map<Weapon, Weapon[]>();
@@ -174,9 +173,9 @@ function splitGroup(g: WeaponGroup, n: number, unit: Unit, label: string, notes:
   for (const ws of bundles.values()) {
     const k = Math.min(...ws.map(countOf));
     used += k;
-    const replaced = new Set((choiceOf(ws[0])?.og.replaces ?? []).map(r => bareName(r)));
+    const replaced = new Set((choiceOf(ws[0])?.og.replaces ?? []).map(r => weaponKey(r)));
     // With no `replaces` on the option, drop the base weapons cut by exactly this many models.
-    const dropped = (w: Weapon) => ws.some(x => bareName(x.name) === bareName(w.name)) || (replaced.size ? replaced.has(bareName(w.name)) : countOf(w) === n - k);
+    const dropped = (w: Weapon) => ws.some(x => weaponKey(x.name) === weaponKey(w.name)) || (replaced.size ? replaced.has(weaponKey(w.name)) : countOf(w) === n - k);
     // Named after the OPTION taken ("Combi-flamer"), not after every sub-profile row it brought.
     const optName = [...new Set(ws.map(w => choiceOf(w)?.c.name ?? w.name.split(' - ')[0]))].join(' + ');
     out.push({ name: optName, count: k,
@@ -189,7 +188,7 @@ function splitGroup(g: WeaponGroup, n: number, unit: Unit, label: string, notes:
   }
   out.sort((x, y) => x.count - y.count);
   if (used < n) {
-    const baseNames = [...new Set(base.map(w => bareName(w.name)))];
+    const baseNames = [...new Set(base.map(w => weaponKey(w.name)))];
     out.push({ name: baseNames.length ? base.map(w => w.name.split(' - ')[0]).filter((v, i, arr) => arr.indexOf(v) === i).join(' + ') : (out.length ? 'Standard' : label),
       count: n - used, weapons: [...asRows(shared), ...asRows(base)] });
   }

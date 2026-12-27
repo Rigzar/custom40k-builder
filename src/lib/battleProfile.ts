@@ -14,6 +14,7 @@ import type { RosterEntry } from '../types/army';
 import { ascendedKeywordLine } from '../engine/slotOverrides';
 import { hasAllMarksVariant } from '../engine/marks';
 import { dropRemovedAbilities, removedAbilityNames } from '../engine/weaponGroups';
+import { weaponKey, weaponsInChoice } from '../utils/weaponName';
 import type { UpgradeLines } from './upgradeGroups';
 import { carriersOf, gainsOf } from './weaponRows';
 import { championHasArmoryAccess, hasDirectArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
@@ -65,17 +66,12 @@ function hiredSpecialistsOnly(u: Unit, item: RosterEntry): (line: string) => boo
  * `withOffers` keeps the lines of a tick-box upgrade that is not ticked: the builder's card explains what the box gives.
  */
 export function ownAbilityLines(u: Unit, item: RosterEntry, rp: Pick<BattleProfileInput, 'weaponsToShow' | 'injectedAbilities' | 'effectivePsyker' | 'psykerGroupIdx' | 'upgradeLines'>, withOffers = false): string[] {
-  const shownWeaponBases = new Set(rp.weaponsToShow.map(w => w.name.split(' - ')[0]));
+  const shownWeapons = new Set(rp.weaponsToShow.map(w => weaponKey(w.name)));
   const unselectedOptionalWeapons = new Set<string>();
   const allChoiceAbilityTexts = new Set<string>();
   for (const g of u.option_groups ?? []) {
     for (const c of g.choices ?? []) {
-      const parts = c.name.split(/\s*(?:&|\band\b)\s*/i).filter(Boolean);
-      for (const part of (parts.length > 1 ? parts : [c.name])) {
-        if ((u.weapons ?? []).some(w => w.name.split(' - ')[0] === part) && !shownWeaponBases.has(part)) {
-          unselectedOptionalWeapons.add(part.toLowerCase());
-        }
-      }
+      for (const key of weaponsInChoice(u.weapons ?? [], c.name).keys()) if (!shownWeapons.has(key)) unselectedOptionalWeapons.add(key);
       for (const ab of (c.abilities ?? [])) allChoiceAbilityTexts.add(ab.toLowerCase());
     }
   }
@@ -89,7 +85,7 @@ export function ownAbilityLines(u: Unit, item: RosterEntry, rp: Pick<BattleProfi
     // The box is not the only way to become a psyker: a Mark of Tzeentch does it too, and then the line is the unit's own.
     const psykerByMark = label === 'psyker' && rp.effectivePsyker && rp.upgradeLines.offered.includes(ab);
     if (/^(?:\d+|-)$/.test(ab.trim()) || (out.has(ab) && !psykerByMark)) return false;
-    if (unselectedOptionalWeapons.has(label)) return false;
+    if (unselectedOptionalWeapons.has(weaponKey(label))) return false;
     if (allChoiceAbilityTexts.has(ab.toLowerCase()) && !selectedChoiceAbilityTexts.has(ab.toLowerCase())) return false;
     if (hasUnboughtPsykerOption && label === 'psyker') return false;
     return hired(ab);

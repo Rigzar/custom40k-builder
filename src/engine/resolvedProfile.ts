@@ -106,6 +106,8 @@ export interface ResolvedProfile {
    * (daemon weapons, Hunter-killer missile, etc.) — used to route them into the
    * built-in Champion's own weapon group when the unit gates Armory access to them. */
   armoryGrantedWeapons: string[];
+  /** Of those, what the Armory PURCHASES brought and how many copies, by row name (a Trait's gift and an option's weapon are not here). */
+  boughtWeapons: Map<string, number>;
   weaponTraitMap: Map<string, string[]>;
   /** Like weaponTraitMap, but for Character-only (p_char-priced) daemon weapon traits on a
    * squad that has a built-in Champion/Sergeant — these modify only the Champion's personal

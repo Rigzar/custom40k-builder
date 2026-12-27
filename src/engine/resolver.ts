@@ -1,6 +1,6 @@
 import { isAlliedEntry } from '../types/army';
 import type { StatMod } from '../lib/statPipeline';
-import type { RosterEntry, ArmyState } from '../types/army';
+import type { ArmorySelection, RosterEntry, ArmyState } from '../types/army';
 import { addRole, effectiveKeywords, entryHasKeyword, isSmLegionSupplementEntry, roleOfUpgrade } from './keywords';
 import { rulesGivenBy, withRuleText } from './namedRule';
 import type { Unit, Model, Weapon, FactionData, OptionEffect } from '../types/data';
@@ -27,7 +27,7 @@ import { smResolve } from './codex_space_marines/resolver';
 import { admechResolve } from './codex_adeptus_mechanicus/resolver';
 import { boughtAbilityLines, headerSwapped, itemNorm, tickLines, upgradeLines } from '../lib/upgradeGroups';
 import { equipTargetsModel } from '../lib/battleProfile';
-import { givesTheUnit, kitsOf } from './armoryCopies';
+import { armoryBuyers, givesTheUnit, kitsOf, reachesEveryBuyer } from './armoryCopies';
 import { expandWholeUnitChoices } from './swapPool';
 import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 import type { ChaosMark } from '../types/keywords';
@@ -45,7 +45,7 @@ import { CHAOS_MARKS_GOD } from '../types/keywords';
 import { soldToCharactersOnly } from './itemPrice';
 import { boughtWeaponBoosts, isNamedChoiceActive, allWeaponsWargearGrants, parseWeaponAbilityGrant, parseOptionLineGrants, PER_UNIT_OPTION_ALL_WEAPONS_ABILITY_GRANTS, getActiveExarchPowers } from './weaponBoosts';
 export type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
-export { findArmoryItem, isOptionAvailable, splitLoadoutClause, resolveClauseItems, loadoutClause, armoryWeaponTargets, computeWeaponsToShow } from './loadout';
+export { findArmoryItem, isOptionAvailable, loadoutClause, armoryWeaponTargets, computeWeaponsToShow } from './loadout';
 export { removedAbilityNames, dropRemovedAbilities, computeWeaponGroups } from './weaponGroups';
 export { addStrength, parseWeaponAbilityGrant } from './weaponBoosts';
 
@@ -306,7 +306,10 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // Patterns: "The model gains the 'X' weapon" (Kai), "The model gains a X" (Hunter-killer
   // missile), or a direct "weapons" section purchase (the item itself IS the weapon).
   const armoryGrantedWeapons: string[] = [];
-  const pushGrantedWeapon = (granted: import('../types/data').ArmoryItem) => {
+  // How many copies the Armory purchases put in the unit, by row name: one each, or one for every model when the purchase is paid for all of them.
+  const boughtWeapons = new Map<string, number>();
+  const copiesOf = (sel: ArmorySelection) => (reachesEveryBuyer(sel, findArmoryItem(data, sel, !!unit.is_vehicle), unit) ? Math.max(1, armoryBuyers(unit, item)) : 1);
+  const pushGrantedWeapon = (granted: import('../types/data').ArmoryItem, sel?: ArmorySelection) => {
     // A weapon the datasheet ALREADY lists (e.g. Plague Marines' "Plasma gun", also sold in the
     // Nurgle armoury for the Champion) must not be pushed a second time: the duplicate row would
     // render twice — once with the datasheet's wording, once with the armoury's — and, being
@@ -316,6 +319,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     // "<name> - <profile>" rows and never under its bare name.
     const record = (name: string) => {
       armoryGrantedWeapons.push(name);
+      if (sel) boughtWeapons.set(name, (boughtWeapons.get(name) ?? 0) + copiesOf(sel));
       return weapons.some(w => w.name === name);
     };
     if (granted.profiles && granted.profiles.length > 0) {
@@ -348,7 +352,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   for (const sel of item.armory) {
     if (sel.section === 'weapons') {
       const armItem = findArmoryItem(data, sel, !!unit.is_vehicle);
-      if (armItem) pushGrantedWeapon(armItem);
+      if (armItem) pushGrantedWeapon(armItem, sel);
       continue;
     }
     if (sel.section !== 'daemon_weapons' && sel.section !== 'equipment') continue;
@@ -376,7 +380,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
       : (gainsName && weaponPool.some(w => sameName(w.name, gainsName)) ? gainsName : null);
     if (!grantedName) continue;
     const granted = weaponPool.find(w => sameName(w.name, grantedName));
-    if (granted) pushGrantedWeapon(granted);
+    if (granted) pushGrantedWeapon(granted, sel);
   }
 
   // Armory items handed over by an army Trait (IG "Heavy Infantry" → Krak grenades + Plate
@@ -847,9 +851,10 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
       const own = ai ? pools.find(p => ((p[sel.section as keyof typeof p] ?? []) as import('../types/data').ArmoryItem[]).includes(ai)) : undefined;
       const find = (p?: (typeof pools)[number]) => ((p?.weapons ?? []) as import('../types/data').ArmoryItem[]).find(w => w.name.toLowerCase() === grantedName.toLowerCase());
       const granted = find(own) ?? find(data.armory_general) ?? pools.map(find).find(Boolean);
-      if (granted) pushGrantedWeapon(granted);
+      if (granted) { pushGrantedWeapon(granted, sel); continue; }
       // Not sold as a weapon anywhere, but the unit's own datasheet carries the row (the Death Guard's Death Cloud): buying the item switches that row on.
-      else if (weapons.some(w => w.name.toLowerCase() === grantedName.toLowerCase())) armoryGrantedWeapons.push(weapons.find(w => w.name.toLowerCase() === grantedName.toLowerCase())!.name);
+      const own_ = weapons.find(w => w.name.toLowerCase() === grantedName.toLowerCase());
+      if (own_) { armoryGrantedWeapons.push(own_.name); boughtWeapons.set(own_.name, (boughtWeapons.get(own_.name) ?? 0) + copiesOf(sel)); }
     }
   }
   // Marks the unit was GIVEN (a fixed one is already in its datasheet). A Black Crusade champion has the four gods' (Birdy, Discord 2026-11-19).
@@ -1078,7 +1083,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     isTzeentchPsyker, isOptionalPsyker, psykerGroupIdx, effectivePsyker, effectivePriest, madePsykerLine,
     isFavored: false,
     effectiveHasVetAbilities,
-    equippedWith, equippedWithNow: equippedWithAfterSwaps(unit, item), weapons, weaponsToShow: weapons, weaponGroups: [], attachedDrones: [], armoryGrantedWeapons, weaponTraitMap, championWeaponTraitMap, championBoostSelIds, chosenWeaponEffects,
+    equippedWith, equippedWithNow: equippedWithAfterSwaps(unit, item), weapons, weaponsToShow: weapons, weaponGroups: [], attachedDrones: [], armoryGrantedWeapons, boughtWeapons, weaponTraitMap, championWeaponTraitMap, championBoostSelIds, chosenWeaponEffects,
     injectedAbilities: choiceAbilities,
     upgradeLines: upgradeLines(unit, item),
     injectedRuleNotes: ruleNotes,

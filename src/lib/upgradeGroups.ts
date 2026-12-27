@@ -7,7 +7,8 @@
  * `upgradeLines` is now the only answer. A line belongs to an upgrade when:
  *  - its label is the name of a choice ("Weavefield crest: ..."), of one half of a bundle ("Navis heavy shotgun & Boarding shield"), or one of
  *    the two lines of a specialisation's label ("Datasmith" above "Cybertheurgy", GH#139);
- *  - it stands below a line that is only the name of a choice (Tyranid Norn: `Norn Emissary`, then its Psyker and Warp Barrier lines, GH#235);
+ *  - it stands below a line that is only the name of a choice (Tyranid Norn: `Norn Emissary`, then its Psyker and Warp Barrier
+ *    lines, GH#235), written with a colon or without (Foetid Virion: `Biologus Putrifier:`, then his three rules);
  *  - its label is what a tick-box option buys ("May take a Junka force field for +45 points.").
  * And a line leaves with the item a single model swapped away ("Can swap its Galatus shield...").
  */
@@ -79,7 +80,7 @@ export function upgradeLines(u: Sheet, item: Entry): UpgradeLines {
   const missing: string[] = [], offered: string[] = [];
   let under: { bought: boolean } | null = null;   // the bare-name header we are below
   for (const line of abilities) {
-    if (!line.includes(':') && names.has(norm(line))) { under = { bought: bought.has(norm(line)) }; missing.push(line); continue; }
+    if (/^[^:]*:?\s*$/.test(line) && names.has(norm(line))) { under = { bought: bought.has(norm(line)) }; missing.push(line); continue; }
     if (under && !under.bought) { missing.push(line); continue; }
     const label = labelOf(line);
     if (!label) continue;

@@ -1102,7 +1102,9 @@ Las pantallas siguen la misma regla: `UnitCard`, `ArmoryModal`, `PsychicModal`, 
 - `ownerModels()` en `swapPool.ts` dice de qué modelo es una opción en la tabla de armas: las filas que marcan los datos, o el modelo ascendido con el que empieza su frase ("The Exarch can swap..."). Comprobación: `npx tsx scripts/check_promoted_model_rows.ts`.
 - `src/engine/validation/archetypeComposition.ts` es la única revisión de qué unidades admite un arquetipo, para el ejército principal y para el aliado. Solo juzga el códex propio del arquetipo, nunca las unidades que trae de un suplemento. Comprobación: `npx tsx scripts/check_archetype_composition.ts`.
 - `src/lib/wardSave.ts` es el único cálculo de la salvación de ward (`wardSave()` es `wardSources().value`). Comprobación: `npx tsx scripts/check_ward_save.ts`.
-- `src/engine/loadoutText.ts` contiene la lectura de "Every X is equipped with: ..." que usan ambos.
+- `src/engine/loadoutText.ts` contiene la lectura de "Every X is equipped with: ..." (también "Xs and Ys are ..." y "... is additionally equipped with"): `loadoutOf(unit, model)` es lo que lleva de inicio un modelo.
+- `src/engine/weaponLedger.ts` dice de quién es cada arma: una fila tiene lo que sus modelos llevan de inicio, más lo que dan las opciones (`weaponsOfChoice()` en `optionWeapons.ts`), más lo comprado, menos lo cambiado. No preguntes "¿esta compra es del líder?" en ningún otro sitio. Comprobación: `npx tsx scripts/check_option_weapon_counts.ts`.
+- Una opción con el nombre de una fila de la tabla de perfiles (`variant_models`) ES ese modelo (`choiceVariant()` en `points.ts`), y las reglas escritas bajo el nombre de un especialista son solo suyas (`upgradeGroups.ts`): no las copies en la opción.
 
 ### Frases de límite que imprime una ficha (`src/engine/textLimits.ts`)
 
