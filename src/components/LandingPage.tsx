@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v199b_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v199c_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,11 +56,12 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: Eldar update, and every weapon on the model that carries it",
-    intro: "The Eldar sheet of December 27 is in, weapon rows count what each model really has, and the print shows the same abilities as the card.",
+    title: "{v}: Eldar and Escalation sheet corrections, and every weapon on the model that carries it",
+    intro: "The authors' corrections of December 27 are in: Armorbane reads the same on every datasheet, and three misspelled names are fixed.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Names", "Foul Infusion (Foetid Virion), Twin lascannons (both Land Raiders) and the Desolation Sergeant are spelled right."],
         ["Weapon counts (Birdy)", "What a model starts with, plus its options, plus the Armory, minus what it swapped. Every weapon option was checked."],
         ["Squad leaders in the Armory", "They can improve the weapons they really carry, not the squad's."],
         ["Your saved lists", "Items that improve a weapon have to be bought again choosing the weapon, and items the sheet closes with a \"-\" can no longer be bought. The army check tells you."],
@@ -103,6 +104,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Massive Orbital Strike", "Back as a Lord of War in Epic battles."],
       ] },
       { label: "Eldar", rows: [
+        ["Armorbane", "Written Armorbane(1) or Armorbane(2) on every datasheet, without the plus. Also on the Lynx and the Vampire."],
         ["Burning heat", "This Exarch power gives ranged weapons a cumulative Sunder(1): a weapon that has it already goes to Sunder(2)."],
       ] },
       { label: "Orks", rows: [
@@ -125,11 +127,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Eldar-Update, und jede Waffe bei dem Modell, das sie trägt",
-    intro: "Die Eldar-Tabelle vom 27. Dezember ist drin, die Waffenzeilen zählen, was jedes Modell wirklich hat, und der Ausdruck zeigt dieselben Fähigkeiten wie die Karte.",
+    title: "{v}: Korrekturen für Eldar und Escalation, und jede Waffe bei dem Modell, das sie trägt",
+    intro: "Die Korrekturen der Autoren vom 27. Dezember sind drin: Armorbane steht auf jedem Datenblatt gleich, und drei falsch geschriebene Namen sind berichtigt.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
+        ["Namen", "Foul Infusion (Foetid Virion), Twin lascannons (beide Land Raider) und der Desolation Sergeant sind richtig geschrieben."],
         ["Waffenzahlen (Birdy)", "Startausrüstung plus Optionen plus Armory minus Getauschtes. Jede Waffenoption wurde geprüft."],
         ["Truppanführer in der Armory", "Sie können die Waffen verbessern, die sie wirklich tragen, nicht die des Trupps."],
         ["Deine gespeicherten Listen", "Gegenstände, die eine Waffe verbessern, musst du neu kaufen und dabei die Waffe wählen; was die Tabelle mit \"-\" sperrt, ist nicht mehr käuflich. Die Armeeprüfung sagt es dir."],
@@ -172,6 +175,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Massive Orbital Strike", "Wieder da als Lord of War in Epic-Schlachten."],
       ] },
       { label: "Eldar", rows: [
+        ["Armorbane", "Steht auf jedem Datenblatt als Armorbane(1) oder Armorbane(2), ohne das Plus. Auch bei Lynx und Vampire."],
         ["Burning heat", "Diese Exarch-Kraft gibt Fernkampfwaffen ein kumulatives Sunder(1): Eine Waffe, die es schon hat, kommt auf Sunder(2)."],
       ] },
       { label: "Orks", rows: [
@@ -194,11 +198,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: Eldar al día, y cada arma en el modelo que la lleva",
-    intro: "Ya está la hoja de Eldar del 27 de diciembre, las filas de armas cuentan lo que de verdad lleva cada modelo, y la impresión muestra las mismas habilidades que la ficha.",
+    title: "{v}: correcciones de Eldar y Escalation, y cada arma en el modelo que la lleva",
+    intro: "Ya están las correcciones de los autores del 27 de diciembre: Armorbane se lee igual en todas las fichas y hay tres nombres mal escritos corregidos.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Nombres", "Foul Infusion (Foetid Virion), Twin lascannons (los dos Land Raider) y el Desolation Sergeant están bien escritos."],
         ["Número de armas (Birdy)", "Lo que lleva el modelo de inicio, más sus opciones, más la Armería, menos lo que cambió. Se probaron todas las opciones de armas."],
         ["Líderes de escuadra en la Armería", "Pueden mejorar las armas que de verdad llevan, no las de la escuadra."],
         ["Tus listas guardadas", "Los objetos que mejoran un arma hay que comprarlos otra vez eligiendo el arma, y lo que la hoja cierra con \"-\" ya no se puede comprar. La validación te avisa."],
@@ -241,6 +246,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Massive Orbital Strike", "Vuelve como Lord of War en batallas Epic."],
       ] },
       { label: "Eldar", rows: [
+        ["Armorbane", "Se escribe Armorbane(1) o Armorbane(2) en todas las fichas, sin el signo más. También en el Lynx y el Vampire."],
         ["Burning heat", "Este poder de Exarch da a las armas a distancia un Sunder(1) acumulativo: un arma que ya lo tiene pasa a Sunder(2)."],
       ] },
       { label: "Orks", rows: [
@@ -263,11 +269,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: обновление Eldar, и каждое оружие у той модели, что его носит",
-    intro: "Добавлена таблица Eldar от 27 декабря, строки оружия считают то, что действительно есть у каждой модели, а распечатка показывает те же способности, что и карточка.",
+    title: "{v}: исправления Eldar и Escalation, и каждое оружие у той модели, что его носит",
+    intro: "Добавлены исправления авторов от 27 декабря: Armorbane одинаково записан во всех листах данных, и исправлены три названия с опечатками.",
     install: "",
     sections: [
       { label: "Общее", rows: [
+        ["Названия", "Foul Infusion (Foetid Virion), Twin lascannons (оба Land Raider) и Desolation Sergeant записаны правильно."],
         ["Количество оружия (Birdy)", "Стартовое снаряжение плюс опции плюс Armory минус обменянное. Проверена каждая опция оружия."],
         ["Командиры отрядов в Armory", "Могут улучшать оружие, которое действительно носят, а не оружие отряда."],
         ["Ваши сохранённые списки", "Предметы, улучшающие оружие, нужно купить заново, выбрав оружие, а то, что лист закрывает знаком \"-\", купить больше нельзя. Проверка армии подскажет."],
@@ -310,6 +317,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Massive Orbital Strike", "Вернулся как Lord of War в битвах Epic."],
       ] },
       { label: "Eldar", rows: [
+        ["Armorbane", "Во всех листах данных записан как Armorbane(1) или Armorbane(2), без плюса. Также у Lynx и Vampire."],
         ["Burning heat", "Эта сила экзарха даёт дальнобойному оружию кумулятивный Sunder(1): оружие, у которого он уже есть, получает Sunder(2)."],
       ] },
       { label: "Orks", rows: [
@@ -332,11 +340,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: Eldarの更新、そして武器はそれを持つモデルの行に",
-    intro: "12月27日のEldarシートを反映しました。武器の行は各モデルが実際に持つ数を表示し、印刷にはカードと同じ能力が表示されます。",
+    title: "{v}: EldarとEscalationのシート修正、そして武器はそれを持つモデルの行に",
+    intro: "12月27日の作者による修正を反映しました。Armorbaneの表記がすべてのデータシートで統一され、3つの名称の誤字が直りました。",
     install: "",
     sections: [
       { label: "全般", rows: [
+        ["名称", "Foul Infusion（Foetid Virion）、Twin lascannons（両方のLand Raider）、Desolation Sergeantの表記を修正しました。"],
         ["武器の数 (Birdy)", "初期装備+オプション+アーマリー−交換した分。すべての武器オプションを確認しました。"],
         ["アーマリーでの分隊リーダー", "分隊の武器ではなく、本人が実際に持つ武器を強化できます。"],
         ["保存済みのリスト", "武器を強化するアイテムは、武器を選んで買い直す必要があります。シートで「-」になっているものは購入できなくなりました。アーミーチェックが知らせます。"],
@@ -379,6 +388,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Massive Orbital Strike", "EpicバトルのLord of Warとして復活しました。"],
       ] },
       { label: "Eldar", rows: [
+        ["Armorbane", "すべてのデータシートでプラスなしのArmorbane(1)またはArmorbane(2)と表記されます。LynxとVampireも同じです。"],
         ["Burning heat", "このExarchパワーは射撃武器に累積するSunder(1)を与えます。すでに持つ武器はSunder(2)になります。"],
       ] },
       { label: "Orks", rows: [
