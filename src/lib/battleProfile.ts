@@ -16,7 +16,7 @@ import { hasAllMarksVariant } from '../engine/marks';
 import { dropRemovedAbilities, removedAbilityNames } from '../engine/weaponGroups';
 import { weaponKey, weaponsInChoice } from '../utils/weaponName';
 import type { UpgradeLines } from './upgradeGroups';
-import { carriersOf, gainsOf } from './weaponRows';
+import { abilitiesOf, carriersOf } from './weaponRows';
 import { championHasArmoryAccess, hasDirectArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 
 /** The subset of `resolveUnitProfile`'s result this module needs. */
@@ -147,12 +147,9 @@ export function battleWeapons(rp: BattleProfileInput): BattleWeaponGroup[] {
     const traits = g.traitMap ?? rp.weaponTraitMap;
     const countOf = (w: Weapon) => carriersOf(g, w);
     const merge = (w: Weapon): Weapon => {
-      const extra = gainsOf(w, traits);
       const n = countOf(w);
       const name = n != null ? `${n}x ${w.name}` : w.name;
-      if (!extra.length) return { ...w, name };
-      const had = (w.abilities && w.abilities !== '-') ? w.abilities : '';
-      return { ...w, name, abilities: [had, ...extra].filter(Boolean).join(', ') };
+      return { ...w, name, abilities: abilitiesOf(w, traits).text };
     };
     const isMelee = (w: Weapon) => w.range === 'Melee' || w.type === 'Melee' || w.range === '-';
     const live = g.weapons.filter(w => countOf(w) !== 0);

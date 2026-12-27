@@ -51,7 +51,7 @@ export function shareOutWeapons(unit: Unit, whole: Resolved, data: FactionData, 
       if (!w) return null;   // this line does not carry it
       // What the leader alone bought is kept apart until he has a row of his own (`championWeaponTraitMap`); this line IS his.
       const gains = gainsOf(w, from.traitMap), his = traitsFor(kits.get(kitKey(lines[i].items))!.profile.championWeaponTraitMap, w.name);
-      look.push({ w: r.fromArmory ? { ...w, fromArmory: true } : w, gains: his.every(x => gains.includes(x)) ? gains : [...gains, ...his] });
+      look.push({ w: r.fromArmory ? { ...w, fromArmory: true } : w, gains: [...gains, ...his.filter(x => !gains.includes(x))] });
     }
     return look;
   };

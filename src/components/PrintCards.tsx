@@ -19,7 +19,7 @@ import { isWeaponTrait, isGrantWeapon } from '../engine/equipMods';
 import { resolveUnitProfile } from '../engine/resolver';
 import { selectedAbilities } from '../lib/battleProfile';
 import { weaponBaseName, weaponMode, isModeRow } from '../utils/weaponName';
-import { carriersOf, gainsOf, sameWeapon } from '../lib/weaponRows';
+import { abilitiesOf, carriersOf, sameWeapon } from '../lib/weaponRows';
 import { nm, rl, eqText } from '../utils/localName';
 import { hhDisciplineLabel } from '../utils/hhDisciplineLabel';
 import { getCardSymbol, getThemeColor, MARK_ICON, STAT_KEYS_INF, STAT_KEYS_VEH, STAT_LABEL, highlightRules, findArmoryItem, HDR_BG, PARCHMENT, PARCH_ALT, CONDUIT, buildModelCountLabel } from './printTheme';
@@ -224,10 +224,7 @@ export function UnitPrintCard({ item, data, armoryData }: { item: RosterEntry; d
   const armEquip:  { name: string; desc: string }[] = [];
 
   function mergeTraits(w: Weapon, traitMap: Map<string, string[]> = weaponTraitMap): Weapon {
-    const extra = gainsOf(w, traitMap);
-    if (extra.length === 0) return w;
-    const base = (w.abilities && w.abilities !== '-') ? w.abilities : '';
-    return { ...w, abilities: [base, ...extra].filter(Boolean).join(', ') };
+    return { ...w, abilities: abilitiesOf(w, traitMap).text };
   }
 
   // Armory-granted weapons (sections 'weapons' / 'daemon_weapons' grant-weapon / 'equipment'
@@ -664,10 +661,7 @@ export function SimpleUnitCard({ item, data, armoryData }: { item: RosterEntry; 
   // Armory-bought weapons are already folded into rp.weaponGroups by resolver.ts's
   // pushGrantedWeapon — do not re-derive them here too (GH#19 duplicate-weapons bug).
   function mergeTraits(w: Weapon, traitMap: Map<string, string[]> = weaponTraitMap): Weapon {
-    const extra = gainsOf(w, traitMap);
-    if (extra.length === 0) return w;
-    const base = (w.abilities && w.abilities !== '-') ? w.abilities : '';
-    return { ...w, abilities: [base, ...extra].filter(Boolean).join(', ') };
+    return { ...w, abilities: abilitiesOf(w, traitMap).text };
   }
   const weaponGroupsPrint = rp.weaponGroups.map(g => {
     const tm     = g.traitMap ?? weaponTraitMap;

@@ -834,7 +834,7 @@
     {
       "name": "Burning heat",
       "term_compat": false,
-      "desc": "Ranged weapons of the model gain an additional -1 AP against units in cover.",
+      "desc": "Ranged weapons of the model gain a cumulative instance of Sunder(1).",
       "p_unit": 5,
       "p_char": null
     },

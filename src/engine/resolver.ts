@@ -4,7 +4,7 @@ import type { ArmorySelection, RosterEntry, ArmyState } from '../types/army';
 import { addRole, effectiveKeywords, entryHasKeyword, isSmLegionSupplementEntry, roleOfUpgrade } from './keywords';
 import { rulesGivenBy, withRuleText } from './namedRule';
 import type { Unit, Model, Weapon, FactionData, OptionEffect } from '../types/data';
-import { weaponIsKind, parseEquipMods, isWeaponTrait, extractWeaponGains, isGrantWeapon, extractGrantedWeaponName, weaponCopiesPerModel, isEnumerableWeaponChoice, parseEnhancementDelta, CRUSADE_WEAPON_EFFECTS, EXARCH_POWER_EFFECTS, parseOptionText } from './equipMods';
+import { type ExarchPowerEffect, weaponIsKind, parseEquipMods, isWeaponTrait, extractWeaponGains, isGrantWeapon, extractGrantedWeaponName, weaponCopiesPerModel, isEnumerableWeaponChoice, parseEnhancementDelta, CRUSADE_WEAPON_EFFECTS, EXARCH_POWER_EFFECTS, parseOptionText } from './equipMods';
 import type { ChosenWeaponEffect, EquipMods } from './equipMods';
 import { computeUnitPoints, getActiveVariant, getPromotedModel, effectiveArchetypeFor, effectiveLegacyFor, factionForEntry, forcedAbilityOf, unitLegaciesOf, vetPoolIsDoctrina } from './points';
 import { withOpenOptions } from './optionGate';
@@ -32,12 +32,12 @@ import { expandWholeUnitChoices } from './swapPool';
 import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 import type { ChaosMark } from '../types/keywords';
 import type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
-import { armorySources, findArmoryItem, getBuiltInChampion, computeWeaponsToShow, namedOwnText } from './loadout';
+import { armorySources, findArmoryItem, getBuiltInChampion, computeWeaponsToShow, namedOwnText, sheetText } from './loadout';
 import { computeWeaponGroups } from './weaponGroups';
 import { shareOutWeapons } from './weaponShares';
 import { carriersOf } from '../lib/weaponRows';
 import { readChosenWeaponEffect } from './chosenWeaponText';
-import { readAllWeaponsAbility, readWeaponBoost } from './weaponBoostText';
+import { readAllWeaponsAbility, readModelWeaponsAbility, readWeaponBoost } from './weaponBoostText';
 import { indexGrants } from './indexEffects';
 import { alliedKeepsIndexRule, alliedTroopsKeepSecured } from './alliedSecured';
 import { MARK_VEHICLE_WEAPON, markAbilityLine } from '../lib/markMods';
@@ -504,8 +504,10 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // computeWeaponGroups via applyExarchAllWeaponsRangeBoost, same split as every other
   // chosen-weapon effect in this file.
   for (const powerName of activeExarchPowers) {
-    const ep = EXARCH_POWER_EFFECTS[powerName];
-    if (!ep) continue;
+    const power = EXARCH_POWER_EFFECTS[powerName];
+    if (!power) continue;
+    const onWeapons = power.ownText ? readModelWeaponsAbility(sheetText(data, powerName)) : null;
+    const ep: ExarchPowerEffect = onWeapons ? { allWeapons: onWeapons } : power;
     if (ep.unitAbility) equipMods.grantedAbilities.push(ep.unitAbility);
     if (ep.ownText) equipMods.grantedAbilities.push(namedOwnText(data, powerName));
     // "Melee attacks OF THE MODEL gain Piercing(5+)": the Exarch's own weapons. In a squad the weapon rows are shared by every model, so
@@ -515,7 +517,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
       equipMods.grantedAbilities.push(namedOwnText(data, powerName));
       continue;
     }
-    if (ep.allWeapons?.ability || ep.allWeapons?.deadlyStack || ep.allWeapons?.atDelta) {
+    if (ep.allWeapons?.ability || ep.allWeapons?.deadlyStack) {
       for (const weapon of weapons) {
         const isMelee = weapon.range === '-' || /^melee/i.test(weapon.type ?? '');
         const applies = ep.allWeapons.type === 'all' || (ep.allWeapons.type === 'melee' && isMelee) || (ep.allWeapons.type === 'ranged' && !isMelee);
@@ -525,10 +527,6 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
         if (ep.allWeapons.deadlyStack) {
           const currentDeadly = weapon.abilities?.match(/Deadly\((\d+)\+\)/i)?.[1];
           grants.push(`Deadly(${currentDeadly ? parseInt(currentDeadly, 10) - 1 : 5}+)`);
-        }
-        if (ep.allWeapons.atDelta) {
-          const currentAt = weapon.abilities?.match(/AT\((\d+)\)/i)?.[1];
-          grants.push(`AT(${(currentAt ? parseInt(currentAt, 10) : 0) + ep.allWeapons.atDelta})`);
         }
         if (grants.length) weaponTraitMap.set(weapon.name, [...(weaponTraitMap.get(weapon.name) ?? []), ...grants]);
       }
@@ -654,9 +652,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
       if (slow) abilities.push(`Slow(-${Math.max(0, parseInt(slow, 10) - fixed.slowDelta)})`);
     }
     if (fixed?.extraAttackStack) {
-      // Cumulative (Hungering blade): Extra Attack(n) + x. mergeWeaponAbilities keeps the HIGHER value of two, which turned 3 + 4 into 4.
-      const currentEa = targetW?.abilities?.match(/Extra Attack\((\d+)\)/i)?.[1];
-      abilities.push(`Extra Attack(${(currentEa ? parseInt(currentEa, 10) : 0) + fixed.extraAttackStack})`);
+      abilities.push(`cumulative Extra Attack(${fixed.extraAttackStack})`);
     }
     if (abilities.length === 0) continue;
     const isCharacterScoped = soldToCharactersOnly(armItem) || championOnlyArmory;

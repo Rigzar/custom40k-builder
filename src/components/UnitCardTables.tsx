@@ -6,7 +6,7 @@ import { Fragment } from 'react';
 import { mergeWeaponAbilities } from '../engine/abilityMerge';
 import type { Weapon, ArmoryItem, Model } from '../types/data';
 import { weaponBaseName, weaponMode, isModeRow } from '../utils/weaponName';
-import { carriersOf, gainsOf, sameWeapon } from '../lib/weaponRows';
+import { abilitiesOf, carriersOf, sameWeapon } from '../lib/weaponRows';
 import { ArmoryWeaponTag } from './ArmoryWeaponTag';
 import { useT } from '../i18n';
 import { nm } from '../utils/localName';
@@ -170,19 +170,9 @@ export function WeaponTable({ weapons, traitMap, count, countOverrides }: { weap
             const startsModeGroup = modeRow && !(i > 0 && sameWeapon(weapons[i - 1], w));
             const rowCount = modeRow ? null : rowCountRaw;
             const displayName = modeRow ? `— ${nm(weaponMode(w.name))}` : nm(w.name);
-            const extraTraits = gainsOf(w, traitMap);
-            const baseAbilities = (w.abilities && w.abilities !== '-') ? w.abilities : '';
-            // Merge: keeps best value per ability type. Returns improved (replaced) + added (new).
-            // Both get ◆ marker so the player knows the source.
-            const { merged: allAbilities, improved, added } = mergeWeaponAbilities(baseAbilities, extraTraits);
-            const hasTraitEffect = extraTraits.length > 0;
-            const markedSet = new Set([...improved, ...added].map(s => s.toLowerCase().trim()));
-            const displayAbilities = hasTraitEffect
-              ? allAbilities
-                  .split(', ')
-                  .map(ab => markedSet.has(ab.toLowerCase().trim()) ? `${ab} ◆` : ab)
-                  .join(', ') || '—'
-              : allAbilities || '—';
+            // Both an improved and a new ability get the ◆ marker, so the player knows it is not the weapon's own.
+            const { text, gained } = abilitiesOf(w, traitMap);
+            const displayAbilities = text === '-' ? '—' : text.split(', ').map(ab => gained.has(ab.toLowerCase().trim()) ? `${ab} ◆` : ab).join(', ');
             return (
               <Fragment key={i}>
               {startsModeGroup && (
@@ -211,7 +201,7 @@ export function WeaponTable({ weapons, traitMap, count, countOverrides }: { weap
                 <td className="py-1.5 px-1 font-mono text-center text-zinc-200">{w.s}</td>
                 <td className="py-1.5 px-1 font-mono text-center text-zinc-200">{w.ap}</td>
                 <td className="py-1.5 px-1 font-mono text-center text-zinc-200">{w.d}</td>
-                <td className={`py-1.5 pl-2 text-[11px] break-words ${hasTraitEffect ? 'text-violet-300' : 'text-zinc-500'}`}>{displayAbilities === '—' ? '—' : <AbilityTokens text={displayAbilities} />}</td>
+                <td className={`py-1.5 pl-2 text-[11px] break-words ${gained.size > 0 ? 'text-violet-300' : 'text-zinc-500'}`}>{displayAbilities === '—' ? '—' : <AbilityTokens text={displayAbilities} />}</td>
               </tr>
               </Fragment>
             );

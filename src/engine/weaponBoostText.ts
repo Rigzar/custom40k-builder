@@ -92,6 +92,18 @@ export function readAllWeaponsAbility(text: string | null | undefined): { which:
   return bare.length ? { which, ability: bare[0] } : null;
 }
 
+/**
+ * "Ranged weapons of the model gain Sunder(1).", "Melee attacks of the model gain Piercing(5+).": the ability an Exarch power gives every such weapon
+ * of its model; "a cumulative instance of Sunder(1)" is returned as `cumulative Sunder(1)` (see abilityMerge). Null when the sentence depends on
+ * something ("against units in cover").
+ */
+export function readModelWeaponsAbility(text: string | null | undefined): { type: 'ranged' | 'melee'; ability: string } | null {
+  const m = /^(?:All\s+)?(ranged|melee)\s+(?:weapons|attacks)\s+of\s+the\s+model\s+gain\s+([^.]+)\.?$/i.exec((text ?? '').trim());
+  if (!m || DEPENDS.test(m[0])) return null;
+  const given = abilitiesGranted(m[2]);
+  return given.length === 1 ? { type: m[1].toLowerCase() as 'ranged' | 'melee', ability: /\bcumulative\b/i.test(m[2]) ? `cumulative ${given[0]}` : given[0] } : null;
+}
+
 function targetOf(subject: string, sentence: string): WeaponBoost['target'] | null {
   const all = new RegExp(`^(\\w+)${OF_MODEL}`, 'i').exec(subject);
   if (all && /^\s*(?:all|every|each)\b/i.test(sentence)) {

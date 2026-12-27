@@ -6,6 +6,7 @@ import type { FactionData } from '../types/data';
 import { useLanguage, t as tFn, tpl } from '../i18n';
 import { usePaperSize, PaperSizeCss, PaperSizeToggle } from './PaperSize';
 import { useArmyStore } from '../store/army';
+import { abilityOfGain } from '../engine/abilityMerge';
 import { resolveUnit } from '../engine/points';
 import { cleanArchetypeName, getArchetypeRule } from '../engine/archetypes';
 import { marksOf } from '../engine/marks';
@@ -156,7 +157,7 @@ export function PrintView({ onClose }: { onClose: () => void }) {
     }
     for (const ta of rpForRules.traitWeaponAbilities ?? []) parseGeneric(ta.name);
     for (const m of [rpForRules.weaponTraitMap, rpForRules.championWeaponTraitMap])
-      for (const list of (m ? [...m.values()] : [])) for (const ab of list) parseGeneric(ab);
+      for (const list of (m ? [...m.values()] : [])) for (const ab of list) parseGeneric(abilityOfGain(ab));
     // Veteran abilities / traits are printed on the card by NAME; their rule text belongs in the
     // Special Rules section too (Discord: "descriptions of Veteran abilities do not show in Print").
     const traitSource = armoryOf(item);

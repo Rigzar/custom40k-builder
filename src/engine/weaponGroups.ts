@@ -7,8 +7,8 @@ import { numberOf } from '../utils/numberWords';
 import type { Unit, Weapon } from '../types/data';
 import type { RosterEntry } from '../types/army';
 import { getActiveVariant, getPromotedModel } from './points';
-import { mergeWeaponAbilities } from './abilityMerge';
-import { weaponBaseName, weaponKey, traitsFor } from '../utils/weaponName';
+import { abilitiesOf } from '../lib/weaponRows';
+import { weaponBaseName, weaponKey } from '../utils/weaponName';
 import { championHasArmoryAccess } from '../data/armoryAccess';
 import type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
 import { NOTHING, rowsForOption, sharePurchases, squadAndLeader, startsWith } from './weaponLedger';
@@ -17,15 +17,8 @@ import { loadoutByModel, loadoutNames, weaponsInLoadout } from './loadoutText';
 import { applyWeaponBoosts, applyDaBoomaBoost, applyStrengthSevenAT, applyFlamingVengeance, applyTraitRangeBoost, applyBiomorphRangeBoosts, applyChosenWeaponStatBoosts, applyExarchAllWeaponsRangeBoost } from './weaponBoosts';
 
 
-/** The abilities string a weapon would render with, after merging in a trait map's extra
- * abilities for it — used to compare whether two model-groups' copies of a weapon are
- * actually identical or have diverged (e.g. a Character-only daemon weapon trait). */
-function renderedAbilities(w: Weapon, traitMap: Map<string, string[]>): string {
-  const extra = traitsFor(traitMap, w.name);
-  if (extra.length === 0) return (w.abilities && w.abilities !== '-') ? w.abilities : '-';
-  const base = (w.abilities && w.abilities !== '-') ? w.abilities : '';
-  return mergeWeaponAbilities(base, extra).merged;
-}
+/** The abilities a row is printed with: whether two model groups' copies of a weapon are the same or have diverged (a Character-only daemon weapon trait). */
+const renderedAbilities = (w: Weapon, traitMap: Map<string, string[]>): string => abilitiesOf(w, traitMap).text;
 
 /**
  * Split weaponsToShow into per-model-group tables.

@@ -93,10 +93,15 @@ export function findArmoryItem(
 
 /** "Crack shot: One ranged weapon of the model gets ...": an Exarch power (or any item, or one line of an item's list) with the sentence the sheet prints for it. */
 export function namedOwnText(data: FactionData, name: string): string {
+  const text = sheetText(data, name);
+  return text ? `${name}: ${text}` : name;
+}
+
+/** The sentence alone: what the sheet prints for an item, an Exarch power or a line of an item's list. */
+export function sheetText(data: FactionData, name: string): string | undefined {
   const items = armorySources(data).flatMap(a => a.equipment ?? []);
-  const text = items.find(i => i.name === name)?.desc
-    ?? items.flatMap(i => (i.desc ?? '').split('\n')).find(line => line.replace(/^\s*-\s*/, '').startsWith(`${name}:`))?.replace(/^\s*-\s*/, '').slice(name.length + 1);
-  return text ? `${name}: ${text.trim()}` : name;
+  return (items.find(i => i.name === name)?.desc
+    ?? items.flatMap(i => (i.desc ?? '').split('\n')).find(line => line.replace(/^\s*-\s*/, '').startsWith(`${name}:`))?.replace(/^\s*-\s*/, '').slice(name.length + 1))?.trim();
 }
 
 /** Armoury items whose stored name changed, old → new. See findArmoryItem. */

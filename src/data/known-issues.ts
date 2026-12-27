@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-abilities-column-once-01",
+    status: "fixed",
+    title: "The print, the battle view and the Tabletop export repeated weapon abilities",
+    description: "FIXED 2026-12-27. The unit card kept the better of two values of an ability; the print, the battle view and the Tabletop export joined the weapon's own abilities and the gained ones one after the other, so 125 units could print \"Auto Hit, Sunder(1), Sunder(1)\" or \"Poison(2+), Quick(+1), Poison(4+)\". One function now writes the column for all of them. Found while bringing in the Eldar sheet of the same day, where \"Burning heat\" gives a cumulative Sunder(1): a cumulative gain used to be added to the printed value only and was lost next to a Trait that gave the same ability.",
+  },
+  {
     id: "ki-whose-weapon-01",
     status: "fixed",
     title: "Platoon Command Squad and Deff Dread: weapons counted on the wrong model, or not at all (Birdy)",

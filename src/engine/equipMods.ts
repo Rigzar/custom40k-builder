@@ -564,7 +564,7 @@ export const CRUSADE_WEAPON_EFFECTS: Record<string, ChosenWeaponEffect> = {
  *  - `allWeapons`: "(Ranged|Melee) weapons of the model gain X" — a blanket grant across every
  *    weapon of that type, reusing the SAME mechanism already wired for Armory items worded that
  *    way (e.g. Plague ammunition), just triggered by the chosen power instead of item desc text.
- *  - Six powers (Burning heat, Crack shot, Crushing blows, Defensive stance, Lightning attacks,
+ *  - Five powers (Crack shot, Crushing blows, Defensive stance, Lightning attacks,
  *    Surprise assault) are procedural/situational with no list-building stat to change (e.g.
  *    "may re-roll one to wound roll in melee", "gets Seeking each round") — modelled as
  *    `unitAbility` too (a descriptive reminder, matching how combat drugs' non-stat entries like
@@ -579,15 +579,13 @@ export const CRUSADE_WEAPON_EFFECTS: Record<string, ChosenWeaponEffect> = {
 export interface ExarchPowerEffect {
   /** A named ability it gives. */
   unitAbility?: string;
-  /** Nothing on the profile changes (a re-roll, a condition): the card shows the power with the sheet's own sentence. */
+  /** The sheet's own sentence decides: "Ranged weapons of the model gain X." puts X on them (readModelWeaponsAbility), anything else (a re-roll, a condition) is shown as printed. */
   ownText?: true;
   /** "(Ranged|Melee) weapons of the model gain X" — applies to every weapon of that type. */
   allWeapons?: {
     type: 'melee' | 'ranged' | 'all';
     ability?: string;
     rangeDelta?: number;
-    /** Dragon's bite: "+1 AT, cumulative" — incremented like Deadly-stacking, not a flat floor. */
-    atDelta?: number;
     /** Heartstrike: Deadly(5+), or +1 level if the weapon already has Deadly. */
     deadlyStack?: boolean;
   };
@@ -603,9 +601,7 @@ export const EXARCH_POWER_EFFECTS: Record<string, ExarchPowerEffect> = {
   'Breakers of Witches': { allWeapons: { type: 'melee', ability: 'Psi-shock' } },
   // SOURCE: "The model and its unit trigger the 'Shuriken' special rule on each to wound roll."
   Bladestorm: { unitAbility: 'Shuriken' },
-  // SOURCE: "Ranged weapons of the model gain an additional -1 AP against units in cover." —
-  // conditional (only vs. units in cover), so shown as text rather than a blanket AP delta that
-  // would apply even outside cover.
+  // "Ranged weapons of the model gain a cumulative instance of Sunder(1)." (Eldar sheet of 2026-12-27; it was "an additional -1 AP against units in cover").
   'Burning heat': { ownText: true },
   // SOURCE: "One ranged weapon of the model gets the 'Seeking' ability each round." — the
   // player's own tactical pick each round, not a fixed weapon chosen at list-building time.
@@ -615,7 +611,7 @@ export const EXARCH_POWER_EFFECTS: Record<string, ExarchPowerEffect> = {
   // SOURCE: "The model may use Defensive fire twice when getting charged."
   'Defensive stance': { ownText: true },
   // SOURCE: "Ranged weapons of the model gain a cumulative AT(1)."
-  "Dragon's bite": { allWeapons: { type: 'ranged', atDelta: 1 } },
+  "Dragon's bite": { ownText: true },
   // SOURCE: "The model and its unit got a 4+ ward save against melee attacks." — conditional
   // (melee only), so shown as text rather than the unconditional invulnSave field.
   'Graceful avoidance': { ownText: true },
@@ -625,8 +621,8 @@ export const EXARCH_POWER_EFFECTS: Record<string, ExarchPowerEffect> = {
   // SOURCE: "The model and its unit may consolidate 6\" after winning a melee combat. If it
   // consolidates into an enemy unit, that unit may not use Defensive Fire."
   'Lightning attacks': { ownText: true },
-  // SOURCE: "Melee attacks of the model gain Armor piercing(5+)."
-  'Piercing strike': { allWeapons: { type: 'melee', ability: 'Piercing(5+)' } },   // the sheet writes Piercing(5+) since the rename
+  // SOURCE: "Melee attacks of the model gain Piercing(5+)."
+  'Piercing strike': { ownText: true },
   // SOURCE: "The model and its unit gain the 'Hit & Run' ability."
   'Rapid redeployment': { unitAbility: 'Hit & Run' },
   // SOURCE: "Ranged weapons of the model and its attached unit gain +6\" range." — only the
@@ -634,9 +630,9 @@ export const EXARCH_POWER_EFFECTS: Record<string, ExarchPowerEffect> = {
   // mechanism to reach other models for a per-weapon numeric delta.
   "Reaper's reach": { allWeapons: { type: 'ranged', rangeDelta: 6 } },
   // SOURCE: "Melee attacks of the model gain Precision(5+)."
-  "Scorpion's sting": { allWeapons: { type: 'melee', ability: 'Precision(5+)' } },
+  "Scorpion's sting": { ownText: true },
   // SOURCE: "All ranged weapons of the model gain Anti-Air."
-  Skyhunter: { allWeapons: { type: 'ranged', ability: 'Anti-Air' } },
+  Skyhunter: { ownText: true },
   // SOURCE: "The model and its unit gain the 'Objective secured!' ability."
   'Stand firm': { unitAbility: 'Objective secured!' },
   // SOURCE: "If the model used the 'Shunting' ability this round, it may shoot one additional

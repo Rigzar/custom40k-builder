@@ -20,6 +20,10 @@
  *   Shield breaker(-X)  → more negative = better
  *
  * Abilities not in this list are always additive (just append).
+ *
+ * A gain the sheet calls CUMULATIVE ("a cumulative instance of Sunder(1)", "a cumulative AT(1)", "cumulative Extra Attack(4)") is written
+ * `cumulative Sunder(1)` in the list of additions and is added to the best value the weapon ends up with, whoever gave it: Sunder(1) on the
+ * datasheet or from a Trait plus this one is Sunder(2).
  */
 
 type CompareMode = 'lower_better' | 'higher_better';
@@ -45,6 +49,10 @@ const MERGEABLE_ABILITIES: Record<string, CompareMode> = {
   'deadly':         'lower_better',  // Deadly(4+) is better than Deadly(5+)
   'precision':      'lower_better',  // Precision(4+) better than Precision(5+) (Sinful daemon weapon)
 };
+
+const CUMULATIVE = /^cumulative\s+/i;
+/** The ability a gain names, without the word that says it adds up. */
+export const abilityOfGain = (gain: string): string => gain.replace(CUMULATIVE, '');
 
 /** Extract the numeric value from an ability string like "Poison(3+)" → { name: "poison", value: 3 } */
 function parseAbilityValue(ab: string): { key: string; value: number; original: string } | null {
@@ -92,7 +100,7 @@ export function mergeWeaponAbilities(
   // value is kept, and an ability without a value is listed once.
   const addedIndex = new Map<string, { value: number; idx: number }>();
 
-  for (const add of additions) {
+  for (const add of additions.filter(a => !CUMULATIVE.test(a))) {
     const parsed = parseAbilityValue(add);
     if (!parsed) {
       // Non-mergeable ability — just append if not already present
@@ -120,6 +128,15 @@ export function mergeWeaponAbilities(
       improved.push(add);
     }
     // If existing is already better or equal → skip (don't add, don't mark)
+  }
+
+  for (const gain of additions.filter(a => CUMULATIVE.test(a)).map(abilityOfGain)) {
+    const [, name, sign, n] = /^(.+?)\((-?)(\d+)\)$/.exec(gain) ?? [];
+    const list = [resultParts, added].find(l => name && l.some(a => a.toLowerCase().startsWith(`${name.toLowerCase()}(`)));
+    if (!list) { added.push(gain); continue; }
+    const at = list.findIndex(a => a.toLowerCase().startsWith(`${name.toLowerCase()}(`)), had = list[at];
+    list[at] = `${name}(${sign}${parseInt(/\d+/.exec(had.slice(name.length))?.[0] ?? '0', 10) + parseInt(n, 10)})`;
+    if (list === resultParts) improved.splice(improved.includes(had) ? improved.indexOf(had) : improved.length, 1, list[at]);
   }
 
   const finalParts = [...resultParts, ...added].filter(Boolean);
