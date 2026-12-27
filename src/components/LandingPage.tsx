@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v199a_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v199b_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,8 +56,8 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: every weapon on the model that carries it",
-    intro: "Weapon rows now count what each model really has, and a specialist shows only his own profile, weapons and rules.",
+    title: "{v}: Eldar update, and every weapon on the model that carries it",
+    intro: "The Eldar sheet of December 27 is in, weapon rows count what each model really has, and the print shows the same abilities as the card.",
     install: "",
     sections: [
       { label: "General", rows: [
@@ -73,6 +73,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Wiki", "It follows the app again, with Core Rules 1.51."],
       ] },
       { label: "Bugs", rows: [
+        ["Prints, battle view and Tabletop export", "They no longer repeat an ability of a weapon, as in \"Sunder(1), Sunder(1)\"; only the better value shows."],
         ["New army, same codex", "After \"Clear\" the app took the new list for Chaos Space Marines; it now keeps your codex."],
         ["Prints and Tabletop export", "They no longer show upgrades you did not select."],
         ["Items that lower a characteristic", "The -1 Toughness of Grot Mega armor and Thrill Seeker and the -1 Initiative of the Mukaali show in the profile."],
@@ -101,6 +102,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Inquisition", rows: [
         ["Massive Orbital Strike", "Back as a Lord of War in Epic battles."],
       ] },
+      { label: "Eldar", rows: [
+        ["Burning heat", "This Exarch power gives ranged weapons a cumulative Sunder(1): a weapon that has it already goes to Sunder(2)."],
+      ] },
       { label: "Orks", rows: [
         ["Deff Dreads", "Extra Dread klaws add up to 3 and 4."],
       ] },
@@ -121,8 +125,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Jede Waffe bei dem Modell, das sie trägt",
-    intro: "Die Waffenzeilen zählen jetzt, was jedes Modell wirklich hat, und ein Spezialist zeigt nur sein eigenes Profil, seine Waffen und Regeln.",
+    title: "{v}: Eldar-Update, und jede Waffe bei dem Modell, das sie trägt",
+    intro: "Die Eldar-Tabelle vom 27. Dezember ist drin, die Waffenzeilen zählen, was jedes Modell wirklich hat, und der Ausdruck zeigt dieselben Fähigkeiten wie die Karte.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
@@ -138,6 +142,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Wiki", "Folgt wieder der App, mit Core Rules 1.51."],
       ] },
       { label: "Fehler", rows: [
+        ["Ausdruck, Kampfansicht und Tabletop-Export", "Wiederholen keine Fähigkeit einer Waffe mehr, wie \"Sunder(1), Sunder(1)\"; nur der bessere Wert erscheint."],
         ["Neue Armee, gleicher Codex", "Nach \"Leeren\" hielt die App die neue Liste für Chaos Space Marines; jetzt bleibt dein Codex."],
         ["Ausdruck und Tabletop-Export", "Zeigen keine Aufwertungen mehr, die du nicht gewählt hast."],
         ["Gegenstände, die einen Wert senken", "-1 Toughness von Grot Mega armor und Thrill Seeker und -1 Initiative des Mukaali stehen im Profil."],
@@ -166,6 +171,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Inquisition", rows: [
         ["Massive Orbital Strike", "Wieder da als Lord of War in Epic-Schlachten."],
       ] },
+      { label: "Eldar", rows: [
+        ["Burning heat", "Diese Exarch-Kraft gibt Fernkampfwaffen ein kumulatives Sunder(1): Eine Waffe, die es schon hat, kommt auf Sunder(2)."],
+      ] },
       { label: "Orks", rows: [
         ["Deff Dreads", "Weitere Dread klaws ergeben 3 und 4."],
       ] },
@@ -186,8 +194,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: cada arma en el modelo que la lleva",
-    intro: "Las filas de armas cuentan lo que de verdad lleva cada modelo, y un especialista muestra solo su perfil, sus armas y sus reglas.",
+    title: "{v}: Eldar al día, y cada arma en el modelo que la lleva",
+    intro: "Ya está la hoja de Eldar del 27 de diciembre, las filas de armas cuentan lo que de verdad lleva cada modelo, y la impresión muestra las mismas habilidades que la ficha.",
     install: "",
     sections: [
       { label: "General", rows: [
@@ -203,6 +211,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Wiki", "Vuelve a ir al día con la app, con las Core Rules 1.51."],
       ] },
       { label: "Errores", rows: [
+        ["Impresión, modo batalla y exportación a Tabletop", "Ya no repiten una habilidad de un arma, como \"Sunder(1), Sunder(1)\"; solo sale el mejor valor."],
         ["Ejército nuevo, mismo códex", "Al vaciar la lista, la app la tomaba por Chaos Space Marines; ahora mantiene tu códex."],
         ["Impresión y exportación a Tabletop", "Ya no muestran mejoras que no has elegido."],
         ["Objetos que bajan un atributo", "El -1 de Resistencia de Grot Mega armor y Thrill Seeker y el -1 de Iniciativa del Mukaali salen en el perfil."],
@@ -231,6 +240,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Inquisition", rows: [
         ["Massive Orbital Strike", "Vuelve como Lord of War en batallas Epic."],
       ] },
+      { label: "Eldar", rows: [
+        ["Burning heat", "Este poder de Exarch da a las armas a distancia un Sunder(1) acumulativo: un arma que ya lo tiene pasa a Sunder(2)."],
+      ] },
       { label: "Orks", rows: [
         ["Deff Dreads", "Las Dread klaws extra suman 3 y 4."],
       ] },
@@ -251,8 +263,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: каждое оружие у той модели, что его носит",
-    intro: "Строки оружия считают то, что действительно есть у каждой модели, а специалист показывает только свой профиль, оружие и правила.",
+    title: "{v}: обновление Eldar, и каждое оружие у той модели, что его носит",
+    intro: "Добавлена таблица Eldar от 27 декабря, строки оружия считают то, что действительно есть у каждой модели, а распечатка показывает те же способности, что и карточка.",
     install: "",
     sections: [
       { label: "Общее", rows: [
@@ -268,6 +280,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Вики", "Снова обновляется вместе с приложением, с Core Rules 1.51."],
       ] },
       { label: "Ошибки", rows: [
+        ["Распечатка, режим битвы и экспорт в Tabletop", "Больше не повторяют способность оружия, как \"Sunder(1), Sunder(1)\"; показано только лучшее значение."],
         ["Новая армия, тот же кодекс", "После очистки приложение считало новый список Chaos Space Marines; теперь кодекс сохраняется."],
         ["Распечатка и экспорт в Tabletop", "Больше не показывают улучшения, которые вы не выбирали."],
         ["Предметы, снижающие характеристику", "-1 Toughness у Grot Mega armor и Thrill Seeker и -1 Initiative у Mukaali видны в профиле."],
@@ -296,6 +309,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       { label: "Inquisition", rows: [
         ["Massive Orbital Strike", "Вернулся как Lord of War в битвах Epic."],
       ] },
+      { label: "Eldar", rows: [
+        ["Burning heat", "Эта сила экзарха даёт дальнобойному оружию кумулятивный Sunder(1): оружие, у которого он уже есть, получает Sunder(2)."],
+      ] },
       { label: "Orks", rows: [
         ["Deff Dreads", "Дополнительные Dread klaws дают 3 и 4."],
       ] },
@@ -316,8 +332,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: 武器は、それを持つモデルの行に",
-    intro: "武器の行は各モデルが実際に持つ数を表示し、スペシャリストには自分のプロフィール、武器、ルールだけが表示されます。",
+    title: "{v}: Eldarの更新、そして武器はそれを持つモデルの行に",
+    intro: "12月27日のEldarシートを反映しました。武器の行は各モデルが実際に持つ数を表示し、印刷にはカードと同じ能力が表示されます。",
     install: "",
     sections: [
       { label: "全般", rows: [
@@ -333,6 +349,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Wiki", "再びアプリと同じ内容になり、Core Rules 1.51に対応しました。"],
       ] },
       { label: "不具合", rows: [
+        ["印刷、バトル表示、Tabletopへの書き出し", "「Sunder(1), Sunder(1)」のように武器の能力が重複しなくなり、良いほうの値だけが表示されます。"],
         ["同じコデックスで新しい軍", "リストを消去すると新しいリストがChaos Space Marines扱いになっていました。現在はコデックスが維持されます。"],
         ["印刷とTabletop出力", "選んでいないアップグレードは表示されなくなりました。"],
         ["能力値を下げるアイテム", "Grot Mega armorとThrill SeekerのToughness -1、MukaaliのInitiative -1がプロフィールに反映されます。"],
@@ -360,6 +377,9 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
       ] },
       { label: "Inquisition", rows: [
         ["Massive Orbital Strike", "EpicバトルのLord of Warとして復活しました。"],
+      ] },
+      { label: "Eldar", rows: [
+        ["Burning heat", "このExarchパワーは射撃武器に累積するSunder(1)を与えます。すでに持つ武器はSunder(2)になります。"],
       ] },
       { label: "Orks", rows: [
         ["Deff Dreads", "追加の Dread klaw は3本、4本と増えます。"],
