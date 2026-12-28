@@ -458,6 +458,7 @@ screen a player can reach must have a visible way out that does not destroy thei
 | `dataOverrides.ts` | Admin corrections applied on load; ignored for sheet-owned factions (the sheet wins) |
 | `slotOverrides.ts` | Slot / variant rules that depend on the roster entry (`ascendedKeywordLine`, …) |
 | `marks.ts` | Which Marks of Chaos a unit has (`marksOf`, `allMarksOf`, `hasAllMarksVariant`) |
+| `savedList.ts` | Cleans every list that comes from outside (file, code, shared link): `cleanSavedList` |
 | `itemPrice.ts` | What an Armory item costs this buyer: the one place that picks the price column |
 | `codex_imperial_guard/officerOrders.ts` | The Orders of the Imperial Guard officers, as the sheet groups them |
 | `grantText.ts` | What a rule text gives its bearer all the time, and what only sometimes or to others |
@@ -893,6 +894,7 @@ Three tools catch a regression before a player does. All of them are read-only a
 - **Before retiring a failing check, read the sheet.** Two checks removed as out of date in November were right: one of them had caught the Ascended Daemon Prince.
 - **Range bonus from a trait.** Use `weapon_range` (every ranged weapon) or `weapon_range_by_name` (the weapons the sheet names, matched against the weapon's own name). Do not leave a range increase as a `unit_ability` sentence only.
 - **"They do not pay points for any army traits".** `paysNoTraitPoints` (`src/engine/textLimits.ts`) reads the sentence from the datasheet; the unit keeps the traits and is not charged.
+- **Is this list safe to open?** A list can be written by anybody. `cleanSavedList` (`src/engine/savedList.ts`) lets in only the fields of a list and makes every count a number; a new field of `ArmyState` has to be named there or the app does not compile. Never build HTML from text (`dangerouslySetInnerHTML`): let React draw it. Check: `check_shared_list_safety.ts`.
 - **"Can not be selected without having an Overlord in the army."** Read on every datasheet that prints it (`requires`), with no list to join. A Lord that bought "upgraded to an Overlord" counts as one (`entryNames`). `check_sheets_vs_data.cjs` reports a restriction line the app's data does not carry ("rule line not in the app"): add the line to the unit's `option_groups`, at the end. "Can't be selected without a Platoon Command Squad." is the same sentence for a unit that must be linked to it: `platoonRatios.ts` checks the link, and an archetype lifts it with `waivesRequiredUnit`.
 - **A Legacy that names its Traits** (The Holy Trinity). Add it to `src/engine/forcedTraits.ts` (names and flat price); the store, the picker and the allied detachment all read it from there.
 - **Items that exclude each other** ("Can not be taken together with other plagues", "Limit one crest per model"). `src/engine/itemFamilies.ts` reads the family from the item's own text; the Armory and the validator both use it, so a new item only needs the sentence.

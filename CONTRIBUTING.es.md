@@ -438,6 +438,7 @@ que llegue un jugador tiene que tener una salida visible que no destruya su trab
 | `dataOverrides.ts` | Correcciones del admin aplicadas al cargar; se ignoran en las facciones escritas desde las hojas (gana la hoja) |
 | `slotOverrides.ts` | Reglas de slot / variante que dependen de la entrada del roster (`ascendedKeywordLine`, …) |
 | `marks.ts` | Qué Marcas del Caos tiene una unidad (`marksOf`, `allMarksOf`, `hasAllMarksVariant`) |
+| `savedList.ts` | Limpia toda lista que viene de fuera (archivo, código, enlace compartido): `cleanSavedList` |
 | `itemPrice.ts` | Qué cuesta un objeto de la Armory para este comprador: el único sitio que elige la columna de precio |
 | `codex_imperial_guard/officerOrders.ts` | Las Órdenes de los oficiales de Imperial Guard, agrupadas como en la hoja |
 | `grantText.ts` | Qué da un texto de regla a su portador todo el tiempo, y qué solo a veces o a otros |
@@ -1040,6 +1041,7 @@ Tres herramientas detectan una regresión antes que un jugador. Ninguna modifica
 - **Antes de retirar una comprobación que falla, leé la hoja.** Dos de las retiradas en noviembre por antiguas tenían razón: una había detectado lo del Ascended Daemon Prince.
 - **Bonus de alcance de un trait.** Usa `weapon_range` (todas las armas a distancia) o `weapon_range_by_name` (las armas que nombra la hoja, comparadas con el nombre del arma). No dejes un aumento de alcance solo como frase `unit_ability`.
 - **"They do not pay points for any army traits".** `paysNoTraitPoints` (`src/engine/textLimits.ts`) lee la frase de la ficha; la unidad conserva los traits y no los paga.
+- **¿Es seguro abrir esta lista?** Una lista la puede escribir cualquiera. `cleanSavedList` (`src/engine/savedList.ts`) deja pasar solo los campos de una lista y convierte cada cantidad en número; un campo nuevo de `ArmyState` hay que nombrarlo ahí o la app no compila. No construyas HTML a partir de texto (`dangerouslySetInnerHTML`): que lo dibuje React. Comprobación: `check_shared_list_safety.ts`.
 - **"Can not be selected without having an Overlord in the army."** Se lee en cualquier ficha que la imprima (`requires`), sin lista a la que apuntarse. Un Lord que compró "upgraded to an Overlord" cuenta como Overlord (`entryNames`). `check_sheets_vs_data.cjs` avisa de una línea de restricción que falte en los datos ("rule line not in the app"): añádela a `option_groups` de la unidad, al final. "Can't be selected without a Platoon Command Squad." es la misma frase para una unidad que tiene que ir vinculada a él: `platoonRatios.ts` comprueba el vínculo y un arquetipo la levanta con `waivesRequiredUnit`.
 - **Una Legacy que nombra sus Traits** (The Holy Trinity). Se añade en `src/engine/forcedTraits.ts` (nombres y precio fijo); la store, el selector y el destacamento aliado lo leen de ahí.
 - **Objetos que se excluyen entre sí** ("Can not be taken together with other plagues", "Limit one crest per model"). `src/engine/itemFamilies.ts` lee la familia del texto del propio objeto; la Armería y el validador lo usan, así que un objeto nuevo solo necesita la frase.

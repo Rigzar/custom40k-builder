@@ -22,8 +22,6 @@
  *   npx tsx scripts/check_renegades_foreign_trait.ts
  */
 import { getArchetypeRule } from '../src/engine/archetypes';
-import { resolveUnit } from '../src/engine/points';
-import { resolveUnitProfile } from '../src/engine/resolver';
 
 type Any = any;
 let ok = true;

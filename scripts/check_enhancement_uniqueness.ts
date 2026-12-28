@@ -24,7 +24,6 @@
  *   npx tsx scripts/check_enhancement_uniqueness.ts
  */
 import { source } from './_sources';
-import * as fs from 'fs';
 import { FACTION_LOADERS } from '../src/data/loaders';
 import {
   isEnumerableWeaponChoice, parseEnumerableWeaponChoices,

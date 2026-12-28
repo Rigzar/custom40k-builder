@@ -92,7 +92,7 @@ async function main() {
 
         let errs: Any[] = [];
         try {
-          errs = (validateArmy(state, data) ?? [])
+          errs = validateArmy(state, data)
             // ONLY the over-allocation message. Widening this to every error the unit raises
             // pulls in unrelated rules the harness army cannot satisfy (Legionnaires want a
             // veteran ability) and turns the guard into noise.

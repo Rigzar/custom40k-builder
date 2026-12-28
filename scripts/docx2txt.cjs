@@ -9,6 +9,7 @@
  */
 const fs = require('fs');
 const { CFB } = require('xlsx');
+const { textOf } = require('./_xmlText.cjs');
 
 const file = process.argv[2];
 if (!file) { console.error('usage: node scripts/docx2txt.cjs <file.docx>'); process.exit(1); }
@@ -17,15 +18,12 @@ if (!file) { console.error('usage: node scripts/docx2txt.cjs <file.docx>'); proc
 const part = CFB.find(CFB.read(fs.readFileSync(file), { type: 'buffer' }), '/word/document.xml');
 if (!part) { console.error(`${file} has no word/document.xml`); process.exit(1); }
 const xml = Buffer.from(part.content).toString('utf8');
-const text = xml
+const text = textOf(xml
   .replace(/<w:tab[^>]*\/>/g, '\t')
   .replace(/<\/w:p>/g, '\n')
   .replace(/<\/w:tc>/g, ' · ')
   .replace(/<\/w:tr>/g, '\n')
-  .replace(/<w:br[^>]*\/>/g, '\n')
-  .replace(/<[^>]+>/g, '')
-  .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-  .replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+  .replace(/<w:br[^>]*\/>/g, '\n'))
   .replace(/[ \t]+\n/g, '\n')
   .replace(/\n{3,}/g, '\n\n');
 process.stdout.write(text);

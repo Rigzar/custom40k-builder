@@ -23,7 +23,6 @@
  *   npx tsx scripts/check_psychic_display.ts
  */
 import { source } from './_sources';
-import * as fs from 'fs';
 import { GENERAL_DISCIPLINES } from '../src/data/generalDisciplines';
 import { findPowerByName, powerMetaLine } from '../src/utils/psychicFormat';
 

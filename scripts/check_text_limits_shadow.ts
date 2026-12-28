@@ -13,13 +13,11 @@ const mem: Record<string, string> = {};
 console.warn = () => {}; console.error = () => {};
 import { FACTION_LOADERS } from '../src/data/loaders';
 import { useArmyStore } from '../src/store/army';
-import { validateArmy, computeFreeSlotAdjustments } from '../src/engine/validators';
-import { getArchetypeRule } from '../src/engine/archetypes';
+import { validateArmy } from '../src/engine/validators';
 import { textLimitsOf, textDriven } from '../src/engine/textLimits';
 type Any = any;
 const FACTIONS = ['chaos_space_marines', 'chaos_daemons', 'space_marines', 'imperial_guard', 'adeptus_mechanicus', 'adeptus_custodes', 'adeptus_sororitas', 'grey_knights', 'inquisition', 'tau_empire', 'necrons', 'orks', 'eldar', 'dark_eldar', 'genestealer_cults', 'harlequins', 'leagues_of_votann', 'tyranids'];
 const S = () => useArmyStore.getState();
-const total = (f: Any) => (f.hq ?? 0) + (f.elites ?? 0) + (f.fa ?? 0) + (f.hs ?? 0);
 (async () => {
   const rows: string[] = [];
   const tally: Record<string, number> = {};
@@ -27,7 +25,6 @@ const total = (f: Any) => (f.hq ?? 0) + (f.elites ?? 0) + (f.fa ?? 0) + (f.hs ??
     let d: Any; try { d = await (FACTION_LOADERS as Any)[faction](); } catch { continue; }
     const fresh = () => { S().clearArmy(); S().setData(d); S().setEngagement('pitched'); S().setPointLimit(3000); };
     const hq = Object.entries<Any>(d.units).find(([, u]) => u.slot === 'HQ')?.[0];
-    const free = () => { const st: Any = S(); return computeFreeSlotAdjustments(st.army, d, getArchetypeRule(st.archetype, st.legacy, st.legacy2, st.legacy3), st); };
     // A free-slot sentence is enforced when the unit uses FEWER slots than it has copies: fill the slot past its cap with a plain unit of
     // the same slot and read the validator's own "<slot> over maximum (used/max)" message, with and without the unit (3 HQ + 3 copies).
     const usedWith = (name: string, slot: string, nHq: number, nUnit: number) => { fresh(); S().setPointLimit(2000);

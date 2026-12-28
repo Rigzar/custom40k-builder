@@ -453,6 +453,7 @@ Units). Больше ничто в приложении не решает, гд�
 | `dataOverrides.ts` | Админские исправления, применяемые при загрузке; игнорируются для фракций, которые пишет таблица (главнее таблица) |
 | `slotOverrides.ts` | Правила слотов / вариантов, зависящие от записи ростера (`ascendedKeywordLine`, …) |
 | `marks.ts` | Какие Marks of Chaos есть у отряда (`marksOf`, `allMarksOf`, `hasAllMarksVariant`) |
+| `savedList.ts` | Очищает любой список, пришедший извне (файл, код, общая ссылка): `cleanSavedList` |
 | `itemPrice.ts` | Сколько предмет Armory стоит для этого покупателя: единственное место, где выбирается столбец цены |
 | `codex_imperial_guard/officerOrders.ts` | Orders офицеров Imperial Guard, сгруппированные как в таблице |
 | `grantText.ts` | Что текст правила даёт носителю постоянно, а что лишь иногда или другим |
@@ -888,6 +889,7 @@ npx tsx scripts/check_unit_types.ts
 - **Прежде чем убрать падающую проверку, прочитайте таблицу.** Две проверки, убранные в ноябре как устаревшие, были правы: одна из них ловила ошибку с Ascended Daemon Prince.
 - **Бонус дальности от трейта.** Используйте `weapon_range` (всё дальнобойное оружие) или `weapon_range_by_name` (оружие, названное в таблице, сравнивается по названию). Не оставляйте увеличение дальности только фразой `unit_ability`.
 - **"They do not pay points for any army traits".** `paysNoTraitPoints` (`src/engine/textLimits.ts`) читает эту фразу из карточки; отряд сохраняет трейты и не платит за них.
+- **Безопасно ли открывать этот список?** Список может написать кто угодно. `cleanSavedList` (`src/engine/savedList.ts`) пропускает только поля списка и делает каждое количество числом; новое поле `ArmyState` нужно назвать там, иначе приложение не соберётся. Не собирайте HTML из текста (`dangerouslySetInnerHTML`): пусть его рисует React. Проверка: `check_shared_list_safety.ts`.
 - **"Can not be selected without having an Overlord in the army."** Читается в любой карточке, где есть эта фраза (`requires`), без списка. Lord, купивший "upgraded to an Overlord", считается Overlord (`entryNames`). `check_sheets_vs_data.cjs` сообщает об ограничении, которого нет в данных ("rule line not in the app"): добавьте строку в конец `option_groups` отряда. "Can't be selected without a Platoon Command Squad." — та же фраза для отряда, который должен быть к нему привязан: `platoonRatios.ts` проверяет привязку, а архетип снимает требование через `waivesRequiredUnit`.
 - **Наследие, которое само называет трейты** (The Holy Trinity). Добавьте его в `src/engine/forcedTraits.ts` (названия и общая цена); хранилище, окно выбора и союзный отряд читают данные оттуда.
 - **Предметы, исключающие друг друга** ("Can not be taken together with other plagues", "Limit one crest per model"). `src/engine/itemFamilies.ts` читает семейство из текста самого предмета; его используют и Armory, и валидатор, поэтому новому предмету нужна только эта фраза.

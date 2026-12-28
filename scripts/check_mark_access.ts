@@ -122,7 +122,7 @@ async function main() {
     check('the resolver sees the chosen Mark', rp.effectiveMark, 'Nurgle');
     check('and does not treat it as forced', !!rp.markIsForced, false);
 
-    const errors: Any[] = validateArmy(state, data) ?? [];
+    const errors: Any[] = validateArmy(state, data);
     const aboutMark = errors.filter((x: Any) => /mark/i.test(typeof x === 'string' ? x : x?.message ?? ''));
     check('the validator raises nothing about the Mark', aboutMark, []);
   }

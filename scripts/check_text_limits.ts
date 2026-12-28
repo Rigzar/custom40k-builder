@@ -22,7 +22,7 @@ const S = () => useArmyStore.getState();
 const load = (f: string) => (FACTION_LOADERS as Any)[f]() as Promise<Any>;
 const fresh = (d: Any) => { S().clearArmy(); S().setData(d); S().setEngagement('pitched'); S().setPointLimit(3000); };
 const errs = (d: Any, re: RegExp) => (validateArmy(S() as Any, d) as Any[]).filter(i => i.type === 'error' && re.test(i.text)).map(i => i.text);
-const free = (d: Any) => { const st: Any = S(); return computeFreeSlotAdjustments(st.army, d, getArchetypeRule(st.archetype, st.legacy, st.legacy2, st.legacy3), st); };
+const free = (d: Any) => { const st: Any = S(); return computeFreeSlotAdjustments(st.army, d, getArchetypeRule(st.archetype), st); };
 (async () => {
   { const d = await load('adeptus_custodes'); fresh(d);
     S().addUnit('Shield-Captain', 'HQ'); ok(errs(d, /Shield-Captain: only 1/).length === 0, 'one Shield-Captain is fine');

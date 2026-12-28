@@ -18,7 +18,7 @@ const fail = (m: string) => { bad++; console.log('FAIL ' + m); };
   const { FACTION_LOADERS } = await import('../src/data/loaders');
   const { getArchetypeRule, getEffectiveSlot } = await import('../src/engine/archetypes');
   for (const f of Object.keys(FACTION_LOADERS)) {
-    if (/^horus_heresy|legio_titanicus/.test(f)) continue;
+    if (/^(?:horus_heresy|legio_titanicus)/.test(f)) continue;
     const d: Any = await (FACTION_LOADERS as Any)[f]();
     const units = Object.values(d.units) as Any[];
     for (const a of d.archetypes ?? []) {

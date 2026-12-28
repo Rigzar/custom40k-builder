@@ -434,6 +434,7 @@ scripts/        開発ツールとガード（.gitignore対象；中核部分は
 | `dataOverrides.ts` | 読み込み時に適用される管理者の修正；シートが書く勢力では無視される（シートが優先） |
 | `slotOverrides.ts` | ロスターのエントリに依存するスロット／バリアントのルール（`ascendedKeywordLine`、…） |
 | `marks.ts` | ユニットが持つMarks of Chaos（`marksOf`、`allMarksOf`、`hasAllMarksVariant`） |
+| `savedList.ts` | 外部から来るリスト（ファイル、コード、共有リンク）をきれいにする：`cleanSavedList` |
 | `itemPrice.ts` | この購入者にとってのArmoryアイテムの価格：価格列を選ぶ唯一の場所 |
 | `codex_imperial_guard/officerOrders.ts` | Imperial Guardの士官のOrders（シートと同じ分類） |
 | `grantText.ts` | ルール文が持ち主に常に与えるものと、一時的または他者に与えるものの判定 |
@@ -786,6 +787,7 @@ npx tsx scripts/check_unit_types.ts
 - **失敗するチェックを削除する前に、シートを読むこと。** 11月に古いとして削除した2つのチェックは正しく、その1つはAscended Daemon Princeの不具合を検出していました。
 - **特性による射程ボーナス。** `weapon_range`（すべての射撃武器）か `weapon_range_by_name`（シートが名指しする武器を武器名で照合）を使います。射程の増加を `unit_ability` の文章だけにしないでください。
 - **"They do not pay points for any army traits"。** `paysNoTraitPoints`（`src/engine/textLimits.ts`）がデータシートの文を読みます。ユニットは特性を持ったまま、ポイントは払いません。
+- **このリストは安全に開けるか。** リストは誰でも書けます。`cleanSavedList`（`src/engine/savedList.ts`）はリストの項目だけを通し、数はすべて数値にします。`ArmyState` に新しい項目を足したらここにも書かないと、アプリはコンパイルできません。テキストからHTMLを組み立てないでください（`dangerouslySetInnerHTML`）。描画はReactに任せます。チェック：`check_shared_list_safety.ts`。
 - **"Can not be selected without having an Overlord in the army."** この文があるデータシートすべてで読み取ります(`requires`、一覧への登録は不要)。"upgraded to an Overlord" を購入したLordはOverlordとして数えます(`entryNames`)。`check_sheets_vs_data.cjs` はデータに無い制限行を報告します("rule line not in the app")。その行をユニットの `option_groups` の末尾に追加してください。 "Can't be selected without a Platoon Command Squad." は、そのユニットとリンクが必要な場合の同じ文です。`platoonRatios.ts` がリンクを確認し、アーキタイプは `waivesRequiredUnit` で免除します。
 - **特性を指定するレガシー**（The Holy Trinity）。`src/engine/forcedTraits.ts` に特性名と一括価格を追加します。ストア、選択画面、同盟軍はすべてここを読みます。
 - **併用できないアイテム**（"Can not be taken together with other plagues"、"Limit one crest per model"）。`src/engine/itemFamilies.ts` がアイテム自身の文から種類を読みます。Armory とバリデーターの両方が使うので、新しいアイテムにはその文があれば十分です。

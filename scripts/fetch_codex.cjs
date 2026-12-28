@@ -18,7 +18,6 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 // Sheets that must not be named in the public repo (hidden alpha books): their ids live in scripts/_secret_sheets.json, which is not tracked.
-const SECRET_FILE = path.join(__dirname, '_secret_sheets.json');
 
 /** key → [google sheet id, local filename in Codex/ (null = we hold no copy)] */
 const SHEETS = {
@@ -55,7 +54,12 @@ const SHEETS = {
   tyranids_test:      ['1-oox_d8xDqNM7hlMKLey1779tDGhUPpPJ3KeHRusGqA', null],
   escalation:         ['1i9o9KowRslsN4e1UXjzqME5OzcH5A9nR78LjvTVwXRY', 'Escalation1.0.ods'],
 };
-try { Object.assign(SHEETS, JSON.parse(fs.readFileSync(SECRET_FILE, 'utf8'))); } catch { /* the hidden sheets are optional */ }
+try { Object.assign(SHEETS, require('./_secret_sheets.json')); } catch { /* the hidden sheets are optional */ }
+/** The only address this script ever asks for. An id is letters, digits, "-" and "_": anything else is a mistake in the list, not a sheet. */
+const exportUrl = id => {
+  if (!/^[A-Za-z0-9_-]+$/.test(id)) throw new Error(`"${id}" is not a Google Sheets id`);
+  return `https://docs.google.com/spreadsheets/d/${id}/export?format=ods`;
+};
 
 
 const CACHE = '.codex-live';
@@ -76,7 +80,7 @@ const keys = wanted.length ? wanted : Object.keys(SHEETS);
 const liveTitle = (id) => {
   try {
     const head = execFileSync('curl',
-      ['-sIL', '--max-time', '30', `https://docs.google.com/spreadsheets/d/${id}/export?format=ods`],
+      ['-sIL', '--max-time', '30', exportUrl(id)],
       { encoding: 'utf8', maxBuffer: 1 << 22 });
     const m = head.match(/filename\*?=(?:UTF-8''|")?([^";\r\n]+)/i);
     // The header strips spaces out of the name, so compare on alphanumerics only.
@@ -114,7 +118,7 @@ for (const key of keys) {
   const [id, local] = entry;
   const dest = path.join(CACHE, `${key}.ods`);
   try {
-    execFileSync('curl', ['-sL', '--max-time', '120', '-o', dest, `https://docs.google.com/spreadsheets/d/${id}/export?format=ods`], { stdio: 'pipe' });
+    execFileSync('curl', ['-sL', '--max-time', '120', '-o', dest, exportUrl(id)], { stdio: 'pipe' });
   } catch { console.log(`❌ ${key} — download failed`); continue; }
   if (!fs.existsSync(dest) || fs.readFileSync(dest).slice(0, 2).toString('latin1') !== 'PK') {
     console.log(`❌ ${key} — not a spreadsheet (sheet probably not public any more)`);

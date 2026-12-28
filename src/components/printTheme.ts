@@ -114,17 +114,10 @@ const WEAPON_KEYWORDS_8TH = [
   'pinning', 'rending', 'scatter', 'corrosive', 'sniper', 'sunder',
   'heavy', 'blast', 'lance', 'melta', 'flame', 'shred', 'blind', 'pistol',
 ];
-export function highlightRules(text: string): string {
-  if (!text || text === '-') return text;
-  let out = text;
-  for (const kw of WEAPON_KEYWORDS_8TH) {
-    const esc = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    out = out.replace(
-      new RegExp(`\\b${esc}\\b`, 'gi'),
-      `<b style="color:var(--ac);text-transform:uppercase">${kw.toUpperCase()}</b>`,
-    );
-  }
-  return out;
+const RULE_WORD = new RegExp(`\\b(${WEAPON_KEYWORDS_8TH.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'gi');
+/** The text cut at the rule names a printed card sets in bold. Pieces of text, never HTML: a shared list is written by somebody else. */
+export function ruleParts(text: string): { text: string; rule: boolean }[] {
+  return text.split(RULE_WORD).map((part, i) => ({ text: part, rule: i % 2 === 1 })).filter(p => p.text);
 }
 
 export const NON_RULE_TOKENS = new Set([

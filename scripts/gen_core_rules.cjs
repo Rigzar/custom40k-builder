@@ -56,7 +56,7 @@ function readZipEntry(buf, wanted) {
   throw new Error(wanted + ' not found in the zip');
 }
 
-const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+const { decodeEntities: decode } = require('./_xmlText.cjs');
 
 function paragraphs(xml) {
   return [...xml.matchAll(/<w:p[ >][\s\S]*?<\/w:p>/g)].map(m => {

@@ -7,7 +7,6 @@
  */
 import { FACTION_LOADERS } from '../src/data/loaders';
 import { useArmyStore } from '../src/store/army';
-import { resolveUnitProfile } from '../src/engine/resolver';
 import { validateArmy } from '../src/engine/validators';
 
 console.warn = () => {};
@@ -31,10 +30,6 @@ const ok = (c: boolean, m: string) => { console.log((c ? 'PASS ' : 'FAIL ') + m)
   ok(errsOnly([paragon('Domitar Battle-Automata'), paragon('Arlatax Battle-Automata')]).some(e => /Paragon of Metal/.test(e)), 'a second Paragon of Metal on ANOTHER datasheet is an error (Unique)');
 
   // Siege wrecker / Hammershot: the weapon rows
-  const prof = (name: string, optionQty: Any) => {
-    const unit = d.units[name]; const st: Any = { ...useArmyStore.getState(), data: d, traitPool: [] };
-    return resolveUnitProfile(mk('p', name, optionQty), unit, st, d) as Any;
-  };
   const gs = groupOf('Castellax Battle-Automata', /Shock-charger and one Boltgun/);
   ok(gs >= 0 && JSON.stringify(d.units['Castellax Battle-Automata'].option_groups[gs].replaces) === '["Shock-charger","Boltgun"]', 'Castellax Siege wrecker swap names its real weapons: Shock-charger and Boltgun');
   const wc = d.units['Castellax Battle-Automata'].option_groups[gs].choices[0];

@@ -11,6 +11,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 (globalThis as any).React = ReactNS;
 import { FACTION_LOADERS } from '../src/data/loaders';
+import { textOf } from './_xmlText.cjs';
 import { seeTargetAfter, seeText } from '../src/data/seeRefs';
 import { RuleText, ruleTextSegments } from '../src/components/AbilityTokens';
 type Any = any;
@@ -19,7 +20,6 @@ type Any = any;
 const UNRESOLVED: Record<string, string> = {
   'space_marines/Space Marine bike/Devastating Charge': 'the sentence says "(see Outrider Squads)", the datasheet is "Outrider Bikes" and its ability is "Devastating assault"',
 };
-const decode = (s: string) => s.replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const sourcesOf = (d: Any) => ({ units: d.units, drones: d.drones, disciplines: d.disciplines });
 
 (async () => {
@@ -49,8 +49,8 @@ const sourcesOf = (d: Any) => ({ units: d.units, drones: d.drones, disciplines: 
           const tip = segs.find(x => x.tip && x.tip.name === `${name} (${m[1].trim()})`)?.tip;
           ok(!!tip && tip.description === text, `${key}: the tip does not carry the text of ${m[1]}`);
           // the text drawn is the text written
-          const html = decode(renderToStaticMarkup(createElement(RuleText, { text: desc, see })));
-          ok(html.replace(/<[^>]+>/g, '') === desc, `${key}: the rendered text changed`);
+          const html = renderToStaticMarkup(createElement(RuleText, { text: desc, see }));
+          ok(textOf(html) === desc, `${key}: the rendered text changed`);
         } else if (!UNRESOLVED[key]) bad.push(`${key}: "(see ${m[1]})" resolves to nothing and is not a known exception`);
       }
     }

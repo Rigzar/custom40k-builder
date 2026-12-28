@@ -13,9 +13,9 @@
  * Comparison is on the EXTRACTED TEXT, not the .docx bytes: Google re-exports a docx differently
  * every time (zip timestamps, revision ids), so byte equality would report a change on every run.
  */
-const { execSync } = require('child_process');
-const { readFileSync, writeFileSync, existsSync, mkdtempSync } = require('fs');
-const { join } = require('path');
+const { execFileSync } = require('child_process');
+const { copyFileSync, mkdtempSync, readdirSync } = require('fs');
+const { basename, join } = require('path');
 const { tmpdir } = require('os');
 
 const DOCS = [
@@ -29,18 +29,20 @@ const tmp = mkdtempSync(join(tmpdir(), 'c40k-docs-'));
 
 /** Extracted text of a .docx, via the same converter the audits use. */
 const text = (path) =>
-  execSync(`node scripts/docx2txt.cjs "${path}"`, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
+  execFileSync(process.execPath, ['scripts/docx2txt.cjs', path], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
 
 /** First "Rules version x.y" in the text, for the one-line report. */
 const version = (s) => (s.match(/Rules version\s+([\d.]+)/) ?? [, '?'])[1];
 
+/** The rulebooks there are at the start; none appears or goes while this runs. */
+let here = new Set();
+try { here = new Set(readdirSync('Codex')); } catch { /* no Codex folder: every one is missing */ }
 let stale = 0;
 
 for (const { id, local } of DOCS) {
   const dest = join(tmp, id + '.docx');
   try {
-    execSync(`curl -sL --max-time 120 -o "${dest}" "https://docs.google.com/document/d/${id}/export?format=docx"`,
-      { stdio: 'pipe' });
+    execFileSync('curl', ['-sL', '--max-time', '120', '-o', dest, `https://docs.google.com/document/d/${id}/export?format=docx`], { stdio: 'pipe' });
   } catch {
     console.log(`  FETCH FAILED  ${local}`);
     stale++;
@@ -48,9 +50,9 @@ for (const { id, local } of DOCS) {
   }
 
   const live = text(dest);
-  if (!existsSync(local)) {
+  if (!here.has(basename(local))) {
     console.log(`  MISSING LOCALLY  ${local}  (live is ${version(live)})`);
-    if (write) writeFileSync(local, readFileSync(dest));
+    if (write) copyFileSync(dest, local);
     stale++;
     continue;
   }
@@ -64,7 +66,7 @@ for (const { id, local } of DOCS) {
     console.log(`  DIFFERS       ${local}  ours ${version(ours)} -> live ${version(live)}  ` +
       `(${a.length} -> ${b.length} lines)`);
     if (write) {
-      writeFileSync(local, readFileSync(dest));
+      copyFileSync(dest, local);
       console.log(`                replaced. Diff the extracted text before trusting any rule.`);
     }
     stale++;

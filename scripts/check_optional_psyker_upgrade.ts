@@ -17,7 +17,6 @@
  *   npx tsx scripts/check_optional_psyker_upgrade.ts
  */
 import { source } from './_sources';
-import * as fs from 'fs';
 import { FACTION_LOADERS } from '../src/data/loaders';
 import { resolveUnitProfile } from '../src/engine/resolver';
 import { computeUnitPoints } from '../src/engine/points';

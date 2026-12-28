@@ -14,7 +14,7 @@ const tablesOf = slug => new Set([...tables.matchAll(/^  "([^"]+)": \[\r?\n([\s\
 /** Lists every codex shares or that live in code: the general disciplines, the orders of the Guard's officers. */
 const shared = new Set(['src/data/generalDisciplines.ts', 'src/engine/codex_imperial_guard/officerOrders.ts'].flatMap(f => [...fs.readFileSync(f, 'utf8').matchAll(/name: (?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g)].map(m => norm((m[1] ?? m[2]).replace(/\\/g, '')))));
 let bad = 0, tabs = 0, books = 0; const used = new Set();
-for (const slug of [...fs.readdirSync('data/parsed').filter(d => fs.existsSync(`.codex-live/${d}.ods`) && !/^horus_heresy|legio_titanicus/.test(d)), 'escalation']) {
+for (const slug of [...fs.readdirSync('data/parsed').filter(d => fs.existsSync(`.codex-live/${d}.ods`) && !/^(?:horus_heresy|legio_titanicus)/.test(d)), 'escalation']) {
   books++;
   const names = new Set(), inTables = tablesOf(slug);
   // The Escalation supplement's Lords of War live in the codex of the army that fields them.

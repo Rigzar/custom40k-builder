@@ -74,7 +74,7 @@ const ok = (c: boolean, m: string) => { if (!c) { fails++; console.log('FAIL', m
   ok(ab(['Khorne', 'Khorne', null]), 'two HQs that do not count are an error');
 
   const ig: Any = await L['imperial_guard']();
-  const relic = [...JSON.stringify(ig).matchAll(/"name":"Regimental artefact".*?"desc":"(.*?[^\\\\])"/g)].map(m => m[1]);
+  const relic = [...JSON.stringify(ig).matchAll(/"name":"Regimental artefact".*?"desc":"(.*?[^\\])"/g)].map(m => m[1]);
   ok(relic.length > 0 && relic.every(allowsMultipleCopies), 'Regimental artefact can be taken multiple times');
   ok(parseEquipMods([{ name: 'Living vehicle', desc: 'The model gains the "Living vehicle" weapon and a WS value of 4+, unless it already has one.' }] as Any).statSets.WS === '4+', 'Living vehicle gives WS 4+');
   console.log(fails ? `${fails} FAILED` : 'all pass');

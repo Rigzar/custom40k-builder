@@ -104,7 +104,7 @@ const gsc = await FACTION_LOADERS.genestealer_cults();
 pays(gsc, 'Pennant of Ascension', 'the Acolyte Iconward', { character: true, hq: true }, 15);
 pays(tau, 'Hunting javelin', 'a Kroot Shaper who is no HQ (the Master Shaper can pay, so the columns stand)', { character: true }, null);
 for (const [key, load] of Object.entries(FACTION_LOADERS)) {
-  if (/^horus_heresy|_test$/.test(key)) continue;   // drafts still have items without a price
+  if (/(?:^horus_heresy|_test$)/.test(key)) continue;   // drafts still have items without a price
   const d = await load();
   for (const a of [d.armory_general, ...Object.values(d.armory_marks ?? {}), ...Object.values(d.armory_legions ?? {})] as any[]) {
     for (const it of [...(a?.weapons ?? []), ...(a?.equipment ?? []), ...(a?.daemon_weapons ?? [])] as ArmoryItem[]) {

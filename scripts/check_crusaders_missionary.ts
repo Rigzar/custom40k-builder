@@ -13,7 +13,7 @@ type Any = any;
   const d: Any = await (FACTION_LOADERS as Any)['adeptus_sororitas']();
   const e = (id: string, unitName: string): Any => ({ id, unitName, size: 1, optionQty: {}, armory: [], traits: [], powers: [], prayers: [], pacts: [] });
   let f = 0;
-  const free = (army: Any[]) => computeFreeSlotAdjustments(army, d, getArchetypeRule('', undefined), { pointLimit: 3000, engagement: 'pitched', army } as Any).elites;
+  const free = (army: Any[]) => computeFreeSlotAdjustments(army, d, getArchetypeRule(''), { pointLimit: 3000, engagement: 'pitched', army } as Any).elites;
   for (const unit of ['Crusaders', 'Arco-flagellants']) {
     if (free([e('c', unit)]) !== 0) { f++; console.log(`  WRONG ${unit} alone should still occupy an Elite slot`); }
     if (free([e('c', unit), e('m', 'Missionary')]) !== 1) { f++; console.log(`  WRONG a Missionary should free one ${unit} unit`); }

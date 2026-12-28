@@ -11,13 +11,13 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 (globalThis as any).React = ReactNS;
 import { FACTION_LOADERS } from '../src/data/loaders';
+import { decodeEntities, textOf } from './_xmlText.cjs';
 import { RuleText, KeywordTip } from '../src/components/AbilityTokens';
 type Any = any;
 
-const decode = (s: string) => s.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const html = (text: string) => renderToStaticMarkup(createElement(RuleText, { text }));
-const tips = (text: string) => [...html(text).matchAll(/cursor-help[^>]*>([^<]*)</g)].map(m => decode(m[1]));
-const plain = (h: string) => decode(h.replace(/<[^>]+>/g, ''));
+const tips = (text: string) => [...html(text).matchAll(/cursor-help[^>]*>([^<]*)</g)].map(m => decodeEntities(m[1]));
+const plain = (h: string) => textOf(h);
 
 (async () => {
   const bad: string[] = [];

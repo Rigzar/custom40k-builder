@@ -39,7 +39,7 @@ const snap = (p: Any) => JSON.stringify(p, (k, v) => (k === 'pts' ? undefined : 
         const st: Any = S(); const pts = computeUnitPoints(e, u, effectiveArchetypeFor(e, st), factionForEntry(e, st.data!), st.pointLimit, effectiveLegacyFor(e, st));
         return { pts, snap: snap(resolveUnitProfile(e, u, st, st.data!)) };
       };
-      let base: Any; try { base = run(null); } catch (ex: Any) { errs.push(`${faction} | ${uname} | base: ${String(ex.message).slice(0, 70)}`); continue; }
+      try { run(null); } catch (ex: Any) { errs.push(`${faction} | ${uname} | base: ${String(ex.message).slice(0, 70)}`); continue; }
       const pre: Any = {}; groups.forEach((g, k) => { if (g.variant_link && !(g.choices ?? []).length) pre[k] = { __inline: 1 }; });
       groups.forEach((g, gi) => {
         // A group (or a choice) that only exists under an army trait, an archetype or a legacy is probed WITH that gate switched on, otherwise the

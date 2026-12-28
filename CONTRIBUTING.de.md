@@ -441,6 +441,7 @@ sichtbaren Ausgang, der seine Arbeit nicht zerstoert.
 | `dataOverrides.ts` | Admin-Korrekturen beim Laden; für blattgeschriebene Fraktionen ignoriert (das Blatt gewinnt) |
 | `slotOverrides.ts` | Slot-/Varianten-Regeln, die vom Roster-Eintrag abhängen (`ascendedKeywordLine`, …) |
 | `marks.ts` | Welche Marks of Chaos eine Einheit hat (`marksOf`, `allMarksOf`, `hasAllMarksVariant`) |
+| `savedList.ts` | Bereinigt jede Liste, die von außen kommt (Datei, Code, geteilter Link): `cleanSavedList` |
 | `itemPrice.ts` | Was ein Armory-Gegenstand diesen Käufer kostet: die einzige Stelle, die die Preisspalte wählt |
 | `codex_imperial_guard/officerOrders.ts` | Die Orders der Imperial-Guard-Offiziere, gruppiert wie im Blatt |
 | `grantText.ts` | Was ein Regeltext seinem Träger dauerhaft gibt und was nur zeitweise oder anderen |
@@ -1053,6 +1054,7 @@ Drei Werkzeuge fangen eine Regression ab, bevor ein Spieler sie sieht. Keines ve
 - **Bevor du eine fehlschlagende Prüfung entfernst, lies das Datenblatt.** Zwei im November als veraltet entfernte Prüfungen hatten recht: Eine davon hatte den Fehler beim Ascended Daemon Prince erkannt.
 - **Reichweitenbonus eines Traits.** `weapon_range` (alle Fernkampfwaffen) oder `weapon_range_by_name` (die vom Datenblatt genannten Waffen, verglichen mit dem Waffennamen) verwenden. Eine Reichweitenerhöhung nicht nur als `unit_ability`-Satz stehen lassen.
 - **"They do not pay points for any army traits".** `paysNoTraitPoints` (`src/engine/textLimits.ts`) liest den Satz vom Datenblatt; die Einheit behält die Traits und zahlt sie nicht.
+- **Ist diese Liste sicher?** Eine Liste kann jeder schreiben. `cleanSavedList` (`src/engine/savedList.ts`) lässt nur die Felder einer Liste durch und macht jede Anzahl zu einer Zahl; ein neues Feld von `ArmyState` muss dort genannt werden, sonst kompiliert die App nicht. Baue nie HTML aus Text (`dangerouslySetInnerHTML`): Das zeichnet React. Prüfung: `check_shared_list_safety.ts`.
 - **"Can not be selected without having an Overlord in the army."** Wird auf jedem Datenblatt gelesen, das den Satz druckt (`requires`), ohne Liste. Ein Lord mit "upgraded to an Overlord" zählt als Overlord (`entryNames`). `check_sheets_vs_data.cjs` meldet eine Einschränkung, die in den Daten fehlt ("rule line not in the app"): die Zeile am Ende von `option_groups` der Einheit ergänzen. "Can't be selected without a Platoon Command Squad." ist derselbe Satz für eine Einheit, die damit verknüpft sein muss: `platoonRatios.ts` prüft die Verknüpfung, und ein Archetyp hebt sie mit `waivesRequiredUnit` auf.
 - **Eine Legacy, die ihre Traits nennt** (The Holy Trinity). In `src/engine/forcedTraits.ts` eintragen (Namen und Pauschalpreis); Store, Auswahl und verbündetes Kontingent lesen es von dort.
 - **Gegenstände, die einander ausschließen** ("Can not be taken together with other plagues", "Limit one crest per model"). `src/engine/itemFamilies.ts` liest die Familie aus dem Text des Gegenstands; Armory und Validator nutzen beide diese Stelle, ein neuer Gegenstand braucht also nur den Satz.

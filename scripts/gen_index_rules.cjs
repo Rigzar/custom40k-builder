@@ -62,7 +62,7 @@ for (const [slug, name] of Object.entries(BOOKS)) {
   for (const cells of rows.slice(start + 1)) {
     if (!cells.length) continue;
     if (/^experimental rules/i.test(cells[0])) break;                     // src/data/experimentalRules.ts
-    if (/^designer.?s note|^\*/i.test(cells[0])) continue;                // a note, and the footnote on Marks already in a profile
+    if (/^(?:designer.?s note|\*)/i.test(cells[0])) continue;                // a note, and the footnote on Marks already in a profile
     const m = cells.length === 1 ? cells[0].match(/^([^:]{2,60}):\s*(.+)$/) : null;
     if (m) {
       const nm = m[1].replace(/\*+$/, '').trim();

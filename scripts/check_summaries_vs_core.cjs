@@ -24,6 +24,7 @@
  */
 const { readFileSync } = require('fs');
 const { execSync } = require('child_process');
+const { betweenTags, decodeEntities } = require('./_xmlText.cjs');
 
 const DOC = process.argv[2];
 const doc = (DOC ? readFileSync(DOC, 'utf8')
@@ -33,9 +34,8 @@ const doc = (DOC ? readFileSync(DOC, 'utf8')
 const page = readFileSync('wiki/src/pages/rules/index.astro', 'utf8');
 
 /** Ability name as written on a card, reduced to something comparable with a document heading. */
-const bare = (s) => s
-  .replace(/&amp;/g, '&').replace(/&rsquo;|&#39;/g, "'").replace(/&nbsp;/g, ' ')
-  .replace(/&minus;/g, '-').replace(/&Prime;|&quot;/g, '"')
+const bare = (s) => decodeEntities(s.replace(/&rsquo;/g, "'"))
+  .replace(/\u2033/g, '"')
   .replace(/[−–—]/g, '-')   // the cards use a real minus sign, the document a hyphen
   .replace(/\s*\((?:-?[xX]\+?|\d+)\)\s*$/, '')
   .toLowerCase().replace(/[^a-z0-9 &'"+-]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -89,7 +89,7 @@ const values = (s) => {
 /** Cards on the wiki page. */
 const cards = [];
 for (const m of page.matchAll(/<div class="ability-name">([^<]+)<\/div>\s*<p>([\s\S]*?)<\/p>/g)) {
-  cards.push({ name: m[1].trim(), text: m[2].replace(/<[^>]+>/g, ' ') });
+  cards.push({ name: m[1].trim(), text: betweenTags(m[2], ' ') });
 }
 
 let problems = 0;

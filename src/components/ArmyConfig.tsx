@@ -158,7 +158,7 @@ export function ArmyConfig({ scope = 'primary', alliedFactionLabel, showBattleSe
   const namedTraits = forcedTraits(data, { archetype, legacy });
   const traitSlots = Array.from({ length: namedTraits ? namedTraits.length : traitSlotCount }, (_, i) => i);
 
-  const ARCHETYPE_MARK: Record<string, ChaosMark> = {...MARK_GLYPHS, 'ᵀ': 'Tzeentch'}
+  const ARCHETYPE_MARK: Record<string, ChaosMark> = { ...MARK_GLYPHS, 'ᵀ': 'Tzeentch' };
   function getArchetypeMark(name: string): string | null {
     return ARCHETYPE_MARK[name.slice(-1)] ?? null;
   }

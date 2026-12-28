@@ -21,7 +21,7 @@ const out: Record<string, Any> = {};
     const names = Object.keys(d.units);
     const state = (build: (n: string) => void) => {
       S().clearArmy(); S().setData(d); S().setEngagement('pitched'); S().setPointLimit(3000); build('');
-      const st: Any = S(); const rule = getArchetypeRule(st.archetype, st.legacy, st.legacy2, st.legacy3);
+      const st: Any = S(); const rule = getArchetypeRule(st.archetype);
       let free: Any; try { free = computeFreeSlotAdjustments(st.army, d, rule, st); } catch (e: Any) { free = 'THROW ' + e.message; }
       let msgs: Any; try { msgs = (validateArmy(st, d) as Any[]).map(i => `${i.type}: ${i.text}`.replace(/\([0-9a-f]{6}\)/g, '(id)')).sort(); } catch (e: Any) { msgs = ['THROW ' + e.message]; }
       return { free, msgs };

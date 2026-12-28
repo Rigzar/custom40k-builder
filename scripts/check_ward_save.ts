@@ -74,7 +74,6 @@ async function main() {
   // STRUCTURAL assertion: it cannot prove the value is rendered, only that each view derives it
   // from the shared function rather than reaching for one source on its own.
   console.log('\nAll three views derive it from the shared function');
-  const { readFileSync } = await import('fs');
   for (const [file, label] of [
     ['src/components/UnitCard.tsx', 'the unit card'],
     ['src/components/PrintView.tsx', 'the printed datacard'],

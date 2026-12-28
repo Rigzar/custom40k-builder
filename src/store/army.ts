@@ -17,6 +17,7 @@ import { traitTakenByUpTo } from '../engine/traitText';
 import { getArchetypeRule, currentArchetypeName, currentLegacyName } from '../engine/archetypes';
 import { dataForArchetype, printedUnit } from '../engine/archetypes/dataPatch';
 import { withKnownPowers } from '../engine/knownPowers';
+import { cleanSavedList } from '../engine/savedList';
 import { applyUnitRenames, applyArmoryRenames, applyOptionGroupRemovals, migrateTyranidBiomorphsToArmory, savedBeforeGroupRemoval } from '../engine/unitRenames';
 import { traitReaches } from '../engine/traitScope';
 import { effectiveSubfactions, traitRequiredSubfaction } from '../engine/codex_dark_eldar/subfaction';
@@ -707,7 +708,7 @@ export const useArmyStore = create<ArmyStore>()(
           }
           const newTotal = Object.values(newModelSizes).reduce((acc, n) => acc + n, 0);
           if (!!unit?.max_unit_size && newTotal > unit.max_unit_size) {
-            return e
+            return e;
           }
           const sized = { ...e, modelSizes: newModelSizes, size: newTotal };
           return s.data ? fitToSize(sized, s) : sized;
@@ -861,7 +862,7 @@ export const useArmyStore = create<ArmyStore>()(
         const s = get();
         try {
           const parsed = JSON.parse(json);
-          const newState = { ...defaultState, ...parsed, data: s.data };
+          const newState = { ...defaultState, ...cleanSavedList(parsed), data: s.data } as ArmyStore;
           // A list saved before the author renamed an archetype carries the OLD name. Map it
           // forward here: getArchetypeRule() already sees through the rename table, but
           // state.archetype itself would stay stale, so the picker would show nothing selected

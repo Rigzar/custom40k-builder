@@ -5,6 +5,7 @@
  * left over. The same for what is aimed at a weapon (Master-crafted): k purchases improve the weapon of k models. Then the texts that do reach everybody, the Unique items, and one squad drawn on every screen.
  *   npx tsx scripts/check_armory_copies.ts [part parts]
  */
+import { betweenTags } from './_xmlText.cjs';
 import { createRequire } from 'node:module';
 const mem: Record<string, string> = {};
 (globalThis as any).document = { documentElement: {}, addEventListener() {}, removeEventListener() {}, querySelector() { return null; }, getElementById() { return null; }, body: {} };
@@ -159,7 +160,7 @@ const ok = (label: string, pass: boolean) => { if (pass) good++; else { bad++; i
     S().updateUnit(id, { armory: [buy('Daemonic essence', 1), buy('Bionics', 1)] });
     const { renderToStaticMarkup } = await import('react-dom/server');
     const { UnitCard } = await import('../src/components/UnitCard'); const P = await import('../src/components/PrintCards');
-    const text = (el: Any) => renderToStaticMarkup(el).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const text = (el: Any) => betweenTags(renderToStaticMarkup(el), ' ').replace(/\s+/g, ' ');
     const e = () => S().army[0], draws: Any = { card: () => text(React.createElement(UnitCard, { item: e() })), print: () => text(React.createElement(P.UnitPrintCard, { item: e(), data: csm })), simple: () => text(React.createElement(P.SimpleUnitCard, { item: e(), data: csm })) };
     for (const [k, draw] of Object.entries(draws) as Any) { const t = draw(); ok(`${k}: 1x and 3x Chosen`, /1[x×] Chosen/.test(t) && /3[x×] Chosen/.test(t) && !/4[x×] Chosen/.test(t)); }
     const models = buildTtsExport(S(), csm).units?.[0]?.models as Any[];

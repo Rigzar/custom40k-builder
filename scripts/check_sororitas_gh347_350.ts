@@ -50,7 +50,7 @@ const ok = (c: boolean, m: string) => { if (!c) { fails++; console.log('FAIL', m
   };
   let [b, w] = await rangeOf('adeptus_sororitas', 'Battle Sisters Squad', 'Rites of Fire', { 0: { 0: 1, 2: 1 } }, /flamer/i);
   ok(b === 'Flamer 9" ; Heavy flamer 9"' && w === 'Flamer 12" ; Heavy flamer 15"', `Rites of Fire: Flamer +3", Heavy flamer +6" (${b} -> ${w})`);
-  [b, w] = await rangeOf('adeptus_sororitas', 'Dogmata on Throne of Condemnation', 'Rites of Fire', {}, /heavy flamer/i);
+  [, w] = await rangeOf('adeptus_sororitas', 'Dogmata on Throne of Condemnation', 'Rites of Fire', {}, /heavy flamer/i);
   ok(w === 'Twin heavy flamer 15"', `a Twin heavy flamer is a heavy flamer (${w})`);
   [b, w] = await rangeOf('tau_empire', 'Pathfinder Team', 'Blacklight Markers', {}, /markerlight/i);
   ok(b === 'Markerlight 36"' && w === 'Markerlight 48"', `Blacklight Markers: Markerlight +12" (${b} -> ${w})`);
@@ -62,7 +62,7 @@ const ok = (c: boolean, m: string) => { if (!c) { fails++; console.log('FAIL', m
   };
   const build = () => { const st = useArmyStore.getState() as Any; st.clearArmy(); st.setData(sor); st.setEngagement('pitched'); st.setPointLimit(2500);
     for (const n of ['Living Saint', 'Geminae Superia', 'Battle Sisters Squad']) st.addUnit(n, sor.units[n].slot); return st; };
-  const base: Any = priced([]); build(); const none: Any = priced([]);
+  build(); const none: Any = priced([]);
   let st = build(); st.setTraitPool(['Rites of Fire', 'Shield of Aversion']);
   let p: Any = priced([]);
   ok(p['Geminae Superia'] === none['Geminae Superia'], `Geminae Superia pay nothing for army traits (${none['Geminae Superia']} -> ${p['Geminae Superia']})`);

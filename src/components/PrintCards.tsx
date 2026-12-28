@@ -22,7 +22,7 @@ import { weaponBaseName, weaponMode, isModeRow } from '../utils/weaponName';
 import { abilitiesOf, carriersOf, sameWeapon } from '../lib/weaponRows';
 import { nm, rl, eqText } from '../utils/localName';
 import { hhDisciplineLabel } from '../utils/hhDisciplineLabel';
-import { getCardSymbol, getThemeColor, MARK_ICON, STAT_KEYS_INF, STAT_KEYS_VEH, STAT_LABEL, highlightRules, findArmoryItem, HDR_BG, PARCHMENT, PARCH_ALT, CONDUIT, buildModelCountLabel } from './printTheme';
+import { getCardSymbol, getThemeColor, MARK_ICON, STAT_KEYS_INF, STAT_KEYS_VEH, STAT_LABEL, ruleParts, findArmoryItem, HDR_BG, PARCHMENT, PARCH_ALT, CONDUIT, buildModelCountLabel } from './printTheme';
 import type { PrintWeapon } from './printTheme';
 
 
@@ -155,27 +155,25 @@ function WeaponRow({ weapon: w, shade, color }: { weapon: PrintWeapon; shade: bo
   // weapon's own name never appears and the card shows two orphan "— Standard"/"— Overcharged"
   // lines (GitHub #77, Lieutenant with a Plasma pistol).
   if (!w.isProfileHeader && !w.range && !w.type && !w.s) return null;
-  const typeTag = w.type && w.type !== '-'
-    ? ` <span style="font-size:.7em;font-weight:700;color:${color};opacity:.75;text-transform:uppercase"> [${rl(w.type)}]</span>`
-    : '';
   const hasAbilities = !!w.abilities && w.abilities !== '-';
   // Short keyword tags (Rending, Twin-linked...) read inline next to the name; longer merged
   // trait text (from option-group abilities) stays in its own row so it isn't cut off.
   const inlineAbilities = hasAbilities && w.abilities.length <= 45;
-  const abilityTag = inlineAbilities
-    ? ` <span style="font-size:.7em;font-weight:700;color:${color};opacity:.75;text-transform:uppercase"> [${rl(w.abilities)}]</span>`
-    : '';
   const bg = shade ? PARCH_ALT : PARCHMENT;
   // A weapon bought from the Armory is tagged (the rules treat it apart from the datasheet's); a firing-mode row ("— Overcharged") is not,
   // its header line already carries the tag.
-  const armoryTag = w.fromArmory && !w.name.startsWith('— ')
-    ? ` <span style="font-size:.62em;font-weight:700;color:${color};border:1px solid ${color};opacity:.8;padding:0 3px;margin-left:3px;text-transform:uppercase;vertical-align:middle" title="${tFn(lang, 'armoryWeaponTip').replace(/"/g, '&quot;')}">${tFn(lang, 'armoryWeaponTag')}</span>`
-    : '';
+  const fromArmory = w.fromArmory && !w.name.startsWith('— ');
+  const tag: React.CSSProperties = { fontSize: '.7em', fontWeight: 700, color, opacity: .75, textTransform: 'uppercase' };
   return (
     <>
       <tr style={{ backgroundColor: bg }}>
         <td style={{ textAlign: 'left', padding: '2px 7px', fontSize: '.79em', color: '#111', borderLeft: `2px solid ${color}28` }}>
-          <span dangerouslySetInnerHTML={{ __html: nm(w.name) + armoryTag + typeTag + abilityTag }} />
+          <span>
+            {nm(w.name)}
+            {fromArmory && <>{' '}<span title={tFn(lang, 'armoryWeaponTip')} style={{ ...tag, fontSize: '.62em', opacity: .8, border: `1px solid ${color}`, padding: '0 3px', marginLeft: 3, verticalAlign: 'middle' }}>{tFn(lang, 'armoryWeaponTag')}</span></>}
+            {w.type && w.type !== '-' && <>{' '}<span style={tag}>{` [${rl(w.type)}]`}</span></>}
+            {inlineAbilities && <>{' '}<span style={tag}>{` [${rl(w.abilities)}]`}</span></>}
+          </span>
         </td>
         {[w.range ?? '-', w.s ?? '-', w.ap ?? '-', w.d ?? '-'].map((v, i) => (
           <td key={i} style={{ textAlign: 'center', padding: '2px 4px', fontSize: '.79em', color: '#444' }}>{v}</td>
@@ -183,8 +181,11 @@ function WeaponRow({ weapon: w, shade, color }: { weapon: PrintWeapon; shade: bo
       </tr>
       {hasAbilities && !inlineAbilities && (
         <tr style={{ backgroundColor: bg }}>
-          <td colSpan={5} style={{ padding: '0 7px 3px 22px', fontSize: '.71em', color: '#666', lineHeight: 1.4, fontStyle: 'italic' }}
-            dangerouslySetInnerHTML={{ __html: highlightRules(w.abilities) }} />
+          <td colSpan={5} style={{ padding: '0 7px 3px 22px', fontSize: '.71em', color: '#666', lineHeight: 1.4, fontStyle: 'italic' }}>
+            {ruleParts(w.abilities).map((p, i) => p.rule
+              ? <b key={i} style={{ color: 'var(--ac)', textTransform: 'uppercase' }}>{p.text.toUpperCase()}</b>
+              : <Fragment key={i}>{p.text}</Fragment>)}
+          </td>
         </tr>
       )}
     </>

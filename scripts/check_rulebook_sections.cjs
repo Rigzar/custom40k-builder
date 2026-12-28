@@ -30,13 +30,13 @@ const BOOKS = {
 };
 if (!Object.values(BOOKS).every(b => fs.existsSync(b.file))) { console.log('no local rulebooks, nothing to compare'); process.exit(0); }
 
-const decode = s => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+const { textOf } = require('./_xmlText.cjs');
 /** [heading path, text] of every section, down to Heading 3; deeper headings are part of the text. */
 function sections(file) {
   const xml = Buffer.from(CFB.find(CFB.read(fs.readFileSync(file), { type: 'buffer' }), '/word/document.xml').content).toString('utf8');
   const path = []; const out = new Map(); let at = '(start)';
   for (const [p] of xml.matchAll(/<w:p[ >][\s\S]*?<\/w:p>/g)) {
-    const text = decode(p.replace(/<w:instrText[\s\S]*?<\/w:instrText>/g, '')).trim();
+    const text = textOf(p.replace(/<w:instrText[\s\S]*?<\/w:instrText>/g, '')).trim();
     const level = Number((p.match(/<w:pStyle w:val="Heading(\d)"/) || [])[1] || 9);
     if (!text) continue;
     if (level <= 3) { path.length = level - 1; path[level - 1] = text; at = path.filter(Boolean).join(' > '); if (!out.has(at)) out.set(at, ''); }
