@@ -6,7 +6,6 @@
  *   npx tsx scripts/check_mech_options.ts
  */
 import { FACTION_LOADERS } from '../src/data/loaders';
-import { useArmyStore } from '../src/store/army';
 import { validateArmy } from '../src/engine/validators';
 
 console.warn = () => {};
