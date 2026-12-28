@@ -44,7 +44,6 @@ interface Props {
    * question from `isAdmin` — an Interrogator can create one without having the rest of the
    * admin powers. Enforced server-side too; this only decides whether the button is offered.
    */
-  canCreate: boolean;
 }
 
 const box = 'w-full bg-zinc-900 border border-zinc-800 px-2 py-1 text-[12px] text-zinc-200 focus:outline-none focus:border-amber-800';
@@ -66,7 +65,7 @@ const dateOnly = (v: string | null) => (v ? String(v).slice(0, 10) : '');
  *  uses, so the two cannot disagree about which side of a date we are on. */
 const todayISO = () => new Date().toISOString().slice(0, 10);
 
-export function EventsModal({ onClose, username, isAdmin, canCreate }: Props) {
+export function EventsModal({ onClose, username, isAdmin }: Props) {
   const t = useT();
   const [events, setEvents] = useState<api.EventSummary[]>([]);
   const [loading, setLoading] = useState(true);
@@ -113,7 +112,7 @@ export function EventsModal({ onClose, username, isAdmin, canCreate }: Props) {
 
           {openId == null
             ? <EventIndex
-                events={events} loading={loading} isAdmin={isAdmin} canCreate={canCreate}
+                events={events} loading={loading} isAdmin={isAdmin}
                 onOpen={setOpenId} onRefresh={refresh} onError={setError}
               />
             : <EventDetail
@@ -128,8 +127,8 @@ export function EventsModal({ onClose, username, isAdmin, canCreate }: Props) {
 
 // ── index ────────────────────────────────────────────────────────────────────────────────────────
 
-function EventIndex({ events, loading, isAdmin, canCreate, onOpen, onRefresh, onError }: {
-  events: api.EventSummary[]; loading: boolean; isAdmin: boolean; canCreate: boolean;
+function EventIndex({ events, loading, isAdmin, onOpen, onRefresh, onError }: {
+  events: api.EventSummary[]; loading: boolean; isAdmin: boolean;
   onOpen: (id: number) => void; onRefresh: () => Promise<void>; onError: (m: string) => void;
 }) {
   const t = useT();
@@ -186,12 +185,9 @@ function EventIndex({ events, loading, isAdmin, canCreate, onOpen, onRefresh, on
           {t('evIntro')}
         </p>
         <div className="flex gap-2 shrink-0">
-          {/* Only the organisers start a league for now; everyone else joins one. */}
-          {canCreate && (
-            <button className={btnPrimary} onClick={() => setCreating(v => !v)}>
-              {creating ? t('evCancel') : t('evNew')}
-            </button>
-          )}
+          <button className={btnPrimary} onClick={() => setCreating(v => !v)}>
+            {creating ? t('evCancel') : t('evNew')}
+          </button>
           {isAdmin && resetStep === 0 && (
             <button className={btn} onClick={() => setResetStep(1)} disabled={busy}
                     title={t('evResetTestHint')}>
@@ -221,9 +217,9 @@ function EventIndex({ events, loading, isAdmin, canCreate, onOpen, onRefresh, on
 
       {creating && (
         <div className="border border-zinc-800 p-3 space-y-2">
-          <input className={box} placeholder={t('evEventName')} value={form.name}
+          <input className={box} placeholder={t('evEventName')} maxLength={120} value={form.name}
                  onChange={e => setForm(f => ({ ...f, name: e.target.value }))} />
-          <textarea className={`${box} h-16 resize-y`} placeholder={t('evDescription')} value={form.description}
+          <textarea className={`${box} h-16 resize-y`} placeholder={t('evDescription')} maxLength={10000} value={form.description}
                     onChange={e => setForm(f => ({ ...f, description: e.target.value }))} />
           <div className="grid grid-cols-2 gap-2">
             <label className="text-[10px] text-zinc-500">{t('evStarts')}
@@ -658,7 +654,7 @@ function EventDetail({ eventId, username, isAdmin, onBack, onError }: {
       )}
 
       {tab === 'players' && (
-        <PlayersTab players={players} canManage={data.canManage} busy={busy}
+        <PlayersTab players={players} canManage={data.canManage} canPickLists={data.canPickLists === true} busy={busy}
                     eventId={ev.id} username={username}
                     onFixList={(pid, rid) => act(() => api.assignEventList(ev.id, rid, undefined, pid))}
                     onSet={(uid, st) => act(() => api.setEventPlayerStatus(ev.id, uid, st))} />
@@ -695,8 +691,10 @@ function EventDetail({ eventId, username, isAdmin, onBack, onError }: {
 
 // ── tabs ─────────────────────────────────────────────────────────────────────────────────────────
 
-function PlayersTab({ players, canManage, busy, eventId, username, onSet, onFixList }: {
+function PlayersTab({ players, canManage, canPickLists, busy, eventId, username, onSet, onFixList }: {
   players: api.EventPlayer[]; canManage: boolean; busy: boolean; eventId: number; username: string;
+  /** Site staff choose among the player's armies; any other organiser can only take the wrong one off. */
+  canPickLists: boolean;
   onSet: (userId: number, status: api.EventPlayer['status']) => void;
   /** An organiser or admin putting the right army on someone who registered the wrong one. */
   onFixList: (playerUserId: number, rosterId: number | null) => void;
@@ -737,7 +735,12 @@ function PlayersTab({ players, canManage, busy, eventId, username, onSet, onFixL
         <div className="flex gap-1 shrink-0">
           {/* Not on yourself: the referee powers exist to fix other people's problems, the same
               reason you cannot settle a game you played in. Another organiser or admin can. */}
-          {p.status === 'approved' && p.username !== username && (
+          {p.status === 'approved' && p.username !== username && !canPickLists && p.roster_id != null && (
+            <button className={btn} disabled={busy} onClick={() => onFixList(p.user_id, null)} title={t('evRemoveListHint')}>
+              {t('evRemoveList')}
+            </button>
+          )}
+          {p.status === 'approved' && p.username !== username && canPickLists && (
             <button className={btn} disabled={busy} onClick={() => openFix(p.user_id)}
                     title={t('evFixListHint')}>
               {t('evFixList')}
@@ -1156,9 +1159,9 @@ function EventEditPanel({ ev, busy, onSave }: {
           real (registration may not close after the event starts) but the panel closed anyway, so
           it read as a broken save. */}
       {err && <p className="text-red-400 text-[11px] leading-snug">{err}</p>}
-      <input className={box} value={form.name}
+      <input className={box} maxLength={120} value={form.name}
              onChange={e => setForm(f => ({ ...f, name: e.target.value }))} />
-      <textarea className={`${box} h-16 resize-y`} value={form.description}
+      <textarea className={`${box} h-16 resize-y`} maxLength={10000} value={form.description}
                 onChange={e => setForm(f => ({ ...f, description: e.target.value }))} />
       <div className="grid grid-cols-2 gap-2">
         <label className="text-[10px] text-zinc-500">{t('evStarts')}

@@ -1222,9 +1222,8 @@ export default function App() {
           <EventsModal
             username={username}
             /* Strict: the reset and puppet-seeding tools delete data, so they stay with real
-               admins. Creating a league is the looser permission and rides on canCreate. */
+               admins. Any account can create an event. */
             isAdmin={isAdmin}
-            canCreate={isAdmin || isInterrogator}
             onClose={() => setShowEvents(false)}
           />
         )}

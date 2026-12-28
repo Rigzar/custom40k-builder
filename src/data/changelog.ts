@@ -18,7 +18,7 @@ export interface ChangelogEntry {
  * SAME version adds the next one ("v1.87a", "v1.87b"...), so readers can tell more changed. Bump it with every push, and
  * set it back to '' when a new version is cut (Rigzar, 2026-10-31).
  */
-export const REVISION = 'c';
+export const REVISION = 'd';
 /** "1.87" plus the push letter, for display (the changelog entry itself keeps the plain version). */
 export function versionLabel(version: string | undefined): string {
   return version && version === CHANGELOG[0]?.version ? version + REVISION : version ?? '';
@@ -65,6 +65,8 @@ export const CHANGELOG: ChangelogEntry[] = [
       "ELDAR SHEET OF DECEMBER 27. The Exarch power \"Burning heat\" now gives the model's ranged weapons a cumulative Sunder(1): a weapon that already has Sunder(1) shows Sunder(2). Vypers and Crimson Hunter write Armorbane(2) and Armorbane(1). Exarch powers are read from the sheet's sentence, so the next change of wording reaches the weapons by itself.",
       "ONE ABILITIES COLUMN EVERYWHERE. The print, the battle view and the Tabletop export now show a weapon's abilities as the unit card does: 125 units printed the same ability twice with a Trait or item, such as \"Auto Hit, Sunder(1), Sunder(1)\" or \"Poison(2+), Quick(+1), Poison(4+)\". Only the better value is printed. Gains the sheets call cumulative (Dragon's bite, Hungering blade, Burning heat) are added to the best value the weapon has, whichever Trait or item gave it.",
       "SHEET CORRECTIONS OF DECEMBER 27. Armorbane is written Armorbane(1) and Armorbane(2) on every Eldar and Escalation datasheet, without the plus. Corrected names: Foul Infusion (Foetid Virion), Twin lascannons (Land Raiders) and the Desolation Sergeant.",
+      "EVENTS AND LEAGUES: ANYONE CAN CREATE ONE. Until now only the site's staff could. Every account can now create an event or a league (up to five a day) and runs only its own: dates, registration, approvals and results. An organiser can take a wrong list off a player, who then enters the right one; choosing among a player's saved armies stays with the site's staff.",
+      "GENESTEALER CULTS, PENNANT OF ASCENSION (GH#363). The sheet sells it to the \"Acolyte Iconward only\" but prints its 15 points in the column for squads, so the Armory closed it to him and nobody could buy it. An item that names its buyer is now sold to that model at the price printed. All the codexes were checked and this was the only one.",
     ],
   },
   {

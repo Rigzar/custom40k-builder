@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v199c_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v199d_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,11 +56,12 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: Eldar and Escalation sheet corrections, and every weapon on the model that carries it",
-    intro: "The authors' corrections of December 27 are in: Armorbane reads the same on every datasheet, and three misspelled names are fixed.",
+    title: "{v}: everyone can create events and leagues",
+    intro: "With an account you can run your own tournament or league in the app. The Acolyte Iconward can buy his Pennant of Ascension.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Events and leagues", "Any account can create one and runs only its own. Organisers can open registration at any moment, and can take a wrong list off a player."],
         ["Names", "Foul Infusion (Foetid Virion), Twin lascannons (both Land Raiders) and the Desolation Sergeant are spelled right."],
         ["Weapon counts (Birdy)", "What a model starts with, plus its options, plus the Armory, minus what it swapped. Every weapon option was checked."],
         ["Squad leaders in the Armory", "They can improve the weapons they really carry, not the squad's."],
@@ -70,7 +71,6 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Units that take no slot", "Read from each datasheet: one free copy per HQ selection, with no box to tick."],
         ["Upgraded models (GH#362)", "A model upgraded to a psyker can buy the items for psykers only."],
         ["Rule texts and tables", "They use the words of the sheets, in five languages, and tables no screen showed are in the app, the print and the wiki."],
-        ["Events and leagues", "Organisers can open registration at any moment for as long as they want; it closes by itself."],
         ["Wiki", "It follows the app again, with Core Rules 1.51."],
       ] },
       { label: "Bugs", rows: [
@@ -114,6 +114,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Kroot Farstalkers", "Rifles on the Kroot, Ripping fangs on the Hounds."],
       ] },
       { label: "Genestealer Cults", rows: [
+        ["Pennant of Ascension (GH#363)", "The Acolyte Iconward can buy it, for 15 points."],
         ["Atalan Jackals", "The Heavy stubber is only on the Wolfquads; only the Jackals take Demolition charges."],
       ] },
       { label: "Necrons", rows: [
@@ -127,11 +128,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Korrekturen für Eldar und Escalation, und jede Waffe bei dem Modell, das sie trägt",
-    intro: "Die Korrekturen der Autoren vom 27. Dezember sind drin: Armorbane steht auf jedem Datenblatt gleich, und drei falsch geschriebene Namen sind berichtigt.",
+    title: "{v}: Jeder kann Events und Ligen erstellen",
+    intro: "Mit einem Konto kannst du dein eigenes Turnier oder deine Liga in der App leiten. Der Acolyte Iconward kann sein Pennant of Ascension kaufen.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
+        ["Events und Ligen", "Jedes Konto kann welche erstellen und leitet nur die eigenen. Organisatoren können die Anmeldung jederzeit öffnen und einem Spieler eine falsche Liste entfernen."],
         ["Namen", "Foul Infusion (Foetid Virion), Twin lascannons (beide Land Raider) und der Desolation Sergeant sind richtig geschrieben."],
         ["Waffenzahlen (Birdy)", "Startausrüstung plus Optionen plus Armory minus Getauschtes. Jede Waffenoption wurde geprüft."],
         ["Truppanführer in der Armory", "Sie können die Waffen verbessern, die sie wirklich tragen, nicht die des Trupps."],
@@ -141,7 +143,6 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Einheiten ohne Slot", "Kommt aus jedem Datenblatt: ein freies Exemplar pro HQ-Auswahl, ohne Häkchen."],
         ["Aufgewertete Modelle (GH#362)", "Ein zum Psioniker aufgewertetes Modell kann die Gegenstände nur für Psioniker kaufen."],
         ["Regeltexte und Tabellen", "Sie nutzen die Worte der Tabellen, in fünf Sprachen; bisher fehlende Tabellen stehen in App, Ausdruck und Wiki."],
-        ["Events und Ligen", "Organisatoren können die Anmeldung jederzeit öffnen, so lange sie wollen; sie schließt von selbst."],
         ["Wiki", "Folgt wieder der App, mit Core Rules 1.51."],
       ] },
       { label: "Fehler", rows: [
@@ -185,6 +186,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Kroot Farstalkers", "Gewehre bei den Kroot, Ripping fangs bei den Hounds."],
       ] },
       { label: "Genestealer Cults", rows: [
+        ["Pennant of Ascension (GH#363)", "Der Acolyte Iconward kann es für 15 Punkte kaufen."],
         ["Atalan Jackals", "Der Heavy stubber gehört nur den Wolfquads; nur die Jackals nehmen Demolition charges."],
       ] },
       { label: "Necrons", rows: [
@@ -198,11 +200,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: correcciones de Eldar y Escalation, y cada arma en el modelo que la lleva",
-    intro: "Ya están las correcciones de los autores del 27 de diciembre: Armorbane se lee igual en todas las fichas y hay tres nombres mal escritos corregidos.",
+    title: "{v}: cualquiera puede crear eventos y ligas",
+    intro: "Con una cuenta puedes organizar tu propio torneo o liga en la app. El Acolyte Iconward puede comprar su Pennant of Ascension.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Eventos y ligas", "Cualquier cuenta puede crear uno y solo maneja los suyos. El organizador puede abrir la inscripción cuando quiera y quitarle a un jugador una lista equivocada."],
         ["Nombres", "Foul Infusion (Foetid Virion), Twin lascannons (los dos Land Raider) y el Desolation Sergeant están bien escritos."],
         ["Número de armas (Birdy)", "Lo que lleva el modelo de inicio, más sus opciones, más la Armería, menos lo que cambió. Se probaron todas las opciones de armas."],
         ["Líderes de escuadra en la Armería", "Pueden mejorar las armas que de verdad llevan, no las de la escuadra."],
@@ -212,7 +215,6 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Unidades que no ocupan hueco", "Se lee de cada ficha: una copia gratis por cada HQ, sin marcar ninguna casilla."],
         ["Modelos mejorados (GH#362)", "Un modelo mejorado a psíquico puede comprar los objetos solo para psíquicos."],
         ["Textos y tablas de reglas", "Usan las palabras de las hojas, en cinco idiomas, y las tablas que no salían en ninguna pantalla están en la app, la impresión y la wiki."],
-        ["Eventos y ligas", "Los organizadores pueden abrir la inscripción cuando quieran y el tiempo que quieran; se cierra sola."],
         ["Wiki", "Vuelve a ir al día con la app, con las Core Rules 1.51."],
       ] },
       { label: "Errores", rows: [
@@ -256,6 +258,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Kroot Farstalkers", "Rifles en los Kroot, Ripping fangs en los Hounds."],
       ] },
       { label: "Genestealer Cults", rows: [
+        ["Pennant of Ascension (GH#363)", "El Acolyte Iconward puede comprarlo por 15 puntos."],
         ["Atalan Jackals", "El Heavy stubber es solo de los Wolfquads; solo los Jackals llevan Demolition charges."],
       ] },
       { label: "Necrons", rows: [
@@ -269,11 +272,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: исправления Eldar и Escalation, и каждое оружие у той модели, что его носит",
-    intro: "Добавлены исправления авторов от 27 декабря: Armorbane одинаково записан во всех листах данных, и исправлены три названия с опечатками.",
+    title: "{v}: события и лиги может создавать каждый",
+    intro: "С учётной записью вы можете провести в приложении свой турнир или лигу. Acolyte Iconward может купить Pennant of Ascension.",
     install: "",
     sections: [
       { label: "Общее", rows: [
+        ["События и лиги", "Создать их может любая учётная запись, и управляет она только своими. Организатор может открыть регистрацию в любой момент и убрать у игрока неверный список."],
         ["Названия", "Foul Infusion (Foetid Virion), Twin lascannons (оба Land Raider) и Desolation Sergeant записаны правильно."],
         ["Количество оружия (Birdy)", "Стартовое снаряжение плюс опции плюс Armory минус обменянное. Проверена каждая опция оружия."],
         ["Командиры отрядов в Armory", "Могут улучшать оружие, которое действительно носят, а не оружие отряда."],
@@ -283,7 +287,6 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Отряды без слота", "Берётся из каждого листа: одна бесплатная копия за каждый выбор HQ, без галочек."],
         ["Улучшенные модели (GH#362)", "Модель, улучшенная до псайкера, может покупать предметы только для псайкеров."],
         ["Тексты и таблицы правил", "Используют слова самих листов на пяти языках; таблицы, которых нигде не было, есть в приложении, распечатке и вики."],
-        ["События и лиги", "Организаторы могут открыть регистрацию в любой момент на любой срок; она закроется сама."],
         ["Вики", "Снова обновляется вместе с приложением, с Core Rules 1.51."],
       ] },
       { label: "Ошибки", rows: [
@@ -327,6 +330,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Kroot Farstalkers", "Винтовки у Kroot, Ripping fangs у Hounds."],
       ] },
       { label: "Genestealer Cults", rows: [
+        ["Pennant of Ascension (GH#363)", "Acolyte Iconward может купить его за 15 очков."],
         ["Atalan Jackals", "Heavy stubber только у Wolfquads; Demolition charges берут только Jackals."],
       ] },
       { label: "Necrons", rows: [
@@ -340,11 +344,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: EldarとEscalationのシート修正、そして武器はそれを持つモデルの行に",
-    intro: "12月27日の作者による修正を反映しました。Armorbaneの表記がすべてのデータシートで統一され、3つの名称の誤字が直りました。",
+    title: "{v}: 誰でもイベントとリーグを作成できます",
+    intro: "アカウントがあれば、アプリで自分の大会やリーグを開催できます。Acolyte IconwardはPennant of Ascensionを購入できるようになりました。",
     install: "",
     sections: [
       { label: "全般", rows: [
+        ["イベントとリーグ", "どのアカウントでも作成でき、管理できるのは自分のものだけです。主催者はいつでも登録受付を開き、プレイヤーの間違ったリストを外せます。"],
         ["名称", "Foul Infusion（Foetid Virion）、Twin lascannons（両方のLand Raider）、Desolation Sergeantの表記を修正しました。"],
         ["武器の数 (Birdy)", "初期装備+オプション+アーマリー−交換した分。すべての武器オプションを確認しました。"],
         ["アーマリーでの分隊リーダー", "分隊の武器ではなく、本人が実際に持つ武器を強化できます。"],
@@ -354,7 +359,6 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["枠を使わないユニット", "各データシートから読み取ります。HQ選択1つにつき1ユニットが無料枠になり、チェックは不要です。"],
         ["アップグレードしたモデル (GH#362)", "サイカーになったモデルは、サイカー専用アイテムを購入できます。"],
         ["ルール文と表", "シートの文章を5言語で表示します。これまで表示されなかった表も、アプリ、印刷、Wikiに載りました。"],
-        ["イベントとリーグ", "主催者はいつでも好きな期間だけ登録を受け付けられます。時間が来ると自動的に締め切られます。"],
         ["Wiki", "再びアプリと同じ内容になり、Core Rules 1.51に対応しました。"],
       ] },
       { label: "不具合", rows: [
@@ -398,6 +402,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Kroot Farstalkers", "ライフルは Kroot に、Ripping fangs は Hound に表示されます。"],
       ] },
       { label: "Genestealer Cults", rows: [
+        ["Pennant of Ascension (GH#363)", "Acolyte Iconwardが15ポイントで購入できます。"],
         ["Atalan Jackals", "Heavy stubber は Wolfquad だけ、Demolition charge は Jackal だけが持てます。"],
       ] },
       { label: "Necrons", rows: [

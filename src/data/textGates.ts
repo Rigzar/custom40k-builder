@@ -1,4 +1,5 @@
 import type { ArmoryItem, FactionData, Unit } from '../types/data';
+import { itemPrice, parsePrice } from '../engine/itemPrice';
 
 /**
  * Armory items whose own text restricts the buyer ("Kroot only", "Only for Infantry", "Painboy only") but carry no gate in
@@ -123,6 +124,31 @@ export function applyTextGates(data: FactionData): void {
           const req = parts.flatMap(p => ROLE_ALIASES[p] ?? [p]);
           if (req.length && roleMatches(req, allNames)) { it.requires_unit_names = req; break; }
         }
+      }
+    }
+  }
+}
+
+/**
+ * An item that names who buys it and carries ONE price, in the column closed to everybody it names, is sold to them at that price: the name is the
+ * more exact of the two statements, and read the other way nobody could ever buy it (GH#363: Pennant of Ascension, "Acolyte Iconward only", 15 for
+ * units and "-" for Character models, which the Iconward is). As soon as one named buyer can pay, the columns stand as the sheet has them.
+ * Runs after the columns and the gates are on the items.
+ */
+export function openToNamedBuyers(data: FactionData): void {
+  const units = Object.values(data.units);
+  for (const a of [data.armory_general, ...Object.values(data.armory_marks ?? {}), ...Object.values(data.armory_legions ?? {})]) {
+    for (const sec of ['weapons', 'equipment', 'daemon_weapons'] as const) {
+      for (const it of ((a as unknown as Record<string, ArmoryItem[] | undefined> | undefined)?.[sec] ?? [])) {
+        const named = it.requires_unit_names;
+        if (!named?.length || (parsePrice(it.p_unit) == null) === (parsePrice(it.p_char) == null)) continue;
+        const buyers = units.flatMap(u => [
+          ...(roleMatches(named, buyerRoleNames(u)) ? [{ u, character: !!u.is_character || !!u.armory_as_character }] : []),
+          ...((u.variant_models ?? []).some(v => roleMatches(named, [normRole(v.name)])) ? [{ u, character: true }] : []),
+        ]);
+        const pays = buyers.some(({ u, character }) => itemPrice(it, { character, hq: u.slot === 'HQ', monster: !!u.is_monster, psyker: !!u.is_psyker,
+          keywords: (u.keywords ?? []).map(k => k.toLowerCase()) }) != null);
+        if (buyers.length && !pays) it.columns = 'anyone';
       }
     }
   }

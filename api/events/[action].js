@@ -73,17 +73,25 @@ const bad = (res, msg, code = 400, key = null, vars = null) => {
 };
 
 /**
- * May this user CREATE an event? The three senior admins only, for now.
- *
- * Rigzar, 2026-09-14: *"por ahora solo las ligas las crean los 3 admin principales, los que tienen
- * el inquisidor"*. Everyone else joins, reports and confirms — opening the module to players was
- * never the same thing as letting anyone start a league. Enforced here rather than only by hiding
- * the button, because a hidden button is not a rule.
+ * Everybody with an account may create an event (Rigzar, 2026-12-28; until then only the site staff could). Whoever creates it runs it, and only it.
+ * What stays with the site staff is below: test events, and choosing among a player's saved armies.
  */
-async function canCreateEvent(userId) {
+const MAX_NEW_EVENTS_A_DAY = 5;
+const MAX_NAME = 120, MAX_DESCRIPTION = 10000;
+
+/** Admins and Interrogators. */
+async function isStaff(userId) {
   const r = await sql`SELECT is_admin, is_interrogator FROM users WHERE id = ${userId}`;
   const u = r.rows[0];
   return u?.is_admin === true || u?.is_interrogator === true;
+}
+
+/** Why this name or description cannot be stored, or null. */
+function textRefusal(name, description) {
+  const tooLong = (typeof name === 'string' && name.trim().length > MAX_NAME)
+    || (typeof description === 'string' && description.trim().length > MAX_DESCRIPTION);
+  return tooLong ? { msg: `The name can have up to ${MAX_NAME} characters and the description up to ${MAX_DESCRIPTION}.`, key: 'evErrTextTooLong',
+    vars: { name: MAX_NAME, description: MAX_DESCRIPTION } } : null;
 }
 
 async function isAdmin(userId) {
@@ -297,6 +305,8 @@ async function get(req, res, userId, realUserId = userId) {
     ok: true,
     event: { ...ev, organiser: organiser.rows[0]?.username ?? null },
     canManage,
+    // Choosing another army for a player means seeing the saved ones, so it is not part of running an event.
+    canPickLists: canManage && await isStaff(realUserId),
     // Two separate things, and the UI says which is which: the league has to be OPEN at all, and
     // the registration window has to be current.
     open: ev.published,
@@ -316,15 +326,22 @@ async function create(req, res, userId) {
   if (req.method !== 'POST') return bad(res, 'Method not allowed', 405);
   const { name, description, visibility, isLeague, startsOn, endsOn, regOpensOn, regClosesOn, isTest,
           pointLimit, engagement, alliesAllowed } = req.body ?? {};
-  if (!await canCreateEvent(userId)) {
-    return bad(res, 'Only the organisers can create an event for now.', 403, 'evErrCreateNotAllowed');
-  }
+  if (isTest === true && !await isAdmin(userId)) return bad(res, 'Only an admin can create a test event.', 403);
   if (typeof name !== 'string' || !name.trim()) return bad(res, 'Event name is required.');
   if (visibility !== undefined && visibility !== 'public' && visibility !== 'private') {
     return bad(res, 'Visibility must be "public" or "private".');
   }
+  const long = textRefusal(name, description);
+  if (long) return bad(res, long.msg, 400, long.key, long.vars);
   const dateProblem = datesRefusal(startsOn, regClosesOn);
   if (dateProblem) return bad(res, dateProblem.msg, 400, dateProblem.key);
+  // Public events reach everybody's list, so one account cannot fill it.
+  if (!await isStaff(userId)) {
+    const today = await sql`SELECT COUNT(*)::int AS n FROM events WHERE organiser_user_id = ${userId} AND created_at > now() - interval '1 day'`;
+    if (today.rows[0].n >= MAX_NEW_EVENTS_A_DAY) {
+      return bad(res, `You can create up to ${MAX_NEW_EVENTS_A_DAY} events a day.`, 429, 'evErrCreateLimit', { max: MAX_NEW_EVENTS_A_DAY });
+    }
+  }
   // A real league starts CLOSED so nothing reaches players by accident. A TEST event is the exact
   // opposite case: it exists to be driven immediately, it is admin-only whether it is open or not
   // (`is_test` is checked separately everywhere visibility is decided), and leaving it closed only
@@ -354,6 +371,8 @@ async function update(req, res, userId) {
   const { ev, canManage } = await loadEvent(Number(id), userId);
   if (!ev) return bad(res, 'Event not found.', 404);
   if (!canManage) return bad(res, 'Only the organiser can edit this event.', 403);
+  const long = textRefusal(name, description);
+  if (long) return bad(res, long.msg, 400, long.key, long.vars);
   const dateProblem = datesRefusal(startsOn, regClosesOn);
   if (dateProblem) return bad(res, dateProblem.msg, 400, dateProblem.key);
 
@@ -472,8 +491,13 @@ async function assignList(req, res, userId, realUserId = userId) {
   // admin puedan corregir si alguien se equivoca en una army"* — a player who registers the wrong
   // list writes on Discord, and the fix has to be possible inside the app. Setting `playerUserId`
   // is that, and it needs canManage; without it you are only ever editing your own entry.
+  // Anybody can run an event, and joining one is not leave to go through your saved armies: an organiser who is not site staff can only take the wrong
+  // list OFF. The player then enters the right one, with registration opened again if it had closed.
   const target = playerUserId != null && Number(playerUserId) !== userId ? Number(playerUserId) : userId;
   if (target !== userId && !canManage) return bad(res, 'Only the organiser can change another player\'s list.', 403);
+  if (target !== userId && rosterId !== null && !await isStaff(realUserId)) {
+    return bad(res, 'Only the site staff can choose a list for another player. You can remove it, so the player enters another one.', 403);
+  }
 
   const me = await sql`SELECT status FROM event_players WHERE event_id = ${ev.id} AND user_id = ${target}`;
   if (!me.rows[0]) {
@@ -515,10 +539,10 @@ async function assignList(req, res, userId, realUserId = userId) {
 }
 
 /**
- * GET /api/events/player-lists?id=&userId= -> that participant's saved armies, for the organiser.
+ * GET /api/events/player-lists?id=&userId= -> that participant's saved armies, for a manager who is site staff.
  *
  * The other half of letting an organiser correct a wrong entry: to put the right list on someone
- * you have to be able to see which lists they have. Deliberately narrow — organiser only, only
+ * you have to be able to see which lists they have. Deliberately narrow — site staff only, only
  * for an APPROVED participant of an event they manage, and only name, faction and points. It never
  * returns the army itself, so this is not a way to read someone's list contents.
  */
@@ -526,7 +550,7 @@ async function playerLists(req, res, userId) {
   if (req.method !== 'GET') return bad(res, 'Method not allowed', 405);
   const { ev, canManage } = await loadEvent(Number(req.query.id), userId);
   if (!ev) return bad(res, 'Event not found.', 404);
-  if (!canManage) return bad(res, 'Only the organiser can see a player\'s lists.', 403);
+  if (!canManage || !await isStaff(userId)) return bad(res, 'Only the site staff can see a player\'s lists.', 403);
 
   const target = Number(req.query.userId);
   const p = await sql`SELECT status FROM event_players WHERE event_id = ${ev.id} AND user_id = ${target}`;

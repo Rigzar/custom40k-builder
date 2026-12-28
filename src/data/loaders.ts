@@ -25,7 +25,7 @@
 import { normaliseAbilityList } from './coreRules';
 import { addSoldWeaponProfiles } from './soldWeaponProfiles';
 import type { Armory, FactionData, Unit } from '../types/data';
-import { applyTextGates } from './textGates';
+import { applyTextGates, openToNamedBuyers } from './textGates';
 import { applyArmoryColumns } from './armoryColumns';
 import { applyModelRatios } from './modelRatios';
 import { applyDataOverrides, type DataOverrides } from '../engine/dataOverrides';
@@ -773,6 +773,7 @@ export const FACTION_LOADERS: Record<string, () => Promise<FactionData>> = Objec
      applyArmoryModelTypes(data, k);
      applyArmoryColumns(data, k);
      applyTextGates(data);
+     openToNamedBuyers(data);
      applyModelRatios(data);
      applyIntrinsicAllies(data, k);
      if (k === 'knight_households') applyKnightHouseholdRules(data);

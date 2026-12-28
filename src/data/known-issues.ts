@@ -2769,4 +2769,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     title: "Blank page on iOS versions before 16.4",
     description: "FIXED 2026-12-25. The app used a text-search feature those browsers do not have, which stopped the whole page from loading.",
   },
+  {
+    id: "ki-gh363-pennant-of-ascension-01",
+    status: "fixed",
+    title: "Genestealer Cults: the Acolyte Iconward could not buy the Pennant of Ascension (GH#363)",
+    description: "FIXED 2026-12-28. The item is for the \"Acolyte Iconward only\", but its price is in the column for squads and the one for characters has a \"-\", so it was closed to the only model that can take it. He now buys it for 15 points.",
+  },
 ];

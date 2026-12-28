@@ -480,7 +480,10 @@ export type TranslationKey =
   | 'themeToLight'
   | 'themeHint'
   | 'prefsExperimentalTitle' | 'prefsExperimentalDesc' | 'experimentalBadge' | 'experimentalArmyToggle' | 'experimentalArmyNote' | 'experimentalRulesHeading'
-  | 'evErrCreateNotAllowed'
+  | 'evErrCreateLimit'
+  | 'evErrTextTooLong'
+  | 'evRemoveList'
+  | 'evRemoveListHint'
   | 'gfNavBrowse'
   | 'gfNavCreate'
   | 'gfNavPosts'
@@ -1820,7 +1823,10 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     experimentalArmyToggle: 'Use the experimental rules of this codex',
     experimentalArmyNote: 'This army uses experimental rules, still being playtested.',
     experimentalRulesHeading: 'Experimental rules',
-    evErrCreateNotAllowed: 'Only the organisers can create an event for now.',
+    evErrCreateLimit: 'You can create up to {max} events a day. Try again tomorrow.',
+    evErrTextTooLong: 'The name can have up to {name} characters and the description up to {description}.',
+    evRemoveList: 'Remove list',
+    evRemoveListHint: 'Takes the army off this registration, so the player can enter another one while registration is open',
     gfNavBrowse: 'Browse',
     gfNavCreate: 'Create post',
     gfNavPosts: 'My posts',
@@ -3178,7 +3184,10 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     experimentalArmyToggle: 'Die experimentellen Regeln dieses Codex verwenden',
     experimentalArmyNote: 'Diese Armee verwendet experimentelle Regeln, die noch getestet werden.',
     experimentalRulesHeading: 'Experimentelle Regeln',
-    evErrCreateNotAllowed: 'Vorerst können nur die Organisatoren ein Event erstellen.',
+    evErrCreateLimit: 'Du kannst bis zu {max} Events pro Tag erstellen. Versuche es morgen wieder.',
+    evErrTextTooLong: 'Der Name darf bis zu {name} Zeichen haben, die Beschreibung bis zu {description}.',
+    evRemoveList: 'Liste entfernen',
+    evRemoveListHint: 'Entfernt die Armee aus dieser Anmeldung, damit der Spieler eine andere eintragen kann, solange die Anmeldung offen ist',
     gfNavBrowse: 'Durchsuchen',
     gfNavCreate: 'Beitrag erstellen',
     gfNavPosts: 'Meine Beiträge',
@@ -4536,7 +4545,10 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     experimentalArmyToggle: 'Usar las reglas experimentales de este códice',
     experimentalArmyNote: 'Este ejército usa reglas experimentales, aún en pruebas.',
     experimentalRulesHeading: 'Reglas experimentales',
-    evErrCreateNotAllowed: 'Por ahora solo los organizadores pueden crear un evento.',
+    evErrCreateLimit: 'Puedes crear hasta {max} eventos al día. Prueba mañana.',
+    evErrTextTooLong: 'El nombre puede tener hasta {name} caracteres y la descripción hasta {description}.',
+    evRemoveList: 'Quitar lista',
+    evRemoveListHint: 'Quita el ejército de esta inscripción para que el jugador ponga otro mientras la inscripción esté abierta',
     gfNavBrowse: 'Explorar',
     gfNavCreate: 'Crear anuncio',
     gfNavPosts: 'Mis anuncios',

@@ -5,6 +5,8 @@
  * Rigzar, 2026-12-27: registration closes at the start of the event, leagues included, and the organiser may open it again at any moment for as long as
  * they want. Joining, changing the entered list, editing that saved army and reading the rivals' lists have to agree about it (api/_lib/registration.js).
  *
+ * And WHO MAY RUN AN EVENT: any account creates one and manages only its own; test events and a player's saved armies stay with the site staff.
+ *
  *   node scripts/check_event_registration.cjs
  */
 const { registerHooks } = require('module');
@@ -98,6 +100,43 @@ const eq = (what, got, want) => { asked++; if (JSON.stringify(got) !== JSON.stri
 
   await db.exec('UPDATE events SET published = false, reg_reopened_until = NULL');
   eq('a closed league has to be opened first', (await post(HOST, 'reopen-registration', { id: 1, minutes: 60 })).json.key, 'evErrClosed');
+
+  // ── who may run an event (Rigzar, 2026-12-28: everybody) ──
+  await db.exec("INSERT INTO users (username, password_hash, recovery_code_hash, is_interrogator) VALUES ('staff','x','x',true),('friend','x','x',false)");
+  const STAFF = 6, FRIEND = 7;
+  const made = await post(FRIEND, 'create', { name: 'New Year', isLeague: true });
+  const id = made.json.event?.id;
+  eq('any account creates an event', [made.status, made.json.event?.organiser_user_id, made.json.event?.published], [200, FRIEND, false]);
+  eq('without an account nobody does', (await ask(events, 0, 'POST', { action: 'create' }, { name: 'x' })).status >= 400, true);
+  eq('its creator opens it', (await post(FRIEND, 'publish', { id, published: true })).status, 200);
+  eq('and a player joins', (await post(EARLY, 'register', { id })).status, 200);
+  eq('the player enters a list', (await post(EARLY, 'assign-list', { id, rosterId: 1 })).status, 200);
+  const manage = async user => [(await post(user, 'update', { id, name: 'Mine' })).status, (await post(user, 'publish', { id, published: true })).status,
+    (await post(user, 'set-status', { id, playerUserId: EARLY, status: 'approved' })).status];
+  eq('another player manages nothing in it', await manage(LATE), [403, 403, 403]);
+  eq('nor deletes it', (await post(LATE, 'delete', { id })).status, 403);
+  eq('a site admin does manage it', await manage(ADMIN), [200, 200, 200]);
+
+  const listsOf = (user, ev, who) => ask(events, user, 'GET', { action: 'player-lists', id: String(ev), userId: String(who) });
+  const picks = async (user, ev) => (await ask(events, user, 'GET', { action: 'get', id: String(ev) })).json.canPickLists;
+  await db.exec("INSERT INTO rosters (user_id, name, data) VALUES (2, 'Secret army', '{}')");
+  eq('the creator cannot see the saved armies of a player', [(await listsOf(FRIEND, id, EARLY)).status, await picks(FRIEND, id)], [403, false]);
+  eq('nor enter one of them to read it', [(await post(FRIEND, 'assign-list', { id, playerUserId: EARLY, rosterId: 3 })).status, (await army(FRIEND, 3)).status], [403, 404]);
+  eq('but can take a wrong list off', (await post(FRIEND, 'assign-list', { id, playerUserId: EARLY, rosterId: null })).status, 200);
+  eq('and the player enters it again', (await post(EARLY, 'assign-list', { id, rosterId: 1 })).status, 200);
+  eq('a site admin still sees and corrects them', [(await listsOf(ADMIN, id, EARLY)).json.rosters?.length, await picks(ADMIN, id),
+    (await post(ADMIN, 'assign-list', { id, playerUserId: EARLY, rosterId: 1 })).status], [2, true, 200]);
+  const own = (await post(STAFF, 'create', { name: 'Staff league' })).json.event.id;
+  eq('an Interrogator picks lists in an event of their own, not in others', [await picks(STAFF, own), await picks(STAFF, id)], [true, false]);
+
+  eq('a player cannot create a test event', (await post(FRIEND, 'create', { name: 'T', isTest: true })).status, 403);
+  eq('an admin can', (await post(ADMIN, 'create', { name: 'T', isTest: true })).status, 200);
+  eq('nobody stores an endless text', [(await post(FRIEND, 'create', { name: 'x'.repeat(121) })).json.key, (await post(FRIEND, 'update', { id, description: 'x'.repeat(10001) })).json.key],
+    ['evErrTextTooLong', 'evErrTextTooLong']);
+  const five = []; for (let i = 0; i < 5; i++) five.push((await post(FRIEND, 'create', { name: `E${i}` })).status);
+  eq('five events a day for a player', five, [200, 200, 200, 200, 429]);
+  const staffToo = []; for (let i = 0; i < 6; i++) staffToo.push((await post(STAFF, 'create', { name: `S${i}` })).status);
+  eq('the site staff have no such limit', staffToo.every(s => s === 200), true);
 
   console.log(bad ? `\n${bad} FAILURE(S)` : `all ok (${asked} checks on the real endpoints)`);
   process.exit(bad ? 1 : 0);

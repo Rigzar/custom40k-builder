@@ -805,6 +805,8 @@ export function getEvent(id: number, asUserId?: number) {
   return call<{
     event: EventSummary;
     canManage: boolean;
+    /** Site staff running this event: they may choose among a player's saved armies. */
+    canPickLists?: boolean;
     /** The league is open at all. Separate from the registration window below. */
     open: boolean;
     registrationOpen: boolean;

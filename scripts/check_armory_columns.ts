@@ -98,5 +98,27 @@ const dae = await FACTION_LOADERS.chaos_daemons();
 const both = [...dae.armory_general.equipment].find(x => x.p_unit != null && x.p_char != null && x.p_unit !== x.p_char)!;
 ok(itemPrice(both, { ...person, monster: true, character: true }) === both.p_char && itemPrice(both, { ...person, character: true }) === both.p_unit, `Chaos Daemons: "${both.name}" costs a Greater Daemon the second price and a Herald the first`);
 
+// ── 3. An item that names its buyer is never closed to all the buyers it names (GH#363). ──
+const { buyerRoleNames, normRole, roleMatches } = await import('../src/data/textGates');
+const gsc = await FACTION_LOADERS.genestealer_cults();
+pays(gsc, 'Pennant of Ascension', 'the Acolyte Iconward', { character: true, hq: true }, 15);
+pays(tau, 'Hunting javelin', 'a Kroot Shaper who is no HQ (the Master Shaper can pay, so the columns stand)', { character: true }, null);
+for (const [key, load] of Object.entries(FACTION_LOADERS)) {
+  if (/^horus_heresy|_test$/.test(key)) continue;   // drafts still have items without a price
+  const d = await load();
+  for (const a of [d.armory_general, ...Object.values(d.armory_marks ?? {}), ...Object.values(d.armory_legions ?? {})] as any[]) {
+    for (const it of [...(a?.weapons ?? []), ...(a?.equipment ?? []), ...(a?.daemon_weapons ?? [])] as ArmoryItem[]) {
+      const named = it.requires_unit_names;
+      if (!named?.length || (it.p_unit == null && it.p_char == null)) continue;
+      const sold = Object.values(d.units).some(u => {
+        const b = { ...person, hq: u.slot === 'HQ', monster: !!u.is_monster, psyker: !!u.is_psyker, keywords: (u.keywords ?? []).map(k => k.toLowerCase()) };
+        return (roleMatches(named, buyerRoleNames(u)) && itemPrice(it, { ...b, character: !!u.is_character || !!u.armory_as_character }) != null)
+          || ((u.variant_models ?? []).some(v => roleMatches(named, [normRole(v.name)])) && itemPrice(it, { ...b, character: true }) != null);
+      });
+      ok(sold, `${d.faction}: "${it.name}" is only for ${named.join(' / ')}, and its price is closed to them`);
+    }
+  }
+}
+
 console.log(bad ? `FAIL ${bad}` : `all ok: ${tabs} headings read from the sheets, fixed answers for 9 codexes`);
 process.exit(bad ? 1 : 0);
