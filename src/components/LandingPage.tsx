@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v199d_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v199e_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,11 +56,12 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: everyone can create events and leagues",
-    intro: "With an account you can run your own tournament or league in the app. The Acolyte Iconward can buy his Pennant of Ascension.",
+    title: "{v}: a unit shows only the equipment it really has",
+    intro: "Upgrades and models you have not taken no longer appear with their weapons, and each upgrade says what it brings before you pick it.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Equipment of a unit", "The equipment line names only who is in the unit, on the card, in print and in the Tabletop export: Cryptek, Foetid Virion, Exarchs, Klaivex, Spanna, Bike Squads and more."],
         ["Events and leagues", "Any account can create one and runs only its own. Organisers can open registration at any moment, and can take a wrong list off a player."],
         ["Names", "Foul Infusion (Foetid Virion), Twin lascannons (both Land Raiders) and the Desolation Sergeant are spelled right."],
         ["Weapon counts (Birdy)", "What a model starts with, plus its options, plus the Armory, minus what it swapped. Every weapon option was checked."],
@@ -128,11 +129,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Jeder kann Events und Ligen erstellen",
-    intro: "Mit einem Konto kannst du dein eigenes Turnier oder deine Liga in der App leiten. Der Acolyte Iconward kann sein Pennant of Ascension kaufen.",
+    title: "{v}: Eine Einheit zeigt nur die Ausrüstung, die sie wirklich hat",
+    intro: "Aufwertungen und Modelle, die du nicht genommen hast, erscheinen nicht mehr mit ihren Waffen, und jede Aufwertung sagt vor der Auswahl, was sie mitbringt.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
+        ["Ausrüstung einer Einheit", "Die Ausrüstungszeile nennt nur, wer in der Einheit ist, auf der Karte, im Druck und im Tabletop-Export: Cryptek, Foetid Virion, Exarchen, Klaivex, Spanna, Bike Squads und mehr."],
         ["Events und Ligen", "Jedes Konto kann welche erstellen und leitet nur die eigenen. Organisatoren können die Anmeldung jederzeit öffnen und einem Spieler eine falsche Liste entfernen."],
         ["Namen", "Foul Infusion (Foetid Virion), Twin lascannons (beide Land Raider) und der Desolation Sergeant sind richtig geschrieben."],
         ["Waffenzahlen (Birdy)", "Startausrüstung plus Optionen plus Armory minus Getauschtes. Jede Waffenoption wurde geprüft."],
@@ -200,11 +202,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: cualquiera puede crear eventos y ligas",
-    intro: "Con una cuenta puedes organizar tu propio torneo o liga en la app. El Acolyte Iconward puede comprar su Pennant of Ascension.",
+    title: "{v}: cada unidad muestra solo el equipo que lleva de verdad",
+    intro: "Las mejoras y los modelos que no has cogido ya no salen con sus armas, y cada mejora dice lo que trae antes de elegirla.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Equipo de una unidad", "La línea de equipo nombra solo a quien está en la unidad, en la ficha, al imprimir y al exportar a Tabletop: Cryptek, Foetid Virion, Exarcas, Klaivex, Spanna, Bike Squads y más."],
         ["Eventos y ligas", "Cualquier cuenta puede crear uno y solo maneja los suyos. El organizador puede abrir la inscripción cuando quiera y quitarle a un jugador una lista equivocada."],
         ["Nombres", "Foul Infusion (Foetid Virion), Twin lascannons (los dos Land Raider) y el Desolation Sergeant están bien escritos."],
         ["Número de armas (Birdy)", "Lo que lleva el modelo de inicio, más sus opciones, más la Armería, menos lo que cambió. Se probaron todas las opciones de armas."],
@@ -272,11 +275,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: события и лиги может создавать каждый",
-    intro: "С учётной записью вы можете провести в приложении свой турнир или лигу. Acolyte Iconward может купить Pennant of Ascension.",
+    title: "{v}: отряд показывает только то снаряжение, которое у него есть",
+    intro: "Улучшения и модели, которых вы не взяли, больше не появляются со своим оружием, а каждое улучшение говорит, что оно даёт, ещё до выбора.",
     install: "",
     sections: [
       { label: "Общее", rows: [
+        ["Снаряжение отряда", "Строка снаряжения называет только тех, кто есть в отряде: на карточке, в печати и в экспорте для Tabletop. Это Cryptek, Foetid Virion, экзархи, Klaivex, Spanna, Bike Squad и другие."],
         ["События и лиги", "Создать их может любая учётная запись, и управляет она только своими. Организатор может открыть регистрацию в любой момент и убрать у игрока неверный список."],
         ["Названия", "Foul Infusion (Foetid Virion), Twin lascannons (оба Land Raider) и Desolation Sergeant записаны правильно."],
         ["Количество оружия (Birdy)", "Стартовое снаряжение плюс опции плюс Armory минус обменянное. Проверена каждая опция оружия."],
@@ -344,11 +348,12 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: 誰でもイベントとリーグを作成できます",
-    intro: "アカウントがあれば、アプリで自分の大会やリーグを開催できます。Acolyte IconwardはPennant of Ascensionを購入できるようになりました。",
+    title: "{v}: ユニットは実際に持つ装備だけを表示します",
+    intro: "選んでいないアップグレードやモデルの武器は表示されなくなり、各アップグレードは選ぶ前に何を持つかを表示します。",
     install: "",
     sections: [
       { label: "全般", rows: [
+        ["ユニットの装備", "装備欄は、カード、印刷、Tabletop出力のすべてで、ユニットにいるモデルだけを表示します（Cryptek、Foetid Virion、Exarch、Klaivex、Spanna、Bike Squadなど）。"],
         ["イベントとリーグ", "どのアカウントでも作成でき、管理できるのは自分のものだけです。主催者はいつでも登録受付を開き、プレイヤーの間違ったリストを外せます。"],
         ["名称", "Foul Infusion（Foetid Virion）、Twin lascannons（両方のLand Raider）、Desolation Sergeantの表記を修正しました。"],
         ["武器の数 (Birdy)", "初期装備+オプション+アーマリー−交換した分。すべての武器オプションを確認しました。"],
