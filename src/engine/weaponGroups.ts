@@ -12,7 +12,7 @@ import { weaponBaseName, weaponKey } from '../utils/weaponName';
 import { championHasArmoryAccess } from '../data/armoryAccess';
 import type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
 import { NOTHING, rowsForOption, sharePurchases, squadAndLeader, startsWith } from './weaponLedger';
-import { getBuiltInChampion } from './loadout';
+import { getBuiltInChampion, loadoutSpeaksOf } from './loadout';
 import { loadoutByModel, loadoutNames, weaponsInLoadout } from './loadoutText';
 import { applyWeaponBoosts, applyDaBoomaBoost, applyStrengthSevenAT, applyFlamingVengeance, applyTraitRangeBoost, applyBiomorphRangeBoosts, applyChosenWeaponStatBoosts, applyExarchAllWeaponsRangeBoost } from './weaponBoosts';
 
@@ -191,11 +191,10 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
       // is equipped with: Demiklaives", "Every Spanna is equipped with: Choppa; Slugga". There is
       // exactly one of it, and only while the promotion is taken: the Lootas showed a Spanna row
       // holding a Choppa with no Spanna in the squad, then showed it as "x0" once there was one.
-      const isVariantLabel = (unit.variant_models ?? []).some(v => eq(v.name, label));
-      const variantTaken = isVariantLabel && profile.variantActive && eq(profile.variant?.name ?? '', label);
+      const speaks = loadoutSpeaksOf(unit, item, label);
+      const variantTaken = speaks === 'upgrade';
       // How many were promoted — 1 everywhere except the two Ork squads that read "Up to three …
       // may be upgraded to Spannas" (author, 2026-08-16: "up to three per unit").
-      const variantCount = variantTaken ? getActiveVariant(item, unit)?.count ?? 1 : 0;
       const idx = profile.modelsToShow.findIndex(m => eq(m.name, label));
       const m = idx >= 0 ? profile.modelsToShow[idx] : null;
       // A clause can cover TWO model rows at once — "Every Jakhal and Jakhal Pack Leader is
@@ -209,45 +208,23 @@ export function computeWeaponGroups(unit: Unit, item: RosterEntry, profile: Reso
         : [];
       // A promotion is a single model, and `modelsToShow` carries it with no count of its own
       // (its min/max are 0), so asking the model list gave "x0" for a Spanna that is present.
-      const count = variantTaken ? variantCount
-        : m
-        ? modelCountOf(idx)
-        : (isVariantLabel ? 1
-            : (partIdxs.length === parts.length && partIdxs.length > 1
-                ? partIdxs.reduce((sum, i) => sum + modelCountOf(i), 0)
-                : null));
-      // A clause for an OPTIONAL model the player took none of gets no row. Its weapons are still
-      // marked used above, so they are not treated as unattributed kit and dumped onto the first
-      // row: an Armory purchase on an Indomitus Crusader Squad landed on a Neophyte line that only
-      // existed because the clause did, even with zero Neophytes in the squad.
-      // Looked up in unit.models, not modelsToShow — the latter has already dropped absent models,
-      // so it can never tell us that this clause's model is one of them.
+      const count = variantTaken ? (eq(profile.variant?.name ?? '', label) ? getActiveVariant(item, unit)?.count : undefined) ?? 1
+        : m ? modelCountOf(idx)
+        : partIdxs.length === parts.length && partIdxs.length > 1 ? partIdxs.reduce((sum, i) => sum + modelCountOf(i), 0)
+        : null;
       const clauseModel = unit.models.find(x => eq(x.name, label));
-      const optionalAndAbsent = !!item.modelSizes && !!clauseModel && clauseModel.min === 0 &&
-        (item.modelSizes[clauseModel.name] ?? clauseModel.min) === 0;
-      if (isVariantLabel && !variantTaken) {
-        // Promotion not taken: no such model. Its weapons were marked used above so the unbought ones
-        // stay off the card, but one the player BOUGHT (an Armory Abyssal lance on a Dynasty Scion)
-        // belongs to nobody else and has to fall through to the first row instead of vanishing.
-        for (const w of gWeapons) if (grantedSet.has(w.name) && !groups.some(g => g.weapons.includes(w))) used.delete(w.name);
+      // Nobody's sentence gets no row: an optional model not in the squad, an upgrade not taken, a one-model Tauros that has become a Venator. A promoted
+      // model WITHOUT a sentence (the Sororitas Veteran Superior) keeps the one of the model she was, so that row stays. Its weapons are marked used, so
+      // the unbought ones stay off the card; one the player BOUGHT for an upgrade not taken (an Armory Abyssal lance on a Dynasty Scion) belongs to
+      // nobody else and falls to the first row instead of vanishing.
+      if (speaks === 'nobody') {
+        if (!clauseModel) for (const w of gWeapons) if (grantedSet.has(w.name) && !groups.some(g => g.weapons.includes(w))) used.delete(w.name);
         continue;
       }
-      // The whole row was promoted away — a 1-model Tauros squadron upgraded to a Venator leaves no
-      // plain Tauros. Its clause row is dropped ONLY when the promoted model has a loadout line of
-      // its own: the Tauros Venator does ("A Tauros Venator is equipped with: Twin-linked heavy
-      // stubber"), so the grenade launcher goes with the Tauros. A Sororitas Veteran Superior has
-      // no line of her own and keeps the Sister Superior's Boltgun, so that row must stay.
-      const promotedAway = !!clauseModel && !m &&
-        !profile.modelsToShow.some(x => eq(x.name, label)) &&
-        profile.variantActive && !!profile.variant &&
-        clauses.some(c => eq(c[1].trim(), profile.variant!.name));
-      if (promotedAway) continue;
-      if (!optionalAndAbsent) {
-        const spans = partIdxs.length === parts.length && partIdxs.length > 1
-          ? partIdxs.map(i => profile.modelsToShow[i].name) : undefined;
-        groups.push({ label, count, weapons: gWeapons, traitMap: profile.weaponTraitMap,
-          ...(spans ? { models: spans } : {}) });
-      }
+      const spans = partIdxs.length === parts.length && partIdxs.length > 1
+        ? partIdxs.map(i => profile.modelsToShow[i].name) : undefined;
+      groups.push({ label, count, weapons: gWeapons, traitMap: profile.weaponTraitMap,
+        ...(spans ? { models: spans } : {}) });
 
       // The promoted variant (e.g. Traitor Sergeant) shares this clause's base loadout. If
       // Character-only Armory purchases (Boltgun, "all ranged weapons gain X", etc.) make its

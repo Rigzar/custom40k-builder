@@ -69,6 +69,9 @@ export function loadoutByModel(unit: Pick<Unit, 'equipped_with' | 'models' | 'va
 type Sheet = Pick<Unit, 'equipped_with' | 'models' | 'variant_models'>;
 const sentencesOf = (unit: Sheet) => [...loadoutByModel(unit).matchAll(SUBJECT)].map(m => ({ who: m[2].trim().toLowerCase(), items: m[3] }));
 
+/** Every "... is equipped with: ..." sentence: whom it names, as written, and its list. */
+export const loadoutSentences = (unit: Sheet) => [...loadoutByModel(unit).matchAll(SUBJECT)].map(m => ({ who: m[2].trim(), items: m[3] }));
+
 /** The sentence written for one model alone, the Henchman Warband's "Missionary/Mystic/Exorcist: ..." included; undefined when it shares one. */
 export function ownLoadout(unit: Sheet, model: string): string | undefined {
   const name = model.trim().toLowerCase();

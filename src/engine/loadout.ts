@@ -5,8 +5,8 @@
 import { weaponKey as wkey, weaponMode, weaponsInChoice } from '../utils/weaponName';
 import type { Unit, Model, Weapon, ArmoryItem, FactionData, OptionCondition } from '../types/data';
 import type { RosterEntry, ArmorySelection } from '../types/army';
-import { getActiveVariant } from './points';
-import { additionalLoadout, loadoutClause, loadoutClauseFor, loadoutNames, weaponsInLoadout } from './loadoutText';
+import { getActiveVariant, getPromotedModel } from './points';
+import { additionalLoadout, loadoutClause, loadoutClauseFor, loadoutNames, loadoutSentences, weaponsInLoadout } from './loadoutText';
 import { weaponsOfChoice } from './optionWeapons';
 import { modelsCarrying, swapCopiesPerModel } from './swapPool';
 import { squadAndLeader } from './weaponLedger';
@@ -16,6 +16,43 @@ import { CHAOS_MARKS_GOD_STUBS } from '../types/keywords';
 import type { ResolvedProfile } from './resolvedProfile';
 import type { AllMarks } from './marks';
 
+
+/**
+ * Who a loadout sentence speaks of, as the unit stands. "An Armistos is equipped with: ..." is written for an upgrade: it is nobody's until the
+ * Centurion is one, and from then on it is his whole loadout and the Centurion's own sentence is nobody's. The weapon tables and the loadout line both
+ * ask here (TeCrisis, 2026-12-28: a Centurion printed a weapon table for each of eleven Consuls, whichever was chosen).
+ *   'row'      a model of the unit, or everybody
+ *   'upgrade'  an upgrade that has been taken
+ *   'nobody'   an upgrade that has not, a model that is not in the squad, or one that has become an upgrade with a sentence of its own
+ */
+export function loadoutSpeaksOf(unit: Unit, item: RosterEntry, who: string): 'row' | 'upgrade' | 'nobody' {
+  const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+  const active = getActiveVariant(item, unit), variant = active?.variant.name;
+  const picked = unit.option_groups.flatMap((g, gi) => g.choices.filter((_, ci) => Number(item.optionQty?.[gi]?.[ci] ?? 0) > 0).map(c => c.name));
+  const rows = unit.models.filter(m => same(m.name, who) || who.split(/\s*\band\b\s*|,\s*/i).some(p => same(p, m.name)));
+  if (!rows.length) {
+    if ((variant && same(variant, who)) || picked.some(n => same(n, who))) return 'upgrade';
+    return unit.variant_models.some(v => same(v.name, who)) || unit.option_groups.some(g => g.choices.some(c => same(c.name, who))) ? 'nobody' : 'row';
+  }
+  if (item.modelSizes && rows.every(m => m.min === 0 && !item.modelSizes![m.name])) return 'nobody';
+  const hasOwn = (name: string) => loadoutClause(unit, name) !== undefined, row = rows[0];
+  if (active && hasOwn(active.variant.name) && rows.length === 1 && row === getPromotedModel(unit, active)
+    && Math.max(item.modelSizes?.[row.name] ?? item.size, row.min) <= active.count) return 'nobody';
+  return item.size <= 1 && unit.models.filter(m => m.max > 0).length === 1 && picked.some(n => !same(n, who) && hasOwn(n)) ? 'nobody' : 'row';
+}
+
+/** The sentences of the loadout line as the sheet prints them, and who each one speaks of ("A Rhino is a single model and is equipped with: ..." is the Rhino). */
+const printedSentences = (unit: Unit) => ((unit.equipped_with ?? '').match(/[^.]+\.?/g) ?? []).map(text => ({
+  text, who: text.match(/^\s*(?:Every|Each|An?|The) ([^:]+?) (?:is an? [^:]*?)?(?:is )?(?:additionally )?equipped with:/)?.[1],
+}));
+
+/** The loadout line of the datasheet without the sentences that are nobody's. */
+export const loadoutNow = (unit: Unit, item: RosterEntry): string => printedSentences(unit)
+  .filter(({ who }) => !who || loadoutSpeaksOf(unit, item, who) !== 'nobody').map(x => x.text).join('').trim();
+
+/** What the sheet says an upgrade is equipped with, to read before taking it: "A Chronomancer is equipped with: Aeonstave." */
+export const upgradeLoadout = (unit: Unit, upgrade: string): string | undefined => printedSentences(unit)
+  .find(({ who, text }) => who?.trim().toLowerCase() === upgrade.trim().toLowerCase() && !/:\s*-?\s*\.?\s*$/.test(text))?.text.trim();
 
 // ── Shared utility ────────────────────────────────────────────────────────────
 
@@ -305,62 +342,13 @@ const optionalWeapons = new Map<string, Set<string>>();
     }
   }
 
-  // A specialisation's own loadout clause. The Necron Cryptek's equipped_with reads "A Chronomancer is
-  // equipped with: Aeonstave. A Psychomancer is equipped with: Abyssal lance. ..." — one clause per choice,
-  // and the choice's effect.grants_weapons names the same weapon. The "default part of equipped_with" rule
-  // in the filter below saw all seven staves and lances in that sentence and showed every one of them, so a
-  // Cryptek who had taken the Chronomancer upgrade was offered all seven when pointing Master-crafted weapon
-  // at "its" weapon (Sophtym, 2026-10-19). A clause that belongs to a choice which itself grants the weapon is
-  // that choice's weapon, not the base loadout.
-  if (unit.equipped_with) {
-    for (const g of unit.option_groups) {
-      for (const c of g.choices) {
-        const granted = [...(g.effect?.grants_weapons ?? []), ...(c.effect?.grants_weapons ?? [])];
-        if (granted.length === 0) continue;
-        const clause = loadoutClause(unit, c.name);
-        if (!clause) continue;
-        for (const gw of granted) {
-          if (!unit.weapons.some(w => baseName(w.name) === baseName(gw))) continue;
-          if (!loadoutNames(clause, baseName(gw))) continue;
-          conditionalGrantWeapons.add(baseName(gw));
-        }
-      }
-    }
-  }
-
-  // Weapons exclusive to a secondary model that hasn't been bought yet (e.g. Chaos
-  // Ogryn's Power maul before any Ogryn is added) aren't part of the starting loadout.
-  // Walks models[0] too: on four datasheets the OPTIONAL model is the first one (Indomitus
-  // Crusader Squad's Neophyte, both bike squads' Attack Bike / Invader-Quad, Court of the Archon),
-  // and skipping index 0 left an Attack Bike's Heavy bolter on a squad that had bought no Attack
-  // Bike. The `m.min > 0` guard below is what actually protects a mandatory base squad, so
-  // starting at 0 costs nothing.
-  const zeroCountModelWeapons = new Set<string>();
-  for (const m of unit.models) {
-    if (m.min > 0) continue;
-    // Only applies to multi-group units with per-group size tracking (e.g. Traitor Guard's
-    // Chaos Ogryn). Units without modelSizes aren't using this "buy extra models" pattern
-    // for display purposes, so leave their datasheet weapons untouched.
-    if (!item.modelSizes) continue;
-    const count = item.modelSizes[m.name] ?? m.min;
-    if (count > 0) continue;
-    // The Corsair Voidscarred specialists read "A Shade Runner is equipped with:", so matching only
-    // "Every" left those clauses parsed by nothing and the specialists' weapons showed on a squad
-    // that had taken none of them — hence the shared matcher.
-    const equipText = loadoutClause(unit, m.name);
-    if (!equipText) continue;
-    for (const w of weaponsInLoadout(unit.weapons, equipText)) zeroCountModelWeapons.add(w.name);
-  }
-  // A weapon the absent model SHARES with a model that IS present stays on the profile. The
-  // Corsair Voidscarred specialists each carry a Plasma grenade, and so does every Voidscarred and
-  // Felarch in the squad — hiding it because no Shade Runner was bought would strip a grenade from
-  // ten models who have one.
-  if (zeroCountModelWeapons.size > 0) {
-    for (const m of unit.models) {
-      const present = (item.modelSizes?.[m.name] ?? m.min) > 0;
-      if (!present) continue;
-      for (const w of weaponsInLoadout(unit.weapons, loadoutClause(unit, m.name, true))) zeroCountModelWeapons.delete(w.name);
-    }
+  // What only the sentences that are nobody's name: the Heavy bolter of an Attack Bike that is not in the squad, the staves of the Cryptek specialisations
+  // not taken, the grenade launcher of a Tauros that has become a Venator. A weapon shared with somebody who is there stays (every Voidscarred has the
+  // Plasma grenades of the absent Shade Runner).
+  const nobodysWeapons = new Set<string>(), sentences = loadoutSentences(unit).map(s => ({ ...s, nobody: loadoutSpeaksOf(unit, item, s.who) === 'nobody' }));
+  if (sentences.some(s => s.nobody)) {
+    for (const s of sentences) if (s.nobody) for (const w of weaponsInLoadout(unit.weapons, s.items)) nobodysWeapons.add(w.name);
+    for (const s of sentences) if (!s.nobody) for (const w of weaponsInLoadout(unit.weapons, s.items)) nobodysWeapons.delete(w.name);
   }
 
   // Weapons that belong ONLY to a promoted variant model's own default loadout (e.g. Dire
@@ -432,7 +420,7 @@ const optionalWeapons = new Map<string, Set<string>>();
   }
 
   const hasReplaceGroup = unit.option_groups.some(g => g.replaces && g.replaces.length > 0);
-  if (optionalWeapons.size === 0 && !hasReplaceGroup && zeroCountModelWeapons.size === 0 && variantOnlyWeapons.size === 0 && soldModes.size === 0) return weapons;
+  if (optionalWeapons.size === 0 && !hasReplaceGroup && nobodysWeapons.size === 0 && variantOnlyWeapons.size === 0 && soldModes.size === 0) return weapons;
 
   const selectedChoiceNames = new Set<string>();
   // Sum of qty taken across ALL groups that replace each weapon name — multiple independent
@@ -530,9 +518,9 @@ const optionalWeapons = new Map<string, Set<string>>();
     if (soldModes.has(w.name) && ![...soldModes.get(w.name)!].some(cn => selectedChoiceNames.has(cn))) return false;
     const owningChoices = optionalWeapons.get(wkey(w.name));
     const bought = !!owningChoices && [...owningChoices].some(cn => selectedChoiceNames.has(cn));
-    // The loadout of a model that is not in the squad hides its weapon, unless the squad has bought the same one: a Voidscarred that swaps
+    // What nobody carries is hidden, unless the squad has bought the same one: a Voidscarred that swaps
     // its rifle for a "Shuriken pistol and Power sword" carries what the absent Soul Weaver would have.
-    if (zeroCountModelWeapons.has(w.name)) return bought;
+    if (nobodysWeapons.has(w.name)) return bought || keptByChoice.has(wkey(w.name));
     if (!owningChoices) return true;
     // A weapon that's a default part of equipped_with must always show even if the same weapon
     // name also appears as a swap-upgrade choice (e.g. Ironclad's "Heavy flamer" comes with

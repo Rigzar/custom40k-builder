@@ -11,7 +11,7 @@ import { resolveUnit, liveArmoryPoints, effectiveArchetypeFor, unitLegaciesOf, g
 import { localiseAbility, parseAbility, parseNamedAbility } from '../data/coreRules';
 import { isWeaponTrait, extractWeaponGains } from '../engine/equipMods';
 import { isOrkKustomJob } from '../data/armoryColumns';
-import { resolveUnitProfile, isOptionAvailable, loadoutClause, findArmoryItem } from '../engine/resolver';
+import { resolveUnitProfile, isOptionAvailable, loadoutClause, upgradeLoadout, findArmoryItem } from '../engine/resolver';
 import { weaponsInLoadout } from '../engine/loadoutText';
 import { armoryItemsLostByDeselecting, dropLegacyArmory, markArmoryLost } from '../utils/armoryGuard';
 import { usesReputations, factionSymbolFile } from '../utils/factionLabel';
@@ -326,7 +326,12 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
   // The rule text of an option choice that has no weapon of its own (an upgrade like Magos "Manipulus",
   // a piece of gear like "Omnispex"): the unit's own ability that opens with the choice's name, else
   // the Armory item of that name. Without it the picker showed a bare name (Discord, 2026-10-24).
+  // With what the sheet says that upgrade carries, which the loadout line only tells once it is taken.
   const choiceBlurb = (name: string): string | null => {
+    const gear = upgradeLoadout(u, name);
+    return [choiceRule(name), gear && eqText(gear)].filter(Boolean).join('\n') || null;
+  };
+  const choiceRule = (name: string): string | null => {
     const key = name.trim().toLowerCase();
     for (const ab of u.abilities) {
       const t = ab.trimStart();
@@ -1458,6 +1463,7 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                     <div className="px-2 pb-2 space-y-2">
                       <ModelProfileRow m={variantModel} statKeys={STAT_KEYS_INF}
                         resolve={sideStat(variantModel, isFavored && !!variant && variantModel === variant, !equipModsScopedToChampion || (!!variant && variantModel === variant))} />
+                      {(gear => gear && <p className="text-[10px] text-zinc-500 leading-relaxed">{eqText(gear)}</p>)(upgradeLoadout(u, variantModel.name))}
                       {/* A unit with unit-wide Armory access (Necron Lord, Lootas) already has the global button; repeating it here behind the promotion read as if the Overlord title unlocked the Armory. */}
                       {(championHasArmoryAccess(u) || /armory/i.test(g.header)) && (
                         <div className="text-[11px] text-zinc-400 flex items-center gap-2 flex-wrap">

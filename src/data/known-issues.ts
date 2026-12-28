@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-upgrade-equipment-line-01",
+    status: "fixed",
+    title: "The equipment line named upgrades and models that are not in the unit",
+    description: "FIXED 2026-12-28. The line \"X is equipped with: ...\" was printed whole, so a Cryptek listed the weapon of every specialisation whichever was taken, and Aspect Warriors listed the Exarch's. One rule now decides which sentences speak of the unit as built, and the card, the weapon tables, the print and the Tabletop export all ask it. Each upgrade shows its own equipment beside its price.",
+  },
+  {
     id: "ki-abilities-column-once-01",
     status: "fixed",
     title: "The print, the battle view and the Tabletop export repeated weapon abilities",

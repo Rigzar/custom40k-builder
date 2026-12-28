@@ -850,7 +850,7 @@ Indexルール、Trait、レガシー、アーキタイプの効果はその文�
 - `swapPool.ts` の `ownerModels()` は、武器表でオプションがどのモデルのものかを返します。データで指定された行、または文の主語になっている昇格モデル("The Exarch can swap...")です。チェック: `npx tsx scripts/check_promoted_model_rows.ts`。
 - `src/engine/validation/archetypeComposition.ts` は、アーキタイプが許可するユニットを調べる唯一のチェックで、メインアーミーと同盟分遣隊の両方に使います。対象はアーキタイプ自身のコデックスだけで、サプリメントから持ち込むユニットは対象外です。チェック: `npx tsx scripts/check_archetype_composition.ts`。
 - `src/lib/wardSave.ts` はウォードセーブの唯一の計算です(`wardSave()` は `wardSources().value`)。チェック: `npx tsx scripts/check_ward_save.ts`。
-- `src/engine/loadoutText.ts` は "Every X is equipped with: ..." の読み取りです("Xs and Ys are ..." と "... is additionally equipped with" も含む)。`loadoutOf(unit, model)` は1体の初期装備を返します。
+- `src/engine/loadoutText.ts` は "Every X is equipped with: ..." の読み取りです("Xs and Ys are ..." と "... is additionally equipped with" も含む)。`loadoutOf(unit, model)` は1体の初期装備を返します。 `loadoutSpeaksOf`（`src/engine/loadout.ts`）は、その文が実際にユニットにいる誰かのことかを判定します（選んでいないアップグレードは誰でもない）。装備欄、武器表、所持武器はすべてこれを使います。チェック：`scripts/check_upgrade_loadouts.ts`。
 - `src/lib/weaponRows.ts` の `abilitiesOf()` は、カード、印刷、バトル表示、Tabletop への書き出しで使う武器の能力欄を作ります。得た能力を自分で連結しないでください。シートが累積とする効果は `cumulative Sunder(1)` として渡し、`abilityMerge.ts` が最良の値に加算します。Eldar の Exarch パワーはその文章から読み取ります(`weaponBoostText.ts` の `readModelWeaponsAbility()`)。チェック: `npx tsx scripts/check_weapon_abilities_once.ts`。
 - `src/engine/weaponLedger.ts` は武器が誰のものかを決めます。行の数は、モデルの初期装備+オプションで得たもの(`optionWeapons.ts` の `weaponsOfChoice()`)+購入したもの−交換で手放したものです。「この購入はリーダーのものか」を他の場所で判断しないでください。チェック: `npx tsx scripts/check_option_weapon_counts.ts`。
 - プロフィール表の行(`variant_models`)と同じ名前の選択肢は、そのモデルそのものです(`points.ts` の `choiceVariant()`)。スペシャリストの名前の下に書かれたルールは本人だけのものです(`upgradeGroups.ts`)。選択肢にコピーしないでください。

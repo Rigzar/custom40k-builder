@@ -32,7 +32,7 @@ import { expandWholeUnitChoices } from './swapPool';
 import { championHasArmoryAccess, unitHasArmoryAccess } from '../data/armoryAccess';
 import type { ChaosMark } from '../types/keywords';
 import type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
-import { armorySources, findArmoryItem, getBuiltInChampion, computeWeaponsToShow, namedOwnText, sheetText } from './loadout';
+import { armorySources, findArmoryItem, getBuiltInChampion, computeWeaponsToShow, loadoutNow, namedOwnText, sheetText } from './loadout';
 import { computeWeaponGroups } from './weaponGroups';
 import { shareOutWeapons } from './weaponShares';
 import { carriersOf } from '../lib/weaponRows';
@@ -45,7 +45,7 @@ import { CHAOS_MARKS_GOD } from '../types/keywords';
 import { soldToCharactersOnly } from './itemPrice';
 import { boughtWeaponBoosts, isNamedChoiceActive, allWeaponsWargearGrants, parseWeaponAbilityGrant, parseOptionLineGrants, PER_UNIT_OPTION_ALL_WEAPONS_ABILITY_GRANTS, getActiveExarchPowers } from './weaponBoosts';
 export type { WeaponGroup, ResolvedProfile } from './resolvedProfile';
-export { findArmoryItem, isOptionAvailable, loadoutClause, armoryWeaponTargets, computeWeaponsToShow } from './loadout';
+export { findArmoryItem, isOptionAvailable, loadoutClause, upgradeLoadout, armoryWeaponTargets, computeWeaponsToShow } from './loadout';
 export { removedAbilityNames, dropRemovedAbilities, computeWeaponGroups } from './weaponGroups';
 export { addStrength, parseWeaponAbilityGrant } from './weaponBoosts';
 
@@ -205,7 +205,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
 
   // Weapons & loadout (unmodified — faction resolvers apply overrides)
   // "A Dreadnought is equipped with: -." is a datasheet with no default weapon: there is no loadout line to show (some 50 units).
-  const equippedWith = /^[^:]*:\s*-\.?$/.test(unit.equipped_with ?? '') ? '' : unit.equipped_with ?? '';
+  const carried = loadoutNow(unit, item), equippedWith = /^[^:]*:\s*-\.?$/.test(carried) ? '' : carried;
   const weapons: Weapon[] = [...unit.weapons];
 
   // Weapon-targeting daemon weapon traits. A trait bought with a Character-only price
@@ -1079,7 +1079,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     isTzeentchPsyker, isOptionalPsyker, psykerGroupIdx, effectivePsyker, effectivePriest, madePsykerLine,
     isFavored: false,
     effectiveHasVetAbilities,
-    equippedWith, equippedWithNow: equippedWithAfterSwaps(unit, item), weapons, weaponsToShow: weapons, weaponGroups: [], attachedDrones: [], armoryGrantedWeapons, boughtWeapons, weaponTraitMap, championWeaponTraitMap, championBoostSelIds, chosenWeaponEffects,
+    equippedWith, equippedWithNow: equippedWithAfterSwaps(unit, item, carried), weapons, weaponsToShow: weapons, weaponGroups: [], attachedDrones: [], armoryGrantedWeapons, boughtWeapons, weaponTraitMap, championWeaponTraitMap, championBoostSelIds, chosenWeaponEffects,
     injectedAbilities: choiceAbilities,
     upgradeLines: upgradeLines(unit, item),
     injectedRuleNotes: ruleNotes,
@@ -1135,21 +1135,21 @@ function _eqParse(entry: string): { count: number; base: string } {
  * The "equipped with" line of a SINGLE-model unit after its swaps (Dave, 2026-12-02: a Contemptor upgraded with an Achillus dreadspear still
  * printed "equipped with the Galatus shield"). Several-model units keep the datasheet line: who swapped what is not one sentence there.
  */
-function equippedWithAfterSwaps(unit: Unit, item: RosterEntry): string | undefined {
+function equippedWithAfterSwaps(unit: Unit, item: RosterEntry, carried: string): string | undefined {
   const total = (unit.models ?? []).reduce((n, m) => n + (m.max ?? 0), 0);
-  if (total !== 1 || !unit.equipped_with) return undefined;
-  const m = unit.equipped_with.match(/^(.*?equipped with:\s*)(.*?)\.?$/i);
-  if (!m) return undefined;
-  let list = m[2].split(/;\s*/).map(x => x.trim()).filter(Boolean);
+  if (total !== 1) return undefined;
+  // One sentence for the model and one for what its upgrade adds: a swap is written in the sentence that lists the weapon traded away.
+  const sentences = [...carried.matchAll(/([^.]*?equipped with:\s*)([^.]*)\.?/gi)].map(m => ({ head: m[1].trim(), list: m[2].split(/;\s*/).map(x => x.trim()).filter(Boolean) }));
+  if (!sentences.length) return undefined;
   let changed = false;
   unit.option_groups.forEach((g, gi) => {
     const sel = item.optionQty?.[gi]; if (!sel) return;
     const swapped = new Set<string>([...(g.replaces ?? []).map(r => _eqParse(r).base), ...headerSwapped(g.header)]);
     g.choices.forEach((c, ci) => {
       const q = Number(sel[String(ci)] ?? 0); if (!q || swapped.size === 0) return;
-      const next: string[] = [];
+      const line = sentences.find(s => s.list.some(e => swapped.has(_eqParse(e).base))) ?? sentences[0], next: string[] = [];
       const left = new Map<string, number>([...swapped].map(n => [n, q] as [string, number]));
-      for (const e of list) {
+      for (const e of line.list) {
         const p = _eqParse(e);
         const rem = left.get(p.base) ?? 0;
         if (rem <= 0) { next.push(e); continue; }
@@ -1157,10 +1157,10 @@ function equippedWithAfterSwaps(unit: Unit, item: RosterEntry): string | undefin
         if (p.count - take > 0) next.push(p.count - take === 1 ? e.replace(/^\d+\s*x?\s+/i, '').replace(/s$/i, '') : e.replace(/^\d+/, String(p.count - take)));
       }
       for (const part of c.name.split(/\s+&\s+/)) next.push(q > 1 && !/^\d/.test(part.trim()) ? q + ' ' + part.trim() : part.trim());
-      list = next; changed = true;
+      line.list = next; changed = true;
     });
   });
-  return changed ? m[1] + list.join('; ') + '.' : undefined;
+  return changed ? sentences.map(s => `${s.head} ${s.list.join('; ')}.`).join(' ') : undefined;
 }
 
 export function resolveUnitProfile(
