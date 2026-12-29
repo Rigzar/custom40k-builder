@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v199e_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v199f_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,11 +56,15 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: a unit shows only the equipment it really has",
-    intro: "Upgrades and models you have not taken no longer appear with their weapons, and each upgrade says what it brings before you pick it.",
+    title: "{v}: folders for your armies and invitations to private events",
+    intro: "Sort, search and filter your saved armies, invite friends to a private event with a link, and see Dreadnoughts ride in their Drop Pods.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["My armies", "Put saved armies in folders, search them, filter by faction and sort by date, name, points or faction. The folders are the same on phone and computer."],
+        ["Private events", "The organiser has an invitation link to send. Whoever opens it asks to join and the organiser approves. Private and public can be changed later."],
+        ["Dedicated Transports", "Each transport takes who its datasheet names: Dreadnoughts in a Drop Pod, Helbrutes in a Dreadclaw, Deff Dreads in a Kan, Wraithguard in a Wave Serpent, Aberrants in a Goliath Truck. One that nobody can ride in is now an error."],
+        ["Armour", "Items that ask for an armour look at what the model really wears. Two armours the sheet does not let you combine, or two T'au battlesuits, on one model are now an error."],
         ["Equipment of a unit", "The equipment line names only who is in the unit, on the card, in print and in the Tabletop export: Cryptek, Foetid Virion, Exarchs, Klaivex, Spanna, Bike Squads and more."],
         ["Events and leagues", "Any account can create one and runs only its own. Organisers can open registration at any moment, and can take a wrong list off a player."],
         ["Names", "Foul Infusion (Foetid Virion), Twin lascannons (both Land Raiders) and the Desolation Sergeant are spelled right."],
@@ -91,6 +95,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Foetid Virion, Chosen", "One free Foetid Virion per HQ selection (it was five); more Chosen than the free ones can use a slot."],
       ] },
       { label: "Space Marines", rows: [
+        ["Gravis armor (GH#364)", "A character in Gravis armor can buy the Auto boltstorm gauntlet again. The Chain fist needs Terminator armour, as the sheet says."],
         ["Deathwing Knights", "The Knight Master's Flail or Relic blade is only on his row."],
         ["Sons of Mars, Purity above All (GH#362)", "The squad counts as having its Techmarine or Apothecary, and the card explains what he does."],
       ] },
@@ -129,11 +134,15 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Eine Einheit zeigt nur die Ausrüstung, die sie wirklich hat",
-    intro: "Aufwertungen und Modelle, die du nicht genommen hast, erscheinen nicht mehr mit ihren Waffen, und jede Aufwertung sagt vor der Auswahl, was sie mitbringt.",
+    title: "{v}: Ordner für deine Armeen und Einladungen zu privaten Events",
+    intro: "Sortiere, durchsuche und filtere deine gespeicherten Armeen, lade Freunde per Link zu einem privaten Event ein und lass Dreadnoughts in ihren Drop Pods mitfahren.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
+        ["Meine Armeen", "Lege gespeicherte Armeen in Ordner, durchsuche sie, filtere nach Fraktion und sortiere nach Datum, Name, Punkten oder Fraktion. Die Ordner sind auf Handy und Computer dieselben."],
+        ["Private Events", "Der Organisator hat einen Einladungslink zum Verschicken. Wer ihn öffnet, fragt an, und der Organisator bestätigt. Privat und öffentlich lassen sich später ändern."],
+        ["Dedizierte Transporter", "Jeder Transporter nimmt mit, wen sein Datenblatt nennt: Dreadnoughts im Drop Pod, Helbrutes im Dreadclaw, Deff Dreads im Kan, Wraithguard im Wave Serpent, Aberrants im Goliath Truck. Einer, in dem niemand mitfahren kann, ist jetzt ein Fehler."],
+        ["Rüstung", "Gegenstände, die eine Rüstung verlangen, prüfen, was das Modell wirklich trägt. Zwei laut Tabelle nicht kombinierbare Rüstungen oder zwei T'au-Battlesuits an einem Modell sind jetzt ein Fehler."],
         ["Ausrüstung einer Einheit", "Die Ausrüstungszeile nennt nur, wer in der Einheit ist, auf der Karte, im Druck und im Tabletop-Export: Cryptek, Foetid Virion, Exarchen, Klaivex, Spanna, Bike Squads und mehr."],
         ["Events und Ligen", "Jedes Konto kann welche erstellen und leitet nur die eigenen. Organisatoren können die Anmeldung jederzeit öffnen und einem Spieler eine falsche Liste entfernen."],
         ["Namen", "Foul Infusion (Foetid Virion), Twin lascannons (beide Land Raider) und der Desolation Sergeant sind richtig geschrieben."],
@@ -164,6 +173,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Foetid Virion, Chosen", "Ein freier Foetid Virion pro HQ-Auswahl (vorher fünf); weitere Chosen können einen Slot nutzen."],
       ] },
       { label: "Space Marines", rows: [
+        ["Gravis armor (GH#364)", "Ein Charakter in Gravis armor kann den Auto boltstorm gauntlet wieder kaufen. Die Chain fist braucht Terminatorrüstung, wie es in der Tabelle steht."],
         ["Deathwing Knights", "Flail oder Relic blade des Knight Master stehen nur in seiner Zeile."],
         ["Sons of Mars, Purity above All (GH#362)", "Der Trupp zählt als Trupp mit Techmarine oder Apothecary, und die Karte erklärt, was er tut."],
       ] },
@@ -202,11 +212,15 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: cada unidad muestra solo el equipo que lleva de verdad",
-    intro: "Las mejoras y los modelos que no has cogido ya no salen con sus armas, y cada mejora dice lo que trae antes de elegirla.",
+    title: "{v}: carpetas para tus ejércitos e invitaciones a eventos privados",
+    intro: "Ordena, busca y filtra tus ejércitos guardados, invita a tus amigos a un evento privado con un enlace y lleva a tus Dreadnoughts en Drop Pod.",
     install: "",
     sections: [
       { label: "General", rows: [
+        ["Mis ejércitos", "Pon tus ejércitos guardados en carpetas, búscalos, filtra por facción y ordena por fecha, nombre, puntos o facción. Las carpetas son las mismas en el móvil y en el ordenador."],
+        ["Eventos privados", "El organizador tiene un enlace de invitación para mandar. Quien lo abre pide entrar y el organizador lo aprueba. Se puede cambiar entre privado y público más tarde."],
+        ["Transportes dedicados", "Cada transporte lleva a quien nombra su ficha: Dreadnoughts en Drop Pod, Helbrutes en Dreadclaw, Deff Dreads en Kan, Wraithguard en Wave Serpent, Aberrants en Goliath Truck. Uno en el que no puede ir nadie es ahora un error."],
+        ["Armadura", "Los objetos que piden una armadura miran la que el modelo lleva de verdad. Dos armaduras que la hoja no deja combinar, o dos battlesuits de T'au, en un modelo son ahora un error."],
         ["Equipo de una unidad", "La línea de equipo nombra solo a quien está en la unidad, en la ficha, al imprimir y al exportar a Tabletop: Cryptek, Foetid Virion, Exarcas, Klaivex, Spanna, Bike Squads y más."],
         ["Eventos y ligas", "Cualquier cuenta puede crear uno y solo maneja los suyos. El organizador puede abrir la inscripción cuando quiera y quitarle a un jugador una lista equivocada."],
         ["Nombres", "Foul Infusion (Foetid Virion), Twin lascannons (los dos Land Raider) y el Desolation Sergeant están bien escritos."],
@@ -237,6 +251,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Foetid Virion, Chosen", "Un Foetid Virion gratis por cada HQ (eran cinco); los Chosen de más pueden ocupar un hueco."],
       ] },
       { label: "Space Marines", rows: [
+        ["Gravis armor (GH#364)", "Un personaje con Gravis armor puede volver a comprar el Auto boltstorm gauntlet. El Chain fist necesita armadura Terminator, como dice la hoja."],
         ["Deathwing Knights", "El Flail o la Relic blade del Knight Master salen solo en su fila."],
         ["Sons of Mars, Purity above All (GH#362)", "La escuadra cuenta como que tiene su Techmarine o Apothecary, y la ficha explica qué hace."],
       ] },
@@ -275,11 +290,15 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: отряд показывает только то снаряжение, которое у него есть",
-    intro: "Улучшения и модели, которых вы не взяли, больше не появляются со своим оружием, а каждое улучшение говорит, что оно даёт, ещё до выбора.",
+    title: "{v}: папки для армий и приглашения на закрытые события",
+    intro: "Сортируйте, ищите и фильтруйте сохранённые армии, приглашайте друзей на закрытое событие по ссылке и сажайте Dreadnought в Drop Pod.",
     install: "",
     sections: [
       { label: "Общее", rows: [
+        ["Мои армии", "Раскладывайте сохранённые армии по папкам, ищите, фильтруйте по фракции и сортируйте по дате, названию, очкам или фракции. Папки одни и те же на телефоне и на компьютере."],
+        ["Закрытые события", "У организатора есть ссылка-приглашение. Открывший её просит участия, а организатор одобряет. Событие можно позже сделать закрытым или открытым."],
+        ["Выделенный транспорт", "Каждый транспорт берёт тех, кого называет его даташит: Dreadnought в Drop Pod, Helbrute в Dreadclaw, Deff Dread в Kan, Wraithguard в Wave Serpent, Aberrants в Goliath Truck. Транспорт, в котором некому ехать, теперь ошибка."],
+        ["Броня", "Предметы, которым нужна броня, смотрят, что на модели на самом деле. Две брони, которые таблица не разрешает сочетать, или два боескафандра T'au на одной модели теперь ошибка."],
         ["Снаряжение отряда", "Строка снаряжения называет только тех, кто есть в отряде: на карточке, в печати и в экспорте для Tabletop. Это Cryptek, Foetid Virion, экзархи, Klaivex, Spanna, Bike Squad и другие."],
         ["События и лиги", "Создать их может любая учётная запись, и управляет она только своими. Организатор может открыть регистрацию в любой момент и убрать у игрока неверный список."],
         ["Названия", "Foul Infusion (Foetid Virion), Twin lascannons (оба Land Raider) и Desolation Sergeant записаны правильно."],
@@ -310,6 +329,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Foetid Virion, Chosen", "Один бесплатный Foetid Virion за выбор HQ (было пять); лишние Chosen могут занять слот."],
       ] },
       { label: "Space Marines", rows: [
+        ["Gravis armor (GH#364)", "Персонаж в Gravis armor снова может купить Auto boltstorm gauntlet. Для Chain fist нужна терминаторская броня, как сказано в таблице."],
         ["Deathwing Knights", "Flail или Relic blade у Knight Master показаны только в его строке."],
         ["Sons of Mars, Purity above All (GH#362)", "Отряд считается имеющим Techmarine или Apothecary, а карточка объясняет, что он делает."],
       ] },
@@ -348,11 +368,15 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: ユニットは実際に持つ装備だけを表示します",
-    intro: "選んでいないアップグレードやモデルの武器は表示されなくなり、各アップグレードは選ぶ前に何を持つかを表示します。",
+    title: "{v}: アーミーのフォルダーと非公開イベントへの招待",
+    intro: "保存したアーミーを並べ替え、検索、絞り込みでき、非公開イベントにはリンクで友人を招待でき、DreadnoughtはDrop Podに乗れるようになりました。",
     install: "",
     sections: [
       { label: "全般", rows: [
+        ["自分のアーミー", "保存したアーミーをフォルダーに分け、検索し、勢力で絞り込み、日付、名前、ポイント、勢力で並べ替えられます。フォルダーはスマートフォンでもパソコンでも同じです。"],
+        ["非公開イベント", "主催者は招待リンクを送れます。開いた人が参加を申請し、主催者が承認します。非公開と公開は後から変更できます。"],
+        ["専用輸送車両", "各車両のデータシートに書かれたユニットが乗れます。DreadnoughtはDrop Pod、HelbruteはDreadclaw、Deff DreadはKan、WraithguardはWave Serpent、AberrantsはGoliath Truckです。誰も乗れない車両はエラーになります。"],
+        ["アーマー", "アーマーを条件とするアイテムは、モデルが実際に着ているものを見ます。シートで併用できないアーマー2つや、T'auのバトルスーツ2つを1体に付けるとエラーになります。"],
         ["ユニットの装備", "装備欄は、カード、印刷、Tabletop出力のすべてで、ユニットにいるモデルだけを表示します（Cryptek、Foetid Virion、Exarch、Klaivex、Spanna、Bike Squadなど）。"],
         ["イベントとリーグ", "どのアカウントでも作成でき、管理できるのは自分のものだけです。主催者はいつでも登録受付を開き、プレイヤーの間違ったリストを外せます。"],
         ["名称", "Foul Infusion（Foetid Virion）、Twin lascannons（両方のLand Raider）、Desolation Sergeantの表記を修正しました。"],
@@ -383,6 +407,7 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Foetid Virion、Chosen", "無料のFoetid VirionはHQ選択1つにつき1ユニットです（以前は5）。無料枠を超えたChosenは枠を使って編成できます。"],
       ] },
       { label: "Space Marines", rows: [
+        ["Gravis armor（GH#364）", "Gravis armorのキャラクターが、Auto boltstorm gauntletを再び購入できます。Chain fistには、シートのとおりTerminatorアーマーが必要です。"],
         ["Deathwing Knights", "Knight Master の Flail や Relic blade は本人の行だけに表示されます。"],
         ["Sons of Mars、Purity above All (GH#362)", "部隊にTechmarineまたはApothecaryがいるものとして扱われ、その効果がカードに表示されます。"],
       ] },
