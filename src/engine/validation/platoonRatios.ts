@@ -23,7 +23,7 @@ import { csmLegacySlotBonus, legacySlotBonusOnly } from '../codex_csm/legacies';
 import { archetypeAllowedInSkirmish, legacyAllowedInSkirmish, SKIRMISH_ALLY_TROOPS, SKIRMISH_ALLY_EXTRA_SLOTS, SKIRMISH_ALLY_EXTRA_MAX } from '../skirmishRules';
 import { PLATOON_ANCHOR_UNIT, PLATOON_MEMBER_LIMITS, isLinkedToExistingPlatoon, isPlatoonMemberUnit } from '../codex_imperial_guard/platoon';
 import { textLimitsOf } from '../textLimits';
-import { getSlotUsage, summoningExclusions, countEmbarkableSelections, dedicatedTransportCap, AOP_FILL_SLOTS, unitsUnderArchetype, slotUnitsFieldable } from '../slotUsage';
+import { getSlotUsage, summoningExclusions, countEmbarkableSelections, dedicatedTransportCap, emptyTransports, AOP_FILL_SLOTS, unitsUnderArchetype, slotUnitsFieldable } from '../slotUsage';
 import { computeAlliedFreeSlotAdjustments, freeSlotsFor } from '../freeSlots';
 
 export interface ValidatePlatoonRatiosCtx {
@@ -44,6 +44,10 @@ export interface ValidatePlatoonRatiosCtx {
 
 export function validatePlatoonRatios(ctx: ValidatePlatoonRatiosCtx): void {
   const { state, items, T, rule, eng, data, alliesShareAop, freeSlots, isIntegratedSuppl, aopState, aopMult, language, alliedData } = ctx;
+  // "provided that each Dedicated Transport starts the game with at least one eligible unit embarked within it" (Core Rules 1.50)
+  const noRider = (empty: ArmyState['army']) => {
+    if (empty.length) items.push({ type: 'error', text: T('valTransportNoRider', { units: [...new Set(empty.map(i => i.customName || i.unitName))].join(', ') }) });
+  };
   // ── Imperial Guard "Platoon" grouping ratios (ki-45b) ────────────────────────
   // Rules-owner clarification 2026-06-20: per Platoon Command Squad, 2-5 Infantry Squads,
   // 0-1 Conscript Infantry Platoon, 0-2 Special Weapon Squads, 0-3 Heavy Weapon Teams may be
@@ -115,6 +119,8 @@ export function validatePlatoonRatios(ctx: ValidatePlatoonRatiosCtx): void {
     const effMax = cappedMax + csmLegacySlotBonus([state.legacy, state.legacy2], slot) * (eng.multiAop ? aopState.unlocked : 1) + archetypeSlotBonus(rule, slot);
     if (used > effMax) {
       items.push({ type: 'error', text: T('valSlotOverMax', { slot, used, max: effMax }) });
+    } else if (slot === 'Dedicated Transport' && state.engagement !== 'skirmish' && !rule?.everyUnitEmbarks && !isIntegratedSuppl) {
+      noRider(emptyTransports(state, data, false));
     }
     // The extra selection of a Legacy that names one datasheet (World Eaters: Rampager Squads) cannot be used by anything else.
     const onlyUnit = legacySlotBonusOnly([state.legacy, state.legacy2], slot);
@@ -201,7 +207,7 @@ export function validatePlatoonRatios(ctx: ValidatePlatoonRatiosCtx): void {
           const alliedMax = dedicatedTransportCap(state, data, allyRuleForAop, true);
           if (used > alliedMax) {
             items.push({ type: 'error', text: T('valAlliedTransportOverMax', { used, max: alliedMax }) });
-          }
+          } else if (!allyRuleForAop?.everyUnitEmbarks) noRider(emptyTransports(state, data, true));
         } else if (troopScaledSlots.includes(slot) && used > max) {
           items.push({ type: 'error', text: T('valAlliedSlotOverMax', { slot, used, max }) });
         } else if (max === 0 && used > 0) {

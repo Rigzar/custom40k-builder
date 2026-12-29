@@ -103,6 +103,8 @@ export async function ensureSchema() {
   // the exact token can view a read-only copy without an account, same model as "anyone with the
   // link" sharing. NULL until the owner explicitly generates one.
   await sql`ALTER TABLE rosters ADD COLUMN IF NOT EXISTS share_token TEXT`;
+  // The folder its owner keeps it in, NULL for none (see rosterFolders.js).
+  await sql`ALTER TABLE rosters ADD COLUMN IF NOT EXISTS folder TEXT`;
   await sql`CREATE UNIQUE INDEX IF NOT EXISTS rosters_share_token_idx ON rosters(share_token) WHERE share_token IS NOT NULL`;
   await sql`
     CREATE TABLE IF NOT EXISTS friends (
@@ -543,6 +545,10 @@ export async function ensureSchema() {
 
   // Registration opened by hand until this moment, whatever the dates say (see registration.js). NULL, or a moment that has passed: the dates decide.
   await sql`ALTER TABLE events ADD COLUMN IF NOT EXISTS reg_reopened_until TIMESTAMPTZ`;
+
+  // The invitation link of a PRIVATE event, which is in nobody's list: made the first time its organiser opens it (see `invite` in api/events).
+  await sql`ALTER TABLE events ADD COLUMN IF NOT EXISTS invite_code TEXT`;
+  await sql`CREATE UNIQUE INDEX IF NOT EXISTS events_invite_code_idx ON events(invite_code) WHERE invite_code IS NOT NULL`;
 
   // Gitfinda (looking for a game): posts, time slots, matches and chat.
   await gitfindaSchema(sql);

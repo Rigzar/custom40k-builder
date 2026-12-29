@@ -84,7 +84,7 @@ export function kitsOf(item: RosterEntry, unit: Unit, data: FactionData, buyers:
   const owned = item.armory.map(sel => {
     const arm = findArmoryItem(data, sel, !!unit.is_vehicle);
     // One armour and one item of a family per model: the second one is on another model. What is bought for each weapon goes with its weapon.
-    const place = arm?.armourKeyword ? 'armour' : itemFamily(arm?.desc) ?? (sel.section === 'daemon_weapons' ? 'daemon ability' : isPerWeaponPurchase(arm?.desc) ? `${itemKey(sel)}::${sel.targetWeapon ?? ''}` : itemKey(sel)), nth = before.get(place) ?? 0;
+    const place = itemFamily(arm) ?? (sel.section === 'daemon_weapons' ? 'daemon ability' : isPerWeaponPurchase(arm?.desc) ? `${itemKey(sel)}::${sel.targetWeapon ?? ''}` : itemKey(sel)), nth = before.get(place) ?? 0;
     before.set(place, nth + 1);
     // The model this copy belongs to, counted from 1; 0 = everybody's.
     if (reachesEveryBuyer(sel, arm, unit)) return { sel, model: 0 };

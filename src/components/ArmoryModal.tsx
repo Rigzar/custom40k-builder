@@ -14,9 +14,10 @@ import { armoryDataFor, withArmoryUnlocks } from '../engine/armorySource';
 import { isUnwieldyItem, isPerWeaponPurchase, requiresWeaponTarget, isEnumerableWeaponChoice, enhancementsUniquePerArmy, isAdvancedBiomorph } from '../engine/equipMods';
 import { isOrkKustomJob } from '../data/armoryColumns';
 import { findArmoryItem, resolveUnitProfile, armoryWeaponTargets } from '../engine/resolver';
-import { boughtFamilies, itemFamily } from '../engine/itemFamilies';
+import { familyRoom, itemFamily } from '../engine/itemFamilies';
+import { optionArmour, wornArmour } from '../engine/armour';
 import { FACTION_LOADERS } from '../data/loaders';
-import { stripMarkGlyph, isTerminatorArmourName, modelRestrictsToTermSubset, modelRestrictsToGravisSubset, isItemMarkBlocked, isItemRequirementsBlocked, isArmyItemGateBlocked, isItemTermCompat, isItemGravisCompat, openedOrdos, glyphArmourRestriction } from '../engine/keywords';
+import { stripMarkGlyph, modelRestrictsToTermSubset, modelRestrictsToGravisSubset, isItemMarkBlocked, isItemRequirementsBlocked, isArmyItemGateBlocked, isItemTermCompat, isItemGravisCompat, openedOrdos, glyphArmourRestriction } from '../engine/keywords';
 import { legacyItemAllowed } from '../lib/legacyGate';
 import { useT } from '../i18n';
 import { nm } from '../utils/localName';
@@ -281,10 +282,6 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   // other rule, "the army may select one unique item from the Armory", unreachable for the very
   // models that buy relics. The upgrade half now lives in validators.ts; the Armory item half is
   // the army-wide cap of one, also in validators.ts.
-  // Level 3 — terminator armor conflict: can't stack two Terminator-type armors
-  function isTerminatorArmor(arm: ArmoryItem): boolean {
-    return isTerminatorArmourName(arm.name);
-  }
   // Mark armories. Normally the unit's own faction supplies them, but an archetype that grants
   // Marks of Chaos to a mark-less faction (IG "Traitor Guard", AdMech "Dark Mechanicum") also
   // grants the granting faction's Mark armories — creator ruling 2026-07-19: "if they can pick a
@@ -312,47 +309,15 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
         : []),
     ];
   }
-  function armorConflict(arm: ArmoryItem): boolean {
-    if (!isTerminatorArmor(arm)) return false;
-    const allSrcs = allArmorySources();
-    return currentArmory.some(sel => {
-      if (sel.section !== 'equipment') return false;
-      for (const src of allSrcs) {
-        const found = (src.equipment as ArmoryItem[]).find(x => x.name === sel.itemName);
-        if (found && found.name !== arm.name && isTerminatorArmor(found)) return true;
-      }
-      return false;
-    });
-  }
-  
-  // Collect armour-class keywords from already-bought equipment (for effectiveKeywords).
-  function getBoughtArmourKws(): string[] {
-    const kw: string[] = [];
-    const allSrcs = allArmorySources();
-    for (const sel of currentArmory) {
-      if (sel.section !== 'equipment') continue;
-      for (const src of allSrcs) {
-        const found = (src?.equipment ?? []).find((x: ArmoryItem) => x.name === sel.itemName);
-        if (found?.armourKeyword) { kw.push(found.armourKeyword); break; }
-      }
-    }
-    return kw;
-  }
-  // _effectiveKws: single source of truth for all keyword-based gating for armour
-  // Combines unit profile keywords (using effectiveKeywords) + bought armour keywords
-  // isItemRequirementsBlocked compares in LOWER CASE, and the armour keyword of a bought item is written "Cataphractii": it never matched, so the
-  // weapons that need that armour (Manreaper, Twin plague spewer...) stayed closed after buying it (GitHub #292, Chi). A Cataphractii or
-  // Tartaros suit also counts as Terminator armour, as it does when the unit wears it from its datasheet (effectiveKeywords).
-  const _boughtArmourKws = getBoughtArmourKws()
-    .flatMap(k => (isTerminatorArmourName(k) && k.toLowerCase() !== 'terminator') ? [k, 'Terminator'] : [k])
-    .map(k => k.toLowerCase());
-  const _effectiveKws = [...unitProfile.keywords, ..._boughtArmourKws];
+  /** A bought item, in any Armory the unit buys from. */
+  const findBought = (sel: RosterEntry['armory'][number]): ArmoryItem | undefined =>
+    findArmoryItem(activeData, sel) ?? allArmorySources().flatMap(src => (src?.[sel.section as 'equipment'] ?? []) as ArmoryItem[]).find(x => x.name === sel.itemName);
+  // What the unit is, plus the armour somebody in it wears: from its datasheet, an option or the Armory (engine/armour.ts).
+  const _effectiveKws = [...unitProfile.keywords, ...wornArmour(unit, item, findBought)];
 
   // "Can not be taken together with other plagues", "Limit one crest per model": see engine/itemFamilies.ts.
   function familyBlocked(arm: ArmoryItem): boolean {
-    const family = itemFamily(arm.desc);
-    if (!family || !activeData) return false;
-    return (boughtFamilies(item, activeData).get(family)?.length ?? 0) >= copyCap(arm);
+    return familyRoom(arm, item, findBought, copyCap(arm)) <= 0;
   }
 
   // T'au support systems stop at the datasheet's cap ("up to two SUPPORT SYSTEMS from the armory", GH#243).
@@ -407,7 +372,6 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
     if (uniqueArmyBlocked(arm, sec)) return true;
     if (kustomJobSlotFull(arm)) return true;
     if (unwieldyModelBlocked(arm, sec)) return true;
-    if (sec === 'equipment' && armorConflict(arm)) return true;
     if (sec === 'equipment' && daemonGatewayConflict(arm)) return true;
     // instanceOf gate: requires_keywords checked against effectiveKeywords (BSData model)
     if (isItemRequirementsBlocked(arm, _effectiveKws)) return true;
@@ -427,12 +391,11 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
     const structural = structuralReason(arm, sec);
     if (structural) return structural;
     if (oncePerModelBlocked(arm, sec)) return t('armReasonCap').replace('{n}', String(copyCap(arm)));
-    if (familyBlocked(arm)) return t('armReasonFamily').replace('{x}', itemFamily(arm.desc) ?? '');
+    if (familyBlocked(arm)) return itemFamily(arm) === 'armour' ? t('armReasonArmour') : t('armReasonFamily').replace('{x}', itemFamily(arm) ?? '');
     if (supportCapBlocked(arm, sec)) return t('armReasonSupport').replace('{n}', String(supportSystemCap(unit, item, activeData!, traitPool) ?? 0));
     if (uniqueArmyBlocked(arm, sec)) return t('armReasonUnique');
     if (kustomJobSlotFull(arm)) return t('armReasonKustom');
     if (unwieldyModelBlocked(arm, sec)) return t('armReasonUnwieldy');
-    if (sec === 'equipment' && armorConflict(arm)) return t('armReasonArmour');
     if (sec === 'equipment' && daemonGatewayConflict(arm)) return t('armReasonDaemon');
     if (isItemRequirementsBlocked(arm, _effectiveKws)) {
       // Name who CAN buy it ("Only for Mek") instead of the generic "does not meet its requirements".
@@ -615,8 +578,8 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
   // One model of a squad putting on Terminator armour does not bar the others from the rest of the Armory (GH#269): the gate
   // only applies once EVERY model wears it (one purchase per model), or when the unit is a single model.
   const allEquipment = currentArmory.filter(a => a.section === 'equipment').map(a => a.itemName);
-  const boughtArmourNames = allEquipment.filter((n, _i, arr) =>
-    (item.size ?? 1) <= 1 || arr.filter(x => x === n).length >= (item.size ?? 1));
+  const boughtArmourNames = [...optionArmour(unit, (item.size ?? 1) <= 1 ? item : null), ...allEquipment.filter((n, _i, arr) =>
+    (item.size ?? 1) <= 1 || arr.filter(x => x === n).length >= (item.size ?? 1))];
   const termRestricted = modelRestrictsToTermSubset(unit, boughtArmourNames);
   // Gravis armour gates to the ᴳ subset, exactly like Terminator gates to ᵀ (SM Armory.html L69:
   // "Models wearing Gravis armor can only receive equipment with ᴳ"). Mutually exclusive with ᵀ.
@@ -1042,13 +1005,13 @@ function ArmoryModalBody({ item, unit, onClose, filterCategory, effectiveHasVetA
     },
     // Every limit that counts copies: the item's own, the T'au support systems of the datasheet, one of a family per model.
     roomFor: (arm: ArmoryItem, selId: string) => {
-      const sel = currentArmory.find(a => a.id === selId), family = itemFamily(arm.desc);
+      const sel = currentArmory.find(a => a.id === selId);
       if (!sel || !Number.isFinite(copyCap(arm))) return 0;
       const systems = arm.support_system ? supportSystemCap(unit, item, activeData!, traitPool) : null;
       return Math.min(
         copyCap(arm) - currentArmory.filter(a => a.itemName === sel.itemName && a.section === sel.section).length,
         systems === null ? Infinity : systems - supportSystemsOwned(unit, item, activeData!),
-        family ? copyCap(arm) - (boughtFamilies(item, activeData!).get(family)?.length ?? 0) : Infinity,
+        familyRoom(arm, item, findBought, copyCap(arm)),
       );
     },
     buyForAll: (arm: ArmoryItem, selId: string) => copyArmoryItem(item.id, selId, countsCtx.roomFor(arm, selId)),

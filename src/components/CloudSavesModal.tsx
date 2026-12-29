@@ -9,6 +9,8 @@ import { usePrefs, type AutosaveInterval } from '../hooks/usePrefs';
 import { Avatar } from './Avatar';
 import type { EngagementType } from '../types/army';
 import { factionLabel } from '../utils/factionLabel';
+import { groupRosters, loadRosterView, rosterFactions, rosterFolders, saveRosterView, type RosterFilter } from '../utils/rosterList';
+import { FolderHead, FolderPanel, RosterToolbar } from './RosterFolders';
 
 interface Props {
   username: string;
@@ -59,6 +61,12 @@ function ArmiesTab({ onClose, activeRosterId, onActiveRosterIdChange, onLoadClou
   const [friends, setFriends] = useState<FriendRow[]>([]);
   const [openShareId, setOpenShareId] = useState<number | null>(null);
   const [openLinkId, setOpenLinkId] = useState<number | null>(null);
+  const [openFolderId, setOpenFolderId] = useState<number | null>(null);
+  const [view, setView] = useState(loadRosterView);
+  const [search, setSearch] = useState({ text: '', faction: '' });
+  const filter: RosterFilter = { ...search, sort: view.sort };
+  const folders = rosterFolders(rosters);
+  function changeView(patch: Partial<typeof view>) { const next = { ...view, ...patch }; setView(next); saveRosterView(next); }
 
   const store = useArmyStore();
   const totalPts = store.data
@@ -130,10 +138,108 @@ function ArmiesTab({ onClose, activeRosterId, onActiveRosterIdChange, onLoadClou
     catch (err) { setError((err as Error).message); }
   }
 
+  async function handleMove(id: number, to: string | null) {
+    setError('');
+    try {
+      const { folder } = await api.moveRosterToFolder(id, to);
+      setRosters(prev => prev.map(r => r.id === id ? { ...r, folder } : r));
+      setOpenFolderId(null);
+      if (folder) changeView({ closed: view.closed.filter(f => f !== folder) });
+    } catch (err) { setError((err as Error).message); }
+  }
+
+  async function handleRenameFolder(from: string, to: string | null) {
+    setError('');
+    try {
+      const { folder } = await api.renameRosterFolder(from, to);
+      setRosters(prev => prev.map(r => r.folder === from ? { ...r, folder } : r));
+    } catch (err) { setError((err as Error).message); }
+  }
+
   async function handleTogglePublic(id: number, cur: boolean) {
     try { await api.toggleRosterPublic(id, !cur); await refresh(); }
     catch (err) { setError((err as Error).message); }
   }
+
+  const groups = groupRosters(rosters, filter);
+  const row = (r: api.RosterSummary) => (
+      <div key={r.id} className={`bg-zinc-800 border border-zinc-700 border-l-4 p-3 flex flex-col sm:flex-row sm:items-center gap-3 ${
+        r.id === activeRosterId ? 'border-l-amber-500' : r.is_public ? 'border-l-emerald-600' : 'border-l-zinc-600'
+      }`}>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2">
+            <span className="text-sm font-semibold text-zinc-100 truncate">
+              {r.name}
+              {r.id === activeRosterId && <span className="ml-2 text-[10px] text-amber-500 normal-case">{t('openBadge')}</span>}
+            </span>
+            {r.source_username && (
+              <span className="text-[10px] text-zinc-600 shrink-0">{t('copyOfPrefix')} {r.source_username}</span>
+            )}
+          </div>
+          {/* Through factionLabel(): a row whose stored faction is the loader key would
+              otherwise print `chaos_space_marines` here, underscores and all. */}
+          <div className="flex flex-wrap items-baseline gap-x-2 mt-0.5">
+            {r.faction_label && <span className="text-[10px] text-amber-700 uppercase tracking-wide">{factionLabel(r.faction_label)}</span>}
+            <span className="text-[11px] text-zinc-500">{r.total_pts != null ? `${r.total_pts} pts · ` : ''}{formatDate(r.updated_at)}</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1.5">
+            <button
+              onClick={() => handleTogglePublic(r.id, r.is_public ?? false)}
+              className={`text-[10px] px-1.5 py-0.5 border uppercase tracking-wide transition-colors ${
+                r.is_public
+                  ? 'border-emerald-700/60 text-emerald-500 hover:text-red-400 hover:border-red-700/50'
+                  : 'border-zinc-700 text-zinc-600 hover:text-zinc-300'
+              }`}
+              title={r.is_public ? t('makePrivateHint') : t('makePublicHint')}
+            >
+              {r.is_public ? t('publicLabel') : t('privateLabel')}
+            </button>
+            <button
+              onClick={() => setOpenShareId(cur => cur === r.id ? null : r.id)}
+              className={`text-[10px] px-1.5 py-0.5 border uppercase tracking-wide transition-colors ${
+                openShareId === r.id
+                  ? 'border-amber-600 bg-amber-900/30 text-amber-400'
+                  : 'border-amber-800/60 text-amber-600 hover:text-amber-400 hover:border-amber-600'
+              }`}
+            >
+              👥 {t('shareButton')}
+            </button>
+            <button
+              onClick={() => setOpenLinkId(cur => cur === r.id ? null : r.id)}
+              className={`text-[10px] px-1.5 py-0.5 border uppercase tracking-wide transition-colors ${
+                openLinkId === r.id
+                  ? 'border-sky-600 bg-sky-900/30 text-sky-400'
+                  : 'border-sky-800/60 text-sky-600 hover:text-sky-400 hover:border-sky-600'
+              }`}
+            >
+              🔗 {t('linkButton')}
+            </button>
+            <button
+              onClick={() => setOpenFolderId(cur => cur === r.id ? null : r.id)}
+              aria-expanded={openFolderId === r.id}
+              className={`text-[10px] px-1.5 py-0.5 border uppercase tracking-wide transition-colors ${
+                openFolderId === r.id
+                  ? 'border-zinc-400 bg-zinc-700 text-zinc-100'
+                  : 'border-zinc-600 text-zinc-400 hover:text-zinc-200 hover:border-zinc-400'
+              }`}
+            >
+              📁 {t('folderButton')}
+            </button>
+          </div>
+          {openFolderId === r.id && <FolderPanel folder={r.folder ?? null} folders={folders} onMove={to => handleMove(r.id, to)} />}
+          {openShareId === r.id && <ShareRosterPanel rosterId={r.id} friends={friends} />}
+          {openLinkId === r.id && (
+            <ShareLinkPanel rosterId={r.id} initialToken={r.share_token ?? null}
+              onTokenChange={token => setRosters(prev => prev.map(x => x.id === r.id ? { ...x, share_token: token } : x))} />
+          )}
+        </div>
+        <div className="flex items-center gap-1.5 sm:shrink-0">
+          <button onClick={() => handleLoad(r.id)} className="text-[11px] px-2.5 py-1.5 bg-amber-900/40 border border-amber-700 text-amber-400 hover:bg-amber-800/50 uppercase tracking-wide">{t('loadButton')}</button>
+          <button disabled={saving} onClick={() => handleOverwrite(r.id)} className="text-[11px] px-2.5 py-1.5 bg-zinc-700 border border-zinc-600 text-zinc-300 hover:bg-zinc-600 disabled:opacity-50 uppercase tracking-wide">{t('save')}</button>
+          <button onClick={() => handleDelete(r.id)} className="text-zinc-600 hover:text-red-400 text-xl leading-none">×</button>
+        </div>
+      </div>
+  );
 
   return (
     <div className="p-4 space-y-4">
@@ -159,72 +265,25 @@ function ArmiesTab({ onClose, activeRosterId, onActiveRosterIdChange, onLoadClou
         <p className="text-zinc-500 italic text-sm text-center py-8">{t('noCloudSaves')}</p>
       ) : (
         <div className="space-y-2">
-          {rosters.map(r => (
-            <div key={r.id} className={`bg-zinc-800 border border-zinc-700 border-l-4 p-3 flex flex-col sm:flex-row sm:items-center gap-3 ${
-              r.id === activeRosterId ? 'border-l-amber-500' : r.is_public ? 'border-l-emerald-600' : 'border-l-zinc-600'
-            }`}>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-semibold text-zinc-100 truncate">
-                    {r.name}
-                    {r.id === activeRosterId && <span className="ml-2 text-[10px] text-amber-500 normal-case">{t('openBadge')}</span>}
-                  </span>
-                  {r.source_username && (
-                    <span className="text-[10px] text-zinc-600 shrink-0">{t('copyOfPrefix')} {r.source_username}</span>
-                  )}
-                </div>
-                {/* Through factionLabel(): a row whose stored faction is the loader key would
-                    otherwise print `chaos_space_marines` here, underscores and all. */}
-                {r.faction_label && (
-                  <div className="text-[10px] text-amber-700 uppercase tracking-wide mt-0.5">{factionLabel(r.faction_label)}</div>
+          <RosterToolbar filter={filter} factions={rosterFactions(rosters)} onChange={next => {
+            setSearch({ text: next.text, faction: next.faction });
+            if (next.sort !== view.sort) changeView({ sort: next.sort });
+          }} />
+          {groups.length === 0 && <p className="text-zinc-500 italic text-sm text-center py-8">{t('noArmyMatches')}</p>}
+          {groups.map(({ folder, rosters: inFolder }) => {
+            const id = folder ?? '';
+            // Whatever is being looked for has to be seen, so a search opens every folder.
+            const open = !!search.text.trim() || !!search.faction || !view.closed.includes(id);
+            return (
+              <section key={id} className="space-y-2">
+                {folders.length > 0 && (
+                  <FolderHead folder={folder} count={inFolder.length} open={open} onRename={to => handleRenameFolder(id, to)}
+                              onToggle={() => changeView({ closed: view.closed.includes(id) ? view.closed.filter(f => f !== id) : [...view.closed, id] })} />
                 )}
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
-                  <span className="text-[11px] text-zinc-500">{r.total_pts != null ? `${r.total_pts} pts · ` : ''}{formatDate(r.updated_at)}</span>
-                  <button
-                    onClick={() => handleTogglePublic(r.id, r.is_public ?? false)}
-                    className={`text-[10px] px-1.5 py-0.5 border uppercase tracking-wide transition-colors ${
-                      r.is_public
-                        ? 'border-emerald-700/60 text-emerald-500 hover:text-red-400 hover:border-red-700/50'
-                        : 'border-zinc-700 text-zinc-600 hover:text-zinc-300'
-                    }`}
-                    title={r.is_public ? t('makePrivateHint') : t('makePublicHint')}
-                  >
-                    {r.is_public ? t('publicLabel') : t('privateLabel')}
-                  </button>
-                  <button
-                    onClick={() => setOpenShareId(cur => cur === r.id ? null : r.id)}
-                    className={`text-[10px] px-1.5 py-0.5 border uppercase tracking-wide transition-colors ${
-                      openShareId === r.id
-                        ? 'border-amber-600 bg-amber-900/30 text-amber-400'
-                        : 'border-amber-800/60 text-amber-600 hover:text-amber-400 hover:border-amber-600'
-                    }`}
-                  >
-                    👥 {t('shareButton')}
-                  </button>
-                  <button
-                    onClick={() => setOpenLinkId(cur => cur === r.id ? null : r.id)}
-                    className={`text-[10px] px-1.5 py-0.5 border uppercase tracking-wide transition-colors ${
-                      openLinkId === r.id
-                        ? 'border-sky-600 bg-sky-900/30 text-sky-400'
-                        : 'border-sky-800/60 text-sky-600 hover:text-sky-400 hover:border-sky-600'
-                    }`}
-                  >
-                    🔗 {t('linkButton')}
-                  </button>
-                </div>
-                {openShareId === r.id && <ShareRosterPanel rosterId={r.id} friends={friends} />}
-                {openLinkId === r.id && (
-                  <ShareLinkPanel rosterId={r.id} initialToken={r.share_token ?? null}
-                    onTokenChange={token => setRosters(prev => prev.map(x => x.id === r.id ? { ...x, share_token: token } : x))} />
-                )}
-              </div>
-              <div className="flex items-center gap-1.5 sm:shrink-0">
-                <button onClick={() => handleLoad(r.id)} className="text-[11px] px-2.5 py-1.5 bg-amber-900/40 border border-amber-700 text-amber-400 hover:bg-amber-800/50 uppercase tracking-wide">{t('loadButton')}</button>
-                <button disabled={saving} onClick={() => handleOverwrite(r.id)} className="text-[11px] px-2.5 py-1.5 bg-zinc-700 border border-zinc-600 text-zinc-300 hover:bg-zinc-600 disabled:opacity-50 uppercase tracking-wide">{t('save')}</button>
-                <button onClick={() => handleDelete(r.id)} className="text-zinc-600 hover:text-red-400 text-xl leading-none">×</button>
-              </div>
-            </div>
-          ))}
+                {open && inFolder.map(row)}
+              </section>
+            );
+          })}
         </div>
       )}
     </div>

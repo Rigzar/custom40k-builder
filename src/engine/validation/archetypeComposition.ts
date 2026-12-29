@@ -8,6 +8,7 @@ import type { ArchetypeRule } from '../archetypes/base';
 import type { ValidationItem } from '../validators';
 import type { t } from '../../i18n';
 import { cleanArchetypeName, getEffectiveSlotFor } from '../archetypes';
+import { codexFor } from '../detachment';
 import { resolveUnit } from '../points';
 import { findArmoryItem } from '../loadout';
 import { movementBlockReason } from '../transportGate';
@@ -66,7 +67,7 @@ export function validateArchetypeComposition(rule: ArchetypeRule, state: ArmySta
   // How a unit moves: too slow without a transport (The Swift Blade), too fast (Artillery Company), only what flies or rides (Skyhunter Phalanx)
   for (const item of units) {
     const u = resolveUnit(item, data);
-    if (u && movementBlockReason(u, rule)) say('valArchetypeMovement', { unit: item.unitName });
+    if (u && movementBlockReason(u, rule, codexFor(item, state.alliedFaction, data))) say('valArchetypeMovement', { unit: item.unitName });
   }
 
   // The HQs it must have (The First Curse: a Patriarch; The Heroes Path: a Shadowseer, a Death Jester and a Solitaire)

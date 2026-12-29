@@ -76,7 +76,7 @@ export function detachmentUnits(codex: FactionData, state: ArmyState, rule: Arch
 
   each(codex, (name, slot, u) => {
     if (!isUnitAllowed(name, u, rule, slot) || isArmyItemGateBlocked(u, ordos) || !mayServe(u)) return;
-    put(name, slot, u, { disabledReason: movementBlockReason(u, rule) ?? ctanShardCapBlockReason(name, codex.faction, own)
+    put(name, slot, u, { disabledReason: movementBlockReason(u, rule, codex) ?? ctanShardCapBlockReason(name, codex.faction, own)
       ?? pointCapBlockReason(u, state.pointLimit, own) ?? engagementGateBlockReason(u, state.engagement) ?? undefined });
   });
 

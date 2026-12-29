@@ -26,6 +26,7 @@ import { normaliseAbilityList } from './coreRules';
 import { addSoldWeaponProfiles } from './soldWeaponProfiles';
 import type { Armory, FactionData, Unit } from '../types/data';
 import { applyTextGates, openToNamedBuyers } from './textGates';
+import { readArmour } from '../engine/armour';
 import { applyArmoryColumns } from './armoryColumns';
 import { applyModelRatios } from './modelRatios';
 import { applyDataOverrides, type DataOverrides } from '../engine/dataOverrides';
@@ -772,6 +773,7 @@ export const FACTION_LOADERS: Record<string, () => Promise<FactionData>> = Objec
      linkSharedCapGroups(data);
      applyArmoryModelTypes(data, k);
      applyArmoryColumns(data, k);
+     readArmour(data);
      applyTextGates(data);
      openToNamedBuyers(data);
      applyModelRatios(data);

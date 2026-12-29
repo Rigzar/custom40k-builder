@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { InviteCard, InviteLink } from './EventInvite';
 import * as api from '../lib/api';
 import { LeagueSheet } from './LeagueSheet';
 import { factionLabel } from '../utils/factionLabel';
@@ -39,11 +40,8 @@ interface Props {
   /** Current user's name, so the UI can tell "you" from "them" without another round trip. */
   username: string;
   isAdmin: boolean;
-  /**
-   * May this viewer CREATE an event? The three senior admins only for now, so it is a separate
-   * question from `isAdmin` — an Interrogator can create one without having the rest of the
-   * admin powers. Enforced server-side too; this only decides whether the button is offered.
-   */
+  /** The code of an invitation link: its event is shown first. */
+  inviteCode?: string;
 }
 
 const box = 'w-full bg-zinc-900 border border-zinc-800 px-2 py-1 text-[12px] text-zinc-200 focus:outline-none focus:border-amber-800';
@@ -65,7 +63,7 @@ const dateOnly = (v: string | null) => (v ? String(v).slice(0, 10) : '');
  *  uses, so the two cannot disagree about which side of a date we are on. */
 const todayISO = () => new Date().toISOString().slice(0, 10);
 
-export function EventsModal({ onClose, username, isAdmin }: Props) {
+export function EventsModal({ onClose, username, isAdmin, inviteCode }: Props) {
   const t = useT();
   const [events, setEvents] = useState<api.EventSummary[]>([]);
   const [loading, setLoading] = useState(true);
@@ -110,6 +108,7 @@ export function EventsModal({ onClose, username, isAdmin }: Props) {
             </p>
           )}
 
+          {openId == null && inviteCode && <InviteCard code={inviteCode} onOpen={setOpenId} onError={setError} />}
           {openId == null
             ? <EventIndex
                 events={events} loading={loading} isAdmin={isAdmin}
@@ -511,6 +510,8 @@ function EventDetail({ eventId, username, isAdmin, onBack, onError }: {
                               catch (err) { return (err as Error).message; }
                             }} />
           )}
+
+          {ev.invite_code && <InviteLink code={ev.invite_code} />}
 
           {ev.description && <p className="text-zinc-300 text-[12px] whitespace-pre-wrap">{ev.description}</p>}
 
@@ -1137,6 +1138,7 @@ function EventEditPanel({ ev, busy, onSave }: {
     endsOn: day(ev.ends_on),
     regOpensOn: day(ev.reg_opens_on),
     regClosesOn: day(ev.reg_closes_on),
+    isPrivate: ev.visibility === 'private',
   });
 
   const box = 'w-full bg-zinc-950 border border-zinc-800 px-2 py-1 text-[12px] text-zinc-200';
@@ -1177,6 +1179,10 @@ function EventEditPanel({ ev, busy, onSave }: {
           <input type="date" className={box} value={form.regClosesOn}
                  onChange={e => setForm(f => ({ ...f, regClosesOn: e.target.value }))} /></label>
       </div>
+      <label className="flex items-center gap-1.5 text-[11px] text-zinc-300">
+        <input type="checkbox" checked={form.isPrivate} onChange={e => setForm(f => ({ ...f, isPrivate: e.target.checked }))} />
+        <span>{t('evPrivate')} <span className="text-zinc-500">{t('evPrivateHint')}</span></span>
+      </label>
       <div className="flex gap-2">
         <button className="text-[11px] px-3 py-1 border border-amber-700 text-amber-300 hover:bg-amber-900/30 disabled:opacity-40"
                 disabled={busy || !form.name.trim()}
@@ -1191,6 +1197,7 @@ function EventEditPanel({ ev, busy, onSave }: {
                     endsOn: form.endsOn || null,
                     regOpensOn: form.regOpensOn || null,
                     regClosesOn: form.regClosesOn || null,
+                    visibility: form.isPrivate ? 'private' : 'public',
                   } as Partial<api.NewEvent>);
                   if (failed) setErr(failed);
                   else setOpen(false);

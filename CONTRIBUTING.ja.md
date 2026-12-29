@@ -434,6 +434,7 @@ scripts/        開発ツールとガード（.gitignore対象；中核部分は
 | `dataOverrides.ts` | 読み込み時に適用される管理者の修正；シートが書く勢力では無視される（シートが優先） |
 | `slotOverrides.ts` | ロスターのエントリに依存するスロット／バリアントのルール（`ascendedKeywordLine`、…） |
 | `marks.ts` | ユニットが持つMarks of Chaos（`marksOf`、`allMarksOf`、`hasAllMarksVariant`） |
+| `armour.ts` | モデルが着ているアーマー（`wornArmour`：データシート、オプション、Armory）と、アイテムが必要とするアーマー（`armourAskedBy`）。シートの文から読み取る |
 | `savedList.ts` | 外部から来るリスト（ファイル、コード、共有リンク）をきれいにする：`cleanSavedList` |
 | `itemPrice.ts` | この購入者にとってのArmoryアイテムの価格：価格列を選ぶ唯一の場所 |
 | `codex_imperial_guard/officerOrders.ts` | Imperial Guardの士官のOrders（シートと同じ分類） |
@@ -791,6 +792,7 @@ npx tsx scripts/check_unit_types.ts
 - **"Can not be selected without having an Overlord in the army."** この文があるデータシートすべてで読み取ります(`requires`、一覧への登録は不要)。"upgraded to an Overlord" を購入したLordはOverlordとして数えます(`entryNames`)。`check_sheets_vs_data.cjs` はデータに無い制限行を報告します("rule line not in the app")。その行をユニットの `option_groups` の末尾に追加してください。 "Can't be selected without a Platoon Command Squad." は、そのユニットとリンクが必要な場合の同じ文です。`platoonRatios.ts` がリンクを確認し、アーキタイプは `waivesRequiredUnit` で免除します。
 - **特性を指定するレガシー**（The Holy Trinity）。`src/engine/forcedTraits.ts` に特性名と一括価格を追加します。ストア、選択画面、同盟軍はすべてここを読みます。
 - **併用できないアイテム**（"Can not be taken together with other plagues"、"Limit one crest per model"）。`src/engine/itemFamilies.ts` がアイテム自身の文から種類を読みます。Armory とバリデーターの両方が使うので、新しいアイテムにはその文があれば十分です。
+- **どのアーマーを着ているか、誰が輸送車両に乗れるか。** `wornArmour`（`src/engine/armour.ts`）と `canBoard`（`src/engine/transportGate.ts`）に聞きます。どちらもシートの文（"Gravis armor only"、"transport capacity of 10 infantry models or 1 Dreadnought"）を読みます。`armourKeyword` を手で書かないでください。チェック：`check_armour_and_transports.ts`。
 - **バリデーターのメッセージ**は `T('key', {...})` を通し、5言語の文を用意します。コードに英語を直接書くと `scripts/check_validator_messages_translated.cjs` が失敗します。
 - **武器アビリティの一覧**は `normaliseAbilityList`（`src/data/coreRules.ts`）が読みます。勢力の読み込み時にすべての武器へ適用され、wiki でも使われます。カンマの抜け、値の前の空白、名前の別表記はデータを直す必要がありません。`ABILITY_SPELLINGS` への追加は、Core Rules から同じルールだと確実に分かる場合だけにしてください。
 - 確認：`npx tsx scripts/check_sororitas_gh347_350.ts`。
@@ -1133,6 +1135,8 @@ PRがつまずかないように、メンテナーが従っているハウスル
 - **報告された対戦は、対戦相手が確認するまで数えられません**。そして確認できるのは対戦相手だけです — 主催者ではありません。そうでないと確認が意味を持ちません。却下された報告は `disputed` になり、消えずに主催者に見え続けます。
 - **順位表は導出され、保存されません。** 保存した表は、対戦が異議を唱えられたり訂正されたりした瞬間にずれますし、ここにキャッシュするほど高価なものはありません。
 - **登録はいつ受け付けているのか。答えは1か所、`api/_lib/registration.js`。** 通常は日付で決まり、リーグも含めて開始日より後まで受け付けることはできません。主催者は好きな期間だけ手動で受け付けられ（`events.reg_reopened_until`）、その時間が過ぎるまではそちらが優先されます。参加、登録済みリストの変更、保存した軍の編集、対戦相手のリストの閲覧は、すべてここに問い合わせます。実際のエンドポイントとメモリ上のPostgresでのチェック: `node scripts/check_event_registration.cjs`。
+- **非公開イベントに入る方法は招待だけです**（`api/events/[action].js` の `invite`、`src/components/EventInvite.tsx`）。コードは主催者にだけ返し、ほかの応答には含めません。チェック：`check_event_registration.cjs`。
+- **保存したアーミーのフォルダー。** フォルダーはリストに付いた名前です（`rosters.folder`、`api/_lib/rosterFolders.js`）。その名前のリストがある間だけ存在します。絞り込み、並べ替え、グループ分けは `src/utils/rosterList.ts`、画面の部品は `src/components/RosterFolders.tsx` にあります。チェック：`check_roster_folders.ts`。
 
 `is_test` と `reset-test` アクションがあるのは、この機能がまず非公開で、架空のプレイヤーとリストで運用され、公開前に消去されることを想定しているからです。その消去は、手作業のデータベースのクリーンアップではなく、初日から本物の操作です。
 

@@ -261,7 +261,9 @@ interface Setup { archetype?: string; legacies?: string[]; traits?: string[]; su
         // Who rides what is settled at the table; the list has to leave room for it: a pod for every unit, and no unit that can not ride.
         if (/passengers inside a Legion (Drop Pod|Termite)/.test(s)) { add(ally, 'Legion Tactical Squad'); add(ally, 'Legion Contemptor Dreadnought'); ok(`${at}: room for a pod for every unit, Dreadnoughts too`, dedicatedTransportCap(S(), S().data, rule, ally) === 2, dedicatedTransportCap(S(), S().data, rule, ally)); arm(ally, { archetype: a.name, legacies }); }
         if (/^Units (which cannot be embarked|that have no transport option)/.test(s)) {
-          const n = 'Legion Contemptor Dreadnought', shown = Object.values(offered(ally)).flat().find(x => x.name === n);
+          // The Dreadclaw and the Drop Pod carry "1 Dreadnought", so a Dreadnought does have a transport option; a Rapier Battery has none.
+          if (/no transport option/.test(s)) ok(`${at}: a Dreadnought may be taken`, !Object.values(offered(ally)).flat().find(x => x.name === 'Legion Contemptor Dreadnought')?.disabledReason);
+          const n = 'Rapier Battery', shown = Object.values(offered(ally)).flat().find(x => x.name === n);
           ok(`${at}: a unit that can not ride is closed (${n})`, !!shown?.disabledReason && !Object.values(offered(ally)).flat().find(x => x.name === 'Legion Tactical Squad')?.disabledReason, shown);
           add(ally, n); ok(`${at}: ... and an error in the list`, says(new RegExp(n)), errors()); arm(ally, { archetype: a.name, legacies });
         }

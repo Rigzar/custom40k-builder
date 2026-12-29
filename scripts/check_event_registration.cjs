@@ -129,6 +129,25 @@ const eq = (what, got, want) => { asked++; if (JSON.stringify(got) !== JSON.stri
   const own = (await post(STAFF, 'create', { name: 'Staff league' })).json.event.id;
   eq('an Interrogator picks lists in an event of their own, not in others', [await picks(STAFF, own), await picks(STAFF, id)], [true, false]);
 
+  // ── the invitation of a private event: it is in nobody's list, so the link is the only way in (reported 2026-12-29) ──
+  const secret = (await post(STAFF, 'create', { name: 'New Year at home', visibility: 'private' })).json.event.id;
+  await post(STAFF, 'publish', { id: secret, published: true });
+  const seen = async user => (await ask(events, user, 'GET', { action: 'list' })).json.events.some(e => e.id === secret);
+  const openIt = (user, code) => ask(events, user, 'GET', { action: 'invite', code });
+  const eventFor = user => ask(events, user, 'GET', { action: 'get', id: String(secret) });
+  eq('a private event is not listed, nor joined by its number', [await seen(LATE), (await eventFor(LATE)).status, (await post(LATE, 'register', { id: secret })).status], [false, 404, 404]);
+  const code = (await eventFor(STAFF)).json.event.invite_code;
+  eq('its organiser gets a link, always the same', [code?.length, (await eventFor(STAFF)).json.event.invite_code === code], [12, true]);
+  const card = await openIt(LATE, code);
+  eq('the link shows the event and nobody in it', [card.status, card.json.invite?.name, card.json.invite?.open, card.json.invite?.inside, 'invite_code' in (card.json.invite ?? {})], [200, 'New Year at home', true, false, false]);
+  eq('a wrong or empty code shows nothing', [(await openIt(LATE, 'x')).json.key, (await openIt(LATE, '')).json.key, (await openIt(LATE, undefined)).json.key], ['evErrInvite', 'evErrInvite', 'evErrInvite']);
+  eq('with it one asks to join', (await post(LATE, 'register', { id: secret, code })).json.me?.status, 'pending');
+  eq('then the event is in the list, without the code', [await seen(LATE), (await eventFor(LATE)).status, (await eventFor(LATE)).json.event.invite_code,
+    (await ask(events, LATE, 'GET', { action: 'list' })).json.events.some(e => 'invite_code' in e), (await openIt(LATE, code)).json.invite.inside], [true, 200, undefined, false, true]);
+  eq('and the organiser approves', (await post(STAFF, 'set-status', { id: secret, playerUserId: LATE, status: 'approved' })).status, 200);
+  await post(STAFF, 'update', { id: secret, visibility: 'public' });
+  eq('it can be made public later, and the link still works', [await seen(RIVAL), (await openIt(RIVAL, code)).status, (await post(RIVAL, 'register', { id: secret })).json.me?.status], [true, 200, 'approved']);
+
   eq('a player cannot create a test event', (await post(FRIEND, 'create', { name: 'T', isTest: true })).status, 403);
   eq('an admin can', (await post(ADMIN, 'create', { name: 'T', isTest: true })).status, 200);
   eq('nobody stores an endless text', [(await post(FRIEND, 'create', { name: 'x'.repeat(121) })).json.key, (await post(FRIEND, 'update', { id, description: 'x'.repeat(10001) })).json.key],

@@ -2,10 +2,11 @@ import { randomBytes } from 'crypto';
 import { sql, ensureSchema } from '../_lib/db.js';
 import { getSessionUserId } from '../_lib/auth.js';
 import { regEnded } from '../_lib/registration.js';
+import { cleanFolder, moveToFolder } from '../_lib/rosterFolders.js';
 
 /**
  * GET    /api/rosters/:id -> { roster: { id, name, data, updated_at } }
- * PUT    /api/rosters/:id -> update { name?, data? } (ownership checked via user_id match)
+ * PUT    /api/rosters/:id -> update { name?, data? }, or { is_public }, { shareToken }, { folder } alone (ownership checked via user_id match)
  * DELETE /api/rosters/:id
  */
 export default async function handler(req, res) {
@@ -50,7 +51,7 @@ export default async function handler(req, res) {
     }
 
     if (req.method === 'PUT') {
-      const { name, data, is_public, shareToken } = req.body ?? {};
+      const { name, data, is_public, shareToken, folder } = req.body ?? {};
       const existing = await sql`SELECT id FROM rosters WHERE id = ${id} AND user_id = ${userId}`;
       if (existing.rows.length === 0) {
         res.status(404).json({ error: 'Not found' });
@@ -59,6 +60,15 @@ export default async function handler(req, res) {
       if (typeof is_public === 'boolean') {
         await sql`UPDATE rosters SET is_public = ${is_public}, updated_at = now() WHERE id = ${id} AND user_id = ${userId}`;
         res.status(200).json({ ok: true });
+        return;
+      }
+      if (folder !== undefined) {
+        const to = cleanFolder(folder);
+        if (to === undefined) {
+          res.status(400).json({ error: 'Invalid folder name' });
+          return;
+        }
+        res.status(200).json({ ok: true, folder: await moveToFolder(sql, userId, id, to) });
         return;
       }
       // View-only share link. 'generate' is idempotent — a roster that already has a token keeps

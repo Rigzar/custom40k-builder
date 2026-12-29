@@ -172,7 +172,7 @@ export type TranslationKey =
   | 'viewingCopyOf' | 'editMyCopy'
   | 'filterByEvent' | 'filterAnyEvent' | 'filterClear' | 'noEventArmies'
   | 'valPointsToGo'
-  | 'valOverPointsLimit' | 'valWithinLimit' | 'valSelectionRequired' | 'prOrdersInfantry' | 'prOrdersVehicles' | 'prOrdersLegacy' | 'valSelectionIncomplete' | 'valSelectionOneListOnly' | 'valOnlyOneArmour' | 'valTooManyCopies' | 'valUniqueTwice' | 'armForAll' | 'armForAllHint' | 'valOnlyOneFamily' | 'valAbaddonMarks' | 'valMustSelectMark' | 'valPointsCapUnit' | 'valPilotScion' | 'valFreebladeSingle' | 'valUnitNeedsLegacy' | 'valUnitNeedsArchetype' | 'valSpecOpsVet' | 'valSpecOpsInfiltrator' | 'valWarbandVet' | 'valDaemonkinMark' | 'valDaemonkinHq' | 'valDaemonkinBalance' | 'valDaemonkinAbility' | 'valPerHqCap' | 'valPoxwalkers' | 'valArchetypeNeedsLegacy' | 'valOnlyWithArchetype' | 'valTraitNeedsLegacy' | 'valSecondTraitGate' | 'valTraitSubChoice' | 'valThirdLegacy' | 'valLegacyMarkRestricted' | 'valChoiceNeedsKeyword' | 'valOnePerArmy' | 'valNeedsInArmy' | 'valNeedsOtherInSlot' | 'valOnePerArmyTotal' | 'valUpgradeOncePerArmy' | 'valChoiceOncePerArmy' | 'valUnitChoiceOncePerArmy' | 'valVariantOncePerArmy' | 'valDeployCap' | 'valEnhancementUnique' | 'valSpecialWeaponNoTeam' | 'valOneCtan' | 'valLegacyExtraSelection' | 'valJoinOtherFaction' | 'valPowersNotPsyker'
+  | 'valOverPointsLimit' | 'valWithinLimit' | 'valSelectionRequired' | 'prOrdersInfantry' | 'prOrdersVehicles' | 'prOrdersLegacy' | 'valSelectionIncomplete' | 'valSelectionOneListOnly' | 'valOnlyOneArmour' | 'valNeedsArmour' | 'valTransportNoRider' | 'valTooManyCopies' | 'valUniqueTwice' | 'armForAll' | 'armForAllHint' | 'valOnlyOneFamily' | 'valAbaddonMarks' | 'valMustSelectMark' | 'valPointsCapUnit' | 'valPilotScion' | 'valFreebladeSingle' | 'valUnitNeedsLegacy' | 'valUnitNeedsArchetype' | 'valSpecOpsVet' | 'valSpecOpsInfiltrator' | 'valWarbandVet' | 'valDaemonkinMark' | 'valDaemonkinHq' | 'valDaemonkinBalance' | 'valDaemonkinAbility' | 'valPerHqCap' | 'valPoxwalkers' | 'valArchetypeNeedsLegacy' | 'valOnlyWithArchetype' | 'valTraitNeedsLegacy' | 'valSecondTraitGate' | 'valTraitSubChoice' | 'valThirdLegacy' | 'valLegacyMarkRestricted' | 'valChoiceNeedsKeyword' | 'valOnePerArmy' | 'valNeedsInArmy' | 'valNeedsOtherInSlot' | 'valOnePerArmyTotal' | 'valUpgradeOncePerArmy' | 'valChoiceOncePerArmy' | 'valUnitChoiceOncePerArmy' | 'valVariantOncePerArmy' | 'valDeployCap' | 'valEnhancementUnique' | 'valSpecialWeaponNoTeam' | 'valOneCtan' | 'valLegacyExtraSelection' | 'valJoinOtherFaction' | 'valPowersNotPsyker'
   | 'valOnlyOneCharacterAttached' | 'valArchetypeUnitNotAllowed' | 'valUnitNotOpened' | 'valUnitNeedsChaosArchetype' | 'valEnforcerOneExtra' | 'valArchetypeAlliedOnly' | 'valArchetypeNotInAllowedList'
   | 'valArchetypeSlotNotAllowed' | 'valArchetypeMovement' | 'valArchetypeRequiresItem' | 'valArchetypeOneAssassin' | 'valArchetypeRequiresHqUnit' | 'valArchetypeRequiresHqUpgrade'
   | 'valArchetypeTroopsRatioCap' | 'valArchetypeRequiresEscort' | 'valArchetypeTroopsModelRatioCap'
@@ -208,6 +208,7 @@ export type TranslationKey =
   // Social modal tabs
   | 'tabMyArmies' | 'tabCommunity' | 'tabFriends' | 'tabPrefs' | 'tabAccount'
   // Armies tab
+  | 'sortBy' | 'sortNewest' | 'sortName' | 'sortPoints' | 'sortFaction' | 'searchMyArmies' | 'noArmyMatches' | 'folderButton' | 'noFolder' | 'newFolder' | 'moveToFolder' | 'takeOutOfFolder' | 'renameFolder' | 'folderName' | 'dissolveFolder' | 'dissolveFolderHint'
   | 'saveNamePlaceholder' | 'noCloudSaves' | 'deleteArmyConfirm'
   | 'openBadge' | 'copyOfPrefix' | 'publicLabel' | 'privateLabel'
   | 'makePrivateHint' | 'makePublicHint' | 'loadButton'
@@ -273,6 +274,7 @@ export type TranslationKey =
   | 'evAlliesAllowed'
   | 'evPrivate'
   | 'evPrivateHint'
+  | 'evInviteLink' | 'evInviteLinkHint' | 'evInvited' | 'evInviteNotOpen' | 'evErrInvite'
   | 'evLeague'
   | 'evLeagueHint'
   | 'evTestData'
@@ -1303,6 +1305,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSelectionIncomplete: '{unit}: "{header}" ({choices}) — pick {need}, {have} selected.',
     valSelectionOneListOnly: '{unit}: "{header}" — take the weapons from ONE of the two lists, not both (two arms).',
     valOnlyOneArmour: '{unit}: only one armour per model ({armours}).',
+    valNeedsArmour: '{unit}: {item} needs {armour} armour, and no model wears it.',
+    valTransportNoRider: 'Dedicated Transport: no unit left that can ride in {units}.',
     valOnlyOneFamily: '{unit}: only one {family} per model ({items}).',
     valTooManyCopies: '{unit}: {n} × {item}, but only {max} of its models can carry one.',
     valUniqueTwice: '{item} is unique: {n} in the army ({units}), {max} allowed.',
@@ -1526,6 +1530,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valDeCoordRaidTraitKabal: 'Coordinated Raid: must pick one <Kabal> trait (ᴷ).',
     valDeCoordRaidTraitCult: 'Coordinated Raid: must pick one <Wyches> trait (ᶜᵘ).',
     tabMyArmies: 'My Armies', tabCommunity: 'Community', tabFriends: 'Friends', tabPrefs: 'Prefs', tabAccount: 'Account',
+    sortBy: 'Sort', sortNewest: 'Newest', sortName: 'Name', sortPoints: 'Points', sortFaction: 'Faction', searchMyArmies: 'Search my armies…', noArmyMatches: 'No saved army matches.', folderButton: 'Folder', noFolder: 'No folder', newFolder: 'New folder…', moveToFolder: 'Move', takeOutOfFolder: 'Take out of folder', renameFolder: 'Rename folder', folderName: 'Folder name', dissolveFolder: 'Remove folder', dissolveFolderHint: 'Removes the folder and keeps its armies.',
     saveNamePlaceholder: 'Name this save…', noCloudSaves: 'No cloud saves yet.',
     deleteArmyConfirm: 'Delete this saved army? This cannot be undone.',
     openBadge: '(open)', copyOfPrefix: 'copy of',
@@ -1610,7 +1615,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     evAnyEngagement: '— any —',
     evAlliesAllowed: 'Allies allowed',
     evPrivate: 'Private',
-    evPrivateHint: '(you approve each player)',
+    evPrivateHint: '(not in the list: you send a link and approve each player)',
+    evInviteLink: 'Invitation link', evInviteLinkHint: 'A private event is not in the list. Send this link to your players; you approve each one under Players.', evInvited: 'You are invited to', evInviteNotOpen: 'Registration is not open right now. Ask the organiser.', evErrInvite: 'This invitation is not valid.',
     evLeague: 'League',
     evLeagueHint: '(keeps a leaderboard)',
     evTestData: 'Test data',
@@ -2664,6 +2670,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSelectionIncomplete: '{unit}: „{header}" ({choices}) — {need} wählen, {have} gewählt.',
     valSelectionOneListOnly: '{unit}: „{header}" — Waffen aus EINER der beiden Listen wählen, nicht aus beiden (zwei Arme).',
     valOnlyOneArmour: '{unit}: nur eine Rüstung pro Modell ({armours}).',
+    valNeedsArmour: '{unit}: {item} benötigt eine {armour}-Rüstung, und kein Modell trägt sie.',
+    valTransportNoRider: 'Dedizierter Transporter: Keine Einheit übrig, die in {units} mitfahren kann.',
     valOnlyOneFamily: '{unit}: nur ein(e) {family} pro Modell ({items}).',
     valTooManyCopies: '{unit}: {n} × {item}, aber nur {max} Modell(e) können es tragen.',
     valUniqueTwice: '{item} ist einzigartig: {n} in der Armee ({units}), {max} erlaubt.',
@@ -2887,6 +2895,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valDeCoordRaidTraitKabal: 'Koordinierter Überfall: muss ein <Kabal>-Merkmal (ᴷ) wählen.',
     valDeCoordRaidTraitCult: 'Koordinierter Überfall: muss ein <Wyches>-Merkmal (ᶜᵘ) wählen.',
     tabMyArmies: 'Meine Armeen', tabCommunity: 'Community', tabFriends: 'Freunde', tabPrefs: 'Einst.', tabAccount: 'Konto',
+    sortBy: 'Sortieren', sortNewest: 'Neueste', sortName: 'Name', sortPoints: 'Punkte', sortFaction: 'Fraktion', searchMyArmies: 'Meine Armeen durchsuchen…', noArmyMatches: 'Keine gespeicherte Armee passt.', folderButton: 'Ordner', noFolder: 'Kein Ordner', newFolder: 'Neuer Ordner…', moveToFolder: 'Verschieben', takeOutOfFolder: 'Aus dem Ordner nehmen', renameFolder: 'Ordner umbenennen', folderName: 'Ordnername', dissolveFolder: 'Ordner entfernen', dissolveFolderHint: 'Entfernt den Ordner und behält seine Armeen.',
     saveNamePlaceholder: 'Speichername…', noCloudSaves: 'Noch keine Cloud-Speicherstände.',
     deleteArmyConfirm: 'Diesen Armeelisten-Speicherstand löschen? Diese Aktion kann nicht rückgängig gemacht werden.',
     openBadge: '(offen)', copyOfPrefix: 'Kopie von',
@@ -2971,7 +2980,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     evAnyEngagement: '— beliebig —',
     evAlliesAllowed: 'Verbündete erlaubt',
     evPrivate: 'Privat',
-    evPrivateHint: '(du bestätigst jeden Spieler)',
+    evPrivateHint: '(nicht in der Liste: du schickst einen Link und bestätigst jeden Spieler)',
+    evInviteLink: 'Einladungslink', evInviteLinkHint: 'Ein privates Event steht nicht in der Liste. Schick diesen Link deinen Spielern; du bestätigst jeden unter Spieler.', evInvited: 'Du bist eingeladen zu', evInviteNotOpen: 'Die Anmeldung ist gerade nicht offen. Frag den Organisator.', evErrInvite: 'Diese Einladung ist nicht gültig.',
     evLeague: 'Liga',
     evLeagueHint: '(führt eine Tabelle)',
     evTestData: 'Testdaten',
@@ -4025,6 +4035,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSelectionIncomplete: '{unit}: "{header}" ({choices}) — elige {need}, hay {have} elegidas.',
     valSelectionOneListOnly: '{unit}: "{header}" — elige las armas de UNA de las dos listas, no de ambas (dos brazos).',
     valOnlyOneArmour: '{unit}: solo una armadura por modelo ({armours}).',
+    valNeedsArmour: '{unit}: {item} necesita armadura {armour}, y ningún modelo la lleva.',
+    valTransportNoRider: 'Transporte dedicado: no queda ninguna unidad que pueda ir en {units}.',
     valOnlyOneFamily: '{unit}: solo un {family} por modelo ({items}).',
     valTooManyCopies: '{unit}: {n} × {item}, pero solo {max} de sus modelos pueden llevarlo.',
     valUniqueTwice: '{item} es único: {n} en el ejército ({units}), se permite {max}.',
@@ -4248,6 +4260,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valDeCoordRaidTraitKabal: 'Incursión Coordinada: debe elegir un rasgo de <Kabal> (ᴷ).',
     valDeCoordRaidTraitCult: 'Incursión Coordinada: debe elegir un rasgo de <Wyches> (ᶜᵘ).',
     tabMyArmies: 'Mis Ejércitos', tabCommunity: 'Comunidad', tabFriends: 'Amigos', tabPrefs: 'Prefs', tabAccount: 'Cuenta',
+    sortBy: 'Ordenar', sortNewest: 'Más recientes', sortName: 'Nombre', sortPoints: 'Puntos', sortFaction: 'Facción', searchMyArmies: 'Buscar en mis ejércitos…', noArmyMatches: 'Ningún ejército guardado coincide.', folderButton: 'Carpeta', noFolder: 'Sin carpeta', newFolder: 'Carpeta nueva…', moveToFolder: 'Mover', takeOutOfFolder: 'Sacar de la carpeta', renameFolder: 'Cambiar nombre de la carpeta', folderName: 'Nombre de la carpeta', dissolveFolder: 'Quitar carpeta', dissolveFolderHint: 'Quita la carpeta y conserva sus ejércitos.',
     saveNamePlaceholder: 'Nombre del guardado…', noCloudSaves: 'Aún no hay partidas guardadas en la nube.',
     deleteArmyConfirm: '¿Eliminar este ejército guardado? Esta acción no se puede deshacer.',
     openBadge: '(abierto)', copyOfPrefix: 'copia de',
@@ -4332,7 +4345,8 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     evAnyEngagement: '— cualquiera —',
     evAlliesAllowed: 'Aliados permitidos',
     evPrivate: 'Privado',
-    evPrivateHint: '(apruebas a cada jugador)',
+    evPrivateHint: '(no sale en la lista: mandas un enlace y apruebas a cada jugador)',
+    evInviteLink: 'Enlace de invitación', evInviteLinkHint: 'Un evento privado no sale en la lista. Manda este enlace a tus jugadores; los apruebas uno a uno en Jugadores.', evInvited: 'Estás invitado a', evInviteNotOpen: 'Las inscripciones no están abiertas ahora. Pregunta al organizador.', evErrInvite: 'Esta invitación no es válida.',
     evLeague: 'Liga',
     evLeagueHint: '(lleva clasificación)',
     evTestData: 'Datos de prueba',

@@ -458,6 +458,7 @@ screen a player can reach must have a visible way out that does not destroy thei
 | `dataOverrides.ts` | Admin corrections applied on load; ignored for sheet-owned factions (the sheet wins) |
 | `slotOverrides.ts` | Slot / variant rules that depend on the roster entry (`ascendedKeywordLine`, …) |
 | `marks.ts` | Which Marks of Chaos a unit has (`marksOf`, `allMarksOf`, `hasAllMarksVariant`) |
+| `armour.ts` | Which armour a model wears (`wornArmour`: datasheet, option or Armory) and which one an item asks for (`armourAskedBy`), read from the sheet's text |
 | `savedList.ts` | Cleans every list that comes from outside (file, code, shared link): `cleanSavedList` |
 | `itemPrice.ts` | What an Armory item costs this buyer: the one place that picks the price column |
 | `codex_imperial_guard/officerOrders.ts` | The Orders of the Imperial Guard officers, as the sheet groups them |
@@ -898,6 +899,7 @@ Three tools catch a regression before a player does. All of them are read-only a
 - **"Can not be selected without having an Overlord in the army."** Read on every datasheet that prints it (`requires`), with no list to join. A Lord that bought "upgraded to an Overlord" counts as one (`entryNames`). `check_sheets_vs_data.cjs` reports a restriction line the app's data does not carry ("rule line not in the app"): add the line to the unit's `option_groups`, at the end. "Can't be selected without a Platoon Command Squad." is the same sentence for a unit that must be linked to it: `platoonRatios.ts` checks the link, and an archetype lifts it with `waivesRequiredUnit`.
 - **A Legacy that names its Traits** (The Holy Trinity). Add it to `src/engine/forcedTraits.ts` (names and flat price); the store, the picker and the allied detachment all read it from there.
 - **Items that exclude each other** ("Can not be taken together with other plagues", "Limit one crest per model"). `src/engine/itemFamilies.ts` reads the family from the item's own text; the Armory and the validator both use it, so a new item only needs the sentence.
+- **Which armour does it wear, and who fits in a transport?** Ask `wornArmour` (`src/engine/armour.ts`) and `canBoard` (`src/engine/transportGate.ts`); both read the sheet's words ("Gravis armor only", "transport capacity of 10 infantry models or 1 Dreadnought"). Do not write an `armourKeyword` by hand. Check: `check_armour_and_transports.ts`.
 - **Validator messages** go through `T('key', {...})` with the text in the five languages; `scripts/check_validator_messages_translated.cjs` fails on English written in the code.
 - **Weapon ability lists** are read by `normaliseAbilityList` (`src/data/coreRules.ts`), applied to every weapon when a faction loads and by the wiki: a missing comma, a space before the value or another spelling of the name needs no fix in the data. Add a new spelling to `ABILITY_SPELLINGS` only when the Core Rules leave no doubt it is the same rule.
 - Check: `npx tsx scripts/check_sororitas_gh347_350.ts`.
@@ -1254,6 +1256,8 @@ Three things the design settles up front, so they are not re-argued in a review:
 - **Standings are derived, never stored.** A stored table drifts the moment a game is disputed or
   corrected, and nothing here is expensive enough to cache.
 - **When is registration open? One answer, `api/_lib/registration.js`.** The dates are the default and registration may not outlast the start, leagues included; the organiser can open it by hand for as long as they want (`events.reg_reopened_until`), and that wins until it passes. Joining, swapping the entered list, editing that saved army and reading a rival's list all ask it. Check, on the real endpoints and an in-memory Postgres: `node scripts/check_event_registration.cjs`.
+- **An invitation is the only way into a private event** (`invite` in `api/events/[action].js`, `src/components/EventInvite.tsx`). Its code goes to the organiser and to no other answer. Check: `check_event_registration.cjs`.
+- **Folders of the saved armies.** A folder is a name on the list (`rosters.folder`, `api/_lib/rosterFolders.js`); it exists while a list carries it. Filter, order and grouping are in `src/utils/rosterList.ts`, the screen pieces in `src/components/RosterFolders.tsx`. Check: `check_roster_folders.ts`.
 
 `is_test` + the `reset-test` action exist because the feature is meant to be run closed first, with
 invented players and lists, then wiped before it opens. That wipe is a real operation from day one

@@ -1,5 +1,6 @@
 import { sql, ensureSchema } from '../_lib/db.js';
 import { getSessionUserId } from '../_lib/auth.js';
+import { cleanFolder, renameFolder } from '../_lib/rosterFolders.js';
 
 /**
  * GET  /api/rosters               -> list this user's saved armies (id, name, updated_at — no data
@@ -10,6 +11,7 @@ import { getSessionUserId } from '../_lib/auth.js';
  *                                     query param on this existing route rather than a new file —
  *                                     the Vercel Hobby plan's 12-function cap is already maxed out.
  * POST /api/rosters               -> create a new saved army { name, data } -> { id }.
+ * PUT  /api/rosters               -> { renameFolder, to } renames one of the user's folders; to = null takes its lists out of it.
  */
 export default async function handler(req, res) {
   if (req.method === 'GET' && typeof req.query.token === 'string' && req.query.token) {
@@ -40,7 +42,7 @@ export default async function handler(req, res) {
 
     if (req.method === 'GET') {
       const result = await sql`
-        SELECT id, name, updated_at, is_public, share_token, source_username, source_roster_id,
+        SELECT id, name, updated_at, is_public, share_token, source_username, source_roster_id, folder,
           campaign_id, campaign_faction, campaign_visible,
           CAST(NULLIF(data->>'totalPts', '') AS INTEGER) AS total_pts,
           data->>'faction' AS faction_label
@@ -49,6 +51,16 @@ export default async function handler(req, res) {
         ORDER BY updated_at DESC
       `;
       res.status(200).json({ ok: true, rosters: result.rows });
+      return;
+    }
+
+    if (req.method === 'PUT') {
+      const from = req.body?.renameFolder, to = cleanFolder(req.body?.to);
+      if (typeof from !== 'string' || !from || to === undefined) {
+        res.status(400).json({ error: 'Invalid folder name' });
+        return;
+      }
+      res.status(200).json({ ok: true, ...await renameFolder(sql, userId, from, to) });
       return;
     }
 

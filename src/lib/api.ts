@@ -129,6 +129,8 @@ export interface RosterSummary {
   share_token?: string | null;
   /** Set when this army was created from a Planetary Assault campaign's Roster tab. */
   campaign_id?: number | null; campaign_faction?: string | null; campaign_visible?: boolean;
+  /** The folder its owner keeps it in, null for none. */
+  folder?: string | null;
 }
 export interface PublicArmySummary {
   id: number; name: string; updated_at: string; total_pts?: number; faction_label?: string;
@@ -178,6 +180,15 @@ export function loadRoster(id: number) {
 
 export function deleteRoster(id: number) {
   return call<{ ok: true }>(`/api/rosters/${id}`, { method: 'DELETE' });
+}
+
+export function moveRosterToFolder(id: number, folder: string | null) {
+  return call<{ ok: true; folder: string | null }>(`/api/rosters/${id}`, { method: 'PUT', body: JSON.stringify({ folder }) });
+}
+
+/** `to` null takes every list out of the folder. */
+export function renameRosterFolder(from: string, to: string | null) {
+  return call<{ ok: true; folder: string | null; moved: number }>('/api/rosters', { method: 'PUT', body: JSON.stringify({ renameFolder: from, to }) });
 }
 
 export function toggleRosterPublic(id: number, isPublic: boolean) {
@@ -719,6 +730,8 @@ export interface EventSummary {
   point_limit: number | null;
   /** Which engagement every list must be built for, or null if the organiser pinned none. */
   engagement: 'skirmish' | 'pitched' | 'epic' | null;
+  /** The invitation of a private event; only its organiser is told. */
+  invite_code?: string;
   /** Whether a list may bring an allied detachment. */
   allies_allowed: boolean;
   /**
@@ -846,10 +859,22 @@ export function deleteEvent(id: number) {
   return call<{ ok: true }>('/api/events/delete', { method: 'POST', body: JSON.stringify({ id }) });
 }
 
-/** Join a public event (approved at once) or ask to join a private one (pending). */
-export function registerForEvent(id: number) {
+/** What an invitation link shows of a private event. */
+export interface EventInvite {
+  id: number; name: string; description: string; organiser: string; starts_on: string | null; ends_on: string | null; visibility: 'public' | 'private';
+  /** Registration is open right now. */
+  open: boolean;
+  /** This player can already open the event itself. */
+  inside: boolean;
+}
+export function getEventInvite(code: string) {
+  return call<{ invite: EventInvite }>(`/api/events/invite?code=${encodeURIComponent(code)}`);
+}
+
+/** Join a public event (approved at once) or ask to join a private one (pending), which takes the code of its invitation. */
+export function registerForEvent(id: number, code?: string) {
   return call<{ me: { status: EventPlayer['status']; roster_id: number | null } }>('/api/events/register', {
-    method: 'POST', body: JSON.stringify({ id }),
+    method: 'POST', body: JSON.stringify({ id, code }),
   });
 }
 

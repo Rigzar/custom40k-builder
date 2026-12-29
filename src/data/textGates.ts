@@ -1,5 +1,6 @@
 import type { ArmoryItem, FactionData, Unit } from '../types/data';
 import { itemPrice, parsePrice } from '../engine/itemPrice';
+import { armourAskedBy } from '../engine/armour';
 
 /**
  * Armory items whose own text restricts the buyer ("Kroot only", "Only for Infantry", "Painboy only") but carry no gate in
@@ -11,7 +12,8 @@ import { itemPrice, parsePrice } from '../engine/itemPrice';
  *  - keywords (unit type / flag): requires_keywords (any), requires_all_keywords (all), excludes_keywords;
  *  - role names ("Painboy only", "Only for Librarians"): requires_unit_names, matched against the unit, its models and its
  *    active promotion ("Legion Praetor only" is a promoted Centurion, "Spanna only" a promoted Loota);
- *  - another item on the same model ("Exo-armor only", "Only for models on a Jetbike"): requires_owned_item.
+ *  - another item on the same model ("Exo-armor only", "Only for models on a Jetbike"): requires_owned_item;
+ *  - the armour the model wears ("Gravis armor only", "Terminator armor only"): requires_keywords, read by engine/armour.ts.
  * A role sentence is only turned into a gate when at least one unit of the faction answers to it, so a misspelt name on a
  * sheet never locks an item away from everyone (it is reported instead: scratch_cx/_only_left.ts).
  */
@@ -25,9 +27,6 @@ const KEYWORD_SENTENCES: Array<[RegExp, Gate]> = [
   [/^(?:Only for infantry|Infantry only|For infantry only)$/i, { requires_keywords: ['Infantry'] }],
   [/^Only for Infantry and Jump pack units$/i, { requires_keywords: ['Infantry', 'Jump pack', 'Jump Pack Infantry'] }],
   [/^Only for infantry characters$/i, { requires_all_keywords: ['Infantry', 'Character'] }],
-  // "Only for characters in Terminator armor": the armour is often bought, which the static keyword set cannot see; the
-  // character half is the part that can be checked here.
-  [/^Only for characters in Terminator armou?r$/i, { requires_keywords: ['Character'] }],
   // Dominic 2026-11-15: characters, plus any model in a unit called "Command Squad" (keyword from the unit name, keywords.ts).
   [/^Only for characters and Command squads$/i, { requires_keywords: ['Character', 'Command Squad'] }],
   [/^(?:Psykers? only|Only for psykers)$/i, { requires_keywords: ['Psyker'] }],
@@ -36,11 +35,9 @@ const KEYWORD_SENTENCES: Array<[RegExp, Gate]> = [
   [/^Only for <?Officer>? units$/i, { requires_keywords: ['Officer'] }],
   [/^(?:Only for Bikes|Bikes? only)$/i, { requires_keywords: ['Bike'] }],
   [/^(?:Only for characters|Characters? only|Only for Character models)$/i, { requires_keywords: ['Character'] }],
-  [/^Gravis armou?r only$/i, { requires_keywords: ['Gravis'] }],
   [/^Vehicle only$/i, { requires_keywords: ['Vehicle'] }],
   [/^(?:Walker only|Only for Walkers)$/i, { requires_keywords: ['Walker', 'Super-heavy Walker'] }],
   [/^Non-walker or aircraft vehicle only$/i, { requires_keywords: ['Vehicle', 'Super-heavy Vehicle'], excludes_keywords: ['Walker', 'Super-heavy Walker', 'Flyer'] }],
-  [/^Only for models in Cataphractii or Terminator armou?r$/i, { requires_keywords: ['Cataphractii', 'Terminator', 'Tartaros'] }],
   [/^Only for models with the Mark of (Khorne|Nurgle|Slaanesh|Tzeentch)$/i, {}],
   [/^Only for units without the Flyer type$/i, { excludes_keywords: ['Flyer'] }],
   [/^Cannot be taken by Flyers$/i, { excludes_keywords: ['Flyer'] }],
@@ -112,6 +109,8 @@ export function applyTextGates(data: FactionData): void {
         if (it.category || it.requires_keywords?.length || it.requires_all_keywords?.length || it.excludes_keywords?.length
           || it.requires_unit_names?.length || it.requires_owned_item) continue;
         for (const s of sentencesOf(`${it.desc ?? ''} ${it.abilities ?? ''}`)) {
+          const armour = armourAskedBy(s);
+          if (armour) { it.requires_keywords = armour.kinds; if (armour.characters) it.requires_all_keywords = ['Character']; break; }
           const kw = KEYWORD_SENTENCES.find(([re]) => re.test(s));
           if (kw) {
             const god = s.match(/Mark of (Khorne|Nurgle|Slaanesh|Tzeentch)$/i)?.[1];

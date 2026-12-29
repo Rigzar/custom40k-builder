@@ -441,6 +441,7 @@ sichtbaren Ausgang, der seine Arbeit nicht zerstoert.
 | `dataOverrides.ts` | Admin-Korrekturen beim Laden; für blattgeschriebene Fraktionen ignoriert (das Blatt gewinnt) |
 | `slotOverrides.ts` | Slot-/Varianten-Regeln, die vom Roster-Eintrag abhängen (`ascendedKeywordLine`, …) |
 | `marks.ts` | Welche Marks of Chaos eine Einheit hat (`marksOf`, `allMarksOf`, `hasAllMarksVariant`) |
+| `armour.ts` | Welche Rüstung ein Modell trägt (`wornArmour`: Datenblatt, Option oder Armory) und welche ein Gegenstand verlangt (`armourAskedBy`), aus dem Text der Tabelle gelesen |
 | `savedList.ts` | Bereinigt jede Liste, die von außen kommt (Datei, Code, geteilter Link): `cleanSavedList` |
 | `itemPrice.ts` | Was ein Armory-Gegenstand diesen Käufer kostet: die einzige Stelle, die die Preisspalte wählt |
 | `codex_imperial_guard/officerOrders.ts` | Die Orders der Imperial-Guard-Offiziere, gruppiert wie im Blatt |
@@ -982,6 +983,8 @@ Drei Entscheidungen, die das Design von vornherein festlegt:
 - **Die Tabelle wird berechnet, nie gespeichert.** Eine gespeicherte Tabelle läuft auseinander,
   sobald ein Spiel angefochten oder korrigiert wird.
 - **Wann ist die Anmeldung offen? Eine Antwort, `api/_lib/registration.js`.** Die Daten sind der Normalfall, und die Anmeldung darf nicht über den Start hinausgehen, auch bei Ligen nicht; der Organisator kann sie von Hand öffnen, so lange er will (`events.reg_reopened_until`), und das gilt, bis die Zeit abgelaufen ist. Beitreten, die eingetragene Liste wechseln, diese gespeicherte Armee bearbeiten und die Liste eines Gegners lesen fragen alle dort. Prüfung mit den echten Endpunkten und einem Postgres im Speicher: `node scripts/check_event_registration.cjs`.
+- **In ein privates Event kommt man nur mit der Einladung** (`invite` in `api/events/[action].js`, `src/components/EventInvite.tsx`). Ihr Code geht an den Organisator und steht in keiner anderen Antwort. Prüfung: `check_event_registration.cjs`.
+- **Ordner der gespeicherten Armeen.** Ein Ordner ist ein Name an der Liste (`rosters.folder`, `api/_lib/rosterFolders.js`); er besteht, solange eine Liste ihn trägt. Filter, Reihenfolge und Gruppen stehen in `src/utils/rosterList.ts`, die Bildschirmteile in `src/components/RosterFolders.tsx`. Prüfung: `check_roster_folders.ts`.
 
 `is_test` und die Aktion `reset-test` gibt es, weil das Feature erst geschlossen laufen soll — mit
 erfundenen Spielern und Listen — und vor der Öffnung geleert wird. Dieses Leeren ist von Anfang an
@@ -1058,6 +1061,7 @@ Drei Werkzeuge fangen eine Regression ab, bevor ein Spieler sie sieht. Keines ve
 - **"Can not be selected without having an Overlord in the army."** Wird auf jedem Datenblatt gelesen, das den Satz druckt (`requires`), ohne Liste. Ein Lord mit "upgraded to an Overlord" zählt als Overlord (`entryNames`). `check_sheets_vs_data.cjs` meldet eine Einschränkung, die in den Daten fehlt ("rule line not in the app"): die Zeile am Ende von `option_groups` der Einheit ergänzen. "Can't be selected without a Platoon Command Squad." ist derselbe Satz für eine Einheit, die damit verknüpft sein muss: `platoonRatios.ts` prüft die Verknüpfung, und ein Archetyp hebt sie mit `waivesRequiredUnit` auf.
 - **Eine Legacy, die ihre Traits nennt** (The Holy Trinity). In `src/engine/forcedTraits.ts` eintragen (Namen und Pauschalpreis); Store, Auswahl und verbündetes Kontingent lesen es von dort.
 - **Gegenstände, die einander ausschließen** ("Can not be taken together with other plagues", "Limit one crest per model"). `src/engine/itemFamilies.ts` liest die Familie aus dem Text des Gegenstands; Armory und Validator nutzen beide diese Stelle, ein neuer Gegenstand braucht also nur den Satz.
+- **Welche Rüstung trägt es, und wer passt in einen Transporter?** Frage `wornArmour` (`src/engine/armour.ts`) und `canBoard` (`src/engine/transportGate.ts`); beide lesen die Worte der Tabelle ("Gravis armor only", "transport capacity of 10 infantry models or 1 Dreadnought"). Schreibe kein `armourKeyword` von Hand. Prüfung: `check_armour_and_transports.ts`.
 - **Validator-Meldungen** laufen über `T('key', {...})` mit Text in den fünf Sprachen; `scripts/check_validator_messages_translated.cjs` schlägt bei Englisch im Code fehl.
 - **Listen von Waffenfähigkeiten** liest `normaliseAbilityList` (`src/data/coreRules.ts`), beim Laden einer Fraktion auf jede Waffe angewendet und auch im Wiki: Ein fehlendes Komma, ein Leerzeichen vor dem Wert oder eine andere Schreibweise braucht keine Korrektur in den Daten. Eine neue Schreibweise nur dann in `ABILITY_SPELLINGS` eintragen, wenn die Core Rules keinen Zweifel lassen, dass es dieselbe Regel ist.
 - Prüfung: `npx tsx scripts/check_sororitas_gh347_350.ts`.

@@ -7,7 +7,7 @@ import type { FactionData } from '../types/data';
 import { slotLabel } from '../utils/slotLabel';
 import { broughtProblems } from './broughtUnits';
 import { jaName } from '../utils/localName';
-import type { ArmyState, RosterEntry } from '../types/army';
+import type { ArmorySelection, ArmyState, RosterEntry } from '../types/army';
 import { computeUnitPoints, resolveUnit, effectiveArchetypeFor, effectiveLegacyFor, effectiveRuleFor, groupConstraint, factionForEntry, unitLegaciesOf } from './points';
 import { t, tpl, type Language } from '../i18n';
 import { engagementFor } from './engagements';
@@ -20,8 +20,9 @@ import { validateHeresyRules } from './validation/heresyRules';
 import { validateSpaceMarines } from './codex_space_marines/validator';
 import { validateDarkEldar } from './codex_dark_eldar/validator';
 import { findArmoryItem, resolveUnitProfile } from './resolver';
-import { boughtFamilies } from './itemFamilies';
-import { armyLimit, surplusCopies } from './armoryCopies';
+import { boughtFamilies, modelsNeeded } from './itemFamilies';
+import { isArmourMissing, wornArmour } from './armour';
+import { armoryBuyers, armyLimit, surplusCopies } from './armoryCopies';
 import { allowedDisciplines } from './disciplineAccess';
 
 export * from './slotUsage';
@@ -204,25 +205,6 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
     }
   }
 
-  // ── Single-slot armour (one armour per model) ────────────────────────────
-  // A model wears at most one armour (Terminator / Cataphractii / …). Selecting two does not
-  // stack — it is an invalid build. See _engine.md §10 (single-slot primitive).
-  for (const item of state.army) {
-    const armours = item.armory
-      .map(a => findArmoryItem(codexFor(item, state.alliedFaction, data), a)?.armourKeyword)
-      .filter((k): k is string => !!k);
-    // The rule is one armour PER MODEL, but each purchase is one model's, so a five-model squad
-    // legitimately holds five. Counting selections against 1 called a Chosen squad with five
-    // Saturnine armours an error ("Saturnine, Saturnine, Saturnine, Saturnine, Saturnine").
-    if (armours.length > Math.max(1, item.size)) {
-      const u = resolveUnit(item, data);
-      items.push({
-        type: 'error',
-        text: T('valOnlyOneArmour', { unit: u?.name ?? item.unitName, armours: armours.join(', ') }),
-      });
-    }
-  }
-
   // ── As many copies as models that carry them, and a Unique item once in the army ──
   const everywhere = new Map<string, { units: string[]; n: number; most: number; name: string }>();
   for (const item of state.army) {
@@ -240,11 +222,21 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
   }
   for (const x of everywhere.values()) if (x.n > x.most) items.push({ type: 'error', text: T('valUniqueTwice', { item: x.name, n: x.n, max: x.most, units: x.units.join(', ') }) });
 
-  // ── One item of a family per model ("other plagues", "one crest per model") ──
+  // ── What excludes itself on one model ("Not combinable with other armors", "other plagues", "one crest per model"), and what asks for an armour ──
   for (const item of state.army) {
-    if ((item.armory?.length ?? 0) < 2) continue;
-    for (const [family, names] of boughtFamilies(item, data)) {
-      if (names.length > Math.max(1, item.size)) items.push({ type: 'error', text: T('valOnlyOneFamily', { unit: item.customName || item.unitName, family, items: names.join(', ') }) });
+    const u = item.armory?.length ? resolveUnit(item, data) : undefined;
+    if (!u) continue;
+    const codex = codexFor(item, state.alliedFaction, data), unit = item.customName || item.unitName, find = (sel: ArmorySelection) => findArmoryItem(codex, sel, !!u.is_vehicle);
+    for (const [family, arms] of boughtFamilies(item, find)) {
+      if (modelsNeeded(arms) <= Math.max(1, armoryBuyers(u, item))) continue;
+      const names = arms.map(a => a.name).join(', ');
+      items.push({ type: 'error', text: family === 'armour' ? T('valOnlyOneArmour', { unit, armours: names }) : T('valOnlyOneFamily', { unit, family, items: names }) });
+    }
+    // "Gravis armor only": the armour may have been taken off after the item was bought.
+    const worn = wornArmour(u, item, find);
+    for (const name of new Set(item.armory.filter(sel => isArmourMissing(find(sel), worn)).map(sel => sel.itemName))) {
+      const asked = item.armory.map(find).find(a => a?.name === name)?.requires_keywords ?? [];
+      items.push({ type: 'error', text: T('valNeedsArmour', { unit, item: name, armour: asked.join(' / ') }) });
     }
   }
 

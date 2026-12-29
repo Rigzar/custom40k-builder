@@ -51,7 +51,7 @@ const ok = (label: string, pass: boolean) => { if (pass) good++; else { bad++; i
     const priceOf = (a: Any): number => parseInt(String(a.p_unit ?? '').replace('+', '').trim() || String(a.p_char ?? '').replace('+', ''), 10);
     const lists = [codex.armory_general, ...Object.values(codex.armory_legions ?? {}), ...Object.values(codex.armory_marks ?? {})] as Any[];
     const pick = (vehicle: boolean, any = false) => lists.flatMap(l => l?.equipment ?? []).find((a: Any) => (a.category === 'vehicle') === vehicle && a.category !== 'veteran' && !a.armourKeyword && !isUniqueItem(a) && !isMultipleAllowed(a.desc)
-      && multiplesPerModel(a.desc) === 1 && !isOrkKustomJob(a.name) && !isBiomorph(a.desc) && !itemFamily(a.desc) && !givesTheUnit(a.desc) && !isGrantWeapon(a.desc) && (any || changes(a)) && priceOf(a) > 0);
+      && multiplesPerModel(a.desc) === 1 && !isOrkKustomJob(a.name) && !isBiomorph(a.desc) && !itemFamily(a) && !givesTheUnit(a.desc) && !isGrantWeapon(a.desc) && (any || changes(a)) && priceOf(a) > 0);
     const forCreatures = pick(false), forVehicles = pick(true), anyVehicleItem = pick(true, true);
     if (!forCreatures) console.log(`${f}: no item to try on creatures`);
     // What is bought for each weapon (Master-crafted, Forgewrought): k purchases, k improved weapons, on squads and on the leader who alone may buy.

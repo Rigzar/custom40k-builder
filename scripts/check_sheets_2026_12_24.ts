@@ -58,7 +58,8 @@ const ok = (c: boolean, m: string) => { if (!c) { fails++; console.log('FAIL', m
   const csm: Any = await L['chaos_space_marines']();
   const plagues = (csm.armory_marks ? JSON.stringify(csm.armory_marks) : JSON.stringify(csm)).match(/other plagues/g)?.length ?? 0;
   ok(plagues >= 5, `five plagues exclude each other (${plagues})`);
-  ok(itemFamily('Can not be taken together with other plagues.') === 'plague' && itemFamily('Limit one crest per model.') === 'crest' && itemFamily('Unique.') === null, 'the family is read from the sentence');
+  const family = (desc: string) => itemFamily({ name: 'x', desc } as Any);
+  ok(family('Can not be taken together with other plagues.') === 'plague' && family('Limit one crest per model.') === 'crest' && family('Unique.') === null, 'the family is read from the sentence');
   const lov: Any = await L['leagues_of_votann']();
   const lovHq = Object.values(lov.units).find((x: Any) => x.slot === 'HQ' && x.has_armory_access) as Any;
   ok(/only one crest per model/.test(errors(lov, 'Leagues of Votann', '', [hq(lov, lovHq.name, null, ['Rampart crest', 'Weavefield crest'])])), 'two crests on one model are an error');

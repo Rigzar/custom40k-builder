@@ -274,6 +274,20 @@ export default function App() {
     if (gitfindaFocus === null || authLoading) return;
     if (loggedIn) setShowGitfinda(true); else setShowAuth(true);
   }, [gitfindaFocus, authLoading, loggedIn]);
+  // An organiser's invitation to a private event: /?event=<code>. Same path as above: signed out, the login opens first.
+  const [eventInvite, setEventInvite] = useState<string | null>(null);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('event');
+    if (!code) return;
+    params.delete('event');
+    window.history.replaceState(null, '', window.location.pathname + (params.toString() ? `?${params}` : '') + window.location.hash);
+    setEventInvite(code);
+  }, []);
+  useEffect(() => {
+    if (eventInvite === null || authLoading) return;
+    if (loggedIn) setShowEvents(true); else setShowAuth(true);
+  }, [eventInvite, authLoading, loggedIn]);
   // Tracks which save (cloud roster id, or local save id) the "Save" button currently updates
   // in place. Cleared whenever a genuinely new army is started, so the next quick-save creates
   // a fresh entry instead of silently overwriting whatever was last bound.
@@ -1224,7 +1238,8 @@ export default function App() {
             /* Strict: the reset and puppet-seeding tools delete data, so they stay with real
                admins. Any account can create an event. */
             isAdmin={isAdmin}
-            onClose={() => setShowEvents(false)}
+            inviteCode={eventInvite ?? undefined}
+            onClose={() => { setShowEvents(false); setEventInvite(null); }}
           />
         )}
         {showGitfinda && username && (

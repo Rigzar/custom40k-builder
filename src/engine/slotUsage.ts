@@ -6,6 +6,7 @@ import { numberOf } from '../utils/numberWords';
 import { isAlliedEntry } from '../types/army';
 import type { FactionData } from '../types/data';
 import type { ArmyState, RosterEntry } from '../types/army';
+import { codexFor } from './detachment';
 import { resolveUnit, unitMatchesKeyword } from './points';
 import { SLOT_ORDER, engagementFor } from './engagements';
 import { getArchetypeRule, getEffectiveSlotFor, getEffectiveHqLimits } from './archetypes';
@@ -14,7 +15,7 @@ import { resolveUnitProfile } from './resolver';
 import { getAssassinAccessAlignment } from './keywords';
 import { skirmishStartsWithBigWeapon } from './skirmishDamage';
 import { skirmishBarredAtStart, skirmishOverPointCap } from './skirmishRules';
-import { typeCanEmbark } from './transportGate';
+import { canBoard, typeCanEmbark } from './transportGate';
 import { applyPlatoonSlotOverride, countsTowardOwnSlot } from './codex_imperial_guard/platoon';
 
 type Rule = ReturnType<typeof getArchetypeRule>;
@@ -209,22 +210,52 @@ export function getSlotUsage(
  * Selections that can start the game inside a transport. Core Rules 1.50 (December 2026) replaced the
  * "one Dedicated Transport per Infantry-type selection" cap with "You may include any number of Dedicated Transport units in your army,
  * provided that each Dedicated Transport starts the game with at least one eligible unit embarked within it" - a unit sits in one
- * transport, so the number of units that CAN embark is the most the army can carry. Eligible = the physical test of transportGate
- * (Infantry, not Jump Pack, not Monstrous), on the selection's effective type, so a Character Model, Infantry now counts.
+ * transport, so the number of units that CAN embark is the most the army can carry. Eligible = Infantry (not Jump Pack, not Monstrous), on the
+ * selection's effective type, so a Character Model, Infantry counts; and whoever the transport's own datasheet names: a Drop Pod takes "1
+ * Dreadnought", a Wave Serpent "6 Monstrous Infantry models" (see transportGate.canBoard).
+ *
+ * 'any' = rides like infantry; otherwise the names of the Dedicated Transports of its codex that take it, [] when none does.
  */
-export function isEmbarkableSelection(item: RosterEntry, data: FactionData, state: ArmyState): boolean {
+function dedicatedRides(item: RosterEntry, data: FactionData, state: ArmyState): 'any' | string[] {
   const u = resolveUnit(item, data);
-  if (!u || u.is_vehicle) return false;
-  const rp = resolveUnitProfile(item, u, state, data);
-  return typeCanEmbark([rp.optionSetUnitType ?? u.unit_type, ...rp.optionAddedUnitTypes].join(', '));
+  // A transport and a building do not ride (a Tyrannocyte is itself a Monstrous Creature).
+  if (!u || /^(?:Dedicated Transport|Fortifications?|Flyers?)$/.test(item.slot)) return [];
+  const rp = resolveUnitProfile(item, u, state, data), type = [rp.optionSetUnitType ?? u.unit_type, ...rp.optionAddedUnitTypes].join(', ');
+  if (!u.is_vehicle && typeCanEmbark(type)) return 'any';
+  const codex = codexFor(item, state.alliedFaction, data);
+  return Object.values(codex.units).filter(t => t.slot === 'Dedicated Transport' && canBoard(u, type, t, codex)).map(t => t.name);
+}
+
+export function isEmbarkableSelection(item: RosterEntry, data: FactionData, state: ArmyState): boolean {
+  return dedicatedRides(item, data, state).length > 0;
+}
+
+const isOnSide = (i: RosterEntry, state: ArmyState, countAllied: boolean): boolean => !!(i.factionSource && isAlliedEntry(i, state.alliedFaction)) === countAllied;
+
+/**
+ * The Dedicated Transports nobody is left to ride in. Infantry fills any of them; a Dreadnought only fills a Drop Pod, so it allows a pod and not the
+ * Rhino bought instead. Each of the few that ride by name is given one of its own transports first, and the infantry takes the rest.
+ */
+export function emptyTransports(state: ArmyState, data: FactionData, countAllied: boolean): RosterEntry[] {
+  const side = state.army.filter(i => isOnSide(i, state, countAllied));
+  const transports = side.filter(i => i.slot === 'Dedicated Transport');
+  if (!transports.length) return [];
+  const rides = side.map(i => dedicatedRides(i, data, state));
+  const riderOf = new Map<string, number>();
+  const seat = (r: number, tried: Set<string>): boolean => transports.some(t => {
+    if (tried.has(t.id) || !(rides[r] as string[]).includes(t.unitName)) return false;
+    tried.add(t.id);
+    const held = riderOf.get(t.id);
+    if (held !== undefined && !seat(held, tried)) return false;
+    riderOf.set(t.id, r);
+    return true;
+  });
+  rides.forEach((ride, r) => { if (ride !== 'any' && ride.length) seat(r, new Set()); });
+  return transports.filter(t => !riderOf.has(t.id)).slice(rides.filter(r => r === 'any').length);
 }
 
 export function countEmbarkableSelections(state: ArmyState, data: FactionData, countAllied: boolean): number {
-  return state.army.filter(i => {
-    const isAllied = !!(i.factionSource && isAlliedEntry(i, state.alliedFaction));
-    if (isAllied !== countAllied) return false;
-    return isEmbarkableSelection(i, data, state);
-  }).length;
+  return state.army.filter(i => isOnSide(i, state, countAllied) && isEmbarkableSelection(i, data, state)).length;
 }
 
 /**

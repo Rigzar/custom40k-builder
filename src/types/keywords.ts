@@ -21,7 +21,7 @@ export const SACRED_NUMBERS: Record<Exclude<ChaosMark, 'Undivided'>, number> = {
 } as const;
 
 /** Armour keyword values (carried on Unit.armourKeyword and ArmoryItem.armourKeyword). */
-export type ArmourKeyword = 'Terminator' | 'Cataphractii' | 'Tartaros' | 'Gravis' | 'Phobos' | 'Master-crafted';
+export type ArmourKeyword = 'Terminator' | 'Cataphractii' | 'Tartaros' | 'Saturnine' | 'Gravis' | 'Phobos';
 
 /**
  * Chaos-mark glyph map — trailing superscript on an armory item name encodes the required mark.

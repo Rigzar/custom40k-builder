@@ -33,6 +33,7 @@ export default async function handler(req, res) {
       case 'update':        return update(req, res, userId);
       case 'delete':        return remove(req, res, userId);
       case 'reopen-registration': return reopenRegistration(req, res, userId);
+      case 'invite':        return invite(req, res, userId);
       case 'register':      return register(req, res, await actingAs(req, userId));
       case 'set-status':    return setStatus(req, res, userId);
       case 'assign-list':   return assignList(req, res, await actingAs(req, userId), userId);
@@ -258,7 +259,8 @@ const ENGAGEMENT_LABELS = {
 /**
  * GET /api/events/list -> every event this user can see: all PUBLIC ones, plus the private ones
  * they organise or have registered for. A private event is invisible to everyone else, which is
- * what makes it private — there is no "browse private events" state.
+ * what makes it private — there is no "browse private events" state. Its players come in through
+ * the organiser's link: see `invite`.
  *
  * CLOSED IS NOT HIDDEN. A public league appears here whether it is open or not, and so does one
  * that finished years ago: players are meant to browse past seasons and follow one already in
@@ -284,8 +286,11 @@ async function list(req, res, userId) {
           )
     ORDER BY e.starts_on DESC NULLS LAST, e.created_at DESC
   `;
-  res.status(200).json({ ok: true, events: result.rows });
+  res.status(200).json({ ok: true, events: result.rows.map(withoutCode) });
 }
+
+/** The invitation is the organiser's to give: no other answer carries its code. */
+const withoutCode = ({ invite_code, ...ev }) => ev;
 
 /** GET /api/events/get?id= -> one event, with the caller's own registration state. */
 async function get(req, res, userId, realUserId = userId) {
@@ -301,9 +306,10 @@ async function get(req, res, userId, realUserId = userId) {
   const mine = await sql`SELECT status, roster_id FROM event_players WHERE event_id = ${id} AND user_id = ${userId}`;
   if (!await canReadEvent(ev, userId, canManage)) return bad(res, 'Event not found.', 404);
   const organiser = await sql`SELECT username FROM users WHERE id = ${ev.organiser_user_id}`;
+  const inviteCode = canManage && ev.visibility === 'private' && !ev.is_test ? await inviteCodeOf(ev) : undefined;
   res.status(200).json({
     ok: true,
-    event: { ...ev, organiser: organiser.rows[0]?.username ?? null },
+    event: { ...withoutCode(ev), invite_code: inviteCode, organiser: organiser.rows[0]?.username ?? null },
     canManage,
     // Choosing another army for a player means seeing the saved ones, so it is not part of running an event.
     canPickLists: canManage && await isStaff(realUserId),
@@ -318,6 +324,33 @@ async function get(req, res, userId, realUserId = userId) {
     listLock: mine.rows[0] ? listLockReason(ev) : null,
     // What this player owes, so the UI can say why they are blocked before they try something.
     awaitingMe: mine.rows[0] ? await oldestAwaitingMe(ev.id, userId) : null,
+  });
+}
+
+/** Made on demand, so the private events that existed before invitations did have one too. */
+async function inviteCodeOf(ev) {
+  if (ev.invite_code) return ev.invite_code;
+  const r = await sql`UPDATE events SET invite_code = COALESCE(invite_code, ${randomBytes(9).toString('base64url')}) WHERE id = ${ev.id} RETURNING invite_code`;
+  return r.rows[0].invite_code;
+}
+
+/**
+ * GET /api/events/invite?code= -> the card of the event behind an invitation link: enough to know what one is asked to, and nothing about its players,
+ * games or lists. `inside`: this player can already open the event itself.
+ */
+async function invite(req, res, userId) {
+  if (req.method !== 'GET') return bad(res, 'Method not allowed', 405);
+  const code = typeof req.query.code === 'string' ? req.query.code : '';
+  const r = await sql`
+    SELECT e.*, u.username AS organiser FROM events e JOIN users u ON u.id = e.organiser_user_id
+     WHERE e.invite_code = ${code} AND NOT e.is_test`;
+  const ev = code ? r.rows[0] : null;
+  if (!ev) return bad(res, 'This invitation is not valid.', 404, 'evErrInvite');
+  const { id, name, description, organiser, starts_on, ends_on, visibility } = ev;
+  const { canManage } = await loadEvent(id, userId);
+  res.status(200).json({
+    ok: true,
+    invite: { id, name, description, organiser, starts_on, ends_on, visibility, open: ev.published && regOpen(ev), inside: await canReadEvent(ev, userId, canManage) },
   });
 }
 
@@ -440,8 +473,12 @@ async function remove(req, res, userId) {
  */
 async function register(req, res, userId) {
   if (req.method !== 'POST') return bad(res, 'Method not allowed', 405);
-  const { ev } = await loadEvent(Number(req.body?.id), userId);
+  const { ev, canManage } = await loadEvent(Number(req.body?.id), userId);
   if (!ev) return bad(res, 'Event not found.', 404);
+  // A private event is joined through its invitation. Asking by its number used to be enough to be let in as "pending", which already reads the event.
+  if (ev.visibility === 'private' && !ev.is_test && req.body?.code !== ev.invite_code && !await canReadEvent(ev, userId, canManage)) {
+    return bad(res, 'Event not found.', 404);
+  }
   if (!ev.published) return bad(res, 'This league is closed — the organiser has not opened it yet.', 400, 'evErrClosed');
   if (!regOpen(ev)) return bad(res, 'Registration for this event is not open.', 400, 'evErrRegClosed');
 

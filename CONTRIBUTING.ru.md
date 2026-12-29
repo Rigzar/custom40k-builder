@@ -453,6 +453,7 @@ Units). Больше ничто в приложении не решает, гд�
 | `dataOverrides.ts` | Админские исправления, применяемые при загрузке; игнорируются для фракций, которые пишет таблица (главнее таблица) |
 | `slotOverrides.ts` | Правила слотов / вариантов, зависящие от записи ростера (`ascendedKeywordLine`, …) |
 | `marks.ts` | Какие Marks of Chaos есть у отряда (`marksOf`, `allMarksOf`, `hasAllMarksVariant`) |
+| `armour.ts` | Какая броня на модели (`wornArmour`: даташит, опция или Armory) и какую требует предмет (`armourAskedBy`), читается из текста таблицы |
 | `savedList.ts` | Очищает любой список, пришедший извне (файл, код, общая ссылка): `cleanSavedList` |
 | `itemPrice.ts` | Сколько предмет Armory стоит для этого покупателя: единственное место, где выбирается столбец цены |
 | `codex_imperial_guard/officerOrders.ts` | Orders офицеров Imperial Guard, сгруппированные как в таблице |
@@ -893,6 +894,7 @@ npx tsx scripts/check_unit_types.ts
 - **"Can not be selected without having an Overlord in the army."** Читается в любой карточке, где есть эта фраза (`requires`), без списка. Lord, купивший "upgraded to an Overlord", считается Overlord (`entryNames`). `check_sheets_vs_data.cjs` сообщает об ограничении, которого нет в данных ("rule line not in the app"): добавьте строку в конец `option_groups` отряда. "Can't be selected without a Platoon Command Squad." — та же фраза для отряда, который должен быть к нему привязан: `platoonRatios.ts` проверяет привязку, а архетип снимает требование через `waivesRequiredUnit`.
 - **Наследие, которое само называет трейты** (The Holy Trinity). Добавьте его в `src/engine/forcedTraits.ts` (названия и общая цена); хранилище, окно выбора и союзный отряд читают данные оттуда.
 - **Предметы, исключающие друг друга** ("Can not be taken together with other plagues", "Limit one crest per model"). `src/engine/itemFamilies.ts` читает семейство из текста самого предмета; его используют и Armory, и валидатор, поэтому новому предмету нужна только эта фраза.
+- **Какая на нём броня и кто помещается в транспорт?** Спрашивайте `wornArmour` (`src/engine/armour.ts`) и `canBoard` (`src/engine/transportGate.ts`); оба читают слова таблицы ("Gravis armor only", "transport capacity of 10 infantry models or 1 Dreadnought"). Не пишите `armourKeyword` вручную. Проверка: `check_armour_and_transports.ts`.
 - **Сообщения валидатора** идут через `T('key', {...})` с текстом на пяти языках; `scripts/check_validator_messages_translated.cjs` не пропускает английский текст в коде.
 - **Списки способностей оружия** читает `normaliseAbilityList` (`src/data/coreRules.ts`): она применяется к каждому оружию при загрузке фракции и в вики. Пропущенная запятая, пробел перед значением или другое написание названия не требуют правки данных. Новое написание добавляйте в `ABILITY_SPELLINGS`, только если Core Rules не оставляют сомнений, что это то же правило.
 - Проверка: `npx tsx scripts/check_sororitas_gh347_350.ts`.
@@ -1249,6 +1251,8 @@ data/parsed/
 - **Турнирная таблица выводится, никогда не хранится.** Хранимая таблица расходится в тот момент, когда игра оспорена или
   исправлена, и здесь ничего не настолько дорого, чтобы кэшировать.
 - **Когда открыта регистрация? Один ответ, `api/_lib/registration.js`.** По умолчанию решают даты, и регистрация не может длиться дольше начала, в том числе в лигах; организатор может открыть её вручную на любой срок (`events.reg_reopened_until`), и это действует, пока время не выйдет. Вступление, смена заявленного списка, правка этой сохранённой армии и просмотр списка соперника спрашивают именно его. Проверка на настоящих обработчиках и Postgres в памяти: `node scripts/check_event_registration.cjs`.
+- **В закрытое событие попадают только по приглашению** (`invite` в `api/events/[action].js`, `src/components/EventInvite.tsx`). Его код получает организатор, и в других ответах его нет. Проверка: `check_event_registration.cjs`.
+- **Папки сохранённых армий.** Папка — это имя в списке (`rosters.folder`, `api/_lib/rosterFolders.js`); она существует, пока её носит хотя бы один список. Фильтр, порядок и группы находятся в `src/utils/rosterList.ts`, части экрана — в `src/components/RosterFolders.tsx`. Проверка: `check_roster_folders.ts`.
 
 `is_test` и действие `reset-test` существуют потому, что функцию предполагается сначала запускать закрытой, с
 придуманными игроками и списками, а затем очищать перед открытием. Эта очистка — настоящая операция с первого дня,
