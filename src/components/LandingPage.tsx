@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v199f_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v200_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,391 +56,151 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: folders for your armies and invitations to private events",
-    intro: "Sort, search and filter your saved armies, invite friends to a private event with a link, and see Dreadnoughts ride in their Drop Pods.",
+    title: "{v}: new upgrades for the Great Harlequin, Eldar 1.18 and Core Rules 1.52",
+    intro: "The sheets of 30 December are in the app, the Field Manual and the wiki.",
     install: "",
     sections: [
       { label: "General", rows: [
-        ["My armies", "Put saved armies in folders, search them, filter by faction and sort by date, name, points or faction. The folders are the same on phone and computer."],
-        ["Private events", "The organiser has an invitation link to send. Whoever opens it asks to join and the organiser approves. Private and public can be changed later."],
-        ["Dedicated Transports", "Each transport takes who its datasheet names: Dreadnoughts in a Drop Pod, Helbrutes in a Dreadclaw, Deff Dreads in a Kan, Wraithguard in a Wave Serpent, Aberrants in a Goliath Truck. One that nobody can ride in is now an error."],
-        ["Armour", "Items that ask for an armour look at what the model really wears. Two armours the sheet does not let you combine, or two T'au battlesuits, on one model are now an error."],
-        ["Equipment of a unit", "The equipment line names only who is in the unit, on the card, in print and in the Tabletop export: Cryptek, Foetid Virion, Exarchs, Klaivex, Spanna, Bike Squads and more."],
-        ["Events and leagues", "Any account can create one and runs only its own. Organisers can open registration at any moment, and can take a wrong list off a player."],
-        ["Names", "Foul Infusion (Foetid Virion), Twin lascannons (both Land Raiders) and the Desolation Sergeant are spelled right."],
-        ["Weapon counts (Birdy)", "What a model starts with, plus its options, plus the Armory, minus what it swapped. Every weapon option was checked."],
-        ["Squad leaders in the Armory", "They can improve the weapons they really carry, not the squad's."],
-        ["Your saved lists", "Items that improve a weapon have to be bought again choosing the weapon, and items the sheet closes with a \"-\" can no longer be bought. The army check tells you."],
-        ["Armory prices", "Each unit pays the price its sheet prints for it: characters, Crypteks, Greater Daemons, the HQ slot..."],
-        ["Weapons", "The card shows the weapons you bought, and only those."],
-        ["Units that take no slot", "Read from each datasheet: one free copy per HQ selection, with no box to tick."],
-        ["Upgraded models (GH#362)", "A model upgraded to a psyker can buy the items for psykers only."],
-        ["Rule texts and tables", "They use the words of the sheets, in five languages, and tables no screen showed are in the app, the print and the wiki."],
-        ["Wiki", "It follows the app again, with Core Rules 1.51."],
+        ["Psychic powers (Core Rules 1.52)", "Each unit that tries to manifest a power puts a further -1 on your army's later Psychic Tests until the end of the Battle Round. Overchanneling costs 1D2 Mortal Wounds instead of 1D3."],
+        ["Tank Shock (Core Rules 1.52)", "With more than one target, the hits are split evenly among all of them."],
       ] },
       { label: "Bugs", rows: [
-        ["Prints, battle view and Tabletop export", "They no longer repeat an ability of a weapon, as in \"Sunder(1), Sunder(1)\"; only the better value shows."],
-        ["New army, same codex", "After \"Clear\" the app took the new list for Chaos Space Marines; it now keeps your codex."],
-        ["Prints and Tabletop export", "They no longer show upgrades you did not select."],
-        ["Items that lower a characteristic", "The -1 Toughness of Grot Mega armor and Thrill Seeker and the -1 Initiative of the Mukaali show in the profile."],
+        ["Gear without an Armory", "If a sheet takes the Armory away from a unit, the army check now names what a saved list still carries from it."],
       ] },
-      { label: "Adeptus Sororitas", rows: [
-        ["Palatine, Canoness (GH#361)", "They show their own 6+ ward save, not the 5+ they give to others."],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Ascended Daemon Prince", "He counts as having all four Marks: psychic powers, the four Mark Armouries and their disciplines."],
-      ] },
-      { label: "Chaos Space Marines", rows: [
-        ["Foetid Virion specialists", "Each one has only his own weapons and rules; three of them have BS 5+ and SV 5+, as on the sheet."],
-        ["Foetid Virion, Chosen", "One free Foetid Virion per HQ selection (it was five); more Chosen than the free ones can use a slot."],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Gravis armor (GH#364)", "A character in Gravis armor can buy the Auto boltstorm gauntlet again. The Chain fist needs Terminator armour, as the sheet says."],
-        ["Deathwing Knights", "The Knight Master's Flail or Relic blade is only on his row."],
-        ["Sons of Mars, Purity above All (GH#362)", "The squad counts as having its Techmarine or Apothecary, and the card explains what he does."],
-      ] },
-      { label: "Grey Knights", rows: [
-        ["Soul imprint, Augurium scrolls, Deimos masterwork", "They did nothing; now they ask for the weapon and improve it."],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Platoon Command Squad", "A Lieutenant with a weapon from the Armory no longer gets the squad's power sword or power fist too."],
-        ["Commissar", "One free copy per HQ selection (it was one per Infantry unit)."],
-      ] },
-      { label: "Inquisition", rows: [
-        ["Massive Orbital Strike", "Back as a Lord of War in Epic battles."],
+      { label: "Harlequins", rows: [
+        ["Great Harlequin", "Prince of Light, Queen of Shards or Veiled King for 5 points, each once per army. Initiative 6, like the Solitaire."],
+        ["Death Jester", "His new upgrades wait until the sheet has their names and rules."],
       ] },
       { label: "Eldar", rows: [
-        ["Armorbane", "Written Armorbane(1) or Armorbane(2) on every datasheet, without the plus. Also on the Lynx and the Vampire."],
-        ["Burning heat", "This Exarch power gives ranged weapons a cumulative Sunder(1): a weapon that has it already goes to Sunder(2)."],
+        ["Wraithseer", "No longer buys from the Armory."],
+        ["Spiritseer, Vibro cannons, Yncarne", "The Spiritseer has Spirit Guide, the Vibro cannons no longer gain AT, and the Yncarne is a Greater Daemon."],
       ] },
-      { label: "Orks", rows: [
-        ["Deff Dreads", "Extra Dread klaws add up to 3 and 4."],
+      { label: "Adeptus Sororitas", rows: [
+        ["Living Saint", "New Pious text, and her Resurrection costs X Faith Points."],
       ] },
-      { label: "T'au Empire", rows: [
-        ["Kroot Farstalkers", "Rifles on the Kroot, Ripping fangs on the Hounds."],
-      ] },
-      { label: "Genestealer Cults", rows: [
-        ["Pennant of Ascension (GH#363)", "The Acolyte Iconward can buy it, for 15 points."],
-        ["Atalan Jackals", "The Heavy stubber is only on the Wolfquads; only the Jackals take Demolition charges."],
-      ] },
-      { label: "Necrons", rows: [
-        ["Cryptek specialists", "Shown as one model under their own name, also with a weapon from the Armory."],
-        ["Crypteks", "They can buy from their Dynasty's Armory."],
-      ] },
-      { label: "Adeptus Custodes, Leagues of Votann", rows: [
-        ["Sagittarum Custodians, Ironkin Steeljacks", "They stay Troops with the Tharanatoi and Einhyr Guard archetypes."],
+      { label: "Inquisition, Imperial Navy", rows: [
+        ["Inquisitor", "He is a priest or a psyker, not both, and only one Inquisitor or Inquisitor Lord fits in an army."],
+        ["Rogue Trader", "Only one Rogue Trader or Rogue Trader Majoris per army."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: Ordner für deine Armeen und Einladungen zu privaten Events",
-    intro: "Sortiere, durchsuche und filtere deine gespeicherten Armeen, lade Freunde per Link zu einem privaten Event ein und lass Dreadnoughts in ihren Drop Pods mitfahren.",
+    title: "{v}: neue Aufwertungen für den Great Harlequin, Eldar 1.18 und Core Rules 1.52",
+    intro: "Die Tabellen vom 30. Dezember sind in der App, im Feldhandbuch und im Wiki.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
-        ["Meine Armeen", "Lege gespeicherte Armeen in Ordner, durchsuche sie, filtere nach Fraktion und sortiere nach Datum, Name, Punkten oder Fraktion. Die Ordner sind auf Handy und Computer dieselben."],
-        ["Private Events", "Der Organisator hat einen Einladungslink zum Verschicken. Wer ihn öffnet, fragt an, und der Organisator bestätigt. Privat und öffentlich lassen sich später ändern."],
-        ["Dedizierte Transporter", "Jeder Transporter nimmt mit, wen sein Datenblatt nennt: Dreadnoughts im Drop Pod, Helbrutes im Dreadclaw, Deff Dreads im Kan, Wraithguard im Wave Serpent, Aberrants im Goliath Truck. Einer, in dem niemand mitfahren kann, ist jetzt ein Fehler."],
-        ["Rüstung", "Gegenstände, die eine Rüstung verlangen, prüfen, was das Modell wirklich trägt. Zwei laut Tabelle nicht kombinierbare Rüstungen oder zwei T'au-Battlesuits an einem Modell sind jetzt ein Fehler."],
-        ["Ausrüstung einer Einheit", "Die Ausrüstungszeile nennt nur, wer in der Einheit ist, auf der Karte, im Druck und im Tabletop-Export: Cryptek, Foetid Virion, Exarchen, Klaivex, Spanna, Bike Squads und mehr."],
-        ["Events und Ligen", "Jedes Konto kann welche erstellen und leitet nur die eigenen. Organisatoren können die Anmeldung jederzeit öffnen und einem Spieler eine falsche Liste entfernen."],
-        ["Namen", "Foul Infusion (Foetid Virion), Twin lascannons (beide Land Raider) und der Desolation Sergeant sind richtig geschrieben."],
-        ["Waffenzahlen (Birdy)", "Startausrüstung plus Optionen plus Armory minus Getauschtes. Jede Waffenoption wurde geprüft."],
-        ["Truppanführer in der Armory", "Sie können die Waffen verbessern, die sie wirklich tragen, nicht die des Trupps."],
-        ["Deine gespeicherten Listen", "Gegenstände, die eine Waffe verbessern, musst du neu kaufen und dabei die Waffe wählen; was die Tabelle mit \"-\" sperrt, ist nicht mehr käuflich. Die Armeeprüfung sagt es dir."],
-        ["Armory-Preise", "Jede Einheit zahlt den Preis, den ihre Tabelle für sie nennt: Charaktere, Crypteks, Greater Daemons, HQ-Slot..."],
-        ["Waffen", "Die Karte zeigt die Waffen, die du gekauft hast, und nur die."],
-        ["Einheiten ohne Slot", "Kommt aus jedem Datenblatt: ein freies Exemplar pro HQ-Auswahl, ohne Häkchen."],
-        ["Aufgewertete Modelle (GH#362)", "Ein zum Psioniker aufgewertetes Modell kann die Gegenstände nur für Psioniker kaufen."],
-        ["Regeltexte und Tabellen", "Sie nutzen die Worte der Tabellen, in fünf Sprachen; bisher fehlende Tabellen stehen in App, Ausdruck und Wiki."],
-        ["Wiki", "Folgt wieder der App, mit Core Rules 1.51."],
+        ["Psikräfte (Core Rules 1.52)", "Jede Einheit, die eine Kraft zu manifestieren versucht, gibt den späteren Psychic Tests deiner Armee bis zum Ende der Kampfrunde weitere -1. Overchanneling kostet 1D2 statt 1D3 Mortal Wounds."],
+        ["Tank Shock (Core Rules 1.52)", "Bei mehr als einem Ziel werden die Treffer gleichmäßig auf alle verteilt."],
       ] },
       { label: "Fehler", rows: [
-        ["Ausdruck, Kampfansicht und Tabletop-Export", "Wiederholen keine Fähigkeit einer Waffe mehr, wie \"Sunder(1), Sunder(1)\"; nur der bessere Wert erscheint."],
-        ["Neue Armee, gleicher Codex", "Nach \"Leeren\" hielt die App die neue Liste für Chaos Space Marines; jetzt bleibt dein Codex."],
-        ["Ausdruck und Tabletop-Export", "Zeigen keine Aufwertungen mehr, die du nicht gewählt hast."],
-        ["Gegenstände, die einen Wert senken", "-1 Toughness von Grot Mega armor und Thrill Seeker und -1 Initiative des Mukaali stehen im Profil."],
+        ["Ausrüstung ohne Rüstkammer", "Nimmt eine Tabelle einer Einheit die Rüstkammer, nennt die Armeeprüfung jetzt, was eine gespeicherte Liste noch daraus trägt."],
       ] },
-      { label: "Adeptus Sororitas", rows: [
-        ["Palatine, Canoness (GH#361)", "Zeigen ihren eigenen 6+ Ward Save, nicht den 5+, den sie anderen geben."],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Ascended Daemon Prince", "Zählt, als hätte er alle vier Marks: Psikräfte, die vier Mark-Armorys und ihre Disziplinen."],
-      ] },
-      { label: "Chaos Space Marines", rows: [
-        ["Spezialisten des Foetid Virion", "Jeder hat nur seine eigenen Waffen und Regeln; drei von ihnen haben BS 5+ und SV 5+, wie in der Tabelle."],
-        ["Foetid Virion, Chosen", "Ein freier Foetid Virion pro HQ-Auswahl (vorher fünf); weitere Chosen können einen Slot nutzen."],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Gravis armor (GH#364)", "Ein Charakter in Gravis armor kann den Auto boltstorm gauntlet wieder kaufen. Die Chain fist braucht Terminatorrüstung, wie es in der Tabelle steht."],
-        ["Deathwing Knights", "Flail oder Relic blade des Knight Master stehen nur in seiner Zeile."],
-        ["Sons of Mars, Purity above All (GH#362)", "Der Trupp zählt als Trupp mit Techmarine oder Apothecary, und die Karte erklärt, was er tut."],
-      ] },
-      { label: "Grey Knights", rows: [
-        ["Soul imprint, Augurium scrolls, Deimos masterwork", "Hatten keine Wirkung; jetzt fragen sie nach der Waffe und verbessern sie."],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Platoon Command Squad", "Ein Lieutenant mit einer Waffe aus der Armory erhält nicht mehr zusätzlich Power sword oder Power fist des Trupps."],
-        ["Commissar", "Ein freies Exemplar pro HQ-Auswahl (vorher eins pro Infantry-Einheit)."],
-      ] },
-      { label: "Inquisition", rows: [
-        ["Massive Orbital Strike", "Wieder da als Lord of War in Epic-Schlachten."],
+      { label: "Harlequins", rows: [
+        ["Great Harlequin", "Prince of Light, Queen of Shards oder Veiled King für 5 Punkte, jeweils einmal pro Armee. Initiative 6, wie der Solitaire."],
+        ["Death Jester", "Seine neuen Aufwertungen warten, bis die Tabelle Namen und Regeln dafür hat."],
       ] },
       { label: "Eldar", rows: [
-        ["Armorbane", "Steht auf jedem Datenblatt als Armorbane(1) oder Armorbane(2), ohne das Plus. Auch bei Lynx und Vampire."],
-        ["Burning heat", "Diese Exarch-Kraft gibt Fernkampfwaffen ein kumulatives Sunder(1): Eine Waffe, die es schon hat, kommt auf Sunder(2)."],
+        ["Wraithseer", "Kauft nicht mehr aus der Rüstkammer."],
+        ["Spiritseer, Vibro cannons, Yncarne", "Der Spiritseer hat Spirit Guide, die Vibro cannons erhalten kein AT mehr, und die Yncarne ist ein Greater Daemon."],
       ] },
-      { label: "Orks", rows: [
-        ["Deff Dreads", "Weitere Dread klaws ergeben 3 und 4."],
+      { label: "Adeptus Sororitas", rows: [
+        ["Living Saint", "Neuer Pious-Text, und ihre Resurrection kostet X Faith Points."],
       ] },
-      { label: "T'au Empire", rows: [
-        ["Kroot Farstalkers", "Gewehre bei den Kroot, Ripping fangs bei den Hounds."],
-      ] },
-      { label: "Genestealer Cults", rows: [
-        ["Pennant of Ascension (GH#363)", "Der Acolyte Iconward kann es für 15 Punkte kaufen."],
-        ["Atalan Jackals", "Der Heavy stubber gehört nur den Wolfquads; nur die Jackals nehmen Demolition charges."],
-      ] },
-      { label: "Necrons", rows: [
-        ["Cryptek-Spezialisten", "Erscheinen als ein Modell mit eigenem Namen, auch mit einer Waffe aus der Armory."],
-        ["Crypteks", "Können aus der Armory ihrer Dynasty kaufen."],
-      ] },
-      { label: "Adeptus Custodes, Leagues of Votann", rows: [
-        ["Sagittarum Custodians, Ironkin Steeljacks", "Bleiben mit den Archetypen Tharanatoi und Einhyr Guard Troops."],
+      { label: "Inquisition, Imperial Navy", rows: [
+        ["Inquisitor", "Er ist Priester oder Psyker, nicht beides, und in eine Armee passt nur ein Inquisitor oder Inquisitor Lord."],
+        ["Rogue Trader", "Nur ein Rogue Trader oder Rogue Trader Majoris pro Armee."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: carpetas para tus ejércitos e invitaciones a eventos privados",
-    intro: "Ordena, busca y filtra tus ejércitos guardados, invita a tus amigos a un evento privado con un enlace y lleva a tus Dreadnoughts en Drop Pod.",
+    title: "{v}: mejoras nuevas para el Great Harlequin, Eldar 1.18 y Core Rules 1.52",
+    intro: "Las hojas del 30 de diciembre están en la app, en el Manual de campo y en la wiki.",
     install: "",
     sections: [
       { label: "General", rows: [
-        ["Mis ejércitos", "Pon tus ejércitos guardados en carpetas, búscalos, filtra por facción y ordena por fecha, nombre, puntos o facción. Las carpetas son las mismas en el móvil y en el ordenador."],
-        ["Eventos privados", "El organizador tiene un enlace de invitación para mandar. Quien lo abre pide entrar y el organizador lo aprueba. Se puede cambiar entre privado y público más tarde."],
-        ["Transportes dedicados", "Cada transporte lleva a quien nombra su ficha: Dreadnoughts en Drop Pod, Helbrutes en Dreadclaw, Deff Dreads en Kan, Wraithguard en Wave Serpent, Aberrants en Goliath Truck. Uno en el que no puede ir nadie es ahora un error."],
-        ["Armadura", "Los objetos que piden una armadura miran la que el modelo lleva de verdad. Dos armaduras que la hoja no deja combinar, o dos battlesuits de T'au, en un modelo son ahora un error."],
-        ["Equipo de una unidad", "La línea de equipo nombra solo a quien está en la unidad, en la ficha, al imprimir y al exportar a Tabletop: Cryptek, Foetid Virion, Exarcas, Klaivex, Spanna, Bike Squads y más."],
-        ["Eventos y ligas", "Cualquier cuenta puede crear uno y solo maneja los suyos. El organizador puede abrir la inscripción cuando quiera y quitarle a un jugador una lista equivocada."],
-        ["Nombres", "Foul Infusion (Foetid Virion), Twin lascannons (los dos Land Raider) y el Desolation Sergeant están bien escritos."],
-        ["Número de armas (Birdy)", "Lo que lleva el modelo de inicio, más sus opciones, más la Armería, menos lo que cambió. Se probaron todas las opciones de armas."],
-        ["Líderes de escuadra en la Armería", "Pueden mejorar las armas que de verdad llevan, no las de la escuadra."],
-        ["Tus listas guardadas", "Los objetos que mejoran un arma hay que comprarlos otra vez eligiendo el arma, y lo que la hoja cierra con \"-\" ya no se puede comprar. La validación te avisa."],
-        ["Precios de la Armería", "Cada unidad paga el precio que su hoja le pone: personajes, Crypteks, Greater Daemons, hueco de HQ..."],
-        ["Armas", "La ficha muestra las armas que has comprado, y solo esas."],
-        ["Unidades que no ocupan hueco", "Se lee de cada ficha: una copia gratis por cada HQ, sin marcar ninguna casilla."],
-        ["Modelos mejorados (GH#362)", "Un modelo mejorado a psíquico puede comprar los objetos solo para psíquicos."],
-        ["Textos y tablas de reglas", "Usan las palabras de las hojas, en cinco idiomas, y las tablas que no salían en ninguna pantalla están en la app, la impresión y la wiki."],
-        ["Wiki", "Vuelve a ir al día con la app, con las Core Rules 1.51."],
+        ["Poderes psíquicos (Core Rules 1.52)", "Cada unidad que intenta manifestar un poder pone otro -1 a los Psychic Tests posteriores de tu ejército hasta el final de la ronda de batalla. El Overchanneling cuesta 1D2 Mortal Wounds en vez de 1D3."],
+        ["Tank Shock (Core Rules 1.52)", "Con más de un objetivo, los impactos se reparten por igual entre todos."],
       ] },
       { label: "Errores", rows: [
-        ["Impresión, modo batalla y exportación a Tabletop", "Ya no repiten una habilidad de un arma, como \"Sunder(1), Sunder(1)\"; solo sale el mejor valor."],
-        ["Ejército nuevo, mismo códex", "Al vaciar la lista, la app la tomaba por Chaos Space Marines; ahora mantiene tu códex."],
-        ["Impresión y exportación a Tabletop", "Ya no muestran mejoras que no has elegido."],
-        ["Objetos que bajan un atributo", "El -1 de Resistencia de Grot Mega armor y Thrill Seeker y el -1 de Iniciativa del Mukaali salen en el perfil."],
+        ["Equipo sin armería", "Si una hoja le quita la armería a una unidad, la validación dice ahora qué lleva todavía de ella una lista guardada."],
       ] },
-      { label: "Adeptus Sororitas", rows: [
-        ["Palatine, Canoness (GH#361)", "Muestran su propia salvación 6+, no la de 5+ que dan a otros."],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Ascended Daemon Prince", "Cuenta como que tiene las cuatro Marcas: poderes psíquicos, las cuatro armerías y sus disciplinas."],
-      ] },
-      { label: "Chaos Space Marines", rows: [
-        ["Especialistas del Foetid Virion", "Cada uno tiene solo sus armas y reglas; tres de ellos tienen BS 5+ y SV 5+, como en la hoja."],
-        ["Foetid Virion, Chosen", "Un Foetid Virion gratis por cada HQ (eran cinco); los Chosen de más pueden ocupar un hueco."],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Gravis armor (GH#364)", "Un personaje con Gravis armor puede volver a comprar el Auto boltstorm gauntlet. El Chain fist necesita armadura Terminator, como dice la hoja."],
-        ["Deathwing Knights", "El Flail o la Relic blade del Knight Master salen solo en su fila."],
-        ["Sons of Mars, Purity above All (GH#362)", "La escuadra cuenta como que tiene su Techmarine o Apothecary, y la ficha explica qué hace."],
-      ] },
-      { label: "Grey Knights", rows: [
-        ["Soul imprint, Augurium scrolls, Deimos masterwork", "No hacían nada; ahora preguntan por el arma y la mejoran."],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Platoon Command Squad", "Un Lieutenant con un arma de la Armería ya no recibe además la power sword o el power fist de la escuadra."],
-        ["Commissar", "Una copia gratis por cada HQ (era una por unidad de Infantry)."],
-      ] },
-      { label: "Inquisition", rows: [
-        ["Massive Orbital Strike", "Vuelve como Lord of War en batallas Epic."],
+      { label: "Harlequins", rows: [
+        ["Great Harlequin", "Prince of Light, Queen of Shards o Veiled King por 5 puntos, cada uno una vez por ejército. Iniciativa 6, como el Solitaire."],
+        ["Death Jester", "Sus mejoras nuevas esperan a que la hoja tenga sus nombres y reglas."],
       ] },
       { label: "Eldar", rows: [
-        ["Armorbane", "Se escribe Armorbane(1) o Armorbane(2) en todas las fichas, sin el signo más. También en el Lynx y el Vampire."],
-        ["Burning heat", "Este poder de Exarch da a las armas a distancia un Sunder(1) acumulativo: un arma que ya lo tiene pasa a Sunder(2)."],
+        ["Wraithseer", "Ya no compra en la armería."],
+        ["Spiritseer, Vibro cannons, Yncarne", "El Spiritseer tiene Spirit Guide, los Vibro cannons ya no ganan AT y la Yncarne es Greater Daemon."],
       ] },
-      { label: "Orks", rows: [
-        ["Deff Dreads", "Las Dread klaws extra suman 3 y 4."],
+      { label: "Adeptus Sororitas", rows: [
+        ["Living Saint", "Texto nuevo de Pious, y su Resurrection cuesta X Faith Points."],
       ] },
-      { label: "T'au Empire", rows: [
-        ["Kroot Farstalkers", "Rifles en los Kroot, Ripping fangs en los Hounds."],
-      ] },
-      { label: "Genestealer Cults", rows: [
-        ["Pennant of Ascension (GH#363)", "El Acolyte Iconward puede comprarlo por 15 puntos."],
-        ["Atalan Jackals", "El Heavy stubber es solo de los Wolfquads; solo los Jackals llevan Demolition charges."],
-      ] },
-      { label: "Necrons", rows: [
-        ["Especialistas Cryptek", "Salen como un solo modelo con su propio nombre, también con un arma de la Armería."],
-        ["Crypteks", "Pueden comprar en la Armería de su Dinastía."],
-      ] },
-      { label: "Adeptus Custodes, Leagues of Votann", rows: [
-        ["Sagittarum Custodians, Ironkin Steeljacks", "Siguen siendo Troops con los arquetipos Tharanatoi y Einhyr Guard."],
+      { label: "Inquisition, Imperial Navy", rows: [
+        ["Inquisitor", "Es sacerdote o psíquico, no las dos cosas, y solo cabe un Inquisitor o Inquisitor Lord por ejército."],
+        ["Rogue Trader", "Solo un Rogue Trader o Rogue Trader Majoris por ejército."],
       ] },
     ],
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: папки для армий и приглашения на закрытые события",
-    intro: "Сортируйте, ищите и фильтруйте сохранённые армии, приглашайте друзей на закрытое событие по ссылке и сажайте Dreadnought в Drop Pod.",
+    title: "{v}: новые улучшения Great Harlequin, Eldar 1.18 и Core Rules 1.52",
+    intro: "Таблицы от 30 декабря уже в приложении, полевом справочнике и вики.",
     install: "",
     sections: [
       { label: "Общее", rows: [
-        ["Мои армии", "Раскладывайте сохранённые армии по папкам, ищите, фильтруйте по фракции и сортируйте по дате, названию, очкам или фракции. Папки одни и те же на телефоне и на компьютере."],
-        ["Закрытые события", "У организатора есть ссылка-приглашение. Открывший её просит участия, а организатор одобряет. Событие можно позже сделать закрытым или открытым."],
-        ["Выделенный транспорт", "Каждый транспорт берёт тех, кого называет его даташит: Dreadnought в Drop Pod, Helbrute в Dreadclaw, Deff Dread в Kan, Wraithguard в Wave Serpent, Aberrants в Goliath Truck. Транспорт, в котором некому ехать, теперь ошибка."],
-        ["Броня", "Предметы, которым нужна броня, смотрят, что на модели на самом деле. Две брони, которые таблица не разрешает сочетать, или два боескафандра T'au на одной модели теперь ошибка."],
-        ["Снаряжение отряда", "Строка снаряжения называет только тех, кто есть в отряде: на карточке, в печати и в экспорте для Tabletop. Это Cryptek, Foetid Virion, экзархи, Klaivex, Spanna, Bike Squad и другие."],
-        ["События и лиги", "Создать их может любая учётная запись, и управляет она только своими. Организатор может открыть регистрацию в любой момент и убрать у игрока неверный список."],
-        ["Названия", "Foul Infusion (Foetid Virion), Twin lascannons (оба Land Raider) и Desolation Sergeant записаны правильно."],
-        ["Количество оружия (Birdy)", "Стартовое снаряжение плюс опции плюс Armory минус обменянное. Проверена каждая опция оружия."],
-        ["Командиры отрядов в Armory", "Могут улучшать оружие, которое действительно носят, а не оружие отряда."],
-        ["Ваши сохранённые списки", "Предметы, улучшающие оружие, нужно купить заново, выбрав оружие, а то, что лист закрывает знаком \"-\", купить больше нельзя. Проверка армии подскажет."],
-        ["Цены Armory", "Каждый отряд платит цену, указанную для него в листе: персонажи, Crypteks, Greater Daemons, слот HQ..."],
-        ["Оружие", "Карточка показывает купленное оружие, и только его."],
-        ["Отряды без слота", "Берётся из каждого листа: одна бесплатная копия за каждый выбор HQ, без галочек."],
-        ["Улучшенные модели (GH#362)", "Модель, улучшенная до псайкера, может покупать предметы только для псайкеров."],
-        ["Тексты и таблицы правил", "Используют слова самих листов на пяти языках; таблицы, которых нигде не было, есть в приложении, распечатке и вики."],
-        ["Вики", "Снова обновляется вместе с приложением, с Core Rules 1.51."],
+        ["Психосилы (Core Rules 1.52)", "Каждый отряд, пытавшийся проявить силу, даёт ещё -1 к последующим Psychic Tests вашей армии до конца раунда боя. Overchanneling стоит 1D2 Mortal Wounds вместо 1D3."],
+        ["Tank Shock (Core Rules 1.52)", "Если целей больше одной, попадания делятся между ними поровну."],
       ] },
       { label: "Ошибки", rows: [
-        ["Распечатка, режим битвы и экспорт в Tabletop", "Больше не повторяют способность оружия, как \"Sunder(1), Sunder(1)\"; показано только лучшее значение."],
-        ["Новая армия, тот же кодекс", "После очистки приложение считало новый список Chaos Space Marines; теперь кодекс сохраняется."],
-        ["Распечатка и экспорт в Tabletop", "Больше не показывают улучшения, которые вы не выбирали."],
-        ["Предметы, снижающие характеристику", "-1 Toughness у Grot Mega armor и Thrill Seeker и -1 Initiative у Mukaali видны в профиле."],
+        ["Снаряжение без арсенала", "Если таблица лишает отряд арсенала, проверка армии теперь называет, что из него осталось в сохранённом списке."],
       ] },
-      { label: "Adeptus Sororitas", rows: [
-        ["Palatine, Canoness (GH#361)", "Показывают собственный спасбросок 6+, а не 5+, который дают другим."],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Ascended Daemon Prince", "Считается имеющим все четыре Метки: психосилы, четыре Armory Меток и их дисциплины."],
-      ] },
-      { label: "Chaos Space Marines", rows: [
-        ["Специалисты Foetid Virion", "У каждого только своё оружие и правила; у троих BS 5+ и SV 5+, как в листе."],
-        ["Foetid Virion, Chosen", "Один бесплатный Foetid Virion за выбор HQ (было пять); лишние Chosen могут занять слот."],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Gravis armor (GH#364)", "Персонаж в Gravis armor снова может купить Auto boltstorm gauntlet. Для Chain fist нужна терминаторская броня, как сказано в таблице."],
-        ["Deathwing Knights", "Flail или Relic blade у Knight Master показаны только в его строке."],
-        ["Sons of Mars, Purity above All (GH#362)", "Отряд считается имеющим Techmarine или Apothecary, а карточка объясняет, что он делает."],
-      ] },
-      { label: "Grey Knights", rows: [
-        ["Soul imprint, Augurium scrolls, Deimos masterwork", "Ничего не делали; теперь просят выбрать оружие и улучшают его."],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Platoon Command Squad", "Lieutenant с оружием из Armory больше не получает вдобавок power sword или power fist отряда."],
-        ["Commissar", "Одна бесплатная копия за выбор HQ (было по одной на отряд Infantry)."],
-      ] },
-      { label: "Inquisition", rows: [
-        ["Massive Orbital Strike", "Вернулся как Lord of War в битвах Epic."],
+      { label: "Harlequins", rows: [
+        ["Great Harlequin", "Prince of Light, Queen of Shards или Veiled King за 5 очков, каждое один раз на армию. Initiative 6, как у Solitaire."],
+        ["Death Jester", "Его новые улучшения появятся, когда в таблице будут их названия и правила."],
       ] },
       { label: "Eldar", rows: [
-        ["Armorbane", "Во всех листах данных записан как Armorbane(1) или Armorbane(2), без плюса. Также у Lynx и Vampire."],
-        ["Burning heat", "Эта сила экзарха даёт дальнобойному оружию кумулятивный Sunder(1): оружие, у которого он уже есть, получает Sunder(2)."],
+        ["Wraithseer", "Больше не покупает в арсенале."],
+        ["Spiritseer, Vibro cannons, Yncarne", "У Spiritseer есть Spirit Guide, Vibro cannon больше не получает AT, а Yncarne — Greater Daemon."],
       ] },
-      { label: "Orks", rows: [
-        ["Deff Dreads", "Дополнительные Dread klaws дают 3 и 4."],
+      { label: "Adeptus Sororitas", rows: [
+        ["Living Saint", "Новый текст Pious, а её Resurrection стоит X Faith Points."],
       ] },
-      { label: "T'au Empire", rows: [
-        ["Kroot Farstalkers", "Винтовки у Kroot, Ripping fangs у Hounds."],
-      ] },
-      { label: "Genestealer Cults", rows: [
-        ["Pennant of Ascension (GH#363)", "Acolyte Iconward может купить его за 15 очков."],
-        ["Atalan Jackals", "Heavy stubber только у Wolfquads; Demolition charges берут только Jackals."],
-      ] },
-      { label: "Necrons", rows: [
-        ["Специалисты Cryptek", "Показаны одной моделью под своим именем, даже с оружием из Armory."],
-        ["Crypteks", "Могут покупать в Armory своей Династии."],
-      ] },
-      { label: "Adeptus Custodes, Leagues of Votann", rows: [
-        ["Sagittarum Custodians, Ironkin Steeljacks", "Остаются Troops с архетипами Tharanatoi и Einhyr Guard."],
+      { label: "Inquisition, Imperial Navy", rows: [
+        ["Inquisitor", "Он либо священник, либо псайкер, но не оба сразу; в армии только один Inquisitor или Inquisitor Lord."],
+        ["Rogue Trader", "Только один Rogue Trader или Rogue Trader Majoris на армию."],
       ] },
     ],
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: アーミーのフォルダーと非公開イベントへの招待",
-    intro: "保存したアーミーを並べ替え、検索、絞り込みでき、非公開イベントにはリンクで友人を招待でき、DreadnoughtはDrop Podに乗れるようになりました。",
+    title: "{v}: Great Harlequin の新しい強化、Eldar 1.18、Core Rules 1.52",
+    intro: "12月30日のシートを、アプリ、フィールドマニュアル、wikiに反映しました。",
     install: "",
     sections: [
       { label: "全般", rows: [
-        ["自分のアーミー", "保存したアーミーをフォルダーに分け、検索し、勢力で絞り込み、日付、名前、ポイント、勢力で並べ替えられます。フォルダーはスマートフォンでもパソコンでも同じです。"],
-        ["非公開イベント", "主催者は招待リンクを送れます。開いた人が参加を申請し、主催者が承認します。非公開と公開は後から変更できます。"],
-        ["専用輸送車両", "各車両のデータシートに書かれたユニットが乗れます。DreadnoughtはDrop Pod、HelbruteはDreadclaw、Deff DreadはKan、WraithguardはWave Serpent、AberrantsはGoliath Truckです。誰も乗れない車両はエラーになります。"],
-        ["アーマー", "アーマーを条件とするアイテムは、モデルが実際に着ているものを見ます。シートで併用できないアーマー2つや、T'auのバトルスーツ2つを1体に付けるとエラーになります。"],
-        ["ユニットの装備", "装備欄は、カード、印刷、Tabletop出力のすべてで、ユニットにいるモデルだけを表示します（Cryptek、Foetid Virion、Exarch、Klaivex、Spanna、Bike Squadなど）。"],
-        ["イベントとリーグ", "どのアカウントでも作成でき、管理できるのは自分のものだけです。主催者はいつでも登録受付を開き、プレイヤーの間違ったリストを外せます。"],
-        ["名称", "Foul Infusion（Foetid Virion）、Twin lascannons（両方のLand Raider）、Desolation Sergeantの表記を修正しました。"],
-        ["武器の数 (Birdy)", "初期装備+オプション+アーマリー−交換した分。すべての武器オプションを確認しました。"],
-        ["アーマリーでの分隊リーダー", "分隊の武器ではなく、本人が実際に持つ武器を強化できます。"],
-        ["保存済みのリスト", "武器を強化するアイテムは、武器を選んで買い直す必要があります。シートで「-」になっているものは購入できなくなりました。アーミーチェックが知らせます。"],
-        ["アーマリーのポイント", "各ユニットは、シートに書かれた自分用のポイントを支払います（キャラクター、Cryptek、Greater Daemon、HQ枠など）。"],
-        ["武器", "カードには、購入した武器だけが表示されます。"],
-        ["枠を使わないユニット", "各データシートから読み取ります。HQ選択1つにつき1ユニットが無料枠になり、チェックは不要です。"],
-        ["アップグレードしたモデル (GH#362)", "サイカーになったモデルは、サイカー専用アイテムを購入できます。"],
-        ["ルール文と表", "シートの文章を5言語で表示します。これまで表示されなかった表も、アプリ、印刷、Wikiに載りました。"],
-        ["Wiki", "再びアプリと同じ内容になり、Core Rules 1.51に対応しました。"],
+        ["サイキックパワー（Core Rules 1.52）", "パワーの発動を試みたユニットごとに、バトルラウンド終了まで自軍の以後の Psychic Test に累積で -1。Overchanneling の代償は 1D3 ではなく 1D2 Mortal Wounds です。"],
+        ["Tank Shock（Core Rules 1.52）", "目標が複数の場合、ヒットはすべての目標に均等に分けます。"],
       ] },
       { label: "不具合", rows: [
-        ["印刷、バトル表示、Tabletopへの書き出し", "「Sunder(1), Sunder(1)」のように武器の能力が重複しなくなり、良いほうの値だけが表示されます。"],
-        ["同じコデックスで新しい軍", "リストを消去すると新しいリストがChaos Space Marines扱いになっていました。現在はコデックスが維持されます。"],
-        ["印刷とTabletop出力", "選んでいないアップグレードは表示されなくなりました。"],
-        ["能力値を下げるアイテム", "Grot Mega armorとThrill SeekerのToughness -1、MukaaliのInitiative -1がプロフィールに反映されます。"],
+        ["武器庫を失ったユニットの装備", "シートの変更で武器庫を使えなくなったユニットに装備が残っていれば、アーミーチェックが示します。"],
       ] },
-      { label: "Adeptus Sororitas", rows: [
-        ["Palatine、Canoness (GH#361)", "他のユニットに与える5+ではなく、自分自身の6+ウォードセーブが表示されます。"],
-      ] },
-      { label: "Chaos Daemons", rows: [
-        ["Ascended Daemon Prince", "4つのMarkすべてを持つものとして扱われ、サイキックパワー、4つのMarkアーマリー、その系統を使えます。"],
-      ] },
-      { label: "Chaos Space Marines", rows: [
-        ["Foetid Virion のスペシャリスト", "各自の武器とルールだけを持ちます。うち3種はシートどおり BS 5+、SV 5+ です。"],
-        ["Foetid Virion、Chosen", "無料のFoetid VirionはHQ選択1つにつき1ユニットです（以前は5）。無料枠を超えたChosenは枠を使って編成できます。"],
-      ] },
-      { label: "Space Marines", rows: [
-        ["Gravis armor（GH#364）", "Gravis armorのキャラクターが、Auto boltstorm gauntletを再び購入できます。Chain fistには、シートのとおりTerminatorアーマーが必要です。"],
-        ["Deathwing Knights", "Knight Master の Flail や Relic blade は本人の行だけに表示されます。"],
-        ["Sons of Mars、Purity above All (GH#362)", "部隊にTechmarineまたはApothecaryがいるものとして扱われ、その効果がカードに表示されます。"],
-      ] },
-      { label: "Grey Knights", rows: [
-        ["Soul imprint、Augurium scrolls、Deimos masterwork", "効果がありませんでしたが、武器を選んで強化できるようになりました。"],
-      ] },
-      { label: "Imperial Guard", rows: [
-        ["Platoon Command Squad", "アーマリーで武器を買った Lieutenant に、分隊の power sword や power fist が付かなくなりました。"],
-        ["Commissar", "無料枠はHQ選択1つにつき1ユニットです（以前はInfantryユニットごと）。"],
-      ] },
-      { label: "Inquisition", rows: [
-        ["Massive Orbital Strike", "EpicバトルのLord of Warとして復活しました。"],
+      { label: "Harlequins", rows: [
+        ["Great Harlequin", "Prince of Light、Queen of Shards、Veiled King のいずれかを5ポイントで取得可能（それぞれ1軍に1つ）。イニシアチブは Solitaire と同じく6です。"],
+        ["Death Jester", "新しい強化は、シートに名前とルールが載り次第追加します。"],
       ] },
       { label: "Eldar", rows: [
-        ["Armorbane", "すべてのデータシートでプラスなしのArmorbane(1)またはArmorbane(2)と表記されます。LynxとVampireも同じです。"],
-        ["Burning heat", "このExarchパワーは射撃武器に累積するSunder(1)を与えます。すでに持つ武器はSunder(2)になります。"],
+        ["Wraithseer", "武器庫から購入できなくなりました。"],
+        ["Spiritseer、Vibro cannon、Yncarne", "Spiritseer は Spirit Guide を持ち、Vibro cannon は AT を得なくなり、Yncarne は Greater Daemon になりました。"],
       ] },
-      { label: "Orks", rows: [
-        ["Deff Dreads", "追加の Dread klaw は3本、4本と増えます。"],
+      { label: "Adeptus Sororitas", rows: [
+        ["Living Saint", "Pious のテキストが新しくなり、Resurrection のコストは X Faith Points です。"],
       ] },
-      { label: "T'au Empire", rows: [
-        ["Kroot Farstalkers", "ライフルは Kroot に、Ripping fangs は Hound に表示されます。"],
-      ] },
-      { label: "Genestealer Cults", rows: [
-        ["Pennant of Ascension (GH#363)", "Acolyte Iconwardが15ポイントで購入できます。"],
-        ["Atalan Jackals", "Heavy stubber は Wolfquad だけ、Demolition charge は Jackal だけが持てます。"],
-      ] },
-      { label: "Necrons", rows: [
-        ["Cryptek のスペシャリスト", "アーマリーの武器を持っていても、自分の名前の1体として表示されます。"],
-        ["Cryptek", "自分のDynastyのアーマリーから購入できます。"],
-      ] },
-      { label: "Adeptus Custodes, Leagues of Votann", rows: [
-        ["Sagittarum Custodians、Ironkin Steeljacks", "TharanatoiとEinhyr GuardのアーキタイプでもTroopsのままです。"],
+      { label: "Inquisition, Imperial Navy", rows: [
+        ["Inquisitor", "司祭かサイカーのどちらか一方のみ。1軍に入る Inquisitor または Inquisitor Lord は合わせて1体です。"],
+        ["Rogue Trader", "Rogue Trader と Rogue Trader Majoris は合わせて1軍に1体です。"],
       ] },
     ],
     contrib: "👁️ 間違いを見つけましたか？アプリ内の不具合報告フォームをご利用ください — 部隊、交戦規模、アーキタイプ、画像を添えられます。",
