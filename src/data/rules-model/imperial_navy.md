@@ -26,7 +26,7 @@ Fuente: `Codex/Imperial Navy 1.0.ods` (contenido de la versión 1.1; Core Rules 
 - Archetypes Heretic / Iconoclast (ambos YES en Skirmish): solo amplían la Retinue. Legacies: ninguna.
 
 ## Selección propia de la hoja
-- Rogue Trader → Majoris (+15, uno por ejército); un Henchman Warband por Rogue Trader (6 modelos,
+- Rogue Trader → Majoris (+15; solo un Rogue Trader o Majoris por ejército, hoja 1.4); un Henchman Warband por Rogue Trader (6 modelos,
   12 con Majoris) — `validators.ts` + `valNavyWarbandPerTrader`.
 - Voidmaster fuera de HQ, uno por Rogue Trader — `computeNavyFreeSlots`.
 - Armería: la de la Inquisición (con marcas ᵀ), `armory/general.json` (43 armas, 41 objetos).

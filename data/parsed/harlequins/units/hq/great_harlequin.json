@@ -9,7 +9,7 @@
                 "S": "3",
                 "T": "3",
                 "W": "3",
-                "I": "7",
+                "I": "6",
                 "A": "5",
                 "LD": "9",
                 "SV": "6+"
@@ -40,6 +40,15 @@
             "ap": "-2",
             "d": "1",
             "abilities": "Blast(4)"
+        },
+        {
+            "name": "Shard strike",
+            "range": "-",
+            "type": "Melee",
+            "s": "U",
+            "ap": "-1",
+            "d": "1",
+            "abilities": "Extra Attack(5)"
         }
     ],
     "option_groups": [
@@ -52,11 +61,59 @@
             "inline_pts": null,
             "variant_link": null,
             "is_unique_per_army": true
+        },
+        {
+            "header": "May receive one of the following upgrades. Each is unique per army",
+            "constraint": {
+                "type": "one"
+            },
+            "choices": [
+                {
+                    "name": "Prince of Light",
+                    "points": 5,
+                    "unique_per_army": true,
+                    "effect": {
+                        "grants_abilities": [
+                            "Furious Charge",
+                            "Prince of Light: The model gains the \"Furious Charge\" ability."
+                        ]
+                    }
+                },
+                {
+                    "name": "Queen of Shards",
+                    "points": 5,
+                    "unique_per_army": true,
+                    "effect": {
+                        "grants_abilities": [
+                            "Queen of Shards: The model gains the \"Shard strike\" weapon."
+                        ],
+                        "grants_weapons": [
+                            "Shard strike"
+                        ]
+                    }
+                },
+                {
+                    "name": "Veiled King",
+                    "points": 5,
+                    "unique_per_army": true,
+                    "effect": {
+                        "grants_abilities": [
+                            "Veiled King: All melee attacks of the model gain the \"Poison(2+)\" ability."
+                        ]
+                    }
+                }
+            ],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": false
         }
     ],
     "abilities": [
         "Anti-grav, Deflect, Parry, Terrifying(-1), Ward(4+)",
-        "Cegorach\u2019s Favour: The model may re-roll any one die per activation."
+        "Cegorach\u2019s Favour: The model may re-roll any one die per activation.",
+        "Prince of Light: The model gains the \"Furious Charge\" ability.",
+        "Queen of Shards: The model gains the \"Shard strike\" weapon.",
+        "Veiled King: All melee attacks of the model gain the \"Poison(2+)\" ability."
     ],
     "unit_type": "Character, Infantry",
     "keywords": [

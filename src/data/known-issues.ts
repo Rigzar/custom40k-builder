@@ -2,6 +2,24 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-death-jester-upgrades-01",
+    status: "known",
+    title: "HARLEQUINS: the Death Jester's new upgrades are not in the app yet",
+    description: "The sheet of 2026-12-30 gives the Death Jester three upgrades, but prints \"Prince of Light\" three times and no rules for them. The app will add them when the sheet has their names and texts.",
+  },
+  {
+    id: "ki-one-upgrade-of-a-printed-list-01",
+    status: "fixed",
+    title: "INQUISITION: an Inquisitor could be a priest and a psyker at the same time",
+    description: "FIXED 2026-12-30. The sheet says \"May be upgraded to one of the following: Priest, Psyker\"; the app showed two boxes and let you tick both. Ticking one now closes the other, and a saved list with both is told to keep one. Every codex was searched for the same case: this was the only one.",
+  },
+  {
+    id: "ki-gear-without-armory-access-01",
+    status: "fixed",
+    title: "Gear stayed on a unit whose sheet no longer gives it the Armory",
+    description: "FIXED 2026-12-30, found with the Wraithseer (Eldar 1.18). A saved list kept and paid for Armory gear on a unit that may not buy from it any more, without a word. It is now an error that names the items to remove, in every codex.",
+  },
+  {
     id: "ki-private-event-invitation-01",
     status: "fixed",
     title: "A private event could not be joined by anybody (The Blimp That Stomps)",

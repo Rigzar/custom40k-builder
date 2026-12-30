@@ -91,3 +91,8 @@ absent Army Customisation tab.
 
 **Harlequins "lo demás" complete** — Index fully covered, psychic discipline already wired (stale
 doc corrected). Doc-only, no build required.
+
+## Sheet of 2026-12-30
+
+- Great Harlequin: I 6; one of Prince of Light / Queen of Shards / Veiled King (+5, each unique per army). Solitaire: I 6.
+- Death Jester: the sheet prints "Prince of Light" three times and no texts. NOT applied, waits for the author.

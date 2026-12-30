@@ -210,6 +210,10 @@ genestealer_cults > Patriarch > ability not matched: Upgrades:
 genestealer_cults > Purestrain Genestealers > ability not matched: Upgrades:
 genestealer_cults > Reductus Saboteur > weapon "Remote explosives" missing from production
 grey_knights > Grey Knight psychic discipline > Fortitude > power not in the app
+harlequins > Death Jester > option choice "prince of light" missing from production
+harlequins > Death Jester > rule line not in the app > Each is unique per army:
+harlequins > Death Jester > rule line not in the app > Everymodel may receive one of the following upgrades.
+harlequins > Great Harlequin > ability not matched: Upgrades:
 imperial_guard > Bullgryns > option choice "grenadier gauntlet" not in the ods
 imperial_guard > Bullgryns > option choice "plate shield" not in the ods
 imperial_guard > Carnodon > option choice "two multilaser" missing from production

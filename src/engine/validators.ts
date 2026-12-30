@@ -22,6 +22,8 @@ import { validateDarkEldar } from './codex_dark_eldar/validator';
 import { findArmoryItem, resolveUnitProfile } from './resolver';
 import { boughtFamilies, modelsNeeded } from './itemFamilies';
 import { isArmourMissing, wornArmour } from './armour';
+import { takenFromSameList } from './optionCaps';
+import { localiseAbility } from '../data/coreRules';
 import { armoryBuyers, armyLimit, surplusCopies } from './armoryCopies';
 import { allowedDisciplines } from './disciplineAccess';
 
@@ -143,6 +145,11 @@ export function validateArmy(state: ArmyState, data: FactionData, alliedData?: F
   for (const item of state.army) {
     const u = resolveUnit(item, data);
     if (!u) continue;
+    // "May be upgraded to one of the following", kept as separate tick boxes: a list saved with two of them is over the limit.
+    const bothBought = u.option_groups.filter((g, gi) => g.one_of && item.optionQty?.[gi]?.['__inline'] && takenFromSameList(u, item, gi));
+    if (bothBought.length) {
+      items.push({ type: 'error', text: T('valOnlyOneOfList', { unit: u.name, options: bothBought.map(g => localiseAbility(g.header)).join(' / ') }) });
+    }
     // The Leviathan Dreadnought prints "Must pick two weapons from this list" TWICE, with different
     // weapons. It has two arms, not four: the two lists are alternative configurations (two from
     // one list, none from the other), so they are judged together and not one by one.

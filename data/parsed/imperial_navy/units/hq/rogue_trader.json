@@ -63,7 +63,7 @@
     ],
     "option_groups": [
         {
-            "header": "Only one Rogue Trader per army.",
+            "header": "Only one Rogue Trader or Rogue Trader Majoris per army.",
             "constraint": {
                 "type": "unique_upgrade"
             },

@@ -26,7 +26,7 @@ type Column = 'first' | 'second' | 'either' | null;
 export function columnFor(columns: ArmoryColumns | undefined, b: Buyer): Column {
   switch (columns) {
     case 'anyone': return 'either';
-    // One column. An HQ choice that is no Character model (T'au Commander, Wraithseer) buys from it too: the sheets give it armoury access and these are the commander's relics.
+    // One column. An HQ choice that is no Character model (T'au Commander) buys from it too: the sheets give it armoury access and these are the commander's relics.
     case 'character': return b.character || b.hq ? 'either' : null;
     // "Has access to gear from the Armory like a Greater Daemon" (Daemon prince): every Monstrous Creature of the codex that buys at all.
     case 'unit/greater daemon': return b.monster ? 'second' : 'first';

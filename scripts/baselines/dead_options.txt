@@ -73,6 +73,7 @@ DEAD imperial_guard | Lord Commissar | g0 (inline) Only one Lord Commissar per a
 DEAD imperial_guard | Platoon Command Squad | g0 (inline) The following units can/must be selected for each 
 DEAD imperial_guard | Rogal Dorn Tank Commander | g0 (inline) Only one Leman Russ Tank Commander or Rogal Dorn T
 DEAD inquisition | Henchman Warband | g0 (inline) A Henchman Warband may consist of up to 6 speciali
+DEAD inquisition | Inquisitor | g3 (inline) Only one Inquisitor or Inquisitor Lord per army.
 DEAD leagues_of_votann | Einhyr Champion | g0 (inline) For every unit of Einhyr Hearthguard taken in an E
 DEAD necrons | Ancient Destructor Lord | g0 (inline) Only one Ancient Destructor Lord per army.
 DEAD necrons | C'tan Shard | g0 (inline) Only one C'tan Shard per army.

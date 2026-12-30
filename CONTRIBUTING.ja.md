@@ -823,9 +823,9 @@ Indexルール、Trait、レガシー、アーキタイプの効果はその文�
 - `src/engine/indexEffects.ts`：Indexの「Special rules」（`src/data/factionIndexRules.ts`。`fetch_codex.cjs` の後に `node scripts/gen_index_rules.cjs --write` で生成）。`armyResource` は「for every 500 points of game size」を数えます。`src/engine/alliedSecured.ts`：同盟軍の「Objective secured!」。チェック：`check_index_rules.ts`。
   同じコマンドが、コデックスの専用タブに印刷されたルール（Acts of Faith、Animosity of the Gods、Legendary Retinue、Daemonkinの表）も読み取ります。どの画面にも出ていないタブがあると `check_sheet_tabs_shown.cjs` が失敗します。アーキタイプの説明はシートの `desc` だけです。横に注釈を書かないでください。
 - `src/engine/say.ts`：エンジンが表示する文（ユニットが選べない理由、枠を使わないユニットなど）は `say('key', {...})` で書き、コードに英語を直接書きません。`check_validator_messages_translated.cjs` はエンジンと画面を、`check_army_texts_translated.ts` はシートの文章を確認します。
-- `src/engine/optionCaps.ts`（`armyExtra`）：「one weapon per HQ selection」のように、軍の残りの部分がオプションの上限に加える分です。
+- `src/engine/optionCaps.ts`（`armyExtra`）：「one weapon per HQ selection」のように、軍の残りの部分がオプションの上限に加える分です。 `takenFromSameList` は、印刷された1つのリスト（「May be upgraded to one of the following: Priest, Psyker」）の他のチェックボックスを閉じます。ユニットのJSONで、それらのグループに同じ `one_of` の値を付けてください。
 - Traitの表（`codex_<faction>/traits.ts`）：効果のみ。`{ type: 'own_text' }` はシートの文章を表示します。`namedOwnText`（`src/engine/loadout.ts`）はアイテムやパワー、`markAbilityLine`（`src/lib/markMods.ts`）はMarkについて同じことをします。チェック：`check_own_words.ts`。
-- `src/engine/closedArmory.ts`：もう開いていないArmory（Mark、レガシー、Trait、アーキタイプ）から購入したもの。全コーデックスと両方の分遣隊が対象です。チェック：`check_closed_armories.ts`。
+- `src/engine/closedArmory.ts`：もう開いていないArmory（Mark、レガシー、Trait、アーキタイプ）から購入したもの。全コーデックスと両方の分遣隊が対象です。チェック：`check_closed_armories.ts`。 シートがArmoryをまったく与えていないユニットに残った装備も報告します（`mayBuyGear`）。
 - `src/engine/borrowedDaemonWeapon.ts`：「Path of Damnation」のDaemon weapon。
 - `src/engine/archetypes/dataPatch.ts`：アーキタイプが変更した後のデータシート。`weaponExchanges` は「must upgrade their X to a Y for +N points」を読み、YのプロファイルをArmoryから取ります。`validation/archetypeComposition.ts` はアーキタイプの要求を確認します。チェック：`check_archetype_demands.ts`。
 - 翻訳は1文ずつです（`localiseAbility`）：変更された文だけを `src/data/abilityTexts.<lang>.json` に追加してください。不足分は `check_own_words.ts` が一覧にします。

@@ -21,7 +21,7 @@ import { resolveChoiceWeapons } from '../utils/weaponName';
 import { getArchetypeRule, promotionFragment } from '../engine/archetypes';
 import { isSupportSystemGroup, supportSystemsOwned } from '../lib/supportSystems';
 import { choicesTaken, isWholeUnitChoice, swapRoom } from '../engine/swapPool';
-import { armyExtra, optionGroupCap } from '../engine/optionCaps';
+import { armyExtra, optionGroupCap, takenFromSameList } from '../engine/optionCaps';
 import { markAccess } from '../lib/markAccess';
 import { allMarksOf, hasAllMarksVariant } from '../engine/marks';
 import { advisorExemptIds, fillsItsSlot } from '../engine/slotUsage';
@@ -1487,7 +1487,10 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
               const active = !!(item.optionQty?.[realGi]?.['__inline']);
               // Keyword-gated availability (BSData condition primitive). effectiveMark is the
               // resolver output — covers locked mark, archetype-forced mark, and chosen mark.
-              const blocked = !isOptionAvailable(g.available_if, effectiveMark ?? null, keywords, host.faction, itemArchetype, allMarksOf(item, u));
+              const markBlocked = !isOptionAvailable(g.available_if, effectiveMark ?? null, keywords, host.faction, itemArchetype, allMarksOf(item, u));
+              // One of a printed list already bought closes the others; a saved list that has both can still untick either.
+              const listTaken = !active && !!takenFromSameList(u, item, realGi);
+              const blocked = markBlocked || listTaken;
               // "One Guardsman PER Heavy Weapons Team may take a Vox": a count, not a tick-box.
               // "Can be equipped with a Staff of change" on a unit of two: each model may take it, so it is a count too (GH#313/#318).
               const perModelCap = inlinePerModelCap(u, g, item.size);
@@ -1527,7 +1530,8 @@ export function UnitCard({ item, collapseSignal, collapseAll }: Props) {
                       </span>
                     )}
                   </label>
-                  {blocked && g.available_if && (
+                  {listTaken && <div className="text-[10px] text-zinc-500 pb-1 pl-8">{t('oneOfListTaken')}</div>}
+                  {markBlocked && g.available_if && (
                     <div className="text-[10px] text-red-400/80 pb-1 pl-8">{t('notAvailableWithMarkPrefix')} {g.available_if.keyword}.</div>
                   )}
                 </div>

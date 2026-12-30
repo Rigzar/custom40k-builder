@@ -1,5 +1,5 @@
 {
-  "rulesVersion": "1.51",
+  "rulesVersion": "1.52",
   "balanceVersion": "5.05",
   "modelAbilities": {
     "Acute Senses": "Infiltrators always have to stay more than 18” away during deployment, even if there is no direct Line of Sight to this unit. The model is able to use the Acute Senses Meta-Order.",

@@ -40,7 +40,7 @@ export function isArmoryGateGroup(unit: Unit, group: OptionGroup | undefined): b
  * Legacy of the Alien Hunters). It is stored as an ordinary Armory selection but does not depend on
  * access, so losing the upgrade must not take it away.
  */
-const ACCESS_FREE_ITEMS = new Set(['Special ammunition']);
+export const ACCESS_FREE_ITEMS = new Set(['Special ammunition']);
 
 /**
  * True for a Veteran Ability selection (Furious charge, Tank hunter, ...). These are gated by

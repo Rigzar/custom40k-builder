@@ -272,6 +272,11 @@ export interface OptionGroup {
   variant_link: string | null;
   is_unique_per_army: boolean;
   /**
+   * Tick boxes that are ONE list on the datasheet ("May be upgraded to one of the following: Priest, Psyker") carry the same word here: only one of
+   * them can be bought. They stay separate groups because `optionQty` is keyed by group index, and joining them would move the picks of saved lists.
+   */
+  one_of?: string;
+  /**
    * Each choice gets its OWN allowance instead of the whole group sharing one pool.
    *
    * A `fixed_max` group normally shares its budget across every choice, which is right for a swap

@@ -169,7 +169,7 @@
     "is_character": false,
     "is_monster": true,
     "is_psyker": true,
-    "has_armory_access": true,
+    "has_armory_access": false,
     "armory_gear_only": true,
     "champion_has_armory": false,
     "has_veteran_abilities": false,
@@ -179,14 +179,5 @@
     "advisor": false,
     "slot": "HQ",
     "default_size": 1,
-    "min_cost": 231,
-    "armory": [
-        {
-            "name": "-",
-            "categories": [
-                "gear"
-            ],
-            "conditions": ""
-        }
-    ]
+    "min_cost": 231
 }

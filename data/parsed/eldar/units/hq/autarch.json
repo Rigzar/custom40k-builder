@@ -84,7 +84,7 @@
         "Perfected warfare: An Autarch can decide once per game to get a +1/-1 modifier to rolls during the Reinforcement phase and/or a +1/-1 modifier during the Initiative phase. The ability may be used after rolls have been made by both players.",
         "Exalted Autarch: The Autarch may use Perfected warfare twice per game."
     ],
-    "unit_type": "Character model, Infantry",
+    "unit_type": "Character, Infantry",
     "keywords": [
         "Craftworld"
     ],

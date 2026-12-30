@@ -10,6 +10,12 @@ import { hqSelections } from './slotUsage';
 import { enforcerWeaponBonus, isSupportSystemGroup, supportSystemCap } from '../lib/supportSystems';
 import { appliesTo, headerCopies, modelsForGroup, perNPool } from './swapPool';
 
+/** The tick box of the same printed list (`one_of`) that is already bought, if any: it closes the others. */
+export function takenFromSameList(unit: Unit, item: RosterEntry, gi: number): OptionGroup | undefined {
+  const list = unit.option_groups[gi]?.one_of;
+  return list ? unit.option_groups.find((g, i) => i !== gi && g.one_of === list && !!item.optionQty?.[i]?.['__inline']) : undefined;
+}
+
 /** "For every 5 models, two may ...": the allowance, never more than the models that can take it. */
 export function perNCap(unit: Unit, item: RosterEntry, g: OptionGroup): number {
   const raw = (g.constraint.count_per_n ?? 1) * Math.floor(perNPool(unit, item, g) / (g.constraint.per_n ?? 1)) + enforcerWeaponBonus(unit, item, g);

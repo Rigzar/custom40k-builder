@@ -553,7 +553,7 @@ const ALLY_CODES = Object.keys(MATRIX);
         <ul>
           <li>Has Front/Side/Rear armour values and Hull Points.</li>
           <li>Auto-passes Leadership tests.</li>
-          <li>Tank Shock on Charge: 1 auto hit per inch travelled at Initiative 10.</li>
+          <li>Tank Shock on Charge: 1 auto hit per inch travelled at Initiative 10. If more than one target is charged successfully, the hits have to be split evenly among all targets.</li>
           <li>Not locked in melee — may leave freely, but while in melee may only be given Advance, Fight or Move &amp; Shoot.</li>
           <li>Cannot shoot if enemy is in base contact.</li>
           <li>Turret weapons: 360°. Chassis weapons: 180°. A weapon is only 360° if firing all the way round would never force the model itself to turn (and so change its armour facings).</li>
@@ -882,6 +882,7 @@ const ALLY_CODES = Object.keys(MATRIX);
         <li>Powers are classified as <strong>Basic</strong>, <strong>Normal</strong>, or <strong>Complex</strong> — see each order for which categories can be cast.</li>
         <li>Roll 2D6. Result must meet or exceed the power's cast value.</li>
         <li>Casting the same power again in the same turn: −1 cumulative penalty per attempt.</li>
+        <li>Each time a unit completes an activation in which it attempted to manifest at least one psychic power, all subsequent Psychic Tests by units in the same army suffer a cumulative −1 penalty until the end of the current Battle Round, whether the attempts were successful or not.</li>
         <li>Requires LOS to target unless stated otherwise.</li>
         <li>Psykers have access to the General Disciplines and their Codex disciplines.</li>
         <li><strong>Targets:</strong> “Self” affects only the caster. “Friendly unit” affects a friendly unit within range, or the caster and their attached unit. “Enemy unit” affects an enemy unit within range, including attached characters.</li>
@@ -891,7 +892,7 @@ const ALLY_CODES = Object.keys(MATRIX);
 
     <div class="rule-section reveal">
       <div class="section-divider"><span>Overchanneling</span></div>
-      <p>May roll an extra die (3D6 total) when manifesting a power. Suffers D3 Mortal Wounds on any double (in addition to any Perils of the Warp).</p>
+      <p>May roll an extra die (3D6 total) when manifesting a power. Suffers D2 Mortal Wounds on any double (in addition to any Perils of the Warp).</p>
     </div>
 
     <div class="rule-section reveal">

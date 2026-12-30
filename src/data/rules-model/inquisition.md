@@ -232,7 +232,7 @@ these.
 
 7. **New Inquisitor-sheet discrepancies found while implementing item 4 — RESOLVED (re-checked
    2026-06-22, full ODS audit pass).** `units/hq/inquisitor.ts` now matches the .ods exactly:
-   Inquisitor Lord `inline_pts: 15` (36+15=51pts), separate Priest +5pts AND Psyker +5pts option
+   Inquisitor Lord `inline_pts: 15` (36+15=51pts), Priest +5pts OR Psyker +5pts (one list on the sheet, `one_of`; one Inquisitor or Lord per army, 2026-12-30), two option
    groups both present, `has_veteran_abilities: true`/`veteran_max: 1`, and the
    Quarry/"Inquisitor Lord: may choose a second quarry" ability lines are both in `abilities[]`.
    Fixed in an earlier session. `ki-inquisition-inquisitor-sheet-gaps-01` — **FIXED** (closed).

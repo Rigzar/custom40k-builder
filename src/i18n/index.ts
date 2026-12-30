@@ -80,6 +80,7 @@ export type TranslationKey =
   | 'armoryWeaponTag'
   | 'armoryWeaponTip'
   | 'valArmoryClosed'
+  | 'valArmoryNoAccess'
   | 'transportCapacityLabel'
   | 'reaverLordPickLabel' | 'reaverLordChosenLabel' | 'reaverLordSearch' | 'iouPickLabel' | 'iouChosenLabel'
   | 'noCustomisationOptions' | 'battleSetup' | 'armyDoctrine' | 'notAvailableInSkirmish' | 'onlyForArmiesWithMarkOf' | 'alliedNoObjectiveSecured' | 'deploymentUpgradeLabel' | 'deploymentUpgradeFull' | 'ruleCountAtSize' | 'takenLabel'
@@ -163,7 +164,7 @@ export type TranslationKey =
   | 'chaosMarkLabel' | 'markForcedPrefix' | 'allChaosMarksLabel' | 'allMarksVehicleBonus'
   | 'allMarksCharacterBonus' | 'allMarksInfantryBonus' | 'vetSlotSuffix' | 'markOfChaosUndividedLabel'
   | 'undividedKillProgressionText' | 'favoredOfPrefix' | 'favoredOfSizePrefix' | 'favoredOfSizeSuffix'
-  | 'requiresMarkOfPrefix' | 'requiresKeywordPrefix' | 'notAvailableWithMarkPrefix' | 'championBadge' | 'uniqueTakenBadge' | 'unsavedChangesConfirm' | 'rangeFullLabel' | 'typeFullLabel'
+  | 'requiresMarkOfPrefix' | 'requiresKeywordPrefix' | 'notAvailableWithMarkPrefix' | 'championBadge' | 'uniqueTakenBadge' | 'oneOfListTaken' | 'unsavedChangesConfirm' | 'rangeFullLabel' | 'typeFullLabel'
   | 'armyTraitsLabel' | 'clickToChooseSuffix' | 'cannotTakeAllTraits' | 'smiteAlwaysKnownSuffix' | 'allOfPrefix'
   | 'exarchPowerPrefix' | 'enhancementPrefix' | 'gainsSuffix' | 'traitBadge' | 'ruleBadge' | 'optionBadge' | 'equipBadge'
   | 'seeFactionRulesPlain' | 'ammoLabel' | 'veteranLabel' | 'vehicleEquipmentLabel' | 'traitsCountLabel'
@@ -172,7 +173,7 @@ export type TranslationKey =
   | 'viewingCopyOf' | 'editMyCopy'
   | 'filterByEvent' | 'filterAnyEvent' | 'filterClear' | 'noEventArmies'
   | 'valPointsToGo'
-  | 'valOverPointsLimit' | 'valWithinLimit' | 'valSelectionRequired' | 'prOrdersInfantry' | 'prOrdersVehicles' | 'prOrdersLegacy' | 'valSelectionIncomplete' | 'valSelectionOneListOnly' | 'valOnlyOneArmour' | 'valNeedsArmour' | 'valTransportNoRider' | 'valTooManyCopies' | 'valUniqueTwice' | 'armForAll' | 'armForAllHint' | 'valOnlyOneFamily' | 'valAbaddonMarks' | 'valMustSelectMark' | 'valPointsCapUnit' | 'valPilotScion' | 'valFreebladeSingle' | 'valUnitNeedsLegacy' | 'valUnitNeedsArchetype' | 'valSpecOpsVet' | 'valSpecOpsInfiltrator' | 'valWarbandVet' | 'valDaemonkinMark' | 'valDaemonkinHq' | 'valDaemonkinBalance' | 'valDaemonkinAbility' | 'valPerHqCap' | 'valPoxwalkers' | 'valArchetypeNeedsLegacy' | 'valOnlyWithArchetype' | 'valTraitNeedsLegacy' | 'valSecondTraitGate' | 'valTraitSubChoice' | 'valThirdLegacy' | 'valLegacyMarkRestricted' | 'valChoiceNeedsKeyword' | 'valOnePerArmy' | 'valNeedsInArmy' | 'valNeedsOtherInSlot' | 'valOnePerArmyTotal' | 'valUpgradeOncePerArmy' | 'valChoiceOncePerArmy' | 'valUnitChoiceOncePerArmy' | 'valVariantOncePerArmy' | 'valDeployCap' | 'valEnhancementUnique' | 'valSpecialWeaponNoTeam' | 'valOneCtan' | 'valLegacyExtraSelection' | 'valJoinOtherFaction' | 'valPowersNotPsyker'
+  | 'valOverPointsLimit' | 'valWithinLimit' | 'valSelectionRequired' | 'prOrdersInfantry' | 'prOrdersVehicles' | 'prOrdersLegacy' | 'valSelectionIncomplete' | 'valSelectionOneListOnly' | 'valOnlyOneOfList' | 'valOnlyOneArmour' | 'valNeedsArmour' | 'valTransportNoRider' | 'valTooManyCopies' | 'valUniqueTwice' | 'armForAll' | 'armForAllHint' | 'valOnlyOneFamily' | 'valAbaddonMarks' | 'valMustSelectMark' | 'valPointsCapUnit' | 'valPilotScion' | 'valFreebladeSingle' | 'valUnitNeedsLegacy' | 'valUnitNeedsArchetype' | 'valSpecOpsVet' | 'valSpecOpsInfiltrator' | 'valWarbandVet' | 'valDaemonkinMark' | 'valDaemonkinHq' | 'valDaemonkinBalance' | 'valDaemonkinAbility' | 'valPerHqCap' | 'valPoxwalkers' | 'valArchetypeNeedsLegacy' | 'valOnlyWithArchetype' | 'valTraitNeedsLegacy' | 'valSecondTraitGate' | 'valTraitSubChoice' | 'valThirdLegacy' | 'valLegacyMarkRestricted' | 'valChoiceNeedsKeyword' | 'valOnePerArmy' | 'valNeedsInArmy' | 'valNeedsOtherInSlot' | 'valOnePerArmyTotal' | 'valUpgradeOncePerArmy' | 'valChoiceOncePerArmy' | 'valUnitChoiceOncePerArmy' | 'valVariantOncePerArmy' | 'valDeployCap' | 'valEnhancementUnique' | 'valSpecialWeaponNoTeam' | 'valOneCtan' | 'valLegacyExtraSelection' | 'valJoinOtherFaction' | 'valPowersNotPsyker'
   | 'valOnlyOneCharacterAttached' | 'valArchetypeUnitNotAllowed' | 'valUnitNotOpened' | 'valUnitNeedsChaosArchetype' | 'valEnforcerOneExtra' | 'valArchetypeAlliedOnly' | 'valArchetypeNotInAllowedList'
   | 'valArchetypeSlotNotAllowed' | 'valArchetypeMovement' | 'valArchetypeRequiresItem' | 'valArchetypeOneAssassin' | 'valArchetypeRequiresHqUnit' | 'valArchetypeRequiresHqUpgrade'
   | 'valArchetypeTroopsRatioCap' | 'valArchetypeRequiresEscort' | 'valArchetypeTroopsModelRatioCap'
@@ -889,6 +890,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     armoryLostOnDowngradeConfirm: 'Only the upgraded model has access to the Armory, so removing the upgrade also REMOVES the {count} item(s) bought for it: {items}. Continue?',
     armoryLostOnMarkChangeConfirm: 'A Mark\'s Armoury is only open while the unit carries that Mark, so this change also REMOVES the {count} item(s) bought from it: {items}. Continue?',
     valArmoryClosed: '{unit}: {items} can no longer be bought: the Mark, Legacy, Trait or archetype that opened that Armory is not selected any more. Remove them or select it again.',
+    valArmoryNoAccess: "{unit} may not buy from the Armory (any more): remove {items}.",
     armoryWeaponTag: 'Armory',
     armoryWeaponTip: 'Bought from the Armory. A model fires all the weapons on its datasheet OR one Armory weapon, and only one Armory weapon can give it extra attacks.',
     campaign: 'Campaign',
@@ -1264,6 +1266,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     notAvailableWithMarkPrefix: 'Not available with Mark of',
     championBadge: 'Champion',
     uniqueTakenBadge: 'Unique — already in army',
+    oneOfListTaken: 'Only one upgrade of this list can be taken.',
     unsavedChangesConfirm: 'This army has unsaved changes. Save them before switching?',
     rangeFullLabel: 'Range',
     typeFullLabel: 'Type',
@@ -1304,6 +1307,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSelectionRequired: '{unit}: "{header}" — a selection is required.',
     valSelectionIncomplete: '{unit}: "{header}" ({choices}) — pick {need}, {have} selected.',
     valSelectionOneListOnly: '{unit}: "{header}" — take the weapons from ONE of the two lists, not both (two arms).',
+    valOnlyOneOfList: '{unit}: only one of these upgrades can be taken: {options}',
     valOnlyOneArmour: '{unit}: only one armour per model ({armours}).',
     valNeedsArmour: '{unit}: {item} needs {armour} armour, and no model wears it.',
     valTransportNoRider: 'Dedicated Transport: no unit left that can ride in {units}.',
@@ -2256,6 +2260,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     armoryLostOnDowngradeConfirm: 'Nur das verbesserte Modell hat Zugriff auf die Armory. Wird die Verbesserung entfernt, verschwinden auch die {count} dafür gekauften Gegenstände: {items}. Fortfahren?',
     armoryLostOnMarkChangeConfirm: 'Die Rüstkammer eines Mals steht nur offen, solange die Einheit dieses Mal trägt. Diese Änderung ENTFERNT daher auch die {count} daraus gekauften Gegenstände: {items}. Fortfahren?',
     valArmoryClosed: '{unit}: {items} kann nicht mehr gekauft werden: Das Mal, die Legacy, das Merkmal oder der Archetyp, der diese Rüstkammer geöffnet hat, ist nicht mehr gewählt. Entferne es oder wähle es wieder.',
+    valArmoryNoAccess: "{unit} darf nicht (mehr) aus der Rüstkammer kaufen: entferne {items}.",
     armoryWeaponTag: 'Armory',
     armoryWeaponTip: 'Aus der Armory gekauft. Ein Modell schießt mit allen Waffen seines Datenblatts ODER mit einer Armory-Waffe, und nur eine Armory-Waffe kann ihm Extra Attacks geben.',
     campaign: 'Feldzug',
@@ -2631,6 +2636,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     notAvailableWithMarkPrefix: 'Nicht verfügbar mit Mal von',
     championBadge: 'Champion',
     uniqueTakenBadge: 'Einzigartig — bereits in der Armee',
+    oneOfListTaken: 'Nur eine Aufwertung aus dieser Liste ist erlaubt.',
     unsavedChangesConfirm: 'Diese Armee hat ungespeicherte Änderungen. Vor dem Wechsel speichern?',
     rangeFullLabel: 'Reichweite',
     typeFullLabel: 'Typ',
@@ -2669,6 +2675,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSelectionRequired: '{unit}: „{header}" — eine Auswahl ist erforderlich.',
     valSelectionIncomplete: '{unit}: „{header}" ({choices}) — {need} wählen, {have} gewählt.',
     valSelectionOneListOnly: '{unit}: „{header}" — Waffen aus EINER der beiden Listen wählen, nicht aus beiden (zwei Arme).',
+    valOnlyOneOfList: '{unit}: Nur eine dieser Aufwertungen ist erlaubt: {options}',
     valOnlyOneArmour: '{unit}: nur eine Rüstung pro Modell ({armours}).',
     valNeedsArmour: '{unit}: {item} benötigt eine {armour}-Rüstung, und kein Modell trägt sie.',
     valTransportNoRider: 'Dedizierter Transporter: Keine Einheit übrig, die in {units} mitfahren kann.',
@@ -3621,6 +3628,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     armoryLostOnDowngradeConfirm: 'Solo el modelo mejorado tiene acceso a la armería, así que quitar la mejora ELIMINA también los {count} objeto(s) comprados para él: {items}. ¿Continuar?',
     armoryLostOnMarkChangeConfirm: 'La armería de una Marca solo está abierta mientras la unidad lleva esa Marca, así que este cambio ELIMINA también los {count} objeto(s) comprados en ella: {items}. ¿Continuar?',
     valArmoryClosed: '{unit}: {items} ya no se puede comprar: la Marca, el Legado, el Rasgo o el arquetipo que abría esa armería ya no está elegido. Quítalo o vuelve a elegirlo.',
+    valArmoryNoAccess: "{unit} no puede (o ya no puede) comprar en la armería: quita {items}.",
     armoryWeaponTag: 'Armería',
     armoryWeaponTip: 'Comprada en la armería. Un modelo dispara con todas las armas de su hoja O con una arma de armería, y solo una arma de armería puede darle ataques extra.',
     campaign: 'Campaña',
@@ -3996,6 +4004,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     notAvailableWithMarkPrefix: 'No disponible con Marca de',
     championBadge: 'Campeón',
     uniqueTakenBadge: 'Único — ya en el ejército',
+    oneOfListTaken: 'Solo se puede elegir una mejora de esta lista.',
     unsavedChangesConfirm: 'Este ejército tiene cambios sin guardar. ¿Guardarlos antes de cambiar?',
     rangeFullLabel: 'Alcance',
     typeFullLabel: 'Tipo',
@@ -4034,6 +4043,7 @@ export const translations: Record<Language, Record<TranslationKey, string>> = {
     valSelectionRequired: '{unit}: "{header}" — se requiere una selección.',
     valSelectionIncomplete: '{unit}: "{header}" ({choices}) — elige {need}, hay {have} elegidas.',
     valSelectionOneListOnly: '{unit}: "{header}" — elige las armas de UNA de las dos listas, no de ambas (dos brazos).',
+    valOnlyOneOfList: '{unit}: solo se puede elegir una de estas mejoras: {options}',
     valOnlyOneArmour: '{unit}: solo una armadura por modelo ({armours}).',
     valNeedsArmour: '{unit}: {item} necesita armadura {armour}, y ningún modelo la lleva.',
     valTransportNoRider: 'Transporte dedicado: no queda ninguna unidad que pueda ir en {units}.',

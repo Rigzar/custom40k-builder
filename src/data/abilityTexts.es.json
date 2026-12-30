@@ -4132,5 +4132,14 @@
  "ab.9ni2br": "Al disparar armas «Rapid Fire» contra un objetivo a 12″ o menos, la unidad puede elegir a qué modelo enemigo se asignan sus ataques a distancia.",
  "ab.1gsqqvs": "Plotting: Cada selección de HQ puede «disparar» el Massive Orbital Strike elegido además de sus propias armas.",
  "ab.2jvf4c": "Puedes seleccionar hasta 4 modelos de la sección de HQ de los siguientes ejércitos: Adeptus Mechanicus, Adeptus Sororitas, Imperial Guard, Space Marines.\nNo puedes seleccionar más de una unidad de cada facción y ninguno de los modelos puede ser único por ejército.\nEl modelo debe empezar con el tipo «Infantry», aunque puede cambiar de tipo por el equipo comprado.\nLas unidades elegidas solo pueden comprar equipo de sus propias armerías y no pueden elegir equipo único.\nSolo puede seleccionarse si también se selecciona un Rogue Trader.",
- "ab.1ppxi5": "Puedes seleccionar hasta 4 modelos de la sección de HQ de los siguientes ejércitos: Adeptus Mechanicus, Adeptus Sororitas, Imperial Guard, Space Marines.\nNo puedes seleccionar más de una unidad de cada facción y ninguno de los modelos puede ser único por ejército.\nEl modelo debe empezar con el tipo «Infantry», aunque puede cambiar de tipo por el equipo comprado.\nLas unidades elegidas solo pueden comprar equipo de sus propias armerías y no pueden elegir equipo único.\nSolo puede seleccionarse si también se selecciona un Inquisitor."
+ "ab.1ppxi5": "Puedes seleccionar hasta 4 modelos de la sección de HQ de los siguientes ejércitos: Adeptus Mechanicus, Adeptus Sororitas, Imperial Guard, Space Marines.\nNo puedes seleccionar más de una unidad de cada facción y ninguno de los modelos puede ser único por ejército.\nEl modelo debe empezar con el tipo «Infantry», aunque puede cambiar de tipo por el equipo comprado.\nLas unidades elegidas solo pueden comprar equipo de sus propias armerías y no pueden elegir equipo único.\nSolo puede seleccionarse si también se selecciona un Inquisitor.",
+ "ab.17bam55": "Solo un Rogue Trader o Rogue Trader Majoris por ejército.",
+ "ab.u6m4cr": "Solo un Inquisitor o Inquisitor Lord por ejército.",
+ "ab.1s1f4of": "Puede recibir una de las siguientes mejoras. Cada una es única por ejército",
+ "ab.1py3etv": "Prince of Light: El modelo obtiene la habilidad «Furious Charge».",
+ "ab.p9yesy": "Queen of Shards: El modelo obtiene el arma «Shard strike».",
+ "ab.1b11i86": "Veiled King: Todos los ataques cuerpo a cuerpo del modelo obtienen la habilidad «Poison(2+)».",
+ "ab.yuogok": "Spirit Guide: El modelo puede unirse a una unidad de Wraithblades o Wraithguard.",
+ "ab.18015b": "Vibro: El arma obtiene un +1 Strength acumulativo por cada Vibro cannon adicional que dispare al mismo objetivo durante la misma activación. (Ejemplo: en una unidad completa de 3 Vibro cannons que disparan al mismo objetivo, cada uno obtiene +2 Strength en total)",
+ "ab.1a2k6hk": "Pious: Una Living Saint aumenta los puntos de Fe en +3 en la primera fase de Rally. No da puntos de Fe adicionales al ser retirada como baja. Si muere y no se usa Miraculous Intervention al final de esa ronda de batalla, los puntos de Fe se reducen en 1D6 (hasta un mínimo de 0)."
 }

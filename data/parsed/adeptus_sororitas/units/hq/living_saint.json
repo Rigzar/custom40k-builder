@@ -56,7 +56,7 @@
     ],
     "abilities": [
         "Acts of Faith, Fearless, Shield of Faith, Ward(4+)",
-        "Pious: A Living Saint increases Faith Points by +3. If she is removed as a casualty and Miraculous Intervention is not being used, the Faith Points do not increase but are reduced by 1D6."
+        "Pious: A Living Saint increases Faith Points by +3 in the first Rally phase. She does not provide additional Faith Points when removed as a casualty. If she is slain, and Miraculous Intervention is not used at the end of that battle round, Faith Points are reduced by 1d6 (to a minimum of 0)."
     ],
     "unit_type": "Character model, Jump pack infantry",
     "keywords": [],

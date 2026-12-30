@@ -86,7 +86,7 @@
     ],
     "abilities": [
         "Battle Focus, Swarm",
-        "Vibro: The weapon gains a cumulative +1 Strength and +1 AT for each additional Vibro cannon that shoots at the same target until the end of the current battle round."
+        "Vibro: The weapon gains a cumulative +1 Strength for each additional Vibro cannon that shoots at the same target during the same activation. (Example: A full unit of 3 Vibro cannons shooting at the same target would get each get +2 Strength in total)"
     ],
     "unit_type": "Infantry",
     "keywords": [

@@ -4133,5 +4133,14 @@
  "ab.9ni2br": "12″以内の目標に「Rapid Fire」兵器を撃つとき、ユニットは遠距離攻撃をどの敵モデルに割り振るかを選べます。",
  "ab.1gsqqvs": "Plotting: 各 HQ の選択は、自身の武器に加えて、選ばれた Massive Orbital Strike を「撃つ」ことができます。",
  "ab.2jvf4c": "次の軍の HQ セクションから最大 4 体のモデルを選択できます: Adeptus Mechanicus、Adeptus Sororitas、Imperial Guard、Space Marines。\n各ファクションから選べるのは 1 ユニットまでで、軍に 1 体限りのモデルは選べません。\nモデルは最初に「Infantry」タイプでなければなりませんが、購入した装備によってタイプが変わることはあります。\n選んだユニットは自身のアーマリーの装備だけを購入でき、ユニークな装備は選べません。\nRogue Trader も選択している場合にのみ選択できます。",
- "ab.1ppxi5": "次の軍の HQ セクションから最大 4 体のモデルを選択できます: Adeptus Mechanicus、Adeptus Sororitas、Imperial Guard、Space Marines。\n各ファクションから選べるのは 1 ユニットまでで、軍に 1 体限りのモデルは選べません。\nモデルは最初に「Infantry」タイプでなければなりませんが、購入した装備によってタイプが変わることはあります。\n選んだユニットは自身のアーマリーの装備だけを購入でき、ユニークな装備は選べません。\nInquisitor も選択している場合にのみ選択できます。"
+ "ab.1ppxi5": "次の軍の HQ セクションから最大 4 体のモデルを選択できます: Adeptus Mechanicus、Adeptus Sororitas、Imperial Guard、Space Marines。\n各ファクションから選べるのは 1 ユニットまでで、軍に 1 体限りのモデルは選べません。\nモデルは最初に「Infantry」タイプでなければなりませんが、購入した装備によってタイプが変わることはあります。\n選んだユニットは自身のアーマリーの装備だけを購入でき、ユニークな装備は選べません。\nInquisitor も選択している場合にのみ選択できます。",
+ "ab.17bam55": "1軍につき Rogue Trader または Rogue Trader Majoris は合わせて1体だけ。",
+ "ab.u6m4cr": "1軍につき Inquisitor または Inquisitor Lord は合わせて1体だけ。",
+ "ab.1s1f4of": "次の強化のうち1つを得られる。それぞれ1軍につき1つだけ",
+ "ab.1py3etv": "Prince of Light: モデルは「Furious Charge」アビリティを得る。",
+ "ab.p9yesy": "Queen of Shards: モデルは武器「Shard strike」を得る。",
+ "ab.1b11i86": "Veiled King: モデルのすべての近接攻撃は「Poison(2+)」アビリティを得る。",
+ "ab.yuogok": "Spirit Guide: モデルは Wraithblades または Wraithguard のユニットに随伴できる。",
+ "ab.18015b": "Vibro: 同じ起動中に同じ目標を撃つ追加の Vibro cannon ごとに、武器は累積で +1 Strength を得る。（例：同じ目標を撃つ Vibro cannon 3門のフルユニットでは、それぞれ合計 +2 Strength を得る）",
+ "ab.1a2k6hk": "Pious: Living Saint は最初の Rally フェイズに Faith ポイントを +3 する。損害として取り除かれても追加の Faith ポイントは得られない。倒され、そのバトルラウンド終了時に Miraculous Intervention が使われない場合、Faith ポイントは 1D6 減る（最小 0）。"
 }

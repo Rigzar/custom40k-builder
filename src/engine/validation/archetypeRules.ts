@@ -21,7 +21,7 @@ import { applyVariantSlotOverride } from '../slotOverrides';
 import { allMarksOf, marksOf } from '../marks';
 import { textLimitsOf, textDriven, anchorCount, entryNames } from '../textLimits';
 import { PLATOON_ANCHOR_UNIT } from '../codex_imperial_guard/platoon';
-import { closedPurchases } from '../closedArmory';
+import { closedPurchases, mayBuyGear } from '../closedArmory';
 import { findArmoryItem, isOptionAvailable } from '../resolver';
 import { enhancementsUniquePerArmy } from '../equipMods';
 import { getAssassinAccessAlignment } from '../keywords';
@@ -178,7 +178,9 @@ export function validateArchetypeRules(ctx: ValidateArchetypeRulesCtx) {
   // everything else stays on the unit, so the player can change back, and is reported here.
   for (const entry of state.army) {
     const closed = closedPurchases(entry, state, data);
-    if (closed.length) items.push({ type: 'error', text: T('valArmoryClosed', { unit: entry.customName || entry.unitName, items: [...new Set(closed.map(a => `${a.itemName} (${a.source})`))].join(', ') }) });
+    if (!closed.length) continue;
+    const unit = resolveUnit(entry, data), why = unit && !mayBuyGear(entry, unit) ? 'valArmoryNoAccess' : 'valArmoryClosed';
+    items.push({ type: 'error', text: T(why, { unit: entry.customName || entry.unitName, items: [...new Set(closed.map(a => `${a.itemName} (${a.source})`))].join(', ') }) });
   }
 
   // Legacy of the Alien Hunters: RETIRED v0.71 — the 2026-06-14 .ods redefined this Legacy to

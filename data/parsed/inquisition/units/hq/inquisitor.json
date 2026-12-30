@@ -70,7 +70,8 @@
             "choices": [],
             "inline_pts": 5,
             "variant_link": null,
-            "is_unique_per_army": false
+            "is_unique_per_army": false,
+            "one_of": "priest-or-psyker"
         },
         {
             "header": "Can be upgraded to a priest for +5 points.",
@@ -80,7 +81,8 @@
             "choices": [],
             "inline_pts": 5,
             "variant_link": null,
-            "is_unique_per_army": false
+            "is_unique_per_army": false,
+            "one_of": "priest-or-psyker"
         },
         {
             "header": "One Inquisitor per army can be upgraded to an Inquisitor Lord for +15 points.",
@@ -96,6 +98,16 @@
                     "Inquisitor Lord: This model may choose a second quarry."
                 ]
             }
+        },
+        {
+            "header": "Only one Inquisitor or Inquisitor Lord per army.",
+            "constraint": {
+                "type": "unique_upgrade"
+            },
+            "choices": [],
+            "inline_pts": null,
+            "variant_link": null,
+            "is_unique_per_army": true
         }
     ],
     "abilities": [

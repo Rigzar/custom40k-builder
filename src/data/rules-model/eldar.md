@@ -130,3 +130,9 @@ Shots / Masters of Concealment / Mobile Fighters / Savage Blades / Students of V
 
 **Eldar "lo demás" complete** — Index fully covered, psychic gap already tracked (no new findings).
 Doc-only, no build required.
+
+## Sheet 1.18 (2026-12-30)
+
+- Autarch, Farseer, Spiritseer, Warlocks: `Character, Infantry`. Yncarne: `Greater Daemon`. The Wraithseer has no Armory access.
+- Spiritseer: Spirit Guide (may attach to Wraithblades or Wraithguard; text only, the app does not check attachments).
+- Vibro cannon: +1 Strength per further Vibro cannon in the same activation, no AT bonus.
