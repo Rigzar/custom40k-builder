@@ -309,6 +309,15 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
   // How many copies the Armory purchases put in the unit, by row name: one each, or one for every model when the purchase is paid for all of them.
   const boughtWeapons = new Map<string, number>();
   const copiesOf = (sel: ArmorySelection) => (reachesEveryBuyer(sel, findArmoryItem(data, sel, !!unit.is_vehicle), unit) ? Math.max(1, armoryBuyers(unit, item)) : 1);
+  // An item can name its weapon twice, in its sentence ("The model gains a Seeker missile.") and in `effect.grants_weapons`: one purchase is still one
+  // copy. Counted per reading, a single Seeker missile showed as two (GH#366).
+  const countedFor = new Map<ArmorySelection, Set<string>>();
+  const countBought = (name: string, sel: ArmorySelection) => {
+    const seen = countedFor.get(sel) ?? new Set<string>();
+    if (seen.has(name)) return;
+    countedFor.set(sel, seen.add(name));
+    boughtWeapons.set(name, (boughtWeapons.get(name) ?? 0) + copiesOf(sel));
+  };
   const pushGrantedWeapon = (granted: import('../types/data').ArmoryItem, sel?: ArmorySelection) => {
     // A weapon the datasheet ALREADY lists (e.g. Plague Marines' "Plasma gun", also sold in the
     // Nurgle armoury for the Champion) must not be pushed a second time: the duplicate row would
@@ -319,7 +328,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
     // "<name> - <profile>" rows and never under its bare name.
     const record = (name: string) => {
       armoryGrantedWeapons.push(name);
-      if (sel) boughtWeapons.set(name, (boughtWeapons.get(name) ?? 0) + copiesOf(sel));
+      if (sel) countBought(name, sel);
       return weapons.some(w => w.name === name);
     };
     if (granted.profiles && granted.profiles.length > 0) {
@@ -850,7 +859,7 @@ function resolveBase(item: RosterEntry, unit: Unit, state: ArmyState, data: Fact
       if (granted) { pushGrantedWeapon(granted, sel); continue; }
       // Not sold as a weapon anywhere, but the unit's own datasheet carries the row (the Death Guard's Death Cloud): buying the item switches that row on.
       const own_ = weapons.find(w => w.name.toLowerCase() === grantedName.toLowerCase());
-      if (own_) { armoryGrantedWeapons.push(own_.name); boughtWeapons.set(own_.name, (boughtWeapons.get(own_.name) ?? 0) + copiesOf(sel)); }
+      if (own_) { armoryGrantedWeapons.push(own_.name); countBought(own_.name, sel); }
     }
   }
   // Marks the unit was GIVEN (a fixed one is already in its datasheet). A Black Crusade champion has the four gods' (Birdy, Discord 2026-11-19).

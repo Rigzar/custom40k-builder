@@ -150,7 +150,7 @@
       "range": "24\"",
       "target": "Enemy unit",
       "cast_value": "7",
-      "effect": "If the target unit consists of creatures, it suffers 1D6 automatic wounds with S: 10 DS: -3 D: 1; Seeking. Vehicles suffer 1D3 penetrating hits; AT(2), Seeking.",
+      "effect": "If the target unit consists of creatures, it suffers 1D6 automatic wounds with S: 10 AP: -3 D: 1; Seeking. Vehicles suffer 1D3 penetrating hits; AT(2), Seeking.",
       "duration": "Instant",
       "complexity": "Normal"
     },

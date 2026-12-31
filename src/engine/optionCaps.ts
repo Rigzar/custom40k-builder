@@ -8,6 +8,7 @@ import type { getArchetypeRule } from './archetypes';
 import { groupConstraint, perOwnedWeaponCap, swarmControllersBonus } from './points';
 import { hqSelections } from './slotUsage';
 import { enforcerWeaponBonus, isSupportSystemGroup, supportSystemCap } from '../lib/supportSystems';
+import { datasheetCopiesLeft } from './armoryCopies';
 import { appliesTo, headerCopies, modelsForGroup, perNPool } from './swapPool';
 
 /** The tick box of the same printed list (`one_of`) that is already bought, if any: it closes the others. */
@@ -57,7 +58,8 @@ export function optionGroupCap(
   unit: Unit, item: RosterEntry, g: OptionGroup, data: FactionData | null, traitPool: string[], extra = 0,
 ): number | null {
   if (data && isSupportSystemGroup(g)) return supportSystemCap(unit, item, data, traitPool);
-  const c = groupConstraint(g, item, unit);
+  const c = groupConstraint(g, item, unit), left = datasheetCopiesLeft(unit, item, g);
+  if (left !== null) return left;
   if (c.type === 'per_n') return perNCap(unit, item, g);
   if (c.type === 'every') return everyCap(unit, item, g);
   if (c.type !== 'fixed_max') return null;

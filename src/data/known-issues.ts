@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-gh366-one-purchase-one-weapon-01",
+    status: "fixed",
+    title: "T'AU EMPIRE: one Seeker missile bought showed as two (GH#366)",
+    description: "FIXED 2026-12-31. The item was counted once from its sentence and once from its rule. Every item of every codex that gives a weapon was bought one by one: the Twin heavy stubber (Imperial Guard), the Staff of the Destroyer (Necrons) and Implant Attack (Tyranids) had the same fault. Points were never affected. The number a datasheet gives for an Armory item is now its limit too: 4 Seeker missiles on the Barracuda, 2 Hunter-killer missiles in all on the Ironclad Dreadnought.",
+  },
+  {
     id: "ki-death-jester-upgrades-01",
     status: "known",
     title: "HARLEQUINS: the Death Jester's new upgrades are not in the app yet",

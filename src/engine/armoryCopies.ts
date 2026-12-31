@@ -30,8 +30,38 @@ export function armyLimit(arm: ArmoryItem, traits: readonly string[] = []): numb
   return arm.army_limit ?? (isUniqueItem(arm) ? 1 : Infinity);
 }
 
+const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];
+
+/**
+ * A datasheet's own number for an Armory item, per model: "Can get up to 4 Seeker missiles from the Armory." (Barracuda), "May be equipped with up to
+ * two Hunter-killer missiles from the Armory." (Ironclad Dreadnought). It replaces the item's own limit, and the copies ticked on the datasheet and
+ * the ones bought in the Armory are the same copies: both windows count them together (GH#366).
+ */
+export function datasheetCopies(unit: Unit, itemName: string): number | null {
+  for (const g of unit.option_groups ?? []) {
+    const m = /\bup to (\w+) (.+?) from the Armory\b/i.exec(g.header ?? '');
+    if (!m || m[2].replace(/s$/i, '').toLowerCase() !== itemName.toLowerCase()) continue;
+    const n = /^\d+$/.test(m[1]) ? Number(m[1]) : NUMBER_WORDS.indexOf(m[1].toLowerCase());
+    if (n > 0) return n;
+  }
+  return null;
+}
+
+/** The copies of an Armory item ticked among the datasheet's own options. */
+const tickedCopies = (unit: Unit, item: Pick<RosterEntry, 'optionQty'>, itemName: string): number =>
+  (unit.option_groups ?? []).reduce((sum, g, gi) => sum + (g.choices ?? []).reduce((n, c, ci) =>
+    n + (c.name.toLowerCase() === itemName.toLowerCase() ? Number(item.optionQty?.[gi]?.[ci]) || 0 : 0), 0), 0);
+
+/** What is left for the datasheet's own counter once the Armory's copies are taken off; null when the line sets no such limit. */
+export function datasheetCopiesLeft(unit: Unit, item: RosterEntry, g: Unit['option_groups'][number]): number | null {
+  const name = g.choices?.length === 1 ? g.choices[0].name : '', own = name && /from the Armory/i.test(g.header ?? '') ? datasheetCopies(unit, name) : null;
+  return own === null ? null : Math.max(0, own * armoryBuyers(unit, item) - item.armory.filter(a => a.itemName.toLowerCase() === name.toLowerCase()).length);
+}
+
 /** How many copies of an item the unit may hold: one per model that buys, unless the item says otherwise ("can be taken multiple times", "for each weapon"). */
-export function copyLimit(arm: ArmoryItem, unit: Unit, item: Pick<RosterEntry, 'size' | 'modelSizes'>, traits: readonly string[] = []): number {
+export function copyLimit(arm: ArmoryItem, unit: Unit, item: Pick<RosterEntry, 'size' | 'modelSizes' | 'optionQty'>, traits: readonly string[] = []): number {
+  const own = datasheetCopies(unit, arm.name);
+  if (own !== null) return Math.max(0, own * armoryBuyers(unit, item) - tickedCopies(unit, item, arm.name));
   if (isMultipleAllowed(arm.desc)) return Infinity;
   // A Biomorph and a veteran ability are one purchase for the whole unit: its size is in the price, never in the number of copies (GH#342).
   if (isBiomorph(arm.desc) || arm.category === 'veteran') return 1;
@@ -55,6 +85,10 @@ export function surplusCopies(item: RosterEntry, unit: Unit, data: FactionData, 
   for (const a of item.armory) { const key = eachWeapon(a) ? selectionKey(a) : itemKey(a); groups.set(key, [...(groups.get(key) ?? []), a]); }
   return [...groups.values()].flatMap(sels => {
     const arm = findArmoryItem(data, sels[0], !!unit.is_vehicle);
+    if (arm && datasheetCopies(unit, arm.name) !== null) {
+      const fits = copyLimit(arm, unit, item, traits), ticked = tickedCopies(unit, item, arm.name);
+      return sels.length > fits ? [{ name: sels[0].itemName, n: sels.length + ticked, max: datasheetCopies(unit, arm.name)! * armoryBuyers(unit, item), ids: sels.slice(fits).map(a => a.id) }] : [];
+    }
     // Bought for each weapon: as many as there are of that weapon, at most.
     const max = !arm ? Infinity : eachWeapon(sels[0]) ? Math.max(1, armoryBuyers(unit, item) * weaponCopiesPerModel(unit.equipped_with, sels[0].targetWeapon!)) : Math.max(1, copyLimit(arm, unit, item, traits));
     return sels.length > max ? [{ name: sels[0].itemName, n: sels.length, max, ids: sels.slice(max).map(a => a.id) }] : [];
@@ -88,7 +122,7 @@ export function kitsOf(item: RosterEntry, unit: Unit, data: FactionData, buyers:
     before.set(place, nth + 1);
     // The model this copy belongs to, counted from 1; 0 = everybody's.
     if (reachesEveryBuyer(sel, arm, unit)) return { sel, model: 0 };
-    return { sel, model: Math.floor(nth / (sel.section === 'daemon_weapons' ? perDaemonWeapon : multiplesPerModel(arm?.desc))) + 1 };
+    return { sel, model: Math.floor(nth / (sel.section === 'daemon_weapons' ? perDaemonWeapon : (arm && datasheetCopies(unit, arm.name)) ?? multiplesPerModel(arm?.desc))) + 1 };
   });
   const out: Kit[] = [];
   const last = Math.min(buyers, Math.max(0, ...owned.map(o => o.model)));
