@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v200_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v200a_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,8 +56,8 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: new upgrades for the Great Harlequin, Eldar 1.18 and Core Rules 1.52",
-    intro: "The sheets of 30 December are in the app, the Field Manual and the wiki.",
+    title: "{v}: one purchase, one weapon, and 4 Seeker missiles for the Barracuda",
+    intro: "Some weapons from the Armory showed as two when you bought one. The points were always right. Below, the news of the 30 December sheets too.",
     install: "",
     sections: [
       { label: "General", rows: [
@@ -65,7 +65,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Tank Shock (Core Rules 1.52)", "With more than one target, the hits are split evenly among all of them."],
       ] },
       { label: "Bugs", rows: [
+        ["Bought weapons (GH#366)", "One Seeker missile (T'au), Twin heavy stubber (Imperial Guard), Staff of the Destroyer (Necrons) or Implant Attack (Tyranids) now shows as one."],
         ["Gear without an Armory", "If a sheet takes the Armory away from a unit, the army check now names what a saved list still carries from it."],
+      ] },
+      { label: "T'au Empire", rows: [
+        ["Barracuda", "Can carry up to 4 Seeker missiles, as its datasheet says. It was 2."],
+      ] },
+      { label: "Space Marines", rows: [
+        ["Ironclad Dreadnought", "2 Hunter-killer missiles in all, whichever window you buy them from. 3 were possible."],
       ] },
       { label: "Harlequins", rows: [
         ["Great Harlequin", "Prince of Light, Queen of Shards or Veiled King for 5 points, each once per army. Initiative 6, like the Solitaire."],
@@ -86,8 +93,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: neue Aufwertungen für den Great Harlequin, Eldar 1.18 und Core Rules 1.52",
-    intro: "Die Tabellen vom 30. Dezember sind in der App, im Feldhandbuch und im Wiki.",
+    title: "{v}: ein Kauf, eine Waffe, und 4 Seeker missiles für die Barracuda",
+    intro: "Manche Waffen aus der Rüstkammer wurden doppelt angezeigt, obwohl nur eine gekauft war. Die Punkte waren immer richtig. Darunter stehen auch die Neuigkeiten der Tabellen vom 30. Dezember.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
@@ -95,7 +102,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Tank Shock (Core Rules 1.52)", "Bei mehr als einem Ziel werden die Treffer gleichmäßig auf alle verteilt."],
       ] },
       { label: "Fehler", rows: [
+        ["Gekaufte Waffen (GH#366)", "Eine Seeker missile (T'au), ein Twin heavy stubber (Imperial Guard), ein Staff of the Destroyer (Necrons) oder ein Implant Attack (Tyranids) wird jetzt einmal angezeigt."],
         ["Ausrüstung ohne Rüstkammer", "Nimmt eine Tabelle einer Einheit die Rüstkammer, nennt die Armeeprüfung jetzt, was eine gespeicherte Liste noch daraus trägt."],
+      ] },
+      { label: "T'au Empire", rows: [
+        ["Barracuda", "Kann bis zu 4 Seeker missiles tragen, wie es auf ihrem Datenblatt steht. Bisher waren es 2."],
+      ] },
+      { label: "Space Marines", rows: [
+        ["Ironclad Dreadnought", "Insgesamt 2 Hunter-killer missiles, egal in welchem Fenster du sie kaufst. Bisher waren 3 möglich."],
       ] },
       { label: "Harlequins", rows: [
         ["Great Harlequin", "Prince of Light, Queen of Shards oder Veiled King für 5 Punkte, jeweils einmal pro Armee. Initiative 6, wie der Solitaire."],
@@ -116,8 +130,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: mejoras nuevas para el Great Harlequin, Eldar 1.18 y Core Rules 1.52",
-    intro: "Las hojas del 30 de diciembre están en la app, en el Manual de campo y en la wiki.",
+    title: "{v}: una compra, un arma, y 4 Seeker missiles para la Barracuda",
+    intro: "Algunas armas de la Armería salían como dos al comprar una. Los puntos siempre fueron correctos. Debajo siguen las novedades de las hojas del 30 de diciembre.",
     install: "",
     sections: [
       { label: "General", rows: [
@@ -125,7 +139,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Tank Shock (Core Rules 1.52)", "Con más de un objetivo, los impactos se reparten por igual entre todos."],
       ] },
       { label: "Errores", rows: [
+        ["Armas compradas (GH#366)", "Un Seeker missile (T'au), un Twin heavy stubber (Imperial Guard), un Staff of the Destroyer (Necrons) o un Implant Attack (Tyranids) sale ahora una sola vez."],
         ["Equipo sin armería", "Si una hoja le quita la armería a una unidad, la validación dice ahora qué lleva todavía de ella una lista guardada."],
+      ] },
+      { label: "T'au Empire", rows: [
+        ["Barracuda", "Puede llevar hasta 4 Seeker missiles, como dice su hoja de datos. Antes eran 2."],
+      ] },
+      { label: "Space Marines", rows: [
+        ["Ironclad Dreadnought", "2 Hunter-killer missiles en total, los compres en la ventana que los compres. Antes cabían 3."],
       ] },
       { label: "Harlequins", rows: [
         ["Great Harlequin", "Prince of Light, Queen of Shards o Veiled King por 5 puntos, cada uno una vez por ejército. Iniciativa 6, como el Solitaire."],
@@ -146,8 +167,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: новые улучшения Great Harlequin, Eldar 1.18 и Core Rules 1.52",
-    intro: "Таблицы от 30 декабря уже в приложении, полевом справочнике и вики.",
+    title: "{v}: одна покупка — одно оружие, и 4 Seeker missiles для Barracuda",
+    intro: "Некоторое оружие из Арсенала показывалось дважды при одной покупке. Очки всегда были верными. Ниже — также новости таблиц от 30 декабря.",
     install: "",
     sections: [
       { label: "Общее", rows: [
@@ -155,7 +176,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Tank Shock (Core Rules 1.52)", "Если целей больше одной, попадания делятся между ними поровну."],
       ] },
       { label: "Ошибки", rows: [
+        ["Купленное оружие (GH#366)", "Одна Seeker missile (T'au), один Twin heavy stubber (Imperial Guard), Staff of the Destroyer (Necrons) или Implant Attack (Tyranids) теперь показывается один раз."],
         ["Снаряжение без арсенала", "Если таблица лишает отряд арсенала, проверка армии теперь называет, что из него осталось в сохранённом списке."],
+      ] },
+      { label: "T'au Empire", rows: [
+        ["Barracuda", "Может нести до 4 Seeker missiles, как сказано в её датащите. Раньше было 2."],
+      ] },
+      { label: "Space Marines", rows: [
+        ["Ironclad Dreadnought", "Всего 2 Hunter-killer missiles, в каком бы окне вы их ни покупали. Раньше можно было взять 3."],
       ] },
       { label: "Harlequins", rows: [
         ["Great Harlequin", "Prince of Light, Queen of Shards или Veiled King за 5 очков, каждое один раз на армию. Initiative 6, как у Solitaire."],
@@ -176,8 +204,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: Great Harlequin の新しい強化、Eldar 1.18、Core Rules 1.52",
-    intro: "12月30日のシートを、アプリ、フィールドマニュアル、wikiに反映しました。",
+    title: "{v}: 購入1回につき武器1つ、Barracuda は Seeker missile 4発まで",
+    intro: "アーモリーの一部の武器が、1つ買うと2つ表示されていました。ポイントは常に正しい値でした。下には12月30日のシートの更新内容もあります。",
     install: "",
     sections: [
       { label: "全般", rows: [
@@ -185,7 +213,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Tank Shock（Core Rules 1.52）", "目標が複数の場合、ヒットはすべての目標に均等に分けます。"],
       ] },
       { label: "不具合", rows: [
+        ["購入した武器（GH#366）", "Seeker missile（T'au）、Twin heavy stubber（Imperial Guard）、Staff of the Destroyer（Necrons）、Implant Attack（Tyranids）は、1つ買えば1つと表示されます。"],
         ["武器庫を失ったユニットの装備", "シートの変更で武器庫を使えなくなったユニットに装備が残っていれば、アーミーチェックが示します。"],
+      ] },
+      { label: "T'au Empire", rows: [
+        ["Barracuda", "データシートのとおり、Seeker missile を4発まで搭載できます（以前は2発）。"],
+      ] },
+      { label: "Space Marines", rows: [
+        ["Ironclad Dreadnought", "どちらの画面で購入しても、Hunter-killer missile は合計2発までです（以前は3発まで可能）。"],
       ] },
       { label: "Harlequins", rows: [
         ["Great Harlequin", "Prince of Light、Queen of Shards、Veiled King のいずれかを5ポイントで取得可能（それぞれ1軍に1つ）。イニシアチブは Solitaire と同じく6です。"],
