@@ -45,6 +45,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       "CORE RULES 1.52. In the Field Manual and the wiki: each unit that tries to manifest a power makes the later Psychic Tests of your army harder by 1 until the end of the Battle Round, Overchanneling costs 1D2 Mortal Wounds instead of 1D3, and the hits of a Tank Shock are split evenly among its targets.",
       "GEAR WITHOUT AN ARMORY. When a sheet stops giving a unit the Armory, what a saved list had bought for it stayed there, paid for and without a word. The army check now names the items to remove, in every codex.",
       "ONE PURCHASE, ONE WEAPON (GH#366). A Seeker missile bought for a T'au vehicle showed as two, because it was counted once from its text and once from its rule. The same happened with three more items: the Twin heavy stubber (Imperial Guard), the Staff of the Destroyer (Necrons) and Implant Attack (Tyranids). The points were always right. Also, when a datasheet says how many of an Armory item it can carry, that number is now the limit: 4 Seeker missiles on the Barracuda (it was 2), and 2 Hunter-killer missiles in all on the Ironclad Dreadnought (3 were possible).",
+      "LOST MARKS IN THE ARMORY. T'au Empire: the Multi-Spectrum Sensor can be bought by infantry again. Orks: the Gitfinda can be bought by a model in Mega armor. Both items had lost the small mark (ᴵ / ᴹ) after their name. Saved lists keep them.",
     ],
   },
   {

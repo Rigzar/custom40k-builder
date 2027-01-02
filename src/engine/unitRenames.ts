@@ -100,6 +100,8 @@ export const RENAMED_ARMORY_ITEMS: Record<string, Record<string, string>> = {
     "Master of the Killing Blow": 'Master of the Killing Blowᴵ',
     // October 2026 sheets: each army's Jammer / Teleport homer / Auspex got its own name.
     'Jammer': 'Countermeasure array',
+    // The ᴵ was lost when the item was added (found by MeMegaCreeper, 2027-01-02).
+    'Multi-Spectrum Sensor': 'Multi-Spectrum Sensorᴵ',
   },
   'Chaos Daemons': { 'Jammer': 'Warp distortion' },
   'Dark Eldar': { 'Teleport homing beacon': 'Webway lure' },
@@ -110,6 +112,8 @@ export const RENAMED_ARMORY_ITEMS: Record<string, Record<string, string>> = {
   // The Necron vehicle Jammer became the Null-Signal matrix, and the Inquisition's Plate armour is the Carapace armour (same row, same price).
   'Necrons': { 'Teleport homing beacon': 'Translocation node', 'Jammer': 'Null-Signal matrix' },
   'Inquisition': { 'Plate armour': 'Carapace armour' },
+  // The ᴹ was lost in the same way as the Tau ᴵ above: a model in Mega armor may take it.
+  'Orks': { 'Gitfinda': 'Gitfindaᴹ' },
 };
 
 /**

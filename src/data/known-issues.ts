@@ -2,6 +2,12 @@ import type { KnownIssue } from './changelog';
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
+    id: "ki-armory-lost-marks-01",
+    status: "fixed",
+    title: "T'AU EMPIRE and ORKS: the Multi-Spectrum Sensor and the Gitfinda were closed to models that may take them",
+    description: "FIXED 2027-01-02. Both items had lost the small mark after their name (ᴵ for models without a battlesuit, ᴹ for Mega armor), so the Armory closed them. Every mark of every Armory was compared with the sheets: only these two were missing, and the sheet check now compares the marks too. Saved lists keep both items.",
+  },
+  {
     id: "ki-gh366-one-purchase-one-weapon-01",
     status: "fixed",
     title: "T'AU EMPIRE: one Seeker missile bought showed as two (GH#366)",

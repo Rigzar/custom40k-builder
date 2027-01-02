@@ -34,8 +34,24 @@ const rows = (wb, n) => X.utils.sheet_to_json(wb.Sheets[n], { header: 1, defval:
 const readDir = d => fs.existsSync(d) ? fs.readdirSync(d).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'))) : [];
 function collect(list, test) { const out = {}; const walk = o => { if (Array.isArray(o)) return o.forEach(walk); if (o && typeof o === 'object') { if (typeof o.name === 'string' && test(o)) (out[nm(o.name)] ??= []).push(o); Object.values(o).forEach(walk); } }; walk(list); return out; }
 
+// The small mark after an item's name decides who may buy it (Tau ᴵ, Orks ᴹ, Votann ᴱ, Dark Eldar ᴷ ᶜᵒ ᶜᵘ). nm() drops it, so it is compared here:
+// the Multi-Spectrum Sensor was closed to infantry for three months because its ᴵ was missing. ᵀ and ᴳ are fields in the data, and the
+// Chaos Daemons' god marks are their own files, so those are not read from the name.
+const mark = s => (String(s ?? '').match(/[\u1D2C-\u1D6A\u02B0-\u02FF\u2C7D]/g) ?? []).filter(c => c !== 'ᵀ' && c !== 'ᴳ').join('');
+function marks(fac, wb) {
+  if (fac === 'chaos_daemons') return;
+  const items = collect(readDir(`data/parsed/${fac}/armory`), () => true);
+  for (const t of wb.SheetNames.filter(s => /armou?ry/i.test(s))) for (const r of rows(wb, t)) {
+    const m = mark(r[0]);
+    if (!m || r[0].length > 70) continue;
+    const hits = items[nm(r[0])];
+    if (hits && !hits.some(h => mark(h.name) === m)) add(fac, t, r[0], 'mark missing in the data', m);
+  }
+}
+
 function texts(fac, file) {
   const wb = X.readFile(file);
+  marks(fac, wb);
   // Armory wording
   const items = collect(readDir(`data/parsed/${fac}/armory`), o => typeof o.desc === 'string' && o.desc);
   for (const t of wb.SheetNames.filter(s => /armou?ry/i.test(s))) {
