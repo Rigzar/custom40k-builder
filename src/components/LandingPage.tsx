@@ -14,7 +14,7 @@ import type { SavedArmy } from '../hooks/useSavedArmies';
 import { CHANGELOG, versionLabel } from '../data/changelog';
 import { DiscordIcon, DISCORD_INVITE_URL } from './DiscordLink';
 
-const ANNOUNCEMENT_KEY = 'c40k_announcement_v200a_dismissed';
+const ANNOUNCEMENT_KEY = 'c40k_announcement_v200b_dismissed';
 
 // v1.80 (2026-09-30) is a REAL version cut, so per [[feedback_version_cut_banner_scope]] this
 // banner is RESET to ONLY v1.80's own content. Everything v1.78 announced lives on in the
@@ -56,8 +56,8 @@ type AnnouncementSection = { label: string; rows: AnnouncementRow[] };
 type AnnouncementLang = { title: string; intro: string; install: string; sections: AnnouncementSection[]; contrib: string; };
 const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
   en: {
-    title: "{v}: one purchase, one weapon, and 4 Seeker missiles for the Barracuda",
-    intro: "Some weapons from the Armory showed as two when you bought one. The points were always right. Below, the news of the 30 December sheets too.",
+    title: "{v}: the Multi-Spectrum Sensor and the Gitfinda can be bought again",
+    intro: "The Armory closed them to models that may take them (T'au infantry, Orks in Mega armor). Below, the weapons that showed twice and the news of the 30 December sheets.",
     install: "",
     sections: [
       { label: "General", rows: [
@@ -69,7 +69,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Gear without an Armory", "If a sheet takes the Armory away from a unit, the army check now names what a saved list still carries from it."],
       ] },
       { label: "T'au Empire", rows: [
+        ["Multi-Spectrum Sensor", "Infantry can buy it, as the sheet says. Saved lists keep theirs."],
         ["Barracuda", "Can carry up to 4 Seeker missiles, as its datasheet says. It was 2."],
+      ] },
+      { label: "Orks", rows: [
+        ["Gitfinda", "A model in Mega armor can buy it."],
+      ] },
+      { label: "Horus Heresy", rows: [
+        ["Legion Sky-hunter Squadron", "The Astartes chainsword has Strength U."],
       ] },
       { label: "Space Marines", rows: [
         ["Ironclad Dreadnought", "2 Hunter-killer missiles in all, whichever window you buy them from. 3 were possible."],
@@ -93,8 +100,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Found something wrong? The in-app bug report form works \u2014 unit, engagement, archetype and a picture.",
   },
   de: {
-    title: "{v}: ein Kauf, eine Waffe, und 4 Seeker missiles für die Barracuda",
-    intro: "Manche Waffen aus der Rüstkammer wurden doppelt angezeigt, obwohl nur eine gekauft war. Die Punkte waren immer richtig. Darunter stehen auch die Neuigkeiten der Tabellen vom 30. Dezember.",
+    title: "{v}: Multi-Spectrum Sensor und Gitfinda sind wieder kaufbar",
+    intro: "Die Rüstkammer sperrte sie für Modelle, die sie nehmen dürfen (T'au-Infanterie, Orks in Mega armor). Darunter: die doppelt angezeigten Waffen und die Neuigkeiten der Tabellen vom 30. Dezember.",
     install: "",
     sections: [
       { label: "Allgemein", rows: [
@@ -106,7 +113,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Ausrüstung ohne Rüstkammer", "Nimmt eine Tabelle einer Einheit die Rüstkammer, nennt die Armeeprüfung jetzt, was eine gespeicherte Liste noch daraus trägt."],
       ] },
       { label: "T'au Empire", rows: [
+        ["Multi-Spectrum Sensor", "Infanterie kann ihn kaufen, wie es in der Tabelle steht. Gespeicherte Listen behalten ihn."],
         ["Barracuda", "Kann bis zu 4 Seeker missiles tragen, wie es auf ihrem Datenblatt steht. Bisher waren es 2."],
+      ] },
+      { label: "Orks", rows: [
+        ["Gitfinda", "Ein Modell in Mega armor kann ihn kaufen."],
+      ] },
+      { label: "Horus Heresy", rows: [
+        ["Legion Sky-hunter Squadron", "Das Astartes chainsword hat Stärke U."],
       ] },
       { label: "Space Marines", rows: [
         ["Ironclad Dreadnought", "Insgesamt 2 Hunter-killer missiles, egal in welchem Fenster du sie kaufst. Bisher waren 3 möglich."],
@@ -130,8 +144,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f Etwas gefunden, das nicht stimmt? Das Fehlerformular in der App funktioniert \u2014 Einheit, Engagement, Archetyp und ein Bild.",
   },
   es: {
-    title: "{v}: una compra, un arma, y 4 Seeker missiles para la Barracuda",
-    intro: "Algunas armas de la Armería salían como dos al comprar una. Los puntos siempre fueron correctos. Debajo siguen las novedades de las hojas del 30 de diciembre.",
+    title: "{v}: el Multi-Spectrum Sensor y el Gitfinda se pueden volver a comprar",
+    intro: "La Armería los cerraba a miniaturas que sí pueden llevarlos (infantería T'au, Orks con Mega armor). Debajo siguen las armas que salían dobles y las novedades de las hojas del 30 de diciembre.",
     install: "",
     sections: [
       { label: "General", rows: [
@@ -143,7 +157,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Equipo sin armería", "Si una hoja le quita la armería a una unidad, la validación dice ahora qué lleva todavía de ella una lista guardada."],
       ] },
       { label: "T'au Empire", rows: [
+        ["Multi-Spectrum Sensor", "La infantería puede comprarlo, como dice la hoja. Las listas guardadas lo conservan."],
         ["Barracuda", "Puede llevar hasta 4 Seeker missiles, como dice su hoja de datos. Antes eran 2."],
+      ] },
+      { label: "Orks", rows: [
+        ["Gitfinda", "Una miniatura con Mega armor puede comprarlo."],
+      ] },
+      { label: "Horus Heresy", rows: [
+        ["Legion Sky-hunter Squadron", "La Astartes chainsword tiene Fuerza U."],
       ] },
       { label: "Space Marines", rows: [
         ["Ironclad Dreadnought", "2 Hunter-killer missiles en total, los compres en la ventana que los compres. Antes cabían 3."],
@@ -167,8 +188,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "\ud83d\udc41\ufe0f \u00bfEncontraste algo mal? El formulario de reporte de la app funciona \u2014 unidad, engagement, arquetipo y una foto.",
   },
   ru: {
-    title: "{v}: одна покупка — одно оружие, и 4 Seeker missiles для Barracuda",
-    intro: "Некоторое оружие из Арсенала показывалось дважды при одной покупке. Очки всегда были верными. Ниже — также новости таблиц от 30 декабря.",
+    title: "{v}: Multi-Spectrum Sensor и Gitfinda снова можно купить",
+    intro: "Арсенал закрывал их для моделей, которым они разрешены (пехота T'au, орки в Mega armor). Ниже — оружие, которое показывалось дважды, и новости таблиц от 30 декабря.",
     install: "",
     sections: [
       { label: "Общее", rows: [
@@ -180,7 +201,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["Снаряжение без арсенала", "Если таблица лишает отряд арсенала, проверка армии теперь называет, что из него осталось в сохранённом списке."],
       ] },
       { label: "T'au Empire", rows: [
+        ["Multi-Spectrum Sensor", "Пехота может его купить, как указано в таблице. В сохранённых списках он остаётся."],
         ["Barracuda", "Может нести до 4 Seeker missiles, как сказано в её датащите. Раньше было 2."],
+      ] },
+      { label: "Orks", rows: [
+        ["Gitfinda", "Модель в Mega armor может его купить."],
+      ] },
+      { label: "Horus Heresy", rows: [
+        ["Legion Sky-hunter Squadron", "У Astartes chainsword Сила U."],
       ] },
       { label: "Space Marines", rows: [
         ["Ironclad Dreadnought", "Всего 2 Hunter-killer missiles, в каком бы окне вы их ни покупали. Раньше можно было взять 3."],
@@ -204,8 +232,8 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
     contrib: "👁️ Нашли ошибку? Форма отчёта об ошибках в приложении работает — отряд, формат боя, архетип и картинка.",
   },
   ja: {
-    title: "{v}: 購入1回につき武器1つ、Barracuda は Seeker missile 4発まで",
-    intro: "アーモリーの一部の武器が、1つ買うと2つ表示されていました。ポイントは常に正しい値でした。下には12月30日のシートの更新内容もあります。",
+    title: "{v}: Multi-Spectrum Sensor と Gitfinda を再び購入可能に",
+    intro: "持てるはずのモデル（T'au の歩兵、Mega armor の Orks）にもアーモリーで選べなくなっていました。下には、2つ表示されていた武器と12月30日のシートの更新内容もあります。",
     install: "",
     sections: [
       { label: "全般", rows: [
@@ -217,7 +245,14 @@ const ANNOUNCEMENT_TEXT: Record<Language, AnnouncementLang> = {
         ["武器庫を失ったユニットの装備", "シートの変更で武器庫を使えなくなったユニットに装備が残っていれば、アーミーチェックが示します。"],
       ] },
       { label: "T'au Empire", rows: [
+        ["Multi-Spectrum Sensor", "シートのとおり、歩兵が購入できます。保存済みのリストではそのまま残ります。"],
         ["Barracuda", "データシートのとおり、Seeker missile を4発まで搭載できます（以前は2発）。"],
+      ] },
+      { label: "Orks", rows: [
+        ["Gitfinda", "Mega armor を着たモデルが購入できます。"],
+      ] },
+      { label: "Horus Heresy", rows: [
+        ["Legion Sky-hunter Squadron", "Astartes chainsword の筋力は U です。"],
       ] },
       { label: "Space Marines", rows: [
         ["Ironclad Dreadnought", "どちらの画面で購入しても、Hunter-killer missile は合計2発までです（以前は3発まで可能）。"],
